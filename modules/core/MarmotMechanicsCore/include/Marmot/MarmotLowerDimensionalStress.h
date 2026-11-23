@@ -353,6 +353,40 @@ namespace Marmot::ContinuumMechanics {
       return dStrainF_dX;
     }
 
+    /**
+     * @brief The total derivative of a function \f$y(\boldsymbol{\varepsilon})\f$ of the 3D strain (e.g., an energy
+     * density) wrt the prescribed strains of a reduced stress state, the free strains following them:
+     * \f$\mathrm{d}y / \mathrm{d}\boldsymbol{\varepsilon}_p = \partial y / \partial\boldsymbol{\varepsilon}_p +
+     * (\partial\boldsymbol{\varepsilon}_f / \partial\boldsymbol{\varepsilon}_p)^T\, \partial y /
+     * \partial\boldsymbol{\varepsilon}_f\f$; the strains at the components in neither set do not change.
+     * @tparam nP_ number of prescribed components
+     * @tparam nF_ number of stress-free components
+     * @param condensation the condensation of the tangent (condense(), computeReducedStress())
+     * @param dY_dStrain \f$\partial y / \partial\boldsymbol{\varepsilon}\f$ (Voigt, engineering shear strains)
+     * @param p the prescribed components of @p condensation
+     * @param f the stress-free components of @p condensation
+     * @return \f$\mathrm{d}y / \mathrm{d}\boldsymbol{\varepsilon}_p\f$, in the order of @p p
+     */
+    template < std::size_t nP_, std::size_t nF_ >
+    Eigen::Matrix< double, static_cast< int >( nP_ ), 1 > condenseGradient(
+      const Condensation< static_cast< int >( nP_ ), static_cast< int >( nF_ ) >& condensation,
+      const Marmot::Math::Vector6d&                                               dY_dStrain,
+      const std::array< int, nP_ >&                                               p,
+      const std::array< int, nF_ >&                                               f )
+    {
+      constexpr int nP = static_cast< int >( nP_ );
+      constexpr int nF = static_cast< int >( nF_ );
+
+      Eigen::Matrix< double, nP, 1 > dY_dStrainP;
+      Eigen::Matrix< double, nF, 1 > dY_dStrainF;
+      for ( int i = 0; i < nP; i++ )
+        dY_dStrainP( i ) = dY_dStrain( p[i] );
+      for ( int i = 0; i < nF; i++ )
+        dY_dStrainF( i ) = dY_dStrain( f[i] );
+
+      return dY_dStrainP + condensation.dStrainF_dStrainP.transpose() * dY_dStrainF;
+    }
+
   } // namespace ReducedStress
 
   namespace PlaneStrain {

@@ -3,6 +3,7 @@
 #include "Marmot/MarmotExceptions.h"
 #include "Marmot/MarmotJournal.h"
 #include "Marmot/MarmotLowerDimensionalStress.h"
+#include "Marmot/MarmotMaterialHypoElasticEnergyTangents.h"
 #include "Marmot/MarmotTesting.h"
 #include "Marmot/MarmotTypedefs.h"
 #include "Marmot/RankineSofteningPlasticity.h"
@@ -654,6 +655,107 @@ void testRankineFullSofteningPlaneStress()
                            here( __PRETTY_FUNCTION__, "the path did not reach full softening" ) );
 }
 
+// condenseGradient(): with a linear stiffness, the free strains follow the prescribed ones as the compliance says, so
+// in uniaxial stress dy/deps_11 = (g . S e_1) / S_11 for any gradient g; isotropic: eps_22 follows eps_11 with -nu
+// (uniaxial), eps_33 follows [eps_11, eps_22, gamma_12] with -nu / (1 - nu) [1, 1, 0] (plane stress)
+void testCondenseGradient()
+{
+  const Matrix6d C = anisotropicStiffness();
+  Vector6d       g;
+  g << 0.3, -1.2, 0.7, 2.1, -0.4, 0.9;
+
+  const auto   anisotropic = condense( C, uniaxialStressPrescribed, uniaxialStressFree );
+  const double exact       = g.dot( C.inverse().col( 0 ) ) / C.inverse()( 0, 0 );
+  const double dY          = condenseGradient( anisotropic, g, uniaxialStressPrescribed, uniaxialStressFree )( 0 );
+  throwExceptionOnFailure( std::abs( dY - exact ) <= 1e-12 * std::abs( exact ),
+                           here( __PRETTY_FUNCTION__, "anisotropic uniaxial: dy/deps_11 != (g . S e_1) / S_11" ) );
+
+  const Matrix6d Ciso  = Marmot::ContinuumMechanics::Elasticity::Isotropic::stiffnessTensor( E, nu );
+  Vector6d       eps22 = Vector6d::Zero(), eps33 = Vector6d::Zero();
+  eps22( 1 ) = 1;
+  eps33( 2 ) = 1;
+
+  const auto uniaxial = condense( Ciso, uniaxialStressPrescribed, uniaxialStressFree );
+  throwExceptionOnFailure( std::abs(
+                             condenseGradient( uniaxial, eps22, uniaxialStressPrescribed, uniaxialStressFree )( 0 ) +
+                             nu ) <= 1e-12,
+                           here( __PRETTY_FUNCTION__, "isotropic uniaxial: deps_22/deps_11 != -nu" ) );
+
+  const auto            plane           = condense( Ciso, planeStressPrescribed, planeStressFree );
+  const Eigen::Vector3d dEps33_dStrainP = condenseGradient( plane, eps33, planeStressPrescribed, planeStressFree );
+  throwExceptionOnFailure( checkRelative( dEps33_dStrainP,
+                                          Eigen::Vector3d( -nu / ( 1 - nu ), -nu / ( 1 - nu ), 0 ),
+                                          1e-12 ),
+                           here( __PRETTY_FUNCTION__,
+                                 "isotropic plane stress: deps_33/deps_p != -nu / (1 - nu) [1, 1, 0]" ) );
+}
+
+// HypoElasticEnergyTangentProvider::computeUniaxialStressWithEnergyTangents() in a plastic increment: the same stress,
+// tangent and state as MaterialHypoElastic::computeUniaxialStress, and total derivatives of the updated elastic energy
+// density and dissipation wrt eps_11 that match central differences
+template < typename Material >
+void checkUniaxialStressWithEnergyTangents( const std::array< double, 7 >& props,
+                                            double                         dStrain,
+                                            const std::string&             name )
+{
+  Material  material( props.data(), static_cast< int >( props.size() ), 1 );
+  const int nStateVars = material.getNumberOfRequiredStateVars();
+  const Marmot::Materials::MaterialHypoElastic::timeInfo timeInfo{ 0., 1. };
+
+  // two increments into plasticity
+  std::vector< double >                           stateVars( nStateVars, 0.0 );
+  Marmot::Materials::MaterialHypoElastic::state1D state;
+  state.stateVars = stateVars.data();
+  double tangent;
+  for ( int n = 0; n < 2; n++ )
+    material.computeUniaxialStress( state, tangent, dStrain, timeInfo );
+  throwExceptionOnFailure( state.dissipation > 0, here( __PRETTY_FUNCTION__, name + ": the path did not yield" ) );
+
+  struct Result {
+    Marmot::Materials::MaterialHypoElastic::state1D state;
+    std::vector< double >                           stateVars;
+    double                                          tangent = 0, dPsi_dE = 0, dD_dE = 0;
+  };
+  auto update = [&]( double dE, bool withEnergyTangents ) {
+    Result r{ state, stateVars };
+    r.state.stateVars = r.stateVars.data();
+    if ( withEnergyTangents )
+      material.computeUniaxialStressWithEnergyTangents( r.state, r.tangent, dE, timeInfo, r.dPsi_dE, r.dD_dE );
+    else
+      material.computeUniaxialStress( r.state, r.tangent, dE, timeInfo );
+    return r;
+  };
+
+  const Result plain = update( dStrain, false );
+  const Result with  = update( dStrain, true );
+  throwExceptionOnFailure( with.state.stress == plain.state.stress && with.tangent == plain.tangent &&
+                             with.state.elasticEnergyDensity == plain.state.elasticEnergyDensity &&
+                             with.state.dissipation == plain.state.dissipation && with.stateVars == plain.stateVars,
+                           here( __PRETTY_FUNCTION__, name + ": the update depends on the energy tangents" ) );
+  throwExceptionOnFailure( with.state.dissipation > state.dissipation,
+                           here( __PRETTY_FUNCTION__, name + ": the tested increment does not dissipate" ) );
+
+  const double h       = 1e-9;
+  const Result plus    = update( dStrain + h, false );
+  const Result minus   = update( dStrain - h, false );
+  const double dPsi_fd = ( plus.state.elasticEnergyDensity - minus.state.elasticEnergyDensity ) / ( 2 * h );
+  const double dD_fd   = ( plus.state.dissipation - minus.state.dissipation ) / ( 2 * h );
+  const double scale   = std::max( std::abs( dPsi_fd ), std::abs( dD_fd ) );
+  throwExceptionOnFailure( std::abs( with.dPsi_dE - dPsi_fd ) <= 1e-5 * scale,
+                           here( __PRETTY_FUNCTION__, name + ": dpsi/deps_11 != central differences" ) );
+  throwExceptionOnFailure( std::abs( with.dD_dE - dD_fd ) <= 1e-5 * scale,
+                           here( __PRETTY_FUNCTION__, name + ": dD/deps_11 != central differences" ) );
+}
+
+void testUniaxialStressWithEnergyTangents()
+{
+  // E, nu, fy, HLin, deltaYieldStress, delta, density: von Mises with hardening, Rankine with linear softening
+  checkUniaxialStressWithEnergyTangents<
+    Marmot::Materials::VonMisesModel >( { 210e9, 0.3, 235e6, 2e9, 100e6, 50, 7850 }, 8e-4, "von Mises" );
+  checkUniaxialStressWithEnergyTangents<
+    Marmot::Materials::RankineSofteningPlasticity >( { 30e9, 0.2, 3e6, -2e9, 0., 0., 2400. }, 6e-5, "Rankine" );
+}
+
 int main()
 {
   const std::vector< std::function< void() > > tests = {
@@ -668,6 +770,8 @@ int main()
     testMaterialHypoElasticAnisotropic,
     testMaterialHypoElasticPlastic,
     testRankineFullSofteningPlaneStress,
+    testCondenseGradient,
+    testUniaxialStressWithEnergyTangents,
   };
   executeTestsAndCollectExceptions( tests );
   return 0;

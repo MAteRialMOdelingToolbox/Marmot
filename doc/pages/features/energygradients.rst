@@ -32,8 +32,8 @@ shape functions of the non-local field. The material provides the derivatives of
 **energy tangents**, consistent with its stress update; they depend on the history, so they are not the derivatives of
 a potential.
 
-Plane stress
-^^^^^^^^^^^^
+Plane stress and uniaxial stress
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In plane stress, the material's update is iterated until :math:`\sigma_f = 0` for the free components
 :math:`f = \{33, 13, 23\}` (``Marmot::ContinuumMechanics::ReducedStress``), which determines the strain increments
@@ -52,6 +52,11 @@ for :math:`g = \psi, D` and the in-plane components :math:`p = \{11, 22, 12\}`, 
 :math:`\partial \Delta\varepsilon_f / \partial (\cdot) = -\mathbf{C}_{ff}^{-1}\, \partial \sigma_f / \partial (\cdot)`
 from :math:`\mathrm{d}\sigma_f = 0`, :math:`\mathbf{C}_{ff} = \partial \sigma_f / \partial \Delta\varepsilon_f`
 (its pseudo-inverse if it is singular, e.g. for a fully softened crack without out-of-plane shear stiffness).
+
+Uniaxial stress is condensed the same way, with :math:`p = \{11\}` and all other components free,
+:math:`f = \{22, 33, 12, 13, 23\}` (``ReducedStress::condenseGradient()``). The condensation term does not vanish in
+general: in a plastic increment, the elastic energy density and the dissipation depend on the lateral strains
+:math:`\Delta\varepsilon_f` through the return mapping.
 
 Usage
 -----
@@ -99,7 +104,7 @@ Supported elements and materials
      - **Sections**
      - **Material capability**
    * - ``DisplacementFiniteElement``
-     - solid, plane strain, axisymmetric
+     - solid, plane strain, axisymmetric, uniaxial stress (1D)
      - ``HypoElasticEnergyTangentProvider``
    * - ``GeneralGradientEnhancedDisplacementFiniteElement``
      - solid, plane strain, plane stress, axisymmetric
@@ -114,7 +119,9 @@ implementing ``computeStressWithEnergyTangents()``, a variant of ``computeStress
 of the updated energy densities. Both should share one implementation of the update, so that they give the same
 stress. For plane stress, ``GradientEnhancedHypoElasticEnergyTangentProvider::computePlaneStressWithEnergyTangents()``
 runs the plane stress iteration of ``MaterialGradientEnhancedHypoElastic::computePlaneStress()`` around the variant; a
-material that overrides ``computePlaneStress()`` overrides it consistently.
+material that overrides ``computePlaneStress()`` overrides it consistently. Likewise for uniaxial stress,
+``HypoElasticEnergyTangentProvider::computeUniaxialStressWithEnergyTangents()`` runs the iteration of
+``MaterialHypoElastic::computeUniaxialStress()`` around the variant and returns the condensed energy tangents.
 
 Implementation
 --------------

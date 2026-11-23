@@ -59,6 +59,29 @@ namespace Marmot::Materials {
                                                   const MaterialHypoElastic::timeInfo& timeInfo,
                                                   Marmot::Math::Vector6d&              dElasticEnergyDensity_dStrain,
                                                   Marmot::Math::Vector6d&              dDissipation_dStrain ) const = 0;
+
+    /**
+     * @brief MaterialHypoElastic::computeUniaxialStress, which also yields the energy tangents of the update.
+     * @param[in,out] state Stress, energies and state variables, as for MaterialHypoElastic::computeUniaxialStress.
+     * @param[out] dStress_dStrain The condensed tangent \f$\mathrm{d}\sigma_{11} / \mathrm{d}\varepsilon_{11}\f$.
+     * @param[in] dStrain The strain increment \f$\Delta\varepsilon_{11}\f$.
+     * @param[in] timeInfo Time and time increment.
+     * @param[out] dElasticEnergyDensity_dStrain Total derivative of the updated elastic energy density wrt
+     * \f$\Delta\varepsilon_{11}\f$, the lateral and shear strains following from the vanishing stresses
+     * (Marmot::ContinuumMechanics::ReducedStress::condenseGradient()).
+     * @param[out] dDissipation_dStrain Total derivative of the updated dissipation wrt \f$\Delta\varepsilon_{11}\f$.
+     * @details The default is the uniaxial stress iteration of MaterialHypoElastic::computeUniaxialStress around
+     * computeStressWithEnergyTangents(). A material that overrides MaterialHypoElastic::computeUniaxialStress
+     * overrides this method consistently, so that the stress does not depend on whether energy tangents are
+     * requested. The class providing the capability must also be a MaterialHypoElastic.
+     * @throws Marmot::Utilities::StressUpdateFailed as MaterialHypoElastic::computeUniaxialStress
+     */
+    virtual void computeUniaxialStressWithEnergyTangents( MaterialHypoElastic::state1D&        state,
+                                                          double&                              dStress_dStrain,
+                                                          double                               dStrain,
+                                                          const MaterialHypoElastic::timeInfo& timeInfo,
+                                                          double& dElasticEnergyDensity_dStrain,
+                                                          double& dDissipation_dStrain ) const;
   };
 
 } // namespace Marmot::Materials
