@@ -70,7 +70,8 @@ namespace Marmot::Discretizations::Elements {
     /**
      * @brief Kinematic section assumption used by the element.
      * @details Controls the kinematics and which constitutive call is performed at quadrature points.
-     * - UniaxialStress
+     * - UniaxialStress: 1D only, and the only section of 1D elements; all stresses but \f$\sigma_{11}\f$ vanish
+     *   (Marmot::Materials::MaterialHypoElastic::computeUniaxialStress).
      * - PlaneStress
      * - PlaneStrain
      * - Solid
@@ -301,6 +302,7 @@ namespace Marmot::Discretizations::Elements {
      * @param xi Parametric coordinates.
      * @return The cross section (1D), the thickness (plane stress and plane strain), \f$2\pi r(\boldsymbol{\xi})\f$
      * (axisymmetric), or 1 (solid).
+     * @throws std::invalid_argument for a 1D element without a positive cross section.
      */
     double sectionFactorAt( const XiSized& xi ) const;
 
@@ -446,8 +448,8 @@ namespace Marmot::Discretizations::Elements {
      * @brief Assign the arrays computeKernels() writes the energy gradients to, see EnergyGradientProvider.
      * @param dElasticEnergy_dQ Gradient of the elastic energy; nullptr, together with @p dDissipation_dQ, stops it.
      * @param dDissipation_dQ Gradient of the dissipation.
-     * @details Supported for the solid, plane strain and axisymmetric sections with a material that is a
-     * Marmot::Materials::HypoElasticEnergyTangentProvider.
+     * @details Supported for the uniaxial stress, solid, plane strain and axisymmetric sections with a material that is
+     * a Marmot::Materials::HypoElasticEnergyTangentProvider.
      */
     void assignEnergyGradientOutput( double* dElasticEnergy_dQ, double* dDissipation_dQ ) override;
 
@@ -492,7 +494,7 @@ namespace Marmot::Discretizations::Elements {
 
     /**
      * @brief Throws std::invalid_argument unless the section and the materials of all quadrature points provide the
-     * energy gradients: solid, plane strain and axisymmetric sections, materials that are a
+     * energy gradients: uniaxial stress, solid, plane strain and axisymmetric sections, materials that are a
      * Marmot::Materials::HypoElasticEnergyTangentProvider.
      */
     void checkEnergyGradientSupport() const;
@@ -611,6 +613,11 @@ namespace Marmot::Discretizations::Elements {
       if ( sectionType == SectionType::Axisymmetric )
         throw std::invalid_argument( Marmot::Utilities::MakeString()
                                      << __PRETTY_FUNCTION__ << ": the axisymmetric section is two-dimensional." );
+
+    if ( ( nDim == 1 ) != ( sectionType == SectionType::UniaxialStress ) )
+      throw std::invalid_argument( Marmot::Utilities::MakeString()
+                                   << __PRETTY_FUNCTION__ << ": element " << elementID
+                                   << ": the uniaxial stress section is the section of one-dimensional elements." );
 
     for ( const auto& qpInfo :
           Discretizations::Elements::Quadrature::getQuadraturePoints( this->referenceDomain, quadratureRule ) ) {
@@ -926,7 +933,19 @@ namespace Marmot::Discretizations::Elements {
       state.elasticEnergyDensity = elasticEnergyDensity;
       state.dissipation          = dissipation;
       state.stateVars            = materialStateVars;
-      qp.material->computeUniaxialStress( state, C( 0, 0 ), dE( 0 ), timeInfo );
+      if ( energyGradients ) {
+        SectionVector dElasticEnergyDensity_dStrain, dDissipation_dStrain;
+        qp.energyTangentProvider->computeUniaxialStressWithEnergyTangents( state,
+                                                                           C( 0, 0 ),
+                                                                           dE( 0 ),
+                                                                           timeInfo,
+                                                                           dElasticEnergyDensity_dStrain( 0 ),
+                                                                           dDissipation_dStrain( 0 ) );
+        Eigen::Map< RhsSized >( dElasticEnergy_dQOutput ) += B.transpose() * dElasticEnergyDensity_dStrain * qp.J0xW;
+        Eigen::Map< RhsSized >( dDissipation_dQOutput ) += B.transpose() * dDissipation_dStrain * qp.J0xW;
+      }
+      else
+        qp.material->computeUniaxialStress( state, C( 0, 0 ), dE( 0 ), timeInfo );
 
       S( 0 )                      = state.stress;
       qp.managedStateVars->stress = make3DVoigt< OneD >( S );
@@ -1124,8 +1143,14 @@ namespace Marmot::Discretizations::Elements {
         return 2.0 * Marmot::Math::Constants::Pi * ( this->NB( this->N( xi ) ) * this->coordinates )( 0 );
       return elementProperties[0]; // thickness
     }
-    else
+    else {
+      if ( elementProperties.size() < 1 || !( elementProperties[0] > 0.0 ) )
+        throw std::invalid_argument( Marmot::Utilities::MakeString()
+                                     << __PRETTY_FUNCTION__ << ": element " << elLabel
+                                     << ": a one-dimensional element needs a positive cross section as its first "
+                                        "element property." );
       return elementProperties[0]; // cross section
+    }
   }
 
   template < int nDim, int nNodes >
@@ -1362,7 +1387,9 @@ namespace Marmot::Discretizations::Elements {
   void DisplacementFiniteElement< nDim, nNodes >::checkEnergyGradientSupport() const
   {
     bool sectionSupported = false;
-    if constexpr ( nDim == 3 )
+    if constexpr ( nDim == 1 )
+      sectionSupported = true; // uniaxial stress, the only 1D section
+    else if constexpr ( nDim == 3 )
       sectionSupported = sectionType == SectionType::Solid;
     else if constexpr ( nDim == 2 )
       sectionSupported = sectionType == SectionType::PlaneStrain || sectionType == SectionType::Axisymmetric;
@@ -1370,8 +1397,8 @@ namespace Marmot::Discretizations::Elements {
     if ( !sectionSupported )
       throw std::invalid_argument( Marmot::Utilities::MakeString()
                                    << __PRETTY_FUNCTION__ << ": element " << elLabel
-                                   << ": energy gradients are available for solid, plane strain and axisymmetric "
-                                      "sections only." );
+                                   << ": energy gradients are available for uniaxial stress, solid, plane strain and "
+                                      "axisymmetric sections only." );
 
     for ( const auto& qp : qps ) {
       if ( !qp.material )

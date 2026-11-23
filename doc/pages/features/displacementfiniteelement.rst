@@ -78,6 +78,42 @@ accumulates the history incrementally and may suggest a reduced time step if req
 by the material.
 
 
+One-dimensional elements
+------------------------
+
+``C1D2`` (2 nodes), ``C1D3`` and ``C1D3R`` (3 nodes, corner nodes first, then the midside node) are
+``DisplacementFiniteElement<1, nNodes>`` with the section ``UniaxialStress``, the only section of 1D elements: a bar
+along :math:`x_1` with one displacement :math:`u_1` per node, in which all stresses but :math:`\sigma_{11}` vanish. The
+material is called through ``MaterialHypoElastic::computeUniaxialStress()``, which iterates the 3D update until the
+lateral and shear stresses vanish and returns the condensed tangent :math:`\mathrm{d}\sigma_{11} /
+\mathrm{d}\varepsilon_{11}`; any hypoelastic material can be used. This reduces, e.g., a tension bar with a
+homogeneous state over its cross section to a 1D analysis.
+
+.. list-table::
+   :header-rows: 1
+   :align: left
+
+   * - **Element**
+     - **Nodes**
+     - **Quadrature**
+   * - ``C1D2``
+     - 2
+     - Gauss 2 points (``gaussExactToDegree( 2 )``)
+   * - ``C1D3``
+     - 3
+     - Gauss 3 points (``gaussExactToDegree( 4 )``)
+   * - ``C1D3R``
+     - 3
+     - Gauss 2 points (``gaussExactToDegree( 3 )``)
+
+Notes:
+
+- The first element property is the cross section :math:`A`; ``initializeYourself()`` throws if it is missing or not
+  positive.
+- The energy gradients (:doc:`energygradients`) are available with a material that provides energy tangents.
+- ``computeKernelsExplicit()`` is not available for 1D elements.
+
+
 Axisymmetric elements
 ---------------------
 

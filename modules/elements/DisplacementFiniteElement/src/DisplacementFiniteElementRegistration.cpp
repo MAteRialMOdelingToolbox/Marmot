@@ -15,6 +15,25 @@ namespace {
     };
   }
 
+  // bars of the uniaxial stress section: C1D2 and C1D3 fully integrated, C1D3R with the reduced rule of C3D20R
+  const static bool C1D2_isRegistered = Marmot::Registry::ElementFactory::
+    registerElement( "C1D2",
+                     makeFactoryFunction< DisplacementFiniteElement< 1, 2 >,
+                                          Quadrature::gaussExactToDegree( 2 ),
+                                          DisplacementFiniteElement< 1, 2 >::UniaxialStress >() );
+
+  const static bool C1D3_isRegistered = Marmot::Registry::ElementFactory::
+    registerElement( "C1D3",
+                     makeFactoryFunction< DisplacementFiniteElement< 1, 3 >,
+                                          Quadrature::gaussExactToDegree( 4 ),
+                                          DisplacementFiniteElement< 1, 3 >::UniaxialStress >() );
+
+  const static bool C1D3R_isRegistered = Marmot::Registry::ElementFactory::
+    registerElement( "C1D3R",
+                     makeFactoryFunction< DisplacementFiniteElement< 1, 3 >,
+                                          Quadrature::gaussExactToDegree( 3 ),
+                                          DisplacementFiniteElement< 1, 3 >::UniaxialStress >() );
+
   // linear triangles: the strain is constant in the element, so a single Gauss point integrates them exactly
   const static bool CPS3_isRegistered = Marmot::Registry::ElementFactory::
     registerElement( "CPS3",
