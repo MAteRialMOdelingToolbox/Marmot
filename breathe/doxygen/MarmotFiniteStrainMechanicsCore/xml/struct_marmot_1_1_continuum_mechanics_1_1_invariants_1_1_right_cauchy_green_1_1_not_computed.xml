@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_not_computed" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::NotComputed</compoundname>
+    <includes refid="_marmot_right_cauchy_green_invariants_8h" local="no">MarmotRightCauchyGreenInvariants.h</includes>
+    <briefdescription>
+<para>Placeholder for a derivative that is not computed at the requested order. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" line="71" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" bodystart="71" bodyend="71"/>
+    <listofallmembers>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

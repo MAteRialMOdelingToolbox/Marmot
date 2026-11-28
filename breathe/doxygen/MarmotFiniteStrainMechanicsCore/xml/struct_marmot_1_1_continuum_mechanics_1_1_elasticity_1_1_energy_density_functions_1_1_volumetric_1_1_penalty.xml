@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1_1_penalty" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::Penalty</compoundname>
+    <includes refid="_marmot_energy_density_functions_8h" local="no">MarmotEnergyDensityFunctions.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1_1_penalty_1aef41cf339595629b29dff7b6ef91b387" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::Penalty::kappa</definition>
+        <argsstring></argsstring>
+        <name>kappa</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::Penalty::kappa</qualifiedname>
+        <briefdescription>
+<para>Bulk modulus. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="533" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="533" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1_1_penalty_1a3ddb4cb685912baf608bd603bb32829d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>Order</declname>
+            <defname>Order</defname>
+          </param>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_scalar_derivatives" kindref="compound">Invariants::RightCauchyGreen::ScalarDerivatives</ref>&lt; T, Order &gt;</type>
+        <definition>Invariants::RightCauchyGreen::ScalarDerivatives&lt; T, Order &gt; Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::Penalty::scalarDerivatives</definition>
+        <argsstring>(const T &amp;J) const</argsstring>
+        <name>scalarDerivatives</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::Penalty::scalarDerivatives</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>J</declname>
+        </param>
+        <briefdescription>
+<para>Value and derivatives up to <computeroutput>Order</computeroutput> w.r.t. <formula id="12">$J$</formula>, stored in the entries of <formula id="12">$J$</formula>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>J</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Determinant of the deformation gradient. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Value and scalar derivatives. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="539" column="55" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="539" bodyend="542"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Scalar function <formula id="156">$U(J)$</formula> of the penalty volumetric potential, see <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1abd92bfd1810dc623a7dc90840cf46949" kindref="member">PenaltyPotential</ref>; for Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::DecoupledPotential. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="532" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="532" bodyend="543"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1_1_penalty_1aef41cf339595629b29dff7b6ef91b387" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::Penalty</scope><name>kappa</name></member>
+      <member refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1_1_penalty_1a3ddb4cb685912baf608bd603bb32829d" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::Penalty</scope><name>scalarDerivatives</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

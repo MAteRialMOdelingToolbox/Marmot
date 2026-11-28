@@ -410,6 +410,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I_Dp6size_tEN6Marmot4Math15Differentiation9Automatic5df_dTEN6Fastor6TensorIdDp4RestEERKNSt15type_identity_tI30tensor_to_scalar_function_typeIDp4RestEEERKN6Fastor6TensorIdDp4RestEEb"><code class="docutils literal notranslate"><span class="pre">df_dT()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I_6size_t_Dp6size_tEN6Marmot4Math15Differentiation9Automatic5df_dTENSt4pairI9HyperDualI5orderEN6Fastor6TensorI9HyperDualI5orderEDp4RestEEEERK51tensor_to_scalar_function_type_arbitrary_dual_orderIXpl5orderL1EEDp4RestERKN6Fastor6TensorI9HyperDualI5orderEDp4RestEEb"><code class="docutils literal notranslate"><span class="pre">df_dT()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I0_Dp6size_t_Dp6size_tEN6Marmot4Math15Differentiation9Automatic5dF_dTENSt4pairIN6Fastor6TensorIdDp5RestFEEN6Fastor6TensorIdDp5RestFDp5RestTEEEERNSt8functionIFN6Fastor6TensorI6scalarDp5RestFEERKN6Fastor6TensorI6scalarDp5RestTEEEEERKN6Fastor6TensorIdDp5RestTEEb"><code class="docutils literal notranslate"><span class="pre">dF_dT()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4I0_6size_tEN6Marmot4Math15Differentiation9Automatic14dF_dSymmetricTEDaRK8FunctionRKN6Fastor6TensorId3dim3dimEE"><code class="docutils literal notranslate"><span class="pre">dF_dSymmetricT()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I0EN6Marmot4Math15Differentiation9Automatic11isHyperDualE"><code class="docutils literal notranslate"><span class="pre">isHyperDual</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I0EN6Marmot4Math15Differentiation9Automatic13isHessianDualE"><code class="docutils literal notranslate"><span class="pre">isHessianDual</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I0EN6Marmot4Math15Differentiation9Automatic12isVectorDualE"><code class="docutils literal notranslate"><span class="pre">isVectorDual</span></code></a></li>
@@ -5158,6 +5159,34 @@ The number type is a template parameter of its own, scalar, which must be <a cla
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>pair of function value and gradient of F with respect to T, gradient has shape (RestF…, RestT…)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0_6size_tEN6Marmot4Math15Differentiation9Automatic14dF_dSymmetricTEDaRK8FunctionRKN6Fastor6TensorId3dim3dimEE">
+<span id="_CPPv3I0_6size_tEN6Marmot4Math15Differentiation9Automatic14dF_dSymmetricTERK8FunctionRKN6Fastor6TensorId3dim3dimEE"></span><span id="_CPPv2I0_6size_tEN6Marmot4Math15Differentiation9Automatic14dF_dSymmetricTERK8FunctionRKN6Fastor6TensorId3dim3dimEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Function</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dim</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="_marmot_automatic_differentiation_for_fastor_8h_1ac7ad697f9a8bcf10a3b4390b9565fd89"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dF_dSymmetricT</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0_6size_tEN6Marmot4Math15Differentiation9Automatic14dF_dSymmetricTEDaRK8FunctionRKN6Fastor6TensorId3dim3dimEE" title="Marmot::Math::Differentiation::Automatic::dF_dSymmetricT::Function"><span class="n"><span class="pre">Function</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">F</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">Fastor</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0_6size_tEN6Marmot4Math15Differentiation9Automatic14dF_dSymmetricTEDaRK8FunctionRKN6Fastor6TensorId3dim3dimEE" title="Marmot::Math::Differentiation::Automatic::dF_dSymmetricT::dim"><span class="n"><span class="pre">dim</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0_6size_tEN6Marmot4Math15Differentiation9Automatic14dF_dSymmetricTEDaRK8FunctionRKN6Fastor6TensorId3dim3dimEE" title="Marmot::Math::Differentiation::Automatic::dF_dSymmetricT::dim"><span class="n"><span class="pre">dim</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">T</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0_6size_tEN6Marmot4Math15Differentiation9Automatic14dF_dSymmetricTEDaRK8FunctionRKN6Fastor6TensorId3dim3dimEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Compute the gradient of a tensor-to-tensor function with respect to a symmetric (dim x dim) tensor. </p>
+<p>The function is differentiated along the dim*(dim+1)/2 symmetric directions <span class="math notranslate nohighlight">\( \mathrm{sym}(\boldsymbol e_k \otimes \boldsymbol e_l) \)</span>, so the result is the gradient of <span class="math notranslate nohighlight">\( F \circ \mathrm{sym} \)</span>,    <div class="math notranslate nohighlight">
+\[  \frac{\partial F_{\dots}}{\partial T_{kl}}\bigg|_{\rm sym} = \frac12 \left( \frac{\partial F_{\dots}}{\partial
+  T_{kl}} + \frac{\partial F_{\dots}}{\partial T_{lk}} \right),
+\]</div>
+ which is symmetric in its last index pair and is the part of the gradient that acts on symmetric increments of T. In contrast to the symmetric mode of #dF_dT, the output of F may have any shape and F does not have to be transpose-equivariant; e.g. F may be the closed-form second derivative of a hyperelastic potential w.r.t. the right Cauchy-Green tensor, which yields its third derivative with dim*(dim+1)/2 evaluations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Function</strong> – callable mapping a (dim x dim) tensor of dual numbers to a tensor of dual numbers </p></li>
+<li><p><strong>dim</strong> – dimension of the input tensor (dim x dim) </p></li>
+</ul>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>F</strong> – function mapping a tensor to a tensor </p></li>
+<li><p><strong>T</strong> – symmetric input tensor at which the gradient is evaluated </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pair of function value and gradient of F with respect to T, gradient has shape (shape of F…, dim, dim) </p>
 </dd>
 </dl>
 </dd></dl>
@@ -12816,9 +12845,11 @@ s_{ij}}{\partial\sigma_{kl}} =
 <em>#include &lt;functional&gt;</em></div>
 <div class="docutils container">
 <em>#include &lt;type_traits&gt;</em></div>
+<div class="docutils container">
+<em>#include &lt;utility&gt;</em></div>
 <p>Include dependency graph for MarmotAutomaticDifferentiationForFastor.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-09513b970c6383a653faf6e90c7a827a6dccae48.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-ce58ccd59b1ff9a087a3ca2c975202c86f6390b1.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -12859,6 +12890,7 @@ s_{ij}}{\partial\sigma_{kl}} =
     &quot;1&quot; -&gt; &quot;20&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;19&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;6&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;6&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;6&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]

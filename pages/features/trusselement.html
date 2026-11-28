@@ -133,7 +133,7 @@ suffix <code class="docutils literal notranslate"><span class="pre">CR</span></c
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">T2D2CR</span></code>, <code class="docutils literal notranslate"><span class="pre">T2D3CR</span></code>, <code class="docutils literal notranslate"><span class="pre">T3D2CR</span></code>, <code class="docutils literal notranslate"><span class="pre">T3D3CR</span></code></p></td>
 <td><p>finite strain</p></td>
 <td><p>finite strain materials whose response to a diagonal deformation gradient is diagonal, e.g., the isotropic
-<code class="docutils literal notranslate"><span class="pre">COMPRESSIBLENEOHOOKE</span></code>, <code class="docutils literal notranslate"><span class="pre">FINITESTRAINJ2PLASTICITY</span></code>, <code class="docutils literal notranslate"><span class="pre">VONMISES/HUGHES-WINGET</span></code></p></td>
+<code class="docutils literal notranslate"><span class="pre">COMPRESSIBLEHYPERELASTICITY</span></code>, <code class="docutils literal notranslate"><span class="pre">FINITESTRAINJ2PLASTICITY</span></code>, <code class="docutils literal notranslate"><span class="pre">VONMISES/HUGHES-WINGET</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -202,7 +202,7 @@ the end forces <span class="math notranslate nohighlight">\(\pm N \mathbf{T}\)</
 The truss carries only an axial force. The material sees a uniaxial stress state along the truss axis, found by the uniaxial stress reductions of the material base classes. Element and material go in pairs:</p>
 <p><ul class="simple">
 <li><p><strong>T&lt;d&gt;D&lt;n&gt;</strong> (SmallStrain, geometrically linear): hypoelastic materials (Marmot::Materials::MaterialHypoElastic), e.g. LINEARELASTIC, VONMISES;</p></li>
-<li><p><strong>T&lt;d&gt;D&lt;n&gt;CR</strong> (FiniteStrain): finite strain materials (Marmot::Materials::MaterialFiniteStrain) whose response to a diagonal deformation gradient is diagonal, e.g. the isotropic COMPRESSIBLENEOHOOKE, FINITESTRAINJ2PLASTICITY, VONMISES/HUGHES-WINGET.</p></li>
+<li><p><strong>T&lt;d&gt;D&lt;n&gt;CR</strong> (FiniteStrain): finite strain materials (Marmot::Materials::MaterialFiniteStrain) whose response to a diagonal deformation gradient is diagonal, e.g. the isotropic COMPRESSIBLEHYPERELASTICITY, FINITESTRAINJ2PLASTICITY, VONMISES/HUGHES-WINGET.</p></li>
 <li><p><strong>SmallStrain:</strong> the axial strain is  <span class="math notranslate nohighlight">\(\varepsilon = \boldsymbol{T} \cdot \frac{\partial \boldsymbol{u}}
   {\partial S}\)</span> with the reference unit tangent <span class="math notranslate nohighlight">\(\boldsymbol{T}\)</span> and the reference arc length <span class="math notranslate nohighlight">\(S\)</span>. As any geometrically linear element (unlike T2D2 in Abaqus with NLGEOM), a finite rotation strains the truss: use the CR variant whenever rotations are not small.</p></li>
 <li><p><strong>FiniteStrain</strong> (total Lagrangian): the material is evaluated in the frame co-rotated with the bar’s current tangent at the quadrature point, <span class="math notranslate nohighlight">\(\boldsymbol{F} = \mathrm{diag}( \lambda, \lambda_2, \lambda_3 )\)</span> with the axial stretch <span class="math notranslate nohighlight">\(\lambda = |\boldsymbol{g}|\)</span> of the current tangent  <span class="math notranslate nohighlight">\(\boldsymbol{g} = \partial \boldsymbol{x}

@@ -1,0 +1,578 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compressible hyperelasticity &mdash; Marmot  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=6bdb3f50" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/configmacros"]}, "tex": {"packages": {"[+]": ["configmacros"]}, "macros": {"sig": "\\boldsymbol{\\sigma}", "sigRate": "\\dot{\\sig}", "eps": "\\boldsymbol{\\varepsilon}", "epsE": "\\eps^{\\mathrm{el}}", "epsERate": "\\dot{\\eps}^{\\mathrm{el}}", "epsVE": "\\eps^{\\mathrm{ve}}", "epsVERate": "\\dot{\\eps}^{\\mathrm{ve}}", "epsF": "\\eps^{\\mathrm{f}}", "epsFRate": "\\dot{\\eps}^{\\mathrm{f}}", "epsDC": "\\eps^{\\mathrm{dc}}", "epsDCRate": "\\dot{\\eps}^{\\mathrm{dc}}", "epsSHR": "\\eps^{\\mathrm{shr}}", "epsRate": "\\dot{\\eps}", "Cel": "\\mathbb{C}", "CelInv": "\\mathbb{C}^{-1}", "DelNu": "\\mathbb{D}_\\nu", "PhiRate": "\\dot{\\Phi}", "JRate": "\\dot{J}", "kl": "\\kappa", "knl": "\\bar{\\kl}", "Nk": "\\mathbf{N}^{\\mathrm{\\knl}}", "fuint": "f^{\\mathrm{u}}_\\mathrm{int,e}", "fext": "f_\\mathrm{ext,e}", "fextb": "f_\\mathrm{ext,e}^\\mathrm{b}", "fextp": "f_\\mathrm{ext,e}^\\mathrm{p}", "fk": "f^{\\mathrm{\\knl}}_\\mathrm{e}", "qu": "q^{\\mathrm{u}}", "qk": "q^{\\mathrm{\\knl}}", "ru": "r^{\\mathrm{u}}", "rk": "r^{\\mathrm{\\knl}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Compressible Neo Hooke model (Automatic Differentiation)" href="adcompressibleneohooke.html" />
+    <link rel="prev" title="B4 model" href="b4.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Marmot
+              <img src="../../_static/marmot_transparent.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interfaces.html">Interfaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python_bindings.html">Python Bindings</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../features.html">Features</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="voigtnotation.html">Voigt Notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="automaticdifferentiation.html">Automatic Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solvers.html">Solvers</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="materials.html">Material models</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="at2phasefield.html">AT2 Phase Field Fracture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="b4.html">B4 model</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Compressible hyperelasticity</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#theory">Theory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#material-properties">Material properties</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#implementation">Implementation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="adcompressibleneohooke.html">Compressible Neo Hooke model (Automatic Differentiation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compressiblefinitestrainlinearviscoelasticity.html">Compressible Finite-Strain Linear Viscoelasticity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="finitestrainisotropicbiotviscoelasticity.html">Finite-Strain Isotropic Biot Viscoelasticity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="finitestrainj2plasticity.html">Finite-strain J2 plasticity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="finitestrainorthotropicbiotviscoelasticity.html">Finite-Strain Orthotropic Biot Viscoelasticity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linearelastic.html">Linear Elastic model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="adlinearelastic.html">Linear Elastic model (Automatic Differentiation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linearviscoelasticpowerlaw.html">Linear Viscoelastic Power Law model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linearviscoelasticorthotropicpowerlaw.html">Linear Viscoelastic Orthotropic Power Law model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linearviscoelasticwiechert.html">Linear Viscoelastic Wiechert model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interfacematerialhypoelastic.html">Interface material (hypoelastic bulk material)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="microplanem7.html">Microplane model M7</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gm7.html">Gradient-enhanced microplane model M7 (GM7)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vonmises.html">Von Mises model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="advonmises.html">Von Mises model (Automatic Differentiation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rankinesofteningplasticity.html">Rankine softening plasticity model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rankinedamageplasticity.html">Rankine damage-plasticity model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rankinegradientdamageplasticity.html">Gradient-enhanced Rankine damage-plasticity model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rankinegradientsofteningplasticity.html">Gradient-enhanced Rankine softening plasticity model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hugheswinget.html">Hughes-Winget wrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gradientenhancedhugheswinget.html">Gradient-enhanced Hughes-Winget wrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gradientenhancedcorotational.html">Gradient-enhanced corotational wrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gradientenhancedcompressibleneohookedamage.html">Gradient-enhanced compressible Neo-Hooke damage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gradientenhancedfinitestraindruckerprager.html">Gradient-enhanced finite-strain Drucker-Prager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bondsliplaws.html">Bond-Slip Laws</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="elements.html">Finite elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meshfree.html">Meshfree methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Code documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../publications.html">Publications</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Marmot</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../features.html">Features</a></li>
+          <li class="breadcrumb-item"><a href="materials.html">Material models</a></li>
+      <li class="breadcrumb-item active">Compressible hyperelasticity</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/features/compressiblehyperelasticity.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="compressible-hyperelasticity">
+<span id="compressiblehyperelasticity"></span><h1>Compressible hyperelasticity<a class="headerlink" href="#compressible-hyperelasticity" title="Link to this heading"></a></h1>
+<section id="theory">
+<h2>Theory<a class="headerlink" href="#theory" title="Link to this heading"></a></h2>
+<p>Hyperelastic materials are a class of constitutive models used to describe the elastic behavior of solids.
+They postulate a strain-energy density function <span class="math notranslate nohighlight">\(\Psi\)</span> from which stresses are obtained by differentiation with
+respect to appropriate strain measures.
+In finite strains we take <span class="math notranslate nohighlight">\(\Psi=\Psi(\boldsymbol C)\)</span>, where the deformation
+gradient is <span class="math notranslate nohighlight">\(\boldsymbol F\)</span>, the right Cauchy–Green tensor is <span class="math notranslate nohighlight">\(\boldsymbol C=\boldsymbol F^{\mathsf T}\boldsymbol F\)</span>, and the Jacobian is
+<span class="math notranslate nohighlight">\(J=\det\boldsymbol F\)</span>.</p>
+<p>The model uses a decoupled potential, the sum of an isochoric and a volumetric part,</p>
+<div class="math notranslate nohighlight">
+\[\Psi(\boldsymbol C) = \Psi_{\rm iso}(\bar I_1, \bar I_2) + U(J),
+\qquad \bar I_1 = I_1\,J^{-2/3}, \quad \bar I_2 = I_2\,J^{-4/3},\]</div>
+<p>where <span class="math notranslate nohighlight">\(I_1\)</span> and <span class="math notranslate nohighlight">\(I_2\)</span> are the first and second invariant of <span class="math notranslate nohighlight">\(\boldsymbol C\)</span>. Both parts are selected
+by the first two material properties from the shared energy density functions
+(<code class="docutils literal notranslate"><span class="pre">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions</span></code>).</p>
+<p>The second Piola-Kirchhoff stress tensor follows from the potential as</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol S = 2\,\frac{\partial \Psi}{\partial \boldsymbol C}.\]</div>
+<p>The Kirchhoff and Cauchy stress tensors are obtained by push-forward operations:</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol{\tau} = \boldsymbol F\,\boldsymbol S\,\boldsymbol F^{\mathsf T},
+\qquad
+\boldsymbol{\sigma} = J^{-1}\,\boldsymbol{\tau}.\]</div>
+<p>The consistent tangent with respect to the deformation gradient is computed via the chain rule as</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial\boldsymbol{\tau}}{\partial\boldsymbol{F}}
+=
+2\,\frac{\partial\boldsymbol{\tau}}{\partial\boldsymbol{S}} : \frac{\partial^{2}\Psi}{\partial\boldsymbol{C}\,\partial\boldsymbol{C}} : \frac{\partial\boldsymbol{C}}{\partial\boldsymbol{F}}
++
+\frac{\partial}{\partial\boldsymbol{F}}\left(\boldsymbol{F}\,\boldsymbol{S}\,\boldsymbol{F}^{\mathsf{T}}\right).\]</div>
+<p>The first and second derivative of the potential are evaluated in closed form: both parts are scalar functions of the
+invariants <span class="math notranslate nohighlight">\((\bar I_1, \bar I_2, J)\)</span>, whose scalar derivatives are added before the chain rule to
+<span class="math notranslate nohighlight">\(\boldsymbol C\)</span> is applied once (the single-pass <code class="docutils literal notranslate"><span class="pre">DecoupledPotential</span></code>).</p>
+<p>For infinitesimal strains, the model reduces to linear isotropic elasticity.</p>
+</section>
+<section id="material-properties">
+<h2>Material properties<a class="headerlink" href="#material-properties" title="Link to this heading"></a></h2>
+<p>The material properties are provided as a flat vector: the two base selectors, the parameters of the isochoric part,
+the parameters of the volumetric part and, optionally, the density.</p>
+<table class="docutils align-left">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Index</strong></p></th>
+<th class="head"><p><strong>Property</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>isochoricBase</p></td>
+<td><p>Selector of the isochoric part, see below</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>volumetricBase</p></td>
+<td><p>Selector of the volumetric part, see below</p></td>
+</tr>
+<tr class="row-even"><td><p>2 …</p></td>
+<td><p>isochoric parameters</p></td>
+<td><p>Parameters of the selected isochoric part</p></td>
+</tr>
+<tr class="row-odd"><td><p>…</p></td>
+<td><p>volumetric parameters</p></td>
+<td><p>Parameters of the selected volumetric part</p></td>
+</tr>
+<tr class="row-even"><td><p>last</p></td>
+<td><p><span class="math notranslate nohighlight">\(\rho\)</span></p></td>
+<td><p>Density (optional)</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Isochoric part</p>
+<table class="docutils align-left">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Base</strong></p></th>
+<th class="head"><p><strong>selector value</strong></p></th>
+<th class="head"><p><strong>Parameters (in order)</strong></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\Psi_{\rm iso}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NeoHooke</p></td>
+<td><p>0</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mu\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{\mu}{2}(\bar I_1 - 3)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Yeoh</p></td>
+<td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(C_{10}\)</span>, <span class="math notranslate nohighlight">\(C_{20}\)</span>, <span class="math notranslate nohighlight">\(C_{30}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\sum_{i=1}^{3} C_{i0}(\bar I_1 - 3)^i\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>MooneyRivlin</p></td>
+<td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(C_{10}\)</span>, <span class="math notranslate nohighlight">\(C_{01}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(C_{10}(\bar I_1 - 3) + C_{01}(\bar I_2 - 3)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>ArrudaBoyce8Chain</p></td>
+<td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mu\)</span>, <span class="math notranslate nohighlight">\(\lambda_L\)</span> (locking stretch, <span class="math notranslate nohighlight">\(&gt; 1\)</span>)</p></td>
+<td><p>closed-form 8-chain potential, see <code class="docutils literal notranslate"><span class="pre">Isochoric::ArrudaBoyce8ChainPotential</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Volumetric part</p>
+<p>The selector values are the numbers <span class="math notranslate nohighlight">\(U_1\)</span> to <span class="math notranslate nohighlight">\(U_8\)</span> of the volumetric strain energy functions in
+Doll &amp; Schweizerhof (2000), <a class="reference external" href="https://doi.org/10.1115/1.321146">https://doi.org/10.1115/1.321146</a>. <span class="math notranslate nohighlight">\(\kappa\)</span> is the bulk modulus.</p>
+<table class="docutils align-left">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Base</strong></p></th>
+<th class="head"><p><strong>selector value</strong></p></th>
+<th class="head"><p><strong>Parameters (in order)</strong></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(U(J)\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SussmanBathe</p></td>
+<td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(\kappa\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{\kappa}{2}(J-1)^2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Penalty</p></td>
+<td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(\kappa\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{\kappa}{2}(\ln J)^2\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>SimoTaylor</p></td>
+<td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(\kappa\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{\kappa}{4}\left[(J-1)^2 + (\ln J)^2\right]\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Ogden</p></td>
+<td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(\kappa\)</span>, <span class="math notranslate nohighlight">\(\theta\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{\kappa}{\theta^2}\left(\theta\ln J + J^{-\theta} - 1\right)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>LiuHofstetterMang</p></td>
+<td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(\kappa\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\kappa\left(J\ln J - J + 1\right)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>DollSchweizerhof</p></td>
+<td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(\kappa\)</span>, <span class="math notranslate nohighlight">\(\alpha &gt; 0\)</span>, <span class="math notranslate nohighlight">\(\beta &gt; 1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{\kappa}{\alpha+\beta}\left[\frac{J^{\alpha+1}}{\alpha+1} + \frac{J^{-(\beta-1)}}{\beta-1}\right] - \frac{\kappa}{(\alpha+1)(\beta-1)}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>DollSchweizerhofExponential</p></td>
+<td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(\kappa\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{\kappa}{2}\left(e^{J-1} - \ln J - 1\right)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>DollSchweizerhofLogarithmic</p></td>
+<td><p>8</p></td>
+<td><p><span class="math notranslate nohighlight">\(\kappa\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{\kappa}{2}(J-1)\ln J\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Compressible Neo-Hooke model of Pence &amp; Gou</p>
+<p>The compressible Neo-Hooke model with the Pence–Gou potential (variant B),</p>
+<div class="math notranslate nohighlight">
+\[\Psi(\boldsymbol C) = \frac{G}{2}\,\big(I_1\,J^{-2/3}-3\big) + \frac{K}{8}\,\big(J - J^{-1}\big)^2,\]</div>
+<p>with the shear modulus <span class="math notranslate nohighlight">\(G\)</span> and the bulk modulus <span class="math notranslate nohighlight">\(K\)</span>, is the pair NeoHooke and DollSchweizerhof with
+<span class="math notranslate nohighlight">\(\alpha = 1\)</span> and <span class="math notranslate nohighlight">\(\beta = 3\)</span>, i.e. the material properties <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">6,</span> <span class="pre">G,</span> <span class="pre">K,</span> <span class="pre">1,</span> <span class="pre">3]</span></code>. This is the former
+material <code class="docutils literal notranslate"><span class="pre">COMPRESSIBLENEOHOOKE</span></code> with the properties <code class="docutils literal notranslate"><span class="pre">[K,</span> <span class="pre">G]</span></code>.</p>
+</section>
+<section id="implementation">
+<h2>Implementation<a class="headerlink" href="#implementation" title="Link to this heading"></a></h2>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticityE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticityE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticityE"></span><span id="Marmot::Materials::CompressibleHyperelasticity"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CompressibleHyperelasticity</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot9MaterialsE" title="Marmot::Materials"><span class="n"><span class="pre">Materials</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot9Materials20MaterialFiniteStrainE" title="Marmot::Materials::MaterialFiniteStrain"><span class="n"><span class="pre">MaterialFiniteStrain</span></span></a><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticityE" title="Link to this definition"></a><br /></dt>
+<dd><p>Inheritance diagram for Marmot::Materials::CompressibleHyperelasticity:</p>
+<figure class="align-default">
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-6d41ca1cab4ca328a946318654fade15c052ebcb.png" alt="digraph {
+    graph [bgcolor=&quot;#00000000&quot;]
+    node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
+    edge [color=&quot;#1414CE&quot;]
+    &quot;1&quot; [label=&quot;Marmot::Materials::CompressibleHyperelasticity&quot; tooltip=&quot;Marmot::Materials::CompressibleHyperelasticity&quot; fillcolor=&quot;#BFBFBF&quot;]
+    &quot;2&quot; [label=&quot;Marmot::Materials::MaterialFiniteStrain&quot; tooltip=&quot;Marmot::Materials::MaterialFiniteStrain&quot;]
+    &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
+}" class="graphviz" /></div>
+</div>
+</figure>
+<p>Collaboration diagram for Marmot::Materials::CompressibleHyperelasticity:</p>
+<figure class="align-default">
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-d8fc2916be2105f95b5098fa77fb71a703c2dffa.png" alt="digraph {
+    graph [bgcolor=&quot;#00000000&quot;]
+    node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
+    edge [color=&quot;#1414CE&quot;]
+    &quot;1&quot; [label=&quot;Marmot::Materials::CompressibleHyperelasticity&quot; tooltip=&quot;Marmot::Materials::CompressibleHyperelasticity&quot; fillcolor=&quot;#BFBFBF&quot;]
+    &quot;2&quot; [label=&quot;Marmot::Materials::MaterialFiniteStrain&quot; tooltip=&quot;Marmot::Materials::MaterialFiniteStrain&quot;]
+    &quot;3&quot; [label=&quot;Marmot::Utilities::StateLayoutDynamic&quot; tooltip=&quot;Marmot::Utilities::StateLayoutDynamic&quot;]
+    &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
+    &quot;2&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;usage&quot;]
+}" class="graphviz" /></div>
+</div>
+</figure>
+<p>Compressible hyperelastic material model with a decoupled potential <span class="math notranslate nohighlight">\(\Psi(\boldsymbol C) = \Psi_{\rm iso}(\bar I_1, \bar I_2) + U(J)\)</span>, whose isochoric and volumetric parts are selected by the first two material properties. </p>
+<p>
+The compressible Neo-Hooke model of Pence &amp; Gou (variant B) with bulk modulus <span class="math notranslate nohighlight">\(K\)</span> and shear modulus <span class="math notranslate nohighlight">\(G\)</span> is the pair <code class="docutils literal notranslate"><span class="pre">NeoHooke</span></code> and <code class="docutils literal notranslate"><span class="pre">DollSchweizerhof</span></code> with the properties <span class="math notranslate nohighlight">\([0, 6, G, K, 1, 3]\)</span>.<dl class="simple">
+<dt><strong>Material properties</strong></dt><dd><p><ul class="simple">
+<li><p><strong>isochoricBase</strong> - isochoric part, see <a class="reference internal" href="#classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1ad37ebe28c1c10e63bb952f60833a2945"><span class="std std-ref">IsochoricBase</span></a></p></li>
+<li><p><strong>volumetricBase</strong> - volumetric part, see <a class="reference internal" href="#classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1a3469fc3c632b5b7fc8d7f8c574a6ec3b"><span class="std std-ref">VolumetricBase</span></a></p></li>
+<li><p>parameters of the isochoric part, in the order of its type in Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric: <span class="math notranslate nohighlight">\(\mu\)</span> for <code class="docutils literal notranslate"><span class="pre">NeoHooke</span></code>; <span class="math notranslate nohighlight">\(C_{10}, C_{20}, C_{30}\)</span> for <code class="docutils literal notranslate"><span class="pre">Yeoh</span></code>; <span class="math notranslate nohighlight">\(C_{10}, C_{01}\)</span> for <code class="docutils literal notranslate"><span class="pre">MooneyRivlin</span></code>; <span class="math notranslate nohighlight">\(\mu, \lambda_L\)</span> for <code class="docutils literal notranslate"><span class="pre">ArrudaBoyce8Chain</span></code></p></li>
+<li><p>parameters of the volumetric part, in the order of its type in Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric: <span class="math notranslate nohighlight">\(\kappa, \theta\)</span> for <code class="docutils literal notranslate"><span class="pre">Ogden</span></code>; <span class="math notranslate nohighlight">\(\kappa, \alpha, \beta\)</span> for <code class="docutils literal notranslate"><span class="pre">DollSchweizerhof</span></code>; <span class="math notranslate nohighlight">\(\kappa\)</span> for all others</p></li>
+<li><p><strong>rho</strong> - density (optional, only read by <a class="reference internal" href="#classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1aa4a8563aee53b2e86ec9bfd0a6f1237f"><span class="std std-ref">getDensity()</span></a>)</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</p>
+<p><dl class="simple">
+<dt><strong>State variables</strong></dt><dd><p><ul class="simple">
+<li><p>No state variables required. </p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBaseE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBaseE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBaseE"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1ad37ebe28c1c10e63bb952f60833a2945"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">IsochoricBase</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBaseE" title="Link to this definition"></a><br /></dt>
+<dd><p>Isochoric part of the potential, selected by the first material property. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBase8NeoHookeE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBase8NeoHookeE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBase8NeoHookeE"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1ad37ebe28c1c10e63bb952f60833a2945a6b46ca08bb7fd268608ff8b3aa58b94f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">NeoHooke</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBase8NeoHookeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBase4YeohE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBase4YeohE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBase4YeohE"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1ad37ebe28c1c10e63bb952f60833a2945a49c127309e85d20b09bb602f026764f4"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Yeoh</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBase4YeohE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBase12MooneyRivlinE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBase12MooneyRivlinE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBase12MooneyRivlinE"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1ad37ebe28c1c10e63bb952f60833a2945ac032637b1c4079fb933e32a475f34119"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MooneyRivlin</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBase12MooneyRivlinE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBase17ArrudaBoyce8ChainE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBase17ArrudaBoyce8ChainE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBase17ArrudaBoyce8ChainE"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1ad37ebe28c1c10e63bb952f60833a2945a49d3affdcabb8f44b81da8fe242385a4"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ArrudaBoyce8Chain</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity13IsochoricBase17ArrudaBoyce8ChainE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBaseE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBaseE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBaseE"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1a3469fc3c632b5b7fc8d7f8c574a6ec3b"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VolumetricBase</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBaseE" title="Link to this definition"></a><br /></dt>
+<dd><p>Volumetric part of the potential, selected by the second material property; numbered as <span class="math notranslate nohighlight">\(U_1\)</span> to <span class="math notranslate nohighlight">\(U_8\)</span> in Doll &amp; Schweizerhof (2000), <a class="reference external" href="https://doi.org/10.1115/1.321146">https://doi.org/10.1115/1.321146</a>. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase12SussmanBatheE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase12SussmanBatheE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase12SussmanBatheE"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1a3469fc3c632b5b7fc8d7f8c574a6ec3ba1be6019ad42ae7347168edc942943fe1"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SussmanBathe</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase12SussmanBatheE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase7PenaltyE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase7PenaltyE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase7PenaltyE"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1a3469fc3c632b5b7fc8d7f8c574a6ec3ba42fd6b99eb8196783a6fd5c17544a14d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Penalty</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase7PenaltyE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase10SimoTaylorE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase10SimoTaylorE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase10SimoTaylorE"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1a3469fc3c632b5b7fc8d7f8c574a6ec3ba51285762c1cdd6d4c50a82aa9d58f88a"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SimoTaylor</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase10SimoTaylorE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase5OgdenE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase5OgdenE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase5OgdenE"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1a3469fc3c632b5b7fc8d7f8c574a6ec3bad8e11a8cb18a3c57a04aacfb3e920c42"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Ogden</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase5OgdenE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase17LiuHofstetterMangE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase17LiuHofstetterMangE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase17LiuHofstetterMangE"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1a3469fc3c632b5b7fc8d7f8c574a6ec3ba7a4968aa25b0256c8ab9908aa8693622"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LiuHofstetterMang</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase17LiuHofstetterMangE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase16DollSchweizerhofE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase16DollSchweizerhofE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase16DollSchweizerhofE"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1a3469fc3c632b5b7fc8d7f8c574a6ec3bade57818cfe629b6615c40bc70352e73e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DollSchweizerhof</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase16DollSchweizerhofE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase27DollSchweizerhofExponentialE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase27DollSchweizerhofExponentialE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase27DollSchweizerhofExponentialE"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1a3469fc3c632b5b7fc8d7f8c574a6ec3bafba1a167fc7062aa3206187c3e3ecf40"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DollSchweizerhofExponential</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase27DollSchweizerhofExponentialE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase27DollSchweizerhofLogarithmicE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase27DollSchweizerhofLogarithmicE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase27DollSchweizerhofLogarithmicE"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1a3469fc3c632b5b7fc8d7f8c574a6ec3bac2c289ed60e04799031669227aa64776"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DollSchweizerhofLogarithmic</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricBase27DollSchweizerhofLogarithmicE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity27CompressibleHyperelasticityEPKdii">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity27CompressibleHyperelasticityEPKdii"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity27CompressibleHyperelasticityEPKdii"></span><span id="Marmot::Materials::CompressibleHyperelasticity::CompressibleHyperelasticity__doubleCP.i.i"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1aa95f4cf95c1f8654ed3b7fd112d701e6"></span><span class="sig-name descname"><span class="n"><span class="pre">CompressibleHyperelasticity</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">materialProperties</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nMaterialProperties</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">materialLabel</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity27CompressibleHyperelasticityEPKdii" title="Link to this definition"></a><br /></dt>
+<dd><p>Construct a <a class="reference internal" href="#classMarmot_1_1Materials_1_1CompressibleHyperelasticity"><span class="std std-ref">CompressibleHyperelasticity</span></a> material. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>materialProperties</strong> – Isochoric base, volumetric base, the parameters of the isochoric part, the parameters of the volumetric part and, optionally, the density. </p></li>
+<li><p><strong>nMaterialProperties</strong> – Length of <code class="docutils literal notranslate"><span class="pre">materialProperties</span></code>. </p></li>
+<li><p><strong>materialLabel</strong> – Material label. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n">std</span></a><span class="p">::</span><span class="n">invalid_argument</span></span></span> – for an unknown base, too few material properties or an Arruda-Boyce locking stretch <span class="math notranslate nohighlight">\(\lambda_L \le 1\)</span>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot9Materials27CompressibleHyperelasticity13computeStressER20ConstitutiveResponseIXL3EEER17AlgorithmicModuliIXL3EEERK11DeformationIXL3EEERK13TimeIncrement">
+<span id="_CPPv3NK6Marmot9Materials27CompressibleHyperelasticity13computeStressER20ConstitutiveResponseIXL3EEER17AlgorithmicModuliIXL3EEERK11DeformationIXL3EEERK13TimeIncrement"></span><span id="_CPPv2NK6Marmot9Materials27CompressibleHyperelasticity13computeStressER20ConstitutiveResponseIX3EER17AlgorithmicModuliIX3EERK11DeformationIX3EERK13TimeIncrement"></span><span id="Marmot::Materials::CompressibleHyperelasticity::computeStress__ConstitutiveResponse:3:R.AlgorithmicModuli:3:R.Deformation:3:CR.TimeIncrementCRC"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1adaa84ec58d42465061204013e86a4af2"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">computeStress</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">ConstitutiveResponse</span></span><span class="p"><span class="pre">&lt;</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&amp;</span></span>, <span class="n"><span class="pre">AlgorithmicModuli</span></span><span class="p"><span class="pre">&lt;</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&amp;</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">Deformation</span></span><span class="p"><span class="pre">&lt;</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&amp;</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">TimeIncrement</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK6Marmot9Materials27CompressibleHyperelasticity13computeStressER20ConstitutiveResponseIXL3EEER17AlgorithmicModuliIXL3EEERK11DeformationIXL3EEERK13TimeIncrement" title="Link to this definition"></a><br /></dt>
+<dd><p>Compute the Kirchhoff stress and the algorithmic tangent for the current step. </p>
+<p>
+Template parameter <code class="docutils literal notranslate"><span class="pre">&lt;3&gt;</span></code> indicates 3D. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>response</strong> – <strong>[inout]</strong> <ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">tau</span></code> - Kirchhoff stress tensor <span class="math notranslate nohighlight">\(\boldsymbol{\tau}\)</span>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">elasticEnergyDensity</span></code> - elastic energy density <span class="math notranslate nohighlight">\(\psi\)</span>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rho</span></code> - density (unused here). </p></li>
+</ul>
+</p></li>
+<li><p><strong>tangents</strong> – <strong>[inout]</strong> <ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">dTau_dF</span></code> - algorithmic tangent <span class="math notranslate nohighlight">\(\partial\boldsymbol{\tau}/\partial\boldsymbol{F}\)</span>. </p></li>
+</ul>
+</p></li>
+<li><p><strong>deformation</strong> – <strong>[in]</strong> <ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">F</span></code> - deformation gradient <span class="math notranslate nohighlight">\(\boldsymbol{F}\)</span>. </p></li>
+</ul>
+</p></li>
+<li><p><strong>timeIncrement</strong> – <strong>[in]</strong> <ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">t</span></code> - old (pseudo-)time.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dT</span></code> - (pseudo-)time increment.</p></li>
+</ul>
+</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot9Materials27CompressibleHyperelasticity10getDensityEPKd">
+<span id="_CPPv3NK6Marmot9Materials27CompressibleHyperelasticity10getDensityEPKd"></span><span id="_CPPv2NK6Marmot9Materials27CompressibleHyperelasticity10getDensityEPKd"></span><span id="Marmot::Materials::CompressibleHyperelasticity::getDensity__doubleCPC"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1aa4a8563aee53b2e86ec9bfd0a6f1237f"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getDensity</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">stateVars</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK6Marmot9Materials27CompressibleHyperelasticity10getDensityEPKd" title="Link to this definition"></a><br /></dt>
+<dd><p>Get material density. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>stateVars</strong> – State variables (unused). </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Density value, the material property following the parameters of the volumetric part. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity20MaterialFiniteStrainEPKdii">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity20MaterialFiniteStrainEPKdii"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity20MaterialFiniteStrainEPKdii"></span><span id="Marmot::Materials::CompressibleHyperelasticity::MaterialFiniteStrain__doubleCP.i.i"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1a498833e4f8ad9e29a09f34f1a2a53491"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MaterialFiniteStrain</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">matProperties_</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nMaterialProperties_</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">materialNumber_</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity20MaterialFiniteStrainEPKdii" title="Link to this definition"></a><br /></dt>
+<dd><p>Construct a MaterialFiniteStrain. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>matProperties_</strong> – <strong>[in]</strong> Pointer to the array of material property values. </p></li>
+<li><p><strong>nMaterialProperties_</strong> – <strong>[in]</strong> Number of material property values. </p></li>
+<li><p><strong>materialNumber_</strong> – <strong>[in]</strong> Unique identifier for this material instance. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-protected-types">Protected Types</p>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity13IsochoricPartE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity13IsochoricPartE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity13IsochoricPartE"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1ac1e22627539f2ed6c95928352b765297"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">IsochoricPart</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">variant</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanicsE" title="Marmot::ContinuumMechanics"><span class="n"><span class="pre">ContinuumMechanics</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10ElasticityE" title="Marmot::ContinuumMechanics::Elasticity"><span class="n"><span class="pre">Elasticity</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctionsE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions"><span class="n"><span class="pre">EnergyDensityFunctions</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions9IsochoricE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric"><span class="n"><span class="pre">Isochoric</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions9Isochoric8NeoHookeE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::NeoHooke"><span class="n"><span class="pre">NeoHooke</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanicsE" title="Marmot::ContinuumMechanics"><span class="n"><span class="pre">ContinuumMechanics</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10ElasticityE" title="Marmot::ContinuumMechanics::Elasticity"><span class="n"><span class="pre">Elasticity</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctionsE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions"><span class="n"><span class="pre">EnergyDensityFunctions</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions9IsochoricE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric"><span class="n"><span class="pre">Isochoric</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions9Isochoric4YeohE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh"><span class="n"><span class="pre">Yeoh</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanicsE" title="Marmot::ContinuumMechanics"><span class="n"><span class="pre">ContinuumMechanics</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10ElasticityE" title="Marmot::ContinuumMechanics::Elasticity"><span class="n"><span class="pre">Elasticity</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctionsE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions"><span class="n"><span class="pre">EnergyDensityFunctions</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions9IsochoricE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric"><span class="n"><span class="pre">Isochoric</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions9Isochoric12MooneyRivlinE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::MooneyRivlin"><span class="n"><span class="pre">MooneyRivlin</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanicsE" title="Marmot::ContinuumMechanics"><span class="n"><span class="pre">ContinuumMechanics</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10ElasticityE" title="Marmot::ContinuumMechanics::Elasticity"><span class="n"><span class="pre">Elasticity</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctionsE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions"><span class="n"><span class="pre">EnergyDensityFunctions</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions9IsochoricE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric"><span class="n"><span class="pre">Isochoric</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions9Isochoric17ArrudaBoyce8ChainE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::ArrudaBoyce8Chain"><span class="n"><span class="pre">ArrudaBoyce8Chain</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity13IsochoricPartE" title="Link to this definition"></a><br /></dt>
+<dd><p>Scalar function of the isochoric part. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricPartE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity14VolumetricPartE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity14VolumetricPartE"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1a03eece1dd6e0e4e5f5b67c7b8a401665"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VolumetricPart</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">variant</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanicsE" title="Marmot::ContinuumMechanics"><span class="n"><span class="pre">ContinuumMechanics</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10ElasticityE" title="Marmot::ContinuumMechanics::Elasticity"><span class="n"><span class="pre">Elasticity</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctionsE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions"><span class="n"><span class="pre">EnergyDensityFunctions</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions10VolumetricE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric"><span class="n"><span class="pre">Volumetric</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions10Volumetric12SussmanBatheE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::SussmanBathe"><span class="n"><span class="pre">SussmanBathe</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanicsE" title="Marmot::ContinuumMechanics"><span class="n"><span class="pre">ContinuumMechanics</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10ElasticityE" title="Marmot::ContinuumMechanics::Elasticity"><span class="n"><span class="pre">Elasticity</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctionsE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions"><span class="n"><span class="pre">EnergyDensityFunctions</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions10VolumetricE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric"><span class="n"><span class="pre">Volumetric</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions10Volumetric7PenaltyE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::Penalty"><span class="n"><span class="pre">Penalty</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanicsE" title="Marmot::ContinuumMechanics"><span class="n"><span class="pre">ContinuumMechanics</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10ElasticityE" title="Marmot::ContinuumMechanics::Elasticity"><span class="n"><span class="pre">Elasticity</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctionsE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions"><span class="n"><span class="pre">EnergyDensityFunctions</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions10VolumetricE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric"><span class="n"><span class="pre">Volumetric</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions10Volumetric10SimoTaylorE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::SimoTaylor"><span class="n"><span class="pre">SimoTaylor</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanicsE" title="Marmot::ContinuumMechanics"><span class="n"><span class="pre">ContinuumMechanics</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10ElasticityE" title="Marmot::ContinuumMechanics::Elasticity"><span class="n"><span class="pre">Elasticity</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctionsE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions"><span class="n"><span class="pre">EnergyDensityFunctions</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions10VolumetricE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric"><span class="n"><span class="pre">Volumetric</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions10Volumetric5OgdenE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::Ogden"><span class="n"><span class="pre">Ogden</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanicsE" title="Marmot::ContinuumMechanics"><span class="n"><span class="pre">ContinuumMechanics</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10ElasticityE" title="Marmot::ContinuumMechanics::Elasticity"><span class="n"><span class="pre">Elasticity</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctionsE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions"><span class="n"><span class="pre">EnergyDensityFunctions</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions10VolumetricE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric"><span class="n"><span class="pre">Volumetric</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions10Volumetric17LiuHofstetterMangE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::LiuHofstetterMang"><span class="n"><span class="pre">LiuHofstetterMang</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanicsE" title="Marmot::ContinuumMechanics"><span class="n"><span class="pre">ContinuumMechanics</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10ElasticityE" title="Marmot::ContinuumMechanics::Elasticity"><span class="n"><span class="pre">Elasticity</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctionsE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions"><span class="n"><span class="pre">EnergyDensityFunctions</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions10VolumetricE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric"><span class="n"><span class="pre">Volumetric</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions10Volumetric16DollSchweizerhofE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::DollSchweizerhof"><span class="n"><span class="pre">DollSchweizerhof</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanicsE" title="Marmot::ContinuumMechanics"><span class="n"><span class="pre">ContinuumMechanics</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10ElasticityE" title="Marmot::ContinuumMechanics::Elasticity"><span class="n"><span class="pre">Elasticity</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctionsE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions"><span class="n"><span class="pre">EnergyDensityFunctions</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions10VolumetricE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric"><span class="n"><span class="pre">Volumetric</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions10Volumetric27DollSchweizerhofExponentialE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::DollSchweizerhofExponential"><span class="n"><span class="pre">DollSchweizerhofExponential</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanicsE" title="Marmot::ContinuumMechanics"><span class="n"><span class="pre">ContinuumMechanics</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10ElasticityE" title="Marmot::ContinuumMechanics::Elasticity"><span class="n"><span class="pre">Elasticity</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctionsE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions"><span class="n"><span class="pre">EnergyDensityFunctions</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions10VolumetricE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric"><span class="n"><span class="pre">Volumetric</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot18ContinuumMechanics10Elasticity22EnergyDensityFunctions10Volumetric27DollSchweizerhofLogarithmicE" title="Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::DollSchweizerhofLogarithmic"><span class="n"><span class="pre">DollSchweizerhofLogarithmic</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricPartE" title="Link to this definition"></a><br /></dt>
+<dd><p>Scalar function of the volumetric part. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-protected-attributes">Protected Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity13isochoricPartE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity13isochoricPartE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity13isochoricPartE"></span><span id="Marmot::Materials::CompressibleHyperelasticity::isochoricPart__IsochoricPart"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1af8967c5cf7556e16e51c5f1ccce4117b"></span><a class="reference internal" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity13IsochoricPartE" title="Marmot::Materials::CompressibleHyperelasticity::IsochoricPart"><span class="n"><span class="pre">IsochoricPart</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isochoricPart</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity13isochoricPartE" title="Link to this definition"></a><br /></dt>
+<dd><p>Isochoric part with its parameters. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14volumetricPartE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity14volumetricPartE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity14volumetricPartE"></span><span id="Marmot::Materials::CompressibleHyperelasticity::volumetricPart__VolumetricPart"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1aa625bf51c67aa4669537f2c574334387"></span><a class="reference internal" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14VolumetricPartE" title="Marmot::Materials::CompressibleHyperelasticity::VolumetricPart"><span class="n"><span class="pre">VolumetricPart</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">volumetricPart</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity14volumetricPartE" title="Link to this definition"></a><br /></dt>
+<dd><p>Volumetric part with its parameters. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials27CompressibleHyperelasticity12indexDensityE">
+<span id="_CPPv3N6Marmot9Materials27CompressibleHyperelasticity12indexDensityE"></span><span id="_CPPv2N6Marmot9Materials27CompressibleHyperelasticity12indexDensityE"></span><span id="Marmot::Materials::CompressibleHyperelasticity::indexDensity__i"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleHyperelasticity_1a05ba5b3fb04bd9adf413ed3722cc8f55"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">indexDensity</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials27CompressibleHyperelasticity12indexDensityE" title="Link to this definition"></a><br /></dt>
+<dd><p>Index of the density in the material properties. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="b4.html" class="btn btn-neutral float-left" title="B4 model" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="adcompressibleneohooke.html" class="btn btn-neutral float-right" title="Compressible Neo Hooke model (Automatic Differentiation)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, University of Innsbruck, BOKU Vienna and other authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

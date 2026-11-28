@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_yeoh" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh</compoundname>
+    <includes refid="_marmot_energy_density_functions_8h" local="no">MarmotEnergyDensityFunctions.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_yeoh_1a3910ef5ed572cddb273d1b4d18caff10" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh::C10</definition>
+        <argsstring></argsstring>
+        <name>C10</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh::C10</qualifiedname>
+        <briefdescription>
+<para>Parameter <formula id="180">$C_{10}$</formula>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="470" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="470" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_yeoh_1ac12aebd2f95a85acc35b8e868684652a" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh::C20</definition>
+        <argsstring></argsstring>
+        <name>C20</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh::C20</qualifiedname>
+        <briefdescription>
+<para>Parameter <formula id="181">$C_{20}$</formula>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="471" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="471" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_yeoh_1a198b50d92b31d711e6a4e241927ea091" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh::C30</definition>
+        <argsstring></argsstring>
+        <name>C30</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh::C30</qualifiedname>
+        <briefdescription>
+<para>Parameter <formula id="182">$C_{30}$</formula>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="472" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="472" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_yeoh_1a726e2df25f1d26939aa1f0b72299e966" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh::usesIbar2</definition>
+        <argsstring></argsstring>
+        <name>usesIbar2</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh::usesIbar2</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>Whether the function depends on the second isochoric invariant. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="475" column="29" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="475" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_yeoh_1a13925e530d1bb1bccd92f3af8bad116b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>Order</declname>
+            <defname>Order</defname>
+          </param>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_scalar_derivatives" kindref="compound">Invariants::RightCauchyGreen::ScalarDerivatives</ref>&lt; T, Order &gt;</type>
+        <definition>Invariants::RightCauchyGreen::ScalarDerivatives&lt; T, Order &gt; Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh::scalarDerivatives</definition>
+        <argsstring>(const std::array&lt; T, 3 &gt; &amp;xBar) const</argsstring>
+        <name>scalarDerivatives</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh::scalarDerivatives</qualifiedname>
+        <param>
+          <type>const std::array&lt; T, 3 &gt; &amp;</type>
+          <declname>xBar</declname>
+        </param>
+        <briefdescription>
+<para>Value and derivatives up to <computeroutput>Order</computeroutput> w.r.t. <formula id="5">$(\bar I_1, \bar I_2, J)$</formula>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>xBar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kindref="compound">Isochoric</ref> invariants <formula id="5">$(\bar I_1, \bar I_2, J)$</formula>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Value and scalar derivatives. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="481" column="55" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="481" bodyend="485"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Scalar function of the isochoric <ref refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_yeoh" kindref="compound">Yeoh</ref> potential, see <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1aed6415cd9e72d585b604fcc6879af6a1" kindref="member">YeohPotential</ref>; for Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::DecoupledPotential. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="469" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="469" bodyend="486"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_yeoh_1a3910ef5ed572cddb273d1b4d18caff10" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh</scope><name>C10</name></member>
+      <member refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_yeoh_1ac12aebd2f95a85acc35b8e868684652a" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh</scope><name>C20</name></member>
+      <member refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_yeoh_1a198b50d92b31d711e6a4e241927ea091" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh</scope><name>C30</name></member>
+      <member refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_yeoh_1a13925e530d1bb1bccd92f3af8bad116b" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh</scope><name>scalarDerivatives</name></member>
+      <member refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_yeoh_1a726e2df25f1d26939aa1f0b72299e966" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh</scope><name>usesIbar2</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

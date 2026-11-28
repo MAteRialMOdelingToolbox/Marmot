@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_coupled_1_1_standard_neo_hooke" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Coupled::StandardNeoHooke</compoundname>
+    <includes refid="_marmot_energy_density_functions_8h" local="no">MarmotEnergyDensityFunctions.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_coupled_1_1_standard_neo_hooke_1a1d6473856636c721c6b04adb7ab7ad9a" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Coupled::StandardNeoHooke::K</definition>
+        <argsstring></argsstring>
+        <name>K</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Coupled::StandardNeoHooke::K</qualifiedname>
+        <briefdescription>
+<para>Bulk modulus. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="704" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="704" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_coupled_1_1_standard_neo_hooke_1a526cca8c581537df55110e0993755376" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Coupled::StandardNeoHooke::G</definition>
+        <argsstring></argsstring>
+        <name>G</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Coupled::StandardNeoHooke::G</qualifiedname>
+        <briefdescription>
+<para>Shear modulus. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="705" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="705" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_coupled_1_1_standard_neo_hooke_1a1dc5cb361548b4847f4a935107d2a2d1" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Coupled::StandardNeoHooke::usesI2</definition>
+        <argsstring></argsstring>
+        <name>usesI2</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Coupled::StandardNeoHooke::usesI2</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>Whether the function depends on the second invariant. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="708" column="29" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="708" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_coupled_1_1_standard_neo_hooke_1a9ffa87afc3e93356c436bc26caa3c98f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>Order</declname>
+            <defname>Order</defname>
+          </param>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_scalar_derivatives" kindref="compound">Invariants::RightCauchyGreen::ScalarDerivatives</ref>&lt; T, Order &gt;</type>
+        <definition>Invariants::RightCauchyGreen::ScalarDerivatives&lt; T, Order &gt; Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Coupled::StandardNeoHooke::scalarDerivatives</definition>
+        <argsstring>(const std::array&lt; T, 3 &gt; &amp;x) const</argsstring>
+        <name>scalarDerivatives</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Coupled::StandardNeoHooke::scalarDerivatives</qualifiedname>
+        <param>
+          <type>const std::array&lt; T, 3 &gt; &amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Value and derivatives up to <computeroutput>Order</computeroutput> w.r.t. <formula id="4">$(I_1, I_2, J)$</formula>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Principal invariants <formula id="4">$(I_1, I_2, J)$</formula>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Value and scalar derivatives. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="714" column="55" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="714" bodyend="717"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Standard compressible Neo-Hooke potential. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><formula id="189">\[  \Psi = \frac{G}{2} \left(I_1 - 3 - 2 \ln J\right) + \frac{\lambda}{2} \left(\frac{J^2 - 1}{2} - \ln J\right),
+  \qquad \lambda = K - \frac{2}{3} G,
+\]</formula> with <formula id="148">$ I_1 = \text{tr}(\boldsymbol{C}) $</formula> and <formula id="190">$ J = \sqrt{\det(\boldsymbol{C})} $</formula>. It depends on <formula id="8">$I_1$</formula> and not on the isochoric invariant <formula id="9">$\bar I_1$</formula>. </para>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="703" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="703" bodyend="718"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_coupled_1_1_standard_neo_hooke_1a526cca8c581537df55110e0993755376" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Coupled::StandardNeoHooke</scope><name>G</name></member>
+      <member refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_coupled_1_1_standard_neo_hooke_1a1d6473856636c721c6b04adb7ab7ad9a" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Coupled::StandardNeoHooke</scope><name>K</name></member>
+      <member refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_coupled_1_1_standard_neo_hooke_1a9ffa87afc3e93356c436bc26caa3c98f" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Coupled::StandardNeoHooke</scope><name>scalarDerivatives</name></member>
+      <member refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_coupled_1_1_standard_neo_hooke_1a1dc5cb361548b4847f4a935107d2a2d1" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Coupled::StandardNeoHooke</scope><name>usesI2</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -58,7 +58,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="materials.html">Material models</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="at2phasefield.html">AT2 Phase Field Fracture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="b4.html">B4 model</a></li>
-<li class="toctree-l3"><a class="reference internal" href="compressibleneohooke.html">Compressible Neo Hooke model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compressiblehyperelasticity.html">Compressible hyperelasticity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="adcompressibleneohooke.html">Compressible Neo Hooke model (Automatic Differentiation)</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Compressible Finite-Strain Linear Viscoelasticity</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#theory">Theory</a></li>
@@ -143,7 +143,7 @@ the second Piola–Kirchhoff stress.</p>
 <tr class="row-even"><td><p>0</p></td>
 <td><p>hyperelasticBase</p></td>
 <td><p>Hyperelastic base model selector: <code class="docutils literal notranslate"><span class="pre">0</span></code> = NeoHooke, <code class="docutils literal notranslate"><span class="pre">1</span></code> = Yeoh,
-<code class="docutils literal notranslate"><span class="pre">2</span></code> = MooneyRivlin, <code class="docutils literal notranslate"><span class="pre">3</span></code> = PenceGouNeoHooke (variant B)</p></td>
+<code class="docutils literal notranslate"><span class="pre">2</span></code> = MooneyRivlin, <code class="docutils literal notranslate"><span class="pre">3</span></code> = PenceGouNeoHooke (variant B), <code class="docutils literal notranslate"><span class="pre">4</span></code> = ArrudaBoyce</p></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>onlyShearCreep</p></td>
@@ -170,12 +170,20 @@ the second Piola–Kirchhoff stress.</p>
 </tbody>
 </table>
 <p class="rubric">Elastic properties by base model</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">onlyShearCreep</span> <span class="pre">=</span> <span class="pre">1</span></code> the initial compliance of the generalized Maxwell model is
+<span class="math notranslate nohighlight">\(\frac{1}{2G_0}\,\mathbb{I}\)</span> with the analytical initial shear modulus
+<span class="math notranslate nohighlight">\(G_0 = 2\left(\partial\Psi/\partial\bar I_1 + \partial\Psi/\partial\bar I_2\right)\)</span> at
+<span class="math notranslate nohighlight">\(\mathbf{C}=\mathbf{I}\)</span> of the selected base model.
+With full creep (<code class="docutils literal notranslate"><span class="pre">onlyShearCreep</span> <span class="pre">=</span> <span class="pre">0</span></code>) it is
+<span class="math notranslate nohighlight">\(\frac{1}{2G_0}\,\mathbb{I}^{\mathrm{dev}} + \frac{1}{9K_0}\,\mathbf{I}\otimes\mathbf{I}\)</span>, where the initial bulk
+modulus <span class="math notranslate nohighlight">\(K_0\)</span> is <span class="math notranslate nohighlight">\(K\)</span> for NeoHooke and PenceGouNeoHooke and <span class="math notranslate nohighlight">\(2/D_1\)</span> for the other base models.</p>
 <table class="docutils align-left">
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Base model</strong></p></th>
 <th class="head"><p><strong>selector value</strong></p></th>
 <th class="head"><p><strong>n</strong><sub>e</sub></p></th>
 <th class="head"><p><strong>Properties (in order)</strong></p></th>
+<th class="head"><p><strong>Initial shear modulus</strong> <span class="math notranslate nohighlight">\(G_0\)</span></p></th>
 </tr>
 </thead>
 <tbody>
@@ -183,21 +191,32 @@ the second Piola–Kirchhoff stress.</p>
 <td><p>0</p></td>
 <td><p>2</p></td>
 <td><p><span class="math notranslate nohighlight">\(K\)</span> (bulk modulus), <span class="math notranslate nohighlight">\(G\)</span> (shear modulus)</p></td>
+<td><p><span class="math notranslate nohighlight">\(G\)</span></p></td>
 </tr>
 <tr class="row-odd"><td><p>Yeoh</p></td>
 <td><p>1</p></td>
 <td><p>4</p></td>
-<td><p><span class="math notranslate nohighlight">\(C_{10}\)</span>, <span class="math notranslate nohighlight">\(C_{20}\)</span>, <span class="math notranslate nohighlight">\(C_{30}\)</span>, <span class="math notranslate nohighlight">\(K\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(C_{1}\)</span>, <span class="math notranslate nohighlight">\(C_{2}\)</span>, <span class="math notranslate nohighlight">\(C_{3}\)</span>, <span class="math notranslate nohighlight">\(D_1\)</span> (volumetric compliance)</p></td>
+<td><p><span class="math notranslate nohighlight">\(2C_1\)</span></p></td>
 </tr>
 <tr class="row-even"><td><p>MooneyRivlin</p></td>
 <td><p>2</p></td>
 <td><p>3</p></td>
-<td><p><span class="math notranslate nohighlight">\(C_{10}\)</span>, <span class="math notranslate nohighlight">\(C_{01}\)</span>, <span class="math notranslate nohighlight">\(K\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(C_{1}\)</span>, <span class="math notranslate nohighlight">\(C_{2}\)</span>, <span class="math notranslate nohighlight">\(D_1\)</span> (volumetric compliance)</p></td>
+<td><p><span class="math notranslate nohighlight">\(2(C_1+C_2)\)</span></p></td>
 </tr>
 <tr class="row-odd"><td><p>PenceGouNeoHooke</p></td>
 <td><p>3</p></td>
 <td><p>2</p></td>
 <td><p><span class="math notranslate nohighlight">\(K\)</span> (bulk modulus), <span class="math notranslate nohighlight">\(G\)</span> (shear modulus)</p></td>
+<td><p><span class="math notranslate nohighlight">\(G\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>ArrudaBoyce</p></td>
+<td><p>4</p></td>
+<td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mu\)</span> (shear-modulus-like parameter), <span class="math notranslate nohighlight">\(\lambda_L\)</span> (locking stretch),
+<span class="math notranslate nohighlight">\(D_1\)</span> (volumetric compliance)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mu\,\dfrac{3\lambda_L^2-1}{3(\lambda_L^2-1)}\)</span></p></td>
 </tr>
 </tbody>
 </table>
@@ -218,6 +237,11 @@ the second Piola–Kirchhoff stress.</p>
 </table>
 <section id="theory">
 <h2>Theory<a class="headerlink" href="#theory" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">ArrudaBoyce</span></code> base uses the compressible potential <code class="docutils literal notranslate"><span class="pre">ArrudaBoyce8ChainPotential</span></code> in
+<code class="docutils literal notranslate"><span class="pre">MarmotEnergyDensityFunctions.h</span></code>: the isochoric 8-chain potential
+<span class="math notranslate nohighlight">\(\Psi_{\rm iso}(\bar I_1;\mu,\lambda_L)\)</span> (<code class="docutils literal notranslate"><span class="pre">Isochoric::ArrudaBoyce8ChainPotential</span></code>, see its API
+documentation for the closed-form derivation and its stress-free/reduction properties) plus the volumetric term
+<span class="math notranslate nohighlight">\(\frac{1}{D_1}\left(\frac{J^2-1}{2}-\ln J\right)\)</span> shared with <code class="docutils literal notranslate"><span class="pre">Yeoh</span></code> and <code class="docutils literal notranslate"><span class="pre">MooneyRivlin</span></code>.</p>
 <p>The model is a finite-strain generalization of the linear viscoelastic model
 described, e.g., in Liu et al. (2021). A generalized Maxwell model is employed
 in which the long-term elastic part is provided by the chosen hyperelastic base
@@ -282,9 +306,9 @@ Mech. Engrg. 385, 114059.</p>
 <p>The model combines a selectable hyperelastic base potential with a generalized Maxwell viscoelastic evolution in the second Piola-Kirchhoff stress space.</p>
 <p><dl class="simple">
 <dt><strong>Material parameters</strong></dt><dd><p><ul class="simple">
-<li><p><strong>baseModel</strong> - hyperelastic base identifier (<code class="docutils literal notranslate"><span class="pre">NeoHooke</span></code>, <code class="docutils literal notranslate"><span class="pre">Yeoh</span></code>, <code class="docutils literal notranslate"><span class="pre">MooneyRivlin</span></code>, <code class="docutils literal notranslate"><span class="pre">PenceGouNeoHooke</span></code>)</p></li>
+<li><p><strong>baseModel</strong> - hyperelastic base identifier (<code class="docutils literal notranslate"><span class="pre">NeoHooke</span></code>, <code class="docutils literal notranslate"><span class="pre">Yeoh</span></code>, <code class="docutils literal notranslate"><span class="pre">MooneyRivlin</span></code>, <code class="docutils literal notranslate"><span class="pre">PenceGouNeoHooke</span></code>, <code class="docutils literal notranslate"><span class="pre">ArrudaBoyce</span></code>)</p></li>
 <li><p><strong>onlyShearCreep</strong> - flag to restrict viscoelastic evolution to the deviatoric part</p></li>
-<li><p><strong>elasticProperties</strong> - coefficients required by the selected base model</p></li>
+<li><p><strong>elasticProperties</strong> - parameters of the selected compressible base potential, in the order of its interface in Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions: <span class="math notranslate nohighlight">\(K,G\)</span> for <code class="docutils literal notranslate"><span class="pre">NeoHooke</span></code> (Coupled::StandardNeoHooke); <span class="math notranslate nohighlight">\(C_1,C_2,C_3,D_1\)</span> for <code class="docutils literal notranslate"><span class="pre">Yeoh</span></code> (YeohPotential); <span class="math notranslate nohighlight">\(C_1,C_2,D_1\)</span> for <code class="docutils literal notranslate"><span class="pre">MooneyRivlin</span></code> (MooneyRivlinPotential); <span class="math notranslate nohighlight">\(K,G\)</span> for <code class="docutils literal notranslate"><span class="pre">PenceGouNeoHooke</span></code> (PenceGouPotentialB); <span class="math notranslate nohighlight">\(\mu,\lambda_L,D_1\)</span> for <code class="docutils literal notranslate"><span class="pre">ArrudaBoyce</span></code> (ArrudaBoyce8ChainPotential). Yeoh, MooneyRivlin and ArrudaBoyce share the volumetric term <span class="math notranslate nohighlight">\(\frac{1}{D_1}\left(\frac{J^2-1}{2}-\ln J\right)\)</span>, i.e. a bulk modulus <span class="math notranslate nohighlight">\(2/D_1\)</span>.</p></li>
 <li><p><strong>n_Maxwell</strong> - number of Maxwell elements</p></li>
 <li><p><strong>tau</strong>[i], beta[i] (i = 1..n_Maxwell) - Maxwell retardation times and relative weights</p></li>
 <li><p><strong>rho</strong> - density (optional; read from the last material property entry)</p></li>
@@ -406,6 +430,11 @@ Template parameter <code class="docutils literal notranslate"><span class="pre">
 <span id="_CPPv3N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity16HyperelasticBase16PenceGouNeoHookeE"></span><span id="_CPPv2N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity16HyperelasticBase16PenceGouNeoHookeE"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleFiniteStrainLinearViscoelasticity_1a049767a6be68963c8f4a3deb943ea5dca7dd23a149abbb5b39e53b9154bd23a3e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PenceGouNeoHooke</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity16HyperelasticBase16PenceGouNeoHookeE" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity16HyperelasticBase11ArrudaBoyceE">
+<span id="_CPPv3N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity16HyperelasticBase11ArrudaBoyceE"></span><span id="_CPPv2N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity16HyperelasticBase11ArrudaBoyceE"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleFiniteStrainLinearViscoelasticity_1a049767a6be68963c8f4a3deb943ea5dca828f3cb941e84562ae066fdebd84653f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ArrudaBoyce</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity16HyperelasticBase11ArrudaBoyceE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
 </dd></dl>
 
 </div>
@@ -415,6 +444,30 @@ Template parameter <code class="docutils literal notranslate"><span class="pre">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity21initializeStateLayoutEv">
 <span id="_CPPv3N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity21initializeStateLayoutEv"></span><span id="_CPPv2N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity21initializeStateLayoutEv"></span><span id="Marmot::Materials::CompressibleFiniteStrainLinearViscoelasticity::initializeStateLayout"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleFiniteStrainLinearViscoelasticity_1abe1522114e0613310ba07f5163c2597b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">initializeStateLayout</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity21initializeStateLayoutEv" title="Link to this definition"></a><br /></dt>
 <dd><p>Define the layout of persistent state variables. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity19initialShearModulusEv">
+<span id="_CPPv3NK6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity19initialShearModulusEv"></span><span id="_CPPv2NK6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity19initialShearModulusEv"></span><span id="Marmot::Materials::CompressibleFiniteStrainLinearViscoelasticity::initialShearModulusC"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleFiniteStrainLinearViscoelasticity_1ab2d4daa6b1ee6d417fa2a0ba1eaa9ce3"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">initialShearModulus</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity19initialShearModulusEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Initial (infinitesimal) shear modulus of the selected hyperelastic base. </p>
+<p><span class="math notranslate nohighlight">\(G_0 = 2\left(\partial\Psi/\partial\bar I_1 + \partial\Psi/\partial\bar I_2\right)\)</span> at <span class="math notranslate nohighlight">\(\mathbf{C}=\mathbf{I}\)</span>: <span class="math notranslate nohighlight">\(G\)</span> for <code class="docutils literal notranslate"><span class="pre">NeoHooke</span></code> and <code class="docutils literal notranslate"><span class="pre">PenceGouNeoHooke</span></code>, <span class="math notranslate nohighlight">\(2C_1\)</span> for <code class="docutils literal notranslate"><span class="pre">Yeoh</span></code>, <span class="math notranslate nohighlight">\(2(C_1+C_2)\)</span> for <code class="docutils literal notranslate"><span class="pre">MooneyRivlin</span></code> and <span class="math notranslate nohighlight">\(\mu\,\frac{3\lambda_L^2-1}{3(\lambda_L^2-1)}\)</span> for <code class="docutils literal notranslate"><span class="pre">ArrudaBoyce</span></code>. With <code class="docutils literal notranslate"><span class="pre">onlyShearCreep</span></code> the initial compliance is <span class="math notranslate nohighlight">\(\frac{1}{2G_0}\mathbb{I}\)</span>, otherwise <span class="math notranslate nohighlight">\(\frac{1}{2G_0}\mathbb{I}^{\mathrm{dev}} + \frac{1}{9K_0}\mathbf{I}\otimes\mathbf{I}\)</span>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Initial shear modulus <span class="math notranslate nohighlight">\(G_0\)</span>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity18initialBulkModulusEv">
+<span id="_CPPv3NK6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity18initialBulkModulusEv"></span><span id="_CPPv2NK6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity18initialBulkModulusEv"></span><span id="Marmot::Materials::CompressibleFiniteStrainLinearViscoelasticity::initialBulkModulusC"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleFiniteStrainLinearViscoelasticity_1ac664def0de6f0f311e1d5ab07860966e"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">initialBulkModulus</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity18initialBulkModulusEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Initial (infinitesimal) bulk modulus of the selected hyperelastic base. </p>
+<p><span class="math notranslate nohighlight">\(K_0 = \mathrm{d}^2U/\mathrm{d}J^2\)</span> at <span class="math notranslate nohighlight">\(J=1\)</span>: <span class="math notranslate nohighlight">\(K\)</span> for <code class="docutils literal notranslate"><span class="pre">NeoHooke</span></code> and <code class="docutils literal notranslate"><span class="pre">PenceGouNeoHooke</span></code>, <span class="math notranslate nohighlight">\(2/D_1\)</span> for <code class="docutils literal notranslate"><span class="pre">Yeoh</span></code>, <code class="docutils literal notranslate"><span class="pre">MooneyRivlin</span></code> and <code class="docutils literal notranslate"><span class="pre">ArrudaBoyce</span></code>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Initial bulk modulus <span class="math notranslate nohighlight">\(K_0\)</span>. </p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -436,7 +489,7 @@ Template parameter <code class="docutils literal notranslate"><span class="pre">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-protected-attributes">Protected Attributes</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity21nElasticPropertiesMapE">
-<span id="_CPPv3N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity21nElasticPropertiesMapE"></span><span id="_CPPv2N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity21nElasticPropertiesMapE"></span><span id="Marmot::Materials::CompressibleFiniteStrainLinearViscoelasticity::nElasticPropertiesMap__std::map:HyperelasticBase.i:C"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleFiniteStrainLinearViscoelasticity_1aa56be8754ed43403dfc7bbd34d8c5d6a"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">map</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity16HyperelasticBaseE" title="Marmot::Materials::CompressibleFiniteStrainLinearViscoelasticity::HyperelasticBase"><span class="n"><span class="pre">HyperelasticBase</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nElasticPropertiesMap</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity16HyperelasticBase8NeoHookeE" title="Marmot::Materials::CompressibleFiniteStrainLinearViscoelasticity::NeoHooke"><span class="n"><span class="pre">NeoHooke</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><span class="p"><span class="pre">}</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity16HyperelasticBase4YeohE" title="Marmot::Materials::CompressibleFiniteStrainLinearViscoelasticity::Yeoh"><span class="n"><span class="pre">Yeoh</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><span class="p"><span class="pre">}</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity16HyperelasticBase12MooneyRivlinE" title="Marmot::Materials::CompressibleFiniteStrainLinearViscoelasticity::MooneyRivlin"><span class="n"><span class="pre">MooneyRivlin</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">}</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity16HyperelasticBase16PenceGouNeoHookeE" title="Marmot::Materials::CompressibleFiniteStrainLinearViscoelasticity::PenceGouNeoHooke"><span class="n"><span class="pre">PenceGouNeoHooke</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><span class="p"><span class="pre">}</span></span><span class="p"><span class="pre">,</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity21nElasticPropertiesMapE" title="Link to this definition"></a><br /></dt>
+<span id="_CPPv3N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity21nElasticPropertiesMapE"></span><span id="_CPPv2N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity21nElasticPropertiesMapE"></span><span id="Marmot::Materials::CompressibleFiniteStrainLinearViscoelasticity::nElasticPropertiesMap__std::map:HyperelasticBase.i:C"></span><span class="target" id="classMarmot_1_1Materials_1_1CompressibleFiniteStrainLinearViscoelasticity_1aa56be8754ed43403dfc7bbd34d8c5d6a"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">map</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity16HyperelasticBaseE" title="Marmot::Materials::CompressibleFiniteStrainLinearViscoelasticity::HyperelasticBase"><span class="n"><span class="pre">HyperelasticBase</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nElasticPropertiesMap</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity16HyperelasticBase8NeoHookeE" title="Marmot::Materials::CompressibleFiniteStrainLinearViscoelasticity::NeoHooke"><span class="n"><span class="pre">NeoHooke</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><span class="p"><span class="pre">}</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity16HyperelasticBase4YeohE" title="Marmot::Materials::CompressibleFiniteStrainLinearViscoelasticity::Yeoh"><span class="n"><span class="pre">Yeoh</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><span class="p"><span class="pre">}</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity16HyperelasticBase12MooneyRivlinE" title="Marmot::Materials::CompressibleFiniteStrainLinearViscoelasticity::MooneyRivlin"><span class="n"><span class="pre">MooneyRivlin</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">}</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity16HyperelasticBase16PenceGouNeoHookeE" title="Marmot::Materials::CompressibleFiniteStrainLinearViscoelasticity::PenceGouNeoHooke"><span class="n"><span class="pre">PenceGouNeoHooke</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><span class="p"><span class="pre">}</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity16HyperelasticBase11ArrudaBoyceE" title="Marmot::Materials::CompressibleFiniteStrainLinearViscoelasticity::ArrudaBoyce"><span class="n"><span class="pre">ArrudaBoyce</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">}</span></span><span class="p"><span class="pre">,</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials45CompressibleFiniteStrainLinearViscoelasticity21nElasticPropertiesMapE" title="Link to this definition"></a><br /></dt>
 <dd><p>Mapping from hyperelastic base model to required number of elastic properties. </p>
 </dd></dl>
 

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_coupled" kind="namespace" language="C++">
+    <compoundname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Coupled</compoundname>
+    <innerclass refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_coupled_1_1_standard_neo_hooke" prot="public">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Coupled::StandardNeoHooke</innerclass>
+    <briefdescription>
+<para>Hyperelastic potentials as scalar functions of the principal invariants <formula id="4">$(I_1, I_2, J)$</formula> of <formula id="0">$\boldsymbol C$</formula>, which do not split into an isochoric and a volumetric part; evaluate them with Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::CoupledPotential. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="695" column="3"/>
+  </compounddef>
+</doxygen>

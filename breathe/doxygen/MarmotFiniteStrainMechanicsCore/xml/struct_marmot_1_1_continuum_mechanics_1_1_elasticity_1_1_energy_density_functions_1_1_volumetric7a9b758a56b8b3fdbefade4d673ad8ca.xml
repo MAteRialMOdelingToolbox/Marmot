@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric7a9b758a56b8b3fdbefade4d673ad8ca" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::DollSchweizerhofExponential</compoundname>
+    <includes refid="_marmot_energy_density_functions_8h" local="no">MarmotEnergyDensityFunctions.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric7a9b758a56b8b3fdbefade4d673ad8ca_1ac6842804e94bc5052798e8cd4d6ce79c" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::DollSchweizerhofExponential::kappa</definition>
+        <argsstring></argsstring>
+        <name>kappa</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::DollSchweizerhofExponential::kappa</qualifiedname>
+        <briefdescription>
+<para>Bulk modulus. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="649" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="649" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric7a9b758a56b8b3fdbefade4d673ad8ca_1ac6cfd47c857b43275f567dd4ceeb7754" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>Order</declname>
+            <defname>Order</defname>
+          </param>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_scalar_derivatives" kindref="compound">Invariants::RightCauchyGreen::ScalarDerivatives</ref>&lt; T, Order &gt;</type>
+        <definition>Invariants::RightCauchyGreen::ScalarDerivatives&lt; T, Order &gt; Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::DollSchweizerhofExponential::scalarDerivatives</definition>
+        <argsstring>(const T &amp;J) const</argsstring>
+        <name>scalarDerivatives</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::DollSchweizerhofExponential::scalarDerivatives</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>J</declname>
+        </param>
+        <briefdescription>
+<para>Value and derivatives up to <computeroutput>Order</computeroutput> w.r.t. <formula id="12">$J$</formula>, stored in the entries of <formula id="12">$J$</formula>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>J</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Determinant of the deformation gradient. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Value and scalar derivatives. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="655" column="55" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="655" bodyend="658"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Scalar function <formula id="156">$U(J)$</formula> of the exponential Doll-Schweizerhof volumetric potential, see <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a1c8c1041b9af622dc8d2b1c539dcd1a2" kindref="member">DollSchweizerhofExponentialPotential</ref>; for Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::DecoupledPotential. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="648" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="648" bodyend="659"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric7a9b758a56b8b3fdbefade4d673ad8ca_1ac6842804e94bc5052798e8cd4d6ce79c" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::DollSchweizerhofExponential</scope><name>kappa</name></member>
+      <member refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric7a9b758a56b8b3fdbefade4d673ad8ca_1ac6cfd47c857b43275f567dd4ceeb7754" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::DollSchweizerhofExponential</scope><name>scalarDerivatives</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

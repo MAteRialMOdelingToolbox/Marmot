@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1_1_liu_hofstetter_mang" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::LiuHofstetterMang</compoundname>
+    <includes refid="_marmot_energy_density_functions_8h" local="no">MarmotEnergyDensityFunctions.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1_1_liu_hofstetter_mang_1a53da44f9a018b1c84ee56e0caf885e53" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::LiuHofstetterMang::kappa</definition>
+        <argsstring></argsstring>
+        <name>kappa</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::LiuHofstetterMang::kappa</qualifiedname>
+        <briefdescription>
+<para>Bulk modulus. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="595" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="595" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1_1_liu_hofstetter_mang_1a0e8943e40059f459eb7121101a02f636" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>Order</declname>
+            <defname>Order</defname>
+          </param>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_scalar_derivatives" kindref="compound">Invariants::RightCauchyGreen::ScalarDerivatives</ref>&lt; T, Order &gt;</type>
+        <definition>Invariants::RightCauchyGreen::ScalarDerivatives&lt; T, Order &gt; Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::LiuHofstetterMang::scalarDerivatives</definition>
+        <argsstring>(const T &amp;J) const</argsstring>
+        <name>scalarDerivatives</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::LiuHofstetterMang::scalarDerivatives</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>J</declname>
+        </param>
+        <briefdescription>
+<para>Value and derivatives up to <computeroutput>Order</computeroutput> w.r.t. <formula id="12">$J$</formula>, stored in the entries of <formula id="12">$J$</formula>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>J</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Determinant of the deformation gradient. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Value and scalar derivatives. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="601" column="55" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="601" bodyend="604"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Scalar function <formula id="156">$U(J)$</formula> of the Liu-Hofstetter-Mang volumetric potential, see <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1ad3ea82edc6d97438ab065195d05e6121" kindref="member">LiuHofstetterMangPotential</ref>; for Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::DecoupledPotential. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="594" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="594" bodyend="605"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1_1_liu_hofstetter_mang_1a53da44f9a018b1c84ee56e0caf885e53" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::LiuHofstetterMang</scope><name>kappa</name></member>
+      <member refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1_1_liu_hofstetter_mang_1a0e8943e40059f459eb7121101a02f636" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::LiuHofstetterMang</scope><name>scalarDerivatives</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

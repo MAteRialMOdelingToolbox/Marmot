@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="concept_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_scalar_function" kind="concept">
+    <compoundname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::IsochoricScalarFunction</compoundname>
+    <includes refid="_marmot_energy_density_functions_8h" local="no">MarmotEnergyDensityFunctions.h</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Part</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename Part&gt;
+concept <ref refid="concept_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_scalar_function" kindref="compound">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::IsochoricScalarFunction</ref> =  requires( const Part&amp; part, const std::array&lt; double, 3 &gt;&amp; xBar ) {
+    {
+      Part::usesIbar2
+    } -&gt; std::convertible_to&lt; bool &gt;;
+    {
+      part.template scalarDerivatives&lt; 0 &gt;( xBar )
+    } -&gt; std::same_as&lt; <ref refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_scalar_derivatives" kindref="compound">Invariants::RightCauchyGreen::ScalarDerivatives</ref>&lt; double, 0 &gt; &gt;;
+  }</initializer>
+    <conceptparts>
+      <codepart line="427">    <programlisting>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Part<sp/>&gt;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">concept<sp/></highlight><highlight class="normal">IsochoricScalarFunction<sp/>=<sp/></highlight><highlight class="keyword">requires</highlight><highlight class="normal">(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Part&amp;<sp/>part,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::array&lt;<sp/>double,<sp/>3<sp/>&gt;&amp;<sp/>xBar<sp/>)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>Part::usesIbar2</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/>-&gt;<sp/>std::convertible_to&lt;<sp/>bool<sp/>&gt;;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>part.template<sp/>scalarDerivatives&lt;<sp/>0<sp/>&gt;(<sp/>xBar<sp/>)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/>-&gt;<sp/>std::same_as&lt;<sp/>Invariants::RightCauchyGreen::ScalarDerivatives&lt;<sp/>double,<sp/>0<sp/>&gt;<sp/>&gt;;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+    </programlisting>
+</codepart>
+    </conceptparts>
+    <briefdescription>
+<para>Scalar function of the isochoric invariants <formula id="5">$(\bar I_1, \bar I_2, J)$</formula> with its scalar derivatives, e.g. Isochoric::Yeoh: the isochoric part of the single-pass <computeroutput>DecoupledPotential</computeroutput>. A user-defined type qualifies with a static member <computeroutput>usesIbar2</computeroutput> and a member template <computeroutput>scalarDerivatives&lt;Order&gt;( xBar )</computeroutput> returning Invariants::RightCauchyGreen::ScalarDerivatives. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="427" column="3"/>
+  </compounddef>
+</doxygen>

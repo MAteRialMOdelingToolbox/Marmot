@@ -58,7 +58,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="materials.html">Material models</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="at2phasefield.html">AT2 Phase Field Fracture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="b4.html">B4 model</a></li>
-<li class="toctree-l3"><a class="reference internal" href="compressibleneohooke.html">Compressible Neo Hooke model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compressiblehyperelasticity.html">Compressible hyperelasticity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="adcompressibleneohooke.html">Compressible Neo Hooke model (Automatic Differentiation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="compressiblefinitestrainlinearviscoelasticity.html">Compressible Finite-Strain Linear Viscoelasticity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="finitestrainisotropicbiotviscoelasticity.html">Finite-Strain Isotropic Biot Viscoelasticity</a></li>
@@ -141,7 +141,7 @@ map,</p>
 <div class="math notranslate nohighlight">
 \[\boldsymbol{F}^{\rm e,trial} = \boldsymbol{F}\,(\boldsymbol{F}^{\rm p}_n)^{-1}
 = \boldsymbol{F}^{\rm e}\exp\!\left(\Delta\lambda\,\frac{\partial g}{\partial\boldsymbol{M}}\right) .\]</div>
-<p><strong>Elasticity</strong> is that of <a class="reference internal" href="compressibleneohooke.html"><span class="doc">Compressible Neo Hooke model</span></a> (Pence-Gou, variant B) in the elastic stretch,</p>
+<p><strong>Elasticity</strong> is that of the compressible Neo-Hooke model of Pence-Gou (variant B, see <a class="reference internal" href="compressiblehyperelasticity.html"><span class="doc">Compressible hyperelasticity</span></a>) in the elastic stretch,</p>
 <div class="math notranslate nohighlight">
 \[\Psi = \frac{K}{8}\left(J^2 + J^{-2} - 2\right) + \frac{G}{2}\left(I_1 J^{-2/3} - 3\right),\]</div>
 <p>in <span class="math notranslate nohighlight">\(J = \det\boldsymbol{F}^{\rm e}\)</span> and <span class="math notranslate nohighlight">\(I_1 = \operatorname{tr}\boldsymbol{C}^{\rm e}\)</span>.</p>
@@ -289,7 +289,7 @@ deformation gradient must be initialized to the identity by <code class="docutil
 </figure>
 <p>Finite-strain Drucker-Prager plasticity with implicit-gradient (nonlocal) damage. </p>
 <p>The plasticity follows <a class="reference internal" href="finitestrainj2plasticity.html#classMarmot_1_1Materials_1_1FiniteStrainJ2Plasticity"><span class="std std-ref">FiniteStrainJ2Plasticity</span></a>: multiplicative split  <span class="math notranslate nohighlight">\( \boldsymbol{F} =
-\boldsymbol{F}^e\boldsymbol{F}^p \)</span> with the plastic deformation gradient as state, elasticity of <a class="reference internal" href="compressibleneohooke.html#classMarmot_1_1Materials_1_1CompressibleNeoHooke"><span class="std std-ref">CompressibleNeoHooke</span></a> (PenceGouPotentialB) in <span class="math notranslate nohighlight">\( \boldsymbol{C}^e \)</span>, a yield function on the Mandel stress <span class="math notranslate nohighlight">\( \boldsymbol{M} = \boldsymbol{C}^e\boldsymbol{S} \)</span>, and the flow integrated with the exponential map,  <span class="math notranslate nohighlight">\( \boldsymbol{F}^{e,\mathrm{trial}} = \boldsymbol{F}^e \exp( \Delta\lambda\,\partial g/\partial\boldsymbol{M} )
+\boldsymbol{F}^e\boldsymbol{F}^p \)</span> with the plastic deformation gradient as state, elasticity of the compressible Neo-Hooke model of Pence &amp; Gou (PenceGouPotentialB) in <span class="math notranslate nohighlight">\( \boldsymbol{C}^e \)</span>, a yield function on the Mandel stress <span class="math notranslate nohighlight">\( \boldsymbol{M} = \boldsymbol{C}^e\boldsymbol{S} \)</span>, and the flow integrated with the exponential map,  <span class="math notranslate nohighlight">\( \boldsymbol{F}^{e,\mathrm{trial}} = \boldsymbol{F}^e \exp( \Delta\lambda\,\partial g/\partial\boldsymbol{M} )
 \)</span>. The return mapping solves this equation together with the hardening law and the consistency condition for <span class="math notranslate nohighlight">\( \{\boldsymbol{F}^e, \alpha, \Delta\lambda\} \)</span> with Newton’s method; its Jacobian is computed by the complex step, and the algorithmic tangent follows from the same Jacobian by the implicit function theorem.</p>
 <p><strong>Plasticity.</strong> Drucker-Prager cone through the outer edges of the Mohr-Coulomb pyramid, with linear hardening of the cohesion and non-associated flow,    <div class="math notranslate nohighlight">
 \[  f = \sqrt{J_2} + \eta\,p - \xi\,(c_0 + H\alpha), \qquad g = \sqrt{J_2} + \bar\eta\,p, \qquad

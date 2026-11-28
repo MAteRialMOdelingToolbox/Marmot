@@ -181,11 +181,12 @@ make<span class="w"> </span>install
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">marmot</span>
 
-<span class="c1"># 1. Material properties (e.g. Compressible Neo-Hooke: mu=1.0, nu=0.3)</span>
-<span class="n">properties</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+<span class="c1"># 1. Material properties (compressible hyperelasticity: isochoric base 0 (NeoHooke), volumetric base 6</span>
+<span class="c1">#    (DollSchweizerhof), mu=0.3, kappa=1.0, alpha=1.0, beta=3.0)</span>
+<span class="n">properties</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
 
 <span class="c1"># 2. Instantiate FiniteStrainSolver</span>
-<span class="n">solver</span> <span class="o">=</span> <span class="n">marmot</span><span class="o">.</span><span class="n">solvers</span><span class="o">.</span><span class="n">FiniteStrainSolver</span><span class="p">(</span><span class="s2">"COMPRESSIBLENEOHOOKE"</span><span class="p">,</span> <span class="n">properties</span><span class="p">)</span>
+<span class="n">solver</span> <span class="o">=</span> <span class="n">marmot</span><span class="o">.</span><span class="n">solvers</span><span class="o">.</span><span class="n">FiniteStrainSolver</span><span class="p">(</span><span class="s2">"COMPRESSIBLEHYPERELASTICITY"</span><span class="p">,</span> <span class="n">properties</span><span class="p">)</span>
 
 <span class="c1"># 3. Define loading step</span>
 <span class="n">step</span> <span class="o">=</span> <span class="n">marmot</span><span class="o">.</span><span class="n">solvers</span><span class="o">.</span><span class="n">FiniteStrainSolver</span><span class="o">.</span><span class="n">Step</span><span class="p">()</span>

@@ -366,6 +366,7 @@
     <member refid="_marmot_automatic_differentiation_for_fastor_8h_1a8b2fab431420b39ab14c7c49f73c454b" kind="function"><name>df_dT</name></member>
     <member refid="_marmot_automatic_differentiation_for_fastor_8h_1a025a66f7df066813a5f0400eb5e371c7" kind="function"><name>df_dT</name></member>
     <member refid="_marmot_automatic_differentiation_for_fastor_8h_1a19fb5ea9d5a57ec670359c225ddc8890" kind="function"><name>dF_dT</name></member>
+    <member refid="_marmot_automatic_differentiation_for_fastor_8h_1ac7ad697f9a8bcf10a3b4390b9565fd89" kind="function"><name>dF_dSymmetricT</name></member>
   </compound>
   <compound refid="namespace_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_scalar_mode" kind="namespace"><name>Marmot::Math::Differentiation::Automatic::ScalarMode</name>
     <member refid="_marmot_automatic_differentiation_scalar_mode_8h_1ada8aafc4bdd73e372276dcb99e730594" kind="typedef"><name>HyperDual</name></member>

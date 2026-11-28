@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="concept_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_principal_invariant_scalar_function" kind="concept">
+    <compoundname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::PrincipalInvariantScalarFunction</compoundname>
+    <includes refid="_marmot_energy_density_functions_8h" local="no">MarmotEnergyDensityFunctions.h</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Potential</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename Potential&gt;
+concept <ref refid="concept_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_principal_invariant_scalar_function" kindref="compound">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::PrincipalInvariantScalarFunction</ref> =  requires( const Potential&amp; potential, const std::array&lt; double, 3 &gt;&amp; x ) {
+    {
+      Potential::usesI2
+    } -&gt; std::convertible_to&lt; bool &gt;;
+    {
+      potential.template scalarDerivatives&lt; 0 &gt;( x )
+    } -&gt; std::same_as&lt; <ref refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_scalar_derivatives" kindref="compound">Invariants::RightCauchyGreen::ScalarDerivatives</ref>&lt; double, 0 &gt; &gt;;
+  }</initializer>
+    <conceptparts>
+      <codepart line="683">    <programlisting>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal">&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Potential<sp/>&gt;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">concept<sp/></highlight><highlight class="normal">PrincipalInvariantScalarFunction<sp/>=<sp/></highlight><highlight class="keyword">requires</highlight><highlight class="normal">(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Potential&amp;<sp/>potential,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::array&lt;<sp/>double,<sp/>3<sp/>&gt;&amp;<sp/>x<sp/>)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>Potential::usesI2</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/>-&gt;<sp/>std::convertible_to&lt;<sp/>bool<sp/>&gt;;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>potential.template<sp/>scalarDerivatives&lt;<sp/>0<sp/>&gt;(<sp/>x<sp/>)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/>-&gt;<sp/>std::same_as&lt;<sp/>Invariants::RightCauchyGreen::ScalarDerivatives&lt;<sp/>double,<sp/>0<sp/>&gt;<sp/>&gt;;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+    </programlisting>
+</codepart>
+    </conceptparts>
+    <briefdescription>
+<para>Scalar function of the principal invariants <formula id="4">$(I_1, I_2, J)$</formula> with its scalar derivatives, e.g. Coupled::StandardNeoHooke: a potential that is not the sum of an isochoric and a volumetric part, for <computeroutput>CoupledPotential</computeroutput>. A user-defined type qualifies with a static member <computeroutput>usesI2</computeroutput> and a member template <computeroutput>scalarDerivatives&lt;Order&gt;( x )</computeroutput> returning Invariants::RightCauchyGreen::ScalarDerivatives. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="683" column="3"/>
+  </compounddef>
+</doxygen>

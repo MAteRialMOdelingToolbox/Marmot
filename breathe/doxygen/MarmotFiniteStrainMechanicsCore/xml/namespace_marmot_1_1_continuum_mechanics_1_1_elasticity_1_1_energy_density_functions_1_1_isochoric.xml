@@ -1,0 +1,307 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kind="namespace" language="C++">
+    <compoundname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric</compoundname>
+    <innerclass refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_neo_hooke" prot="public">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::NeoHooke</innerclass>
+    <innerclass refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_yeoh" prot="public">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh</innerclass>
+    <innerclass refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_mooney_rivlin" prot="public">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::MooneyRivlin</innerclass>
+    <innerclass refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_arruda_boyce8_chain" prot="public">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::ArrudaBoyce8Chain</innerclass>
+    <innernamespace refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_first_order">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::FirstOrder</innernamespace>
+    <innernamespace refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_second_order">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::SecondOrder</innernamespace>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1aaec63c3661b61ab83711d52f08c77136" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::MooneyRivlinPotential</definition>
+        <argsstring>(const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;C, const double C10, const double C01)</argsstring>
+        <name>MooneyRivlinPotential</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::MooneyRivlinPotential</qualifiedname>
+        <param>
+          <type>const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;</type>
+          <declname>C</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>C10</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>C01</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kindref="compound">Isochoric</ref> Mooney-Rivlin hyperelastic energy density function (no volumetric term; combine with a <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> potential, see #DecoupledPotential). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The isochoric energy density is   <formula id="191">\[   W_{\rm iso} = C_{10} (\bar{I}_1 - 3) + C_{01} (\bar{I}_2 - 3)
+\]</formula> where <formula id="192">$ \bar{I}_1 = I_1 J^{-2/3} $</formula> and <formula id="193">$ \bar{I}_2 = I_2 J^{-4/3} $</formula> are the first and second invariant of the isochoric right Cauchy-Green tensor, respectively,  <formula id="194">$ I_1 =
+ \text{tr}(\boldsymbol{C}) $</formula> and <formula id="168">$ I_2 = 0.5 (I_1^2 - \text{tr}(\boldsymbol{C}^2)) $</formula> are the first and second invariant of the right Cauchy-Green tensor <formula id="149">$ \boldsymbol{C} = \boldsymbol{F}^T \boldsymbol{F} $</formula>,  <formula id="195">$J = \sqrt{\det(\boldsymbol{C})} = \det(\boldsymbol{F}) $</formula> is the determinant of the deformation gradient.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, float, etc. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>C</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Right Cauchy-Green tensor </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>C10</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Mooney-Rivlin material parameter C10 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>C01</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Mooney-Rivlin material parameter C01 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Energy density (isochoric part only). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="788" column="7" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="788" bodyend="793"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1aed6415cd9e72d585b604fcc6879af6a1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::YeohPotential</definition>
+        <argsstring>(const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;C, const double C10, const double C20, const double C30)</argsstring>
+        <name>YeohPotential</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::YeohPotential</qualifiedname>
+        <param>
+          <type>const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;</type>
+          <declname>C</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>C10</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>C20</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>C30</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kindref="compound">Isochoric</ref> <ref refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_yeoh" kindref="compound">Yeoh</ref> hyperelastic energy density function (no volumetric term; combine with a <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> potential, see #DecoupledPotential). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The isochoric energy density is   <formula id="196">\[   W_{\rm iso} = C_{10} (\bar{I}_1 - 3) + C_{20} (\bar{I}_1 - 3)^2 + C_{30} (\bar{I}_1 - 3)^3
+\]</formula> where <formula id="174">$\bar{I}_1 = I_1 J^{-2/3}$</formula>, <formula id="175">$I_1 = \mathrm{tr}(\boldsymbol{C})$</formula>, and <formula id="176">$J = \sqrt{\det(\boldsymbol{C})}$</formula>.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, float or an automatic differentiation number. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>C</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Right Cauchy-Green tensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>C10</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_yeoh" kindref="compound">Yeoh</ref> material parameter. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>C20</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_yeoh" kindref="compound">Yeoh</ref> material parameter. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>C30</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_yeoh" kindref="compound">Yeoh</ref> material parameter. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Energy density (isochoric part only). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="813" column="7" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="813" bodyend="821"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1a8e2fe3b12fc6553bbf5440546b7a6d4a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::NeoHookePotential</definition>
+        <argsstring>(const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;C, const double mu)</argsstring>
+        <name>NeoHookePotential</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::NeoHookePotential</qualifiedname>
+        <param>
+          <type>const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;</type>
+          <declname>C</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>mu</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kindref="compound">Isochoric</ref> neo-Hookean hyperelastic energy density function (no volumetric term; combine with <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1abd92bfd1810dc623a7dc90840cf46949" kindref="member">Volumetric::PenaltyPotential</ref> for the shared volumetric term), acc. Pence &amp; Gou (2015). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The isochoric energy density is   <formula id="197">\[  W_{\rm iso} = \frac{\mu}{2}\left(\bar I_1 - 3\right)
+\]</formula> where <formula id="198">$\bar I_1 = I_1 J^{-2/3}$</formula>, <formula id="199">$I_1 = \mathrm{tr}(\boldsymbol C)$</formula>, and <formula id="158">$J = \sqrt{\det\boldsymbol C}$</formula>.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, float or an automatic differentiation number. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>C</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Right Cauchy-Green tensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Shear modulus. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Energy density (isochoric part only). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="841" column="7" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="841" bodyend="846"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1a7c8b6e4c8962941874312fc1f0f7aa29" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::ArrudaBoyce8ChainPotential</definition>
+        <argsstring>(const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;C, const double mu, const double lambdaL)</argsstring>
+        <name>ArrudaBoyce8ChainPotential</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::ArrudaBoyce8ChainPotential</qualifiedname>
+        <param>
+          <type>const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;</type>
+          <declname>C</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>mu</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>lambdaL</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kindref="compound">Isochoric</ref> Arruda-Boyce 8-chain hyperelastic energy density function (isochoric part only <ndash/> no volumetric term, since the classical 8-chain derivation is purely isochoric; combine with e.g. <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1abd92bfd1810dc623a7dc90840cf46949" kindref="member">Volumetric::PenaltyPotential</ref>), via the closed-form Cohen (1991) Pade approximation to the inverse Langevin function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The isochoric energy density is    <formula id="200">\[  W_{AB} = \frac{\mu}{6}\left(\bar I_1 - 3\right) - \mu \lambda_L^2 \ln\left(
+  \frac{1 - \bar I_1/(3\lambda_L^2)}{1 - 1/\lambda_L^2} \right)
+\]</formula> where <formula id="198">$\bar I_1 = I_1 J^{-2/3}$</formula>, <formula id="199">$I_1 = \mathrm{tr}(\boldsymbol C)$</formula>, <formula id="201">$J=\sqrt{\det\boldsymbol C}$</formula>, <formula id="202">$\mu$</formula> is the shear-modulus-like parameter, and <formula id="203">$\lambda_L$</formula> is the locking stretch. Reduces exactly to the isochoric part of <ref refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_coupled_1_1_standard_neo_hooke" kindref="compound">Coupled::StandardNeoHooke</ref> as <formula id="204">$\lambda_L\to\infty$</formula>, and is exactly stress-free (zero energy and zero gradient) at <formula id="205">$\boldsymbol C=\boldsymbol I$</formula> for any finite <formula id="203">$\lambda_L$</formula>, since <formula id="9">$\bar I_1$</formula> is invariant under <formula id="206">$\boldsymbol C \to \lambda\boldsymbol C$</formula> for any scalar <formula id="207">$\lambda$</formula>.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, float or an automatic differentiation number. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>C</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Right Cauchy-Green tensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mu</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Shear-modulus-like parameter. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>lambdaL</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Locking stretch (must be &gt; 1; the model has a genuine physical/numerical singularity as the average chain stretch approaches <formula id="203">$\lambda_L$</formula>). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Energy density (isochoric part only). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="876" column="7" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="876" bodyend="883"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Purely isochoric (volume-preserving) hyperelastic energy density functions <formula id="157">$\Psi_{\rm iso}(\bar{\boldsymbol C})$</formula>, <formula id="22">$\bar{\boldsymbol C} = J^{-2/3}\boldsymbol C$</formula>. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>They carry no volumetric stiffness; combine them with a potential from <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric</ref> via #DecoupledPotential or #makeDecoupledPotential. </para>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="447" column="3"/>
+  </compounddef>
+</doxygen>

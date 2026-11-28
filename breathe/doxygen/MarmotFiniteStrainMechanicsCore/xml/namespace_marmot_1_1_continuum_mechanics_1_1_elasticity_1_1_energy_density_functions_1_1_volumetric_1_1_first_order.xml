@@ -1,0 +1,612 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1_1_first_order" kind="namespace" language="C++">
+    <compoundname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder</compoundname>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="_marmot_energy_density_functions_8h_1ac744d01efb84926ec45b46fe574cc9d8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::tuple&lt; T, Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &gt;</type>
+        <definition>std::tuple&lt; T, Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &gt; Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder::PenaltyPotential</definition>
+        <argsstring>(const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;C, const double kappa)</argsstring>
+        <name>PenaltyPotential</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder::PenaltyPotential</qualifiedname>
+        <param>
+          <type>const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;</type>
+          <declname>C</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>kappa</declname>
+        </param>
+        <briefdescription>
+<para>Shared volumetric penalty potential (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1abd92bfd1810dc623a7dc90840cf46949" kindref="member">PenaltyPotential</ref>) and its first derivative w.r.t. C,. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><formula id="253">\[  \frac{\partial W_{\rm vol}}{\partial \boldsymbol C} = \frac{\kappa}{4}\ln(I_3)\,\boldsymbol C^{-1}.
+\]</formula></para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, std::complex&lt;double&gt;. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>C</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Right Cauchy-Green tensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>kappa</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Bulk modulus. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A tuple containing the (volumetric) energy density and its first derivative w.r.t. C. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="1299" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="1299" bodyend="1306"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_energy_density_functions_8h_1ac5d6be191f00edf46944d2243bfd69fe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::tuple&lt; T, Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &gt;</type>
+        <definition>std::tuple&lt; T, Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &gt; Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder::SussmanBathePotential</definition>
+        <argsstring>(const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;C, const double kappa)</argsstring>
+        <name>SussmanBathePotential</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder::SussmanBathePotential</qualifiedname>
+        <param>
+          <type>const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;</type>
+          <declname>C</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>kappa</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="220">$U_1$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a270a76c479f9bf6bc2b7edc91281028d" kindref="member">SussmanBathePotential</ref>) and its first derivative w.r.t. C,. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><formula id="254">\[  \frac{\partial U_1}{\partial \boldsymbol C} = \frac{\partial U_1}{\partial J}\,\frac{J}{2}\boldsymbol C^{-T},
+  \qquad \frac{\partial U_1}{\partial J} = \kappa(J-1).
+\]</formula></para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, std::complex&lt;double&gt;. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>C</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Right Cauchy-Green tensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>kappa</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Bulk modulus. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A tuple containing the (volumetric) energy density and its first derivative w.r.t. C. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="1321" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="1321" bodyend="1328"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_energy_density_functions_8h_1a41cd36e0ef1c2f7c79973f64a08ba124" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::tuple&lt; T, Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &gt;</type>
+        <definition>std::tuple&lt; T, Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &gt; Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder::SimoTaylorPotential</definition>
+        <argsstring>(const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;C, const double kappa)</argsstring>
+        <name>SimoTaylorPotential</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder::SimoTaylorPotential</qualifiedname>
+        <param>
+          <type>const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;</type>
+          <declname>C</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>kappa</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="223">$U_3$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a76614e15489f36d2518abda0e012749c" kindref="member">SimoTaylorPotential</ref>) and its first derivative w.r.t. C,. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><formula id="255">\[  \frac{\partial U_3}{\partial \boldsymbol C} = \frac{\partial U_3}{\partial J}\,\frac{J}{2}\boldsymbol C^{-T},
+  \qquad \frac{\partial U_3}{\partial J} = \frac{\kappa}{2}\left(J-1+\frac{\ln J}{J}\right).
+\]</formula></para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, std::complex&lt;double&gt;. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>C</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Right Cauchy-Green tensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>kappa</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Bulk modulus. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A tuple containing the (volumetric) energy density and its first derivative w.r.t. C. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="1343" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="1343" bodyend="1350"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_energy_density_functions_8h_1aab3275f1e33ffb7f284db5e15aea5cbf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::tuple&lt; T, Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &gt;</type>
+        <definition>std::tuple&lt; T, Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &gt; Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder::OgdenPotential</definition>
+        <argsstring>(const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;C, const double kappa, const double theta)</argsstring>
+        <name>OgdenPotential</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder::OgdenPotential</qualifiedname>
+        <param>
+          <type>const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;</type>
+          <declname>C</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>kappa</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>theta</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="226">$U_4$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1af72e3887c5a7337190dfc381f44f6766" kindref="member">OgdenPotential</ref>) and its first derivative w.r.t. C,. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><formula id="256">\[  \frac{\partial U_4}{\partial \boldsymbol C} = \frac{\partial U_4}{\partial J}\,\frac{J}{2}\boldsymbol C^{-T},
+  \qquad \frac{\partial U_4}{\partial J} = \frac{\kappa}{\theta}\,\frac{1-J^{-\theta}}{J}.
+\]</formula></para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, std::complex&lt;double&gt;. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>C</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Right Cauchy-Green tensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>kappa</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Bulk modulus. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>theta</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Shape parameter <formula id="184">$\theta$</formula> ( <formula id="233">$\neq 0$</formula>). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A tuple containing the (volumetric) energy density and its first derivative w.r.t. C. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="1366" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="1366" bodyend="1374"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_energy_density_functions_8h_1a1d9808dff29c16917691f906b287bef7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::tuple&lt; T, Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &gt;</type>
+        <definition>std::tuple&lt; T, Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &gt; Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder::LiuHofstetterMangPotential</definition>
+        <argsstring>(const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;C, const double kappa)</argsstring>
+        <name>LiuHofstetterMangPotential</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder::LiuHofstetterMangPotential</qualifiedname>
+        <param>
+          <type>const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;</type>
+          <declname>C</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>kappa</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="234">$U_5$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1ad3ea82edc6d97438ab065195d05e6121" kindref="member">LiuHofstetterMangPotential</ref>) and its first derivative w.r.t. C,. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><formula id="257">\[  \frac{\partial U_5}{\partial \boldsymbol C} = \frac{\partial U_5}{\partial J}\,\frac{J}{2}\boldsymbol C^{-T},
+  \qquad \frac{\partial U_5}{\partial J} = \kappa\ln J.
+\]</formula></para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, std::complex&lt;double&gt;. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>C</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Right Cauchy-Green tensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>kappa</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Bulk modulus. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A tuple containing the (volumetric) energy density and its first derivative w.r.t. C. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="1389" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="1389" bodyend="1396"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_energy_density_functions_8h_1a8b9500e99b5a7afcfea243e99218e40e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::tuple&lt; T, Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &gt;</type>
+        <definition>std::tuple&lt; T, Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &gt; Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder::DollSchweizerhofPotential</definition>
+        <argsstring>(const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;C, const double kappa, const double alpha, const double beta)</argsstring>
+        <name>DollSchweizerhofPotential</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder::DollSchweizerhofPotential</qualifiedname>
+        <param>
+          <type>const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;</type>
+          <declname>C</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>kappa</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>alpha</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>beta</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="236">$U_6$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a66521c0dedd8df976afce4bfc9711fce" kindref="member">DollSchweizerhofPotential</ref>) and its first derivative w.r.t. C,. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><formula id="258">\[  \frac{\partial U_6}{\partial \boldsymbol C} = \frac{\partial U_6}{\partial J}\,\frac{J}{2}\boldsymbol C^{-T},
+  \qquad \frac{\partial U_6}{\partial J} = \kappa\,\frac{J^\alpha - J^{-\beta}}{\alpha+\beta}.
+\]</formula></para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, std::complex&lt;double&gt;. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>C</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Right Cauchy-Green tensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>kappa</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Bulk modulus. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>alpha</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Shape parameter <formula id="185">$\alpha &gt; 0$</formula>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>beta</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Shape parameter <formula id="186">$\beta &gt; 1$</formula>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A tuple containing the (volumetric) energy density and its first derivative w.r.t. C. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="1413" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="1413" bodyend="1424"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_energy_density_functions_8h_1a639f350073f36f46f12d1098c2e6f178" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::tuple&lt; T, Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &gt;</type>
+        <definition>std::tuple&lt; T, Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &gt; Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder::GeneralizedDollSchweizerhofPotential</definition>
+        <argsstring>(const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;C, const double kappa, const std::span&lt; const double &gt; alphas, const std::span&lt; const double &gt; betas)</argsstring>
+        <name>GeneralizedDollSchweizerhofPotential</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder::GeneralizedDollSchweizerhofPotential</qualifiedname>
+        <param>
+          <type>const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;</type>
+          <declname>C</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>kappa</declname>
+        </param>
+        <param>
+          <type>const std::span&lt; const double &gt;</type>
+          <declname>alphas</declname>
+        </param>
+        <param>
+          <type>const std::span&lt; const double &gt;</type>
+          <declname>betas</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="244">$U_{6\,\rm gen}$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1af3ff8d526dfad2a5f0becf332b34ab42" kindref="member">GeneralizedDollSchweizerhofPotential</ref>) and its first derivative w.r.t. C,. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><formula id="259">\[  \frac{\partial U_{6\,\rm gen}}{\partial \boldsymbol C} = \frac{\partial U_{6\,\rm gen}}{\partial
+J}\,\frac{J}{2}\boldsymbol C^{-T}, \qquad \frac{\partial U_{6\,\rm gen}}{\partial J} = \kappa\,\frac{\sum_i
+(J^{\alpha_i} - J^{-\beta_i})}{\sum_i(\alpha_i+\beta_i)}. \]</formula></para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, std::complex&lt;double&gt;. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>C</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Right Cauchy-Green tensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>kappa</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Bulk modulus. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>alphas</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Shape parameters <formula id="187">$\alpha_i &gt; 0$</formula>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>betas</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Shape parameters <formula id="188">$\beta_i &gt; 1$</formula> (same, non-zero size as alphas). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A tuple containing the (volumetric) energy density and its first derivative w.r.t. C. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="1441" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="1441" bodyend="1450"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_energy_density_functions_8h_1afe6656f95170503644292e6cdd4c9b4d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::tuple&lt; T, Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &gt;</type>
+        <definition>std::tuple&lt; T, Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &gt; Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder::DollSchweizerhofExponentialPotential</definition>
+        <argsstring>(const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;C, const double kappa)</argsstring>
+        <name>DollSchweizerhofExponentialPotential</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder::DollSchweizerhofExponentialPotential</qualifiedname>
+        <param>
+          <type>const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;</type>
+          <declname>C</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>kappa</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="247">$U_7$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a1c8c1041b9af622dc8d2b1c539dcd1a2" kindref="member">DollSchweizerhofExponentialPotential</ref>) and its first derivative w.r.t. C,. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><formula id="260">\[  \frac{\partial U_7}{\partial \boldsymbol C} = \frac{\partial U_7}{\partial J}\,\frac{J}{2}\boldsymbol C^{-T},
+  \qquad \frac{\partial U_7}{\partial J} = \frac{\kappa}{2}\left(e^{J-1} - \frac{1}{J}\right).
+\]</formula></para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, std::complex&lt;double&gt;. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>C</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Right Cauchy-Green tensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>kappa</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Bulk modulus. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A tuple containing the (volumetric) energy density and its first derivative w.r.t. C. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="1465" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="1465" bodyend="1472"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_energy_density_functions_8h_1aec2576bd26717d27dbf0b8dc2da5b17c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::tuple&lt; T, Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &gt;</type>
+        <definition>std::tuple&lt; T, Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &gt; Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder::DollSchweizerhofLogarithmicPotential</definition>
+        <argsstring>(const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;C, const double kappa)</argsstring>
+        <name>DollSchweizerhofLogarithmicPotential</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::FirstOrder::DollSchweizerhofLogarithmicPotential</qualifiedname>
+        <param>
+          <type>const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;</type>
+          <declname>C</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>kappa</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="250">$U_8$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1aa7d576a420c9a8a1f297904a871a91af" kindref="member">DollSchweizerhofLogarithmicPotential</ref>) and its first derivative w.r.t. C,. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><formula id="261">\[  \frac{\partial U_8}{\partial \boldsymbol C} = \frac{\partial U_8}{\partial J}\,\frac{J}{2}\boldsymbol C^{-T},
+  \qquad \frac{\partial U_8}{\partial J} = \frac{\kappa}{2}\left(\ln J + \frac{J-1}{J}\right).
+\]</formula></para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, std::complex&lt;double&gt;. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>C</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Right Cauchy-Green tensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>kappa</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Bulk modulus. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A tuple containing the (volumetric) energy density and its first derivative w.r.t. C. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="1487" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="1487" bodyend="1494"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="1285" column="5"/>
+  </compounddef>
+</doxygen>

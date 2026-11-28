@@ -17,6 +17,7 @@
     <innerfile refid="_marmot_material_gradient_enhanced_hypo_elastic_wrapper_8h">MarmotMaterialGradientEnhancedHypoElasticWrapper.h</innerfile>
     <innerfile refid="_marmot_material_hughes_winget_8h">MarmotMaterialHughesWinget.h</innerfile>
     <innerfile refid="_marmot_material_point_solver_finite_strain_8h">MarmotMaterialPointSolverFiniteStrain.h</innerfile>
+    <innerfile refid="_marmot_right_cauchy_green_invariants_8h">MarmotRightCauchyGreenInvariants.h</innerfile>
     <innerfile refid="_marmot_stress_measures_8h">MarmotStressMeasures.h</innerfile>
     <briefdescription>
     </briefdescription>

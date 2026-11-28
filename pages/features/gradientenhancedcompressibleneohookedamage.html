@@ -58,7 +58,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="materials.html">Material models</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="at2phasefield.html">AT2 Phase Field Fracture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="b4.html">B4 model</a></li>
-<li class="toctree-l3"><a class="reference internal" href="compressibleneohooke.html">Compressible Neo Hooke model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compressiblehyperelasticity.html">Compressible hyperelasticity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="adcompressibleneohooke.html">Compressible Neo Hooke model (Automatic Differentiation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="compressiblefinitestrainlinearviscoelasticity.html">Compressible Finite-Strain Linear Viscoelasticity</a></li>
 <li class="toctree-l3"><a class="reference internal" href="finitestrainisotropicbiotviscoelasticity.html">Finite-Strain Isotropic Biot Viscoelasticity</a></li>
@@ -128,7 +128,7 @@
   <section id="gradient-enhanced-compressible-neo-hooke-damage">
 <h1>Gradient-enhanced compressible Neo-Hooke damage<a class="headerlink" href="#gradient-enhanced-compressible-neo-hooke-damage" title="Link to this heading"></a></h1>
 <p>A minimal, fully consistent reference model for <code class="docutils literal notranslate"><span class="pre">Marmot::Materials::MaterialGradientEnhancedFiniteStrain</span></code>: the compressible
-Neo-Hookean solid of <a class="reference internal" href="compressibleneohooke.html"><span class="doc">Compressible Neo Hooke model</span></a> with isotropic damage driven by the nonlocal field, in the spirit of
+Neo-Hookean solid of Pence &amp; Gou (see <a class="reference internal" href="compressiblehyperelasticity.html"><span class="doc">Compressible hyperelasticity</span></a>) with isotropic damage driven by the nonlocal field, in the spirit of
 the implicit-gradient damage model of Peerlings et al. (1996). It is registered as
 <code class="docutils literal notranslate"><span class="pre">GRADIENTENHANCEDCOMPRESSIBLENEOHOOKEDAMAGE</span></code>.</p>
 <section id="theory">
@@ -225,7 +225,8 @@ released by the damage increment, <span class="math notranslate nohighlight">\(\
   \kappa = \max_{t}\bigl(\kappa_0,\,\bar{N}\bigr), \qquad
   L = \sqrt{2\,\psi_0(\boldsymbol{F}) / E},
 \]</div>
- where <span class="math notranslate nohighlight">\( \psi_0 \)</span> and <span class="math notranslate nohighlight">\( \boldsymbol{\tau}_0 \)</span> are the energy density and Kirchhoff stress of the compressible neo-Hookean potential (PenceGouPotentialB, as in <a class="reference internal" href="compressibleneohooke.html#classMarmot_1_1Materials_1_1CompressibleNeoHooke"><span class="std std-ref">CompressibleNeoHooke</span></a>), <span class="math notranslate nohighlight">\( E = 9KG/(3K+G) \)</span>, so that <span class="math notranslate nohighlight">\( L \)</span> is an energy-equivalent strain which reduces to the axial strain in small-strain uniaxial stress. The nonlocal field <span class="math notranslate nohighlight">\( \bar{N} \)</span> solves <span class="math notranslate nohighlight">\( \bar{N} - l^2\nabla^2\bar{N} = L \)</span>, and    <div class="math notranslate nohighlight">
+ where <span class="math notranslate nohighlight">\( \psi_0 \)</span> and <span class="math notranslate nohighlight">\( \boldsymbol{\tau}_0 \)</span> are the energy density and Kirchhoff stress of the compressible neo-Hookean potential (PenceGouPotentialB, as in <a class="reference internal" href="compressiblehyperelasticity.html#classMarmot_1_1Materials_1_1CompressibleHyperelasticity"><span class="std std-ref">CompressibleHyperelasticity</span></a> with NeoHooke and DollSchweizerhof), <span class="math notranslate nohighlight">\( E = 9KG/(3K+G) \)</span>, so that <span class="math notranslate nohighlight">\( L \)</span> is an energy-equivalent strain which reduces to the axial strain in small-strain uniaxial stress. The nonlocal field <span class="math notranslate nohighlight">\( \bar{N} \)</span> solves  <span class="math notranslate nohighlight">\( \bar{N} -
+l^2\nabla^2\bar{N} = L \)</span>, and    <div class="math notranslate nohighlight">
 \[  D(\kappa) = 1 - \frac{\kappa_0}{\kappa}\exp\!\left(-\frac{\kappa - \kappa_0}{\kappa_f - \kappa_0}\right)
   \quad \text{for} \quad \kappa &gt; \kappa_0, \qquad D = 0 \quad \text{otherwise}.
 \]</div>

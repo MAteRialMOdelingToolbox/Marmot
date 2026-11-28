@@ -35,7 +35,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="349" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="349" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="426" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="426" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
@@ -104,7 +104,7 @@ F is evaluated once per unordered triple of the dim^2 directions (165 for dim = 
 <parametername>isSymmetric</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>if true, T is assumed to be symmetric, e.g. the right Cauchy-Green tensor, and F is assumed to be a transpose-invariant scalar function of T (as is the case for any scalar function built from tensor invariants). This further skips the triples whose transpose is evaluated anyway, exploiting the identity  <formula id="81">$ \partial^3 F/\partial T_{ij}\partial T_{kl}\partial T_{mn} = \partial^3
+<para>if true, T is assumed to be symmetric, e.g. the right Cauchy-Green tensor, and F is assumed to be a transpose-invariant scalar function of T (as is the case for any scalar function built from tensor invariants). This further skips the triples whose transpose is evaluated anyway, exploiting the identity  <formula id="84">$ \partial^3 F/\partial T_{ij}\partial T_{kl}\partial T_{mn} = \partial^3
  F/\partial T_{ji}\partial T_{lk}\partial T_{nm} $</formula>, which holds at a symmetric T for such functions (note: this mirrors all three index pairs simultaneously; mirroring any pair independently is in general NOT valid) </para>
 </parameterdescription>
 </parameteritem>
@@ -113,13 +113,13 @@ F is evaluated once per unordered triple of the dim^2 directions (165 for dim = 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="377" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="377" bodyend="438"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="454" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="454" bodyend="515"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="340" column="3"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="417" column="3"/>
   </compounddef>
 </doxygen>

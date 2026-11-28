@@ -3,6 +3,7 @@
   <compounddef id="namespace_marmot_1_1_continuum_mechanics" kind="namespace" language="C++">
     <compoundname>Marmot::ContinuumMechanics</compoundname>
     <innernamespace refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity">Marmot::ContinuumMechanics::Elasticity</innernamespace>
+    <innernamespace refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants">Marmot::ContinuumMechanics::Invariants</innernamespace>
     <innernamespace refid="namespace_marmot_1_1_continuum_mechanics_1_1_kinematics">Marmot::ContinuumMechanics::Kinematics</innernamespace>
     <innernamespace refid="namespace_marmot_1_1_continuum_mechanics_1_1_plasticity">Marmot::ContinuumMechanics::Plasticity</innernamespace>
     <innernamespace refid="namespace_marmot_1_1_continuum_mechanics_1_1_stress_measures">Marmot::ContinuumMechanics::StressMeasures</innernamespace>
@@ -11,6 +12,6 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotDeformationMeasures.h" line="30" column="1"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" line="61" column="1"/>
   </compounddef>
 </doxygen>

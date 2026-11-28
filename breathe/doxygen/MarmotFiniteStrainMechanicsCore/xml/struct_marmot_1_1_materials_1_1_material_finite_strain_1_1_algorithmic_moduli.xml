@@ -40,7 +40,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-Contains the algorithmic tangent moduli <formula id="32">$\frac{\partial \boldsymbol{\tau}}{\partial \boldsymbol{F}}$</formula> with respect to the deformation gradient <formula id="33">$\boldsymbol{F}$</formula>. </para>
+Contains the algorithmic tangent moduli <formula id="71">$\frac{\partial \boldsymbol{\tau}}{\partial \boldsymbol{F}}$</formula> with respect to the deformation gradient <formula id="72">$\boldsymbol{F}$</formula>. </para>
     </detaileddescription>
     <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="125" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="125" bodyend="127"/>
     <listofallmembers>

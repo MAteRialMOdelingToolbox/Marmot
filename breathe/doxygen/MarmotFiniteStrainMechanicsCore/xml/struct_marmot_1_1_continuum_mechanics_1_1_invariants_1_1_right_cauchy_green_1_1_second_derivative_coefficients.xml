@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_second_derivative_coefficients" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::SecondDerivativeCoefficients</compoundname>
+    <includes refid="_marmot_right_cauchy_green_invariants_8h" local="no">MarmotRightCauchyGreenInvariants.h</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_second_derivative_coefficients_1a6454eb1fae43dd0c5463b3ed9792272b" prot="public" static="no" mutable="no">
+        <type>std::array&lt; std::array&lt; std::array&lt; T, 3 &gt;, 3 &gt;, 3 &gt;</type>
+        <definition>std::array&lt; std::array&lt; std::array&lt; T, 3 &gt;, 3 &gt;, 3 &gt; Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::SecondDerivativeCoefficients&lt; T &gt;::dyads</definition>
+        <argsstring></argsstring>
+        <name>dyads</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::SecondDerivativeCoefficients::dyads</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+<para><formula id="16">$\Gamma_{a,bc}$</formula>, coefficients of the dyads of the first derivatives. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" line="110" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" bodystart="110" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_second_derivative_coefficients_1afad7923f49b0685855d6bb8459ee5cb1" prot="public" static="no" mutable="no">
+        <type>std::array&lt; T, 3 &gt;</type>
+        <definition>std::array&lt; T, 3 &gt; Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::SecondDerivativeCoefficients&lt; T &gt;::inverse</definition>
+        <argsstring></argsstring>
+        <name>inverse</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::SecondDerivativeCoefficients::inverse</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+<para><formula id="17">$\beta_a$</formula>, coefficient of <formula id="35">$C^{-1}_{li} C^{-1}_{jk}$</formula>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" line="112" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" bodystart="112" bodyend="112"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_second_derivative_coefficients_1a6c86cc91f9f7d010ab41cd39d41545f4" prot="public" static="no" mutable="no">
+        <type>std::array&lt; T, 3 &gt;</type>
+        <definition>std::array&lt; T, 3 &gt; Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::SecondDerivativeCoefficients&lt; T &gt;::identity</definition>
+        <argsstring></argsstring>
+        <name>identity</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::SecondDerivativeCoefficients::identity</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+<para><formula id="18">$\gamma_a$</formula>, coefficient of <formula id="36">$\delta_{ij}\delta_{kl} - \delta_{il}\delta_{jk}$</formula>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" line="114" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" bodystart="114" bodyend="114"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Second derivatives of three invariants w.r.t. <formula id="0">$\boldsymbol C$</formula> in compact form. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The second derivative of each invariant <formula id="14">$x_a$</formula> of <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a346b0e003e52811d671b212d616b6ffc" kindref="member">computeInvariants</ref> and <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1afc6525696afeceb86c26ca8a61afce7f" kindref="member">computeIsochoricInvariants</ref> is a combination of dyads of the first derivatives and of two fixed fourth-order tensors,      <formula id="15">\[  \frac{\partial^2 x_a}{\partial C_{ij}\partial C_{kl}} = \sum_{b,c} \Gamma_{a,bc}\,
+  \frac{\partial x_b}{\partial C_{ij}}\frac{\partial x_c}{\partial C_{kl}}
+  + \beta_a\, C^{-1}_{li} C^{-1}_{jk}
+  + \gamma_a \left(\delta_{ij}\delta_{kl} - \delta_{il}\delta_{jk}\right),
+\]</formula> so only the scalars <formula id="16">$\Gamma_{a,bc}$</formula>, <formula id="17">$\beta_a$</formula> and <formula id="18">$\gamma_a$</formula> are stored. <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a8ef6cd4ea877b33a66232e915dd0b051" kindref="member">composeWithInvariants</ref> assembles <formula id="2">$\partial^2\Psi/\partial\boldsymbol C\partial\boldsymbol C$</formula> from them in one pass; <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a1550286fcb6cea5a09ed54020ba029d7" kindref="member">secondDerivative</ref> returns the full tensor of one invariant.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, std::complex&lt;double&gt; or an automatic differentiation number. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" line="108" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" bodystart="108" bodyend="115"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_second_derivative_coefficients_1a6454eb1fae43dd0c5463b3ed9792272b" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::SecondDerivativeCoefficients</scope><name>dyads</name></member>
+      <member refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_second_derivative_coefficients_1a6c86cc91f9f7d010ab41cd39d41545f4" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::SecondDerivativeCoefficients</scope><name>identity</name></member>
+      <member refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_second_derivative_coefficients_1afad7923f49b0685855d6bb8459ee5cb1" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::SecondDerivativeCoefficients</scope><name>inverse</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

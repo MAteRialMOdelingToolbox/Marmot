@@ -1,0 +1,414 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green" kind="namespace" language="C++">
+    <compoundname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen</compoundname>
+    <innerclass refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_not_computed" prot="public">Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::NotComputed</innerclass>
+    <innerclass refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_scalar_derivatives" prot="public">Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::ScalarDerivatives</innerclass>
+    <innerclass refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_second_derivative_coefficients" prot="public">Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::SecondDerivativeCoefficients</innerclass>
+    <innerclass refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_invariants_and_derivatives" prot="public">Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::InvariantsAndDerivatives</innerclass>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a91b3e785be64389b5a206e45843b59c6" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::indexI1</definition>
+        <argsstring></argsstring>
+        <name>indexI1</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::indexI1</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>Position of <formula id="8">$I_1$</formula> or <formula id="9">$\bar I_1$</formula> in the invariant arrays. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" line="64" column="32" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1aa4f0177bd6b51286f9cbef14c715e029" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::indexI2</definition>
+        <argsstring></argsstring>
+        <name>indexI2</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::indexI2</qualifiedname>
+        <initializer>= 1</initializer>
+        <briefdescription>
+<para>Position of <formula id="10">$I_2$</formula> or <formula id="11">$\bar I_2$</formula> in the invariant arrays. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" line="66" column="32" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a98e2b57e4923cc2831103ccd807b0ddd" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::indexJ</definition>
+        <argsstring></argsstring>
+        <name>indexJ</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::indexJ</qualifiedname>
+        <initializer>= 2</initializer>
+        <briefdescription>
+<para>Position of <formula id="12">$J$</formula> in the invariant arrays. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" line="68" column="32" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" bodystart="68" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a408c71473933d097ba6848e88e3bce28" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::secondInvariant</definition>
+        <argsstring>(const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;C)</argsstring>
+        <name>secondInvariant</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::secondInvariant</qualifiedname>
+        <param>
+          <type>const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;</type>
+          <declname>C</declname>
+        </param>
+        <briefdescription>
+<para>Second principal invariant <formula id="19">$I_2 = \tfrac{1}{2}\left(I_1^2 - \mathrm{tr}\,\boldsymbol C^2\right)$</formula>, evaluated as the sum of the principal 2x2 minors of <formula id="0">$\boldsymbol C$</formula>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, std::complex&lt;double&gt; or an automatic differentiation number. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>C</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Right Cauchy-Green tensor. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><formula id="10">$I_2$</formula>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" line="211" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" bodystart="211" bodyend="214"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a346b0e003e52811d671b212d616b6ffc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>Order</declname>
+            <defname>Order</defname>
+          </param>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_invariants_and_derivatives" kindref="compound">InvariantsAndDerivatives</ref>&lt; T, Order &gt;</type>
+        <definition>InvariantsAndDerivatives&lt; T, Order &gt; Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::computeInvariants</definition>
+        <argsstring>(const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;C, const bool withI2=true)</argsstring>
+        <name>computeInvariants</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::computeInvariants</qualifiedname>
+        <param>
+          <type>const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;</type>
+          <declname>C</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>withI2</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>Compute the principal invariants <formula id="4">$(I_1, I_2, J)$</formula> of <formula id="0">$\boldsymbol C$</formula> and their derivatives w.r.t. <formula id="0">$\boldsymbol C$</formula> up to <computeroutput>Order</computeroutput>,. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><formula id="20">\[  \frac{\partial I_1}{\partial\boldsymbol C} = \boldsymbol I, \qquad
+  \frac{\partial I_2}{\partial\boldsymbol C} = I_1\boldsymbol I - \boldsymbol C^T, \qquad
+  \frac{\partial J}{\partial\boldsymbol C} = \frac{J}{2}\boldsymbol C^{-T},
+\]</formula>      <formula id="21">\[  \frac{\partial^2 I_2}{\partial C_{ij}\partial C_{kl}} = \delta_{ij}\delta_{kl} - \delta_{il}\delta_{jk},
+  \qquad
+  \frac{\partial^2 J}{\partial C_{ij}\partial C_{kl}} = \frac{J}{4}C^{-1}_{ji}C^{-1}_{lk} -
+  \frac{J}{2}C^{-1}_{jk}C^{-1}_{li}.
+\]</formula></para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Order</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Highest derivative to compute (0, 1 or 2). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, std::complex&lt;double&gt; or an automatic differentiation number. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>C</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Right Cauchy-Green tensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>withI2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pass <computeroutput>false</computeroutput> for a function that does not depend on <formula id="10">$I_2$</formula>, to skip its evaluation; <formula id="10">$I_2$</formula> and its first derivative are then zero and its second derivative is not meaningful. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The invariants and their derivatives. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" line="238" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" bodystart="238" bodyend="270"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1afc6525696afeceb86c26ca8a61afce7f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>Order</declname>
+            <defname>Order</defname>
+          </param>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_invariants_and_derivatives" kindref="compound">InvariantsAndDerivatives</ref>&lt; T, Order &gt;</type>
+        <definition>InvariantsAndDerivatives&lt; T, Order &gt; Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::computeIsochoricInvariants</definition>
+        <argsstring>(const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;C, const bool withI2=true)</argsstring>
+        <name>computeIsochoricInvariants</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::computeIsochoricInvariants</qualifiedname>
+        <param>
+          <type>const Math::Tensors::FastorTensors::Tensor33t&lt; T &gt; &amp;</type>
+          <declname>C</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>withI2</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>Compute the isochoric invariants <formula id="5">$(\bar I_1, \bar I_2, J)$</formula> of <formula id="0">$\boldsymbol C$</formula>, i.e. the invariants of <formula id="22">$\bar{\boldsymbol C} = J^{-2/3}\boldsymbol C$</formula> together with <formula id="12">$J$</formula>, and their derivatives w.r.t. <formula id="0">$\boldsymbol C$</formula> up to <computeroutput>Order</computeroutput>,. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><formula id="23">\[  \frac{\partial\bar I_1}{\partial\boldsymbol C} = J^{-2/3}\left(\boldsymbol I -
+  \frac{I_1}{3}\boldsymbol C^{-T}\right), \qquad
+  \frac{\partial\bar I_2}{\partial\boldsymbol C} = J^{-4/3}\left(I_1\boldsymbol I - \boldsymbol C^T -
+  \frac{2 I_2}{3}\boldsymbol C^{-T}\right).
+\]</formula> The derivatives of <formula id="9">$\bar I_1$</formula> and <formula id="11">$\bar I_2$</formula> are evaluated in this form, in which they vanish exactly at <formula id="24">$\boldsymbol C = \lambda\boldsymbol I$</formula>; assembling them from the derivatives of <formula id="4">$(I_1, I_2, J)$</formula> would leave the round-off of two large cancelling terms.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Order</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Highest derivative to compute (0, 1 or 2). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, std::complex&lt;double&gt; or an automatic differentiation number. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>C</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Right Cauchy-Green tensor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>withI2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pass <computeroutput>false</computeroutput> for a function that does not depend on <formula id="11">$\bar I_2$</formula>, to skip its evaluation; <formula id="11">$\bar I_2$</formula> and its first derivative are then zero and its second derivative is not meaningful. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The isochoric invariants and their derivatives. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" line="294" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" bodystart="294" bodyend="352"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a1550286fcb6cea5a09ed54020ba029d7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>Math::Tensors::FastorTensors::Tensor3333t&lt; T &gt;</type>
+        <definition>Math::Tensors::FastorTensors::Tensor3333t&lt; T &gt; Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::secondDerivative</definition>
+        <argsstring>(const InvariantsAndDerivatives&lt; T, 2 &gt; &amp;inv, const std::size_t a)</argsstring>
+        <name>secondDerivative</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::secondDerivative</qualifiedname>
+        <param>
+          <type>const <ref refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_invariants_and_derivatives" kindref="compound">InvariantsAndDerivatives</ref>&lt; T, 2 &gt; &amp;</type>
+          <declname>inv</declname>
+        </param>
+        <param>
+          <type>const std::size_t</type>
+          <declname>a</declname>
+        </param>
+        <briefdescription>
+<para>Full second derivative <formula id="25">$\partial^2 x_a/\partial\boldsymbol C\partial\boldsymbol C$</formula> of one invariant, from the compact form in <computeroutput>inv</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, std::complex&lt;double&gt; or an automatic differentiation number. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>inv</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Invariants of <formula id="0">$\boldsymbol C$</formula> and their derivatives, from <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a346b0e003e52811d671b212d616b6ffc" kindref="member">computeInvariants</ref> or <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1afc6525696afeceb86c26ca8a61afce7f" kindref="member">computeIsochoricInvariants</ref>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>a</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Index of the invariant (<ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a91b3e785be64389b5a206e45843b59c6" kindref="member">indexI1</ref>, <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1aa4f0177bd6b51286f9cbef14c715e029" kindref="member">indexI2</ref> or <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a98e2b57e4923cc2831103ccd807b0ddd" kindref="member">indexJ</ref>). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><formula id="25">$\partial^2 x_a/\partial\boldsymbol C\partial\boldsymbol C$</formula>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" line="412" column="45" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" bodystart="412" bodyend="423"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a8ef6cd4ea877b33a66232e915dd0b051" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>int</type>
+            <declname>Order</declname>
+            <defname>Order</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::composeWithInvariants</definition>
+        <argsstring>(const ScalarDerivatives&lt; T, Order &gt; &amp;f, const InvariantsAndDerivatives&lt; T, Order &gt; &amp;inv)</argsstring>
+        <name>composeWithInvariants</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::composeWithInvariants</qualifiedname>
+        <param>
+          <type>const <ref refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_scalar_derivatives" kindref="compound">ScalarDerivatives</ref>&lt; T, Order &gt; &amp;</type>
+          <declname>f</declname>
+        </param>
+        <param>
+          <type>const <ref refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_invariants_and_derivatives" kindref="compound">InvariantsAndDerivatives</ref>&lt; T, Order &gt; &amp;</type>
+          <declname>inv</declname>
+        </param>
+        <briefdescription>
+<para>Chain rule from the scalar derivatives of <formula id="26">$f(\boldsymbol x)$</formula> to the derivatives of <formula id="27">$\Psi(\boldsymbol C) = f(\boldsymbol x(\boldsymbol C))$</formula> w.r.t. <formula id="0">$\boldsymbol C$</formula>,. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><formula id="28">\[  \frac{\partial\Psi}{\partial\boldsymbol C} = \sum_a \frac{\partial f}{\partial x_a}
+  \frac{\partial x_a}{\partial\boldsymbol C}, \qquad
+  \frac{\partial^2\Psi}{\partial\boldsymbol C\partial\boldsymbol C} = \sum_{a,b}
+  \frac{\partial^2 f}{\partial x_a\partial x_b}
+  \frac{\partial x_a}{\partial\boldsymbol C}\otimes\frac{\partial x_b}{\partial\boldsymbol C} + \sum_a
+  \frac{\partial f}{\partial x_a}\frac{\partial^2 x_a}{\partial\boldsymbol C\partial\boldsymbol C}.
+\]</formula> The second derivatives of the invariants enter in their compact form (<ref refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_second_derivative_coefficients" kindref="compound">SecondDerivativeCoefficients</ref>), so the fourth-order tensor is assembled in one pass.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type, e.g. double, std::complex&lt;double&gt; or an automatic differentiation number. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Order</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Highest derivative to compute (0, 1 or 2). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>f</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><formula id="29">$f$</formula> and its derivatives w.r.t. the invariants in <computeroutput>inv</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>inv</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Invariants of <formula id="0">$\boldsymbol C$</formula> and their derivatives, from <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a346b0e003e52811d671b212d616b6ffc" kindref="member">computeInvariants</ref> or <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1afc6525696afeceb86c26ca8a61afce7f" kindref="member">computeIsochoricInvariants</ref>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><formula id="30">$\Psi$</formula> for <computeroutput>Order</computeroutput> 0, the tuple <formula id="31">$(\Psi, \partial\Psi/\partial\boldsymbol C)$</formula> for <computeroutput>Order</computeroutput> 1 and the tuple  <formula id="32">$(\Psi, \partial\Psi/\partial\boldsymbol C, \partial^2\Psi/\partial\boldsymbol
+C\partial\boldsymbol C)$</formula> for <computeroutput>Order</computeroutput> 2. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" line="448" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" bodystart="448" bodyend="482"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Invariants of the right Cauchy-Green tensor <formula id="0">$\boldsymbol C$</formula> and their derivatives w.r.t. <formula id="0">$\boldsymbol C$</formula>, and the chain rule that turns the scalar derivatives of an isotropic function of these invariants into <formula id="1">$\partial\Psi/\partial\boldsymbol C$</formula> and <formula id="2">$\partial^2\Psi/\partial\boldsymbol C\partial\boldsymbol C$</formula>. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Two sets of three invariants <formula id="3">$\boldsymbol x$</formula> are available, the principal invariants <formula id="4">$(I_1, I_2, J)$</formula> (<ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a346b0e003e52811d671b212d616b6ffc" kindref="member">computeInvariants</ref>) and the isochoric invariants <formula id="5">$(\bar I_1, \bar I_2, J)$</formula> (<ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1afc6525696afeceb86c26ca8a61afce7f" kindref="member">computeIsochoricInvariants</ref>), with      <formula id="6">\[  I_1 = \mathrm{tr}\,\boldsymbol C, \qquad
+  I_2 = \tfrac{1}{2}\left(I_1^2 - \mathrm{tr}\,\boldsymbol C^2\right), \qquad
+  J = \sqrt{\det\boldsymbol C}, \qquad
+  \bar I_1 = J^{-2/3} I_1, \qquad \bar I_2 = J^{-4/3} I_2.
+\]</formula> All derivatives treat <formula id="0">$\boldsymbol C$</formula> as a general (not necessarily symmetric) tensor, i.e. they are the derivatives w.r.t. the nine independent components <formula id="7">$C_{ij}$</formula>, as obtained from automatic or complex-step differentiation.</para>
+<para>A model only provides a scalar function with its scalar derivatives (<ref refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_scalar_derivatives" kindref="compound">ScalarDerivatives</ref>); the tensor algebra is written once, in the two functions computing the invariants and in <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a8ef6cd4ea877b33a66232e915dd0b051" kindref="member">composeWithInvariants</ref>: <programlisting><codeline><highlight class="keyword">using<sp/>namespace<sp/></highlight><highlight class="normal"><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green" kindref="compound">Marmot::ContinuumMechanics::Invariants::RightCauchyGreen</ref>;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>inv<sp/>=<sp/><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1afc6525696afeceb86c26ca8a61afce7f" kindref="member">computeIsochoricInvariants&lt; 2 &gt;</ref>(<sp/>C<sp/>);</highlight></codeline>
+<codeline><highlight class="normal"><ref refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_scalar_derivatives" kindref="compound">ScalarDerivatives&lt; double, 2 &gt;</ref><sp/>f;<sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>f(<sp/>Ibar1,<sp/>Ibar2,<sp/>J<sp/>),<sp/>its<sp/>gradient<sp/>and<sp/>Hessian</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">...</highlight></codeline>
+<codeline><highlight class="normal">const<sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>[psi,<sp/>dPsi_dC,<sp/>d2Psi_dCdC]<sp/>=<sp/><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a8ef6cd4ea877b33a66232e915dd0b051" kindref="member">composeWithInvariants</ref>(<sp/>f,<sp/>inv<sp/>);</highlight></codeline>
+</programlisting> </para>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotRightCauchyGreenInvariants.h" line="61" column="1"/>
+  </compounddef>
+</doxygen>
