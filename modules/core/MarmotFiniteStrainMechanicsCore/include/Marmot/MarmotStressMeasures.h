@@ -128,6 +128,13 @@ namespace Marmot::ContinuumMechanics::StressMeasures {
      * C\partial\boldsymbol C\f$; for a derivative w.r.t. the Green-Lagrange strain, \f$\partial\boldsymbol
      * S/\partial\boldsymbol C = \tfrac{1}{2}\,\partial\boldsymbol S/\partial\boldsymbol E\f$.
      *
+     * @note The contractions are written as plain loops on purpose, although Fastor's einsum would read better:
+     * this function is called in every stress update, and the same contractions with einsum took about twice as
+     * long in a benchmark (about 150 ns against 250 to 350 ns per call, GCC 15, -O3). The loops add the two
+     * Kronecker-delta terms to 18 entries only, where einsum forms full outer products with the identity, and they
+     * write the result in its final index order, where einsum permutes a temporary; these are the likely causes.
+     * Memory alignment (FASTOR_DONT_ALIGN) and -march=native do not change the ratio.
+     *
      * @tparam T Scalar type, e.g. double, float
      * @param PK2 2nd Piola-Kirchhoff stress
      * @param dPK2_dC Derivative of the 2nd Piola-Kirchhoff stress w.r.t. the right Cauchy-Green tensor
