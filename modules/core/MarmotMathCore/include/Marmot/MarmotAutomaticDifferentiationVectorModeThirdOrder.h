@@ -431,7 +431,7 @@ namespace Marmot::Math::Differentiation::Automatic::VectorMode {
   [[gnu::always_inline]] inline Dual3rd< N > chain( const Dual3rd< N >& a, double f0, double f1, double f2, double f3 )
   {
     using D        = Dual3rd< N >;
-    using L        = Dual2nd< N >;
+    using Lower    = Dual2nd< N >;
     D r            = D::resultFor( a.mask() );
     r.val()        = f0;
     const auto& ag = a.gradient();
@@ -440,12 +440,13 @@ namespace Marmot::Math::Differentiation::Automatic::VectorMode {
     auto&       rg = r.gradient();
     auto&       rh = r.hessian();
     auto&       rt = r.thirdDerivatives();
-    L::forEachDirection( a.mask(), [&]( std::size_t i ) { rg[i] = f1 * ag[i]; } );
-    L::forEachRow( a.mask(),
-                   [&]( std::size_t i, std::size_t j, std::size_t k ) { rh[k] = f1 * ah[k] + f2 * ag[i] * ag[j]; } );
+    Lower::forEachDirection( a.mask(), [&]( std::size_t i ) { rg[i] = f1 * ag[i]; } );
+    Lower::forEachRow( a.mask(), [&]( std::size_t i, std::size_t j, std::size_t k ) {
+      rh[k] = f1 * ah[k] + f2 * ag[i] * ag[j];
+    } );
     D::forEachThirdRow( a.mask(), [&]( std::size_t i, std::size_t j, std::size_t q ) {
       // the Hessian entries ( i, k ) and ( j, k ), k >= j >= i, are at iRow + k and jRow + k
-      const std::size_t iRow = L::rowStart( i ) - i, jRow = L::rowStart( j ) - j;
+      const std::size_t iRow = Lower::rowStart( i ) - i, jRow = Lower::rowStart( j ) - j;
       const double      agi = ag[i], agj = ag[j], ahij = ah[iRow + j], f3gg = f3 * agi * agj;
       for ( std::size_t k = j; k < N; k++, q++ )
         rt[q] = f1 * at[q] + f2 * ( agi * ah[jRow + k] + agj * ah[iRow + k] + ag[k] * ahij ) + f3gg * ag[k];
@@ -464,7 +465,7 @@ namespace Marmot::Math::Differentiation::Automatic::VectorMode {
   [[gnu::always_inline]] inline Dual3rd< N > operator*( const Dual3rd< N >& a, const Dual3rd< N >& b )
   {
     using D                = Dual3rd< N >;
-    using L                = Dual2nd< N >;
+    using Lower            = Dual2nd< N >;
     const double        av = a.val(), bv = b.val();
     const std::uint64_t m = a.mask() | b.mask();
     D                   r = D::resultFor( m );
@@ -479,13 +480,13 @@ namespace Marmot::Math::Differentiation::Automatic::VectorMode {
     auto&       rh        = r.hessian();
     auto&       rt        = r.thirdDerivatives();
     // rows outside m stay zero; within a row, the entries of the directions outside m compute to zero
-    L::forEachDirection( m, [&]( std::size_t i ) { rg[i] = av * bg[i] + bv * ag[i]; } );
-    L::forEachRow( m, [&]( std::size_t i, std::size_t j, std::size_t k ) {
+    Lower::forEachDirection( m, [&]( std::size_t i ) { rg[i] = av * bg[i] + bv * ag[i]; } );
+    Lower::forEachRow( m, [&]( std::size_t i, std::size_t j, std::size_t k ) {
       rh[k] = av * bh[k] + bv * ah[k] + ag[i] * bg[j] + bg[i] * ag[j];
     } );
     D::forEachThirdRow( m, [&]( std::size_t i, std::size_t j, std::size_t q ) {
       // the Hessian entries ( i, k ) and ( j, k ), k >= j >= i, are at iRow + k and jRow + k
-      const std::size_t iRow = L::rowStart( i ) - i, jRow = L::rowStart( j ) - j;
+      const std::size_t iRow = Lower::rowStart( i ) - i, jRow = Lower::rowStart( j ) - j;
       const double      agi = ag[i], agj = ag[j], ahij = ah[iRow + j];
       const double      bgi = bg[i], bgj = bg[j], bhij = bh[iRow + j];
       for ( std::size_t k = j; k < N; k++, q++ )
@@ -546,7 +547,7 @@ namespace Marmot::Math::Differentiation::Automatic::VectorMode {
                                                                 double              cb )
   {
     using D               = Dual3rd< N >;
-    using L               = Dual2nd< N >;
+    using Lower           = Dual2nd< N >;
     const std::uint64_t m = a.mask() | b.mask();
     D                   r = D::resultFor( m );
     r.val()               = ca * a.val() + cb * b.val();
@@ -559,8 +560,8 @@ namespace Marmot::Math::Differentiation::Automatic::VectorMode {
     auto&       rg        = r.gradient();
     auto&       rh        = r.hessian();
     auto&       rt        = r.thirdDerivatives();
-    L::forEachDirection( m, [&]( std::size_t i ) { rg[i] = ca * ag[i] + cb * bg[i]; } );
-    L::forEachRow( m, [&]( std::size_t, std::size_t, std::size_t k ) { rh[k] = ca * ah[k] + cb * bh[k]; } );
+    Lower::forEachDirection( m, [&]( std::size_t i ) { rg[i] = ca * ag[i] + cb * bg[i]; } );
+    Lower::forEachRow( m, [&]( std::size_t, std::size_t, std::size_t k ) { rh[k] = ca * ah[k] + cb * bh[k]; } );
     D::forEachThirdEntry( m, [&]( std::size_t q ) { rt[q] = ca * at[q] + cb * bt[q]; } );
     return r;
   }
@@ -575,7 +576,7 @@ namespace Marmot::Math::Differentiation::Automatic::VectorMode {
   [[gnu::always_inline]] inline Dual3rd< N > scaled( const Dual3rd< N >& a, double c )
   {
     using D        = Dual3rd< N >;
-    using L        = Dual2nd< N >;
+    using Lower    = Dual2nd< N >;
     D r            = D::resultFor( a.mask() );
     r.val()        = c * a.val();
     const auto& ag = a.gradient();
@@ -584,8 +585,8 @@ namespace Marmot::Math::Differentiation::Automatic::VectorMode {
     auto&       rg = r.gradient();
     auto&       rh = r.hessian();
     auto&       rt = r.thirdDerivatives();
-    L::forEachDirection( a.mask(), [&]( std::size_t i ) { rg[i] = c * ag[i]; } );
-    L::forEachRow( a.mask(), [&]( std::size_t, std::size_t, std::size_t k ) { rh[k] = c * ah[k]; } );
+    Lower::forEachDirection( a.mask(), [&]( std::size_t i ) { rg[i] = c * ag[i]; } );
+    Lower::forEachRow( a.mask(), [&]( std::size_t, std::size_t, std::size_t k ) { rh[k] = c * ah[k]; } );
     D::forEachThirdEntry( a.mask(), [&]( std::size_t q ) { rt[q] = c * at[q]; } );
     return r;
   }
