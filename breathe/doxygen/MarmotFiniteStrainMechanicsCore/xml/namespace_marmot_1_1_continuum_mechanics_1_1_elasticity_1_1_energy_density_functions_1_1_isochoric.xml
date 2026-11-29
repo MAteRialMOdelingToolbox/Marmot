@@ -36,9 +36,9 @@
 <para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kindref="compound">Isochoric</ref> Mooney-Rivlin hyperelastic energy density function (no volumetric term; combine with a <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> potential, see #DecoupledPotential). </para>
         </briefdescription>
         <detaileddescription>
-<para>The isochoric energy density is   <formula id="191">\[   W_{\rm iso} = C_{10} (\bar{I}_1 - 3) + C_{01} (\bar{I}_2 - 3)
-\]</formula> where <formula id="192">$ \bar{I}_1 = I_1 J^{-2/3} $</formula> and <formula id="193">$ \bar{I}_2 = I_2 J^{-4/3} $</formula> are the first and second invariant of the isochoric right Cauchy-Green tensor, respectively,  <formula id="194">$ I_1 =
- \text{tr}(\boldsymbol{C}) $</formula> and <formula id="168">$ I_2 = 0.5 (I_1^2 - \text{tr}(\boldsymbol{C}^2)) $</formula> are the first and second invariant of the right Cauchy-Green tensor <formula id="149">$ \boldsymbol{C} = \boldsymbol{F}^T \boldsymbol{F} $</formula>,  <formula id="195">$J = \sqrt{\det(\boldsymbol{C})} = \det(\boldsymbol{F}) $</formula> is the determinant of the deformation gradient.</para>
+<para>The isochoric energy density is   <formula id="204">\[   W_{\rm iso} = C_{10} (\bar{I}_1 - 3) + C_{01} (\bar{I}_2 - 3)
+\]</formula> where <formula id="205">$ \bar{I}_1 = I_1 J^{-2/3} $</formula> and <formula id="206">$ \bar{I}_2 = I_2 J^{-4/3} $</formula> are the first and second invariant of the isochoric right Cauchy-Green tensor, respectively,  <formula id="207">$ I_1 =
+ \text{tr}(\boldsymbol{C}) $</formula> and <formula id="181">$ I_2 = 0.5 (I_1^2 - \text{tr}(\boldsymbol{C}^2)) $</formula> are the first and second invariant of the right Cauchy-Green tensor <formula id="162">$ \boldsymbol{C} = \boldsymbol{F}^T \boldsymbol{F} $</formula>,  <formula id="208">$J = \sqrt{\det(\boldsymbol{C})} = \det(\boldsymbol{F}) $</formula> is the determinant of the deformation gradient.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>
@@ -112,8 +112,8 @@
 <para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kindref="compound">Isochoric</ref> <ref refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1_1_yeoh" kindref="compound">Yeoh</ref> hyperelastic energy density function (no volumetric term; combine with a <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> potential, see #DecoupledPotential). </para>
         </briefdescription>
         <detaileddescription>
-<para>The isochoric energy density is   <formula id="196">\[   W_{\rm iso} = C_{10} (\bar{I}_1 - 3) + C_{20} (\bar{I}_1 - 3)^2 + C_{30} (\bar{I}_1 - 3)^3
-\]</formula> where <formula id="174">$\bar{I}_1 = I_1 J^{-2/3}$</formula>, <formula id="175">$I_1 = \mathrm{tr}(\boldsymbol{C})$</formula>, and <formula id="176">$J = \sqrt{\det(\boldsymbol{C})}$</formula>.</para>
+<para>The isochoric energy density is   <formula id="209">\[   W_{\rm iso} = C_{10} (\bar{I}_1 - 3) + C_{20} (\bar{I}_1 - 3)^2 + C_{30} (\bar{I}_1 - 3)^3
+\]</formula> where <formula id="187">$\bar{I}_1 = I_1 J^{-2/3}$</formula>, <formula id="188">$I_1 = \mathrm{tr}(\boldsymbol{C})$</formula>, and <formula id="189">$J = \sqrt{\det(\boldsymbol{C})}$</formula>.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>
@@ -187,8 +187,8 @@
 <para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kindref="compound">Isochoric</ref> neo-Hookean hyperelastic energy density function (no volumetric term; combine with <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1abd92bfd1810dc623a7dc90840cf46949" kindref="member">Volumetric::PenaltyPotential</ref> for the shared volumetric term), acc. Pence &amp; Gou (2015). </para>
         </briefdescription>
         <detaileddescription>
-<para>The isochoric energy density is   <formula id="197">\[  W_{\rm iso} = \frac{\mu}{2}\left(\bar I_1 - 3\right)
-\]</formula> where <formula id="198">$\bar I_1 = I_1 J^{-2/3}$</formula>, <formula id="199">$I_1 = \mathrm{tr}(\boldsymbol C)$</formula>, and <formula id="158">$J = \sqrt{\det\boldsymbol C}$</formula>.</para>
+<para>The isochoric energy density is   <formula id="210">\[  W_{\rm iso} = \frac{\mu}{2}\left(\bar I_1 - 3\right)
+\]</formula> where <formula id="211">$\bar I_1 = I_1 J^{-2/3}$</formula>, <formula id="212">$I_1 = \mathrm{tr}(\boldsymbol C)$</formula>, and <formula id="171">$J = \sqrt{\det\boldsymbol C}$</formula>.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>
@@ -250,9 +250,9 @@
 <para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kindref="compound">Isochoric</ref> Arruda-Boyce 8-chain hyperelastic energy density function (isochoric part only <ndash/> no volumetric term, since the classical 8-chain derivation is purely isochoric; combine with e.g. <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1abd92bfd1810dc623a7dc90840cf46949" kindref="member">Volumetric::PenaltyPotential</ref>), via the closed-form Cohen (1991) Pade approximation to the inverse Langevin function. </para>
         </briefdescription>
         <detaileddescription>
-<para>The isochoric energy density is    <formula id="200">\[  W_{AB} = \frac{\mu}{6}\left(\bar I_1 - 3\right) - \mu \lambda_L^2 \ln\left(
+<para>The isochoric energy density is    <formula id="213">\[  W_{AB} = \frac{\mu}{6}\left(\bar I_1 - 3\right) - \mu \lambda_L^2 \ln\left(
   \frac{1 - \bar I_1/(3\lambda_L^2)}{1 - 1/\lambda_L^2} \right)
-\]</formula> where <formula id="198">$\bar I_1 = I_1 J^{-2/3}$</formula>, <formula id="199">$I_1 = \mathrm{tr}(\boldsymbol C)$</formula>, <formula id="201">$J=\sqrt{\det\boldsymbol C}$</formula>, <formula id="202">$\mu$</formula> is the shear-modulus-like parameter, and <formula id="203">$\lambda_L$</formula> is the locking stretch. Reduces exactly to the isochoric part of <ref refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_coupled_1_1_standard_neo_hooke" kindref="compound">Coupled::StandardNeoHooke</ref> as <formula id="204">$\lambda_L\to\infty$</formula>, and is exactly stress-free (zero energy and zero gradient) at <formula id="205">$\boldsymbol C=\boldsymbol I$</formula> for any finite <formula id="203">$\lambda_L$</formula>, since <formula id="9">$\bar I_1$</formula> is invariant under <formula id="206">$\boldsymbol C \to \lambda\boldsymbol C$</formula> for any scalar <formula id="207">$\lambda$</formula>.</para>
+\]</formula> where <formula id="211">$\bar I_1 = I_1 J^{-2/3}$</formula>, <formula id="212">$I_1 = \mathrm{tr}(\boldsymbol C)$</formula>, <formula id="214">$J=\sqrt{\det\boldsymbol C}$</formula>, <formula id="215">$\mu$</formula> is the shear-modulus-like parameter, and <formula id="216">$\lambda_L$</formula> is the locking stretch. Reduces exactly to the isochoric part of <ref refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_coupled_1_1_standard_neo_hooke" kindref="compound">Coupled::StandardNeoHooke</ref> as <formula id="217">$\lambda_L\to\infty$</formula>, and is exactly stress-free (zero energy and zero gradient) at <formula id="218">$\boldsymbol C=\boldsymbol I$</formula> for any finite <formula id="216">$\lambda_L$</formula>, since <formula id="9">$\bar I_1$</formula> is invariant under <formula id="219">$\boldsymbol C \to \lambda\boldsymbol C$</formula> for any scalar <formula id="220">$\lambda$</formula>.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>
@@ -283,7 +283,7 @@
 <parametername>lambdaL</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Locking stretch (must be &gt; 1; the model has a genuine physical/numerical singularity as the average chain stretch approaches <formula id="203">$\lambda_L$</formula>). </para>
+<para>Locking stretch (must be &gt; 1; the model has a genuine physical/numerical singularity as the average chain stretch approaches <formula id="216">$\lambda_L$</formula>). </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -297,7 +297,7 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Purely isochoric (volume-preserving) hyperelastic energy density functions <formula id="157">$\Psi_{\rm iso}(\bar{\boldsymbol C})$</formula>, <formula id="22">$\bar{\boldsymbol C} = J^{-2/3}\boldsymbol C$</formula>. </para>
+<para>Purely isochoric (volume-preserving) hyperelastic energy density functions <formula id="170">$\Psi_{\rm iso}(\bar{\boldsymbol C})$</formula>, <formula id="22">$\bar{\boldsymbol C} = J^{-2/3}\boldsymbol C$</formula>. </para>
     </briefdescription>
     <detaileddescription>
 <para>They carry no volumetric stiffness; combine them with a potential from <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric</ref> via #DecoupledPotential or #makeDecoupledPotential. </para>

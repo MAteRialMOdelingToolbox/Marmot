@@ -11,7 +11,7 @@
         <name>C10</name>
         <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::MooneyRivlin::C10</qualifiedname>
         <briefdescription>
-<para>Parameter <formula id="180">$C_{10}$</formula>. </para>
+<para>Parameter <formula id="193">$C_{10}$</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -26,7 +26,7 @@
         <name>C01</name>
         <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::MooneyRivlin::C01</qualifiedname>
         <briefdescription>
-<para>Parameter <formula id="183">$C_{01}$</formula>. </para>
+<para>Parameter <formula id="196">$C_{01}$</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

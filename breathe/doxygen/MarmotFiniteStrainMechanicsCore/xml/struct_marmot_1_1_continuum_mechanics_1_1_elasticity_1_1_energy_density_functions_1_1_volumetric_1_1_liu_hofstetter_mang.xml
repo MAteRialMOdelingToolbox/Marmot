@@ -64,7 +64,7 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Scalar function <formula id="156">$U(J)$</formula> of the Liu-Hofstetter-Mang volumetric potential, see <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1ad3ea82edc6d97438ab065195d05e6121" kindref="member">LiuHofstetterMangPotential</ref>; for Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::DecoupledPotential. </para>
+<para>Scalar function <formula id="169">$U(J)$</formula> of the Liu-Hofstetter-Mang volumetric potential, see <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1ad3ea82edc6d97438ab065195d05e6121" kindref="member">LiuHofstetterMangPotential</ref>; for Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::DecoupledPotential. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>

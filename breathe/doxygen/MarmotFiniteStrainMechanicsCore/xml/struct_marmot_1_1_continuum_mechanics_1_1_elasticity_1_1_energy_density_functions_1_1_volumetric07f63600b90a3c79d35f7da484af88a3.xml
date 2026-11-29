@@ -26,7 +26,7 @@
         <name>alphas</name>
         <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::GeneralizedDollSchweizerhof::alphas</qualifiedname>
         <briefdescription>
-<para>Shape parameters <formula id="187">$\alpha_i &gt; 0$</formula> (not owned). </para>
+<para>Shape parameters <formula id="200">$\alpha_i &gt; 0$</formula> (not owned). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -41,7 +41,7 @@
         <name>betas</name>
         <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::GeneralizedDollSchweizerhof::betas</qualifiedname>
         <briefdescription>
-<para>Shape parameters <formula id="188">$\beta_i &gt; 1$</formula> (not owned). </para>
+<para>Shape parameters <formula id="201">$\beta_i &gt; 1$</formula> (not owned). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -94,7 +94,7 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Scalar function <formula id="156">$U(J)$</formula> of the generalized Doll-Schweizerhof volumetric potential, see <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1af3ff8d526dfad2a5f0becf332b34ab42" kindref="member">GeneralizedDollSchweizerhofPotential</ref>; for Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::DecoupledPotential. </para>
+<para>Scalar function <formula id="169">$U(J)$</formula> of the generalized Doll-Schweizerhof volumetric potential, see <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1af3ff8d526dfad2a5f0becf332b34ab42" kindref="member">GeneralizedDollSchweizerhofPotential</ref>; for Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::DecoupledPotential. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>

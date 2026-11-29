@@ -26,7 +26,7 @@
         <name>theta</name>
         <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::Ogden::theta</qualifiedname>
         <briefdescription>
-<para>Exponent <formula id="184">$\theta$</formula>. </para>
+<para>Exponent <formula id="197">$\theta$</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -79,7 +79,7 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Scalar function <formula id="156">$U(J)$</formula> of the <ref refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1_1_ogden" kindref="compound">Ogden</ref> volumetric potential, see <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1af72e3887c5a7337190dfc381f44f6766" kindref="member">OgdenPotential</ref>; for Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::DecoupledPotential. </para>
+<para>Scalar function <formula id="169">$U(J)$</formula> of the <ref refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1_1_ogden" kindref="compound">Ogden</ref> volumetric potential, see <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1af72e3887c5a7337190dfc381f44f6766" kindref="member">OgdenPotential</ref>; for Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::DecoupledPotential. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>

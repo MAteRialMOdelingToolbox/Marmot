@@ -80,7 +80,7 @@
           <declname>kappa</declname>
         </param>
         <briefdescription>
-<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="220">$U_1$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a270a76c479f9bf6bc2b7edc91281028d" kindref="member">SussmanBathePotential</ref>) and its first and second derivative w.r.t. C. </para>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="233">$U_1$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a270a76c479f9bf6bc2b7edc91281028d" kindref="member">SussmanBathePotential</ref>) and its first and second derivative w.r.t. C. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -137,7 +137,7 @@
           <declname>kappa</declname>
         </param>
         <briefdescription>
-<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="223">$U_3$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a76614e15489f36d2518abda0e012749c" kindref="member">SimoTaylorPotential</ref>) and its first and second derivative w.r.t. C. </para>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="236">$U_3$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a76614e15489f36d2518abda0e012749c" kindref="member">SimoTaylorPotential</ref>) and its first and second derivative w.r.t. C. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -198,7 +198,7 @@
           <declname>theta</declname>
         </param>
         <briefdescription>
-<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="226">$U_4$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1af72e3887c5a7337190dfc381f44f6766" kindref="member">OgdenPotential</ref>) and its first and second derivative w.r.t. C. </para>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="239">$U_4$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1af72e3887c5a7337190dfc381f44f6766" kindref="member">OgdenPotential</ref>) and its first and second derivative w.r.t. C. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -231,7 +231,7 @@
 <parametername>theta</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Shape parameter <formula id="184">$\theta$</formula> ( <formula id="233">$\neq 0$</formula>). </para>
+<para>Shape parameter <formula id="197">$\theta$</formula> ( <formula id="246">$\neq 0$</formula>). </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -263,7 +263,7 @@
           <declname>kappa</declname>
         </param>
         <briefdescription>
-<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="234">$U_5$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1ad3ea82edc6d97438ab065195d05e6121" kindref="member">LiuHofstetterMangPotential</ref>) and its first and second derivative w.r.t. C. </para>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="247">$U_5$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1ad3ea82edc6d97438ab065195d05e6121" kindref="member">LiuHofstetterMangPotential</ref>) and its first and second derivative w.r.t. C. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -328,7 +328,7 @@
           <declname>beta</declname>
         </param>
         <briefdescription>
-<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="236">$U_6$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a66521c0dedd8df976afce4bfc9711fce" kindref="member">DollSchweizerhofPotential</ref>) and its first and second derivative w.r.t. C. </para>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="249">$U_6$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a66521c0dedd8df976afce4bfc9711fce" kindref="member">DollSchweizerhofPotential</ref>) and its first and second derivative w.r.t. C. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -361,7 +361,7 @@
 <parametername>alpha</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Shape parameter <formula id="185">$\alpha &gt; 0$</formula>. </para>
+<para>Shape parameter <formula id="198">$\alpha &gt; 0$</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -369,7 +369,7 @@
 <parametername>beta</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Shape parameter <formula id="186">$\beta &gt; 1$</formula>. </para>
+<para>Shape parameter <formula id="199">$\beta &gt; 1$</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -409,7 +409,7 @@
           <declname>betas</declname>
         </param>
         <briefdescription>
-<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="244">$U_{6\,\rm gen}$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1af3ff8d526dfad2a5f0becf332b34ab42" kindref="member">GeneralizedDollSchweizerhofPotential</ref>) and its first and second derivative w.r.t. C. </para>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="257">$U_{6\,\rm gen}$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1af3ff8d526dfad2a5f0becf332b34ab42" kindref="member">GeneralizedDollSchweizerhofPotential</ref>) and its first and second derivative w.r.t. C. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -442,7 +442,7 @@
 <parametername>alphas</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Shape parameters <formula id="187">$\alpha_i &gt; 0$</formula>. </para>
+<para>Shape parameters <formula id="200">$\alpha_i &gt; 0$</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -450,7 +450,7 @@
 <parametername>betas</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Shape parameters <formula id="188">$\beta_i &gt; 1$</formula> (same, non-zero size as alphas). </para>
+<para>Shape parameters <formula id="201">$\beta_i &gt; 1$</formula> (same, non-zero size as alphas). </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -482,7 +482,7 @@
           <declname>kappa</declname>
         </param>
         <briefdescription>
-<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="247">$U_7$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a1c8c1041b9af622dc8d2b1c539dcd1a2" kindref="member">DollSchweizerhofExponentialPotential</ref>) and its first and second derivative w.r.t. C. </para>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="260">$U_7$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a1c8c1041b9af622dc8d2b1c539dcd1a2" kindref="member">DollSchweizerhofExponentialPotential</ref>) and its first and second derivative w.r.t. C. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -539,7 +539,7 @@
           <declname>kappa</declname>
         </param>
         <briefdescription>
-<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="250">$U_8$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1aa7d576a420c9a8a1f297904a871a91af" kindref="member">DollSchweizerhofLogarithmicPotential</ref>) and its first and second derivative w.r.t. C. </para>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="263">$U_8$</formula> (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1aa7d576a420c9a8a1f297904a871a91af" kindref="member">DollSchweizerhofLogarithmicPotential</ref>) and its first and second derivative w.r.t. C. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>

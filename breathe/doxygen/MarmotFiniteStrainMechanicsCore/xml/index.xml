@@ -530,6 +530,7 @@
   </compound>
   <compound refid="namespace_marmot_1_1_continuum_mechanics_1_1_stress_measures_1_1_first_order" kind="namespace"><name>Marmot::ContinuumMechanics::StressMeasures::FirstOrder</name>
     <member refid="_marmot_stress_measures_8h_1abec6518a47100cf5ffa448529dc9f1d1" kind="function"><name>KirchhoffStressFromPK2</name></member>
+    <member refid="_marmot_stress_measures_8h_1a10eb0065c9b0b1b65d468ac4c13d9374" kind="function"><name>KirchhoffStressAndTangentFromPK2</name></member>
   </compound>
   <compound refid="namespace_marmot_1_1_continuum_mechanics_1_1_viscoelasticity" kind="namespace"><name>Marmot::ContinuumMechanics::Viscoelasticity</name>
     <member refid="_marmot_finite_strain_viscoelasticity_8h_1a6a2510997f95038f40965cee89eabe2c" kind="function"><name>createMaxwellProperties</name></member>

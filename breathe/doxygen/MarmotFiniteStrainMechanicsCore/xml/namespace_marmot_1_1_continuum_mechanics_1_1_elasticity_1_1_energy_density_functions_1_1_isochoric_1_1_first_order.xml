@@ -26,7 +26,7 @@
 <para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kindref="compound">Isochoric</ref> neo-Hookean potential (see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1a8e2fe3b12fc6553bbf5440546b7a6d4a" kindref="member">Isochoric::NeoHookePotential</ref>, isochoric part only) and its first derivative w.r.t. C,. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="208">\[  \frac{\partial W_{\rm iso}}{\partial \boldsymbol C} = \frac{\mu}{2}\frac{\partial \bar I_1}{\partial
+<para><formula id="221">\[  \frac{\partial W_{\rm iso}}{\partial \boldsymbol C} = \frac{\mu}{2}\frac{\partial \bar I_1}{\partial
   \boldsymbol C}, \qquad \frac{\partial \bar I_1}{\partial \boldsymbol C} = J^{-2/3}\boldsymbol I -
   \frac{\bar I_1}{3}\boldsymbol C^{-1}.
 \]</formula></para>
@@ -241,11 +241,11 @@
 <para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kindref="compound">Isochoric</ref> Arruda-Boyce 8-chain hyperelastic energy density function (isochoric part only) and its first derivative w.r.t. C <ndash/> see the plain <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1a7c8b6e4c8962941874312fc1f0f7aa29" kindref="member">Isochoric::ArrudaBoyce8ChainPotential</ref> for the formula and its reduction/stress-free properties. This overload additionally returns. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="209">\[  \frac{\partial W_{AB}}{\partial \boldsymbol C} = \frac{\partial
+<para><formula id="222">\[  \frac{\partial W_{AB}}{\partial \boldsymbol C} = \frac{\partial
   W_{AB}}{\partial \bar I_1} \frac{\partial \bar I_1}{\partial \boldsymbol C},
   \qquad \frac{\partial \bar I_1}{\partial \boldsymbol C} =
   J^{-2/3}\boldsymbol I - \frac{\bar I_1}{3}\boldsymbol C^{-1}
-\]</formula> (the standard isochoric-invariant derivative identity <ndash/> note <formula id="210">$J^{-2/3}$</formula> multiplies ONLY the <formula id="211">$\boldsymbol I$</formula> term, not the <formula id="212">$\boldsymbol C^{-1}$</formula> term, since the latter&apos;s scaling is already absorbed into <formula id="9">$\bar I_1$</formula> itself), sharing the exact same closed-form <formula id="213">$\Psi_{iso}(\bar I_1)$</formula>/ <formula id="214">$\partial\Psi_{iso}/\partial \bar I_1$</formula> evaluation as the plain overload (both funnel through one shared internal helper), so the two cannot drift apart.</para>
+\]</formula> (the standard isochoric-invariant derivative identity <ndash/> note <formula id="223">$J^{-2/3}$</formula> multiplies ONLY the <formula id="224">$\boldsymbol I$</formula> term, not the <formula id="225">$\boldsymbol C^{-1}$</formula> term, since the latter&apos;s scaling is already absorbed into <formula id="9">$\bar I_1$</formula> itself), sharing the exact same closed-form <formula id="226">$\Psi_{iso}(\bar I_1)$</formula>/ <formula id="227">$\partial\Psi_{iso}/\partial \bar I_1$</formula> evaluation as the plain overload (both funnel through one shared internal helper), so the two cannot drift apart.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>

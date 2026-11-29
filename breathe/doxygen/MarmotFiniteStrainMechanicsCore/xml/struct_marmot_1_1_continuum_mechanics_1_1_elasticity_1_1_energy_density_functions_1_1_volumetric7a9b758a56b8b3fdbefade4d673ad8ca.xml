@@ -64,7 +64,7 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Scalar function <formula id="156">$U(J)$</formula> of the exponential Doll-Schweizerhof volumetric potential, see <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a1c8c1041b9af622dc8d2b1c539dcd1a2" kindref="member">DollSchweizerhofExponentialPotential</ref>; for Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::DecoupledPotential. </para>
+<para>Scalar function <formula id="169">$U(J)$</formula> of the exponential Doll-Schweizerhof volumetric potential, see <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a1c8c1041b9af622dc8d2b1c539dcd1a2" kindref="member">DollSchweizerhofExponentialPotential</ref>; for Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::DecoupledPotential. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>

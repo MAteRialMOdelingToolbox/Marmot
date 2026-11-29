@@ -38,9 +38,9 @@
 <para>Hyperelastic Energy Density Function Wa acc. Pence &amp; Gou (2015), Eq. (2.11). </para>
         </briefdescription>
         <detaileddescription>
-<para>The energy density function <formula id="146">$W_a$</formula> is given as   <formula id="147">\[   W_a = \frac{G}{2} (I_1 - 3) + \left(\frac{K}{2} - \frac{G}{3}\right) (J - 1)^2 - G \ln(J)
-\]</formula> where <formula id="148">$ I_1 = \text{tr}(\boldsymbol{C}) $</formula> is the first invariant of the right Cauchy-Green tensor <formula id="149">$ \boldsymbol{C} = \boldsymbol{F}^T \boldsymbol{F} $</formula>,  <formula id="150">$ J = \sqrt{\det(\boldsymbol{C})} =
-\det(\boldsymbol{F}) $</formula> is the determinant of the deformation gradient, and <formula id="151">$ K, G $</formula> are the bulk and shear modulus, respectively.</para>
+<para>The energy density function <formula id="159">$W_a$</formula> is given as   <formula id="160">\[   W_a = \frac{G}{2} (I_1 - 3) + \left(\frac{K}{2} - \frac{G}{3}\right) (J - 1)^2 - G \ln(J)
+\]</formula> where <formula id="161">$ I_1 = \text{tr}(\boldsymbol{C}) $</formula> is the first invariant of the right Cauchy-Green tensor <formula id="162">$ \boldsymbol{C} = \boldsymbol{F}^T \boldsymbol{F} $</formula>,  <formula id="163">$ J = \sqrt{\det(\boldsymbol{C})} =
+\det(\boldsymbol{F}) $</formula> is the determinant of the deformation gradient, and <formula id="164">$ K, G $</formula> are the bulk and shear modulus, respectively.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>
@@ -110,9 +110,9 @@
 <para>Hyperelastic Energy Density Function Wb acc. Pence &amp; Gou (2015), Eq. (2.12). </para>
         </briefdescription>
         <detaileddescription>
-<para>The energy density function <formula id="152">$W_b$</formula> is given as   <formula id="153">\[   W_b = \frac{K}{8} \left(J - \frac{1}{J}\right)^2 + \frac{G}{2} \left(I_1 J^{-\frac{2}{3}} - 3\right)
-\]</formula> where <formula id="148">$ I_1 = \text{tr}(\boldsymbol{C}) $</formula> is the first invariant of the right Cauchy-Green tensor <formula id="149">$ \boldsymbol{C} = \boldsymbol{F}^T \boldsymbol{F} $</formula>,  <formula id="150">$ J = \sqrt{\det(\boldsymbol{C})} =
-\det(\boldsymbol{F}) $</formula> is the determinant of the deformation gradient, and <formula id="151">$ K, G $</formula> are the bulk and shear modulus, respectively.</para>
+<para>The energy density function <formula id="165">$W_b$</formula> is given as   <formula id="166">\[   W_b = \frac{K}{8} \left(J - \frac{1}{J}\right)^2 + \frac{G}{2} \left(I_1 J^{-\frac{2}{3}} - 3\right)
+\]</formula> where <formula id="161">$ I_1 = \text{tr}(\boldsymbol{C}) $</formula> is the first invariant of the right Cauchy-Green tensor <formula id="162">$ \boldsymbol{C} = \boldsymbol{F}^T \boldsymbol{F} $</formula>,  <formula id="163">$ J = \sqrt{\det(\boldsymbol{C})} =
+\det(\boldsymbol{F}) $</formula> is the determinant of the deformation gradient, and <formula id="164">$ K, G $</formula> are the bulk and shear modulus, respectively.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>
@@ -182,9 +182,9 @@
 <para>Hyperelastic Energy Density Function Wc acc. Pence &amp; Gou (2015), Eq. (2.13). </para>
         </briefdescription>
         <detaileddescription>
-<para>The energy density function <formula id="154">$W_c$</formula> is given as   <formula id="155">\[   W_c = \frac{G}{2} (I_1 - 3) + \frac{3 G^2}{3 K - 2 G} \left(J^{\frac{2}{3} - \frac{K}{G}} - 1\right)
-\]</formula> where <formula id="148">$ I_1 = \text{tr}(\boldsymbol{C}) $</formula> is the first invariant of the right Cauchy-Green tensor <formula id="149">$ \boldsymbol{C} = \boldsymbol{F}^T \boldsymbol{F} $</formula>,  <formula id="150">$ J = \sqrt{\det(\boldsymbol{C})} =
-\det(\boldsymbol{F}) $</formula> is the determinant of the deformation gradient, and <formula id="151">$ K, G $</formula> are the bulk and shear modulus, respectively.</para>
+<para>The energy density function <formula id="167">$W_c$</formula> is given as   <formula id="168">\[   W_c = \frac{G}{2} (I_1 - 3) + \frac{3 G^2}{3 K - 2 G} \left(J^{\frac{2}{3} - \frac{K}{G}} - 1\right)
+\]</formula> where <formula id="161">$ I_1 = \text{tr}(\boldsymbol{C}) $</formula> is the first invariant of the right Cauchy-Green tensor <formula id="162">$ \boldsymbol{C} = \boldsymbol{F}^T \boldsymbol{F} $</formula>,  <formula id="163">$ J = \sqrt{\det(\boldsymbol{C})} =
+\det(\boldsymbol{F}) $</formula> is the determinant of the deformation gradient, and <formula id="164">$ K, G $</formula> are the bulk and shear modulus, respectively.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>
@@ -257,7 +257,7 @@
           <declname>volumetricPart</declname>
         </param>
         <briefdescription>
-<para>Decoupled hyperelastic potential <formula id="159">$\Psi(\boldsymbol C) = \Psi_{\rm iso}(\boldsymbol C) + U(\boldsymbol C)$</formula>, assembled from an isochoric part (e.g. from <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kindref="compound">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric</ref>) and a volumetric part (e.g. from <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric</ref>). </para>
+<para>Decoupled hyperelastic potential <formula id="172">$\Psi(\boldsymbol C) = \Psi_{\rm iso}(\boldsymbol C) + U(\boldsymbol C)$</formula>, assembled from an isochoric part (e.g. from <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kindref="compound">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric</ref>) and a volumetric part (e.g. from <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric</ref>). </para>
         </briefdescription>
         <detaileddescription>
 <para>Both parts are callables of <formula id="0">$\boldsymbol C$</formula> that return the same type: either the energy alone (plain potentials) or a tuple of the energy and its derivatives w.r.t. <formula id="0">$\boldsymbol C$</formula> (e.g. the <computeroutput>FirstOrder</computeroutput> potentials), which are then summed entry by entry. Example: <programlisting><codeline><highlight class="keyword">using<sp/>namespace<sp/></highlight><highlight class="normal">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions;</highlight></codeline>
@@ -285,7 +285,7 @@
 <parametername>IsochoricPart</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Callable <formula id="160">$\boldsymbol C \mapsto \Psi_{\rm iso}$</formula> (and derivatives). </para>
+<para>Callable <formula id="173">$\boldsymbol C \mapsto \Psi_{\rm iso}$</formula> (and derivatives). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -293,7 +293,7 @@
 <parametername>VolumetricPart</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Callable <formula id="161">$\boldsymbol C \mapsto U$</formula> (and derivatives). </para>
+<para>Callable <formula id="174">$\boldsymbol C \mapsto U$</formula> (and derivatives). </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -353,7 +353,7 @@
           <declname>volumetricPart</declname>
         </param>
         <briefdescription>
-<para>Bundles an isochoric and a volumetric part into one reusable decoupled potential, i.e. a callable <formula id="162">$\boldsymbol C \mapsto \Psi_{\rm iso}(\boldsymbol C) + U(\boldsymbol C)$</formula> that evaluates DecoupledPotential. </para>
+<para>Bundles an isochoric and a volumetric part into one reusable decoupled potential, i.e. a callable <formula id="175">$\boldsymbol C \mapsto \Psi_{\rm iso}(\boldsymbol C) + U(\boldsymbol C)$</formula> that evaluates DecoupledPotential. </para>
         </briefdescription>
         <detaileddescription>
 <para>Since the returned callable is generic in the scalar type, it can be handed directly to automatic or complex-step differentiation, or stored in a <computeroutput>std::function:</computeroutput> <programlisting><codeline><highlight class="keyword">using<sp/>namespace<sp/></highlight><highlight class="normal">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions;</highlight></codeline>
@@ -366,7 +366,7 @@
 <parametername>IsochoricPart</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Callable <formula id="160">$\boldsymbol C \mapsto \Psi_{\rm iso}$</formula> (and derivatives). </para>
+<para>Callable <formula id="173">$\boldsymbol C \mapsto \Psi_{\rm iso}$</formula> (and derivatives). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -374,7 +374,7 @@
 <parametername>VolumetricPart</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Callable <formula id="161">$\boldsymbol C \mapsto U$</formula> (and derivatives). </para>
+<para>Callable <formula id="174">$\boldsymbol C \mapsto U$</formula> (and derivatives). </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -431,14 +431,14 @@
           <declname>D1</declname>
         </param>
         <briefdescription>
-<para>Mooney-Rivlin Hyperelastic Energy Density Function The energy density function <formula id="163">$W_{MR}$</formula> is given as. </para>
+<para>Mooney-Rivlin Hyperelastic Energy Density Function The energy density function <formula id="176">$W_{MR}$</formula> is given as. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="164">\[  W_{MR} = C_1 (\bar{I}_1 - 3) + C_2 (\bar{I}_2 - 3) + \frac{1}{D_1}\left( \frac{J^2 - 1}{2} - \ln J \right)
-\]</formula> where <formula id="165">$ \bar{I}_1 = I_1 J^{-\frac{2}{3}} $</formula> and <formula id="166">$ \bar{I}_2 = I_2 J^{-\frac{4}{3}} $</formula> are the first and second invariant of the isochoric right Cauchy-Green tensor, respectively,  <formula id="167">$ I_1 =
-\text{tr}(\boldsymbol{C}) $</formula> and <formula id="168">$ I_2 = 0.5 (I_1^2 - \text{tr}(\boldsymbol{C}^2)) $</formula> are the first and second invariant of the right Cauchy-Green tensor <formula id="149">$ \boldsymbol{C} = \boldsymbol{F}^T \boldsymbol{F} $</formula>,  <formula id="169">$ J
-= \sqrt{\det(\boldsymbol{C})} = \det(\boldsymbol{F}) $</formula> is the determinant of the deformation gradient, and  <formula id="170">$C_1, C_2, D_1 $</formula> are material parameters.</para>
-<para>It is the DecoupledPotential of <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1aaec63c3661b61ab83711d52f08c77136" kindref="member">Isochoric::MooneyRivlinPotential</ref> and <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1af72e3887c5a7337190dfc381f44f6766" kindref="member">Volumetric::OgdenPotential</ref> with <formula id="171">$\kappa = 2/D_1$</formula> and <formula id="172">$\theta = -2$</formula>.</para>
+<para><formula id="177">\[  W_{MR} = C_1 (\bar{I}_1 - 3) + C_2 (\bar{I}_2 - 3) + \frac{1}{D_1}\left( \frac{J^2 - 1}{2} - \ln J \right)
+\]</formula> where <formula id="178">$ \bar{I}_1 = I_1 J^{-\frac{2}{3}} $</formula> and <formula id="179">$ \bar{I}_2 = I_2 J^{-\frac{4}{3}} $</formula> are the first and second invariant of the isochoric right Cauchy-Green tensor, respectively,  <formula id="180">$ I_1 =
+\text{tr}(\boldsymbol{C}) $</formula> and <formula id="181">$ I_2 = 0.5 (I_1^2 - \text{tr}(\boldsymbol{C}^2)) $</formula> are the first and second invariant of the right Cauchy-Green tensor <formula id="162">$ \boldsymbol{C} = \boldsymbol{F}^T \boldsymbol{F} $</formula>,  <formula id="182">$ J
+= \sqrt{\det(\boldsymbol{C})} = \det(\boldsymbol{F}) $</formula> is the determinant of the deformation gradient, and  <formula id="183">$C_1, C_2, D_1 $</formula> are material parameters.</para>
+<para>It is the DecoupledPotential of <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1aaec63c3661b61ab83711d52f08c77136" kindref="member">Isochoric::MooneyRivlinPotential</ref> and <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1af72e3887c5a7337190dfc381f44f6766" kindref="member">Volumetric::OgdenPotential</ref> with <formula id="184">$\kappa = 2/D_1$</formula> and <formula id="185">$\theta = -2$</formula>.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>
@@ -524,10 +524,10 @@
 <para>Yeoh hyperelastic energy density function. </para>
         </briefdescription>
         <detaileddescription>
-<para>The energy density function is given as    <formula id="173">\[   W = C_1 (\bar{I}_1 - 3) + C_2 (\bar{I}_1 - 3)^2 + C_3 (\bar{I}_1 - 3)^3 + \frac{1}{D_1}\left(
+<para>The energy density function is given as    <formula id="186">\[   W = C_1 (\bar{I}_1 - 3) + C_2 (\bar{I}_1 - 3)^2 + C_3 (\bar{I}_1 - 3)^3 + \frac{1}{D_1}\left(
    \frac{J^2 - 1}{2} - \ln J \right)
-\]</formula> where <formula id="174">$\bar{I}_1 = I_1 J^{-2/3}$</formula>, <formula id="175">$I_1 = \mathrm{tr}(\boldsymbol{C})$</formula>, and <formula id="176">$J = \sqrt{\det(\boldsymbol{C})}$</formula>.</para>
-<para>It is the DecoupledPotential of <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1aed6415cd9e72d585b604fcc6879af6a1" kindref="member">Isochoric::YeohPotential</ref> and <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1af72e3887c5a7337190dfc381f44f6766" kindref="member">Volumetric::OgdenPotential</ref> with <formula id="171">$\kappa = 2/D_1$</formula> and <formula id="172">$\theta = -2$</formula>.</para>
+\]</formula> where <formula id="187">$\bar{I}_1 = I_1 J^{-2/3}$</formula>, <formula id="188">$I_1 = \mathrm{tr}(\boldsymbol{C})$</formula>, and <formula id="189">$J = \sqrt{\det(\boldsymbol{C})}$</formula>.</para>
+<para>It is the DecoupledPotential of <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1aed6415cd9e72d585b604fcc6879af6a1" kindref="member">Isochoric::YeohPotential</ref> and <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1af72e3887c5a7337190dfc381f44f6766" kindref="member">Volumetric::OgdenPotential</ref> with <formula id="184">$\kappa = 2/D_1$</formula> and <formula id="185">$\theta = -2$</formula>.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>
@@ -614,12 +614,12 @@
           <declname>D1</declname>
         </param>
         <briefdescription>
-<para>Compressible Arruda-Boyce 8-chain hyperelastic energy density function, with the same volumetric term and <formula id="177">$D_1$</formula> convention as #MooneyRivlinPotential and #YeohPotential,. </para>
+<para>Compressible Arruda-Boyce 8-chain hyperelastic energy density function, with the same volumetric term and <formula id="190">$D_1$</formula> convention as #MooneyRivlinPotential and #YeohPotential,. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="178">\[  W = W_{AB}(\bar I_1;\mu,\lambda_L) + \frac{1}{D_1}\left( \frac{J^2 - 1}{2} - \ln J \right),
-\]</formula> where <formula id="179">$W_{AB}$</formula> is the isochoric <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1a7c8b6e4c8962941874312fc1f0f7aa29" kindref="member">Isochoric::ArrudaBoyce8ChainPotential</ref>.</para>
-<para>It is the DecoupledPotential of <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1a7c8b6e4c8962941874312fc1f0f7aa29" kindref="member">Isochoric::ArrudaBoyce8ChainPotential</ref> and <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1af72e3887c5a7337190dfc381f44f6766" kindref="member">Volumetric::OgdenPotential</ref> with <formula id="171">$\kappa = 2/D_1$</formula> and <formula id="172">$\theta = -2$</formula>.</para>
+<para><formula id="191">\[  W = W_{AB}(\bar I_1;\mu,\lambda_L) + \frac{1}{D_1}\left( \frac{J^2 - 1}{2} - \ln J \right),
+\]</formula> where <formula id="192">$W_{AB}$</formula> is the isochoric <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1a7c8b6e4c8962941874312fc1f0f7aa29" kindref="member">Isochoric::ArrudaBoyce8ChainPotential</ref>.</para>
+<para>It is the DecoupledPotential of <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric_1a7c8b6e4c8962941874312fc1f0f7aa29" kindref="member">Isochoric::ArrudaBoyce8ChainPotential</ref> and <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1af72e3887c5a7337190dfc381f44f6766" kindref="member">Volumetric::OgdenPotential</ref> with <formula id="184">$\kappa = 2/D_1$</formula> and <formula id="185">$\theta = -2$</formula>.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>

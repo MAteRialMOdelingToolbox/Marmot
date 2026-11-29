@@ -26,7 +26,7 @@
         <name>alpha</name>
         <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::DollSchweizerhof::alpha</qualifiedname>
         <briefdescription>
-<para>Shape parameter <formula id="185">$\alpha &gt; 0$</formula>. </para>
+<para>Shape parameter <formula id="198">$\alpha &gt; 0$</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -41,7 +41,7 @@
         <name>beta</name>
         <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Volumetric::DollSchweizerhof::beta</qualifiedname>
         <briefdescription>
-<para>Shape parameter <formula id="186">$\beta &gt; 1$</formula>. </para>
+<para>Shape parameter <formula id="199">$\beta &gt; 1$</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -94,7 +94,7 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Scalar function <formula id="156">$U(J)$</formula> of the two-parameter Doll-Schweizerhof volumetric potential, see <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a66521c0dedd8df976afce4bfc9711fce" kindref="member">DollSchweizerhofPotential</ref>; for Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::DecoupledPotential. </para>
+<para>Scalar function <formula id="169">$U(J)$</formula> of the two-parameter Doll-Schweizerhof volumetric potential, see <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a66521c0dedd8df976afce4bfc9711fce" kindref="member">DollSchweizerhofPotential</ref>; for Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::DecoupledPotential. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>

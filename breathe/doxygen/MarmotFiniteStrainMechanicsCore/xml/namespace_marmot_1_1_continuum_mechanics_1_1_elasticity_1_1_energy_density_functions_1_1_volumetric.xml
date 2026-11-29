@@ -34,12 +34,12 @@
           <declname>kappa</declname>
         </param>
         <briefdescription>
-<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> penalty potential (logarithmic, quadratic in <formula id="215">$\ln J$</formula>),. </para>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> penalty potential (logarithmic, quadratic in <formula id="228">$\ln J$</formula>),. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="216">\[  W_{\rm vol} = \frac{\kappa}{8}\left(\ln I_3\right)^2, \qquad I_3 = J^2 = \det\boldsymbol C
+<para><formula id="229">\[  W_{\rm vol} = \frac{\kappa}{8}\left(\ln I_3\right)^2, \qquad I_3 = J^2 = \det\boldsymbol C
 \]</formula></para>
-<para>This is <formula id="217">$U_2 = \frac{\kappa}{2}(\ln J)^2$</formula> in Table 1 of Doll &amp; Schweizerhof (2000), <ulink url="https://doi.org/10.1115/1.321146">https://doi.org/10.1115/1.321146</ulink>. Its convexity is lost for <formula id="218">$J &gt; e$</formula>, and the volumetric stress vanishes as <formula id="219">$J\to\infty$</formula>; for large volumetric expansions consider e.g. <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1af72e3887c5a7337190dfc381f44f6766" kindref="member">OgdenPotential</ref> or <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a66521c0dedd8df976afce4bfc9711fce" kindref="member">DollSchweizerhofPotential</ref> instead.</para>
+<para>This is <formula id="230">$U_2 = \frac{\kappa}{2}(\ln J)^2$</formula> in Table 1 of Doll &amp; Schweizerhof (2000), <ulink url="https://doi.org/10.1115/1.321146">https://doi.org/10.1115/1.321146</ulink>. Its convexity is lost for <formula id="231">$J &gt; e$</formula>, and the volumetric stress vanishes as <formula id="232">$J\to\infty$</formula>; for large volumetric expansions consider e.g. <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1af72e3887c5a7337190dfc381f44f6766" kindref="member">OgdenPotential</ref> or <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a66521c0dedd8df976afce4bfc9711fce" kindref="member">DollSchweizerhofPotential</ref> instead.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>
@@ -94,11 +94,11 @@
           <declname>kappa</declname>
         </param>
         <briefdescription>
-<para>Quadratic volumetric strain energy function, <formula id="220">$U_1$</formula> in Table 1 of Doll &amp; Schweizerhof (2000), <ulink url="https://doi.org/10.1115/1.321146">https://doi.org/10.1115/1.321146</ulink> (Sussman &amp; Bathe 1987, Simo 1988, among others),. </para>
+<para>Quadratic volumetric strain energy function, <formula id="233">$U_1$</formula> in Table 1 of Doll &amp; Schweizerhof (2000), <ulink url="https://doi.org/10.1115/1.321146">https://doi.org/10.1115/1.321146</ulink> (Sussman &amp; Bathe 1987, Simo 1988, among others),. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="221">\[  U_1(J) = \frac{\kappa}{2}(J-1)^2, \qquad J = \sqrt{\det\boldsymbol C}.
-\]</formula> Note that <formula id="220">$U_1$</formula> stays bounded as <formula id="222">$J\to 0$</formula> (violating condition (9) of the paper), so it should not be used for large compression.</para>
+<para><formula id="234">\[  U_1(J) = \frac{\kappa}{2}(J-1)^2, \qquad J = \sqrt{\det\boldsymbol C}.
+\]</formula> Note that <formula id="233">$U_1$</formula> stays bounded as <formula id="235">$J\to 0$</formula> (violating condition (9) of the paper), so it should not be used for large compression.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>
@@ -153,10 +153,10 @@
           <declname>kappa</declname>
         </param>
         <briefdescription>
-<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="223">$U_3$</formula> in Table 1 of Doll &amp; Schweizerhof (2000), <ulink url="https://doi.org/10.1115/1.321146">https://doi.org/10.1115/1.321146</ulink> (Simo &amp; Taylor 1982), the mean of <formula id="220">$U_1$</formula> (<ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a270a76c479f9bf6bc2b7edc91281028d" kindref="member">SussmanBathePotential</ref>) and <formula id="224">$U_2$</formula> (<ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1abd92bfd1810dc623a7dc90840cf46949" kindref="member">PenaltyPotential</ref>),. </para>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="236">$U_3$</formula> in Table 1 of Doll &amp; Schweizerhof (2000), <ulink url="https://doi.org/10.1115/1.321146">https://doi.org/10.1115/1.321146</ulink> (Simo &amp; Taylor 1982), the mean of <formula id="233">$U_1$</formula> (<ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a270a76c479f9bf6bc2b7edc91281028d" kindref="member">SussmanBathePotential</ref>) and <formula id="237">$U_2$</formula> (<ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1abd92bfd1810dc623a7dc90840cf46949" kindref="member">PenaltyPotential</ref>),. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="225">\[  U_3(J) = \frac{\kappa}{4}\left[(J-1)^2 + (\ln J)^2\right], \qquad J = \sqrt{\det\boldsymbol C}.
+<para><formula id="238">\[  U_3(J) = \frac{\kappa}{4}\left[(J-1)^2 + (\ln J)^2\right], \qquad J = \sqrt{\det\boldsymbol C}.
 \]</formula></para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
@@ -216,11 +216,11 @@
           <declname>theta</declname>
         </param>
         <briefdescription>
-<para><ref refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1_1_ogden" kindref="compound">Ogden</ref> (1972) volumetric strain energy function, <formula id="226">$U_4$</formula> in Table 1 of Doll &amp; Schweizerhof (2000), <ulink url="https://doi.org/10.1115/1.321146,">https://doi.org/10.1115/1.321146,</ulink>. </para>
+<para><ref refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1_1_ogden" kindref="compound">Ogden</ref> (1972) volumetric strain energy function, <formula id="239">$U_4$</formula> in Table 1 of Doll &amp; Schweizerhof (2000), <ulink url="https://doi.org/10.1115/1.321146,">https://doi.org/10.1115/1.321146,</ulink>. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="227">\[  U_4(J) = \frac{\kappa}{\theta^2}\left(\theta\ln J + J^{-\theta} - 1\right), \qquad J = \sqrt{\det\boldsymbol
-C}. \]</formula> All physical conditions of the paper hold only for <formula id="228">$\theta &lt; -1$</formula>; the popular choice <formula id="229">$\theta=-2$</formula> gives <formula id="230">$\frac{\kappa}{4}(J^2 - 1 - 2\ln J)$</formula> (Simo &amp; Taylor 1991), and <ref refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1_1_ogden" kindref="compound">Ogden</ref>&apos;s rubber fit <formula id="231">$\theta=9$</formula> is admissible for nearly incompressible applications. <formula id="232">$\theta\neq0$</formula> is required.</para>
+<para><formula id="240">\[  U_4(J) = \frac{\kappa}{\theta^2}\left(\theta\ln J + J^{-\theta} - 1\right), \qquad J = \sqrt{\det\boldsymbol
+C}. \]</formula> All physical conditions of the paper hold only for <formula id="241">$\theta &lt; -1$</formula>; the popular choice <formula id="242">$\theta=-2$</formula> gives <formula id="243">$\frac{\kappa}{4}(J^2 - 1 - 2\ln J)$</formula> (Simo &amp; Taylor 1991), and <ref refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1_1_ogden" kindref="compound">Ogden</ref>&apos;s rubber fit <formula id="244">$\theta=9$</formula> is admissible for nearly incompressible applications. <formula id="245">$\theta\neq0$</formula> is required.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>
@@ -251,7 +251,7 @@ C}. \]</formula> All physical conditions of the paper hold only for <formula id=
 <parametername>theta</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Shape parameter <formula id="184">$\theta$</formula> ( <formula id="233">$\neq 0$</formula>). </para>
+<para>Shape parameter <formula id="197">$\theta$</formula> ( <formula id="246">$\neq 0$</formula>). </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -283,11 +283,11 @@ C}. \]</formula> All physical conditions of the paper hold only for <formula id=
           <declname>kappa</declname>
         </param>
         <briefdescription>
-<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="234">$U_5$</formula> in Table 1 of Doll &amp; Schweizerhof (2000), <ulink url="https://doi.org/10.1115/1.321146">https://doi.org/10.1115/1.321146</ulink> (Liu, Hofstetter &amp; Mang 1992, 1994),. </para>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric" kindref="compound">Volumetric</ref> strain energy function <formula id="247">$U_5$</formula> in Table 1 of Doll &amp; Schweizerhof (2000), <ulink url="https://doi.org/10.1115/1.321146">https://doi.org/10.1115/1.321146</ulink> (Liu, Hofstetter &amp; Mang 1992, 1994),. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="235">\[  U_5(J) = \kappa\left(J\ln J - J + 1\right), \qquad J = \sqrt{\det\boldsymbol C}.
-\]</formula> Note that <formula id="234">$U_5$</formula> stays bounded as <formula id="222">$J\to 0$</formula> (violating condition (9) of the paper), so it should not be used for large compression.</para>
+<para><formula id="248">\[  U_5(J) = \kappa\left(J\ln J - J + 1\right), \qquad J = \sqrt{\det\boldsymbol C}.
+\]</formula> Note that <formula id="247">$U_5$</formula> stays bounded as <formula id="235">$J\to 0$</formula> (violating condition (9) of the paper), so it should not be used for large compression.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>
@@ -350,13 +350,13 @@ C}. \]</formula> All physical conditions of the paper hold only for <formula id=
           <declname>beta</declname>
         </param>
         <briefdescription>
-<para>Two-parameter volumetric strain energy function <formula id="236">$U_6$</formula> acc. Doll &amp; Schweizerhof (2000), <ulink url="https://doi.org/10.1115/1.321146">https://doi.org/10.1115/1.321146</ulink>, Eqs. (12)-(13),. </para>
+<para>Two-parameter volumetric strain energy function <formula id="249">$U_6$</formula> acc. Doll &amp; Schweizerhof (2000), <ulink url="https://doi.org/10.1115/1.321146">https://doi.org/10.1115/1.321146</ulink>, Eqs. (12)-(13),. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="237">\[  U_6(J) = \frac{\kappa}{\alpha+\beta}\left[\frac{J^{\alpha+1}}{\alpha+1} + \frac{J^{-(\beta-1)}}{\beta-1}\right]
+<para><formula id="250">\[  U_6(J) = \frac{\kappa}{\alpha+\beta}\left[\frac{J^{\alpha+1}}{\alpha+1} + \frac{J^{-(\beta-1)}}{\beta-1}\right]
   - \frac{\kappa}{(\alpha+1)(\beta-1)}, \qquad
   \frac{\partial U_6}{\partial J} = \kappa\,\frac{J^\alpha - J^{-\beta}}{\alpha+\beta},
-\]</formula> with <formula id="185">$\alpha &gt; 0$</formula> and <formula id="186">$\beta &gt; 1$</formula>, which fulfills all physical conditions of the paper. Special cases: <formula id="238">$\beta=\alpha$</formula> gives <formula id="239">$p(J) = -p(J^{-1})$</formula>, <formula id="240">$\beta=\alpha+2$</formula> gives <formula id="241">$U_6(J)=U_6(J^{-1})$</formula>; <formula id="242">$\alpha=1,\ \beta\to1$</formula> approaches <formula id="226">$U_4$</formula> with <formula id="229">$\theta=-2$</formula>, and <formula id="243">$\alpha\to0$</formula> recovers Murnaghan&apos;s pressure formula.</para>
+\]</formula> with <formula id="198">$\alpha &gt; 0$</formula> and <formula id="199">$\beta &gt; 1$</formula>, which fulfills all physical conditions of the paper. Special cases: <formula id="251">$\beta=\alpha$</formula> gives <formula id="252">$p(J) = -p(J^{-1})$</formula>, <formula id="253">$\beta=\alpha+2$</formula> gives <formula id="254">$U_6(J)=U_6(J^{-1})$</formula>; <formula id="255">$\alpha=1,\ \beta\to1$</formula> approaches <formula id="239">$U_4$</formula> with <formula id="242">$\theta=-2$</formula>, and <formula id="256">$\alpha\to0$</formula> recovers Murnaghan&apos;s pressure formula.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>
@@ -387,7 +387,7 @@ C}. \]</formula> All physical conditions of the paper hold only for <formula id=
 <parametername>alpha</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Shape parameter <formula id="185">$\alpha &gt; 0$</formula>. </para>
+<para>Shape parameter <formula id="198">$\alpha &gt; 0$</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -395,7 +395,7 @@ C}. \]</formula> All physical conditions of the paper hold only for <formula id=
 <parametername>beta</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Shape parameter <formula id="186">$\beta &gt; 1$</formula>. </para>
+<para>Shape parameter <formula id="199">$\beta &gt; 1$</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -435,14 +435,14 @@ C}. \]</formula> All physical conditions of the paper hold only for <formula id=
           <declname>betas</declname>
         </param>
         <briefdescription>
-<para>Generalized volumetric strain energy function <formula id="244">$U_{6\,\rm gen}$</formula> acc. Doll &amp; Schweizerhof (2000), <ulink url="https://doi.org/10.1115/1.321146">https://doi.org/10.1115/1.321146</ulink>, Eq. (15): an additive composition of <formula id="245">$n$</formula> terms of type <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a66521c0dedd8df976afce4bfc9711fce" kindref="member">DollSchweizerhofPotential</ref>,. </para>
+<para>Generalized volumetric strain energy function <formula id="257">$U_{6\,\rm gen}$</formula> acc. Doll &amp; Schweizerhof (2000), <ulink url="https://doi.org/10.1115/1.321146">https://doi.org/10.1115/1.321146</ulink>, Eq. (15): an additive composition of <formula id="258">$n$</formula> terms of type <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a66521c0dedd8df976afce4bfc9711fce" kindref="member">DollSchweizerhofPotential</ref>,. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="246">\[  \frac{\partial U_{6\,\rm gen}}{\partial J} = \kappa\,
+<para><formula id="259">\[  \frac{\partial U_{6\,\rm gen}}{\partial J} = \kappa\,
   \frac{\sum_{i=1}^n \left(J^{\alpha_i} - J^{-\beta_i}\right)}{\sum_{i=1}^n (\alpha_i+\beta_i)}, \qquad
   U_{6\,\rm gen}(J) = \frac{\kappa}{\sum_i(\alpha_i+\beta_i)} \sum_{i=1}^n \left[
   \frac{J^{\alpha_i+1}-1}{\alpha_i+1} + \frac{J^{-(\beta_i-1)}-1}{\beta_i-1}\right],
-\]</formula> with <formula id="187">$\alpha_i &gt; 0$</formula> and <formula id="188">$\beta_i &gt; 1$</formula>.</para>
+\]</formula> with <formula id="200">$\alpha_i &gt; 0$</formula> and <formula id="201">$\beta_i &gt; 1$</formula>.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>
@@ -473,7 +473,7 @@ C}. \]</formula> All physical conditions of the paper hold only for <formula id=
 <parametername>alphas</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Shape parameters <formula id="187">$\alpha_i &gt; 0$</formula>. </para>
+<para>Shape parameters <formula id="200">$\alpha_i &gt; 0$</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -481,7 +481,7 @@ C}. \]</formula> All physical conditions of the paper hold only for <formula id=
 <parametername>betas</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Shape parameters <formula id="188">$\beta_i &gt; 1$</formula> (same, non-zero size as alphas). </para>
+<para>Shape parameters <formula id="201">$\beta_i &gt; 1$</formula> (same, non-zero size as alphas). </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -513,10 +513,10 @@ C}. \]</formula> All physical conditions of the paper hold only for <formula id=
           <declname>kappa</declname>
         </param>
         <briefdescription>
-<para>Exponential volumetric strain energy function <formula id="247">$U_7$</formula> acc. Doll &amp; Schweizerhof (2000), <ulink url="https://doi.org/10.1115/1.321146">https://doi.org/10.1115/1.321146</ulink>, Eq. (16) <formula id="248">$_1$</formula>,. </para>
+<para>Exponential volumetric strain energy function <formula id="260">$U_7$</formula> acc. Doll &amp; Schweizerhof (2000), <ulink url="https://doi.org/10.1115/1.321146">https://doi.org/10.1115/1.321146</ulink>, Eq. (16) <formula id="261">$_1$</formula>,. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="249">\[  U_7(J) = \frac{\kappa}{2}\left(e^{J-1} - \ln J - 1\right), \qquad J = \sqrt{\det\boldsymbol C}.
+<para><formula id="262">\[  U_7(J) = \frac{\kappa}{2}\left(e^{J-1} - \ln J - 1\right), \qquad J = \sqrt{\det\boldsymbol C}.
 \]</formula></para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
@@ -572,10 +572,10 @@ C}. \]</formula> All physical conditions of the paper hold only for <formula id=
           <declname>kappa</declname>
         </param>
         <briefdescription>
-<para>Logarithmic volumetric strain energy function <formula id="250">$U_8$</formula> acc. Doll &amp; Schweizerhof (2000), <ulink url="https://doi.org/10.1115/1.321146">https://doi.org/10.1115/1.321146</ulink>, Eq. (16) <formula id="251">$_2$</formula>,. </para>
+<para>Logarithmic volumetric strain energy function <formula id="263">$U_8$</formula> acc. Doll &amp; Schweizerhof (2000), <ulink url="https://doi.org/10.1115/1.321146">https://doi.org/10.1115/1.321146</ulink>, Eq. (16) <formula id="264">$_2$</formula>,. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="252">\[  U_8(J) = \frac{\kappa}{2}(J-1)\ln J, \qquad J = \sqrt{\det\boldsymbol C}.
+<para><formula id="265">\[  U_8(J) = \frac{\kappa}{2}(J-1)\ln J, \qquad J = \sqrt{\det\boldsymbol C}.
 \]</formula></para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
@@ -613,7 +613,7 @@ C}. \]</formula> All physical conditions of the paper hold only for <formula id=
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Purely volumetric strain energy functions <formula id="156">$U(J)$</formula>, <formula id="158">$J = \sqrt{\det\boldsymbol C}$</formula>. </para>
+<para>Purely volumetric strain energy functions <formula id="169">$U(J)$</formula>, <formula id="171">$J = \sqrt{\det\boldsymbol C}$</formula>. </para>
     </briefdescription>
     <detaileddescription>
 <para>Combine them with a potential from <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kindref="compound">Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric</ref> via #DecoupledPotential or #makeDecoupledPotential. </para>

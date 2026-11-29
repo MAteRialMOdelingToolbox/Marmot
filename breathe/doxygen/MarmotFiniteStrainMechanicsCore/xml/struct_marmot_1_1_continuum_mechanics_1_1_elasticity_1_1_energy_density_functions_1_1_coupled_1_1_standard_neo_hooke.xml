@@ -100,9 +100,9 @@
 <para>Standard compressible Neo-Hooke potential. </para>
     </briefdescription>
     <detaileddescription>
-<para><formula id="189">\[  \Psi = \frac{G}{2} \left(I_1 - 3 - 2 \ln J\right) + \frac{\lambda}{2} \left(\frac{J^2 - 1}{2} - \ln J\right),
+<para><formula id="202">\[  \Psi = \frac{G}{2} \left(I_1 - 3 - 2 \ln J\right) + \frac{\lambda}{2} \left(\frac{J^2 - 1}{2} - \ln J\right),
   \qquad \lambda = K - \frac{2}{3} G,
-\]</formula> with <formula id="148">$ I_1 = \text{tr}(\boldsymbol{C}) $</formula> and <formula id="190">$ J = \sqrt{\det(\boldsymbol{C})} $</formula>. It depends on <formula id="8">$I_1$</formula> and not on the isochoric invariant <formula id="9">$\bar I_1$</formula>. </para>
+\]</formula> with <formula id="161">$ I_1 = \text{tr}(\boldsymbol{C}) $</formula> and <formula id="203">$ J = \sqrt{\det(\boldsymbol{C})} $</formula>. It depends on <formula id="8">$I_1$</formula> and not on the isochoric invariant <formula id="9">$\bar I_1$</formula>. </para>
     </detaileddescription>
     <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" line="703" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotEnergyDensityFunctions.h" bodystart="703" bodyend="718"/>
     <listofallmembers>
