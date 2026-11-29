@@ -133,6 +133,24 @@ namespace Marmot::Math::Differentiation::Automatic::VectorMode {
       return thirdRowStart( i, j ) + ( k - j );
     }
 
+    /** @brief Calls f( i, j, q ) for every row of third derivatives of the pairs i <= j of directions in a mask, by
+     *  iterating over the set bits; see forEachThirdRow, which uses it unless the mask holds all directions
+     *  @tparam F callable
+     *  @param mask directions
+     *  @param f function of the two directions and the index q of the entry ( i, j, j )
+     */
+    template < typename F >
+    [[gnu::always_inline]] static inline void forEachTrackedThirdRow( std::uint64_t mask, F&& f )
+    {
+      for ( std::uint64_t iMask = mask; iMask; iMask &= iMask - 1 ) {
+        const std::size_t i = static_cast< std::size_t >( std::countr_zero( iMask ) );
+        for ( std::uint64_t jMask = iMask; jMask; jMask &= jMask - 1 ) {
+          const std::size_t j = static_cast< std::size_t >( std::countr_zero( jMask ) );
+          f( i, j, thirdRowStart( i, j ) );
+        }
+      }
+    }
+
     /** @brief Calls f( i, j, q ) for every row of third derivatives, i.e., the entries ( i, j, k ), k >= j, of all
      *  pairs i <= j of directions in a mask; the rows of the other pairs do not change in the operations
      *  @tparam F callable
@@ -150,13 +168,7 @@ namespace Marmot::Math::Differentiation::Automatic::VectorMode {
             f( i, j, q );
       }
       else
-        for ( std::uint64_t iMask = mask; iMask; iMask &= iMask - 1 ) {
-          const std::size_t i = static_cast< std::size_t >( std::countr_zero( iMask ) );
-          for ( std::uint64_t jMask = iMask; jMask; jMask &= jMask - 1 ) {
-            const std::size_t j = static_cast< std::size_t >( std::countr_zero( jMask ) );
-            f( i, j, thirdRowStart( i, j ) );
-          }
-        }
+        forEachTrackedThirdRow( mask, f );
     }
 
     /** @brief Calls f( q ) for every stored third derivative of the rows of a mask, see forEachThirdRow
@@ -171,7 +183,7 @@ namespace Marmot::Math::Differentiation::Automatic::VectorMode {
         for ( std::size_t q = 0; q < nThird; q++ )
           f( q );
       else
-        forEachThirdRow( mask, [&]( std::size_t, std::size_t j, std::size_t q ) {
+        forEachTrackedThirdRow( mask, [&]( std::size_t, std::size_t j, std::size_t q ) {
           for ( std::size_t k = j; k < nDirections; k++, q++ )
             f( q );
         } );
