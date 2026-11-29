@@ -1,0 +1,1335 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd" kind="class" language="C++" prot="public">
+    <compoundname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</compoundname>
+    <includes refid="_marmot_automatic_differentiation_vector_mode_third_order_8h" local="no">MarmotAutomaticDifferentiationVectorModeThirdOrder.h</includes>
+    <innerclass refid="struct_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1_1_uninitialized" prot="public">Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::Uninitialized</innerclass>
+    <templateparamlist>
+      <param>
+        <type>std::size_t</type>
+        <declname>nDirections_</declname>
+        <defname>nDirections_</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a56b2d9809404f8ee1e35e441acfaaaf9" prot="public" static="no">
+        <type><ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual2nd" kindref="compound">Dual2nd</ref>&lt; nDirections_ &gt;</type>
+        <definition>using Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::Lower = Dual2nd&lt; nDirections_ &gt;</definition>
+        <argsstring></argsstring>
+        <name>Lower</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::Lower</qualifiedname>
+        <briefdescription>
+<para>The second-order number with the same directions, whose layout of the gradient and the Hessian and whose loops over them this number uses. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="95" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="95" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1ac8519984306e97c96bbb7bf7e89b25dc" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::nDirections</definition>
+        <argsstring></argsstring>
+        <name>nDirections</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::nDirections</qualifiedname>
+        <initializer>= nDirections_</initializer>
+        <briefdescription>
+<para>Number of directions. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="97" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="97" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a43e3755fc34d9211e7229c3d1c27eb73" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::nHessian</definition>
+        <argsstring></argsstring>
+        <name>nHessian</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::nHessian</qualifiedname>
+        <initializer>= <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual2nd_1a6756ca851e3fb384918a5db133d06849" kindref="member">Lower::nHessian</ref></initializer>
+        <briefdescription>
+<para>Number of stored Hessian entries. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="99" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="99" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a9d6daf1731559342ec758e7f94c813d6" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::nThird</definition>
+        <argsstring></argsstring>
+        <name>nThird</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::nThird</qualifiedname>
+        <initializer>= <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1ac8519984306e97c96bbb7bf7e89b25dc" kindref="member">nDirections</ref> * ( <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1ac8519984306e97c96bbb7bf7e89b25dc" kindref="member">nDirections</ref> + 1 ) * ( <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1ac8519984306e97c96bbb7bf7e89b25dc" kindref="member">nDirections</ref> + 2 ) / 6</initializer>
+        <briefdescription>
+<para>Number of stored third derivatives. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="101" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="101" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1abd32b49d62f777418cc21c9c0a22bad8" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::uint64_t</type>
+        <definition>std::uint64_t Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::allDirections</definition>
+        <argsstring></argsstring>
+        <name>allDirections</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::allDirections</qualifiedname>
+        <initializer>= <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual2nd_1a0c956fd10066469278f0cef8ffcabb4c" kindref="member">Lower::allDirections</ref></initializer>
+        <briefdescription>
+<para>Mask of all directions. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="104" column="36" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="104" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a0549c801c6e09d18de18495af6d12864" prot="private" static="no" mutable="no">
+        <type>std::array&lt; double, <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1ac8519984306e97c96bbb7bf7e89b25dc" kindref="member">nDirections</ref> &gt;</type>
+        <definition>std::array&lt; double, nDirections &gt; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::g_</definition>
+        <argsstring></argsstring>
+        <name>g_</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::g_</qualifiedname>
+        <briefdescription>
+<para>Gradient. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="421" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="421" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1ac6687056d55960f6b96b897cbb90bf82" prot="private" static="no" mutable="no">
+        <type>std::array&lt; double, <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a43e3755fc34d9211e7229c3d1c27eb73" kindref="member">nHessian</ref> &gt;</type>
+        <definition>std::array&lt; double, nHessian &gt; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::h_</definition>
+        <argsstring></argsstring>
+        <name>h_</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::h_</qualifiedname>
+        <briefdescription>
+<para>Upper triangle of the Hessian, row by row. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="423" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="423" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a4bb39a7d18a53837d96bfe335f33820f" prot="private" static="no" mutable="no">
+        <type>std::array&lt; double, <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a9d6daf1731559342ec758e7f94c813d6" kindref="member">nThird</ref> &gt;</type>
+        <definition>std::array&lt; double, nThird &gt; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::t_</definition>
+        <argsstring></argsstring>
+        <name>t_</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::t_</qualifiedname>
+        <briefdescription>
+<para>Third derivatives of the sorted triples of directions. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="425" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="425" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a6e1dacc9dbb20aa6a90a964cd9db9ca3" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::val_</definition>
+        <argsstring></argsstring>
+        <name>val_</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::val_</qualifiedname>
+        <briefdescription>
+<para>Value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="427" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="427" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a2dc41893b9a94d5709edee91b3e9db60" prot="private" static="no" mutable="no">
+        <type>std::uint64_t</type>
+        <definition>std::uint64_t Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::mask_</definition>
+        <argsstring></argsstring>
+        <name>mask_</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::mask_</qualifiedname>
+        <briefdescription>
+<para>Directions this number depends on. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="429" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="429" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a6a0db5b3cf21c76be6ad473474e18a92" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>static constexpr std::size_t Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::thirdRowStart</definition>
+        <argsstring>(std::size_t i, std::size_t j)</argsstring>
+        <name>thirdRowStart</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::thirdRowStart</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>j</declname>
+        </param>
+        <briefdescription>
+<para>Position of the third derivative ( i, j, j ), where the row of the pair ( i, j ), i &lt;= j, starts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>i</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>first direction </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>j</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>second direction, not less than i </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>index into <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a21a8c3266882e6ce58f53edfddec9281" kindref="member">thirdDerivatives()</ref>; the entry ( i, j, k ), k &gt;= j, is at this index plus k - j </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="111" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="111" bodyend="117"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a64668b094c87e8a8c7c4bc5dee6c6ce3" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>static constexpr std::size_t Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::thirdIndex</definition>
+        <argsstring>(std::size_t i, std::size_t j, std::size_t k)</argsstring>
+        <name>thirdIndex</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::thirdIndex</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>j</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>k</declname>
+        </param>
+        <briefdescription>
+<para>Position of the third derivative ( i, j, k ) among the stored sorted triples. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>i</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>first direction </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>j</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>second direction </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>k</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>third direction </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>index into <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a21a8c3266882e6ce58f53edfddec9281" kindref="member">thirdDerivatives()</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="125" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="125" bodyend="134"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a077e9975bab25da3a5cb3323c49e2722" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename F</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>static void Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::forEachTrackedThirdRow</definition>
+        <argsstring>(std::uint64_t mask, F &amp;&amp;f)</argsstring>
+        <name>forEachTrackedThirdRow</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::forEachTrackedThirdRow</qualifiedname>
+        <param>
+          <type>std::uint64_t</type>
+          <declname>mask</declname>
+        </param>
+        <param>
+          <type>F &amp;&amp;</type>
+          <declname>f</declname>
+        </param>
+        <briefdescription>
+<para>Calls f( i, j, q ) for every row of third derivatives of the pairs i &lt;= j of directions in a mask, by iterating over the set bits; see forEachThirdRow, which uses it unless the mask holds all directions. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>F</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>callable </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>mask</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>directions </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>f</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>function of the two directions and the index q of the entry ( i, j, j ) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="143" column="25" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="143" bodyend="152"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a4fd61a244e6a915ceda71ac2ac5ad07b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename F</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>static void Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::forEachThirdRow</definition>
+        <argsstring>(std::uint64_t mask, F &amp;&amp;f)</argsstring>
+        <name>forEachThirdRow</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::forEachThirdRow</qualifiedname>
+        <param>
+          <type>std::uint64_t</type>
+          <declname>mask</declname>
+        </param>
+        <param>
+          <type>F &amp;&amp;</type>
+          <declname>f</declname>
+        </param>
+        <briefdescription>
+<para>Calls f( i, j, q ) for every row of third derivatives, i.e., the entries ( i, j, k ), k &gt;= j, of all pairs i &lt;= j of directions in a mask; the rows of the other pairs do not change in the operations. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>F</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>callable </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>mask</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>directions </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>f</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>function of the two directions and the index q of the entry ( i, j, j ); the entry ( i, j, k ) is at q + k - j </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="162" column="25" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="162" bodyend="172"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a9be4120494c4ea4e1e28b83dceb5b85f" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename F</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>static void Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::forEachThirdEntry</definition>
+        <argsstring>(std::uint64_t mask, F &amp;&amp;f)</argsstring>
+        <name>forEachThirdEntry</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::forEachThirdEntry</qualifiedname>
+        <param>
+          <type>std::uint64_t</type>
+          <declname>mask</declname>
+        </param>
+        <param>
+          <type>F &amp;&amp;</type>
+          <declname>f</declname>
+        </param>
+        <briefdescription>
+<para>Calls f( q ) for every stored third derivative of the rows of a mask, see forEachThirdRow. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>F</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>callable </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>mask</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>directions </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>f</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>function of the index into <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a21a8c3266882e6ce58f53edfddec9281" kindref="member">thirdDerivatives()</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="180" column="25" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="180" bodyend="190"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aa40a627fde132300c0e37282a5236911" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aa80c767f3e39e15bc85f1fed1f3ab5b7" kindref="member">Dual3rd</ref></type>
+        <definition>static Dual3rd Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::resultFor</definition>
+        <argsstring>(std::uint64_t mask)</argsstring>
+        <name>resultFor</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::resultFor</qualifiedname>
+        <param>
+          <type>std::uint64_t</type>
+          <declname>mask</declname>
+        </param>
+        <briefdescription>
+<para>Creates the result of an operation that depends on the directions in a mask: uninitialized if all directions, since the operation writes all entries then, and zero otherwise, since it writes only the entries of the rows in the mask. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>mask</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>directions of the result </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>the number, with the mask set </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="209" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="209" bodyend="216"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aa80c767f3e39e15bc85f1fed1f3ab5b7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::Dual3rd</definition>
+        <argsstring>()</argsstring>
+        <name>Dual3rd</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::Dual3rd</qualifiedname>
+        <briefdescription>
+<para>Creates a zero. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="196" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="196" bodyend="196"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1adae45f66d4b1e80cf8e68f3dbcbce23c" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::Dual3rd</definition>
+        <argsstring>(Uninitialized)</argsstring>
+        <name>Dual3rd</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::Dual3rd</qualifiedname>
+        <param>
+          <type><ref refid="struct_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1_1_uninitialized" kindref="compound">Uninitialized</ref></type>
+        </param>
+        <briefdescription>
+<para>Creates a number with uninitialized derivatives, for the implementation of the operations, which must write all entries. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="201" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="201" bodyend="201"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a989291015c6756f475595537d8ba9919" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>ScalarMode::Constant</type>
+            <declname>S</declname>
+            <defname>S</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::Dual3rd</definition>
+        <argsstring>(S value)</argsstring>
+        <name>Dual3rd</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::Dual3rd</qualifiedname>
+        <param>
+          <type>S</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Creates a constant, with zero derivatives. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>S</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>arithmetic type </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>value </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="223" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="223" bodyend="225"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a0eeea6d196874512aa5c4654817e5e0b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::seed</definition>
+        <argsstring>(std::size_t direction)</argsstring>
+        <name>seed</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::seed</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>direction</declname>
+        </param>
+        <briefdescription>
+<para>Makes this number the independent variable <computeroutput>direction</computeroutput> (gradient = unit vector, zero higher derivatives). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>direction</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>index of the variable </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="231" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="231" bodyend="240"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1afb3281c90680b13d3d62f187cb59a29c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::uint64_t</type>
+        <definition>std::uint64_t Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::mask</definition>
+        <argsstring>() const</argsstring>
+        <name>mask</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::mask</qualifiedname>
+        <briefdescription>
+<para>Directions this number depends on. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>bit mask </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="245" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="245" bodyend="245"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1ac72f9d4130d39a3e6007ad72127ca587" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::setMask</definition>
+        <argsstring>(std::uint64_t mask)</argsstring>
+        <name>setMask</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::setMask</qualifiedname>
+        <param>
+          <type>std::uint64_t</type>
+          <declname>mask</declname>
+        </param>
+        <briefdescription>
+<para>Sets the directions this number depends on, for the implementation of the operations. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>mask</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>bit mask </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="250" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="250" bodyend="250"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aff459dd1b990f0f55157d9f5816896c9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::val</definition>
+        <argsstring>() const</argsstring>
+        <name>val</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::val</qualifiedname>
+        <briefdescription>
+<para>Value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>value </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="255" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="255" bodyend="255"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a2802726d5164fcf009e2f66859674866" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double &amp;</type>
+        <definition>double &amp; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::val</definition>
+        <argsstring>()</argsstring>
+        <name>val</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::val</qualifiedname>
+        <briefdescription>
+<para>Value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>reference to the value </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="260" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="260" bodyend="260"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1af013eaa9c6a031ae17d87cab0e8b2385" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::dx</definition>
+        <argsstring>(std::size_t i) const</argsstring>
+        <name>dx</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::dx</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+<para>First partial derivative. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>i</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>direction </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>partial derivative with respect to variable i </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="266" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="266" bodyend="266"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1af764bb1ec199f759740bf574b997c552" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::dxx</definition>
+        <argsstring>(std::size_t i, std::size_t j) const</argsstring>
+        <name>dxx</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::dxx</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>j</declname>
+        </param>
+        <briefdescription>
+<para>Second partial derivative. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>i</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>first direction </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>j</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>second direction </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>second partial derivative with respect to variables i and j </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="273" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="273" bodyend="273"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a03c756f903c0d3064dc85b00a43d91fd" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::dxxx</definition>
+        <argsstring>(std::size_t i, std::size_t j, std::size_t k) const</argsstring>
+        <name>dxxx</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::dxxx</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>j</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>k</declname>
+        </param>
+        <briefdescription>
+<para>Third partial derivative. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>i</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>first direction </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>j</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>second direction </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>k</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>third direction </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>third partial derivative with respect to variables i, j and k </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="281" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="281" bodyend="281"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1afc07393f112faaffb1c6b3fb0413991a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::array&lt; double, <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1ac8519984306e97c96bbb7bf7e89b25dc" kindref="member">nDirections</ref> &gt; &amp;</type>
+        <definition>const std::array&lt; double, nDirections &gt; &amp; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::gradient</definition>
+        <argsstring>() const</argsstring>
+        <name>gradient</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::gradient</qualifiedname>
+        <briefdescription>
+<para>Gradient. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>the first partial derivatives </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="286" column="22" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="286" bodyend="286"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a3cccd09deb7b007e5f17fa3db65deb50" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::array&lt; double, <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1ac8519984306e97c96bbb7bf7e89b25dc" kindref="member">nDirections</ref> &gt; &amp;</type>
+        <definition>std::array&lt; double, nDirections &gt; &amp; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::gradient</definition>
+        <argsstring>()</argsstring>
+        <name>gradient</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::gradient</qualifiedname>
+        <briefdescription>
+<para>Gradient, for the implementation of the operations, which keep the mask consistent. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>reference to the first partial derivatives </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="291" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="291" bodyend="291"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a1fe979b1eb7cd45af7826cfed4364903" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::array&lt; double, <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a43e3755fc34d9211e7229c3d1c27eb73" kindref="member">nHessian</ref> &gt; &amp;</type>
+        <definition>const std::array&lt; double, nHessian &gt; &amp; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::hessian</definition>
+        <argsstring>() const</argsstring>
+        <name>hessian</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::hessian</qualifiedname>
+        <briefdescription>
+<para>Hessian. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>the upper triangle of the second partial derivatives, row by row </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="296" column="22" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="296" bodyend="296"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1ae6e8c84063bca233d68bfc8fb7bb06b3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::array&lt; double, <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a43e3755fc34d9211e7229c3d1c27eb73" kindref="member">nHessian</ref> &gt; &amp;</type>
+        <definition>std::array&lt; double, nHessian &gt; &amp; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::hessian</definition>
+        <argsstring>()</argsstring>
+        <name>hessian</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::hessian</qualifiedname>
+        <briefdescription>
+<para>Hessian, for the implementation of the operations, which keep the mask consistent. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>reference to the upper triangle of the second partial derivatives, row by row </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="301" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="301" bodyend="301"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a5b179e2ff401f53cd2df44c09b56b6cb" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::array&lt; double, <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a9d6daf1731559342ec758e7f94c813d6" kindref="member">nThird</ref> &gt; &amp;</type>
+        <definition>const std::array&lt; double, nThird &gt; &amp; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::thirdDerivatives</definition>
+        <argsstring>() const</argsstring>
+        <name>thirdDerivatives</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::thirdDerivatives</qualifiedname>
+        <briefdescription>
+<para>Third derivatives. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>the third partial derivatives of the sorted triples of directions, see thirdIndex </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="306" column="22" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="306" bodyend="306"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a21a8c3266882e6ce58f53edfddec9281" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::array&lt; double, <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a9d6daf1731559342ec758e7f94c813d6" kindref="member">nThird</ref> &gt; &amp;</type>
+        <definition>std::array&lt; double, nThird &gt; &amp; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::thirdDerivatives</definition>
+        <argsstring>()</argsstring>
+        <name>thirdDerivatives</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::thirdDerivatives</qualifiedname>
+        <briefdescription>
+<para>Third derivatives, for the implementation of the operations, which keep the mask consistent. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>reference to the third partial derivatives of the sorted triples of directions, see thirdIndex </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="311" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="311" bodyend="311"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1ab8d22fd863ff9afef6e8e4c411fbcfac" prot="public" static="no" const="yes" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::operator double</definition>
+        <argsstring>() const</argsstring>
+        <name>operator double</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::operator double</qualifiedname>
+        <briefdescription>
+<para>Primal value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>value </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="316" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="316" bodyend="316"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a5e71c7a976ccbd50e20c3ba411ae1b3e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aa80c767f3e39e15bc85f1fed1f3ab5b7" kindref="member">Dual3rd</ref> &amp;</type>
+        <definition>Dual3rd &amp; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::operator+=</definition>
+        <argsstring>(const Dual3rd &amp;b)</argsstring>
+        <name>operator+=</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::operator+=</qualifiedname>
+        <param>
+          <type>const <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aa80c767f3e39e15bc85f1fed1f3ab5b7" kindref="member">Dual3rd</ref> &amp;</type>
+          <declname>b</declname>
+        </param>
+        <briefdescription>
+<para>Adds a number. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>b</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>summand </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>this number </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="322" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="322" bodyend="326"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1af67e2b41792e860a9001dad83a40a4ec" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aa80c767f3e39e15bc85f1fed1f3ab5b7" kindref="member">Dual3rd</ref> &amp;</type>
+        <definition>Dual3rd &amp; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::operator-=</definition>
+        <argsstring>(const Dual3rd &amp;b)</argsstring>
+        <name>operator-=</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::operator-=</qualifiedname>
+        <param>
+          <type>const <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aa80c767f3e39e15bc85f1fed1f3ab5b7" kindref="member">Dual3rd</ref> &amp;</type>
+          <declname>b</declname>
+        </param>
+        <briefdescription>
+<para>Subtracts a number. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>b</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>subtrahend </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>this number </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="332" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="332" bodyend="336"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a3d2f1012a3b250255c41e5a81bce9b94" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aa80c767f3e39e15bc85f1fed1f3ab5b7" kindref="member">Dual3rd</ref> &amp;</type>
+        <definition>Dual3rd&lt; nDirections_ &gt; &amp; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::operator*=</definition>
+        <argsstring>(const Dual3rd &amp;b)</argsstring>
+        <name>operator*=</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::operator*=</qualifiedname>
+        <param>
+          <type>const <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aa80c767f3e39e15bc85f1fed1f3ab5b7" kindref="member">Dual3rd</ref> &amp;</type>
+          <declname>b</declname>
+        </param>
+        <briefdescription>
+<para>Multiplies by a number. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>b</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>factor </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>this number </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="342" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="512" bodyend="515"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1ae382f30d65d0bb2f10a8bb920798681f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aa80c767f3e39e15bc85f1fed1f3ab5b7" kindref="member">Dual3rd</ref> &amp;</type>
+        <definition>Dual3rd&lt; nDirections_ &gt; &amp; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::operator/=</definition>
+        <argsstring>(const Dual3rd &amp;b)</argsstring>
+        <name>operator/=</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::operator/=</qualifiedname>
+        <param>
+          <type>const <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aa80c767f3e39e15bc85f1fed1f3ab5b7" kindref="member">Dual3rd</ref> &amp;</type>
+          <declname>b</declname>
+        </param>
+        <briefdescription>
+<para>Divides by a number. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>b</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>divisor </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>this number </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="348" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="542" bodyend="545"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aabe966eba28c7644420d0106a573153f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>ScalarMode::Constant</type>
+            <declname>S</declname>
+            <defname>S</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aa80c767f3e39e15bc85f1fed1f3ab5b7" kindref="member">Dual3rd</ref> &amp;</type>
+        <definition>Dual3rd &amp; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::operator+=</definition>
+        <argsstring>(S c)</argsstring>
+        <name>operator+=</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::operator+=</qualifiedname>
+        <param>
+          <type>S</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+<para>Adds a constant. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>S</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>arithmetic type </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>c</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>constant </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>this number </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="356" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="356" bodyend="360"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1affdff5b013c328e6d4c1247c473e7849" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>ScalarMode::Constant</type>
+            <declname>S</declname>
+            <defname>S</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aa80c767f3e39e15bc85f1fed1f3ab5b7" kindref="member">Dual3rd</ref> &amp;</type>
+        <definition>Dual3rd &amp; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::operator-=</definition>
+        <argsstring>(S c)</argsstring>
+        <name>operator-=</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::operator-=</qualifiedname>
+        <param>
+          <type>S</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+<para>Subtracts a constant. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>S</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>arithmetic type </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>c</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>constant </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>this number </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="368" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="368" bodyend="372"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a8bc9682ea9b2047d2c244b02ab6ea4f9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>ScalarMode::Constant</type>
+            <declname>S</declname>
+            <defname>S</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aa80c767f3e39e15bc85f1fed1f3ab5b7" kindref="member">Dual3rd</ref> &amp;</type>
+        <definition>Dual3rd &amp; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::operator*=</definition>
+        <argsstring>(S c)</argsstring>
+        <name>operator*=</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::operator*=</qualifiedname>
+        <param>
+          <type>S</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+<para>Multiplies by a constant. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>S</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>arithmetic type </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>c</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>constant </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>this number </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="380" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="380" bodyend="388"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a5e44ea6c748ddb73d25e499e4461660f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>ScalarMode::Constant</type>
+            <declname>S</declname>
+            <defname>S</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aa80c767f3e39e15bc85f1fed1f3ab5b7" kindref="member">Dual3rd</ref> &amp;</type>
+        <definition>Dual3rd &amp; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::operator/=</definition>
+        <argsstring>(S c)</argsstring>
+        <name>operator/=</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::operator/=</qualifiedname>
+        <param>
+          <type>S</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+<para>Divides by a constant. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>S</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>arithmetic type </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>c</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>constant </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>this number </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="396" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="396" bodyend="404"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1afa6ec7f5bf3b838ad5d1228d1db0e413" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; nDirections_ &gt;::combine</definition>
+        <argsstring>(const Dual3rd &amp;b, double sign)</argsstring>
+        <name>combine</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd::combine</qualifiedname>
+        <param>
+          <type>const <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aa80c767f3e39e15bc85f1fed1f3ab5b7" kindref="member">Dual3rd</ref> &amp;</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>sign</declname>
+        </param>
+        <briefdescription>
+<para>this += sign b </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>b</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>number </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sign</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>+1 or -1 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="411" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="411" bodyend="418"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Third-order vector-mode number: value, gradient, Hessian and third derivatives with respect to nDirections_ variables. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>nDirections_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>number of independent variables (directions)</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+The gradient and the Hessian are stored like in <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual2nd" kindref="compound">Dual2nd</ref>, the Hessian as its upper triangle, row by row. The third derivatives are stored for the sorted triples i &lt;= j &lt;= k of directions, ordered by i, then j, then k: the entries of a pair ( i, j ) form a row, which is contiguous in k.</para>
+<para>The mask holds the directions the number depends on; the derivatives with respect to all other directions are zero. </para>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="90" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" bodystart="90" bodyend="430"/>
+    <listofallmembers>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1abd32b49d62f777418cc21c9c0a22bad8" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>allDirections</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1afa6ec7f5bf3b838ad5d1228d1db0e413" prot="private" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>combine</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aa80c767f3e39e15bc85f1fed1f3ab5b7" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>Dual3rd</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1adae45f66d4b1e80cf8e68f3dbcbce23c" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>Dual3rd</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a989291015c6756f475595537d8ba9919" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>Dual3rd</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1af013eaa9c6a031ae17d87cab0e8b2385" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>dx</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1af764bb1ec199f759740bf574b997c552" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>dxx</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a03c756f903c0d3064dc85b00a43d91fd" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>dxxx</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a9be4120494c4ea4e1e28b83dceb5b85f" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>forEachThirdEntry</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a4fd61a244e6a915ceda71ac2ac5ad07b" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>forEachThirdRow</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a077e9975bab25da3a5cb3323c49e2722" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>forEachTrackedThirdRow</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a0549c801c6e09d18de18495af6d12864" prot="private" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>g_</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1afc07393f112faaffb1c6b3fb0413991a" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>gradient</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a3cccd09deb7b007e5f17fa3db65deb50" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>gradient</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1ac6687056d55960f6b96b897cbb90bf82" prot="private" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>h_</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a1fe979b1eb7cd45af7826cfed4364903" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>hessian</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1ae6e8c84063bca233d68bfc8fb7bb06b3" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>hessian</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a56b2d9809404f8ee1e35e441acfaaaf9" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>Lower</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1afb3281c90680b13d3d62f187cb59a29c" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>mask</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a2dc41893b9a94d5709edee91b3e9db60" prot="private" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>mask_</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1ac8519984306e97c96bbb7bf7e89b25dc" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>nDirections</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a43e3755fc34d9211e7229c3d1c27eb73" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>nHessian</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a9d6daf1731559342ec758e7f94c813d6" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>nThird</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1ab8d22fd863ff9afef6e8e4c411fbcfac" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>operator double</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a3d2f1012a3b250255c41e5a81bce9b94" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>operator*=</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a8bc9682ea9b2047d2c244b02ab6ea4f9" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>operator*=</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a5e71c7a976ccbd50e20c3ba411ae1b3e" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>operator+=</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aabe966eba28c7644420d0106a573153f" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>operator+=</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1af67e2b41792e860a9001dad83a40a4ec" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>operator-=</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1affdff5b013c328e6d4c1247c473e7849" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>operator-=</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1ae382f30d65d0bb2f10a8bb920798681f" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>operator/=</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a5e44ea6c748ddb73d25e499e4461660f" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>operator/=</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aa40a627fde132300c0e37282a5236911" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>resultFor</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a0eeea6d196874512aa5c4654817e5e0b" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>seed</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1ac72f9d4130d39a3e6007ad72127ca587" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>setMask</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a4bb39a7d18a53837d96bfe335f33820f" prot="private" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>t_</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a5b179e2ff401f53cd2df44c09b56b6cb" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>thirdDerivatives</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a21a8c3266882e6ce58f53edfddec9281" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>thirdDerivatives</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a64668b094c87e8a8c7c4bc5dee6c6ce3" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>thirdIndex</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a6a0db5b3cf21c76be6ad473474e18a92" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>thirdRowStart</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1aff459dd1b990f0f55157d9f5816896c9" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>val</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a2802726d5164fcf009e2f66859674866" prot="public" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>val</name></member>
+      <member refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd_1a6e1dacc9dbb20aa6a90a964cd9db9ca3" prot="private" virt="non-virtual"><scope>Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd</scope><name>val_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

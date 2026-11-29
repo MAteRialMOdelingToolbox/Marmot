@@ -1,0 +1,5 @@
+<map id="%1" name="%1">
+<area shape="rect" id="node1" title="Eigen::NumTraits&lt; Marmot::Math::Differentiation::Automatic::VectorMode::Dual3rd&lt; N &gt; &gt;" alt="" coords="5,5,913,53"/>
+<area shape="rect" id="node2" title="NumTraits&lt; double &gt;" alt="" coords="343,101,575,149"/>
+<area shape="poly" id="edge1" title="public&#45;inheritance" alt="" coords="461,52,461,88,457,84,457,56"/>
+</map>

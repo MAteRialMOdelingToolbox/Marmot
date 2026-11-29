@@ -130,7 +130,7 @@ A hyper-dual number of order N holds 2^N coefficients: the primal value, the fir
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="71" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="71" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="78" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="78" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_marmot_automatic_differentiation_types_8h_1a37ea4e88d613408c6747a75c74ac2a87" prot="public" static="no">
         <type><ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; 1 &gt;</type>
@@ -145,7 +145,7 @@ A hyper-dual number of order N holds 2^N coefficients: the primal value, the fir
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="74" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="74" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="81" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="81" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_marmot_automatic_differentiation_types_8h_1aef03392987e4b70229336525201020b7" prot="public" static="no">
         <type><ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; 2 &gt;</type>
@@ -160,7 +160,7 @@ A hyper-dual number of order N holds 2^N coefficients: the primal value, the fir
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="77" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="77" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="84" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="84" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_marmot_automatic_differentiation_types_8h_1af975590f53a2388f886578dbf75ee737" prot="public" static="no">
         <type><ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; 3 &gt;</type>
@@ -175,7 +175,7 @@ A hyper-dual number of order N holds 2^N coefficients: the primal value, the fir
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="80" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="80" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="87" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="87" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_marmot_automatic_differentiation_types_8h_1ada1f2c560f90ae6b6a8c43418644e183" prot="public" static="no">
         <templateparamlist>
@@ -207,7 +207,7 @@ A hyper-dual number of order N holds 2^N coefficients: the primal value, the fir
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="86" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="86" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="93" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="93" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_marmot_automatic_differentiation_types_8h_1a2c92d8528e81203e9912d57146069baa" prot="public" static="no">
         <type>Eigen::Matrix&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a37ea4e88d613408c6747a75c74ac2a87" kindref="member">dual</ref>, Eigen::Dynamic, 1 &gt;</type>
@@ -222,7 +222,7 @@ A hyper-dual number of order N holds 2^N coefficients: the primal value, the fir
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="89" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="89" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="96" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="96" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_marmot_automatic_differentiation_types_8h_1a53f5b1edc3b819538eb6eefa7885f312" prot="public" static="no">
         <type>Eigen::Matrix&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a37ea4e88d613408c6747a75c74ac2a87" kindref="member">dual</ref>, Eigen::Dynamic, Eigen::Dynamic &gt;</type>
@@ -237,7 +237,7 @@ A hyper-dual number of order N holds 2^N coefficients: the primal value, the fir
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="92" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="92" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="99" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="99" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_marmot_automatic_differentiation_types_8h_1a0b5abae2485655ca91be94b8dc1619af" prot="public" static="no">
         <type>Eigen::Matrix&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1aef03392987e4b70229336525201020b7" kindref="member">dual2nd</ref>, Eigen::Dynamic, 1 &gt;</type>
@@ -252,7 +252,7 @@ A hyper-dual number of order N holds 2^N coefficients: the primal value, the fir
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="95" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="95" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="102" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="102" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" prot="public" static="no">
         <templateparamlist>
@@ -284,7 +284,7 @@ A <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="151" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="151" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="158" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="158" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_marmot_automatic_differentiation_types_8h_1aa8b4e6c72434e65090ade67ed1ff2616" prot="public" static="no">
         <templateparamlist>
@@ -316,7 +316,39 @@ A <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="159" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="159" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="166" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="166" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_marmot_automatic_differentiation_types_8h_1a6e5cad8a7b11fddc19bb8ad9301dc649" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>size_t</type>
+            <declname>nDirections</declname>
+            <defname>nDirections</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd" kindref="compound">VectorMode::Dual3rd</ref>&lt; nDirections &gt;</type>
+        <definition>using Marmot::Math::Differentiation::Automatic::ThirdDerivativeDual = VectorMode::Dual3rd&lt; nDirections &gt;</definition>
+        <argsstring></argsstring>
+        <name>ThirdDerivativeDual</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::ThirdDerivativeDual</qualifiedname>
+        <briefdescription>
+<para>Number type of the third-derivative driver d3f_dT3. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>nDirections</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>number of independent variables</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+A <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd" kindref="compound">VectorMode::Dual3rd&lt; nDirections &gt;</ref>, which carries the gradient, the Hessian and the third derivatives after a single evaluation. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="181" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="181" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_marmot_automatic_differentiation_for_fastor_8h_1a54e13262a586159d588f8839e984bf97" prot="public" static="no">
         <templateparamlist>
@@ -349,7 +381,7 @@ A <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="75" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="75" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="74" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="74" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_marmot_automatic_differentiation_for_fastor_8h_1af49c5de3a1ac470dc9c7eb242d41d96f" prot="public" static="no">
         <templateparamlist>
@@ -395,7 +427,7 @@ A <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="118" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="118" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="117" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="117" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="var">
@@ -428,7 +460,7 @@ A <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="101" column="25" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="101" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="108" column="25" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="108" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="_marmot_automatic_differentiation_types_8h_1af377268d4eda9f24b41a30e1cf584a15" prot="public" static="no" constexpr="yes" mutable="no">
         <templateparamlist>
@@ -459,7 +491,38 @@ A <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="165" column="25" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="165" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="172" column="25" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="172" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="_marmot_automatic_differentiation_types_8h_1a9ee987f80921c571631bdb2a8b7d0c10" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename Scalar</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool Marmot::Math::Differentiation::Automatic::isThirdDerivativeDual</definition>
+        <argsstring></argsstring>
+        <name>isThirdDerivativeDual</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::isThirdDerivativeDual</qualifiedname>
+        <initializer>= <ref refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a256d5511c773e822d2b0c0f0234ec91d" kindref="member">VectorMode::isDual3rd</ref>&lt; Scalar &gt;</initializer>
+        <briefdescription>
+<para>True if Scalar is a third-order vector-mode number (<ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual3rd" kindref="compound">VectorMode::Dual3rd</ref>). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>type to check </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="187" column="25" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="187" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="_marmot_automatic_differentiation_types_8h_1a04a8303cd67259921a12069b3d996fea" prot="public" static="no" constexpr="yes" mutable="no">
         <templateparamlist>
@@ -490,7 +553,7 @@ A <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="171" column="25" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="171" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="193" column="25" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="193" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
@@ -1052,7 +1115,7 @@ Seeding overwrites the whole derivative node of the level, i.e., also the mixed 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="113" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="113" bodyend="120"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="120" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="120" bodyend="127"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_types_8h_1aafac0e00cb28121c38afbbe54595b138" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1110,7 +1173,7 @@ Seeding overwrites the whole derivative node of the level, i.e., also the mixed 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="129" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="129" bodyend="135"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="136" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="136" bodyend="142"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_types_8h_1ac54c0fd1517d36fbda416cdf441fc6ea" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1136,7 +1199,7 @@ Seeding overwrites the whole derivative node of the level, i.e., also the mixed 
 <parametername>Scalar</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>hyper-dual number type or <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref> </para>
+<para>hyper-dual or vector-mode number type </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1155,7 +1218,7 @@ Seeding overwrites the whole derivative node of the level, i.e., also the mixed 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="174" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="174" bodyend="180" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" declline="143" declcolumn="10"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="196" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="196" bodyend="202" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" declline="150" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_types_8h_1a5486499b876a71fea5e83fc7a3025796" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1185,7 +1248,7 @@ Seeding overwrites the whole derivative node of the level, i.e., also the mixed 
 <parametername>Scalar</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>vector-mode number type (isVectorDual or isHessianDual) </para>
+<para>vector-mode number type (isVectorDual, isHessianDual or isThirdDerivativeDual) </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1210,7 +1273,7 @@ Seeding overwrites the whole derivative node of the level, i.e., also the mixed 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="188" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="188" bodyend="194"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="210" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="210" bodyend="216"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_types_8h_1a55bb4c695fc82b6d20e229ccdb88d256" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1240,7 +1303,7 @@ Seeding overwrites the whole derivative node of the level, i.e., also the mixed 
 <parametername>Scalar</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>vector-mode number type (isVectorDual or isHessianDual) </para>
+<para>vector-mode number type (isVectorDual, isHessianDual or isThirdDerivativeDual) </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1267,7 +1330,7 @@ Seeding overwrites the whole derivative node of the level, i.e., also the mixed 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="203" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="203" bodyend="206"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="225" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="225" bodyend="228"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_types_8h_1ac39acc1041b386cf2ed62a632df34240" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1293,7 +1356,7 @@ Seeding overwrites the whole derivative node of the level, i.e., also the mixed 
           <declname>j</declname>
         </param>
         <briefdescription>
-<para>Reads a second partial derivative of a second-order vector-mode number. </para>
+<para>Reads a second partial derivative of a second- or third-order vector-mode number. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -1301,7 +1364,7 @@ Seeding overwrites the whole derivative node of the level, i.e., also the mixed 
 <parametername>Scalar</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>second-order vector-mode number type (isHessianDual) </para>
+<para>second- or third-order vector-mode number type (isHessianDual or isThirdDerivativeDual) </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1336,7 +1399,88 @@ Seeding overwrites the whole derivative node of the level, i.e., also the mixed 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="216" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="216" bodyend="219"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="238" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="238" bodyend="241"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_automatic_differentiation_types_8h_1acc0b4e1f899ed3c01fde0761468d632c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Scalar</type>
+          </param>
+        </templateparamlist>
+        <type>double</type>
+        <definition>double Marmot::Math::Differentiation::Automatic::thirdPartialDerivative</definition>
+        <argsstring>(const Scalar &amp;x, size_t i, size_t j, size_t k)</argsstring>
+        <name>thirdPartialDerivative</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::thirdPartialDerivative</qualifiedname>
+        <param>
+          <type>const Scalar &amp;</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>j</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>k</declname>
+        </param>
+        <briefdescription>
+<para>Reads a third partial derivative of a third-order vector-mode number. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Scalar</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>third-order vector-mode number type (isThirdDerivativeDual) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>number </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>i</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>index of the first independent variable </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>j</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>index of the second independent variable </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>k</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>index of the third independent variable </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>third partial derivative of x with respect to variables i, j and k </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="252" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="252" bodyend="255"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_types_8h_1a58d6ce0546c9924bfc7c5f2af54afa36" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1383,7 +1527,7 @@ The coefficients are stored level by level: the first half holds the hyper-dual 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="232" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="232" bodyend="238"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="268" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="268" bodyend="274"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_types_8h_1a33c85223bb0f81323572db4da22e5cf5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1430,7 +1574,7 @@ The coefficients are stored level by level: the first half holds the hyper-dual 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="246" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="246" bodyend="249"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="282" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="282" bodyend="285"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_types_8h_1a9b190fa42f4dc3d8006094c9856b0206" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1500,7 +1644,7 @@ The coefficients are stored level by level: the first half holds the hyper-dual 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="259" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="259" bodyend="272"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="295" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="295" bodyend="308"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_for_fastor_8h_1ae7f309cc5d813ba23957506a8cda04dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1560,7 +1704,7 @@ The coefficients are stored level by level: the first half holds the hyper-dual 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="53" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="53" bodyend="67"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="52" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="52" bodyend="66"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_for_fastor_8h_1a8b2fab431420b39ab14c7c49f73c454b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1632,7 +1776,7 @@ The dimensions are deduced from T only: f is a non-deduced parameter, since MSVC
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="90" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="90" bodyend="110"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="89" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="89" bodyend="109"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_for_fastor_8h_1a025a66f7df066813a5f0400eb5e371c7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1717,7 +1861,7 @@ The dimensions are deduced from T only: f is a non-deduced parameter, since MSVC
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="135" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="135" bodyend="184"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="134" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="134" bodyend="183"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_for_fastor_8h_1a19fb5ea9d5a57ec670359c225ddc8890" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1805,7 +1949,7 @@ The number type is a template parameter of its own, scalar, which must be <ref r
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="199" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="199" bodyend="229"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="198" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="198" bodyend="228"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_for_fastor_8h_1ac7ad697f9a8bcf10a3b4390b9565fd89" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1878,13 +2022,13 @@ The number type is a template parameter of its own, scalar, which must be <ref r
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="267" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="267" bodyend="305"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="266" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="266" bodyend="304"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="31" column="1"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="61" column="1"/>
   </compounddef>
 </doxygen>

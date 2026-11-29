@@ -79,7 +79,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" line="1085" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" bodystart="1085" bodyend="1093"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" line="1087" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" bodystart="1087" bodyend="1095"/>
       </memberdef>
       <memberdef kind="typedef" id="struct_eigen_1_1_num_traits_3_01_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual2nd_3_01_n_01_4_01_4_1aca92473e3d7311745e2a3a35a4df8978" prot="public" static="no">
         <type><ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual2nd" kindref="compound">Marmot::Math::Differentiation::Automatic::VectorMode::Dual2nd</ref>&lt; N &gt;</type>
@@ -94,7 +94,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" line="1077" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" bodystart="1077" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" line="1079" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" bodystart="1079" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="struct_eigen_1_1_num_traits_3_01_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual2nd_3_01_n_01_4_01_4_1aa492121aaefb2c1a5eb438900114084c" prot="public" static="no">
         <type><ref refid="struct_eigen_1_1_num_traits_3_01_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual2nd_3_01_n_01_4_01_4_1aca92473e3d7311745e2a3a35a4df8978" kindref="member">Real</ref></type>
@@ -109,7 +109,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" line="1079" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" bodystart="1079" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" line="1081" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" bodystart="1081" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="struct_eigen_1_1_num_traits_3_01_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual2nd_3_01_n_01_4_01_4_1a7f9c62bf9154d6627b002212294a2453" prot="public" static="no">
         <type>double</type>
@@ -124,7 +124,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" line="1081" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" bodystart="1081" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" line="1083" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" bodystart="1083" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="struct_eigen_1_1_num_traits_3_01_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual2nd_3_01_n_01_4_01_4_1ad7ca90db8515cf965e34e834c03c93ce" prot="public" static="no">
         <type><ref refid="struct_eigen_1_1_num_traits_3_01_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual2nd_3_01_n_01_4_01_4_1aca92473e3d7311745e2a3a35a4df8978" kindref="member">Real</ref></type>
@@ -139,7 +139,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" line="1083" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" bodystart="1083" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" line="1085" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" bodystart="1085" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -179,7 +179,7 @@
         <label>NumTraits&lt; double &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" line="1075" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" bodystart="1075" bodyend="1094"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" line="1077" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeSecondOrder.h" bodystart="1077" bodyend="1096"/>
     <listofallmembers>
       <member refid="struct_eigen_1_1_num_traits_3_01_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual2nd_3_01_n_01_4_01_4_1a1a06faeb716b7e71e10adf329065dd5ca2a90d7f7147e16ad52dec6cf6c553410" prot="public" virt="non-virtual"><scope>Eigen::NumTraits&lt; Marmot::Math::Differentiation::Automatic::VectorMode::Dual2nd&lt; N &gt; &gt;</scope><name>AddCost</name></member>
       <member refid="struct_eigen_1_1_num_traits_3_01_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode_1_1_dual2nd_3_01_n_01_4_01_4_1a1a06faeb716b7e71e10adf329065dd5cac12f8dc97ff74b55f23d43de2578a498" prot="public" virt="non-virtual"><scope>Eigen::NumTraits&lt; Marmot::Math::Differentiation::Automatic::VectorMode::Dual2nd&lt; N &gt; &gt;</scope><name>IsComplex</name></member>

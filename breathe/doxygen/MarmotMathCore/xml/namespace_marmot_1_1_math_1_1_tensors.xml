@@ -435,7 +435,7 @@ This function converts input values of different numeric types, including:<itemi
             <type>typename Scalar</type>
           </param>
           <param>
-            <type>std::enable_if_t&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a31f6537eac02c5087256c716aca242d5" kindref="member">Marmot::Math::Differentiation::Automatic::isHyperDual</ref>&lt; Scalar &gt;||<ref refid="_marmot_automatic_differentiation_types_8h_1a04a8303cd67259921a12069b3d996fea" kindref="member">Marmot::Math::Differentiation::Automatic::isVectorDual</ref>&lt; Scalar &gt;||<ref refid="_marmot_automatic_differentiation_types_8h_1af377268d4eda9f24b41a30e1cf584a15" kindref="member">Marmot::Math::Differentiation::Automatic::isHessianDual</ref>&lt; Scalar &gt;, bool &gt;</type>
+            <type>std::enable_if_t&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a31f6537eac02c5087256c716aca242d5" kindref="member">Marmot::Math::Differentiation::Automatic::isHyperDual</ref>&lt; Scalar &gt;||<ref refid="_marmot_automatic_differentiation_types_8h_1a04a8303cd67259921a12069b3d996fea" kindref="member">Marmot::Math::Differentiation::Automatic::isVectorDual</ref>&lt; Scalar &gt;||<ref refid="_marmot_automatic_differentiation_types_8h_1af377268d4eda9f24b41a30e1cf584a15" kindref="member">Marmot::Math::Differentiation::Automatic::isHessianDual</ref>&lt; Scalar &gt;||<ref refid="_marmot_automatic_differentiation_types_8h_1a9ee987f80921c571631bdb2a8b7d0c10" kindref="member">Marmot::Math::Differentiation::Automatic::isThirdDerivativeDual</ref>&lt; Scalar &gt;, bool &gt;</type>
             <defval>true</defval>
           </param>
         </templateparamlist>
@@ -449,7 +449,7 @@ This function converts input values of different numeric types, including:<itemi
           <declname>number</declname>
         </param>
         <briefdescription>
-<para>Converts hyper-dual numbers of any order, JacobianDual and HessianDual numbers to double precision floating point numbers. </para>
+<para>Converts hyper-dual numbers of any order, JacobianDual, HessianDual and ThirdDerivativeDual numbers to double precision floating point numbers. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -457,7 +457,7 @@ This function converts input values of different numeric types, including:<itemi
 <parametername>Scalar</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>hyper-dual, JacobianDual or HessianDual number type </para>
+<para>hyper-dual, JacobianDual, HessianDual or ThirdDerivativeDual number type </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -476,7 +476,7 @@ This function converts input values of different numeric types, including:<itemi
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="214" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="214" bodyend="217"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="215" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="215" bodyend="218"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1a60ba0283b78d3cbfc4cdedb97e5bcf97" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -534,7 +534,7 @@ This function converts input values of different numeric types, including:<itemi
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="226" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="226" bodyend="238"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="227" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="227" bodyend="239"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1a3242077a65351ba12d46a33e30a44147" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -579,7 +579,7 @@ This function converts input values of different numeric types, including:<itemi
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="246" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="246" bodyend="255"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="247" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="247" bodyend="256"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_tensor_8h_1ac02a8d7d36016510aa285200b45377e2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="_marmot_typedefs_8h_1a9b15d9009f033e1b1093c4470e08b16c" kindref="member">Tensor3333d</ref></type>

@@ -36,6 +36,8 @@
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
         <childnode refid="6" relation="include">
         </childnode>
         <childnode refid="8" relation="include">
@@ -89,6 +91,34 @@
         <childnode refid="13" relation="include">
         </childnode>
       </node>
+      <node id="17">
+        <label>Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h</label>
+        <link refid="_marmot_automatic_differentiation_vector_mode_third_order_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
       <node id="1">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotTypedefs.h</label>
         <link refid="_marmot_typedefs_8h"/>
@@ -96,7 +126,7 @@
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="17" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
       </node>
       <node id="5">
@@ -129,7 +159,7 @@
       <node id="11">
         <label>type_traits</label>
       </node>
-      <node id="17">
+      <node id="18">
         <label>unsupported/Eigen/CXX11/Tensor</label>
       </node>
       <node id="13">

@@ -34,6 +34,8 @@
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
         <childnode refid="6" relation="include">
         </childnode>
         <childnode refid="8" relation="include">
@@ -88,11 +90,39 @@
         </childnode>
       </node>
       <node id="17">
+        <label>Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h</label>
+        <link refid="_marmot_automatic_differentiation_vector_mode_third_order_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
         <label>Marmot/MarmotConstants.h</label>
         <link refid="_marmot_constants_8h_source"/>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
       </node>
       <node id="2">
@@ -100,13 +130,13 @@
         <link refid="_marmot_math_8h_source"/>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="17" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
         <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
@@ -116,28 +146,28 @@
         <link refid="_marmot_numerical_differentiation_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="25" relation="include">
         </childnode>
       </node>
-      <node id="19">
+      <node id="20">
         <label>Marmot/MarmotTypedefs.h</label>
         <link refid="_marmot_typedefs_8h"/>
-        <childnode refid="20" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
+        <childnode refid="22" relation="include">
         </childnode>
       </node>
       <node id="5">
         <label>Eigen/Core</label>
       </node>
-      <node id="20">
+      <node id="21">
         <label>Eigen/Dense</label>
       </node>
-      <node id="22">
+      <node id="23">
         <label>algorithm</label>
       </node>
       <node id="6">
@@ -149,7 +179,7 @@
       <node id="7">
         <label>cmath</label>
       </node>
-      <node id="23">
+      <node id="24">
         <label>complex</label>
       </node>
       <node id="8">
@@ -158,10 +188,10 @@
       <node id="16">
         <label>cstdint</label>
       </node>
-      <node id="24">
+      <node id="25">
         <label>functional</label>
       </node>
-      <node id="18">
+      <node id="19">
         <label>limits</label>
       </node>
       <node id="9">
@@ -173,7 +203,7 @@
       <node id="11">
         <label>type_traits</label>
       </node>
-      <node id="21">
+      <node id="22">
         <label>unsupported/Eigen/CXX11/Tensor</label>
       </node>
       <node id="13">
