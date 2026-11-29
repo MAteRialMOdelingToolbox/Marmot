@@ -603,12 +603,12 @@ void testYeohAndMooneyRivlinMatchSharedPotentials( double onlyShearCreep )
 }
 
 // Test I-16: energy density and its first three derivatives w.r.t. C equal those of the plain potential obtained
-// with third-order dual numbers, for every hyperelastic base.
+// with ThirdDerivativeDual numbers, for every hyperelastic base.
 void testEnergyDensityDerivativesMatchThirdOrderAutodiff()
 {
   namespace EDF = Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions;
   using Marmot::Math::Differentiation::Automatic::ThirdOrder::d3f_dT3;
-  using Dual3rdTensor = Tensor33t< Marmot::Math::Differentiation::Automatic::dual3rd >;
+  using DualTensor = Tensor33t< Marmot::Math::Differentiation::Automatic::ThirdDerivativeDual< 9 > >;
 
   struct Exposed : CompressibleFiniteStrainLinearViscoelasticity {
     using CompressibleFiniteStrainLinearViscoelasticity::CompressibleFiniteStrainLinearViscoelasticity;
@@ -626,27 +626,28 @@ void testEnergyDensityDerivativesMatchThirdOrderAutodiff()
   const double K = 3500., G = 1500., C1 = 700., C2 = -50., C3 = 20., C2MooneyRivlin = 200., mu = 1500., lambdaL = 3.;
   const double D1 = 2. / K;
 
-  using Potential = std::function< Marmot::Math::Differentiation::Automatic::dual3rd( const Dual3rdTensor& ) >;
+  using Potential = std::function< Marmot::Math::Differentiation::Automatic::ThirdDerivativeDual< 9 >(
+    const DualTensor& ) >;
   const std::vector< std::pair< std::vector< double >, Potential > > cases = {
     { { 0., 0., K, G, 0. },
-      [=]( const Dual3rdTensor& C_ ) {
+      [=]( const DualTensor& C_ ) {
         return EDF::CoupledPotential( C_, EDF::Coupled::StandardNeoHooke{ K, G } );
       } },
     { { 1., 0., C1, C2, C3, D1, 0. },
-      [=]( const Dual3rdTensor& C_ ) { return EDF::YeohPotential( C_, C1, C2, C3, D1 ); } },
+      [=]( const DualTensor& C_ ) { return EDF::YeohPotential( C_, C1, C2, C3, D1 ); } },
     { { 2., 0., C1, C2MooneyRivlin, D1, 0. },
-      [=]( const Dual3rdTensor& C_ ) { return EDF::MooneyRivlinPotential( C_, C1, C2MooneyRivlin, D1 ); } },
-    { { 3., 0., K, G, 0. }, [=]( const Dual3rdTensor& C_ ) { return EDF::PenceGouPotentialB( C_, K, G ); } },
+      [=]( const DualTensor& C_ ) { return EDF::MooneyRivlinPotential( C_, C1, C2MooneyRivlin, D1 ); } },
+    { { 3., 0., K, G, 0. }, [=]( const DualTensor& C_ ) { return EDF::PenceGouPotentialB( C_, K, G ); } },
     { { 4., 0., mu, lambdaL, D1, 0. },
-      [=]( const Dual3rdTensor& C_ ) { return EDF::ArrudaBoyce8ChainPotential( C_, mu, lambdaL, D1 ); } },
+      [=]( const DualTensor& C_ ) { return EDF::ArrudaBoyce8ChainPotential( C_, mu, lambdaL, D1 ); } },
   };
 
   for ( const auto& [matProps, potential] : cases ) {
     const Exposed material( matProps.data(), static_cast< int >( matProps.size() ), 0 );
     const auto [psi, dPsi_dC, d2Psi_dCdC, d3Psi_dCdCdC] = material.computeEnergyDensityAndDerivatives( C );
 
-    const Potential potentialOfSymmetricPart = [&potential]( const Dual3rdTensor& C_ ) {
-      Dual3rdTensor CSym;
+    const Potential potentialOfSymmetricPart = [&potential]( const DualTensor& C_ ) {
+      DualTensor CSym;
       for ( int i = 0; i < 3; i++ )
         for ( int j = 0; j < 3; j++ )
           CSym( i, j ) = 0.5 * ( C_( i, j ) + C_( j, i ) );
