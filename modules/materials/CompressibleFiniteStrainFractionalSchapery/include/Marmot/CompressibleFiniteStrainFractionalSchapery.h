@@ -41,11 +41,11 @@ namespace Marmot::Materials {
    * @brief Finite-strain compressible Fractional Schapery viscoelastic material model.
    *
    * @details Combines a selectable hyperelastic base potential (Neo-Hooke, Yeoh, Mooney-Rivlin,
-   * Pence-Gou, Arruda-Boyce) with a fractional-order power-law relaxation kernel and
+   * Arruda-Boyce) with a fractional-order power-law relaxation kernel and
    * Schapery non-linear strain-dependent modifier functions (g1, g2, a_S).
    *
    * @par Material parameters
-   * - @b hyperelasticBase - selector: 0=NeoHooke, 1=Yeoh, 2=MooneyRivlin, 3=PenceGouNeoHooke, 4=ArrudaBoyce
+   * - @b hyperelasticBase - selector: 0=NeoHooke, 1=Yeoh, 2=MooneyRivlin, 3=ArrudaBoyce
    * - @b onlyShearCreep - flag: 1.0 restricts viscoelastic creep to isochoric part, 0.0 applies to full stress
    * - @b elasticProperties - shape parameters and bulk modulus for the chosen base model
    * - @b alpha - fractional relaxation exponent (0 < alpha < 1)
@@ -76,13 +76,12 @@ namespace Marmot::Materials {
     double getDensity( const double* stateVars ) const override;
 
   protected:
-    enum HyperelasticBase { NeoHooke = 0, Yeoh = 1, MooneyRivlin = 2, PenceGouNeoHooke = 3, ArrudaBoyce = 4 };
+    enum HyperelasticBase { NeoHooke = 0, Yeoh = 1, MooneyRivlin = 2, ArrudaBoyce = 3 };
 
     const std::map< HyperelasticBase, int > nElasticPropertiesMap = {
       { NeoHooke, 2 },
       { Yeoh, 4 },
       { MooneyRivlin, 3 },
-      { PenceGouNeoHooke, 2 },
       { ArrudaBoyce, 3 },
     };
 

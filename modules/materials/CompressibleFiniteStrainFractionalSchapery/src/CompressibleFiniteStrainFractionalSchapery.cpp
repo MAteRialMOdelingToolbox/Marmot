@@ -24,8 +24,6 @@
  */
 
 #include "Marmot/CompressibleFiniteStrainFractionalSchapery.h"
-#include "Marmot/MarmotAutomaticDifferentiationForFastor.h"
-#include "Marmot/MarmotAutomaticDifferentiationTypes.h"
 #include "Marmot/MarmotDeformationMeasures.h"
 #include "Marmot/MarmotEnergyDensityFunctions.h"
 #include "Marmot/MarmotFastorTensorBasics.h"
@@ -112,10 +110,8 @@ namespace Marmot::Materials {
     computeEnergyDensityAndDerivatives( const Tensor33d& C ) const
   {
     using namespace Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions;
-    using Dual = Marmot::Math::Differentiation::Automatic::HessianDual< 9 >;
 
-    // every base is the sum of its isochoric part and the volumetric penalty potential, with closed-form
-    // derivatives, except PenceGouNeoHooke, which is differentiated automatically
+    // every base is the sum of its isochoric part and the volumetric penalty potential, with closed-form derivatives
     const auto& par = elasticProperties;
 
     switch ( hyperelasticBase ) {
@@ -125,11 +121,6 @@ namespace Marmot::Materials {
       return SecondOrder::DecoupledPotential( C,
                                               Isochoric::Yeoh{ par[0], par[1], par[2] },
                                               Volumetric::Penalty{ par[3] } );
-    case PenceGouNeoHooke:
-      return Marmot::Math::Differentiation::Automatic::SecondOrder::d2f_dT2<
-        3 >( [K = par[0],
-              G = par[1]]( const Tensor33t< Dual >& C_ad ) -> Dual { return PenceGouPotentialB< Dual >( C_ad, K, G ); },
-             C );
     case MooneyRivlin:
       return SecondOrder::DecoupledPotential( C,
                                               Isochoric::MooneyRivlin{ par[0], par[1] },

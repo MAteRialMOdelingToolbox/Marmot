@@ -47,7 +47,7 @@ The material parameters are provided as a flat vector with the following layout:
    * - 0
      - hyperelasticBase
      - Hyperelastic base model selector: ``0`` = NeoHooke, ``1`` = Yeoh,
-       ``2`` = MooneyRivlin, ``3`` = PenceGouNeoHooke, ``4`` = ArrudaBoyce
+       ``2`` = MooneyRivlin, ``3`` = ArrudaBoyce
    * - 1
      - onlyShearCreep
      - Flag: ``1`` restricts viscoelastic creep to the deviatoric/isochoric part only,
@@ -99,12 +99,8 @@ The material parameters are provided as a flat vector with the following layout:
      - 2
      - 3
      - :math:`C_{10}`, :math:`C_{01}`, :math:`\kappa`
-   * - PenceGouNeoHooke
-     - 3
-     - 2
-     - :math:`K` (bulk modulus), :math:`G` (shear modulus)
    * - ArrudaBoyce
-     - 4
+     - 3
      - 3
      - :math:`\mu`, :math:`\lambda_L`, :math:`\kappa`
 
