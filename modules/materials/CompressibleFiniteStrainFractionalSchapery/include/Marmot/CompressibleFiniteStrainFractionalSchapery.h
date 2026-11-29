@@ -26,10 +26,10 @@
 #pragma once
 #include "Marmot/MarmotDeformationMeasures.h"
 #include "Marmot/MarmotFastorTensorBasics.h"
+#include "Marmot/MarmotFiniteStrainViscoelasticity.h"
 #include "Marmot/MarmotMaterialFiniteStrain.h"
 #include <Eigen/Dense>
 #include <Fastor/Fastor.h>
-#include <array>
 #include <map>
 #include <string>
 #include <tuple>
@@ -98,9 +98,9 @@ namespace Marmot::Materials {
     const double a2;    ///< Schapery g2 parameter: g2 = 1 + a2*(Ibar1 - 3)
     const double b_S;   ///< Schapery a_S shift parameter: a_S = exp(-b_S*(Ibar1 - 3))
 
-    static constexpr int                   nFractionalModes = 5;
-    std::array< double, nFractionalModes > tau;
-    std::array< double, nFractionalModes > gamma;
+    static constexpr int nFractionalModes = 5;
+    /// Relaxation times and weights of the discretized fractional spectrum
+    Marmot::ContinuumMechanics::Viscoelasticity::MaxwellProperties fractionalSpectrum;
 
     void initializeFractionalSpectrum();
 
@@ -111,11 +111,8 @@ namespace Marmot::Materials {
       stateLayout.finalize();
     }
 
-    std::tuple< double,
-                Marmot::Math::Tensors::FastorTensors::Tensor33d,
-                Marmot::Math::Tensors::FastorTensors::Tensor3333d,
-                Marmot::Math::Tensors::FastorTensors::Tensor333333d >
-    computeEnergyDensityAndDerivatives( const Marmot::Math::Tensors::FastorTensors::Tensor33d& C ) const;
+    std::tuple< double, Marmot::Math::Tensors::FastorTensors::Tensor33d, Marmot::Math::Tensors::FastorTensors::Tensor3333d > computeEnergyDensityAndDerivatives(
+      const Marmot::Math::Tensors::FastorTensors::Tensor33d& C ) const;
   };
 
 } // namespace Marmot::Materials

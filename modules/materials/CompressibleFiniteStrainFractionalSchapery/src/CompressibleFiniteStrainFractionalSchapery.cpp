@@ -29,6 +29,7 @@
 #include "Marmot/MarmotDeformationMeasures.h"
 #include "Marmot/MarmotEnergyDensityFunctions.h"
 #include "Marmot/MarmotFastorTensorBasics.h"
+#include "Marmot/MarmotFiniteStrainViscoelasticity.h"
 #include "Marmot/MarmotMaterialFiniteStrain.h"
 #include "Marmot/MarmotMath.h"
 #include "Marmot/MarmotStressMeasures.h"
@@ -39,7 +40,8 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
-#include <functional>
+#include <stdexcept>
+#include <tuple>
 
 namespace Marmot::Materials {
 
@@ -78,16 +80,21 @@ namespace Marmot::Materials {
     double       sumWeight                 = 0.0;
     double       weights[nFractionalModes];
 
+    fractionalSpectrum.nMaxwell = nFractionalModes;
+    fractionalSpectrum.tau.resize( nFractionalModes );
+    fractionalSpectrum.gamma.resize( nFractionalModes );
+
     for ( int m = 0; m < nFractionalModes; ++m ) {
-      tau[m] = std::max( tau0_safe * factors[m], 1e-6 );
+      fractionalSpectrum.tau[m] = std::max( tau0_safe * factors[m], 1e-6 );
       // Power-law spectral distribution: weight_m ~ (tau_m / tau0)^(-alpha)
       weights[m] = std::pow( factors[m], -alpha_safe );
       sumWeight += weights[m];
     }
 
-    const double sumGamma = 1.0 - g_inf_safe;
+    // the weights of the modes sum up to 1 - g_inf, which leaves g_inf for the equilibrium response
+    fractionalSpectrum.sumGamma = 1.0 - g_inf_safe;
     for ( int m = 0; m < nFractionalModes; ++m ) {
-      gamma[m] = sumGamma * ( weights[m] / sumWeight );
+      fractionalSpectrum.gamma[m] = fractionalSpectrum.sumGamma * ( weights[m] / sumWeight );
     }
   }
 
@@ -101,51 +108,40 @@ namespace Marmot::Materials {
     return 0.0;
   }
 
-  std::tuple< double, Tensor33d, Tensor3333d, Tensor333333d > CompressibleFiniteStrainFractionalSchapery::
+  std::tuple< double, Tensor33d, Tensor3333d > CompressibleFiniteStrainFractionalSchapery::
     computeEnergyDensityAndDerivatives( const Tensor33d& C ) const
   {
     using namespace Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions;
-    using Marmot::Math::Differentiation::Automatic::dual3rd;
+    using Dual = Marmot::Math::Differentiation::Automatic::HessianDual< 9 >;
 
-    // every base is the sum of its isochoric part and the volumetric penalty potential, except PenceGouNeoHooke
-    std::function< dual3rd( const Tensor33t< dual3rd >& ) > energyDensityFunction;
-    const auto&                                             par = elasticProperties;
+    // every base is the sum of its isochoric part and the volumetric penalty potential, with closed-form
+    // derivatives, except PenceGouNeoHooke, which is differentiated automatically
+    const auto& par = elasticProperties;
 
     switch ( hyperelasticBase ) {
     case NeoHooke:
-      energyDensityFunction = [mu = par[0], kappa = par[1]]( const Tensor33t< dual3rd >& C_ad ) -> dual3rd {
-        return DecoupledPotential( C_ad, Isochoric::NeoHooke{ mu }, Volumetric::Penalty{ kappa } );
-      };
-      break;
+      return SecondOrder::DecoupledPotential( C, Isochoric::NeoHooke{ par[0] }, Volumetric::Penalty{ par[1] } );
     case Yeoh:
-      energyDensityFunction =
-        [C10 = par[0], C20 = par[1], C30 = par[2], kappa = par[3]]( const Tensor33t< dual3rd >& C_ad ) -> dual3rd {
-        return DecoupledPotential( C_ad, Isochoric::Yeoh{ C10, C20, C30 }, Volumetric::Penalty{ kappa } );
-      };
-      break;
+      return SecondOrder::DecoupledPotential( C,
+                                              Isochoric::Yeoh{ par[0], par[1], par[2] },
+                                              Volumetric::Penalty{ par[3] } );
     case PenceGouNeoHooke:
-      energyDensityFunction = [K = par[0], G = par[1]]( const Tensor33t< dual3rd >& C_ad ) -> dual3rd {
-        return PenceGouPotentialB< dual3rd >( C_ad, K, G );
-      };
-      break;
+      return Marmot::Math::Differentiation::Automatic::SecondOrder::d2f_dT2<
+        3 >( [K = par[0],
+              G = par[1]]( const Tensor33t< Dual >& C_ad ) -> Dual { return PenceGouPotentialB< Dual >( C_ad, K, G ); },
+             C );
     case MooneyRivlin:
-      energyDensityFunction =
-        [C10 = par[0], C01 = par[1], kappa = par[2]]( const Tensor33t< dual3rd >& C_ad ) -> dual3rd {
-        return DecoupledPotential( C_ad, Isochoric::MooneyRivlin{ C10, C01 }, Volumetric::Penalty{ kappa } );
-      };
-      break;
+      return SecondOrder::DecoupledPotential( C,
+                                              Isochoric::MooneyRivlin{ par[0], par[1] },
+                                              Volumetric::Penalty{ par[2] } );
     case ArrudaBoyce:
-      energyDensityFunction =
-        [mu = par[0], lambdaL = par[1], kappa = par[2]]( const Tensor33t< dual3rd >& C_ad ) -> dual3rd {
-        return DecoupledPotential( C_ad, Isochoric::ArrudaBoyce8Chain{ mu, lambdaL }, Volumetric::Penalty{ kappa } );
-      };
-      break;
+      return SecondOrder::DecoupledPotential( C,
+                                              Isochoric::ArrudaBoyce8Chain{ par[0], par[1] },
+                                              Volumetric::Penalty{ par[2] } );
     default:
       throw std::runtime_error(
         "CompressibleFiniteStrainFractionalSchapery::computeEnergyDensityAndDerivatives: Unknown hyperelastic base." );
     }
-
-    return Marmot::Math::Differentiation::Automatic::ThirdOrder::d3f_dT3< 3 >( energyDensityFunction, C, true );
   }
 
   void CompressibleFiniteStrainFractionalSchapery::computeStress( ConstitutiveResponse< 3 >& response,
@@ -156,9 +152,9 @@ namespace Marmot::Materials {
     const auto& F = deformation.F;
 
     using namespace Marmot::ContinuumMechanics;
-    const auto [C, dC_dF] = Kinematics::DeformationMeasures::FirstOrder::rightCauchyGreen( F );
+    const Tensor33d C = Kinematics::DeformationMeasures::rightCauchyGreen( F );
 
-    const auto [psi_, dPsi_dC, d2Psi_dCdC, d3Psi_dCdCdC] = computeEnergyDensityAndDerivatives( C );
+    const auto [psi_, dPsi_dC, d2Psi_dCdC] = computeEnergyDensityAndDerivatives( C );
 
     // Instantaneous PK2 stress
     const Tensor33d PK2zero = 2. * dPsi_dC;
@@ -191,55 +187,40 @@ namespace Marmot::Materials {
 
     double* creepStateVars = stateLayout.getPtr( response.stateVars, "creepStateVars" );
 
-    Tensor33d S_neq;
-    S_neq.zeros();
-    double sumBeta = 0.0;
-
-    for ( int m = 0; m < nFractionalModes; ++m ) {
-      const Tensor33d Q_m_old( creepStateVars + m * 9 );
-      const double&   tau_m   = tau[m];
-      const double&   gamma_m = gamma[m];
-
-      const double dT_tau    = std::max( d_psi / tau_m, 1e-15 );
-      const double expFactor = std::exp( -dT_tau );
-
-      double alpha_fact = expFactor;
-      double beta_fact  = gamma_m / dT_tau * ( 1.0 - expFactor );
-
-      if ( dT_tau < 1e-6 ) {
-        alpha_fact = 1.0 - dT_tau + 0.5 * dT_tau * dT_tau;
-        beta_fact  = gamma_m * ( 1.0 - 0.5 * dT_tau + ( 1.0 / 6.0 ) * dT_tau * dT_tau );
-      }
-
-      const Tensor33d Q_m_new = alpha_fact * Q_m_old + beta_fact * dS_eff;
-      S_neq += Q_m_new;
-      sumBeta += beta_fact;
-
-      std::memcpy( creepStateVars + m * 9, Q_m_new.data(), 9 * sizeof( double ) );
-    }
-
-    // Assemble total PK2 stress: volumetric + equilibrium isochoric + nonequilibrium isochoric
-    const double    g_inf_safe   = std::clamp( g_inf, 0.01, 0.99 );
-    const Tensor33d PK2iso_total = g_inf_safe * PK2iso + g1 * S_neq;
-    const Tensor33d PK2          = evaluate( PK2vol + PK2iso_total );
-
-    // Push forward to Kirchhoff stress
-    const auto [tau_k, dTau_dPK2, dTau_dF] = StressMeasures::FirstOrder::KirchhoffStressFromPK2( PK2, F );
-    response.tau                           = tau_k;
-    response.elasticEnergyDensity          = psi_;
-
     // Algorithmic tangent operator dPK2 / dE
     const Tensor3333d dPK2_dE    = 4. * d2Psi_dCdC;
     const Tensor3333d dPK2vol_dE = onlyShearCreep / 3.0 *
                                    outer( Spatial3D::I, einsum< ijkl, kl >( dPK2_dE, Spatial3D::I ) );
     const Tensor3333d dPK2iso_dE = dPK2_dE - dPK2vol_dE;
 
-    // Effective modulus multiplier: g_inf + g1 * g2 * sumBeta
-    const double      beta_eff      = g_inf_safe + g1 * g2 * sumBeta;
-    const Tensor3333d dPK2_total_dE = evaluate( dPK2vol_dE + beta_eff * dPK2iso_dE );
+    // Generalized Maxwell update of the effective stress in reduced time: returns g_inf * S_eff plus the stresses of
+    // the modes, and the tangent scaled accordingly
+    const double g_inf_eq   = 1.0 - fractionalSpectrum.sumGamma;
+    Tensor33d    S_maxwell  = S_eff;
+    Tensor3333d  dS_maxwell = g2 * dPK2iso_dE;
+    Viscoelasticity::evaluateGeneralizedMaxwellModel( S_maxwell,
+                                                      dS_maxwell,
+                                                      dS_eff,
+                                                      d_psi,
+                                                      fractionalSpectrum,
+                                                      creepStateVars );
 
-    // Algorithmic tangent operator dtau / dF
-    tangents.dTau_dF = einsum< ijKL, KLMN >( einsum< ijKL, KLMN >( dTau_dPK2, dPK2_total_dE ), 0.5 * dC_dF ) + dTau_dF;
+    // Nonequilibrium part: the Maxwell stress without its equilibrium share
+    const Tensor33d   S_neq     = S_maxwell - g_inf_eq * S_eff;
+    const Tensor3333d dS_neq_dE = dS_maxwell - g_inf_eq * g2 * dPK2iso_dE;
+
+    // Assemble total PK2 stress: volumetric + equilibrium isochoric + nonequilibrium isochoric
+    const Tensor33d   PK2           = evaluate( PK2vol + g_inf_eq * PK2iso + g1 * S_neq );
+    const Tensor3333d dPK2_total_dE = evaluate( dPK2vol_dE + g_inf_eq * dPK2iso_dE + g1 * dS_neq_dE );
+
+    response.elasticEnergyDensity = psi_;
+
+    // Push forward to the Kirchhoff stress and the algorithmic tangent operator dtau / dF
+    const Tensor3333d dPK2_total_dC = 0.5 * dPK2_total_dE;
+    std::tie( response.tau,
+              tangents.dTau_dF )    = StressMeasures::FirstOrder::KirchhoffStressAndTangentFromPK2( PK2,
+                                                                                                 dPK2_total_dC,
+                                                                                                 F );
   }
 
 } // namespace Marmot::Materials
