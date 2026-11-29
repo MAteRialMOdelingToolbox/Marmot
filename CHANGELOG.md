@@ -277,6 +277,14 @@ All notable changes to Marmot are documented in this file. The format follows
   unchanged.
 
 ### Changed
+- `StressMeasures::FirstOrder::KirchhoffStressAndTangentFromPK2( PK2, dPK2_dC, F )`: the Kirchhoff stress and its
+  total derivative dτ/dF for a 2nd Piola-Kirchhoff stress that depends on F through C, evaluated without the
+  fourth-order tensors dτ/dS and dC/dF and their two double contractions. `CompressibleHyperelasticity`,
+  `CompressibleFiniteStrainLinearViscoelasticity` and `GradientEnhancedCompressibleNeoHookeDamage` use it for their
+  tangent: a `computeStress` call of `CompressibleHyperelasticity` is about 1.7 times as fast (about 630 ns to
+  375 ns for NeoHooke + DollSchweizerhof) and one of `GradientEnhancedCompressibleNeoHookeDamage` about 1.9 times
+  (about 740 ns to 390 ns); for `CompressibleFiniteStrainLinearViscoelasticity` the third derivative of the
+  potential dominates, so the gain is below 10 %. Results agree to round-off.
 - **Breaking**: the functions `standardNeoHooke`, `SecondOrder::standardNeoHooke` and
   `ThirdOrder::standardNeoHooke` (and with it the namespace `EnergyDensityFunctions::ThirdOrder`) are removed. The
   potential is the scalar function type `Coupled::StandardNeoHooke{ K, G }` of the principal invariants (I1, J),
