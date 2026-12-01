@@ -56,6 +56,32 @@ Parameters
 The material properties are those of the :ref:`equilibrated interface material <equilibratedinterfacematerialhypoelastic>`.
 The first (optional) element property is the thickness of the element.
 
+Usage
+-----
+
+As for ``YIQUAD4``, see :ref:`equilibratedinterfacematerialhypoelastic`, with the element name ``YIQUAD4_STABP_MINI``.
+The bottom nodes carry the field ``interfacePressure`` in addition to the displacement:
+
+.. code-block:: cpp
+
+   //                                E    nu   h     fy   H_lin  dfy  delta
+   const double properties[] = { 4e5, 0.3, 0.01, 5.0, 0.1,   0.0, 0.0 };
+
+   std::unique_ptr< Marmot::Discretizations::Elements::Element > element(
+     Marmot::Registry::ElementFactory::createElement( "YIQUAD4_STABP_MINI", 1 ) );
+   element->assignProperty( Marmot::Discretizations::MaterialSection( "VONMISES", properties, 7 ) );
+   element->assignNodeCoordinates( coordinates ); // the 4 nodes of the bottom face, then the 4 of the top face
+   element->initializeYourself();
+   // 28 degrees of freedom: the 24 displacements, then the 4 pressures of the bottom nodes
+
+References
+----------
+
+- D. N. Arnold, F. Brezzi and M. Fortin, A stable finite element for the Stokes equations, *Calcolo* 21 (1984)
+  337-344, `doi:10.1007/BF02576171 <https://doi.org/10.1007/BF02576171>`_. The bubble enrichment of the MINI element.
+- A. Stathas and M. Neuner, *International Journal of Engineering Science* 225 (2026) 104553,
+  `doi:10.1016/j.ijengsci.2026.104553 <https://doi.org/10.1016/j.ijengsci.2026.104553>`_. The interface model.
+
 Implementation
 --------------
 

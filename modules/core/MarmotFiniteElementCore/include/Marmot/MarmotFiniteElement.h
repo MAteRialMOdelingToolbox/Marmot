@@ -251,6 +251,9 @@ namespace Marmot::Discretizations::Elements {
        *
        * The bubble vanishes on the boundary of the element and enriches an interpolation with an element-internal
        * mode, as in the MINI element.
+       *
+       * @param[in] xi natural coordinates
+       * @return the derivatives of the bubble function with respect to the natural coordinates
        */
       Eigen::Vector2d dBubbleDXi( const Eigen::Vector2d& xi );
     } // namespace Quad4

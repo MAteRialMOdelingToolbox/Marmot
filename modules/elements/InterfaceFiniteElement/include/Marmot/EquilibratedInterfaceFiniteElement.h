@@ -293,10 +293,11 @@ namespace Marmot::Discretizations::Elements {
    */
   template < int nDim, int nNodes >
   struct EquilibratedTwoFaceFormulation {
-    static constexpr int nTensor = nDim * nDim;
+    static constexpr int nTensor = nDim * nDim; ///< number of components of a second-order tensor
 
+    /// displacements of both sides, top first
     using InterfaceDisplSized       = Eigen::Matrix< double, 2 * nDim, 1 >;
-    using InterfaceSurfaceGradSized = Eigen::Matrix< double, 2 * nTensor, 1 >;
+    using InterfaceSurfaceGradSized = Eigen::Matrix< double, 2 * nTensor, 1 >;    ///< surface gradients of both sides
 
     using Material = Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic; ///< interface material
 

@@ -170,8 +170,8 @@ namespace Marmot::Discretizations::Elements {
       Interface,
     };
 
-    static constexpr int nDofPerNodeU    = nDim;
-    static constexpr int nInterfaceNodes = nNodes / 2;
+    static constexpr int nDofPerNodeU    = nDim;       ///< number of displacement degrees of freedom per node
+    static constexpr int nInterfaceNodes = nNodes / 2; ///< number of nodes of one interface side
 
     /// number of degrees of freedom of the displacements, the bottom side first
     static constexpr int nDofDisplacement = nNodes * nDim;
@@ -179,66 +179,76 @@ namespace Marmot::Discretizations::Elements {
     /// number of degrees of freedom of the formulation in addition to the displacements, placed after them
     static constexpr int nExtraDofs = numberOfExtraDofs< Formulation >();
 
+    /// number of degrees of freedom of the element
     static constexpr int sizeLoadVector = nDofDisplacement + nExtraDofs;
-    static constexpr int nCoordinates   = nNodes * nDim;
+    static constexpr int nCoordinates   = nNodes * nDim; ///< number of nodal coordinates of the element
 
+    /// number of displacement degrees of freedom of one side
     static constexpr int nSideDofs = nInterfaceNodes * nDim;
-    static constexpr int nTensor   = nDim * nDim;
+    static constexpr int nTensor   = nDim * nDim; ///< number of components of a second-order tensor
 
+    /// geometry of the interface element
     using ParentGeometryElement = Marmot::Discretizations::Elements::GeometryInterfaceElement< nDim, nNodes >;
 
+    /// natural coordinates on the midsurface
     using XiSized              = typename ParentGeometryElement::XiSized;
-    using NSized               = typename ParentGeometryElement::NSized;
-    using dNdXiSized           = typename ParentGeometryElement::dNdXiSized;
-    using SurfaceJacobianSized = typename ParentGeometryElement::SurfaceJacobianSized;
-    using MetricSized          = typename ParentGeometryElement::MetricSized;
-    using GradSized            = typename ParentGeometryElement::GradSized;
+    using NSized               = typename ParentGeometryElement::NSized;               ///< shape functions of one side
+    using dNdXiSized           = typename ParentGeometryElement::dNdXiSized;           ///< natural derivatives of N
+    using SurfaceJacobianSized = typename ParentGeometryElement::SurfaceJacobianSized; ///< surface Jacobian
+    using MetricSized          = typename ParentGeometryElement::MetricSized;          ///< surface metric
+    using GradSized            = typename ParentGeometryElement::GradSized;            ///< surface gradients of N
 
+    /// spatial vector
     using VectorDim = typename ParentGeometryElement::VectorDim;
-    using TensorDim = typename ParentGeometryElement::TensorDim;
+    using TensorDim = typename ParentGeometryElement::TensorDim; ///< spatial second-order tensor
 
+    /// interpolation operator of one side
     using NMatrixSized     = typename ParentGeometryElement::NMatrixSized;
-    using NJumpMatrixSized = typename ParentGeometryElement::NJumpMatrixSized;
+    using NJumpMatrixSized = typename ParentGeometryElement::NJumpMatrixSized; ///< operator of the displacement jump
 
+    /// surface-gradient operator of one side
     using BSurfaceSized    = typename ParentGeometryElement::BSurfaceSized;
-    using BAvgSurfaceSized = typename ParentGeometryElement::BAvgSurfaceSized;
+    using BAvgSurfaceSized = typename ParentGeometryElement::BAvgSurfaceSized; ///< average surface-gradient operator
 
+    /// element vector
     using RhsSized      = Eigen::Matrix< double, sizeLoadVector, 1 >;
-    using KeSizedMatrix = Eigen::Matrix< double, sizeLoadVector, sizeLoadVector >;
+    using KeSizedMatrix = Eigen::Matrix< double, sizeLoadVector, sizeLoadVector >; ///< element matrix
 
+    /// traction vector
     using ForceSized                = Eigen::Matrix< double, nDim, 1 >;
-    using SurfaceStressSized        = Eigen::Matrix< double, nTensor, 1 >;
-    using InterfaceDisplSized       = Eigen::Matrix< double, 2 * nDim, 1 >;
-    using InterfaceSurfaceGradSized = Eigen::Matrix< double, 2 * nTensor, 1 >;
+    using SurfaceStressSized        = Eigen::Matrix< double, nTensor, 1 >;     ///< surface stress
+    using InterfaceDisplSized       = Eigen::Matrix< double, 2 * nDim, 1 >;    ///< displacements of both sides
+    using InterfaceSurfaceGradSized = Eigen::Matrix< double, 2 * nTensor, 1 >; ///< surface gradients of both sides
 
-    using Material          = typename Formulation::Material;          ///< interface material of the element
+    using Material          = typename Formulation::Material;                  ///< interface material of the element
     using QPStateVarManager = typename Formulation::QPStateVarManager; ///< named state variables of a quadrature point
 
+    /// element properties, the first entry is the thickness
     Eigen::Map< const Eigen::VectorXd > elementProperties;
 
-    const int         elLabel;
-    const SectionType sectionType;
+    const int         elLabel;     ///< label of the element
+    const SectionType sectionType; ///< section type of the element
 
     /**
      * @brief Container for all per-quadrature-point data.
      */
     struct QuadraturePoint {
-      const XiSized xi;
-      const double  weight;
+      const XiSized xi;            ///< natural coordinates of the quadrature point
+      const double  weight;        ///< quadrature weight
 
-      double detJ;
-      double sqrtDetG;
-      double J0xW;
+      double detJ;                 ///< surface Jacobian determinant, equal to sqrtDetG
+      double sqrtDetG;             ///< square root of the determinant of the surface metric
+      double J0xW;                 ///< quadrature weight times the surface Jacobian times the element thickness
 
-      NSized               N;
-      dNdXiSized           dNdXi;
-      SurfaceJacobianSized J;
-      MetricSized          G;
-      GradSized            gradN;
+      NSized               N;      ///< shape functions of one side
+      dNdXiSized           dNdXi;  ///< natural derivatives of the shape functions
+      SurfaceJacobianSized J;      ///< surface Jacobian, the tangent vectors of the midsurface
+      MetricSized          G;      ///< metric of the midsurface
+      GradSized            gradN;  ///< surface gradients of the shape functions
 
-      VectorDim normal;
-      TensorDim normalProjection;
-      TensorDim tangentProjection;
+      VectorDim normal;            ///< unit normal of the midsurface
+      TensorDim normalProjection;  ///< projection onto the normal
+      TensorDim tangentProjection; ///< projection onto the tangent plane
 
       /*
        * One-side operators:
@@ -250,8 +260,8 @@ namespace Marmot::Discretizations::Elements {
        *   maps one side's nodal displacement vector to the surface-gradient
        *   quantity passed to the material.
        */
-      NMatrixSized  NmatSide;
-      BSurfaceSized BmatSide;
+      NMatrixSized  NmatSide; ///< maps the displacements of one side to the displacement
+      BSurfaceSized BmatSide; ///< maps the displacements of one side to the surface gradient
 
       /*
        * Whole-element operators:
@@ -264,9 +274,10 @@ namespace Marmot::Discretizations::Elements {
        *   grad_s u_avg = 0.5 * (grad_s u_bottom + grad_s u_top)
        *   BmatAverage = 0.5 * [ Bside , Bside ]
        */
-      NJumpMatrixSized NmatJump;
-      BAvgSurfaceSized BmatAverage;
+      NJumpMatrixSized NmatJump;    ///< maps the element displacements to the displacement jump
+      BAvgSurfaceSized BmatAverage; ///< maps the element displacements to the average surface gradient
 
+      /// named state variables of the quadrature point
       std::unique_ptr< QPStateVarManager > managedStateVars;
 
       /**
@@ -322,6 +333,8 @@ namespace Marmot::Discretizations::Elements {
 
       /**
        * @brief Number of non-material state variables stored at this quadrature point.
+       *
+       * @return the number of state variables without the material state variables
        */
       int getNumberOfRequiredStateVarsQuadraturePointOnly()
       {
@@ -333,6 +346,7 @@ namespace Marmot::Discretizations::Elements {
        *
        * @param nMaterialStateVars Number of state variables the element's material requires. The
        * material is owned by the element, not by the quadrature point, so its size is passed in.
+       * @return the number of state variables of the quadrature point including the material state variables
        */
       int getNumberOfRequiredStateVars( int nMaterialStateVars )
       {
@@ -341,6 +355,9 @@ namespace Marmot::Discretizations::Elements {
 
       /**
        * @brief Assign state-variable memory to this quadrature point.
+       *
+       * @param[in] stateVars pointer to the state variables of this quadrature point
+       * @param[in] nStateVars number of state variables of this quadrature point
        */
       void assignStateVars( double* stateVars, int nStateVars )
       {
@@ -349,6 +366,9 @@ namespace Marmot::Discretizations::Elements {
 
       /**
        * @brief Construct a quadrature-point data container.
+       *
+       * @param[in] xi natural coordinates of the quadrature point
+       * @param[in] weight quadrature weight
        */
       QuadraturePoint( XiSized xi, double weight )
         : xi( xi ),
@@ -372,7 +392,7 @@ namespace Marmot::Discretizations::Elements {
       }
     };
 
-    std::vector< QuadraturePoint > qps;
+    std::vector< QuadraturePoint > qps; ///< quadrature points of the element
 
     /**
      * @brief The interface material, constructed once per element.
@@ -397,53 +417,72 @@ namespace Marmot::Discretizations::Elements {
 
     /**
      * @brief Return number of required state variables per element.
+     *
+     * @return the number of state variables of all quadrature points
      */
     int getNumberOfRequiredStateVars() override;
 
     /**
      * @brief Return nodal primary fields associated with this element.
+     *
+     * @return the names of the fields of every node
      */
     std::vector< std::vector< std::string > > getNodeFields() override;
 
     /**
      * @brief Return DOF permutation pattern.
+     *
+     * @return the permutation of the degrees of freedom of the element
      */
     std::vector< int > getDofIndicesPermutationPattern() override;
 
-    /** @brief Number of nodes of the element, i.e. of both interface sides. */
+    /** @brief Number of nodes of the element, i.e. of both interface sides. @return the number of nodes */
     int getNNodes() override { return nNodes; }
 
-    /** @brief Number of spatial dimensions of the element. */
+    /** @brief Number of spatial dimensions of the element. @return the number of spatial dimensions */
     int getNSpatialDimensions() override { return nDim; }
 
-    /** @brief Number of degrees of freedom of the element. */
+    /** @brief Number of degrees of freedom of the element. @return the number of degrees of freedom */
     int getNDofPerElement() override { return sizeLoadVector; }
 
-    /** @brief Result-file geometry keyword, delegated to the geometry element. */
+    /** @brief Result-file geometry keyword, delegated to the geometry element. @return the geometry keyword */
     std::string getElementShape() override { return ParentGeometryElement::getElementShape(); }
 
     /**
      * @brief Assign element state-variable memory to quadrature points.
+     *
+     * @param[in] stateVars pointer to the state variables of the element
+     * @param[in] nStateVars number of state variables of the element, split evenly among the quadrature points
      */
     void assignStateVars( double* stateVars, int nStateVars ) override;
 
     /**
      * @brief Assign element-level properties (e.g., extrusion thickness of the element).
+     *
+     * @param[in] marmotElementProperty element properties, the first entry is the thickness
      */
     void assignProperty( const Marmot::Discretizations::ElementProperties& marmotElementProperty ) override;
 
     /**
      * @brief Assign a material section to all quadrature points.
+     *
+     * @param[in] marmotElementProperty material section with the material name and properties
      */
     void assignProperty( const Marmot::Discretizations::MaterialSection& marmotElementProperty ) override;
 
     /**
      * @brief Assign a material by name and property array to all quadrature points.
+     *
+     * @param[in] materialName name of the material
+     * @param[in] materialProperties pointer to the material properties
+     * @param[in] nMaterialProperties number of material properties
      */
     void assignMaterial( const std::string& materialName, const double* materialProperties, int nMaterialProperties );
 
     /**
      * @brief Assign nodal coordinates.
+     *
+     * @param[in] coordinates nodal coordinates of the element, node by node
      */
     void assignNodeCoordinates( const double* coordinates ) override;
 
@@ -454,11 +493,23 @@ namespace Marmot::Discretizations::Elements {
 
     /**
      * @brief Set initial conditions for supported state categories.
+     *
+     * @param[in] state category of the initial condition
+     * @param[in] values values of the initial condition
      */
     void setInitialConditions( StateTypes state, const double* values ) override;
 
     /**
      * @brief Distributed-load routine (currently not implemented).
+     *
+     * @param[in] loadType type of the distributed load
+     * @param[in,out] P element load vector
+     * @param[in,out] K element stiffness matrix
+     * @param[in] elementFace loaded face of the element
+     * @param[in] load magnitude of the load
+     * @param[in] QTotal total nodal degrees of freedom
+     * @param[in] time time data
+     * @param[in] dT time increment
      */
     void computeDistributedLoad( Marmot::Discretizations::Elements::Element::DistributedLoadTypes loadType,
                                  double*                                                          P,
@@ -471,6 +522,13 @@ namespace Marmot::Discretizations::Elements {
 
     /**
      * @brief Body-force routine (currently not implemented).
+     *
+     * @param[in,out] P element load vector
+     * @param[in,out] K element stiffness matrix
+     * @param[in] load body force
+     * @param[in] QTotal total nodal degrees of freedom
+     * @param[in] time time data
+     * @param[in] dT time increment
      */
     void computeBodyForce( double* P, double* K, const double* load, const double* QTotal, double time, double dT )
       override;
@@ -492,16 +550,24 @@ namespace Marmot::Discretizations::Elements {
 
     /**
      * @brief Report that consistent inertia is unsupported for interface elements.
+     *
+     * @param[out] M element mass matrix
      */
     void computeConsistentInertia( double* M ) override;
 
     /**
      * @brief Report that lumped inertia is unsupported for interface elements.
+     *
+     * @param[out] M element mass vector
      */
     void computeLumpedInertia( double* M ) override;
 
     /**
      * @brief Access a named state view at a quadrature point.
+     *
+     * @param[in] stateName name of the state
+     * @param[in] qpNumber index of the quadrature point
+     * @return a view of the state at the quadrature point
      */
     Marmot::Utilities::StateView getStateView( const std::string& stateName, int qpNumber ) override
     {
@@ -524,16 +590,22 @@ namespace Marmot::Discretizations::Elements {
 
     /**
      * @brief Coordinates of the element center (on reference interface side).
+     *
+     * @return the coordinates of the center
      */
     std::vector< double > getCoordinatesAtCenter() override;
 
     /**
      * @brief Coordinates of all quadrature points (on reference interface side).
+     *
+     * @return the coordinates of every quadrature point
      */
     std::vector< std::vector< double > > getCoordinatesAtQuadraturePoints() override;
 
     /**
      * @brief Number of quadrature points.
+     *
+     * @return the number of quadrature points
      */
     int getNumberOfQuadraturePoints() override;
   };

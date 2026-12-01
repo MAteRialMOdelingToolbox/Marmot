@@ -100,27 +100,28 @@ namespace Marmot::Discretizations::Elements {
 
     static_assert( nDim == 3 && nNodes == 8, "YIQUAD4_STABP_MINI is a three-dimensional element with 8 nodes" );
 
-    static constexpr int nTensor         = nDim * nDim;
-    static constexpr int nInterfaceNodes = nNodes / 2;
-    static constexpr int nDofU           = nNodes * nDim;
-    static constexpr int halfU           = nDofU / 2;
+    static constexpr int nTensor         = nDim * nDim;   ///< number of components of a second-order tensor
+    static constexpr int nInterfaceNodes = nNodes / 2;    ///< number of nodes of one interface side
+    static constexpr int nDofU           = nNodes * nDim; ///< number of displacement degrees of freedom
+    static constexpr int halfU           = nDofU / 2;     ///< number of displacement degrees of freedom of one side
 
     /// the pressure is the additional field, one scalar per node of the midsurface
     static constexpr int nDofP          = nInterfaceNodes;
-    static constexpr int nExtraDofs     = nDofP;
-    static constexpr int sizeLoadVector = nDofU + nExtraDofs;
+    static constexpr int nExtraDofs     = nDofP;              ///< number of pressure degrees of freedom
+    static constexpr int sizeLoadVector = nDofU + nExtraDofs; ///< number of degrees of freedom of the element
 
     /// offsets of the displacements and of the pressure in the vectors of the element
     static constexpr int offU = 0;
-    static constexpr int offP = nDofU;
+    static constexpr int offP = nDofU; ///< offset of the pressure degrees of freedom
 
     /// maximum number of iterations and of line-search trials of the inner iteration on the bubble
     static constexpr int maxBubbleIterations = 20;
-    static constexpr int maxBubbleTrials     = 10;
+    static constexpr int maxBubbleTrials     = 10; ///< maximum number of line-search trials
 
+    /// displacements of both sides, top first
     using InterfaceDisplSized       = Eigen::Matrix< double, 2 * nDim, 1 >;
-    using InterfaceSurfaceGradSized = Eigen::Matrix< double, 2 * nTensor, 1 >;
-    using BubbleOperatorSized       = Eigen::Matrix< double, nTensor, nDim >;
+    using InterfaceSurfaceGradSized = Eigen::Matrix< double, 2 * nTensor, 1 >;          ///< gradients of both sides
+    using BubbleOperatorSized       = Eigen::Matrix< double, nTensor, nDim >;           ///< bubble gradient operator
 
     using Material = Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic; ///< interface material
 

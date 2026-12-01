@@ -21,7 +21,6 @@ This section contains the ready to use available material models.
   linearviscoelasticwiechert
   interfacematerialhypoelastic
   equilibratedinterfacematerialhypoelastic
-  stabilizedpressureinterfacefiniteelement
   microplanem7
   gm7
   vonmises

@@ -61,16 +61,21 @@ namespace Marmot::Discretizations::Elements {
   template < int nDim, int nNodes >
   struct DisplacementJumpFormulation {
 
-    static constexpr int nTensor = nDim * nDim;
+    static constexpr int nTensor = nDim * nDim; ///< number of components of a second-order tensor
 
+    /// traction vector
     using ForceSized                = Eigen::Matrix< double, nDim, 1 >;
-    using SurfaceStressSized        = Eigen::Matrix< double, nTensor, 1 >;
-    using InterfaceDisplSized       = Eigen::Matrix< double, 2 * nDim, 1 >;
-    using InterfaceSurfaceGradSized = Eigen::Matrix< double, 2 * nTensor, 1 >;
+    using SurfaceStressSized        = Eigen::Matrix< double, nTensor, 1 >;     ///< surface stress
+    using InterfaceDisplSized       = Eigen::Matrix< double, 2 * nDim, 1 >;    ///< displacements of both sides
+    using InterfaceSurfaceGradSized = Eigen::Matrix< double, 2 * nTensor, 1 >; ///< surface gradients of both sides
 
+    /// tangent term acting on the displacement jump
     using QMatrixSized = Eigen::Matrix< double, nDim, nDim, Eigen::RowMajor >;
+    /// tangent term acting on the average surface gradient
     using ZMatrixSized = Eigen::Matrix< double, nTensor, nTensor, Eigen::RowMajor >;
+    /// coupling term between the displacement jump and the average surface gradient
     using HMatrixSized = Eigen::Matrix< double, nDim, nTensor, Eigen::RowMajor >;
+    /// additional tangent term acting on the average surface gradient
     using YMatrixSized = Eigen::Matrix< double, nTensor, nTensor, Eigen::RowMajor >;
 
     using Material = Marmot::Materials::InterfaceMaterialHypoElastic; ///< interface material of the element
@@ -119,12 +124,12 @@ namespace Marmot::Discretizations::Elements {
       /// @endcond
 
     public:
-      Eigen::Map< ForceSized >                force;
-      Eigen::Map< SurfaceStressSized >        surfaceStress;
-      Eigen::Map< InterfaceDisplSized >       displacement;
-      Eigen::Map< InterfaceSurfaceGradSized > surfaceStrain;
+      Eigen::Map< ForceSized >                force;         ///< accumulated traction
+      Eigen::Map< SurfaceStressSized >        surfaceStress; ///< accumulated surface stress
+      Eigen::Map< InterfaceDisplSized >       displacement;  ///< accumulated displacements, top side first
+      Eigen::Map< InterfaceSurfaceGradSized > surfaceStrain; ///< accumulated surface gradients, top side first
 
-      Eigen::Map< Eigen::VectorXd > materialStateVars;
+      Eigen::Map< Eigen::VectorXd > materialStateVars;       ///< state variables of the material
 
       /**
        * @brief Number of state variables of the quadrature point itself, without the material state variables.

@@ -107,6 +107,27 @@ The material is created with the **name of the bulk material** and the property 
 as the :ref:`interface material <interfacematerialhypoelastic>`. Both faces receive the same properties. The
 thickness :math:`h` has to be positive.
 
+Usage
+-----
+
+The material is created by the elements ``YIQUAD4`` and ``YILINE2`` from their section: the name of the section is the
+name of the bulk material. For a von Mises layer of thickness :math:`h = 0.01`, with the properties of the
+:ref:`von Mises model <vonMisesModel>` after :math:`h`:
+
+.. code-block:: cpp
+
+   //                                E    nu   h     fy   H_lin  dfy  delta
+   const double properties[] = { 4e5, 0.3, 0.01, 5.0, 0.1,   0.0, 0.0 };
+
+   std::unique_ptr< Marmot::Discretizations::Elements::Element > element(
+     Marmot::Registry::ElementFactory::createElement( "YIQUAD4", 1 ) );
+   element->assignProperty( Marmot::Discretizations::MaterialSection( "VONMISES", properties, 7 ) );
+   element->assignNodeCoordinates( coordinates ); // the 4 nodes of the bottom face, then the 4 of the top face
+   element->initializeYourself();
+
+The faces may coincide, then the layer has the thickness :math:`h`, or be separated by the meshed thickness of the
+layer.
+
 State variables
 ---------------
 
@@ -115,6 +136,14 @@ face (``topMaterialStateVars``, ``bottomMaterialStateVars``), the internal norma
 (``normalGradientJump``) as a warm start for the next increment, and the committed stress of each face
 (``stressPlus``, ``stressMinus``) in Voigt notation. The stress of a face is stored separately, because recovering
 it from the single generalized force is exact only where the tractions are identical.
+
+References
+----------
+
+- A. Stathas and M. Neuner, A coordinate-free variational continuum interface model for thin interphases:
+  Ellipticity and convergence analysis, *International Journal of Engineering Science* 225 (2026) 104553,
+  `doi:10.1016/j.ijengsci.2026.104553 <https://doi.org/10.1016/j.ijengsci.2026.104553>`_. The reduction of the thin
+  layer to the interface, on which the material builds.
 
 Implementation
 --------------
