@@ -13,4 +13,37 @@ namespace Marmot::Math::Tensors {
     return dyade;
   }
 
+  Eigen::Matrix< double, 9, 3, Eigen::RowMajor > dyadicProductOperator( const Eigen::Vector3d& a )
+  {
+    Eigen::Matrix< double, 9, 3, Eigen::RowMajor > M = Eigen::Matrix< double, 9, 3, Eigen::RowMajor >::Zero();
+
+    for ( int i = 0; i < 3; i++ )
+      for ( int j = 0; j < 3; j++ )
+        M( 3 * i + j, i ) = a( j );
+
+    return M;
+  }
+
+  Eigen::Matrix< double, 3, 9, Eigen::RowMajor > contractionOperator( const Eigen::Vector3d& a )
+  {
+    Eigen::Matrix< double, 3, 9, Eigen::RowMajor > M = Eigen::Matrix< double, 3, 9, Eigen::RowMajor >::Zero();
+
+    for ( int i = 0; i < 3; i++ )
+      for ( int j = 0; j < 3; j++ )
+        M( i, 3 * i + j ) = a( j );
+
+    return M;
+  }
+
+  Eigen::Matrix< double, 9, 9, Eigen::RowMajor > deviatoricProjector()
+  {
+    Eigen::Matrix< double, 9, 9, Eigen::RowMajor > P = Eigen::Matrix< double, 9, 9, Eigen::RowMajor >::Identity();
+
+    for ( int i = 0; i < 3; i++ )
+      for ( int k = 0; k < 3; k++ )
+        P( 3 * i + i, 3 * k + k ) -= 1.0 / 3.0;
+
+    return P;
+  }
+
 } // namespace Marmot::Math::Tensors

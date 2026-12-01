@@ -153,6 +153,34 @@ auto testDyadicProduct()
                            Marmot::Utilities::MakeString() << __PRETTY_FUNCTION__ << " Error in in dyadic product." );
 }
 
+void testVectorizedTensorOperators()
+{
+  Eigen::Vector3d a;
+  a << 0.3, -1.2, 2.5;
+  Eigen::Vector3d g;
+  g << 1.5, 0.7, -0.4;
+  Eigen::Matrix< double, 3, 3, Eigen::RowMajor > T;
+  T << 1, 2, 3, 4, 5, 6, 7, 8, 10;
+  const Eigen::Map< const Eigen::Matrix< double, 9, 1 > > vecT( T.data() );
+
+  const Eigen::Matrix< double, 3, 3, Eigen::RowMajor > ga = g * a.transpose();
+  throwExceptionOnFailure( checkIfEqual< double >( Eigen::Matrix< double, 9, 1 >( dyadicProductOperator( a ) * g ),
+                                                   Eigen::Map< const Eigen::Matrix< double, 9, 1 > >( ga.data() ),
+                                                   1e-15 ),
+                           Marmot::Utilities::MakeString() << __PRETTY_FUNCTION__ << " Error in vec(g (x) a)." );
+
+  throwExceptionOnFailure( checkIfEqual< double >( Eigen::Vector3d( contractionOperator( a ) * vecT ),
+                                                   Eigen::Vector3d( T * a ),
+                                                   1e-14 ),
+                           Marmot::Utilities::MakeString() << __PRETTY_FUNCTION__ << " Error in T a." );
+
+  Eigen::Matrix< double, 3, 3, Eigen::RowMajor > devT = T - T.trace() / 3.0 * Eigen::Matrix3d::Identity();
+  throwExceptionOnFailure( checkIfEqual< double >( Eigen::Matrix< double, 9, 1 >( deviatoricProjector() * vecT ),
+                                                   Eigen::Map< const Eigen::Matrix< double, 9, 1 > >( devT.data() ),
+                                                   1e-14 ),
+                           Marmot::Utilities::MakeString() << __PRETTY_FUNCTION__ << " Error in dev(T)." );
+}
+
 int main()
 {
 
@@ -164,7 +192,8 @@ int main()
                                                        testInitialize_dDeviatoricStress_dStress,
                                                        testInitialize_LeviCivita3D,
                                                        testInitialize_LeviCivita2D,
-                                                       testDyadicProduct };
+                                                       testDyadicProduct,
+                                                       testVectorizedTensorOperators };
 
   executeTestsAndCollectExceptions( tests );
 
