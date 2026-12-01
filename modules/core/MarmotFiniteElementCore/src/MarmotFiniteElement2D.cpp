@@ -72,6 +72,19 @@ namespace Marmot::Discretizations::Elements {
         }
       }
 
+      double bubble( const Vector2d& xi )
+      {
+        return ( 1.0 - xi( 0 ) * xi( 0 ) ) * ( 1.0 - xi( 1 ) * xi( 1 ) );
+      }
+
+      Vector2d dBubbleDXi( const Vector2d& xi )
+      {
+        Vector2d result;
+        result( 0 ) = -2.0 * xi( 0 ) * ( 1.0 - xi( 1 ) * xi( 1 ) );
+        result( 1 ) = -2.0 * xi( 1 ) * ( 1.0 - xi( 0 ) * xi( 0 ) );
+        return result;
+      }
+
     } // end of namespace Quad4
     namespace Quad8 {
       NSized N( const Vector2d& xi )
