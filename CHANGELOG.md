@@ -275,6 +275,18 @@ All notable changes to Marmot are documented in this file. The format follows
   out-of-plane stretch increment ΔF_33 (`addToOutOfPlaneStretchIncrement`, `outOfPlaneStretchIncrement`) and return
   the out-of-plane stress τ_33 and tangents (`OutOfPlaneTangents`, `MarmotOutOfPlaneTangents.h`); plane strain is
   unchanged.
+- `elements/InterfaceFiniteElement`: the equilibrated two-face interface elements `YIQUAD4` and `YILINE2`, whose two
+  faces carry their own state and are coupled by the traction equilibrium of the layer, and `YIQUAD4_STABP_MINI`,
+  the same element with an independent nodal pressure stabilized by a condensed bubble, for incompressible (perfectly
+  plastic von Mises) layers. Their materials `EquilibratedInterfaceMaterialHypoElastic` and
+  `StabilizedPressureInterfaceMaterialHypoElastic` turn any registered hypoelastic material into the law of the
+  layer and share the base class `TwoFaceInterfaceMaterialHypoElastic`.
+- `InterfaceFiniteElementBase`, the common base of the interface elements; `IQUAD4` and `ILINE2` are built on it
+  with unchanged results.
+- `Marmot::Math::backtrackingLineSearch`, the derivative `Spatial2D::Quad4::dBubbleDXi` of the bubble function in
+  `MarmotFiniteElementCore`, and the einsum index `mnkl` in `Marmot::Math::Tensors::FastorIndices`.
+- `InterfaceMaterialHelperFunctions::baseMaterialProperties` and `createBaseMaterial`, shared by all interface
+  materials to set up their bulk material.
 
 ### Changed
 - `StressMeasures::FirstOrder::KirchhoffStressAndTangentFromPK2( PK2, dPK2_dC, F )`: the Kirchhoff stress and its
