@@ -13,26 +13,4 @@ namespace Marmot::Math::Tensors {
     return dyade;
   }
 
-  Eigen::Matrix< double, 9, 3, Eigen::RowMajor > dyadicProductOperator( const Eigen::Vector3d& a )
-  {
-    Eigen::Matrix< double, 9, 3, Eigen::RowMajor > M = Eigen::Matrix< double, 9, 3, Eigen::RowMajor >::Zero();
-
-    for ( int i = 0; i < 3; i++ )
-      for ( int j = 0; j < 3; j++ )
-        M( 3 * i + j, i ) = a( j );
-
-    return M;
-  }
-
-  Eigen::Matrix< double, 3, 9, Eigen::RowMajor > contractionOperator( const Eigen::Vector3d& a )
-  {
-    Eigen::Matrix< double, 3, 9, Eigen::RowMajor > M = Eigen::Matrix< double, 3, 9, Eigen::RowMajor >::Zero();
-
-    for ( int i = 0; i < 3; i++ )
-      for ( int j = 0; j < 3; j++ )
-        M( i, 3 * i + j ) = a( j );
-
-    return M;
-  }
-
 } // namespace Marmot::Math::Tensors

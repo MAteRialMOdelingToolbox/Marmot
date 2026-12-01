@@ -243,7 +243,7 @@ namespace Marmot::Discretizations::Elements {
         Fastor::Tensor< double, 3, 3 > surfaceStress3d = expandTo3D(
           Fastor::Tensor< double, 2, 2 >( surface_stress.data() ) );
 
-        const Eigen::Matrix< double, 6, 1 >  dU3d             = expandSidesTo3D< nDim, 1 >( dU_GPs );
+        const Marmot::Math::Vector6d         dU3d             = expandSidesTo3D< nDim, 1 >( dU_GPs );
         const Eigen::Matrix< double, 18, 1 > dSurfaceStrain3d = expandSidesTo3D< nDim, 2 >( dSurface_strain_GPs );
 
         Material::State       materialState{ force3d, surfaceStress3d, qp.managedStateVars->materialStateVars.data() };

@@ -27,6 +27,7 @@
 
 #include "Marmot/MarmotEquilibratedInterfaceMaterialHypoElastic.h"
 
+#include "Marmot/MarmotFastorTensorBasics.h"
 #include "Marmot/MarmotMath.h"
 
 #include <Eigen/Dense>
@@ -59,25 +60,6 @@ namespace {
    */
   constexpr double gaugeDegeneracyThreshold = 1.0e-6;
 
-  /**
-   * @brief Unit deviator of a stress.
-   *
-   * @param[in] sigma stress
-   * @return the deviator divided by its norm, or zero for a vanishing deviator
-   */
-  Eigen::Matrix< double, 3, 3, Eigen::RowMajor > unitDeviator(
-    const Eigen::Matrix< double, 3, 3, Eigen::RowMajor >& sigma )
-  {
-    using Matrix3dRowMajor = Eigen::Matrix< double, 3, 3, Eigen::RowMajor >;
-    Matrix3dRowMajor d     = sigma;
-    const double     m     = sigma.trace() / 3.0;
-    d( 0, 0 ) -= m;
-    d( 1, 1 ) -= m;
-    d( 2, 2 ) -= m;
-    const double norm = d.norm();
-    return norm > 0.0 ? Matrix3dRowMajor( d / norm ) : Matrix3dRowMajor( Matrix3dRowMajor::Zero() );
-  }
-
 } // namespace
 
 namespace Marmot::Materials {
@@ -96,30 +78,35 @@ namespace Marmot::Materials {
                                                                 const Deformation&   deformation,
                                                                 const TimeIncrement& timeIncrement )
   {
+    using namespace Marmot::Math::Tensors::FastorIndices;
+    using Marmot::Math::Matrix3d;
+    using Marmot::Math::Vector3d;
+    using Marmot::Math::Tensors::deviatoric;
+    using Marmot::Math::Tensors::mapEigenToFastor;
+
     const Layer     layer( deformation, h );
-    const Vector3d& normal = layer.normal;
+    const Tensor3d& normal = layer.normal;
 
     struct LocalEvaluation {
       FaceTrials faces;
-      Vector3d   r;
+      Tensor3d   r;
       double     rNorm = 0.0;
     };
 
     // the traction mismatch of the faces at a normal-gradient jump
-    auto evaluateLocal = [&]( const Vector3d& zTrial ) {
+    auto evaluateLocal = [&]( const Tensor3d& zTrial ) {
       LocalEvaluation evaluation;
       evaluation.faces      = evaluateFaces( layer, zTrial, state.stateVars, timeIncrement );
-      const Vector3d tPlus  = evaluation.faces.plus.stress * normal;
-      const Vector3d tMinus = evaluation.faces.minus.stress * normal;
+      const Tensor3d tPlus  = Fastor::einsum< ij, j, to_i >( evaluation.faces.plus.stress, normal );
+      const Tensor3d tMinus = Fastor::einsum< ij, j, to_i >( evaluation.faces.minus.stress, normal );
       evaluation.r          = tPlus - tMinus;
-      evaluation.rNorm      = evaluation.r.norm() / std::max( 1.0, std::max( tPlus.norm(), tMinus.norm() ) );
+      evaluation.rNorm      = Fastor::norm( evaluation.r ) /
+                         std::max( 1.0, std::max( Fastor::norm( tPlus ), Fastor::norm( tMinus ) ) );
       return evaluation;
     };
 
     auto averagedAcousticTensor = [&]( const FaceTrials& faces ) {
-      const Matrix3dRowMajor Qplus  = layer.Rt * faces.plus.CFull * layer.Bn;
-      const Matrix3dRowMajor Qminus = layer.Rt * faces.minus.CFull * layer.Bn;
-      return Matrix3dRowMajor( 0.5 * ( Qplus + Qminus ) );
+      return Tensor33d( 0.5 * ( acousticTensor( layer, faces.plus.C ) + acousticTensor( layer, faces.minus.C ) ) );
     };
 
     // The local solve plays the role for the layer that a return map plays for a material point: it makes the
@@ -128,7 +115,7 @@ namespace Marmot::Materials {
     // both faces sit on the yield surface, their deviatoric tractions stop responding to z, and an initial deviatoric
     // difference cannot be removed by any z. The iteration then floors at a small residual, the best iterate is
     // accepted, and the global Newton iteration carries the remaining imbalance.
-    Vector3d z = Eigen::Map< const Vector3d >( stateLayout.getPtr( state.stateVars, "normalGradientJump" ) );
+    Tensor3d z( stateLayout.getPtr( state.stateVars, "normalGradientJump" ) );
 
     LocalEvaluation current = evaluateLocal( z );
 
@@ -151,30 +138,37 @@ namespace Marmot::Materials {
     //   - the constraint SET is fixed once per increment, see IncrementMemory.
     bool gaugeActive = current.faces.plus.stateChanged && current.faces.minus.stateChanged;
     if ( gaugeActive ) {
-      const Matrix3dRowMajor                    QEntry = 0.5 * ( layer.Rt * current.faces.plus.CFull * layer.Bn +
-                                              layer.Rt * current.faces.minus.CFull * layer.Bn );
-      const Eigen::JacobiSVD< Eigen::Matrix3d > svd( ( Eigen::Matrix3d( QEntry ) ) );
-      const Vector3d                            sv = svd.singularValues();
-      gaugeActive                                  = sv( 0 ) > 0.0 && sv( 2 ) / sv( 0 ) < gaugeDegeneracyThreshold;
+      const Eigen::JacobiSVD< Matrix3d > svd(
+        ( Matrix3d( mapEigenToFastor( averagedAcousticTensor( current.faces ) ) ) ) );
+      const Vector3d sv = svd.singularValues();
+      gaugeActive       = sv( 0 ) > 0.0 && sv( 2 ) / sv( 0 ) < gaugeDegeneracyThreshold;
     }
     if ( state.incrementMemory ) {
       gaugeActive = state.incrementMemory->decide( timeIncrement.timeOld, gaugeActive );
     }
 
+    // the unit deviator of a stress, zero for a vanishing deviator
+    auto flowDirection = []( const Tensor33d& sigma ) {
+      const Tensor33d dev  = deviatoric( sigma );
+      const double    norm = Fastor::norm( dev );
+      return norm > 0.0 ? Tensor33d( dev / norm ) : Tensor33d( 0.0 );
+    };
+
     Eigen::Matrix< double, 3, 2 > gaugeBasis = Eigen::Matrix< double, 3, 2 >::Zero();
     if ( gaugeActive ) {
-      const Matrix3dRowMajor flowPlus  = unitDeviator( current.faces.plus.stress );
-      const Matrix3dRowMajor flowMinus = unitDeviator( current.faces.minus.stress );
-      Vector3d               direction = Matrix3dRowMajor( 0.5 * ( flowPlus + flowMinus ) ) * normal;
-      if ( direction.norm() <= 1.0e-10 )
-        direction = flowPlus * normal;               // exactly antipodal faces
-      direction -= direction.dot( normal ) * normal; // tangential: the constraint is deviatoric
-      if ( direction.norm() > directionTolerance ) {
-        const Vector3d gaugeDirection = direction.normalized();
-        const Vector3d trial          = ( std::abs( gaugeDirection[0] ) < 0.9 ) ? Vector3d::UnitX() : Vector3d::UnitY();
-        gaugeBasis.col( 0 )           = ( trial - trial.dot( gaugeDirection ) * gaugeDirection ).normalized();
-        gaugeBasis.col( 1 )           = gaugeDirection.cross( gaugeBasis.col( 0 ) ).normalized();
-        z -= gaugeDirection.dot( z ) * gaugeDirection; // start on the gauge surface
+      const Tensor33d flowPlus  = flowDirection( current.faces.plus.stress );
+      const Tensor33d flowMinus = flowDirection( current.faces.minus.stress );
+      Tensor3d        direction = Fastor::einsum< ij, j, to_i >( Tensor33d( 0.5 * ( flowPlus + flowMinus ) ), normal );
+      if ( Fastor::norm( direction ) <= 1.0e-10 )
+        direction = Fastor::einsum< ij, j, to_i >( flowPlus, normal );     // exactly antipodal faces
+      direction = direction - Fastor::inner( direction, normal ) * normal; // tangential: the constraint is deviatoric
+      if ( Fastor::norm( direction ) > directionTolerance ) {
+        // the plane normal to the gauge direction, in which the layer still resists
+        Vector3d       gaugeDirection = mapEigenToFastor( direction );
+        const Matrix3d frame          = Marmot::Math::orthonormalCoordinateSystem( gaugeDirection );
+        gaugeBasis                    = frame.rightCols< 2 >();
+        const Tensor3d gauge( gaugeDirection.data() );
+        z       = z - Fastor::inner( gauge, z ) * gauge; // start on the gauge surface
         current = evaluateLocal( z );
       }
       else {
@@ -184,34 +178,40 @@ namespace Marmot::Materials {
 
     // the norm of the part of the residual that the iteration can remove
     auto solvableNorm = [&]( const LocalEvaluation& e ) {
-      return gaugeActive ? ( gaugeBasis.transpose() * e.r ).norm() /
-                             std::max( 1.0,
-                                       std::max( ( e.faces.plus.stress * normal ).norm(),
-                                                 ( e.faces.minus.stress * normal ).norm() ) )
-                         : e.rNorm;
+      if ( !gaugeActive )
+        return e.rNorm;
+      const Tensor3d tPlus  = Fastor::einsum< ij, j, to_i >( e.faces.plus.stress, normal );
+      const Tensor3d tMinus = Fastor::einsum< ij, j, to_i >( e.faces.minus.stress, normal );
+      return ( gaugeBasis.transpose() * mapEigenToFastor( e.r ) ).norm() /
+             std::max( 1.0, std::max( Fastor::norm( tPlus ), Fastor::norm( tMinus ) ) );
     };
 
     // Qbar^-1 b, restricted to the two directions the layer still resists if the gauge is active; the near-null one
     // is never inverted
-    auto solveAcousticTensor = [&]( const Matrix3dRowMajor& Qavg, const auto& b ) {
-      using Result = std::decay_t< decltype( b ) >;
+    auto solveAcousticTensor = [&]( const Tensor33d& Qavg, const auto& b ) {
+      using Result         = std::decay_t< decltype( b ) >;
+      const Matrix3d QavgE = mapEigenToFastor( Qavg );
       if ( gaugeActive ) {
-        const Eigen::Matrix2d restrictedQ = gaugeBasis.transpose() * Qavg * gaugeBasis;
+        const Eigen::Matrix2d restrictedQ = gaugeBasis.transpose() * QavgE * gaugeBasis;
         return Result( gaugeBasis * restrictedQ.fullPivLu().solve( ( gaugeBasis.transpose() * b ).eval() ) );
       }
-      return Result( Qavg.fullPivLu().solve( b ) );
+      return Result( QavgE.fullPivLu().solve( b ) );
     };
 
-    Vector3d        bestZ    = z;
+    Tensor3d        bestZ    = z;
     LocalEvaluation bestEval = current;
 
     for ( int iteration = 0; iteration < maxLocalIterations && solvableNorm( current ) > localTolerance; ++iteration ) {
-      const Vector3d dz = solveAcousticTensor( averagedAcousticTensor( current.faces ), Vector3d( -current.r ) );
+      const Vector3d dzE = solveAcousticTensor( averagedAcousticTensor( current.faces ),
+                                                Vector3d( -mapEigenToFastor( current.r ) ) );
+      const Tensor3d dz( dzE.data() );
 
       // Backtracking: a full step can overshoot when a trial state crosses a yield-surface kink, so only a step that
       // reduces the residual is accepted.
       auto step = Marmot::Math::backtrackingLineSearch(
-        [&]( double stepLength ) { return std::optional< LocalEvaluation >( evaluateLocal( z + stepLength * dz ) ); },
+        [&]( double stepLength ) {
+          return std::optional< LocalEvaluation >( evaluateLocal( Tensor3d( z + stepLength * dz ) ) );
+        },
         solvableNorm,
         solvableNorm( current ),
         localTolerance,
@@ -219,7 +219,7 @@ namespace Marmot::Materials {
       if ( !step.accepted )
         break;
 
-      z += step.stepLength * dz;
+      z       = z + step.stepLength * dz;
       current = std::move( step.evaluation );
       if ( solvableNorm( current ) < solvableNorm( bestEval ) ) {
         bestEval = current;
@@ -227,23 +227,19 @@ namespace Marmot::Materials {
       }
     }
 
-    z       = bestZ;
-    current = bestEval;
-
-    const FaceTrials& faces = current.faces;
-    commitFaces( state.stateVars, z, faces );
+    const FaceTrials& faces = bestEval.faces;
+    commitFaces( state.stateVars, bestZ, faces );
 
     // The tangent must condense through the subspace the solve used, or it stops being the derivative of the
     // residual the element returns.
-    const CondensationBlocks blocks    = condensationBlocks( layer, faces.plus.CFull, faces.minus.CFull );
+    const CondensationBlocks blocks    = condensationBlocks( layer, faces.plus.C, faces.minus.C );
     const Matrix3x21RowMajor QavgInvRx = solveAcousticTensor( averagedAcousticTensor( faces ), blocks.rx );
-    const Matrix21dRowMajor  Kcond     = blocks.px - blocks.pz * QavgInvRx;
-    writeTangents( Kcond, tangents );
+    writeTangents( blocks.px - blocks.pz * QavgInvRx, tangents );
 
-    const Vector21d p = generalizedStress( layer,
-                                           Eigen::Map< const Vector9d >( faces.plus.stress.data() ),
-                                           Eigen::Map< const Vector9d >( faces.minus.stress.data() ) );
-    writeGeneralizedStress( p, state.generalizedForce, state.surfaceStressPlus, state.surfaceStressMinus );
+    writeGeneralizedStress( generalizedStress( layer, faces.plus.stress, faces.minus.stress ),
+                            state.generalizedForce,
+                            state.surfaceStressPlus,
+                            state.surfaceStressMinus );
   }
 
 } // namespace Marmot::Materials

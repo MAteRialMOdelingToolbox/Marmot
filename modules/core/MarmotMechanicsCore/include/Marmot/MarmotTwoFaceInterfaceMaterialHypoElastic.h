@@ -169,14 +169,12 @@ namespace Marmot::Materials {
     virtual double getDensity();
 
   protected:
-    // Second-order tensors are stored row by row, as Fastor stores them, so that they are mapped without copies.
-    using Vector3d           = Marmot::Math::Vector3d;                           ///< vector in 3D
-    using Vector9d           = Marmot::Math::Vector9d;                           ///< second order tensor, row by row
+    using Tensor39d = Marmot::Math::Tensors::FastorTensors::Tensor39d; ///< map of a second order tensor to a vector
+    using Tensor93d = Marmot::Math::Tensors::FastorTensors::Tensor93d; ///< map of a vector to a second order tensor
+    using Tensor99d = Marmot::Math::Tensors::FastorTensors::Tensor99d; ///< map of second order tensors
+    // The generalized strain x = (w, A+, A-) has 21 components; its maps are Eigen matrices, stored row by row as
+    // the Fastor tensors they are combined with.
     using Vector21d          = Eigen::Matrix< double, 21, 1 >;                   ///< generalized strain or stress
-    using Matrix3dRowMajor   = Eigen::Matrix< double, 3, 3, Eigen::RowMajor >;   ///< second order tensor
-    using Matrix9dRowMajor   = Eigen::Matrix< double, 9, 9, Eigen::RowMajor >;   ///< map of tensors
-    using Matrix9x3RowMajor  = Eigen::Matrix< double, 9, 3, Eigen::RowMajor >;   ///< map of a vector to a tensor
-    using Matrix3x9RowMajor  = Eigen::Matrix< double, 3, 9, Eigen::RowMajor >;   ///< map of a tensor to a vector
     using Matrix9x21RowMajor = Eigen::Matrix< double, 9, 21, Eigen::RowMajor >;  ///< map of x to a face gradient
     using Matrix3x21RowMajor = Eigen::Matrix< double, 3, 21, Eigen::RowMajor >;  ///< map of x to a vector
     using Matrix21x3RowMajor = Eigen::Matrix< double, 21, 3, Eigen::RowMajor >;  ///< map of a vector to p
@@ -211,19 +209,19 @@ namespace Marmot::Materials {
     /**
      * @brief Kinematics of the layer in an increment, independent of z and of the state of the faces.
      *
-     * The surface gradients map the deformation, which has to outlive the layer.
+     * Second order tensors are vectorized row by row, as Fastor stores them.
      */
     struct Layer {
-      Vector3d                             normal;               ///< unit normal of the interface
-      double                               normalSeparation;     ///< normal separation of the two faces
-      Vector3d                             tangentialSeparation; ///< tangential part of the connector
-      Eigen::Map< const Matrix3dRowMajor > APlus;                ///< increment of the surface gradient of the top face
-      Eigen::Map< const Matrix3dRowMajor > AMinus;  ///< increment of the surface gradient of the bottom face
-      Vector3d                             gBar;    ///< average increment of the normal gradient
-      Matrix3x9RowMajor                    Rt;      ///< map of vec(sigma) to the traction sigma n
-      Matrix9x3RowMajor                    Bn;      ///< map of g to vec(g (x) n)
-      Matrix9x21RowMajor                   BxPlus;  ///< map of x = (w, A+, A-) to vec(G+) at z = 0
-      Matrix9x21RowMajor                   BxMinus; ///< map of x = (w, A+, A-) to vec(G-) at z = 0
+      Tensor3d           normal;               ///< unit normal of the interface
+      double             normalSeparation;     ///< normal separation of the two faces
+      Tensor3d           tangentialSeparation; ///< tangential part of the connector between the faces
+      Tensor33d          APlus;                ///< increment of the surface gradient of the top face
+      Tensor33d          AMinus;               ///< increment of the surface gradient of the bottom face
+      Tensor3d           gBar;                 ///< average increment of the normal gradient
+      Tensor39d          Rt;                   ///< map of vec(sigma) to the traction sigma n
+      Tensor93d          Bn;                   ///< map of g to vec(g (x) n)
+      Matrix9x21RowMajor BxPlus;               ///< map of x = (w, A+, A-) to vec(G+) at z = 0
+      Matrix9x21RowMajor BxMinus;              ///< map of x = (w, A+, A-) to vec(G-) at z = 0
 
       /**
        * @brief Evaluate the kinematics of the layer in an increment.
@@ -242,8 +240,8 @@ namespace Marmot::Materials {
      * increment. The state variables of the material point are not modified by a trial.
      */
     struct FaceTrial {
-      Matrix3dRowMajor      stress;               ///< updated Cauchy stress
-      Matrix9dRowMajor      CFull;                ///< tangent d(sigma_ij)/d(G_kl)
+      Tensor33d             stress;               ///< updated Cauchy stress
+      Tensor3333d           C;                    ///< tangent d(sigma_ij)/d(G_kl)
       std::vector< double > trialStateVars;       ///< updated state variables of the base material
       bool                  stateChanged = false; ///< the base material updated its state variables
     };
@@ -264,7 +262,7 @@ namespace Marmot::Materials {
      * @return the trial responses of both faces
      */
     FaceTrials evaluateFaces( const Layer&         layer,
-                              const Vector3d&      z,
+                              const Tensor3d&      z,
                               double*              stateVars,
                               const TimeIncrement& timeIncrement ) const;
 
@@ -275,7 +273,16 @@ namespace Marmot::Materials {
      * @param[in] z normal-gradient jump
      * @param[in] faces accepted trial responses of both faces
      */
-    void commitFaces( double* stateVars, const Vector3d& z, const FaceTrials& faces ) const;
+    void commitFaces( double* stateVars, const Tensor3d& z, const FaceTrials& faces ) const;
+
+    /**
+     * @brief Acoustic tensor \f$ Q_{ik} = n_j C_{ijkl} n_l \f$ of a face.
+     *
+     * @param[in] layer kinematics of the layer
+     * @param[in] C tangent of the stress of the face
+     * @return the acoustic tensor
+     */
+    static Tensor33d acousticTensor( const Layer& layer, const Tensor3333d& C );
 
     /**
      * @brief Blocks of the static condensation of z, for the tangents CPlus and CMinus of the face stresses.
@@ -297,19 +304,19 @@ namespace Marmot::Materials {
      * @param[in] CMinus tangent of the stress of the bottom face with respect to its gradient
      * @return the blocks
      */
-    CondensationBlocks condensationBlocks( const Layer&            layer,
-                                           const Matrix9dRowMajor& CPlus,
-                                           const Matrix9dRowMajor& CMinus ) const;
+    CondensationBlocks condensationBlocks( const Layer&       layer,
+                                           const Tensor3333d& CPlus,
+                                           const Tensor3333d& CMinus ) const;
 
     /**
      * @brief Generalized stress p = (f, S+, S-) of the stresses of both faces.
      *
      * @param[in] layer kinematics of the layer
-     * @param[in] stressPlus stress of the top face, row by row
-     * @param[in] stressMinus stress of the bottom face, row by row
+     * @param[in] stressPlus stress of the top face
+     * @param[in] stressMinus stress of the bottom face
      * @return the generalized stress
      */
-    Vector21d generalizedStress( const Layer& layer, const Vector9d& stressPlus, const Vector9d& stressMinus ) const;
+    Vector21d generalizedStress( const Layer& layer, const Tensor33d& stressPlus, const Tensor33d& stressMinus ) const;
 
     /**
      * @brief Write a generalized stress p = (f, S+, S-) to its three parts.

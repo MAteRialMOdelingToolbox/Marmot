@@ -28,8 +28,8 @@
 #include "Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h"
 
 #include "Marmot/MarmotExceptions.h"
+#include "Marmot/MarmotFastorTensorBasics.h"
 #include "Marmot/MarmotMath.h"
-#include "Marmot/MarmotTensor.h"
 
 #include <Eigen/Dense>
 
@@ -78,60 +78,73 @@ namespace Marmot::Materials {
                                                                       const Deformation&   deformation,
                                                                       const TimeIncrement& timeIncrement )
   {
-    const Layer              layer( deformation, h );
-    const Matrix3x9RowMajor& Rt = layer.Rt;
-    const Matrix9x3RowMajor& Bn = layer.Bn;
-    // the deviatoric projector and the identity, both acting on tensors stored row by row; the projector is symmetric
-    // in both index pairs, so the column-major storage of dDeviatoricStress_dStress is its row-wise matrix
-    static const Matrix9dRowMajor Pdev = Eigen::Map< const Marmot::Math::Matrix9d >(
-      Marmot::Math::Tensors::dDeviatoricStress_dStress.data() );
-    static const Vector9d eI = Eigen::Map< const Vector9d >( Matrix3dRowMajor::Identity().eval().data() );
+    using namespace Marmot::Math::Tensors::FastorIndices;
+    using Marmot::Math::Matrix3d;
+    using Marmot::Math::Vector3d;
+    using Marmot::Math::Vector9d;
+    using Marmot::Math::Tensors::deviatoric;
+    using Marmot::Math::Tensors::mapEigenToFastor;
+    using Marmot::Math::Tensors::FastorTensors::Spatial3D::Deviatoric;
+    using Marmot::Math::Tensors::FastorTensors::Spatial3D::I;
+
+    const Layer layer( deformation, h );
 
     double*      pressureStore = stateLayout.getPtr( state.stateVars, "pressure" );
     const double pressureTotal = pressureStore[0] + deformation.dPressure;
 
     struct LocalEvaluation {
       FaceTrials faces;
-      Vector3d   r;
+      Tensor3d   r;
       double     rNorm = 0.0;
     };
 
     // The equilibrated stress is dev(sigma) - p I. The term -p I cancels in the difference of the two faces, so the
     // traction mismatch is that of the deviators.
-    auto evaluateLocal = [&]( const Vector3d& zTrial ) {
+    auto evaluateLocal = [&]( const Tensor3d& zTrial ) {
       LocalEvaluation evaluation;
-      evaluation.faces             = evaluateFaces( layer, zTrial, state.stateVars, timeIncrement );
-      const Vector9d deviatorPlus  = Pdev * Eigen::Map< const Vector9d >( evaluation.faces.plus.stress.data() );
-      const Vector9d deviatorMinus = Pdev * Eigen::Map< const Vector9d >( evaluation.faces.minus.stress.data() );
-      evaluation.r                 = Rt * ( deviatorPlus - deviatorMinus );
-      evaluation.rNorm             = evaluation.r.norm() /
-                         std::max( 1.0, std::max( ( Rt * deviatorPlus ).norm(), ( Rt * deviatorMinus ).norm() ) );
+      evaluation.faces      = evaluateFaces( layer, zTrial, state.stateVars, timeIncrement );
+      const Tensor3d tPlus  = Fastor::einsum< ij, j, to_i >( deviatoric( evaluation.faces.plus.stress ), layer.normal );
+      const Tensor3d tMinus = Fastor::einsum< ij, j, to_i >( deviatoric( evaluation.faces.minus.stress ),
+                                                             layer.normal );
+      evaluation.r          = tPlus - tMinus;
+      evaluation.rNorm      = Fastor::norm( evaluation.r ) /
+                         std::max( 1.0, std::max( Fastor::norm( tPlus ), Fastor::norm( tMinus ) ) );
       return evaluation;
     };
     auto rNorm = []( const LocalEvaluation& e ) { return e.rNorm; };
 
+    // the tangent of the deviatoric stress
+    auto deviatoricTangent = []( const Tensor3333d& C ) {
+      return Tensor3333d( Fastor::einsum< ijmn, mnkl, to_ijkl >( Deviatoric, C ) );
+    };
+    auto averagedAcousticTensor = [&]( const FaceTrials& faces ) {
+      return Matrix3d(
+        mapEigenToFastor( Tensor33d( 0.5 * ( acousticTensor( layer, deviatoricTangent( faces.plus.C ) ) +
+                                             acousticTensor( layer, deviatoricTangent( faces.minus.C ) ) ) ) ) );
+    };
+
     // z enters the strain of both faces as an increment, like gBar, so the solve starts from zero. The committed z of
     // the previous increment is not a starting guess for this one: at a load reversal it has the wrong sign, and at a
     // zero increment it is applied as a strain increment to faces that should not move.
-    Vector3d        z         = Vector3d::Zero();
+    Tensor3d        z( 0.0 );
     LocalEvaluation current   = evaluateLocal( z );
     bool            converged = current.rNorm <= localTolerance;
 
     for ( int iteration = 0; iteration < maxLocalIterations && !converged; ++iteration ) {
-      const Matrix3dRowMajor Qplus  = Rt * ( Pdev * current.faces.plus.CFull ) * Bn;
-      const Matrix3dRowMajor Qminus = Rt * ( Pdev * current.faces.minus.CFull ) * Bn;
-      const Matrix3dRowMajor Qavg   = 0.5 * ( Qplus + Qminus );
-      const Vector3d         dz     = Qavg.fullPivLu().solve( -current.r );
+      const Vector3d dzE = averagedAcousticTensor( current.faces ).fullPivLu().solve( -mapEigenToFastor( current.r ) );
+      const Tensor3d dz( dzE.data() );
 
       auto step = Marmot::Math::backtrackingLineSearch(
-        [&]( double stepLength ) { return std::optional< LocalEvaluation >( evaluateLocal( z + stepLength * dz ) ); },
+        [&]( double stepLength ) {
+          return std::optional< LocalEvaluation >( evaluateLocal( Tensor3d( z + stepLength * dz ) ) );
+        },
         rNorm,
         current.rNorm,
         localTolerance,
         maxLineSearchTrials );
 
       // without an accepted step, the smallest trial step is taken nevertheless
-      z += step.stepLength * dz;
+      z         = z + step.stepLength * dz;
       current   = step.accepted ? std::move( step.evaluation ) : evaluateLocal( z );
       converged = current.rNorm <= localTolerance;
     }
@@ -145,43 +158,41 @@ namespace Marmot::Materials {
     commitFaces( state.stateVars, z, faces );
     pressureStore[0] = pressureTotal;
 
-    // the tangents of the deviatoric stress
-    const Matrix9dRowMajor CTplus  = Pdev * faces.plus.CFull;
-    const Matrix9dRowMajor CTminus = Pdev * faces.minus.CFull;
-
-    const Matrix3dRowMajor   Qavg   = 0.5 * ( Rt * ( CTplus + CTminus ) * Bn );
-    const CondensationBlocks blocks = condensationBlocks( layer, CTplus, CTminus );
-    const Matrix21dRowMajor  Kcond  = blocks.px - blocks.pz * Qavg.fullPivLu().solve( blocks.rx );
-    writeTangents( Kcond, tangents );
+    const CondensationBlocks blocks = condensationBlocks( layer,
+                                                          deviatoricTangent( faces.plus.C ),
+                                                          deviatoricTangent( faces.minus.C ) );
+    writeTangents( blocks.px - blocks.pz * averagedAcousticTensor( faces ).fullPivLu().solve( blocks.rx ), tangents );
 
     // generalized stress of the equilibrated stress dev(sigma) - p I
-    const Vector9d stressPlusTilde = Pdev * Eigen::Map< const Vector9d >( faces.plus.stress.data() ) -
-                                     pressureTotal * eI;
-    const Vector9d stressMinusTilde = Pdev * Eigen::Map< const Vector9d >( faces.minus.stress.data() ) -
-                                      pressureTotal * eI;
-    writeGeneralizedStress( generalizedStress( layer, stressPlusTilde, stressMinusTilde ),
+    writeGeneralizedStress( generalizedStress( layer,
+                                               Tensor33d( deviatoric( faces.plus.stress ) - pressureTotal * I ),
+                                               Tensor33d( deviatoric( faces.minus.stress ) - pressureTotal * I ) ),
                             state.generalizedForce,
                             state.surfaceStressPlus,
                             state.surfaceStressMinus );
 
     // Volumetric residual, independent of z. The law is incremental: mixing the strain increment with the total
     // pressure would underpredict p by the number of increments.
-    const Matrix3dRowMajor GPlus  = layer.APlus + ( layer.gBar + 0.5 * z ) * layer.normal.transpose();
-    const Matrix3dRowMajor GMinus = layer.AMinus + ( layer.gBar - 0.5 * z ) * layer.normal.transpose();
-    state.volumetricResidual      = 0.5 * ( GPlus.trace() + GMinus.trace() ) + deformation.dPressure / bulkModulus;
+    const Tensor33d GPlus = layer.APlus +
+                            Fastor::einsum< i, j, to_ij >( Tensor3d( layer.gBar + 0.5 * z ), layer.normal );
+    const Tensor33d GMinus = layer.AMinus +
+                             Fastor::einsum< i, j, to_ij >( Tensor3d( layer.gBar - 0.5 * z ), layer.normal );
+    state.volumetricResidual = 0.5 * ( Fastor::trace( GPlus ) + Fastor::trace( GMinus ) ) +
+                               deformation.dPressure / bulkModulus;
 
-    // d(p)/d(pressure) = -h/2 ( BxPlus^T e + BxMinus^T e ), purely geometric because dz/dp = 0
-    const Vector21d dydp = -0.5 * h * ( layer.BxPlus.transpose() * eI + layer.BxMinus.transpose() * eI );
-    Eigen::Map< Vector3d >( tangents.Q_wp.data() )  = dydp.segment< 3 >( 0 );
+    // d(p)/d(pressure) = -h/2 ( BxPlus^T + BxMinus^T ) vec(I) and d(r_p)/d(x) = 1/2 vec(I)^T ( BxPlus + BxMinus ),
+    // purely geometric because dz/dp = 0 and d(r_p)/dz = 0
+    const Eigen::Map< const Vector9d >   eI( I.data() );
+    const Vector21d                      dydp = -0.5 * h * ( layer.BxPlus + layer.BxMinus ).transpose() * eI;
+    const Eigen::Matrix< double, 1, 21 > drdx = 0.5 * eI.transpose() * ( layer.BxPlus + layer.BxMinus );
+
+    mapEigenToFastor( tangents.Q_wp )               = dydp.segment< 3 >( 0 );
     Eigen::Map< Vector9d >( tangents.Q_App.data() ) = dydp.segment< 9 >( 3 );
     Eigen::Map< Vector9d >( tangents.Q_Amp.data() ) = dydp.segment< 9 >( 12 );
-
-    // d(r_p)/d(x) = 1/2 e^T ( BxPlus + BxMinus ), purely geometric because d(r_p)/dz = 0
-    const Eigen::Matrix< double, 1, 21 > drdx = 0.5 * ( eI.transpose() * ( layer.BxPlus + layer.BxMinus ) );
-    Eigen::Map< Eigen::Matrix< double, 1, 3 > >( tangents.Q_pw.data() )  = drdx.block< 1, 3 >( 0, 0 );
-    Eigen::Map< Eigen::Matrix< double, 1, 9 > >( tangents.Q_pAp.data() ) = drdx.block< 1, 9 >( 0, 3 );
-    Eigen::Map< Eigen::Matrix< double, 1, 9 > >( tangents.Q_pAm.data() ) = drdx.block< 1, 9 >( 0, 12 );
-    tangents.Q_pp                                                        = 1.0 / bulkModulus;
+    mapEigenToFastor( tangents.Q_pw )               = drdx.segment< 3 >( 0 ).transpose();
+    Eigen::Map< Vector9d >( tangents.Q_pAp.data() ) = drdx.segment< 9 >( 3 ).transpose();
+    Eigen::Map< Vector9d >( tangents.Q_pAm.data() ) = drdx.segment< 9 >( 12 ).transpose();
+    tangents.Q_pp                                   = 1.0 / bulkModulus;
   }
 
 } // namespace Marmot::Materials

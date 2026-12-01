@@ -72,6 +72,7 @@
 
 #include "Marmot/EquilibratedInterfaceFiniteElement.h"
 #include "Marmot/InterfaceFiniteElementBase.h"
+#include "Marmot/MarmotDofLayoutTools.h"
 #include "Marmot/MarmotExceptions.h"
 #include "Marmot/MarmotFiniteElement.h"
 #include "Marmot/MarmotMath.h"
@@ -80,6 +81,7 @@
 
 #include <Eigen/Dense>
 #include <algorithm>
+#include <map>
 #include <optional>
 #include <string>
 #include <vector>
@@ -191,41 +193,34 @@ namespace Marmot::Discretizations::Elements {
     };
 
     /**
+     * @brief Sizes of the nodal fields: the displacement on every node and the pressure on the nodes of the bottom
+     * side, the midsurface.
+     *
+     * @return the number of components and the number of nodes of each field
+     */
+    static std::map< std::string, std::pair< int, int > > fieldSizes()
+    {
+      return { { "displacement", { nDim, nNodes } }, { "interfacePressure", { 1, nInterfaceNodes } } };
+    }
+
+    /**
      * @brief Nodal fields: the displacement on every node, and the pressure on the nodes of the bottom side.
      *
      * @return the names of the fields of every node
      */
-    static std::vector< std::vector< std::string > > nodeFields()
-    {
-      std::vector< std::vector< std::string > > fields;
-      for ( int node = 0; node < nNodes; ++node ) {
-        fields.push_back( { "displacement" } );
-        if ( node < nInterfaceNodes ) {
-          fields[node].push_back( "interfacePressure" );
-        }
-      }
-      return fields;
-    }
+    static std::vector< std::vector< std::string > > nodeFields() { return makeNodeFieldLayout( fieldSizes() ); }
 
     /**
      * @brief Place of the degrees of freedom of the element in the degrees of freedom of the nodes.
      *
-     * A bottom node holds [u(3), p(1)] in four slots, a top node holds u(3) in three, after the four bottom nodes.
+     * The vectors of the element hold the displacements of all nodes first and then the pressures, while a bottom
+     * node holds [u(3), p(1)] and a top node u(3).
      *
      * @return the position of every degree of freedom of the element
      */
     static std::vector< int > dofIndicesPermutationPattern()
     {
-      std::vector< int > permutation( sizeLoadVector );
-      for ( int node = 0; node < nInterfaceNodes; ++node ) {
-        for ( int component = 0; component < nDim; ++component ) {
-          permutation[offU + nDim * node + component]         = ( nDim + 1 ) * node + component;
-          permutation[offU + halfU + nDim * node + component] = ( nDim + 1 ) * nInterfaceNodes + nDim * node +
-                                                                component;
-        }
-        permutation[offP + node] = ( nDim + 1 ) * node + nDim;
-      }
-      return permutation;
+      return makeBlockedLayoutPermutationPattern( nodeFields(), fieldSizes() );
     }
 
     /**
@@ -247,12 +242,17 @@ namespace Marmot::Discretizations::Elements {
     {
       initializeTwoFaceQuadraturePoint( element, qp, "StabilizedPressureInterfaceFiniteElement" );
 
+      using namespace Marmot::Math::Tensors::FastorIndices;
+      using Marmot::Math::Tensors::mapEigenToFastor;
+      using Marmot::Math::Tensors::FastorTensors::Spatial3D::I;
+
       const Eigen::Matrix< double, nDim, 1 > gradBubble = qp.J * qp.G.inverse() * Spatial2D::Quad4::dBubbleDXi( qp.xi );
-      for ( int i = 0; i < nDim; ++i ) {
-        for ( int j = 0; j < nDim; ++j ) {
-          qp.formulationData.Bbubble( nDim * i + j, i ) = gradBubble( j );
-        }
-      }
+
+      // Bbubble_(ij,k) = delta_ik (grad_s b)_j, the map of beta to beta (x) grad_s b
+      const Marmot::Math::Tensors::FastorTensors::Tensor93d Bbubble = Fastor::reshape< 9, 3 >(
+        Marmot::Math::Tensors::FastorTensors::Tensor333d(
+          Fastor::einsum< ik, j, to_ijk >( I, Marmot::Math::Tensors::FastorTensors::Tensor3d( gradBubble.data() ) ) ) );
+      qp.formulationData.Bbubble = mapEigenToFastor( Bbubble );
     }
 
     /**
@@ -286,9 +286,6 @@ namespace Marmot::Discretizations::Elements {
     {
       (void)QTotal;
 
-      using V3        = Eigen::Matrix< double, 3, 1 >;
-      using M3        = Eigen::Matrix< double, 3, 3 >;
-      using V9        = Eigen::Matrix< double, 9, 1 >;
       using RowMajor9 = Eigen::Matrix< double, 1, 9 >;
       using RhsSized  = Eigen::Matrix< double, sizeLoadVector, 1 >;
       using KeSized   = Eigen::Matrix< double, sizeLoadVector, sizeLoadVector >;
@@ -317,21 +314,21 @@ namespace Marmot::Discretizations::Elements {
 
       // Everything one pass over the quadrature points produces.
       struct Pass {
-        RhsSized                          Pe;
-        KeSized                           Ke;
-        V3                                Rb;
-        M3                                Kbb;
-        Eigen::Matrix< double, 3, nDofU > Kbu;
-        Eigen::Matrix< double, nDofU, 3 > Kub;
-        Eigen::Matrix< double, 3, nDofP > Kbp;
-        Eigen::Matrix< double, nDofP, 3 > Kpb;
-        std::vector< V3 >                 force;
-        std::vector< V9 >                 surfacePlus;
-        std::vector< V9 >                 surfaceMinus;
-        std::vector< double >             volumetricResidual;
+        RhsSized                              Pe;
+        KeSized                               Ke;
+        Marmot::Math::Vector3d                Rb;
+        Marmot::Math::Matrix3d                Kbb;
+        Eigen::Matrix< double, 3, nDofU >     Kbu;
+        Eigen::Matrix< double, nDofU, 3 >     Kub;
+        Eigen::Matrix< double, 3, nDofP >     Kbp;
+        Eigen::Matrix< double, nDofP, 3 >     Kpb;
+        std::vector< Marmot::Math::Vector3d > force;
+        std::vector< Marmot::Math::Vector9d > surfacePlus;
+        std::vector< Marmot::Math::Vector9d > surfaceMinus;
+        std::vector< double >                 volumetricResidual;
       };
 
-      auto assemble = [&]( const V3& beta ) {
+      auto assemble = [&]( const Marmot::Math::Vector3d& beta ) {
         Pass pass;
         pass.Pe.setZero();
         pass.Ke.setZero();
@@ -381,15 +378,15 @@ namespace Marmot::Discretizations::Elements {
 
           const TwoFaceResponse< nDim >               response( state, tangents );
           const FaceGradientOperators< nDim, nNodes > B( qp );
-          const V3&                                   f  = response.generalizedForce;
-          const V9&                                   Sp = response.surfaceStressPlus;
-          const V9&                                   Sm = response.surfaceStressMinus;
+          const Marmot::Math::Vector3d&               f  = response.generalizedForce;
+          const Marmot::Math::Vector9d&               Sp = response.surfaceStressPlus;
+          const Marmot::Math::Vector9d&               Sm = response.surfaceStressMinus;
           const double                                rp = state.volumetricResidual;
 
           // the blocks of the pressure, purely geometric
-          const Eigen::Map< const V3 >                            Qwp( tangents.Q_wp.data() );
-          const Eigen::Map< const V9 >                            QApp( tangents.Q_App.data() );
-          const Eigen::Map< const V9 >                            QAmp( tangents.Q_Amp.data() );
+          const Eigen::Map< const Marmot::Math::Vector3d >        Qwp( tangents.Q_wp.data() );
+          const Eigen::Map< const Marmot::Math::Vector9d >        QApp( tangents.Q_App.data() );
+          const Eigen::Map< const Marmot::Math::Vector9d >        QAmp( tangents.Q_Amp.data() );
           const Eigen::Map< const Eigen::Matrix< double, 1, 3 > > Qpw( tangents.Q_pw.data() );
           const Eigen::Map< const RowMajor9 >                     QpAp( tangents.Q_pAp.data() );
           const Eigen::Map< const RowMajor9 >                     QpAm( tangents.Q_pAm.data() );
@@ -449,7 +446,7 @@ namespace Marmot::Discretizations::Elements {
       // trial whose stress update fails is treated like a trial that does not improve. The material state left after a
       // pass belongs to the amplitude of that pass; it is saved whenever a pass is accepted, so that a rejected trial
       // is undone.
-      V3                                   beta                  = qps[0].managedStateVars->bubbleAlpha;
+      Marmot::Math::Vector3d               beta                  = qps[0].managedStateVars->bubbleAlpha;
       Pass                                 pass                  = assemble( beta );
       std::vector< std::vector< double > > acceptedMaterialState = copyMaterialStates();
 
@@ -460,7 +457,7 @@ namespace Marmot::Discretizations::Elements {
           break;
         }
 
-        const V3 dBeta = -pass.Kbb.fullPivLu().solve( pass.Rb );
+        const Marmot::Math::Vector3d dBeta = -pass.Kbb.fullPivLu().solve( pass.Rb );
 
         auto step = Marmot::Math::backtrackingLineSearch(
           [&]( double stepLength ) -> std::optional< Pass > {
@@ -498,7 +495,7 @@ namespace Marmot::Discretizations::Elements {
 
       // one factorisation for the three right-hand sides
       const auto                              KbbFactorisation = pass.Kbb.fullPivLu();
-      const V3                                KbbInvRb         = KbbFactorisation.solve( pass.Rb );
+      const Marmot::Math::Vector3d            KbbInvRb         = KbbFactorisation.solve( pass.Rb );
       const Eigen::Matrix< double, 3, nDofU > KbbInvKbu        = KbbFactorisation.solve( pass.Kbu );
       const Eigen::Matrix< double, 3, nDofP > KbbInvKbp        = KbbFactorisation.solve( pass.Kbp );
 

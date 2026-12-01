@@ -27,8 +27,8 @@
 
 #include "Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h"
 
+#include "Marmot/MarmotFastorTensorBasics.h"
 #include "Marmot/MarmotInterfaceMaterialHelperFunctions.h"
-#include "Marmot/MarmotTensor.h"
 #include "Marmot/MarmotTypedefs.h"
 #include "Marmot/MarmotUtils.h"
 #include "Marmot/MarmotVoigt.h"
@@ -44,33 +44,6 @@ namespace {
 
   /// tolerance of the geometry of the connector and of the interface normal
   constexpr double geometryTolerance = 1.0e-12;
-
-  /**
-   * @brief Map vec(A) to vec(A) - vec((A d_tau) (x) n) / normalSeparation, the surface gradient of a face corrected
-   * by the tangential offset of the connector.
-   *
-   * @param[in] normal unit normal of the interface
-   * @param[in] tangentialSeparation tangential part of the connector
-   * @param[in] normalSeparation normal separation of the two faces
-   * @return the 9x9 map
-   */
-  Eigen::Matrix< double, 9, 9, Eigen::RowMajor > surfaceToGradient( const Eigen::Vector3d& normal,
-                                                                    const Eigen::Vector3d& tangentialSeparation,
-                                                                    double                 normalSeparation )
-  {
-    Eigen::Matrix< double, 9, 9, Eigen::RowMajor > map = Eigen::Matrix< double, 9, 9, Eigen::RowMajor >::Zero();
-
-    for ( int k = 0; k < 3; ++k ) {
-      for ( int l = 0; l < 3; ++l ) {
-        for ( int b = 0; b < 3; ++b ) {
-          const double identityPart   = l == b ? 1.0 : 0.0;
-          map( 3 * k + l, 3 * k + b ) = identityPart - tangentialSeparation( b ) * normal( l ) / normalSeparation;
-        }
-      }
-    }
-
-    return map;
-  }
 
 } // namespace
 
@@ -140,25 +113,29 @@ namespace Marmot::Materials {
   }
 
   TwoFaceInterfaceMaterialHypoElastic::Layer::Layer( const Deformation& deformation, double thickness )
-    : normal( Eigen::Map< const Vector3d >( deformation.normal.data() ) ),
+    : normal( deformation.normal ),
       normalSeparation( thickness ),
-      tangentialSeparation( Vector3d::Zero() ),
-      APlus( deformation.dSurfaceStrain.data() ),
-      AMinus( deformation.dSurfaceStrain.data() + 9 )
+      tangentialSeparation( 0.0 ),
+      APlus( Fastor::reshape< 3, 3 >(
+        Marmot::Math::Tensors::FastorTensors::Tensor9d( deformation.dSurfaceStrain( Fastor::seq( 0, 9 ) ) ) ) ),
+      AMinus( Fastor::reshape< 3, 3 >( Marmot::Math::Tensors::FastorTensors::Tensor9d(
+        deformation.dSurfaceStrain( Fastor::seq( 9, Fastor::last ) ) ) ) )
   {
-    using Marmot::Math::Tensors::contractionOperator;
-    using Marmot::Math::Tensors::dyadicProductOperator;
+    using namespace Marmot::Math::Tensors::FastorIndices;
+    using Marmot::Math::Tensors::mapEigenToFastor;
+    using Marmot::Math::Tensors::FastorTensors::Spatial3D::I;
+    using Marmot::Math::Tensors::FastorTensors::Spatial3D::I4;
 
-    const double normalNorm = normal.norm();
+    const double normalNorm = Fastor::norm( normal );
     if ( normalNorm <= geometryTolerance ) {
       throw std::invalid_argument( "TwoFaceInterfaceMaterialHypoElastic: interface normal is zero." );
     }
-    normal /= normalNorm;
+    normal = normal / normalNorm;
 
     // the connector between the faces; coincident faces are separated by the thickness along the normal
-    const Eigen::Map< const Vector3d > separation( deformation.separationVector.data() );
-    if ( separation.norm() > geometryTolerance ) {
-      normalSeparation = separation.dot( normal );
+    const Tensor3d& separation = deformation.separationVector;
+    if ( Fastor::norm( separation ) > geometryTolerance ) {
+      normalSeparation = Fastor::inner( separation, normal );
       if ( normalSeparation <= geometryTolerance ) {
         throw std::invalid_argument( "TwoFaceInterfaceMaterialHypoElastic: the top-bottom connector must have a "
                                      "positive normal component." );
@@ -167,79 +144,76 @@ namespace Marmot::Materials {
     }
     const double ell = normalSeparation;
 
-    const Eigen::Map< const Vector3d > dUPlus( deformation.dU.data() );
-    const Eigen::Map< const Vector3d > dUMinus( deformation.dU.data() + 3 );
-    const Vector3d                     w    = dUPlus - dUMinus;
-    const Matrix3dRowMajor             ABar = 0.5 * ( APlus + AMinus );
+    const Tensor3d w = Tensor3d( deformation.dU( Fastor::seq( 0, 3 ) ) ) -
+                       Tensor3d( deformation.dU( Fastor::seq( 3, Fastor::last ) ) );
+    const Tensor33d ABar = 0.5 * ( APlus + AMinus );
+    gBar                 = ( w - Fastor::einsum< ij, j, to_i >( ABar, tangentialSeparation ) ) / ell;
 
-    gBar = ( w - ABar * tangentialSeparation ) / ell;
+    // Rt_(i,jk) = delta_ij n_k and Bn_(ij,k) = delta_ik n_j
+    Rt = Fastor::reshape< 3, 9 >( Tensor333d( Fastor::einsum< ij, k, to_ijk >( I, normal ) ) );
+    Bn = Fastor::reshape< 9, 3 >( Tensor333d( Fastor::einsum< ik, j, to_ijk >( I, normal ) ) );
 
-    Rt = contractionOperator( normal );
-    Bn = dyadicProductOperator( normal );
-
-    // G+ = A+ + (gBar + z/2) (x) n and G- = A- + (gBar - z/2) (x) n, as maps of x = (w, A+, A-) at z = 0
-    const Matrix9x3RowMajor Bw                = dyadicProductOperator( Vector3d( normal / ell ) );
-    const Matrix9dRowMajor  Asrf              = surfaceToGradient( normal, tangentialSeparation, ell );
-    const Matrix9dRowMajor  I9                = Matrix9dRowMajor::Identity();
-    const Matrix9dRowMajor  half_I_plus_Asrf  = 0.5 * ( I9 + Asrf );
-    const Matrix9dRowMajor  half_Asrf_minus_I = 0.5 * ( Asrf - I9 );
+    // G+ = A+ + (gBar + z/2) (x) n and G- = A- + (gBar - z/2) (x) n, as maps of x = (w, A+, A-) at z = 0. The
+    // surface gradient of a face enters through A - (A d_tau) (x) n / ell, the map I4 - delta_ik n_j d_tau_l / ell.
+    const Tensor93d   Bw   = Bn / ell;
+    const Tensor3333d Asrf = I4 -
+                             Tensor3333d( Fastor::einsum< ik, j, l, to_ijkl >( I, normal, tangentialSeparation ) ) /
+                               ell;
+    const Tensor99d I9             = Fastor::reshape< 9, 9 >( I4 );
+    const Tensor99d halfIPlusAsrf  = 0.5 * ( I9 + Fastor::reshape< 9, 9 >( Asrf ) );
+    const Tensor99d halfAsrfMinusI = 0.5 * ( Fastor::reshape< 9, 9 >( Asrf ) - I9 );
 
     BxPlus                         = Matrix9x21RowMajor::Zero();
     BxMinus                        = Matrix9x21RowMajor::Zero();
-    BxPlus.block< 9, 3 >( 0, 0 )   = Bw;
-    BxPlus.block< 9, 9 >( 0, 3 )   = half_I_plus_Asrf;
-    BxPlus.block< 9, 9 >( 0, 12 )  = half_Asrf_minus_I;
-    BxMinus.block< 9, 3 >( 0, 0 )  = Bw;
-    BxMinus.block< 9, 9 >( 0, 3 )  = half_Asrf_minus_I;
-    BxMinus.block< 9, 9 >( 0, 12 ) = half_I_plus_Asrf;
+    BxPlus.block< 9, 3 >( 0, 0 )   = mapEigenToFastor( Bw );
+    BxPlus.block< 9, 9 >( 0, 3 )   = mapEigenToFastor( halfIPlusAsrf );
+    BxPlus.block< 9, 9 >( 0, 12 )  = mapEigenToFastor( halfAsrfMinusI );
+    BxMinus.block< 9, 3 >( 0, 0 )  = mapEigenToFastor( Bw );
+    BxMinus.block< 9, 9 >( 0, 3 )  = mapEigenToFastor( halfAsrfMinusI );
+    BxMinus.block< 9, 9 >( 0, 12 ) = mapEigenToFastor( halfIPlusAsrf );
   }
 
   TwoFaceInterfaceMaterialHypoElastic::FaceTrials TwoFaceInterfaceMaterialHypoElastic::evaluateFaces(
     const Layer&         layer,
-    const Vector3d&      z,
+    const Tensor3d&      z,
     double*              stateVars,
     const TimeIncrement& timeIncrement ) const
   {
     using namespace Marmot::ContinuumMechanics;
+    using namespace Marmot::Math::Tensors::FastorIndices;
+    using Marmot::Math::Tensors::mapEigenToFastor;
+    using Marmot::Math::Tensors::symmetric;
 
     // the base materials expect the current time, i.e. the time at the end of the increment
     const MaterialHypoElastic::timeInfo timeInfo{ timeIncrement.timeOld + timeIncrement.dT, timeIncrement.dT };
 
     // A trial restarts from a scratch copy of the state at the beginning of the increment, so that the state is
     // never accumulated across the evaluations of a local iteration.
-    auto evaluateFace = [&]( MaterialHypoElastic&    material,
-                             const char*             stateName,
-                             const char*             stressName,
-                             const Vector3d&         g,
-                             const Matrix3dRowMajor& A ) {
+    auto evaluateFace = [&]( MaterialHypoElastic& material,
+                             const char*          stateName,
+                             const char*          stressName,
+                             const Tensor3d&      g,
+                             const Tensor33d&     A ) {
       const double* oldStateVars = stateLayout.getPtr( stateVars, stateName );
       const int     nStateVars   = material.getNumberOfRequiredStateVars();
 
       FaceTrial trial;
       trial.trialStateVars.assign( oldStateVars, oldStateVars + nStateVars );
 
-      const Marmot::Math::Vector6d stressOldVoigt = Eigen::Map< const Marmot::Math::Vector6d >(
-        stateLayout.getPtr( stateVars, stressName ) );
-      const Matrix3dRowMajor stressOld = Eigen::Matrix3d( Voigt::voigtToStress( stressOldVoigt ) );
-      const Eigen::Matrix3d  stressOldSym( 0.5 * ( stressOld + stressOld.transpose() ) );
+      const Marmot::Math::mConstVector6d stressOldVoigt( stateLayout.getPtr( stateVars, stressName ) );
 
-      const Matrix3dRowMajor       G                    = A + g * layer.normal.transpose();
-      const Matrix3dRowMajor       strainIncrement      = 0.5 * ( G + G.transpose() );
-      const Marmot::Math::Vector6d strainIncrementVoigt = Voigt::strainToVoigt( strainIncrement );
+      const Tensor33d              G                    = A + Fastor::einsum< i, j, to_ij >( g, layer.normal );
+      const Marmot::Math::Vector6d strainIncrementVoigt = Voigt::strainToVoigt( mapEigenToFastor( symmetric( G ) ) );
 
       Marmot::Math::Matrix6d       tangentVoigt = Marmot::Math::Matrix6d::Zero();
-      MaterialHypoElastic::state3D baseState{ Voigt::stressToVoigt( stressOldSym ),
-                                              0.0,
-                                              0.0,
-                                              trial.trialStateVars.data() };
+      MaterialHypoElastic::state3D baseState{ stressOldVoigt, 0.0, 0.0, trial.trialStateVars.data() };
 
       material.computeStress( baseState, tangentVoigt, strainIncrementVoigt, timeInfo );
 
-      trial.stress = Eigen::Matrix3d( Voigt::voigtToStress( baseState.stress ) );
+      mapEigenToFastor( trial.stress ) = Voigt::voigtToStress( baseState.stress );
 
       // the stress depends on the symmetric part of the gradient only, so d(sigma_ij)/d(G_kl) is the stiffness tensor
-      const Tensor3333d stiffness = Voigt::voigtToStiffness( tangentVoigt );
-      trial.CFull                 = Marmot::Math::Tensors::mapEigenToFastor( stiffness );
+      trial.C = Voigt::voigtToStiffness( tangentVoigt );
 
       // An elastic step leaves the internal variables untouched. This is material-agnostic, but not a plasticity
       // test on its own: a viscoelastic material updates its Kelvin strains every increment.
@@ -249,22 +223,29 @@ namespace Marmot::Materials {
     };
 
     FaceTrials faces;
-    faces.plus  = evaluateFace( *topMaterial, "topMaterialStateVars", "stressPlus", layer.gBar + 0.5 * z, layer.APlus );
+    faces.plus  = evaluateFace( *topMaterial,
+                               "topMaterialStateVars",
+                               "stressPlus",
+                               Tensor3d( layer.gBar + 0.5 * z ),
+                               layer.APlus );
     faces.minus = evaluateFace( *bottomMaterial,
                                 "bottomMaterialStateVars",
                                 "stressMinus",
-                                layer.gBar - 0.5 * z,
+                                Tensor3d( layer.gBar - 0.5 * z ),
                                 layer.AMinus );
     return faces;
   }
 
   void TwoFaceInterfaceMaterialHypoElastic::commitFaces( double*           stateVars,
-                                                         const Vector3d&   z,
+                                                         const Tensor3d&   z,
                                                          const FaceTrials& faces ) const
   {
     using namespace Marmot::ContinuumMechanics;
+    using Marmot::Math::Tensors::mapEigenToFastor;
+    using Marmot::Math::Tensors::symmetric;
+    using Marmot::Math::Tensors::FastorTensors::TensorMap3d;
 
-    Eigen::Map< Vector3d >( stateLayout.getPtr( stateVars, "normalGradientJump" ) ) = z;
+    TensorMap3d( stateLayout.getPtr( stateVars, "normalGradientJump" ) ) = z;
 
     std::copy( faces.plus.trialStateVars.begin(),
                faces.plus.trialStateVars.end(),
@@ -274,38 +255,47 @@ namespace Marmot::Materials {
                stateLayout.getPtr( stateVars, "bottomMaterialStateVars" ) );
 
     // each face's own Cauchy stress, from which the next increment restarts
-    const Eigen::Matrix3d plusSym( 0.5 * ( faces.plus.stress + faces.plus.stress.transpose() ) );
-    const Eigen::Matrix3d minusSym( 0.5 * ( faces.minus.stress + faces.minus.stress.transpose() ) );
-    Eigen::Map< Marmot::Math::Vector6d >( stateLayout.getPtr( stateVars, "stressPlus" ) ) = Voigt::stressToVoigt(
-      plusSym );
-    Eigen::Map< Marmot::Math::Vector6d >( stateLayout.getPtr( stateVars, "stressMinus" ) ) = Voigt::stressToVoigt(
-      minusSym );
+    Marmot::Math::mVector6d( stateLayout.getPtr( stateVars, "stressPlus" ) ) = Voigt::stressToVoigt(
+      Marmot::Math::Matrix3d( mapEigenToFastor( symmetric( faces.plus.stress ) ) ) );
+    Marmot::Math::mVector6d( stateLayout.getPtr( stateVars, "stressMinus" ) ) = Voigt::stressToVoigt(
+      Marmot::Math::Matrix3d( mapEigenToFastor( symmetric( faces.minus.stress ) ) ) );
+  }
+
+  TwoFaceInterfaceMaterialHypoElastic::Tensor33d TwoFaceInterfaceMaterialHypoElastic::acousticTensor(
+    const Layer&       layer,
+    const Tensor3333d& C )
+  {
+    using namespace Marmot::Math::Tensors::FastorIndices;
+    return Fastor::einsum< ijkl, j, l, to_ik >( C, layer.normal, layer.normal );
   }
 
   TwoFaceInterfaceMaterialHypoElastic::CondensationBlocks TwoFaceInterfaceMaterialHypoElastic::condensationBlocks(
-    const Layer&            layer,
-    const Matrix9dRowMajor& CPlus,
-    const Matrix9dRowMajor& CMinus ) const
+    const Layer&       layer,
+    const Tensor3333d& CPlus,
+    const Tensor3333d& CMinus ) const
   {
-    const double            sideThickness = 0.5 * h;
-    const Matrix9x3RowMajor BzPlus        = 0.5 * layer.Bn;
-    const Matrix9x3RowMajor BzMinus       = -0.5 * layer.Bn;
+    using Marmot::Math::Tensors::mapEigenToFastor;
 
-    // the blocks are constructed from their expressions, not assigned: Eigen evaluates an assigned product through
-    // a temporary of another storage order, which rounds differently
-    return CondensationBlocks{ layer.Rt * ( CPlus * layer.BxPlus - CMinus * layer.BxMinus ),
-                               sideThickness * ( layer.BxPlus.transpose() * CPlus * layer.BxPlus +
-                                                 layer.BxMinus.transpose() * CMinus * layer.BxMinus ),
-                               sideThickness * ( layer.BxPlus.transpose() * CPlus * BzPlus +
-                                                 layer.BxMinus.transpose() * CMinus * BzMinus ) };
+    const double sideThickness = 0.5 * h;
+    const auto   Cp            = mapEigenToFastor( CPlus );
+    const auto   Cm            = mapEigenToFastor( CMinus );
+    const auto   Bn            = mapEigenToFastor( layer.Bn );
+
+    return CondensationBlocks{ mapEigenToFastor( layer.Rt ) * ( Cp * layer.BxPlus - Cm * layer.BxMinus ),
+                               sideThickness * ( layer.BxPlus.transpose() * Cp * layer.BxPlus +
+                                                 layer.BxMinus.transpose() * Cm * layer.BxMinus ),
+                               0.5 * sideThickness *
+                                 ( layer.BxPlus.transpose() * Cp * Bn - layer.BxMinus.transpose() * Cm * Bn ) };
   }
 
   TwoFaceInterfaceMaterialHypoElastic::Vector21d TwoFaceInterfaceMaterialHypoElastic::generalizedStress(
-    const Layer&    layer,
-    const Vector9d& stressPlus,
-    const Vector9d& stressMinus ) const
+    const Layer&     layer,
+    const Tensor33d& stressPlus,
+    const Tensor33d& stressMinus ) const
   {
-    return 0.5 * h * ( layer.BxPlus.transpose() * stressPlus + layer.BxMinus.transpose() * stressMinus );
+    const Eigen::Map< const Marmot::Math::Vector9d > sigmaPlus( stressPlus.data() );
+    const Eigen::Map< const Marmot::Math::Vector9d > sigmaMinus( stressMinus.data() );
+    return 0.5 * h * ( layer.BxPlus.transpose() * sigmaPlus + layer.BxMinus.transpose() * sigmaMinus );
   }
 
   void TwoFaceInterfaceMaterialHypoElastic::writeGeneralizedStress( const Vector21d& p,
@@ -321,19 +311,20 @@ namespace Marmot::Materials {
   void TwoFaceInterfaceMaterialHypoElastic::writeTangents( const Matrix21dRowMajor& K, Tangents& tangents )
   {
     using Marmot::Math::Tensors::mapEigenToFastor;
+    using Marmot::Math::Tensors::FastorTensors::TensorMap93d;
 
     mapEigenToFastor( tangents.Q_ww )  = K.block< 3, 3 >( 0, 0 );
     mapEigenToFastor( tangents.Q_wAp ) = K.block< 3, 9 >( 0, 3 );
     mapEigenToFastor( tangents.Q_wAm ) = K.block< 3, 9 >( 0, 12 );
 
     // the blocks of the stress of a face with respect to the jump are 9x3 matrices, stored as third order tensors
-    Eigen::Map< Matrix9x3RowMajor >( tangents.Q_Apw.data() ) = K.block< 9, 3 >( 3, 0 );
-    mapEigenToFastor( tangents.Q_ApAp )                      = K.block< 9, 9 >( 3, 3 );
-    mapEigenToFastor( tangents.Q_ApAm )                      = K.block< 9, 9 >( 3, 12 );
+    mapEigenToFastor( TensorMap93d( tangents.Q_Apw.data() ) ) = K.block< 9, 3 >( 3, 0 );
+    mapEigenToFastor( tangents.Q_ApAp )                       = K.block< 9, 9 >( 3, 3 );
+    mapEigenToFastor( tangents.Q_ApAm )                       = K.block< 9, 9 >( 3, 12 );
 
-    Eigen::Map< Matrix9x3RowMajor >( tangents.Q_Amw.data() ) = K.block< 9, 3 >( 12, 0 );
-    mapEigenToFastor( tangents.Q_AmAp )                      = K.block< 9, 9 >( 12, 3 );
-    mapEigenToFastor( tangents.Q_AmAm )                      = K.block< 9, 9 >( 12, 12 );
+    mapEigenToFastor( TensorMap93d( tangents.Q_Amw.data() ) ) = K.block< 9, 3 >( 12, 0 );
+    mapEigenToFastor( tangents.Q_AmAp )                       = K.block< 9, 9 >( 12, 3 );
+    mapEigenToFastor( tangents.Q_AmAm )                       = K.block< 9, 9 >( 12, 12 );
   }
 
 } // namespace Marmot::Materials

@@ -290,6 +290,7 @@ namespace Marmot::Math::Tensors {
     using mnBj   = Fastor::Index< m_, n_, B_, j_ >;
     using mnKL   = Fastor::Index< m_, n_, K_, L_ >;
     using mnij   = Fastor::Index< m_, n_, i_, j_ >;
+    using mnkl   = Fastor::Index< m_, n_, k_, l_ >;
     using mnkB   = Fastor::Index< m_, n_, k_, B_ >;
     using mnkL   = Fastor::Index< m_, n_, k_, L_ >;
     using nB     = Fastor::Index< n_, B_ >;

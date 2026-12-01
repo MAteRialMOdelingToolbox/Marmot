@@ -436,7 +436,7 @@ namespace Marmot::Discretizations::Elements {
       Material::Tangents tangents{};
 
       // the materials are fixed to three dimensions, a two-dimensional element embeds its kinematics
-      const Eigen::Matrix< double, 6, 1 >  dU3d             = expandSidesTo3D< nDim, 1 >( dU_GPs );
+      const Marmot::Math::Vector6d         dU3d             = expandSidesTo3D< nDim, 1 >( dU_GPs );
       const Eigen::Matrix< double, 18, 1 > dSurfaceStrain3d = expandSidesTo3D< nDim, 2 >( dSurface_strain_GPs );
 
       const Material::Deformation deformation{ Material::Tensor6d( dU3d.data() ),

@@ -33,9 +33,8 @@ All notable changes to Marmot are documented in this file. The format follows
   layer and share the base class `TwoFaceInterfaceMaterialHypoElastic`.
 - `InterfaceFiniteElementBase`, the common base of the interface elements; `IQUAD4` and `ILINE2` are built on it
   with unchanged results.
-- `Marmot::Math::backtrackingLineSearch`, the matrix forms `dyadicProductOperator` and `contractionOperator` of
-  row-wise vectorized tensors in `Marmot::Math::Tensors`, and the derivative `Spatial2D::Quad4::dBubbleDXi` of the
-  bubble function in `MarmotFiniteElementCore`.
+- `Marmot::Math::backtrackingLineSearch`, the derivative `Spatial2D::Quad4::dBubbleDXi` of the bubble function in
+  `MarmotFiniteElementCore`, and the einsum index `mnkl` in `Marmot::Math::Tensors::FastorIndices`.
 - `InterfaceMaterialHelperFunctions::baseMaterialProperties` and `createBaseMaterial`, shared by all interface
   materials to set up their bulk material.
 

@@ -356,27 +356,6 @@ namespace Marmot::Math::Tensors {
    */
   Eigen::Matrix3d dyadicProduct( const Eigen::Vector3d& vector1, const Eigen::Vector3d& vector2 );
 
-  /**
-   * @brief Matrix of the map \f$ g \mapsto \operatorname{vec}( g \otimes a ) \f$.
-   *
-   * @details Second-order tensors are vectorized row by row, \f$ \operatorname{vec}(T)_{3i+j} = T_{ij} \f$, which is
-   * the storage of a row-major 3x3 matrix.
-   *
-   * @param a Right factor of the dyadic product.
-   * @return 9x3 matrix \f$ M \f$ with \f$ \operatorname{vec}( g \otimes a ) = M g \f$.
-   */
-  Eigen::Matrix< double, 9, 3, Eigen::RowMajor > dyadicProductOperator( const Eigen::Vector3d& a );
-
-  /**
-   * @brief Matrix of the map \f$ \operatorname{vec}(T) \mapsto T a \f$.
-   *
-   * @details Second-order tensors are vectorized row by row, see dyadicProductOperator().
-   *
-   * @param a Vector the tensor is contracted with.
-   * @return 3x9 matrix \f$ M \f$ with \f$ T a = M \operatorname{vec}(T) \f$.
-   */
-  Eigen::Matrix< double, 3, 9, Eigen::RowMajor > contractionOperator( const Eigen::Vector3d& a );
-
   namespace IndexNotation {
     /**
      * @brief Convert a Voigt index to tensor indices.
