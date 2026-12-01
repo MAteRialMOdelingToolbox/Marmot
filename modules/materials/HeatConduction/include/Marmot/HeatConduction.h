@@ -65,8 +65,8 @@ namespace Marmot::Materials {
    * \f$[\rho, c_0, k, \beta_k, \beta_c, T_\mathrm{ref}]\f$ (isotropic, temperature dependent).
    * A zero heat capacity \f$\rho c_0 = 0\f$ gives steady state heat conduction.
    *
-   * @throws std::invalid_argument for another number of properties, a negative \f$\rho c_0\f$ or a conductivity
-   * which is not positive definite.
+   * @throws std::invalid_argument for another number of properties, a negative \f$\rho\f$ or \f$c_0\f$ or a
+   * conductivity which is not positive definite.
    */
   class HeatConduction : public TransportMaterial {
   public:
@@ -90,7 +90,8 @@ namespace Marmot::Materials {
      * @param[out] tangent The algorithmic tangent.
      * @param[in] fieldState Temperatures and temperature gradient.
      * @param[in] timeIncrement Time information (not used).
-     * @throws std::runtime_error if the conductivity factor \f$1 + \beta_k\theta\f$ is not positive.
+     * @throws std::runtime_error if the conductivity factor \f$1 + \beta_k\theta\f$ is not positive, or (with storage)
+     * the heat capacity factor \f$1 + \beta_c\theta\f$ is not positive at \f$T\f$ or \f$T_n\f$.
      */
     void computeTransport( Response&            response,
                            AlgorithmicTangent&  tangent,

@@ -116,7 +116,7 @@ namespace Marmot::Materials {
       FieldVector    contentIncrement; ///< \f$\Delta m_a = m_a(\boldsymbol{\phi}_{n+1}) - m_a(\boldsymbol{\phi}_n)\f$
       GradientVector flux;             ///< \f$\mathbf{q}_a\f$ at the end of the increment, three components per field
       FieldVector    source;           ///< \f$r_a\f$, volumetric production rate at the end of the increment
-      double*        stateVars;        ///< state variables: values at the beginning of the increment on entry
+      double*        stateVars = nullptr; ///< state variables: values at the beginning of the increment on entry
     };
 
     /// The algorithmic tangent of the response with respect to the fields and gradients at the end of the increment

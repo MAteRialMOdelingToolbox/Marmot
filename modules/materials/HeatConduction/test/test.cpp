@@ -152,6 +152,9 @@ namespace {
     throwExceptionOnFailure( throws( nanOffDiagonal, 11 ), "NaN conductivity component must be rejected" );
     throwExceptionOnFailure( throws( infCapacity, 3 ), "infinite capacity must be rejected" );
     throwExceptionOnFailure( throws( nanTemperatureLaw, 6 ), "NaN beta_k must be rejected" );
+    const double negativeDensityAndCapacity[] = { -2400., -900., 2.5 };
+    throwExceptionOnFailure( throws( negativeDensityAndCapacity, 3 ),
+                             "negative rho and c0 (positive product) must be rejected" );
 
     // a conductivity factor 1 + beta_k (T - T_ref) <= 0 is reported, not used
     const double                  p[]      = { 1., 1., 1., -0.01, 0., 0. };
@@ -170,6 +173,43 @@ namespace {
       threw = true;
     }
     throwExceptionOnFailure( threw, "non-positive conductivity must throw" );
+
+    // a heat capacity factor 1 + beta_c (T - T_ref) <= 0 is reported, at the end and at the beginning of the increment
+    const double capacityLaw[]        = { 1., 1., 1., 0., -0.002, 20. };
+    auto         capacityMaterial     = create( capacityLaw, 6 );
+    const auto   capacityFactorThrows = [&]( double T, double TOld ) {
+      fs.field    = TransportMaterial::FieldVector::Constant( 1, T );
+      fs.fieldOld = TransportMaterial::FieldVector::Constant( 1, TOld );
+      try {
+        evaluate( *capacityMaterial, fs, r, t );
+      }
+      catch ( const std::runtime_error& ) {
+        return true;
+      }
+      return false;
+    };
+    throwExceptionOnFailure( capacityFactorThrows( 600., 100. ), "capacity factor -0.16 at T must throw" );
+    throwExceptionOnFailure( capacityFactorThrows( 100., 600. ), "capacity factor -0.16 at T_old must throw" );
+    throwExceptionOnFailure( !capacityFactorThrows( 400., 100. ), "capacity factor 0.24 must not throw" );
+  }
+
+  void testEnthalpyIncrementWithoutCancellation()
+  {
+    // far from T_ref and a tiny change: H(T) - H(T_old) would lose ~ eps rho c0 theta, the direct form does not
+    const double                  p[]      = { 2000., 1000., 2.5, 0., 0.001, 0. };
+    auto                          material = create( p, 6 );
+    TransportMaterial::FieldState fs;
+    fs.fieldOld = TransportMaterial::FieldVector::Constant( 1, 1000.0 );
+    fs.field    = TransportMaterial::FieldVector::Constant( 1, 1000.0 + 1e-6 );
+    fs.gradient.setZero( 3 );
+    TransportMaterial::Response           r;
+    TransportMaterial::AlgorithmicTangent t;
+    evaluate( *material, fs, r, t );
+    // exact: rho c0 dT (1 + beta_c (theta + theta_old) / 2), with dT the difference of the two stored doubles
+    const double dT       = fs.field( 0 ) - fs.fieldOld( 0 );
+    const double expected = 2e6 * dT * ( 1.0 + 0.0005 * ( fs.field( 0 ) + fs.fieldOld( 0 ) ) );
+    throwExceptionOnFailure( checkIfEqual( r.contentIncrement( 0 ), expected, 1e-12 * std::abs( expected ) ),
+                             "enthalpy increment to round-off of the increment" );
   }
 
 } // namespace
@@ -179,5 +219,6 @@ int main()
   testShortFormIsotropicConstant();
   testTangentsByFiniteDifferences();
   testInvalidInput();
+  testEnthalpyIncrementWithoutCancellation();
   return 0;
 }

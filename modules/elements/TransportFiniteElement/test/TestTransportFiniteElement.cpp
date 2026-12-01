@@ -34,6 +34,7 @@
 #include <functional>
 #include <iostream>
 #include <memory>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -266,6 +267,40 @@ namespace {
         throwExceptionOnFailure( R.sum() > 0.0, type.name + ": " + label + " must remove heat" );
       }
     std::cout << type.name << ": film and radiation tangents on all faces match central differences" << std::endl;
+  }
+
+  /// HeatRadiation rejects c < 0 and T_inf < T_0, and reports a temperature below the absolute zero T_0
+  void testRadiationGuards( const ElementType& type )
+  {
+    auto     e = makeElement( type, nonlinearMaterial, 11 );
+    VectorXd P = VectorXd::Zero( e.nDof );
+    MatrixXd K = MatrixXd::Zero( e.nDof, e.nDof );
+    VectorXd Q = VectorXd::Constant( e.nDof, 400.0 );
+
+    // which exception the load throws: "" for none
+    const auto thrown = [&]( const double* load, const VectorXd& Q_ ) -> std::string {
+      try {
+        e.element->computeDistributedLoad( Element::HeatRadiation, P.data(), K.data(), 1, load, Q_.data(), 0.0, 1.0 );
+      }
+      catch ( const std::invalid_argument& ) {
+        return "invalid_argument";
+      }
+      catch ( const std::runtime_error& ) {
+        return "runtime_error";
+      }
+      return "";
+    };
+    const double   negativeC[]       = { -1e-8, 300.0, -273.15 };
+    const double   ambientBelowT0[]  = { 1e-8, -300.0, -273.15 };
+    const double   valid[]           = { 1e-8, 300.0, -273.15 };
+    const VectorXd belowAbsoluteZero = VectorXd::Constant( e.nDof, -300.0 );
+    throwExceptionOnFailure( thrown( negativeC, Q ) == "invalid_argument",
+                             type.name + ": radiation with c < 0 must be rejected" );
+    throwExceptionOnFailure( thrown( ambientBelowT0, Q ) == "invalid_argument",
+                             type.name + ": radiation with T_inf < T_0 must be rejected" );
+    throwExceptionOnFailure( thrown( valid, belowAbsoluteZero ) == "runtime_error",
+                             type.name + ": radiation at T < T_0 must throw" );
+    throwExceptionOnFailure( thrown( valid, Q ).empty(), type.name + ": valid radiation must not throw" );
   }
 
   /// the measure of the element (area times thickness, ring volume, or volume) by the body source
@@ -583,6 +618,7 @@ int main()
 
     testTangent( type );
     testLoadTangents( type );
+    testRadiationGuards( type );
     testResultants( type );
     testLinearFieldConsistency( type );
     testStorage( type );
