@@ -681,6 +681,26 @@ namespace {
                              "Returning to an earlier time, as after a cutback of the step, takes a new decision." );
   }
 
+  /// A state name with the suffix Top or Bottom is the state variable of the base material of that face.
+  void testStateViewsOfTheFaces()
+  {
+    const double          properties[8] = { 210000., 0.3, 0.2, 120., 2100., 20., 20., 2400. };
+    EqMaterial            material( "VONMISES", properties, 8, 1 );
+    std::vector< double > stateVars( material.getNumberOfRequiredStateVars(), 0.0 );
+    material.initializeYourself( stateVars.data(), static_cast< int >( stateVars.size() ) );
+
+    const auto top    = material.getStateView( "kappaTop", stateVars.data() );
+    const auto bottom = material.getStateView( "kappaBottom", stateVars.data() );
+    const auto jump   = material.getStateView( "normalGradientJump", stateVars.data() );
+    throwExceptionOnFailure( top.stateSize == 1 && bottom.stateSize == 1 && jump.stateSize == 3,
+                             "The state views have the sizes of the state variables." );
+    throwExceptionOnFailure( top.stateLocation ==
+                                 material.stateLayout.getPtr( stateVars.data(), "topMaterialStateVars" ) &&
+                               bottom.stateLocation ==
+                                 material.stateLayout.getPtr( stateVars.data(), "bottomMaterialStateVars" ),
+                             "kappaTop and kappaBottom are the hardening variables of the top and the bottom face." );
+  }
+
 } // namespace
 
 int main()
@@ -695,7 +715,8 @@ int main()
                                                    testGaugeIsActiveForPlasticSlidingOnly,
                                                    testGaugeDecisionIsFrozenWithinAnIncrement,
                                                    testCharacteristicLengthReachesBothFaces,
-                                                   testIncrementMemoryDecision };
+                                                   testIncrementMemoryDecision,
+                                                   testStateViewsOfTheFaces };
   executeTestsAndCollectExceptions( tests );
   return 0;
 }

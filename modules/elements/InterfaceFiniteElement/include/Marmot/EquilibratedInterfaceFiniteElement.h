@@ -63,18 +63,13 @@ namespace Marmot::Discretizations::Elements {
   struct TwoFaceGeometryData {
     /// connector between the two faces at the quadrature point, from the bottom to the top face
     Eigen::Matrix< double, nDim, 1 > separationVector = Eigen::Matrix< double, nDim, 1 >::Zero();
-    /// component of the connector along the normal
-    double normalSeparation = 0.0;
-    /// component of the connector in the tangent plane
-    Eigen::Matrix< double, nDim, 1 > tangentialSeparation = Eigen::Matrix< double, nDim, 1 >::Zero();
   };
 
   /**
    * @brief Complete the geometry of a quadrature point of a two-face formulation with the connector of the faces.
    *
    * The connector is the difference of the positions of the top and of the bottom face at the quadrature point. The
-   * normal is oriented along the connector, from the bottom to the top face, and the normal and the tangential
-   * separation follow from it. Coincident faces have no connector.
+   * normal is oriented along the connector, from the bottom to the top face. Coincident faces have no connector.
    *
    * @tparam Element type of the element
    * @tparam QuadraturePoint type of the quadrature point, whose formulation data derives from TwoFaceGeometryData
@@ -103,10 +98,8 @@ namespace Marmot::Discretizations::Elements {
     qp.normalProjection  = qp.normal * qp.normal.transpose();
     qp.tangentProjection = TensorDim::Identity() - qp.normalProjection;
 
-    data.normalSeparation     = data.separationVector.dot( qp.normal );
-    data.tangentialSeparation = qp.tangentProjection * data.separationVector;
-
-    if ( data.separationVector.norm() > geometryTolerance && data.normalSeparation <= geometryTolerance ) {
+    if ( data.separationVector.norm() > geometryTolerance &&
+         data.separationVector.dot( qp.normal ) <= geometryTolerance ) {
       throw std::invalid_argument( std::string( elementName ) +
                                    ": paired faces have no positive separation in the interface-normal direction." );
     }

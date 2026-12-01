@@ -173,12 +173,6 @@ void testVectorizedTensorOperators()
                                                    Eigen::Vector3d( T * a ),
                                                    1e-14 ),
                            Marmot::Utilities::MakeString() << __PRETTY_FUNCTION__ << " Error in T a." );
-
-  Eigen::Matrix< double, 3, 3, Eigen::RowMajor > devT = T - T.trace() / 3.0 * Eigen::Matrix3d::Identity();
-  throwExceptionOnFailure( checkIfEqual< double >( Eigen::Matrix< double, 9, 1 >( deviatoricProjector() * vecT ),
-                                                   Eigen::Map< const Eigen::Matrix< double, 9, 1 > >( devT.data() ),
-                                                   1e-14 ),
-                           Marmot::Utilities::MakeString() << __PRETTY_FUNCTION__ << " Error in dev(T)." );
 }
 
 int main()

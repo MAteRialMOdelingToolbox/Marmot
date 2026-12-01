@@ -72,6 +72,7 @@
 
 #include "Marmot/EquilibratedInterfaceFiniteElement.h"
 #include "Marmot/InterfaceFiniteElementBase.h"
+#include "Marmot/MarmotExceptions.h"
 #include "Marmot/MarmotFiniteElement.h"
 #include "Marmot/MarmotMath.h"
 #include "Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h"
@@ -79,7 +80,6 @@
 
 #include <Eigen/Dense>
 #include <algorithm>
-#include <exception>
 #include <optional>
 #include <string>
 #include <vector>
@@ -445,8 +445,9 @@ namespace Marmot::Discretizations::Elements {
       // therefore the return map, so that R_beta is nonlinear in it. The backtracking line search is required for
       // robustness: a full step can increase the residual at the onset of yield, drive the strain to a state in which
       // the local solve of the material cannot converge, and the failure propagates as a cutback of the increment. A
-      // trial that throws is treated like a trial that does not improve. The material state left after a pass belongs
-      // to the amplitude of that pass; it is saved whenever a pass is accepted, so that a rejected trial is undone.
+      // trial whose stress update fails is treated like a trial that does not improve. The material state left after a
+      // pass belongs to the amplitude of that pass; it is saved whenever a pass is accepted, so that a rejected trial
+      // is undone.
       V3                                   beta                  = qps[0].managedStateVars->bubbleAlpha;
       Pass                                 pass                  = assemble( beta );
       std::vector< std::vector< double > > acceptedMaterialState = copyMaterialStates();
@@ -466,7 +467,7 @@ namespace Marmot::Discretizations::Elements {
             try {
               return assemble( beta + stepLength * dBeta );
             }
-            catch ( const std::exception& ) {
+            catch ( const Marmot::Utilities::StressUpdateFailed& ) {
               return std::nullopt;
             }
           },

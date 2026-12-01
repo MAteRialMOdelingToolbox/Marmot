@@ -72,11 +72,6 @@ namespace Marmot::Discretizations::Elements {
         }
       }
 
-      double bubble( const Vector2d& xi )
-      {
-        return ( 1.0 - xi( 0 ) * xi( 0 ) ) * ( 1.0 - xi( 1 ) * xi( 1 ) );
-      }
-
       Vector2d dBubbleDXi( const Vector2d& xi )
       {
         Vector2d result;

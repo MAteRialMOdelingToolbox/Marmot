@@ -91,9 +91,6 @@ namespace Marmot::Materials {
                                                     int                nMaterialProperties_,
                                                     int                materialNumber_ );
 
-    /// @return the bulk modulus K of the layer
-    double getBulkModulus() const { return bulkModulus; }
-
     /**
      * @brief Result of a stress update: the generalized stress, computed from @f$\tilde\sigma@f$, and the volumetric
      * residual.

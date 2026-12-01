@@ -96,7 +96,7 @@ namespace Marmot::Materials {
                                                                 const Deformation&   deformation,
                                                                 const TimeIncrement& timeIncrement )
   {
-    const Layer     layer  = evaluateLayer( deformation );
+    const Layer     layer( deformation, h );
     const Vector3d& normal = layer.normal;
 
     struct LocalEvaluation {

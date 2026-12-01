@@ -45,6 +45,7 @@
 #include "Marmot/MarmotFastorTensorBasics.h"
 #include "Marmot/MarmotFiniteElement.h"
 #include "Marmot/MarmotGeometryInterfaceElement.h"
+#include "Marmot/MarmotJournal.h"
 #include "Marmot/MarmotStateVarVectorManager.h"
 
 #include <Eigen/Dense>
@@ -154,7 +155,7 @@ namespace Marmot::Discretizations::Elements {
    *   total nodal displacements of the element and the increments of the interface displacement and of the surface
    *   gradient, updates the state variables of the
    *   quadrature point, and adds the contributions to the residual and the tangent of the element, see
-   *   DisplacementJumpFormulation and EquilibratedTwoSidedFormulation.
+   *   DisplacementJumpFormulation and EquilibratedTwoFaceFormulation.
    */
   template < int nDim, int nNodes, class Formulation >
   class InterfaceFiniteElementBase
@@ -511,7 +512,9 @@ namespace Marmot::Discretizations::Elements {
       }
 
       if ( stateName == "sdv" ) {
-        std::cout << __PRETTY_FUNCTION__ << " on 'sdv' is discouraged and deprecated, please use precise state name";
+        Marmot::Utilities::Journal::warningToMSG(
+          std::string( __PRETTY_FUNCTION__ ) +
+          " on 'sdv' is discouraged and deprecated, please use precise state name" );
         return { qp.managedStateVars->materialStateVars.data(),
                  static_cast< int >( qp.managedStateVars->materialStateVars.size() ) };
       }

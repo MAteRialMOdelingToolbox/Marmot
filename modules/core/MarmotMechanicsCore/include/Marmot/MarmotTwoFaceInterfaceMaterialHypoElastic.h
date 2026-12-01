@@ -28,8 +28,10 @@
 #pragma once
 
 #include "Marmot/MarmotFastorTensorBasics.h"
+#include "Marmot/MarmotInterfaceMaterialHypoElastic.h"
 #include "Marmot/MarmotMaterialHypoElastic.h"
 #include "Marmot/MarmotStateHelpers.h"
+#include "Marmot/MarmotTypedefs.h"
 
 #include <Eigen/Core>
 
@@ -113,11 +115,8 @@ namespace Marmot::Materials {
       Tensor3d separationVector;
     };
 
-    /// Time at the beginning of the increment and time increment.
-    struct TimeIncrement {
-      double timeOld; ///< time at the beginning of the increment
-      double dT;      ///< time increment
-    };
+    /// Time at the beginning of the increment and time increment, as for the single-face interface material.
+    using TimeIncrement = InterfaceMaterialHypoElastic::TimeIncrement;
 
     /// Default destructor
     virtual ~TwoFaceInterfaceMaterialHypoElastic() = default;
@@ -170,8 +169,9 @@ namespace Marmot::Materials {
     virtual double getDensity();
 
   protected:
-    using Vector3d           = Eigen::Matrix< double, 3, 1 >;                    ///< vector in 3D
-    using Vector9d           = Eigen::Matrix< double, 9, 1 >;                    ///< second order tensor, row by row
+    // Second-order tensors are stored row by row, as Fastor stores them, so that they are mapped without copies.
+    using Vector3d           = Marmot::Math::Vector3d;                           ///< vector in 3D
+    using Vector9d           = Marmot::Math::Vector9d;                           ///< second order tensor, row by row
     using Vector21d          = Eigen::Matrix< double, 21, 1 >;                   ///< generalized strain or stress
     using Matrix3dRowMajor   = Eigen::Matrix< double, 3, 3, Eigen::RowMajor >;   ///< second order tensor
     using Matrix9dRowMajor   = Eigen::Matrix< double, 9, 9, Eigen::RowMajor >;   ///< map of tensors
@@ -210,30 +210,32 @@ namespace Marmot::Materials {
 
     /**
      * @brief Kinematics of the layer in an increment, independent of z and of the state of the faces.
+     *
+     * The surface gradients map the deformation, which has to outlive the layer.
      */
     struct Layer {
-      Vector3d           normal;               ///< unit normal of the interface
-      double             normalSeparation;     ///< normal separation of the two faces
-      Vector3d           tangentialSeparation; ///< tangential part of the connector between the faces
-      Matrix3dRowMajor   APlus;                ///< increment of the surface gradient of the top face
-      Matrix3dRowMajor   AMinus;               ///< increment of the surface gradient of the bottom face
-      Vector3d           gBar;                 ///< average increment of the normal gradient
-      Matrix3x9RowMajor  Rt;                   ///< map of vec(sigma) to the traction sigma n
-      Matrix9x3RowMajor  Bn;                   ///< map of g to vec(g (x) n)
-      Matrix9x21RowMajor BxPlus;               ///< map of x = (w, A+, A-) to vec(G+) at z = 0
-      Matrix9x21RowMajor BxMinus;              ///< map of x = (w, A+, A-) to vec(G-) at z = 0
-    };
+      Vector3d                             normal;               ///< unit normal of the interface
+      double                               normalSeparation;     ///< normal separation of the two faces
+      Vector3d                             tangentialSeparation; ///< tangential part of the connector
+      Eigen::Map< const Matrix3dRowMajor > APlus;                ///< increment of the surface gradient of the top face
+      Eigen::Map< const Matrix3dRowMajor > AMinus;  ///< increment of the surface gradient of the bottom face
+      Vector3d                             gBar;    ///< average increment of the normal gradient
+      Matrix3x9RowMajor                    Rt;      ///< map of vec(sigma) to the traction sigma n
+      Matrix9x3RowMajor                    Bn;      ///< map of g to vec(g (x) n)
+      Matrix9x21RowMajor                   BxPlus;  ///< map of x = (w, A+, A-) to vec(G+) at z = 0
+      Matrix9x21RowMajor                   BxMinus; ///< map of x = (w, A+, A-) to vec(G-) at z = 0
 
-    /**
-     * @brief Evaluate the kinematics of the layer in an increment.
-     *
-     * @param[in] deformation increment of the interface kinematics
-     * @return the kinematics of the layer
-     *
-     * @throws std::invalid_argument if the interface normal is zero, or if the connector between the faces has no
-     * positive normal component
-     */
-    Layer evaluateLayer( const Deformation& deformation ) const;
+      /**
+       * @brief Evaluate the kinematics of the layer in an increment.
+       *
+       * @param[in] deformation increment of the interface kinematics
+       * @param[in] thickness thickness h of the layer, the normal separation of coincident faces
+       *
+       * @throws std::invalid_argument if the interface normal is zero, or if the connector between the faces has
+       * no positive normal component
+       */
+      Layer( const Deformation& deformation, double thickness );
+    };
 
     /**
      * @brief Trial response of one face, evaluated from a scratch copy of its state at the beginning of the

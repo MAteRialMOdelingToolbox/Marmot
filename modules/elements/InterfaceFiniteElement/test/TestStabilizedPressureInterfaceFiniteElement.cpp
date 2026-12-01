@@ -207,7 +207,7 @@ namespace {
     }
   }
 
-  /// A uniform strain with the pressure of the constitutive law is stressed like the plain element, and the
+  /// A uniform strain with the pressure of the constitutive law is stressed like the equilibrated element, and the
   /// volumetric residual and the residual of the bubble vanish.
   void testAgreesWithThePlainElementForAUniformStrain()
   {

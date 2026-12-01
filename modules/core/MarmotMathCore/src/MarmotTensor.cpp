@@ -35,15 +35,4 @@ namespace Marmot::Math::Tensors {
     return M;
   }
 
-  Eigen::Matrix< double, 9, 9, Eigen::RowMajor > deviatoricProjector()
-  {
-    Eigen::Matrix< double, 9, 9, Eigen::RowMajor > P = Eigen::Matrix< double, 9, 9, Eigen::RowMajor >::Identity();
-
-    for ( int i = 0; i < 3; i++ )
-      for ( int k = 0; k < 3; k++ )
-        P( 3 * i + i, 3 * k + k ) -= 1.0 / 3.0;
-
-    return P;
-  }
-
 } // namespace Marmot::Math::Tensors

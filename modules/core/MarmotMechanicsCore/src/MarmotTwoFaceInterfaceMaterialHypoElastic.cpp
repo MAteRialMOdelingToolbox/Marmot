@@ -27,7 +27,7 @@
 
 #include "Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h"
 
-#include "Marmot/MarmotMaterialHypoElasticFactory.h"
+#include "Marmot/MarmotInterfaceMaterialHelperFunctions.h"
 #include "Marmot/MarmotTensor.h"
 #include "Marmot/MarmotTypedefs.h"
 #include "Marmot/MarmotUtils.h"
@@ -83,28 +83,16 @@ namespace Marmot::Materials {
     : materialNumber( materialNumber_ ),
       materialProperties( matProperties_ ),
       nMaterialProperties( nMaterialProperties_ ),
-      h( Marmot::Utilities::checkedMaterialProperty( matProperties_, nMaterialProperties_, 2 ) )
+      h( Marmot::Utilities::checkedMaterialProperty( matProperties_, nMaterialProperties_, 2 ) ),
+      baseMaterialProperties(
+        InterfaceMaterialHelperFunctions::baseMaterialProperties( matProperties_, nMaterialProperties_ ) ),
+      topMaterial(
+        InterfaceMaterialHelperFunctions::createBaseMaterial( materialName, baseMaterialProperties, materialNumber_ ) ),
+      bottomMaterial(
+        InterfaceMaterialHelperFunctions::createBaseMaterial( materialName, baseMaterialProperties, materialNumber_ ) )
   {
     if ( h <= 0.0 ) {
       throw std::invalid_argument( "TwoFaceInterfaceMaterialHypoElastic requires h > 0." );
-    }
-
-    baseMaterialProperties.reserve( nMaterialProperties - 1 );
-    baseMaterialProperties.push_back( materialProperties[0] );
-    baseMaterialProperties.push_back( materialProperties[1] );
-    baseMaterialProperties.insert( baseMaterialProperties.end(),
-                                   materialProperties + 3,
-                                   materialProperties + nMaterialProperties );
-
-    for ( auto* face : { &topMaterial, &bottomMaterial } ) {
-      face->reset( Marmot::Registry::MaterialHypoElasticFactory::createMaterial( materialName,
-                                                                                 baseMaterialProperties.data(),
-                                                                                 static_cast< int >(
-                                                                                   baseMaterialProperties.size() ),
-                                                                                 materialNumber ) );
-      if ( !*face ) {
-        throw std::invalid_argument( "Unknown base material for TwoFaceInterfaceMaterialHypoElastic: " + materialName );
-      }
     }
 
     stateLayout.add( "topMaterialStateVars", topMaterial->getNumberOfRequiredStateVars() );
@@ -151,67 +139,59 @@ namespace Marmot::Materials {
     return topMaterial->getDensity( nullptr );
   }
 
-  TwoFaceInterfaceMaterialHypoElastic::Layer TwoFaceInterfaceMaterialHypoElastic::evaluateLayer(
-    const Deformation& deformation ) const
+  TwoFaceInterfaceMaterialHypoElastic::Layer::Layer( const Deformation& deformation, double thickness )
+    : normal( Eigen::Map< const Vector3d >( deformation.normal.data() ) ),
+      normalSeparation( thickness ),
+      tangentialSeparation( Vector3d::Zero() ),
+      APlus( deformation.dSurfaceStrain.data() ),
+      AMinus( deformation.dSurfaceStrain.data() + 9 )
   {
     using Marmot::Math::Tensors::contractionOperator;
     using Marmot::Math::Tensors::dyadicProductOperator;
 
-    Layer layer;
-
-    layer.normal            = Eigen::Map< const Vector3d >( deformation.normal.data() );
-    const double normalNorm = layer.normal.norm();
+    const double normalNorm = normal.norm();
     if ( normalNorm <= geometryTolerance ) {
       throw std::invalid_argument( "TwoFaceInterfaceMaterialHypoElastic: interface normal is zero." );
     }
-    layer.normal /= normalNorm;
+    normal /= normalNorm;
 
     // the connector between the faces; coincident faces are separated by the thickness along the normal
     const Eigen::Map< const Vector3d > separation( deformation.separationVector.data() );
-    if ( separation.norm() <= geometryTolerance ) {
-      layer.normalSeparation     = h;
-      layer.tangentialSeparation = Vector3d::Zero();
-    }
-    else {
-      layer.normalSeparation = separation.dot( layer.normal );
-      if ( layer.normalSeparation <= geometryTolerance ) {
+    if ( separation.norm() > geometryTolerance ) {
+      normalSeparation = separation.dot( normal );
+      if ( normalSeparation <= geometryTolerance ) {
         throw std::invalid_argument( "TwoFaceInterfaceMaterialHypoElastic: the top-bottom connector must have a "
                                      "positive normal component." );
       }
-      layer.tangentialSeparation = separation - layer.normalSeparation * layer.normal;
+      tangentialSeparation = separation - normalSeparation * normal;
     }
-    const double ell = layer.normalSeparation;
+    const double ell = normalSeparation;
 
     const Eigen::Map< const Vector3d > dUPlus( deformation.dU.data() );
     const Eigen::Map< const Vector3d > dUMinus( deformation.dU.data() + 3 );
-    const Vector3d                     w = dUPlus - dUMinus;
+    const Vector3d                     w    = dUPlus - dUMinus;
+    const Matrix3dRowMajor             ABar = 0.5 * ( APlus + AMinus );
 
-    layer.APlus                 = Eigen::Map< const Matrix3dRowMajor >( deformation.dSurfaceStrain.data() );
-    layer.AMinus                = Eigen::Map< const Matrix3dRowMajor >( deformation.dSurfaceStrain.data() + 9 );
-    const Matrix3dRowMajor ABar = 0.5 * ( layer.APlus + layer.AMinus );
+    gBar = ( w - ABar * tangentialSeparation ) / ell;
 
-    layer.gBar = ( w - ABar * layer.tangentialSeparation ) / ell;
-
-    layer.Rt = contractionOperator( layer.normal );
-    layer.Bn = dyadicProductOperator( layer.normal );
+    Rt = contractionOperator( normal );
+    Bn = dyadicProductOperator( normal );
 
     // G+ = A+ + (gBar + z/2) (x) n and G- = A- + (gBar - z/2) (x) n, as maps of x = (w, A+, A-) at z = 0
-    const Matrix9x3RowMajor Bw                = dyadicProductOperator( Vector3d( layer.normal / ell ) );
-    const Matrix9dRowMajor  Asrf              = surfaceToGradient( layer.normal, layer.tangentialSeparation, ell );
+    const Matrix9x3RowMajor Bw                = dyadicProductOperator( Vector3d( normal / ell ) );
+    const Matrix9dRowMajor  Asrf              = surfaceToGradient( normal, tangentialSeparation, ell );
     const Matrix9dRowMajor  I9                = Matrix9dRowMajor::Identity();
     const Matrix9dRowMajor  half_I_plus_Asrf  = 0.5 * ( I9 + Asrf );
     const Matrix9dRowMajor  half_Asrf_minus_I = 0.5 * ( Asrf - I9 );
 
-    layer.BxPlus                         = Matrix9x21RowMajor::Zero();
-    layer.BxMinus                        = Matrix9x21RowMajor::Zero();
-    layer.BxPlus.block< 9, 3 >( 0, 0 )   = Bw;
-    layer.BxPlus.block< 9, 9 >( 0, 3 )   = half_I_plus_Asrf;
-    layer.BxPlus.block< 9, 9 >( 0, 12 )  = half_Asrf_minus_I;
-    layer.BxMinus.block< 9, 3 >( 0, 0 )  = Bw;
-    layer.BxMinus.block< 9, 9 >( 0, 3 )  = half_Asrf_minus_I;
-    layer.BxMinus.block< 9, 9 >( 0, 12 ) = half_I_plus_Asrf;
-
-    return layer;
+    BxPlus                         = Matrix9x21RowMajor::Zero();
+    BxMinus                        = Matrix9x21RowMajor::Zero();
+    BxPlus.block< 9, 3 >( 0, 0 )   = Bw;
+    BxPlus.block< 9, 9 >( 0, 3 )   = half_I_plus_Asrf;
+    BxPlus.block< 9, 9 >( 0, 12 )  = half_Asrf_minus_I;
+    BxMinus.block< 9, 3 >( 0, 0 )  = Bw;
+    BxMinus.block< 9, 9 >( 0, 3 )  = half_Asrf_minus_I;
+    BxMinus.block< 9, 9 >( 0, 12 ) = half_I_plus_Asrf;
   }
 
   TwoFaceInterfaceMaterialHypoElastic::FaceTrials TwoFaceInterfaceMaterialHypoElastic::evaluateFaces(

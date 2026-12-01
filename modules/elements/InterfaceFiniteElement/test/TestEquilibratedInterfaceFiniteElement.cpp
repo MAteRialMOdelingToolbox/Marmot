@@ -316,10 +316,6 @@ namespace {
         throwExceptionOnFailure( data.separationVector.norm() > 0.0, "The faces are apart at every quadrature point." );
         throwExceptionOnFailure( data.separationVector.dot( qp.normal ) > 0.0,
                                  "The normal must point from the bottom to the top face, also for inverted nodes." );
-        throwExceptionOnFailure( std::abs( data.normalSeparation - data.separationVector.dot( qp.normal ) ) < 1e-14,
-                                 "The normal separation is the component of the connector along the normal." );
-        throwExceptionOnFailure( std::abs( data.tangentialSeparation.dot( qp.normal ) ) < 1e-12,
-                                 "The tangential separation has no component along the normal." );
       }
     }
   }

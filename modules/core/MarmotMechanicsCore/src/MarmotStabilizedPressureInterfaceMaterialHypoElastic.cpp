@@ -78,11 +78,14 @@ namespace Marmot::Materials {
                                                                       const Deformation&   deformation,
                                                                       const TimeIncrement& timeIncrement )
   {
-    const Layer              layer = evaluateLayer( deformation );
-    const Matrix3x9RowMajor& Rt    = layer.Rt;
-    const Matrix9x3RowMajor& Bn    = layer.Bn;
-    const Matrix9dRowMajor   Pdev  = Marmot::Math::Tensors::deviatoricProjector();
-    const Vector9d           eI    = Eigen::Map< const Vector9d >( Matrix3dRowMajor::Identity().eval().data() );
+    const Layer              layer( deformation, h );
+    const Matrix3x9RowMajor& Rt = layer.Rt;
+    const Matrix9x3RowMajor& Bn = layer.Bn;
+    // the deviatoric projector and the identity, both acting on tensors stored row by row; the projector is symmetric
+    // in both index pairs, so the column-major storage of dDeviatoricStress_dStress is its row-wise matrix
+    static const Matrix9dRowMajor Pdev = Eigen::Map< const Marmot::Math::Matrix9d >(
+      Marmot::Math::Tensors::dDeviatoricStress_dStress.data() );
+    static const Vector9d eI = Eigen::Map< const Vector9d >( Matrix3dRowMajor::Identity().eval().data() );
 
     double*      pressureStore = stateLayout.getPtr( state.stateVars, "pressure" );
     const double pressureTotal = pressureStore[0] + deformation.dPressure;

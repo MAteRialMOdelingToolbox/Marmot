@@ -377,14 +377,6 @@ namespace Marmot::Math::Tensors {
    */
   Eigen::Matrix< double, 3, 9, Eigen::RowMajor > contractionOperator( const Eigen::Vector3d& a );
 
-  /**
-   * @brief Matrix of the deviatoric projection \f$ T \mapsto T - \tfrac{1}{3} \operatorname{tr}(T) I \f$ of a
-   * second-order tensor, which need not be symmetric, vectorized row by row.
-   *
-   * @return 9x9 projection matrix.
-   */
-  Eigen::Matrix< double, 9, 9, Eigen::RowMajor > deviatoricProjector();
-
   namespace IndexNotation {
     /**
      * @brief Convert a Voigt index to tensor indices.

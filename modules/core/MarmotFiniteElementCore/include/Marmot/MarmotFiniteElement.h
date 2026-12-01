@@ -246,13 +246,12 @@ namespace Marmot::Discretizations::Elements {
       Eigen::Vector2i getBoundaryElementIndices( int faceID );
 
       /**
-       * @brief Evaluate the bubble function \f$ b = (1 - \xi^2)(1 - \eta^2) \f$ at natural coordinates @p xi.
+       * @brief Evaluate the natural derivatives of the bubble function \f$ b = (1 - \xi^2)(1 - \eta^2) \f$ at
+       * @p xi.
        *
-       * The bubble vanishes on the boundary of the element and is one at its center. It enriches an interpolation
-       * with an element-internal mode, as in the MINI element.
+       * The bubble vanishes on the boundary of the element and enriches an interpolation with an element-internal
+       * mode, as in the MINI element.
        */
-      double bubble( const Eigen::Vector2d& xi );
-      /// @brief Evaluate the natural derivatives of the bubble function at @p xi, see bubble().
       Eigen::Vector2d dBubbleDXi( const Eigen::Vector2d& xi );
     } // namespace Quad4
 
