@@ -25,6 +25,17 @@ All notable changes to Marmot are documented in this file. The format follows
 - `materials/MicroplaneM7` (`MICROPLANEM7`), the microplane model M7 for concrete (Caner and Bažant, 2013), and
   `materials/GM7` (`GM7`), its gradient-enhanced nonlocal extension. The former standalone module repositories are
   superseded.
+- `elements/InterfaceFiniteElement`: the equilibrated two-face interface elements `YIQUAD4` and `YILINE2`, whose two
+  faces carry their own state and are coupled by the traction equilibrium of the layer, and `YIQUAD4_STABP_MINI`,
+  the same element with an independent nodal pressure stabilized by a condensed bubble, for incompressible (perfectly
+  plastic von Mises) layers. Their materials `EquilibratedInterfaceMaterialHypoElastic` and
+  `StabilizedPressureInterfaceMaterialHypoElastic` turn any registered hypoelastic material into the law of the
+  layer and share the base class `TwoFaceInterfaceMaterialHypoElastic`.
+- `InterfaceFiniteElementBase`, the common base of the interface elements; `IQUAD4` and `ILINE2` are built on it
+  with unchanged results.
+- `Marmot::Math::backtrackingLineSearch`, the matrix forms `dyadicProductOperator`, `contractionOperator` and
+  `deviatoricProjector` of row-wise vectorized tensors in `Marmot::Math::Tensors`, and the bubble function
+  `Spatial2D::Quad4::bubble` / `dBubbleDXi` in `MarmotFiniteElementCore`.
 
 ### Changed
 - **Breaking:** complete namespace rework. All code now lives in the global `Marmot` namespace with a closed set

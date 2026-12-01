@@ -1,6 +1,8 @@
+#include "Marmot/EquilibratedInterfaceFiniteElement.h"
 #include "Marmot/InterfaceFiniteElement.h"
 #include "Marmot/MarmotElementFactory.h"
 #include "Marmot/MarmotFiniteElement.h"
+#include "Marmot/StabilizedPressureInterfaceFiniteElement.h"
 
 namespace {
   using namespace Marmot::Discretizations::Elements;
@@ -36,5 +38,24 @@ namespace {
                      makeFactoryFunction< InterfaceFiniteElement< 3, 8 >,
                                           FullIntegration,
                                           InterfaceFiniteElement< 3, 8 >::SectionType::Interface >() );
+
+  const static bool YILINE2_isRegistered = Marmot::Registry::ElementFactory::
+    registerElement( "YILINE2",
+                     makeFactoryFunction< EquilibratedInterfaceFiniteElement< 2, 4 >,
+                                          FullIntegration,
+                                          EquilibratedInterfaceFiniteElement< 2, 4 >::SectionType::Interface >() );
+
+  const static bool YIQUAD4_isRegistered = Marmot::Registry::ElementFactory::
+    registerElement( "YIQUAD4",
+                     makeFactoryFunction< EquilibratedInterfaceFiniteElement< 3, 8 >,
+                                          FullIntegration,
+                                          EquilibratedInterfaceFiniteElement< 3, 8 >::SectionType::Interface >() );
+
+  const static bool YIQUAD4_STABP_MINI_isRegistered = Marmot::Registry::ElementFactory::
+    registerElement( "YIQUAD4_STABP_MINI",
+                     makeFactoryFunction<
+                       StabilizedPressureInterfaceFiniteElement< 3, 8 >,
+                       FullIntegration,
+                       StabilizedPressureInterfaceFiniteElement< 3, 8 >::SectionType::Interface >() );
 
 } // namespace
