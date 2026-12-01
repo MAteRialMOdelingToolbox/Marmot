@@ -29,7 +29,9 @@
 #include "Marmot/MarmotTypedefs.h"
 #include <algorithm>
 #include <complex>
+#include <optional>
 #include <type_traits>
+#include <utility>
 
 namespace Marmot::Math {
 
@@ -438,6 +440,56 @@ namespace Marmot::Math {
     const double tauNew = dt * std::min( 2., std::max( 0.2, 0.9 * std::sqrt( TOL / EST ) ) );
 
     return std::make_tuple( yNew, tauNew );
+  }
+
+  /**
+   * @brief Result of backtrackingLineSearch().
+   *
+   * @tparam Evaluation type of the evaluation of a trial step
+   */
+  template < typename Evaluation >
+  struct LineSearchResult {
+    bool       accepted;   ///< a trial step was accepted
+    double     stepLength; ///< the accepted step length, or the halved step length after the last trial
+    Evaluation evaluation; ///< the evaluation of the accepted trial, default constructed if none was accepted
+  };
+
+  /**
+   * @brief Backtracking line search on the norm of a residual.
+   *
+   * Tries the step lengths \f$ \alpha = 1, \tfrac{1}{2}, \tfrac{1}{4}, \dots \f$ and accepts the first trial whose
+   * residual norm is at most @p tolerance or smaller than @p currentNorm. A trial whose evaluation fails, signalled
+   * by an empty optional, is treated like a trial that does not reduce the norm.
+   *
+   * @tparam EvaluateFunction callable `std::optional< Evaluation >( double stepLength )`
+   * @tparam NormFunction callable `double( const Evaluation& )`
+   * @param evaluate evaluates the trial at a step length
+   * @param norm residual norm of an evaluation
+   * @param currentNorm residual norm at the current iterate
+   * @param tolerance residual norm that is accepted in any case
+   * @param maxTrials maximum number of trials
+   * @return whether a trial was accepted, its step length and its evaluation
+   */
+  template < typename EvaluateFunction, typename NormFunction >
+  auto backtrackingLineSearch( EvaluateFunction&& evaluate,
+                               NormFunction&&     norm,
+                               double             currentNorm,
+                               double             tolerance,
+                               int                maxTrials )
+  {
+    using Evaluation = typename std::invoke_result_t< EvaluateFunction, double >::value_type;
+
+    double stepLength = 1.0;
+    for ( int trial = 0; trial < maxTrials; ++trial ) {
+      std::optional< Evaluation > evaluation = evaluate( stepLength );
+      if ( evaluation ) {
+        const double trialNorm = norm( *evaluation );
+        if ( trialNorm <= tolerance || trialNorm < currentNorm )
+          return LineSearchResult< Evaluation >{ true, stepLength, std::move( *evaluation ) };
+      }
+      stepLength *= 0.5;
+    }
+    return LineSearchResult< Evaluation >{ false, stepLength, Evaluation() };
   }
 
   /**
