@@ -29,7 +29,6 @@
 
 #include "Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h"
 
-#include <limits>
 #include <string>
 
 namespace Marmot::Materials {
@@ -46,10 +45,6 @@ namespace Marmot::Materials {
    * The Jacobian of the equilibrium residual @f$r(z) = t^+(z) - t^-(z)@f$ is the average one-sided acoustic tensor
    * @f$\langle Q \rangle = \tfrac{1}{2} ( n C^+ n + n C^- n )@f$. It stays invertible where @f$Q^+@f$ or @f$Q^-@f$
    * degenerates individually, for instance at yield, so only @f$\langle Q \rangle@f$ is ever inverted.
-   *
-   * Where both faces flow, even @f$\langle Q \rangle@f$ loses the stiffness along one direction and the local problem
-   * has no unique solution. The material then fixes the undetermined component of @f$z@f$ (the "gauge"), so that the
-   * local solve and the condensed tangent use the same two-dimensional subspace.
    *
    * After the local solve the generalized stress and the condensed tangent are returned. The tangent has nonzero
    * cross blocks between @f$A^+@f$ and @f$A^-@f$, which the equilibrium constraint introduces.
@@ -74,40 +69,6 @@ namespace Marmot::Materials {
                                               int                materialNumber_ );
 
     /**
-     * @brief Memory of the local solve that has to survive the iterations of an increment.
-     *
-     * The state variables are restored at the beginning of every iteration of the global solution procedure, so
-     * they cannot carry information from one iteration to the next. The decision whether the gauge is active is
-     * such information: if it were taken anew in every iteration, a few points whose decision keeps changing can
-     * hold the global Newton iteration in a limit cycle. The caller therefore stores one IncrementMemory per
-     * quadrature point outside of the state variables and passes it to computeStress().
-     */
-    struct IncrementMemory {
-      /// time at the beginning of the increment in which the decision was taken, NaN if none was taken yet
-      double timeOld = std::numeric_limits< double >::quiet_NaN();
-
-      /// decision taken in the increment
-      bool gaugeActive = false;
-
-      /**
-       * @brief Freeze the decision of an increment: the first decision taken in an increment is kept for the
-       * whole increment, including all its iterations and cutbacks.
-       *
-       * @param[in] timeOldOfIncrement time at the beginning of the current increment
-       * @param[in] proposedDecision decision proposed by the current evaluation
-       * @return the decision that holds for the increment
-       */
-      bool decide( double timeOldOfIncrement, bool proposedDecision )
-      {
-        if ( timeOldOfIncrement != timeOld ) {
-          timeOld     = timeOldOfIncrement;
-          gaugeActive = proposedDecision;
-        }
-        return gaugeActive;
-      }
-    };
-
-    /**
      * @brief State of the interface at a quadrature point: previous values on entry, updated values on exit.
      */
     struct State {
@@ -115,8 +76,6 @@ namespace Marmot::Materials {
       Tensor33d surfaceStressPlus;  ///< generalized surface resultant, conjugate to A+
       Tensor33d surfaceStressMinus; ///< generalized surface resultant, conjugate to A-
       double*   stateVars;          ///< pointer to the state variables
-      /// memory that survives the iterations of an increment, or nullptr to take the decision anew at every call
-      IncrementMemory* incrementMemory = nullptr;
     };
 
     /**

@@ -209,8 +209,7 @@ namespace {
     EqMaterial::State       state{ EqMaterial::Tensor3d( 0.0 ),
                              EqMaterial::Tensor33d( 0.0 ),
                              EqMaterial::Tensor33d( 0.0 ),
-                             plainState.data(),
-                             nullptr };
+                             plainState.data() };
     EqMaterial::Tangents    tangents{ EqMaterial::Tensor33d( 0.0 ),
                                    EqMaterial::Tensor333d( 0.0 ),
                                    EqMaterial::Tensor333d( 0.0 ),

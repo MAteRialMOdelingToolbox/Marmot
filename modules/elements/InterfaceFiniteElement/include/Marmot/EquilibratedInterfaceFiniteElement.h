@@ -361,18 +361,8 @@ namespace Marmot::Discretizations::Elements {
       }
     };
 
-    /**
-     * @brief Data of the formulation at a quadrature point, besides the state variables.
-     */
-    struct QuadraturePointData : TwoFaceGeometryData< nDim > {
-      /**
-       * @brief Memory of the material that has to survive the iterations of an increment.
-       *
-       * The state variables are restored at the beginning of every iteration, so this memory is kept outside of
-       * them, see Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic::IncrementMemory.
-       */
-      Material::IncrementMemory gaugeMemory;
-    };
+    /// Data of the formulation at a quadrature point, besides the state variables: the connector of the faces.
+    using QuadraturePointData = TwoFaceGeometryData< nDim >;
 
     /**
      * @brief Complete the geometry of a quadrature point with the connector between the two faces.
@@ -431,8 +421,7 @@ namespace Marmot::Discretizations::Elements {
       Material::State    state{ embedVectorIn3D< nDim >( managed.generalizedForce.data() ),
                              embedTensorIn3D< nDim >( managed.surfaceStressPlus.data() ),
                              embedTensorIn3D< nDim >( managed.surfaceStressMinus.data() ),
-                             managed.materialStateVars.data(),
-                             &qp.formulationData.gaugeMemory };
+                             managed.materialStateVars.data() };
       Material::Tangents tangents{};
 
       // the materials are fixed to three dimensions, a two-dimensional element embeds its kinematics

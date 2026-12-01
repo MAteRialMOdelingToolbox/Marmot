@@ -61,22 +61,20 @@ namespace {
   /// Zero connector: the faces coincide.
   const double noSeparation[3] = { 0., 0., 0. };
 
-  void computeEqStress( EqMaterial&                  material,
-                        EqResponse&                  response,
-                        double*                      stateVars,
-                        const double*                dU,
-                        const double*                dSurfaceStrain,
-                        const double*                normal,
-                        const double*                separation,
-                        double                       timeOld,
-                        double                       dT,
-                        EqMaterial::IncrementMemory* memory = nullptr )
+  void computeEqStress( EqMaterial&   material,
+                        EqResponse&   response,
+                        double*       stateVars,
+                        const double* dU,
+                        const double* dSurfaceStrain,
+                        const double* normal,
+                        const double* separation,
+                        double        timeOld,
+                        double        dT )
   {
     EqMaterial::State         state{ EqMaterial::Tensor3d( 0.0 ),
                              EqMaterial::Tensor33d( 0.0 ),
                              EqMaterial::Tensor33d( 0.0 ),
-                             stateVars,
-                             memory };
+                             stateVars };
     EqMaterial::Tangents      tangents{ EqMaterial::Tensor33d( 0.0 ),
                                    EqMaterial::Tensor333d( 0.0 ),
                                    EqMaterial::Tensor333d( 0.0 ),
@@ -489,130 +487,6 @@ namespace {
                       "Full 21x21 condensed tangent does not match the finite difference" );
   }
 
-  /// Parameters of the loading of the gauge tests: the top face slides along x, the interface normal is z.
-  struct SlidingLoading {
-    double normal[3]          = { 0., 0., 1. };
-    double dSurfaceStrain[18] = { 0. };
-    double separation[3]      = { 0., 0., 0.025 };
-
-    /// sliding of the top face of an increment
-    static void jump( double slide, double* dU )
-    {
-      std::fill( dU, dU + 6, 0.0 );
-      dU[0] = slide;
-    }
-  };
-
-  /// Near-perfectly plastic von Mises material: yield stress 20, hardening modulus 1e-3.
-  const double perfectPlasticProperties[8] = { 210000., 0.3, 0.01, 20., 1e-3, 0., 0., 2400. };
-
-  /// The same material with a considerable hardening.
-  const double hardeningProperties[8] = { 210000., 0.3, 0.01, 20., 200., 5., 10., 2400. };
-
-  /**
-   * Pure sliding along the interface is the loading at which both faces flow in the same direction and the
-   * averaged acoustic tensor loses its transverse stiffness. The gauge is then active; with a considerable
-   * hardening it is not.
-   */
-  void testGaugeIsActiveForPlasticSlidingOnly()
-  {
-    SlidingLoading loading;
-    double         dU[6];
-    SlidingLoading::jump( 5e-6, dU );
-
-    for ( const bool perfectPlasticity : { true, false } ) {
-      EqMaterial material( "VONMISES", perfectPlasticity ? perfectPlasticProperties : hardeningProperties, 8, 1 );
-
-      Eigen::VectorXd             stateVars = makeInitializedStateVars( material );
-      EqMaterial::IncrementMemory memory;
-      EqResponse                  response;
-      computeEqStress( material,
-                       response,
-                       stateVars.data(),
-                       dU,
-                       loading.dSurfaceStrain,
-                       loading.normal,
-                       loading.separation,
-                       0.0,
-                       1.0,
-                       &memory );
-
-      throwExceptionOnFailure( memory.gaugeActive == perfectPlasticity,
-                               perfectPlasticity
-                                 ? "The gauge must be active for plastic sliding with a vanishing hardening."
-                                 : "The gauge must be inactive for a hardening material." );
-      throwExceptionOnFailure( generalizedStress( response ).allFinite() && condensedTangent( response ).allFinite(),
-                               "The response with the gauge must be finite." );
-    }
-  }
-
-  void testGaugeDecisionIsFrozenWithinAnIncrement()
-  {
-    SlidingLoading loading;
-    double         loadingDU[6];
-    double         unloadingDU[6];
-    SlidingLoading::jump( 5e-6, loadingDU );
-    SlidingLoading::jump( -5e-9, unloadingDU );
-
-    EqMaterial material( "VONMISES", perfectPlasticProperties, 8, 1 );
-
-    // the first increment [0, 1] is plastic and is committed
-    Eigen::VectorXd committed = makeInitializedStateVars( material );
-    {
-      EqResponse response;
-      computeEqStress( material,
-                       response,
-                       committed.data(),
-                       loadingDU,
-                       loading.dSurfaceStrain,
-                       loading.normal,
-                       loading.separation,
-                       0.0,
-                       1.0 );
-    }
-
-    // evaluations of the second increment [1, 2], each from the committed state, as the iterations of a global
-    // Newton scheme are
-    const auto evaluate = [&]( const double* dU, double timeOld, EqMaterial::IncrementMemory* memory ) {
-      Eigen::VectorXd state = committed;
-      EqResponse      response;
-      computeEqStress( material,
-                       response,
-                       state.data(),
-                       dU,
-                       loading.dSurfaceStrain,
-                       loading.normal,
-                       loading.separation,
-                       timeOld,
-                       1.0,
-                       memory );
-      return response;
-    };
-
-    // an iteration that loads plastically, followed by one that unloads elastically: the unloading would not
-    // activate the gauge by itself
-    EqMaterial::IncrementMemory memory;
-    evaluate( loadingDU, 1.0, &memory );
-    throwExceptionOnFailure( memory.gaugeActive, "The plastic evaluation must activate the gauge." );
-
-    const EqResponse frozen = evaluate( unloadingDU, 1.0, &memory );
-    throwExceptionOnFailure( memory.gaugeActive, "The decision must stay active for the rest of the increment." );
-
-    // Deciding anew, the unloading evaluation does not use the gauge. The frozen decision condenses through the
-    // two-dimensional subspace of the gauge instead, which changes the tangent beyond rounding.
-    EqMaterial::IncrementMemory freshMemory;
-    const EqResponse            decidedAnew = evaluate( unloadingDU, 1.0, &freshMemory );
-    throwExceptionOnFailure( !freshMemory.gaugeActive,
-                             "The unloading evaluation must not activate the gauge by itself." );
-    throwExceptionOnFailure( ( condensedTangent( frozen ) - condensedTangent( decidedAnew ) ).norm() >
-                               1e-6 * condensedTangent( decidedAnew ).norm(),
-                             "Freezing the decision must change the condensed tangent of the unloading evaluation." );
-
-    // in the next increment the decision is taken anew, and the unloading evaluation does not activate the gauge
-    evaluate( unloadingDU, 2.0, &memory );
-    throwExceptionOnFailure( !memory.gaugeActive, "The decision must be renewed in the next increment." );
-  }
-
   /// Linear elastic material that records the characteristic element length it is evaluated with.
   class LengthRecordingElastic : public Marmot::Materials::LinearElastic {
   public:
@@ -668,19 +542,6 @@ namespace {
                              "Every evaluation of the base materials must see the characteristic length." );
   }
 
-  void testIncrementMemoryDecision()
-  {
-    EqMaterial::IncrementMemory memory;
-
-    throwExceptionOnFailure( std::isnan( memory.timeOld ), "A new memory has taken no decision yet." );
-    throwExceptionOnFailure( memory.decide( 0.0, true ), "The first decision of an increment is taken." );
-    throwExceptionOnFailure( memory.decide( 0.0, false ), "The first decision holds for the whole increment." );
-    throwExceptionOnFailure( !memory.decide( 1.0, false ), "A new increment takes a new decision." );
-    throwExceptionOnFailure( !memory.decide( 1.0, true ), "The decision of the new increment holds." );
-    throwExceptionOnFailure( memory.decide( 0.0, true ),
-                             "Returning to an earlier time, as after a cutback of the step, takes a new decision." );
-  }
-
   /// A state name with the suffix Top or Bottom is the state variable of the base material of that face.
   void testStateViewsOfTheFaces()
   {
@@ -712,10 +573,7 @@ int main()
                                                    testTractionEquilibriumElasticSkewed,
                                                    testTractionEquilibriumAndNonzeroCrossBlocksPlastic,
                                                    testFullCondensedTangentMatchesFiniteDifference,
-                                                   testGaugeIsActiveForPlasticSlidingOnly,
-                                                   testGaugeDecisionIsFrozenWithinAnIncrement,
                                                    testCharacteristicLengthReachesBothFaces,
-                                                   testIncrementMemoryDecision,
                                                    testStateViewsOfTheFaces };
   executeTestsAndCollectExceptions( tests );
   return 0;

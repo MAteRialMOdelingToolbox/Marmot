@@ -54,24 +54,6 @@ average is ever inverted. Near perfect plasticity the nonlinear condition may ha
 faces sit on the yield surface and their tractions stop responding to :math:`\mathbf{z}`. The iteration then
 floors at a small residual and the best iterate is accepted.
 
-Gauge
-^^^^^
-
-Where both faces flow in the same direction, for instance under pure sliding of a near-perfectly plastic layer,
-:math:`\langle \mathbf{Q} \rangle` loses its transverse stiffness and the component of :math:`\mathbf{g}` along
-:math:`\mathbf{m} = \tfrac{1}{2}(\mathbf{N}^{+} + \mathbf{N}^{-})\,\mathbf{n}` is undetermined, with
-:math:`\mathbf{N} = \operatorname{dev}\sig / \lVert \operatorname{dev}\sig \rVert`. The local solve is then
-bistable. The material detects this case, when both faces update their state and the ratio of the smallest to the
-largest singular value of :math:`\langle \mathbf{Q} \rangle` falls below :math:`10^{-6}`, and fixes the tangential
-part of :math:`\mathbf{m}`: the local solve and the condensation of the tangent are restricted to the
-two-dimensional subspace that the layer still resists.
-
-The decision whether the gauge is active has to be the same in all iterations of an increment, because otherwise a
-few points whose decision keeps changing can hold the global Newton iteration in a limit cycle. The state variables
-are restored at the beginning of every iteration, so they cannot carry the decision. The caller therefore passes an
-``IncrementMemory`` per quadrature point to ``computeStress``. The first decision taken in an increment is kept for
-the whole increment, including its cutbacks. Without a memory, the decision is taken anew at every call.
-
 Generalized stress and condensed tangent
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
