@@ -66,11 +66,15 @@ namespace Marmot::Materials {
                                    << nMaterialProperties << " were given." );
     }
 
+    // checked separately: two negative factors would give a positive product
+    if ( !( p[0] >= 0.0 ) || !( p[1] >= 0.0 ) || !std::isfinite( p[0] ) || !std::isfinite( p[1] ) )
+      throw std::invalid_argument( Marmot::Utilities::MakeString()
+                                   << __PRETTY_FUNCTION__
+                                   << ": the density rho and the heat capacity c must be finite and not negative." );
     rhoC0 = p[0] * p[1];
-    if ( !( rhoC0 >= 0.0 ) || !std::isfinite( rhoC0 ) )
-      throw std::invalid_argument( Marmot::Utilities::MakeString() << __PRETTY_FUNCTION__
-                                                                   << ": the heat capacity rho * c must be finite "
-                                                                      "and not negative." );
+    if ( !std::isfinite( rhoC0 ) )
+      throw std::invalid_argument( Marmot::Utilities::MakeString()
+                                   << __PRETTY_FUNCTION__ << ": the heat capacity rho * c must be finite." );
 
     if ( !std::isfinite( betaK ) || !std::isfinite( betaC ) || !std::isfinite( TReference ) )
       throw std::invalid_argument( Marmot::Utilities::MakeString()
@@ -105,10 +109,21 @@ namespace Marmot::Materials {
                                 << __PRETTY_FUNCTION__ << ": the conductivity factor 1 + beta_k (T - T_ref) = "
                                 << conductivityFactor << " is not positive at T = " << T << "." );
 
+    // the enthalpy must increase with the temperature: 1 + beta_c theta > 0 over the increment, which for a factor
+    // linear in theta means at both of its ends
+    const double TOld           = fieldState.fieldOld( 0 );
+    const double thetaOld       = TOld - TReference;
+    const double capacityFactor = 1.0 + betaC * theta;
+    if ( rhoC0 > 0.0 && ( !( capacityFactor > 0.0 ) || !( 1.0 + betaC * thetaOld > 0.0 ) ) )
+      throw std::runtime_error( Marmot::Utilities::MakeString()
+                                << __PRETTY_FUNCTION__ << ": the heat capacity factor 1 + beta_c (T - T_ref) is not "
+                                << "positive at T = " << T << " or T_old = " << TOld << "." );
+
     const Eigen::Vector3d gradT = fieldState.gradient.head< 3 >();
 
-    response.contentIncrement( 0 )                = enthalpy( T ) - enthalpy( fieldState.fieldOld( 0 ) );
-    tangent.dContentIncrement_dField( 0, 0 )      = rhoC0 * ( 1.0 + betaC * theta );
+    // H(T) - H(T_old) without the cancellation of two large enthalpies far from T_ref
+    response.contentIncrement( 0 )                = rhoC0 * ( T - TOld ) * ( 1.0 + 0.5 * betaC * ( theta + thetaOld ) );
+    tangent.dContentIncrement_dField( 0, 0 )      = rhoC0 * capacityFactor;
     response.flux.head< 3 >()                     = -conductivityFactor * k0 * gradT;
     tangent.dFlux_dField.block< 3, 1 >( 0, 0 )    = -betaK * k0 * gradT;
     tangent.dFlux_dGradient.block< 3, 3 >( 0, 0 ) = -conductivityFactor * k0;
