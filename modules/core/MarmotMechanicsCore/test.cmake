@@ -64,6 +64,12 @@ add_marmot_test("TestMarmotTesting" "${CURR_TEST_SOURCE_DIR}/TestMarmotTesting.c
 # Tests for MarmotInterfaceMaterialHypoElastic
 add_marmot_test("TestMarmotInterfaceMaterialHypoElastic" "${CURR_TEST_SOURCE_DIR}/TestMarmotInterfaceMaterialHypoElastic.cpp")
 
+# Tests for EquilibratedInterfaceMaterialHypoElastic
+add_marmot_test("TestMarmotEquilibratedInterfaceMaterialHypoElastic" "${CURR_TEST_SOURCE_DIR}/TestMarmotEquilibratedInterfaceMaterialHypoElastic.cpp" REQUIRES LinearElastic VonMises LinearViscoElasticWiechert)
+
+# Tests for StabilizedPressureInterfaceMaterialHypoElastic
+add_marmot_test("TestMarmotStabilizedPressureInterfaceMaterialHypoElastic" "${CURR_TEST_SOURCE_DIR}/TestMarmotStabilizedPressureInterfaceMaterialHypoElastic.cpp" REQUIRES LinearElastic VonMises)
+
 # Tests for MarmotMicroplane
 add_marmot_test("TestMarmotMicroplane" "${CURR_TEST_SOURCE_DIR}/TestMarmotMicroplane.cpp")
 

@@ -26,6 +26,7 @@
  */
 #include "Marmot/MarmotInterfaceMaterialHelperFunctions.h"
 #include "Marmot/MarmotElasticity.h"
+#include "Marmot/MarmotMaterialHypoElasticFactory.h"
 
 using namespace Marmot::Math::Tensors::FastorTensors;
 using namespace Marmot::Math::Tensors::FastorIndices;
@@ -109,6 +110,27 @@ namespace Marmot::Materials::InterfaceMaterialHelperFunctions {
     Tensor3333d nY_H_inv_Fn = Fastor::einsum< ijm, mo, okl, to_ijkl >( H_inv_Fn, H_inv, H_inv_nF );
     Tensor3333d Z           = C_ep_aibj - nY_H_inv_Fn;
     return { Z, Q, H_inv_nF, nY_H_inv_Fn };
+  }
+
+  std::vector< double > baseMaterialProperties( const double* interfaceProperties, int nInterfaceProperties )
+  {
+    std::vector< double > properties;
+    properties.reserve( nInterfaceProperties - 1 );
+    properties.push_back( interfaceProperties[0] );
+    properties.push_back( interfaceProperties[1] );
+    properties.insert( properties.end(), interfaceProperties + 3, interfaceProperties + nInterfaceProperties );
+    return properties;
+  }
+
+  std::unique_ptr< MaterialHypoElastic > createBaseMaterial( const std::string&           materialName,
+                                                             const std::vector< double >& properties,
+                                                             int                          materialNumber )
+  {
+    return std::unique_ptr< MaterialHypoElastic >(
+      Marmot::Registry::MaterialHypoElasticFactory::createMaterial( materialName,
+                                                                    properties.data(),
+                                                                    static_cast< int >( properties.size() ),
+                                                                    materialNumber ) );
   }
 
 } // namespace Marmot::Materials::InterfaceMaterialHelperFunctions
