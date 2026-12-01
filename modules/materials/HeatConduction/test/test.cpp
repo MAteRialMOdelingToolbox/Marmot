@@ -152,6 +152,8 @@ namespace {
     throwExceptionOnFailure( throws( nanOffDiagonal, 11 ), "NaN conductivity component must be rejected" );
     throwExceptionOnFailure( throws( infCapacity, 3 ), "infinite capacity must be rejected" );
     throwExceptionOnFailure( throws( nanTemperatureLaw, 6 ), "NaN beta_k must be rejected" );
+    const double overflowingCapacity[] = { 1e200, 1e200, 2.5 };
+    throwExceptionOnFailure( throws( overflowingCapacity, 3 ), "rho * c overflowing to infinity must be rejected" );
     const double negativeDensityAndCapacity[] = { -2400., -900., 2.5 };
     throwExceptionOnFailure( throws( negativeDensityAndCapacity, 3 ),
                              "negative rho and c0 (positive product) must be rejected" );
