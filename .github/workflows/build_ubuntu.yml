@@ -13,10 +13,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # The default build. Without the Python bindings until they build with the free-threaded Python of the
-          # stack (#154).
+          # The default build, with the Python bindings (their tests are the Python_* tests of ctest).
           - name: default
-            cmake_options: ""
+            cmake_options: -DMARMOT_BUILD_PYTHON_BINDINGS=ON
           # Exports only the MARMOT_API-marked API, as the Windows DLL does; the Python bindings are not supported
           # then. tests/consumer links the shared library and checks that the exported API is complete.
           - name: export-api-only
@@ -26,8 +25,12 @@ jobs:
       - name: Check out Marmot
         uses: actions/checkout@v7
 
-      # The compilers, CMake, Eigen, autodiff, Fastor and Python of the stack: see .github/actions/setup-stack.
+      # The compilers, CMake, Eigen, Fastor and Python of the stack: see .github/actions/setup-stack.
       - uses: ./.github/actions/setup-stack
+
+      - uses: ./.github/actions/compiler-cache
+        with:
+          key: ubuntu-${{ matrix.name }}
 
       - name: Build, install and test Marmot
         shell: bash -leo pipefail {0}
