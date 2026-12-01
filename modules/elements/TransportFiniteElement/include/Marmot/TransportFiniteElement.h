@@ -70,6 +70,16 @@ namespace Marmot::Discretizations::Elements {
    * capacity) instead obeys the steady state equations, whatever the time increment. The distinction is made field by
    * field: in a coupled element, the rows of a field without storage are steady, the others instantaneous.
    *
+   * The zero increment is decided per element, so it is consistent only for a model whose transport elements all have
+   * storage and that has no nodal (concentrated) fluxes: elements without storage that share nodes with elements
+   * with storage, and nodal fluxes applied by the host, still contribute their flux in a zero increment, so that the
+   * field changes although no time passes. Do not mix sections with and without storage in a model that makes zero
+   * increments, and do not apply nodal fluxes in them.
+   *
+   * The material is evaluated in a zero increment as well: the "flux" state of a quadrature point then holds the
+   * constitutive flux of the current field, although it does not enter the balance, and the state variables of the
+   * material are updated.
+   *
    * The dofs are ordered node by node, the fields of a node in the order of the field names given to the
    * constructor: dof \f$i\,n_f + a\f$ is field \f$a\f$ at node \f$i\f$. With the interpolation operator
    * \f$\mathbf{N}_\phi\f$ (\f$\boldsymbol{\phi} = \mathbf{N}_\phi\mathbf{Q}\f$) and the gradient operator
@@ -331,7 +341,7 @@ namespace Marmot::Discretizations::Elements {
      * - HeatFilm, load = [\f$h\f$, \f$T_\infty\f$]: \f$q_n = h\,(T - T_\infty)\f$,
      * - HeatRadiation, load = [\f$c\f$, \f$T_\infty\f$, \f$T_0\f$]:
      *   \f$q_n = c\,((T - T_0)^4 - (T_\infty - T_0)^4)\f$, \f$c = \varepsilon\sigma\f$, \f$T_0\f$ the absolute zero
-     *   of the temperature scale used,
+     *   of the temperature scale used; \f$c \geq 0\f$, \f$T_\infty \geq T_0\f$ and \f$T \geq T_0\f$ are required,
      * - MoistureFlux, load = [\f$\bar q\f$]: \f$q_n = -\bar q\f$ (\f$\bar q\f$ flows into the body),
      * - MoistureFilm, load = [\f$\beta\f$, \f$h_\infty\f$]: \f$q_n = \beta\,(h - h_\infty)\f$, the moisture
      *   exchange with an environment of relative humidity \f$h_\infty\f$ (surface emissivity / film coefficient
@@ -350,7 +360,9 @@ namespace Marmot::Discretizations::Elements {
      * @param QTotal Nodal fields at the end of the increment.
      * @param time Not used.
      * @param dT Time increment.
-     * @throws std::invalid_argument for another load type, or if the element has no field the load acts on.
+     * @throws std::invalid_argument for another load type, if the element has no field the load acts on, or for
+     * HeatRadiation with c < 0 or T_inf < T_0.
+     * @throws std::runtime_error for HeatRadiation at a temperature below T_0.
      */
     void computeDistributedLoad( Marmot::Discretizations::Elements::Element::DistributedLoadTypes loadType,
                                  double*                                                          P,
@@ -713,11 +725,22 @@ namespace Marmot::Discretizations::Elements {
     }
     case Marmot::Discretizations::Elements::Element::HeatRadiation: {
       const double c = load[0], TInf = load[1], T0 = load[2];
+      // (T - T_0)^4 is even: below the absolute zero the load would have a mirrored root and a negative tangent
+      if ( !( c >= 0.0 ) || !( TInf - T0 >= 0.0 ) )
+        throw std::invalid_argument( Marmot::Utilities::MakeString()
+                                     << __PRETTY_FUNCTION__ << ": element " << elLabel
+                                     << ": HeatRadiation needs c >= 0 and T_inf >= T_0, but c = " << c
+                                     << ", T_inf = " << TInf << ", T_0 = " << T0 << "." );
       const double TInfAbs4 = std::pow( TInf - T0, 4 );
-      const auto   inflow   = [c, T0, TInfAbs4]( double T, double& f, double& df_dT ) {
+      const auto   inflow   = [this, c, T0, TInfAbs4]( double T, double& f, double& df_dT ) {
         const double TAbs = T - T0;
-        f                 = -c * ( TAbs * TAbs * TAbs * TAbs - TInfAbs4 );
-        df_dT             = -4.0 * c * TAbs * TAbs * TAbs;
+        if ( !( TAbs >= 0.0 ) )
+          throw std::runtime_error( Marmot::Utilities::MakeString()
+                                    << "TransportFiniteElement::computeDistributedLoad: element " << elLabel
+                                    << ": HeatRadiation at T = " << T << " below the absolute zero T_0 = " << T0
+                                    << "." );
+        f     = -c * ( TAbs * TAbs * TAbs * TAbs - TInfAbs4 );
+        df_dT = -4.0 * c * TAbs * TAbs * TAbs;
       };
       Eigen::VectorXd Tb( nFaceNodes );
       for ( int k = 0; k < nFaceNodes; k++ )
