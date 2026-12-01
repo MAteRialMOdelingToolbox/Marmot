@@ -1,4 +1,6 @@
+#include "Marmot/LinearElastic.h"
 #include "Marmot/MarmotEquilibratedInterfaceMaterialHypoElastic.h"
+#include "Marmot/MarmotExceptions.h"
 #include "Marmot/MarmotMaterialHypoElasticFactory.h"
 #include "Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h"
 #include "Marmot/MarmotTesting.h"
@@ -276,6 +278,67 @@ namespace {
                              "A zero increment changed the generalized stress." );
   }
 
+  /// A material whose stress jumps with the sign of the strain increment and has no stiffness: two faces strained in
+  /// opposite directions cannot be brought into traction equilibrium by any normal-gradient jump.
+  class SignStressMaterial : public Marmot::Materials::LinearElastic {
+  public:
+    using Marmot::Materials::LinearElastic::LinearElastic;
+
+    void computeStress( state3D&                      state,
+                        Marmot::Math::Matrix6d&       dStressDDStrain,
+                        const Marmot::Math::Vector6d& dStrain,
+                        const timeInfo& ) const override
+    {
+      for ( int i = 0; i < 6; ++i )
+        state.stress( i ) += dStrain( i ) >= 0.0 ? 100.0 : -100.0;
+      dStressDDStrain.setZero();
+    }
+  };
+
+  /// Without a solution of the local problem, the stabilized-pressure material reports a failed stress update, and the
+  /// equilibrated material keeps its best iterate and leaves the remaining imbalance to the global iteration.
+  void testLocalSolveWithoutSolution()
+  {
+    static const bool registered = Marmot::Registry::MaterialHypoElasticFactory::registerMaterial< SignStressMaterial >(
+      "SIGNSTRESSTEST" );
+    throwExceptionOnFailure( registered, "The test material could not be registered." );
+
+    // opposite shear of the two faces in the plane of the normal
+    Vector21d x = Vector21d::Zero();
+    x( 3 + 2 )  = 1e-3;
+    x( 12 + 2 ) = -1e-3;
+
+    Material              material( "SIGNSTRESSTEST", elasticProperties.data(), 3, 1 );
+    std::vector< double > stateVars( material.getNumberOfRequiredStateVars(), 0.0 );
+    material.initializeYourself( stateVars.data(), static_cast< int >( stateVars.size() ) );
+    bool failed = false;
+    try {
+      update( material, stateVars, x, 0.0, normalZ, noSeparation );
+    }
+    catch ( const Marmot::Utilities::StressUpdateFailed& ) {
+      failed = true;
+    }
+    throwExceptionOnFailure( failed, "The stabilized-pressure material must report the failed local solve." );
+
+    EqMaterial            equilibrated( "SIGNSTRESSTEST", elasticProperties.data(), 3, 1 );
+    std::vector< double > eqStateVars( equilibrated.getNumberOfRequiredStateVars(), 0.0 );
+    equilibrated.initializeYourself( eqStateVars.data(), static_cast< int >( eqStateVars.size() ) );
+    double                  dU[6] = { 0., 0., 0., 0., 0., 0. };
+    EqMaterial::State       state{ EqMaterial::Tensor3d( 0.0 ),
+                             EqMaterial::Tensor33d( 0.0 ),
+                             EqMaterial::Tensor33d( 0.0 ),
+                             eqStateVars.data() };
+    EqMaterial::Tangents    tangents{};
+    EqMaterial::Deformation deformation{ EqMaterial::Tensor6d( dU ),
+                                         EqMaterial::Tensor18d( x.data() + 3 ),
+                                         EqMaterial::Tensor3d( normalZ ),
+                                         EqMaterial::Tensor3d( noSeparation ) };
+    equilibrated.computeStress( state, tangents, deformation, EqMaterial::TimeIncrement{ 0.0, 1.0 } );
+    const Eigen::Map< const Eigen::Vector3d > force( state.generalizedForce.data() );
+    throwExceptionOnFailure( force.allFinite() && force.norm() > 0.0,
+                             "The equilibrated material must return the response of its best iterate." );
+  }
+
 } // namespace
 
 int main()
@@ -283,7 +346,8 @@ int main()
   std::vector< std::function< void() > > tests = { testTangentIsTheDerivative,
                                                    testConstitutivePressureGivesAnElasticResponse,
                                                    testRejectsIncompressibleAndNegativeThickness,
-                                                   testZeroIncrementAfterPlasticIncrementIsInert };
+                                                   testZeroIncrementAfterPlasticIncrementIsInert,
+                                                   testLocalSolveWithoutSolution };
   executeTestsAndCollectExceptions( tests );
   return 0;
 }

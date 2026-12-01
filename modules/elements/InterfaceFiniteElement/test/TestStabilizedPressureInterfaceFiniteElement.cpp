@@ -1,6 +1,9 @@
 #include "Marmot/EquilibratedInterfaceFiniteElement.h"
+#include "Marmot/LinearElastic.h"
 #include "Marmot/MarmotElementFactory.h"
 #include "Marmot/MarmotElementProperty.h"
+#include "Marmot/MarmotExceptions.h"
+#include "Marmot/MarmotMaterialHypoElasticFactory.h"
 #include "Marmot/MarmotTesting.h"
 #include "Marmot/StabilizedPressureInterfaceFiniteElement.h"
 
@@ -321,6 +324,64 @@ namespace {
     }
   }
 
+  /// Linear elastic material whose stress update fails once, at a given call.
+  class FailingOnceElastic : public Marmot::Materials::LinearElastic {
+  public:
+    using Marmot::Materials::LinearElastic::LinearElastic;
+
+    inline static int  callsBeforeFailure = -1; ///< number of successful calls before the failure
+    inline static bool failed             = false;
+
+    void computeStress( state3D&                      state,
+                        Marmot::Math::Matrix6d&       dStressDDStrain,
+                        const Marmot::Math::Vector6d& dStrain,
+                        const timeInfo&               timeInfo ) const override
+    {
+      if ( callsBeforeFailure-- == 0 ) {
+        failed = true;
+        throw Marmot::Utilities::StressUpdateFailed( "FailingOnceElastic: failure for the test" );
+      }
+      Marmot::Materials::LinearElastic::computeStress( state, dStressDDStrain, dStrain, timeInfo );
+    }
+  };
+
+  /// A failed stress update in a trial of the line search on the bubble is a trial that does not improve: it is
+  /// retried with a shorter step, and the iteration still reaches the converged amplitude. A failure in the first
+  /// evaluation of the element is not caught, it reports the failed increment.
+  void testFailedTrialOfTheBubbleIsRetried()
+  {
+    static const bool registered = Marmot::Registry::MaterialHypoElasticFactory::registerMaterial< FailingOnceElastic >(
+      "FAILINGONCEELASTICTEST" );
+    throwExceptionOnFailure( registered, "The test material could not be registered." );
+
+    const DofVector dQ   = makeIncrement( 0.1, 4 );
+    const auto reference = evaluateMini( skewedCoordinates, "LINEARELASTIC", elasticProperties, dQ, DofVector::Zero() );
+
+    bool retried = false;
+    for ( int calls = 0; calls < 10000 && !retried; ++calls ) {
+      FailingOnceElastic::callsBeforeFailure = calls;
+      FailingOnceElastic::failed             = false;
+      try {
+        const auto evaluation = evaluateMini( skewedCoordinates,
+                                              "FAILINGONCEELASTICTEST",
+                                              elasticProperties,
+                                              dQ,
+                                              DofVector::Zero() );
+        if ( FailingOnceElastic::failed ) {
+          retried           = true;
+          const double diff = ( evaluation.residual - reference.residual ).norm() / reference.residual.norm();
+          throwExceptionOnFailure( diff < 1e-8,
+                                   "After the retried trial the residual differs by " + std::to_string( diff ) );
+        }
+      }
+      catch ( const Marmot::Utilities::StressUpdateFailed& ) {
+        // the failure hit the first evaluation of the element, which reports it
+      }
+    }
+    FailingOnceElastic::callsBeforeFailure = -1;
+    throwExceptionOnFailure( retried, "No failure fell into a trial of the line search on the bubble." );
+  }
+
 } // namespace
 
 int main()
@@ -330,7 +391,8 @@ int main()
                                                    testAgreesWithThePlainElementForAUniformStrain,
                                                    testRigidTranslationIsStressFree,
                                                    testDegreesOfFreedomAndNodalFields,
-                                                   testStateVariablesAreNamed };
+                                                   testStateVariablesAreNamed,
+                                                   testFailedTrialOfTheBubbleIsRetried };
   executeTestsAndCollectExceptions( tests );
   return 0;
 }
