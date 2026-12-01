@@ -373,13 +373,14 @@ namespace Marmot::Discretizations::Elements {
     void computeBodyForce( double* P, double* K, const double* load, const double* QTotal, double time, double dT )
       override;
 
+  protected:
     /**
      * @brief Access a state of a quadrature point: "field", "field gradient", "flux", or a state of the material.
      * @param stateName The name.
-     * @param qpNumber The quadrature point.
+     * @param qpNumber The quadrature point, checked by Element::getStateView().
      * @return The view.
      */
-    Marmot::Utilities::StateView getStateView( const std::string& stateName, int qpNumber ) override
+    Marmot::Utilities::StateView getStateViewAtQuadraturePoint( const std::string& stateName, int qpNumber ) override
     {
       const auto& qp = qps[qpNumber];
       if ( qp.managedStateVars->contains( stateName ) )
@@ -387,6 +388,7 @@ namespace Marmot::Discretizations::Elements {
       return qp.material->getStateView( stateName, qp.managedStateVars->materialStateVars.data() );
     }
 
+  public:
     /** @brief Coordinates of the element center. */
     std::vector< double > getCoordinatesAtCenter() override;
 

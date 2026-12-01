@@ -8,7 +8,7 @@ This section contains the ready to use available material models.
 
   at2phasefield
   b4
-  compressibleneohooke
+  compressiblehyperelasticity
   adcompressibleneohooke
   compressiblefinitestrainlinearviscoelasticity
   finitestrainisotropicbiotviscoelasticity
@@ -30,6 +30,7 @@ This section contains the ready to use available material models.
   rankinegradientsofteningplasticity
   hugheswinget
   gradientenhancedhugheswinget
+  gradientenhancedcorotational
   gradientenhancedcompressibleneohookedamage
   gradientenhancedfinitestraindruckerprager
   bondsliplaws
