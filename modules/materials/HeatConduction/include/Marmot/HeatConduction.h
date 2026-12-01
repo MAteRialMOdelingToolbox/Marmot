@@ -98,13 +98,6 @@ namespace Marmot::Materials {
                            const FieldState&    fieldState,
                            const TimeIncrement& timeIncrement ) const override;
 
-    /**
-     * @brief The enthalpy per unit volume \f$H(T)\f$ relative to \f$T_\mathrm{ref}\f$.
-     * @param T The temperature.
-     * @return \f$H(T)\f$.
-     */
-    double enthalpy( double T ) const;
-
   private:
     double                 rhoC0;      ///< \f$\rho c_0\f$
     Marmot::Math::Matrix3d k0;         ///< conductivity at the reference temperature

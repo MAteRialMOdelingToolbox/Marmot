@@ -552,6 +552,26 @@ namespace {
                              } ),
                              "a solid section on a two-dimensional element must be rejected" );
 
+    // a heat load on an element without a temperature field
+    throwExceptionOnFailure( throws( [] {
+                               TransportFiniteElement< 2, 4, 1 > el( 1,
+                                                                     Quadrature::gaussExactToDegree( 2 ),
+                                                                     TransportFiniteElement< 2, 4, 1 >::Plane,
+                                                                     { "relative humidity" } );
+                               const double                      flux[] = { 1.0 };
+                               VectorXd                          P = VectorXd::Zero( 4 ), Q = VectorXd::Zero( 4 );
+                               MatrixXd                          K = MatrixXd::Zero( 4, 4 );
+                               el.computeDistributedLoad( Element::HeatFlux,
+                                                          P.data(),
+                                                          K.data(),
+                                                          1,
+                                                          flux,
+                                                          Q.data(),
+                                                          0.0,
+                                                          1.0 );
+                             } ),
+                             "a heat load on an element without temperature must be rejected" );
+
     // a plane element without thickness
     {
       std::unique_ptr< Element > el( Marmot::Registry::ElementFactory::createElement( "DC2D4T", 1 ) );

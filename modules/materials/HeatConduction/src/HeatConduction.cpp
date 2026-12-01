@@ -89,12 +89,6 @@ namespace Marmot::Materials {
     stateLayout.finalize();
   }
 
-  double HeatConduction::enthalpy( double T ) const
-  {
-    const double theta = T - TReference;
-    return rhoC0 * ( theta + 0.5 * betaC * theta * theta );
-  }
-
   void HeatConduction::computeTransport( Response&                             response,
                                          AlgorithmicTangent&                   tangent,
                                          const FieldState&                     fieldState,
