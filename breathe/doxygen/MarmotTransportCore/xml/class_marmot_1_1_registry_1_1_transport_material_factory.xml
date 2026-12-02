@@ -1,0 +1,204 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_marmot_1_1_registry_1_1_transport_material_factory" kind="class" language="C++" prot="public">
+    <compoundname>Marmot::Registry::TransportMaterialFactory</compoundname>
+    <includes refid="_marmot_transport_material_factory_8h" local="no">MarmotTransportMaterialFactory.h</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="class_marmot_1_1_registry_1_1_transport_material_factory_1ab423cb75aaaea6088d52e936a4861a34" prot="public" static="no">
+        <type>std::function&lt; <ref refid="class_marmot_1_1_materials_1_1_transport_material" kindref="compound">Marmot::Materials::TransportMaterial</ref> *(const double *materialProperties, int nMaterialProperties, int materialNumber) &gt;</type>
+        <definition>using Marmot::Registry::TransportMaterialFactory::transportMaterialFactoryFunction = std::function&lt;
+     Marmot::Materials::TransportMaterial*( const double* materialProperties,
+                                            int           nMaterialProperties,
+                                            int           materialNumber ) &gt;</definition>
+        <argsstring></argsstring>
+        <name>transportMaterialFactoryFunction</name>
+        <qualifiedname>Marmot::Registry::TransportMaterialFactory::transportMaterialFactoryFunction</qualifiedname>
+        <briefdescription>
+<para>Function signature for the factory functions registered in the map. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterialFactory.h" line="45" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterialFactory.h" bodystart="45" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="class_marmot_1_1_registry_1_1_transport_material_factory_1af60afc68727b9c353dff6c700b53143f" prot="private" static="no">
+        <type>std::unordered_map&lt; std::string, <ref refid="class_marmot_1_1_registry_1_1_transport_material_factory_1ab423cb75aaaea6088d52e936a4861a34" kindref="member">transportMaterialFactoryFunction</ref> &gt;</type>
+        <definition>using Marmot::Registry::TransportMaterialFactory::TransportMaterialFactoryMap = std::unordered_map&lt; std::string, transportMaterialFactoryFunction &gt;</definition>
+        <argsstring></argsstring>
+        <name>TransportMaterialFactoryMap</name>
+        <qualifiedname>Marmot::Registry::TransportMaterialFactory::TransportMaterialFactoryMap</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterialFactory.h" line="87" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterialFactory.h" bodystart="87" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_marmot_1_1_registry_1_1_transport_material_factory_1a183b74f593d4618c2fccccbbc48b9c06" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Marmot::Registry::TransportMaterialFactory::TransportMaterialFactory</definition>
+        <argsstring>()=delete</argsstring>
+        <name>TransportMaterialFactory</name>
+        <qualifiedname>Marmot::Registry::TransportMaterialFactory::TransportMaterialFactory</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterialFactory.h" line="50" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_marmot_1_1_registry_1_1_transport_material_factory_1a7dd4db179149c9ae54dd4e2b9965cbc8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_marmot_1_1_materials_1_1_transport_material" kindref="compound">Marmot::Materials::TransportMaterial</ref> *</type>
+        <definition>static Marmot::Materials::TransportMaterial * Marmot::Registry::TransportMaterialFactory::createMaterial</definition>
+        <argsstring>(const std::string &amp;name, const double *materialProperties, int nMaterialProperties, int materialNumber)</argsstring>
+        <name>createMaterial</name>
+        <qualifiedname>Marmot::Registry::TransportMaterialFactory::createMaterial</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>materialProperties</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>nMaterialProperties</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>materialNumber</declname>
+        </param>
+        <briefdescription>
+<para>Create a transport material by its name. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Registered name of the material. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">materialProperties</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Array of properties. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">nMaterialProperties</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of properties in the array. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">materialNumber</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Identifier for the instance. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Pointer to the new material. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if no transport material is registered under <computeroutput>name</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterialFactory.h" line="61" column="49"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_registry_1_1_transport_material_factory_1aba84269424debb75bb1d150499f24f52" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class T</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>static bool Marmot::Registry::TransportMaterialFactory::registerMaterial</definition>
+        <argsstring>(const std::string &amp;name)</argsstring>
+        <name>registerMaterial</name>
+        <qualifiedname>Marmot::Registry::TransportMaterialFactory::registerMaterial</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+<para>Register a transport material with an auto-generated factory function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique name under which the material is registered. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the registration was successful. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterialFactory.h" line="72" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterialFactory.h" bodystart="72" bodyend="84"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_marmot_1_1_registry_1_1_transport_material_factory_1a1b72553474994ef838e2115c13120fc8" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>TransportMaterialFactoryMap &amp;</type>
+        <definition>static TransportMaterialFactoryMap &amp; Marmot::Registry::TransportMaterialFactory::transportMaterialFactoryFunctionByName</definition>
+        <argsstring>()</argsstring>
+        <name>transportMaterialFactoryFunctionByName</name>
+        <qualifiedname>Marmot::Registry::TransportMaterialFactory::transportMaterialFactoryFunctionByName</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterialFactory.h" line="88" column="40"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Factory for transport materials, see <ref refid="class_marmot_1_1_materials_1_1_transport_material" kindref="compound">Marmot::Materials::TransportMaterial</ref>. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Transport materials register themselves by name, and transport elements create them by the name given in the material section. </para>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterialFactory.h" line="42" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterialFactory.h" bodystart="42" bodyend="89"/>
+    <listofallmembers>
+      <member refid="class_marmot_1_1_registry_1_1_transport_material_factory_1a7dd4db179149c9ae54dd4e2b9965cbc8" prot="public" virt="non-virtual"><scope>Marmot::Registry::TransportMaterialFactory</scope><name>createMaterial</name></member>
+      <member refid="class_marmot_1_1_registry_1_1_transport_material_factory_1aba84269424debb75bb1d150499f24f52" prot="public" virt="non-virtual"><scope>Marmot::Registry::TransportMaterialFactory</scope><name>registerMaterial</name></member>
+      <member refid="class_marmot_1_1_registry_1_1_transport_material_factory_1a183b74f593d4618c2fccccbbc48b9c06" prot="public" virt="non-virtual"><scope>Marmot::Registry::TransportMaterialFactory</scope><name>TransportMaterialFactory</name></member>
+      <member refid="class_marmot_1_1_registry_1_1_transport_material_factory_1ab423cb75aaaea6088d52e936a4861a34" prot="public" virt="non-virtual"><scope>Marmot::Registry::TransportMaterialFactory</scope><name>transportMaterialFactoryFunction</name></member>
+      <member refid="class_marmot_1_1_registry_1_1_transport_material_factory_1a1b72553474994ef838e2115c13120fc8" prot="private" virt="non-virtual"><scope>Marmot::Registry::TransportMaterialFactory</scope><name>transportMaterialFactoryFunctionByName</name></member>
+      <member refid="class_marmot_1_1_registry_1_1_transport_material_factory_1af60afc68727b9c353dff6c700b53143f" prot="private" virt="non-virtual"><scope>Marmot::Registry::TransportMaterialFactory</scope><name>TransportMaterialFactoryMap</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

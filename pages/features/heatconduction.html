@@ -1,0 +1,682 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heat conduction &mdash; Marmot  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=6bdb3f50" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/configmacros"]}, "tex": {"packages": {"[+]": ["configmacros"]}, "macros": {"sig": "\\boldsymbol{\\sigma}", "sigRate": "\\dot{\\sig}", "eps": "\\boldsymbol{\\varepsilon}", "epsE": "\\eps^{\\mathrm{el}}", "epsERate": "\\dot{\\eps}^{\\mathrm{el}}", "epsVE": "\\eps^{\\mathrm{ve}}", "epsVERate": "\\dot{\\eps}^{\\mathrm{ve}}", "epsF": "\\eps^{\\mathrm{f}}", "epsFRate": "\\dot{\\eps}^{\\mathrm{f}}", "epsDC": "\\eps^{\\mathrm{dc}}", "epsDCRate": "\\dot{\\eps}^{\\mathrm{dc}}", "epsSHR": "\\eps^{\\mathrm{shr}}", "epsRate": "\\dot{\\eps}", "Cel": "\\mathbb{C}", "CelInv": "\\mathbb{C}^{-1}", "DelNu": "\\mathbb{D}_\\nu", "PhiRate": "\\dot{\\Phi}", "JRate": "\\dot{J}", "kl": "\\kappa", "knl": "\\bar{\\kl}", "Nk": "\\mathbf{N}^{\\mathrm{\\knl}}", "fuint": "f^{\\mathrm{u}}_\\mathrm{int,e}", "fext": "f_\\mathrm{ext,e}", "fextb": "f_\\mathrm{ext,e}^\\mathrm{b}", "fextp": "f_\\mathrm{ext,e}^\\mathrm{p}", "fk": "f^{\\mathrm{\\knl}}_\\mathrm{e}", "qu": "q^{\\mathrm{u}}", "qk": "q^{\\mathrm{\\knl}}", "ru": "r^{\\mathrm{u}}", "rk": "r^{\\mathrm{\\knl}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Finite elements" href="elements.html" />
+    <link rel="prev" title="Bond-Slip Laws" href="bondsliplaws.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Marmot
+              <img src="../../_static/marmot_transparent.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interfaces.html">Interfaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python_bindings.html">Python Bindings</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../features.html">Features</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="voigtnotation.html">Voigt Notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="automaticdifferentiation.html">Automatic Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solvers.html">Solvers</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="materials.html">Material models</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="at2phasefield.html">AT2 Phase Field Fracture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="b4.html">B4 model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compressiblehyperelasticity.html">Compressible hyperelasticity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="adcompressibleneohooke.html">Compressible Neo Hooke model (Automatic Differentiation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compressiblefinitestrainlinearviscoelasticity.html">Compressible Finite-Strain Linear Viscoelasticity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="finitestrainisotropicbiotviscoelasticity.html">Finite-Strain Isotropic Biot Viscoelasticity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="finitestrainj2plasticity.html">Finite-strain J2 plasticity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="finitestrainorthotropicbiotviscoelasticity.html">Finite-Strain Orthotropic Biot Viscoelasticity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linearelastic.html">Linear Elastic model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="adlinearelastic.html">Linear Elastic model (Automatic Differentiation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linearviscoelasticpowerlaw.html">Linear Viscoelastic Power Law model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linearviscoelasticorthotropicpowerlaw.html">Linear Viscoelastic Orthotropic Power Law model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="linearviscoelasticwiechert.html">Linear Viscoelastic Wiechert model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interfacematerialhypoelastic.html">Interface material (hypoelastic bulk material)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="microplanem7.html">Microplane model M7</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gm7.html">Gradient-enhanced microplane model M7 (GM7)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vonmises.html">Von Mises model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="advonmises.html">Von Mises model (Automatic Differentiation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rankinesofteningplasticity.html">Rankine softening plasticity model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rankinedamageplasticity.html">Rankine damage-plasticity model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rankinegradientdamageplasticity.html">Gradient-enhanced Rankine damage-plasticity model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rankinegradientsofteningplasticity.html">Gradient-enhanced Rankine softening plasticity model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hugheswinget.html">Hughes-Winget wrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gradientenhancedhugheswinget.html">Gradient-enhanced Hughes-Winget wrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gradientenhancedcorotational.html">Gradient-enhanced corotational wrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gradientenhancedcompressibleneohookedamage.html">Gradient-enhanced compressible Neo-Hooke damage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gradientenhancedfinitestraindruckerprager.html">Gradient-enhanced finite-strain Drucker-Prager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bondsliplaws.html">Bond-Slip Laws</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Heat conduction</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot9Materials17TransportMaterialE"><code class="docutils literal notranslate"><span class="pre">Marmot::Materials::TransportMaterial</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot9Materials14HeatConductionE"><code class="docutils literal notranslate"><span class="pre">Marmot::Materials::HeatConduction</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="elements.html">Finite elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meshfree.html">Meshfree methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Code documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../publications.html">Publications</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Marmot</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../features.html">Features</a></li>
+          <li class="breadcrumb-item"><a href="materials.html">Material models</a></li>
+      <li class="breadcrumb-item active">Heat conduction</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/features/heatconduction.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="heat-conduction">
+<span id="heatconduction"></span><h1>Heat conduction<a class="headerlink" href="#heat-conduction" title="Link to this heading"></a></h1>
+<p>Transport materials (<a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterialE" title="Marmot::Materials::TransportMaterial"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Marmot::Materials::TransportMaterial</span></code></a>, created by name from the
+<a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot8Registry24TransportMaterialFactoryE" title="Marmot::Registry::TransportMaterialFactory"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Marmot::Registry::TransportMaterialFactory</span></code></a>) give the content, the flux and the source of the fields of
+the <a class="reference internal" href="transportfiniteelement.html#transportfiniteelement"><span class="std std-ref">transport elements</span></a>, together with their derivatives with respect to the fields and
+their gradients.</p>
+<p><code class="docutils literal notranslate"><span class="pre">HEATCONDUCTION</span></code> is Fourier heat conduction with an anisotropic conductivity tensor and a conductivity and a heat
+capacity depending linearly on the temperature, <span class="math notranslate nohighlight">\(\theta = T - T_\mathrm{ref}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{q} = -\mathbf{k}_0 (1 + \beta_k\theta)\,\nabla T, \qquad
+H(T) = \rho c_0 \big(\theta + \tfrac{1}{2}\beta_c\theta^2\big).\]</div>
+<p>Properties: <code class="docutils literal notranslate"><span class="pre">[rho,</span> <span class="pre">c0,</span> <span class="pre">k11,</span> <span class="pre">k22,</span> <span class="pre">k33,</span> <span class="pre">k12,</span> <span class="pre">k13,</span> <span class="pre">k23,</span> <span class="pre">beta_k,</span> <span class="pre">beta_c,</span> <span class="pre">T_ref]</span></code>, or the short forms
+<code class="docutils literal notranslate"><span class="pre">[rho,</span> <span class="pre">c0,</span> <span class="pre">k]</span></code> (isotropic, constant) and <code class="docutils literal notranslate"><span class="pre">[rho,</span> <span class="pre">c0,</span> <span class="pre">k,</span> <span class="pre">beta_k,</span> <span class="pre">beta_c,</span> <span class="pre">T_ref]</span></code> (isotropic). A zero heat capacity
+gives steady state heat conduction.</p>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterialE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterialE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterialE"></span><span id="Marmot::Materials::TransportMaterial"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TransportMaterial</span></span></span><br /></dt>
+<dd><p>Abstract base class for the constitutive laws of (coupled) scalar transport problems: heat conduction, moisture diffusion, coupled heat and moisture transport. </p>
+<p>A transport material describes <span class="math notranslate nohighlight">\(n_f\)</span> scalar fields <span class="math notranslate nohighlight">\(\phi_a\)</span> (e.g. the temperature, or the temperature and the pore relative humidity) through three constitutive quantities per field:</p>
+<p><ul class="simple">
+<li><p>the <strong>content</strong> <span class="math notranslate nohighlight">\(m_a(\boldsymbol{\phi})\)</span>, the conserved quantity per unit volume whose rate enters the balance (the enthalpy for heat, the water content for moisture),</p></li>
+<li><p>the <strong>flux</strong> <span class="math notranslate nohighlight">\(\mathbf{q}_a(\boldsymbol{\phi}, \nabla\boldsymbol{\phi})\)</span>, the physical flux (e.g. <span class="math notranslate nohighlight">\(\mathbf{q} = -\mathbf{k}\,\nabla T\)</span>),</p></li>
+<li><p>the <strong>source</strong> <span class="math notranslate nohighlight">\(r_a(\boldsymbol{\phi})\)</span>, a volumetric production rate of the material itself (e.g. the heat of hydration, or a self-desiccation sink); loads applied from outside are body loads of the element.</p></li>
+</ul>
+</p>
+<p>The balance of each field reads <span class="math notranslate nohighlight">\(\dot m_a + \nabla\cdot\mathbf{q}_a = r_a\)</span>. Elements integrate it in time with the backward Euler method in its conservative form: the material returns the content INCREMENT <span class="math notranslate nohighlight">\(\Delta m_a = m_a(\boldsymbol{\phi}_{n+1}) - m_a(\boldsymbol{\phi}_n)\)</span> over the time increment, which keeps the balance exact for a field dependent capacity (the “enthalpy method”), and leaves path dependent contents (e.g. hysteretic sorption) to the material and its state variables.</p>
+<p>Gradients and fluxes are always three-dimensional, also in two-dimensional elements, which pad the gradient with zeros and use the in-plane components of the flux only. Field <span class="math notranslate nohighlight">\(a\)</span> occupies the components  <span class="math notranslate nohighlight">\(3a, 3a+1,
+3a+2\)</span> of the gradient and flux vectors.</p>
+<p>The interface has its own small structs instead of the state3D/timeInfo of the mechanical materials, because none of its quantities is a stress. The sizes are dynamic with a fixed maximum (maxNumberOfFields), so that they live on the stack. </p>
+<p>Subclassed by <a class="reference internal" href="#classMarmot_1_1Materials_1_1HeatConduction"><span class="std std-ref">Marmot::Materials::HeatConduction</span></a></p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial11FieldVectorE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial11FieldVectorE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial11FieldVectorE"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1a877f5593656eac70209345f2cf302309"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FieldVector</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Dynamic</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ColMajor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial17maxNumberOfFieldsE" title="Marmot::Materials::TransportMaterial::maxNumberOfFields"><span class="n"><span class="pre">maxNumberOfFields</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">&gt;</span></span><br /></dt>
+<dd><p>One value per field. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial11FieldMatrixE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial11FieldMatrixE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial11FieldMatrixE"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1a7d93988d00d4bb207faf122a6a8113cf"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FieldMatrix</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Dynamic</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Dynamic</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ColMajor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial17maxNumberOfFieldsE" title="Marmot::Materials::TransportMaterial::maxNumberOfFields"><span class="n"><span class="pre">maxNumberOfFields</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial17maxNumberOfFieldsE" title="Marmot::Materials::TransportMaterial::maxNumberOfFields"><span class="n"><span class="pre">maxNumberOfFields</span></span></a><span class="p"><span class="pre">&gt;</span></span><br /></dt>
+<dd><p>Derivative of one value per field with respect to the fields. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial14GradientVectorE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial14GradientVectorE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial14GradientVectorE"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1aaa5817ea5d805c3c473ed23b5ad10080"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GradientVector</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Dynamic</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ColMajor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="w"> </span><span class="o"><span class="pre">*</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial17maxNumberOfFieldsE" title="Marmot::Materials::TransportMaterial::maxNumberOfFields"><span class="n"><span class="pre">maxNumberOfFields</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">&gt;</span></span><br /></dt>
+<dd><p>Three components per field (gradients and fluxes), field after field. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial15FluxFieldMatrixE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial15FluxFieldMatrixE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial15FluxFieldMatrixE"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1ad1fc8be49cc7e07504f72a3e0ecd2143"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FluxFieldMatrix</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Dynamic</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Dynamic</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ColMajor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="w"> </span><span class="o"><span class="pre">*</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial17maxNumberOfFieldsE" title="Marmot::Materials::TransportMaterial::maxNumberOfFields"><span class="n"><span class="pre">maxNumberOfFields</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial17maxNumberOfFieldsE" title="Marmot::Materials::TransportMaterial::maxNumberOfFields"><span class="n"><span class="pre">maxNumberOfFields</span></span></a><span class="p"><span class="pre">&gt;</span></span><br /></dt>
+<dd><p>Derivative of the fluxes with respect to the fields. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial18FluxGradientMatrixE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial18FluxGradientMatrixE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial18FluxGradientMatrixE"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1a6f15347391d869b6044c3a957fa92235"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FluxGradientMatrix</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Dynamic</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Dynamic</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ColMajor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="w"> </span><span class="o"><span class="pre">*</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial17maxNumberOfFieldsE" title="Marmot::Materials::TransportMaterial::maxNumberOfFields"><span class="n"><span class="pre">maxNumberOfFields</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="w"> </span><span class="o"><span class="pre">*</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial17maxNumberOfFieldsE" title="Marmot::Materials::TransportMaterial::maxNumberOfFields"><span class="n"><span class="pre">maxNumberOfFields</span></span></a><span class="p"><span class="pre">&gt;</span></span><br /></dt>
+<dd><p>Derivative of the fluxes with respect to the gradients. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial17TransportMaterialEPKdii">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial17TransportMaterialEPKdii"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial17TransportMaterialEPKdii"></span><span id="Marmot::Materials::TransportMaterial::TransportMaterial__doubleCP.i.i"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1ac3bd7f58ff10c6ffe1c0f15d1ec1ad1f"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TransportMaterial</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">materialProperties_</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nMaterialProperties_</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">materialNumber_</span></span><span class="sig-paren">)</span><br /></dt>
+<dd><p>Construct the material with a given set of properties and an identifier. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>materialProperties_</strong> – <strong>[in]</strong> Pointer to the array of material properties. </p></li>
+<li><p><strong>nMaterialProperties_</strong> – <strong>[in]</strong> Number of entries in <code class="docutils literal notranslate"><span class="pre">materialProperties_</span></code>. </p></li>
+<li><p><strong>materialNumber_</strong> – <strong>[in]</strong> Integer identifying this material instance. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterialD0Ev">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterialD0Ev"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterialD0Ev"></span><span id="Marmot::Materials::TransportMaterial::~TransportMaterial"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1a1c935113a0c32b491659ab69b5f7a79c"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~TransportMaterial</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><br /></dt>
+<dd><p>Default destructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot9Materials17TransportMaterial17getNumberOfFieldsEv">
+<span id="_CPPv3NK6Marmot9Materials17TransportMaterial17getNumberOfFieldsEv"></span><span id="_CPPv2NK6Marmot9Materials17TransportMaterial17getNumberOfFieldsEv"></span><span id="Marmot::Materials::TransportMaterial::getNumberOfFieldsC"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1a8f48d57abaf6bd78fd8fdbe28eb0e673"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getNumberOfFields</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><br /></dt>
+<dd><p>The number of transported fields <span class="math notranslate nohighlight">\(n_f\)</span> the material describes. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The number of fields. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot9Materials17TransportMaterial10hasStorageEv">
+<span id="_CPPv3NK6Marmot9Materials17TransportMaterial10hasStorageEv"></span><span id="_CPPv2NK6Marmot9Materials17TransportMaterial10hasStorageEv"></span><span id="Marmot::Materials::TransportMaterial::hasStorageC"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1a7d819ef9967bad5e8fea16e918902b57"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hasStorage</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><br /></dt>
+<dd><p>Whether the content depends on the fields at all. </p>
+<p>
+Elements use it to tell the two meanings of a zero time increment apart: with storage, no time passes and nothing may flow, without storage the steady state equations hold at every time. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>False for a material without storage (steady state transport), whose content increment is always zero.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot9Materials17TransportMaterial16computeTransportER8ResponseR18AlgorithmicTangentRK10FieldStateRK13TimeIncrement">
+<span id="_CPPv3NK6Marmot9Materials17TransportMaterial16computeTransportER8ResponseR18AlgorithmicTangentRK10FieldStateRK13TimeIncrement"></span><span id="_CPPv2NK6Marmot9Materials17TransportMaterial16computeTransportER8ResponseR18AlgorithmicTangentRK10FieldStateRK13TimeIncrement"></span><span id="Marmot::Materials::TransportMaterial::computeTransport__ResponseR.AlgorithmicTangentR.FieldStateCR.TimeIncrementCRC"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1a0b6810c8260eefc2dc548ae14bbac881"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">computeTransport</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial8ResponseE" title="Marmot::Materials::TransportMaterial::Response"><span class="n"><span class="pre">Response</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">response</span></span>, <a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial18AlgorithmicTangentE" title="Marmot::Materials::TransportMaterial::AlgorithmicTangent"><span class="n"><span class="pre">AlgorithmicTangent</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">tangent</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial10FieldStateE" title="Marmot::Materials::TransportMaterial::FieldState"><span class="n"><span class="pre">FieldState</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">fieldState</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial13TimeIncrementE" title="Marmot::Materials::TransportMaterial::TimeIncrement"><span class="n"><span class="pre">TimeIncrement</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">timeIncrement</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><br /></dt>
+<dd><p>Compute the content increment, the flux and the source at the end of the increment, and their algorithmic tangent. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>response</strong> – <strong>[inout]</strong> Sized to the number of fields by the caller; the state variables are updated in place. </p></li>
+<li><p><strong>tangent</strong> – <strong>[out]</strong> Sized to the number of fields by the caller. </p></li>
+<li><p><strong>fieldState</strong> – <strong>[in]</strong> The fields at the beginning and the end of the increment, the gradients at its end. </p></li>
+<li><p><strong>timeIncrement</strong> – <strong>[in]</strong> Time information. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot9Materials17TransportMaterial18initializeResponseER8ResponseR18AlgorithmicTangent">
+<span id="_CPPv3NK6Marmot9Materials17TransportMaterial18initializeResponseER8ResponseR18AlgorithmicTangent"></span><span id="_CPPv2NK6Marmot9Materials17TransportMaterial18initializeResponseER8ResponseR18AlgorithmicTangent"></span><span id="Marmot::Materials::TransportMaterial::initializeResponse__ResponseR.AlgorithmicTangentRC"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1a62aa7e593f828e24fda84f6b0b97864c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">initializeResponse</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial8ResponseE" title="Marmot::Materials::TransportMaterial::Response"><span class="n"><span class="pre">Response</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">response</span></span>, <a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial18AlgorithmicTangentE" title="Marmot::Materials::TransportMaterial::AlgorithmicTangent"><span class="n"><span class="pre">AlgorithmicTangent</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">tangent</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><br /></dt>
+<dd><p>Size the response and the tangent to the number of fields of the material, all entries zero. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>response</strong> – <strong>[out]</strong> The response to size. </p></li>
+<li><p><strong>tangent</strong> – <strong>[out]</strong> The tangent to size. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot9Materials17TransportMaterial12getStateViewERKNSt6stringEPd">
+<span id="_CPPv3NK6Marmot9Materials17TransportMaterial12getStateViewERKNSt6stringEPd"></span><span id="_CPPv2NK6Marmot9Materials17TransportMaterial12getStateViewERKNSt6stringEPd"></span><span id="Marmot::Materials::TransportMaterial::getStateView__ssCR.doublePC"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1a6f41ac9df7cc72fba2023ad721ff391a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9UtilitiesE" title="Marmot::Utilities"><span class="n"><span class="pre">Utilities</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/utilitiescore.html#_CPPv4N6Marmot9Utilities9StateViewE" title="Marmot::Utilities::StateView"><span class="n"><span class="pre">StateView</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getStateView</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">stateName</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">stateVars</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><br /></dt>
+<dd><p>Get a view to the state variables. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stateName</strong> – Name of the state variable </p></li>
+<li><p><strong>stateVars</strong> – Pointer to the state variable array </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Marmot::Utilities::StateView to access the state variable </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot9Materials17TransportMaterial28getNumberOfRequiredStateVarsEv">
+<span id="_CPPv3NK6Marmot9Materials17TransportMaterial28getNumberOfRequiredStateVarsEv"></span><span id="_CPPv2NK6Marmot9Materials17TransportMaterial28getNumberOfRequiredStateVarsEv"></span><span id="Marmot::Materials::TransportMaterial::getNumberOfRequiredStateVarsC"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1a7cf1c7fa9e2459379e1ed93b20953330"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getNumberOfRequiredStateVars</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><br /></dt>
+<dd><p>Get the total number of required state variables. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Total number of required state variables </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial18initializeYourselfEPdi">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial18initializeYourselfEPdi"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial18initializeYourselfEPdi"></span><span id="Marmot::Materials::TransportMaterial::initializeYourself__doubleP.i"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1a06a63b26ee84f8aa3b1cc19c6a526e89"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">initializeYourself</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">stateVars</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nStateVars</span></span><span class="sig-paren">)</span><br /></dt>
+<dd><p>Initialize the state variables. </p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The default implementation initializes all state variables to zero. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stateVars</strong> – Pointer to the state variable array </p></li>
+<li><p><strong>nStateVars</strong> – Number of state variables</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial14materialNumberE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial14materialNumberE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial14materialNumberE"></span><span id="Marmot::Materials::TransportMaterial::materialNumber__iC"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1adbe07c3a485726dc19c910de040e9cee"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">materialNumber</span></span></span><br /></dt>
+<dd><p>Integer identifier for this material instance. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial11stateLayoutE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial11stateLayoutE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial11stateLayoutE"></span><span id="Marmot::Materials::TransportMaterial::stateLayout__Marmot::Utilities::StateLayoutDynamic"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1a0843bde0058b4b55f2eb21dbbc2e90c3"></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9UtilitiesE" title="Marmot::Utilities"><span class="n"><span class="pre">Utilities</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/utilitiescore.html#_CPPv4N6Marmot9Utilities18StateLayoutDynamicE" title="Marmot::Utilities::StateLayoutDynamic"><span class="n"><span class="pre">StateLayoutDynamic</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stateLayout</span></span></span><br /></dt>
+<dd><p>Layout of the state variables. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial17maxNumberOfFieldsE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial17maxNumberOfFieldsE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial17maxNumberOfFieldsE"></span><span id="Marmot::Materials::TransportMaterial::maxNumberOfFields__i"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1ae53b0405018e3de587a1c4c72e12d682"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">maxNumberOfFields</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><br /></dt>
+<dd><p>Maximum number of transported fields a material may describe. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-protected-attributes">Protected Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial18materialPropertiesE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial18materialPropertiesE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial18materialPropertiesE"></span><span id="Marmot::Materials::TransportMaterial::materialProperties__doubleCP"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1a6133eea8759a9dac75dc7270de4d596f"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">materialProperties</span></span></span><br /></dt>
+<dd><p>Pointer to the array of material properties. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial19nMaterialPropertiesE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial19nMaterialPropertiesE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial19nMaterialPropertiesE"></span><span id="Marmot::Materials::TransportMaterial::nMaterialProperties__iC"></span><span class="target" id="classMarmot_1_1Materials_1_1TransportMaterial_1a9f594fc2bc101d854f9d54a42b73adfe"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nMaterialProperties</span></span></span><br /></dt>
+<dd><p>Number of material properties. </p>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial10FieldStateE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial10FieldStateE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial10FieldStateE"></span><span id="Marmot::Materials::TransportMaterial::FieldState"></span><span class="target" id="structMarmot_1_1Materials_1_1TransportMaterial_1_1FieldState"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FieldState</span></span></span><br /></dt>
+<dd><p>The fields at a material point. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial10FieldState5fieldE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial10FieldState5fieldE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial10FieldState5fieldE"></span><span id="Marmot::Materials::TransportMaterial::FieldState::field__FieldVector"></span><span class="target" id="structMarmot_1_1Materials_1_1TransportMaterial_1_1FieldState_1a1a5ece312f58bb540da728c08a948c6a"></span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial11FieldVectorE" title="Marmot::Materials::TransportMaterial::FieldVector"><span class="n"><span class="pre">FieldVector</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">field</span></span></span><br /></dt>
+<dd><p><span class="math notranslate nohighlight">\(\boldsymbol{\phi}_{n+1}\)</span>, the fields at the end of the increment </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial10FieldState8fieldOldE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial10FieldState8fieldOldE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial10FieldState8fieldOldE"></span><span id="Marmot::Materials::TransportMaterial::FieldState::fieldOld__FieldVector"></span><span class="target" id="structMarmot_1_1Materials_1_1TransportMaterial_1_1FieldState_1a4e58aa3f068964a6ac7260796887649c"></span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial11FieldVectorE" title="Marmot::Materials::TransportMaterial::FieldVector"><span class="n"><span class="pre">FieldVector</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fieldOld</span></span></span><br /></dt>
+<dd><p><span class="math notranslate nohighlight">\(\boldsymbol{\phi}_n\)</span>, the fields at the beginning of the increment </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial10FieldState8gradientE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial10FieldState8gradientE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial10FieldState8gradientE"></span><span id="Marmot::Materials::TransportMaterial::FieldState::gradient__GradientVector"></span><span class="target" id="structMarmot_1_1Materials_1_1TransportMaterial_1_1FieldState_1a0517057c0d537e2d2230cd32e6f80976"></span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial14GradientVectorE" title="Marmot::Materials::TransportMaterial::GradientVector"><span class="n"><span class="pre">GradientVector</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">gradient</span></span></span><br /></dt>
+<dd><p><span class="math notranslate nohighlight">\(\nabla\boldsymbol{\phi}_{n+1}\)</span>, three components per field </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial8ResponseE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial8ResponseE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial8ResponseE"></span><span id="Marmot::Materials::TransportMaterial::Response"></span><span class="target" id="structMarmot_1_1Materials_1_1TransportMaterial_1_1Response"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Response</span></span></span><br /></dt>
+<dd><p>The response of the material at the end of the increment. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial8Response16contentIncrementE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial8Response16contentIncrementE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial8Response16contentIncrementE"></span><span id="Marmot::Materials::TransportMaterial::Response::contentIncrement__FieldVector"></span><span class="target" id="structMarmot_1_1Materials_1_1TransportMaterial_1_1Response_1a54441c46e0fc7811bc90e1b16f9b561f"></span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial11FieldVectorE" title="Marmot::Materials::TransportMaterial::FieldVector"><span class="n"><span class="pre">FieldVector</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">contentIncrement</span></span></span><br /></dt>
+<dd><p><span class="math notranslate nohighlight">\(\Delta m_a = m_a(\boldsymbol{\phi}_{n+1}) - m_a(\boldsymbol{\phi}_n)\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial8Response4fluxE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial8Response4fluxE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial8Response4fluxE"></span><span id="Marmot::Materials::TransportMaterial::Response::flux__GradientVector"></span><span class="target" id="structMarmot_1_1Materials_1_1TransportMaterial_1_1Response_1a39dfa3543a9f76034d3813020a478b76"></span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial14GradientVectorE" title="Marmot::Materials::TransportMaterial::GradientVector"><span class="n"><span class="pre">GradientVector</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flux</span></span></span><br /></dt>
+<dd><p><span class="math notranslate nohighlight">\(\mathbf{q}_a\)</span> at the end of the increment, three components per field </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial8Response6sourceE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial8Response6sourceE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial8Response6sourceE"></span><span id="Marmot::Materials::TransportMaterial::Response::source__FieldVector"></span><span class="target" id="structMarmot_1_1Materials_1_1TransportMaterial_1_1Response_1ad0f8124fd9caf5e0db66cbacf58c6793"></span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial11FieldVectorE" title="Marmot::Materials::TransportMaterial::FieldVector"><span class="n"><span class="pre">FieldVector</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">source</span></span></span><br /></dt>
+<dd><p><span class="math notranslate nohighlight">\(r_a\)</span>, volumetric production rate at the end of the increment </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial8Response9stateVarsE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial8Response9stateVarsE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial8Response9stateVarsE"></span><span id="Marmot::Materials::TransportMaterial::Response::stateVars__doubleP"></span><span class="target" id="structMarmot_1_1Materials_1_1TransportMaterial_1_1Response_1af8f2683c5602b8d8eb6ce60dda669db6"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">stateVars</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">nullptr</span></span><br /></dt>
+<dd><p>state variables: values at the beginning of the increment on entry </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial18AlgorithmicTangentE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial18AlgorithmicTangentE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial18AlgorithmicTangentE"></span><span id="Marmot::Materials::TransportMaterial::AlgorithmicTangent"></span><span class="target" id="structMarmot_1_1Materials_1_1TransportMaterial_1_1AlgorithmicTangent"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AlgorithmicTangent</span></span></span><br /></dt>
+<dd><p>The algorithmic tangent of the response with respect to the fields and gradients at the end of the increment. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial18AlgorithmicTangent24dContentIncrement_dFieldE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial18AlgorithmicTangent24dContentIncrement_dFieldE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial18AlgorithmicTangent24dContentIncrement_dFieldE"></span><span id="Marmot::Materials::TransportMaterial::AlgorithmicTangent::dContentIncrement_dField__FieldMatrix"></span><span class="target" id="structMarmot_1_1Materials_1_1TransportMaterial_1_1AlgorithmicTangent_1ad549d0ffd992ec95bb8ae18d441f3684"></span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial11FieldMatrixE" title="Marmot::Materials::TransportMaterial::FieldMatrix"><span class="n"><span class="pre">FieldMatrix</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dContentIncrement_dField</span></span></span><br /></dt>
+<dd><p><span class="math notranslate nohighlight">\(\partial\Delta m_a / \partial\phi_b\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial18AlgorithmicTangent12dFlux_dFieldE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial18AlgorithmicTangent12dFlux_dFieldE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial18AlgorithmicTangent12dFlux_dFieldE"></span><span id="Marmot::Materials::TransportMaterial::AlgorithmicTangent::dFlux_dField__FluxFieldMatrix"></span><span class="target" id="structMarmot_1_1Materials_1_1TransportMaterial_1_1AlgorithmicTangent_1a09e661a37e31ece8f93d75eef4145c7c"></span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial15FluxFieldMatrixE" title="Marmot::Materials::TransportMaterial::FluxFieldMatrix"><span class="n"><span class="pre">FluxFieldMatrix</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dFlux_dField</span></span></span><br /></dt>
+<dd><p><span class="math notranslate nohighlight">\(\partial\mathbf{q}_a / \partial\phi_b\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial18AlgorithmicTangent15dFlux_dGradientE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial18AlgorithmicTangent15dFlux_dGradientE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial18AlgorithmicTangent15dFlux_dGradientE"></span><span id="Marmot::Materials::TransportMaterial::AlgorithmicTangent::dFlux_dGradient__FluxGradientMatrix"></span><span class="target" id="structMarmot_1_1Materials_1_1TransportMaterial_1_1AlgorithmicTangent_1ad9dc85f22238a90ee0c905ed883332c7"></span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial18FluxGradientMatrixE" title="Marmot::Materials::TransportMaterial::FluxGradientMatrix"><span class="n"><span class="pre">FluxGradientMatrix</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dFlux_dGradient</span></span></span><br /></dt>
+<dd><p><span class="math notranslate nohighlight">\(\partial\mathbf{q}_a / \partial\nabla\phi_b\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial18AlgorithmicTangent14dSource_dFieldE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial18AlgorithmicTangent14dSource_dFieldE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial18AlgorithmicTangent14dSource_dFieldE"></span><span id="Marmot::Materials::TransportMaterial::AlgorithmicTangent::dSource_dField__FieldMatrix"></span><span class="target" id="structMarmot_1_1Materials_1_1TransportMaterial_1_1AlgorithmicTangent_1a3940b5ba6b1e7af053514d4fc153ebd6"></span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterial11FieldMatrixE" title="Marmot::Materials::TransportMaterial::FieldMatrix"><span class="n"><span class="pre">FieldMatrix</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dSource_dField</span></span></span><br /></dt>
+<dd><p><span class="math notranslate nohighlight">\(\partial r_a / \partial\phi_b\)</span></p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial13TimeIncrementE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial13TimeIncrementE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial13TimeIncrementE"></span><span id="Marmot::Materials::TransportMaterial::TimeIncrement"></span><span class="target" id="structMarmot_1_1Materials_1_1TransportMaterial_1_1TimeIncrement"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TimeIncrement</span></span></span><br /></dt>
+<dd><p>Time at the beginning of the increment and size of the time increment. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial13TimeIncrement4timeE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial13TimeIncrement4timeE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial13TimeIncrement4timeE"></span><span id="Marmot::Materials::TransportMaterial::TimeIncrement::time__double"></span><span class="target" id="structMarmot_1_1Materials_1_1TransportMaterial_1_1TimeIncrement_1ae13a5ed436f1a035782fe95c10bbde0f"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">time</span></span></span><br /></dt>
+<dd><p>time at the beginning of the increment </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial13TimeIncrement2dTE">
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial13TimeIncrement2dTE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial13TimeIncrement2dTE"></span><span id="Marmot::Materials::TransportMaterial::TimeIncrement::dT__double"></span><span class="target" id="structMarmot_1_1Materials_1_1TransportMaterial_1_1TimeIncrement_1a971c24846530941e049b1c89ed45a792"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dT</span></span></span><br /></dt>
+<dd><p>size of the time increment </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials14HeatConductionE">
+<span id="_CPPv3N6Marmot9Materials14HeatConductionE"></span><span id="_CPPv2N6Marmot9Materials14HeatConductionE"></span><span id="Marmot::Materials::HeatConduction"></span><span class="target" id="classMarmot_1_1Materials_1_1HeatConduction"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HeatConduction</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot9MaterialsE" title="Marmot::Materials"><span class="n"><span class="pre">Materials</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterialE" title="Marmot::Materials::TransportMaterial"><span class="n"><span class="pre">TransportMaterial</span></span></a><a class="headerlink" href="#_CPPv4N6Marmot9Materials14HeatConductionE" title="Link to this definition"></a><br /></dt>
+<dd><p>Fourier heat conduction with an anisotropic, temperature dependent conductivity and a temperature dependent specific heat capacity. </p>
+<p>One field, the temperature <span class="math notranslate nohighlight">\(T\)</span>. With <span class="math notranslate nohighlight">\(\theta = T - T_\mathrm{ref}\)</span>:    <div class="math notranslate nohighlight">
+\[  \mathbf{q} = -\mathbf{k}(T)\,\nabla T,\qquad \mathbf{k}(T) = \mathbf{k}_0\,(1 + \beta_k\,\theta),\qquad
+  c(T) = c_0\,(1 + \beta_c\,\theta),
+\]</div>
+ and the content is the enthalpy per unit volume    <div class="math notranslate nohighlight">
+\[  H(T) = \rho \int_{T_\mathrm{ref}}^{T} c(\tilde T)\,\mathrm{d}\tilde T
+       = \rho\,c_0 \left(\theta + \tfrac{1}{2}\beta_c\,\theta^2\right),
+\]</div>
+ whose increment over the time increment is returned (see <a class="reference internal" href="#classMarmot_1_1Materials_1_1TransportMaterial"><span class="std std-ref">Marmot::Materials::TransportMaterial</span></a>).</p>
+<p>Material properties, in this order (3, 6 or 11 of them):</p>
+<p><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>#  </p></th>
+<th class="head"><p>symbol  </p></th>
+<th class="head"><p>meaning  </p></th>
+<th class="head"><p>unit (SI)  </p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0  </p></td>
+<td><p><span class="math notranslate nohighlight">\(\rho\)</span></p></td>
+<td><p>density  </p></td>
+<td><p>kg/m³  </p></td>
+</tr>
+<tr class="row-odd"><td><p>1  </p></td>
+<td><p><span class="math notranslate nohighlight">\(c_0\)</span></p></td>
+<td><p>specific heat capacity at <span class="math notranslate nohighlight">\(T_\mathrm{ref}\)</span></p></td>
+<td><p>J/(kg K)  </p></td>
+</tr>
+<tr class="row-even"><td><p>2  </p></td>
+<td><p><span class="math notranslate nohighlight">\(k_{11}\)</span> (or <span class="math notranslate nohighlight">\(k\)</span>)  </p></td>
+<td><p>conductivity at <span class="math notranslate nohighlight">\(T_\mathrm{ref}\)</span></p></td>
+<td><p>W/(m K)  </p></td>
+</tr>
+<tr class="row-odd"><td><p>3  </p></td>
+<td><p><span class="math notranslate nohighlight">\(k_{22}\)</span></p></td>
+<td><p></p></td>
+<td><p>W/(m K)  </p></td>
+</tr>
+<tr class="row-even"><td><p>4  </p></td>
+<td><p><span class="math notranslate nohighlight">\(k_{33}\)</span></p></td>
+<td><p></p></td>
+<td><p>W/(m K)  </p></td>
+</tr>
+<tr class="row-odd"><td><p>5  </p></td>
+<td><p><span class="math notranslate nohighlight">\(k_{12}\)</span></p></td>
+<td><p></p></td>
+<td><p>W/(m K)  </p></td>
+</tr>
+<tr class="row-even"><td><p>6  </p></td>
+<td><p><span class="math notranslate nohighlight">\(k_{13}\)</span></p></td>
+<td><p></p></td>
+<td><p>W/(m K)  </p></td>
+</tr>
+<tr class="row-odd"><td><p>7  </p></td>
+<td><p><span class="math notranslate nohighlight">\(k_{23}\)</span></p></td>
+<td><p></p></td>
+<td><p>W/(m K)  </p></td>
+</tr>
+<tr class="row-even"><td><p>8  </p></td>
+<td><p><span class="math notranslate nohighlight">\(\beta_k\)</span></p></td>
+<td><p>linear temperature coefficient of the conductivity  </p></td>
+<td><p>1/K  </p></td>
+</tr>
+<tr class="row-odd"><td><p>9  </p></td>
+<td><p><span class="math notranslate nohighlight">\(\beta_c\)</span></p></td>
+<td><p>linear temperature coefficient of the heat capacity  </p></td>
+<td><p>1/K  </p></td>
+</tr>
+<tr class="row-even"><td><p>10  </p></td>
+<td><p><span class="math notranslate nohighlight">\(T_\mathrm{ref}\)</span></p></td>
+<td><p>reference temperature  </p></td>
+<td><p>K or °C  </p></td>
+</tr>
+</tbody>
+</table>
+</p>
+<p>The short forms are: 3 properties <span class="math notranslate nohighlight">\([\rho, c_0, k]\)</span> (isotropic, constant), and 6 properties <span class="math notranslate nohighlight">\([\rho, c_0, k, \beta_k, \beta_c, T_\mathrm{ref}]\)</span> (isotropic, temperature dependent). A zero heat capacity <span class="math notranslate nohighlight">\(\rho c_0 = 0\)</span> gives steady state heat conduction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws std::invalid_argument<span class="colon">:</span></dt>
+<dd class="field-odd"><p>for another number of properties, a negative <span class="math notranslate nohighlight">\(\rho\)</span> or <span class="math notranslate nohighlight">\(c_0\)</span> or a conductivity which is not positive definite. </p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials14HeatConduction14HeatConductionEPKdii">
+<span id="_CPPv3N6Marmot9Materials14HeatConduction14HeatConductionEPKdii"></span><span id="_CPPv2N6Marmot9Materials14HeatConduction14HeatConductionEPKdii"></span><span id="Marmot::Materials::HeatConduction::HeatConduction__doubleCP.i.i"></span><span class="target" id="classMarmot_1_1Materials_1_1HeatConduction_1a04a8088a5d99608595dfab06f0eb8344"></span><span class="sig-name descname"><span class="n"><span class="pre">HeatConduction</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">materialProperties</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nMaterialProperties</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">materialNumber</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot9Materials14HeatConduction14HeatConductionEPKdii" title="Link to this definition"></a><br /></dt>
+<dd><p>Construct the material. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>materialProperties</strong> – Pointer to the material properties, see the class description. </p></li>
+<li><p><strong>nMaterialProperties</strong> – Number of material properties: 3, 6 or 11. </p></li>
+<li><p><strong>materialNumber</strong> – Material identifier. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot9Materials14HeatConduction17getNumberOfFieldsEv">
+<span id="_CPPv3NK6Marmot9Materials14HeatConduction17getNumberOfFieldsEv"></span><span id="_CPPv2NK6Marmot9Materials14HeatConduction17getNumberOfFieldsEv"></span><span id="Marmot::Materials::HeatConduction::getNumberOfFieldsC"></span><span class="target" id="classMarmot_1_1Materials_1_1HeatConduction_1af5abd1c0873cd6e9bfd7f42947e9d1da"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getNumberOfFields</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK6Marmot9Materials14HeatConduction17getNumberOfFieldsEv" title="Link to this definition"></a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1, the temperature </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot9Materials14HeatConduction10hasStorageEv">
+<span id="_CPPv3NK6Marmot9Materials14HeatConduction10hasStorageEv"></span><span id="_CPPv2NK6Marmot9Materials14HeatConduction10hasStorageEv"></span><span id="Marmot::Materials::HeatConduction::hasStorageC"></span><span class="target" id="classMarmot_1_1Materials_1_1HeatConduction_1a33f6cd8a3a55b7440ea75127f99233ec"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hasStorage</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK6Marmot9Materials14HeatConduction10hasStorageEv" title="Link to this definition"></a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>False for a zero heat capacity <span class="math notranslate nohighlight">\(\rho c_0\)</span>: steady state heat conduction </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot9Materials14HeatConduction16computeTransportER8ResponseR18AlgorithmicTangentRK10FieldStateRK13TimeIncrement">
+<span id="_CPPv3NK6Marmot9Materials14HeatConduction16computeTransportER8ResponseR18AlgorithmicTangentRK10FieldStateRK13TimeIncrement"></span><span id="_CPPv2NK6Marmot9Materials14HeatConduction16computeTransportER8ResponseR18AlgorithmicTangentRK10FieldStateRK13TimeIncrement"></span><span id="Marmot::Materials::HeatConduction::computeTransport__ResponseR.AlgorithmicTangentR.FieldStateCR.TimeIncrementCRC"></span><span class="target" id="classMarmot_1_1Materials_1_1HeatConduction_1a4168fefdc2028734da0f8b6ddae2ac14"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">computeTransport</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">Response</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">response</span></span>, <span class="n"><span class="pre">AlgorithmicTangent</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">tangent</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">FieldState</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">fieldState</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">TimeIncrement</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">timeIncrement</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK6Marmot9Materials14HeatConduction16computeTransportER8ResponseR18AlgorithmicTangentRK10FieldStateRK13TimeIncrement" title="Link to this definition"></a><br /></dt>
+<dd><p>Enthalpy increment, heat flux and their algorithmic tangent. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>response</strong> – <strong>[inout]</strong> The response. </p></li>
+<li><p><strong>tangent</strong> – <strong>[out]</strong> The algorithmic tangent. </p></li>
+<li><p><strong>fieldState</strong> – <strong>[in]</strong> Temperatures and temperature gradient. </p></li>
+<li><p><strong>timeIncrement</strong> – <strong>[in]</strong> Time information (not used). </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n">std</span></a><span class="p">::</span><span class="n">runtime_error</span></span></span> – if the conductivity factor <span class="math notranslate nohighlight">\(1 + \beta_k\theta\)</span> is not positive, or (with storage) the heat capacity factor <span class="math notranslate nohighlight">\(1 + \beta_c\theta\)</span> is not positive at <span class="math notranslate nohighlight">\(T\)</span> or <span class="math notranslate nohighlight">\(T_n\)</span>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-members">Private Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials14HeatConduction5rhoC0E">
+<span id="_CPPv3N6Marmot9Materials14HeatConduction5rhoC0E"></span><span id="_CPPv2N6Marmot9Materials14HeatConduction5rhoC0E"></span><span id="Marmot::Materials::HeatConduction::rhoC0__double"></span><span class="target" id="classMarmot_1_1Materials_1_1HeatConduction_1a4f15cfc6f7db39e1a463653f32d915a2"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rhoC0</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials14HeatConduction5rhoC0E" title="Link to this definition"></a><br /></dt>
+<dd><p><span class="math notranslate nohighlight">\(\rho c_0\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials14HeatConduction2k0E">
+<span id="_CPPv3N6Marmot9Materials14HeatConduction2k0E"></span><span id="_CPPv2N6Marmot9Materials14HeatConduction2k0E"></span><span id="Marmot::Materials::HeatConduction::k0__Marmot::Math::Matrix3d"></span><span class="target" id="classMarmot_1_1Materials_1_1HeatConduction_1ace5f427d9c8585d21c0eb13664e32e78"></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4MathE" title="Marmot::Math"><span class="n"><span class="pre">Math</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math8Matrix3dE" title="Marmot::Math::Matrix3d"><span class="n"><span class="pre">Matrix3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">k0</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials14HeatConduction2k0E" title="Link to this definition"></a><br /></dt>
+<dd><p>conductivity at the reference temperature </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials14HeatConduction5betaKE">
+<span id="_CPPv3N6Marmot9Materials14HeatConduction5betaKE"></span><span id="_CPPv2N6Marmot9Materials14HeatConduction5betaKE"></span><span id="Marmot::Materials::HeatConduction::betaK__double"></span><span class="target" id="classMarmot_1_1Materials_1_1HeatConduction_1a85ffca3690ec5bba61483a83390983aa"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">betaK</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials14HeatConduction5betaKE" title="Link to this definition"></a><br /></dt>
+<dd><p><span class="math notranslate nohighlight">\(\beta_k\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials14HeatConduction5betaCE">
+<span id="_CPPv3N6Marmot9Materials14HeatConduction5betaCE"></span><span id="_CPPv2N6Marmot9Materials14HeatConduction5betaCE"></span><span id="Marmot::Materials::HeatConduction::betaC__double"></span><span class="target" id="classMarmot_1_1Materials_1_1HeatConduction_1a967e29cf8a7bdee3c286f204cc205325"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">betaC</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials14HeatConduction5betaCE" title="Link to this definition"></a><br /></dt>
+<dd><p><span class="math notranslate nohighlight">\(\beta_c\)</span></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials14HeatConduction10TReferenceE">
+<span id="_CPPv3N6Marmot9Materials14HeatConduction10TReferenceE"></span><span id="_CPPv2N6Marmot9Materials14HeatConduction10TReferenceE"></span><span id="Marmot::Materials::HeatConduction::TReference__double"></span><span class="target" id="classMarmot_1_1Materials_1_1HeatConduction_1a8b8b3bd90f0d5dd4da15d25cd319698c"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TReference</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials14HeatConduction10TReferenceE" title="Link to this definition"></a><br /></dt>
+<dd><p><span class="math notranslate nohighlight">\(T_\mathrm{ref}\)</span></p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="bondsliplaws.html" class="btn btn-neutral float-left" title="Bond-Slip Laws" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="elements.html" class="btn btn-neutral float-right" title="Finite elements" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, University of Innsbruck, BOKU Vienna and other authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -57,6 +57,8 @@
 <li class="toctree-l3"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements15BoundaryElementE"><code class="docutils literal notranslate"><span class="pre">Marmot::Discretizations::Elements::BoundaryElement</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements15BoundaryElement15BoundaryElementE13ElementShapesiiRKN5Eigen8VectorXdEb"><code class="docutils literal notranslate"><span class="pre">BoundaryElement()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements15BoundaryElement23computeScalarLoadVectorEv"><code class="docutils literal notranslate"><span class="pre">computeScalarLoadVector()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK6Marmot15Discretizations8Elements15BoundaryElement37computeFieldDependentScalarLoadVectorERKN5Eigen8VectorXdERKNSt8functionIFvdRdRdEEERN5Eigen8VectorXdERN5Eigen8MatrixXdE"><code class="docutils literal notranslate"><span class="pre">computeFieldDependentScalarLoadVector()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK6Marmot15Discretizations8Elements15BoundaryElement30getBoundaryNodeIndicesInParentEv"><code class="docutils literal notranslate"><span class="pre">getBoundaryNodeIndicesInParent()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements15BoundaryElement37computeDScalarLoadVector_dCoordinatesEv"><code class="docutils literal notranslate"><span class="pre">computeDScalarLoadVector_dCoordinates()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements15BoundaryElement39computeSurfaceNormalVectorialLoadVectorEv"><code class="docutils literal notranslate"><span class="pre">computeSurfaceNormalVectorialLoadVector()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements15BoundaryElement62computeSurfaceNormalVectorialLoadVectorForAxisymmetricElementsEv"><code class="docutils literal notranslate"><span class="pre">computeSurfaceNormalVectorialLoadVectorForAxisymmetricElements()</span></code></a></li>
@@ -532,6 +534,7 @@
 <li class="toctree-l2"><a class="reference internal" href="mathcore.html">MarmotMathCore</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mechanicscore.html">MarmotMechanicsCore</a></li>
 <li class="toctree-l2"><a class="reference internal" href="meshfreecore.html">MarmotMeshfreeCore</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transportcore.html">MarmotTransportCore</a></li>
 <li class="toctree-l2"><a class="reference internal" href="utilitiescore.html">MarmotUtilitiesCore</a></li>
 </ul>
 </li>
@@ -595,6 +598,39 @@
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements15BoundaryElement23computeScalarLoadVectorEv">
 <span id="_CPPv3N6Marmot15Discretizations8Elements15BoundaryElement23computeScalarLoadVectorEv"></span><span id="_CPPv2N6Marmot15Discretizations8Elements15BoundaryElement23computeScalarLoadVectorEv"></span><span id="Marmot::Discretizations::Elements::BoundaryElement::computeScalarLoadVector"></span><span class="target" id="class_marmot_1_1_discretizations_1_1_elements_1_1_boundary_element_1a7bc31a8475392dad18416bf8625f2472"></span><a class="reference internal" href="mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">VectorXd</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">computeScalarLoadVector</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements15BoundaryElement23computeScalarLoadVectorEv" title="Link to this definition"></a><br /></dt>
 <dd><p>Compute the scalar (pressure) load vector for a unit pressure. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot15Discretizations8Elements15BoundaryElement37computeFieldDependentScalarLoadVectorERKN5Eigen8VectorXdERKNSt8functionIFvdRdRdEEERN5Eigen8VectorXdERN5Eigen8MatrixXdE">
+<span id="_CPPv3NK6Marmot15Discretizations8Elements15BoundaryElement37computeFieldDependentScalarLoadVectorERKN5Eigen8VectorXdERKNSt8functionIFvdRdRdEEERN5Eigen8VectorXdERN5Eigen8MatrixXdE"></span><span id="_CPPv2NK6Marmot15Discretizations8Elements15BoundaryElement37computeFieldDependentScalarLoadVectorERKN5Eigen8VectorXdERKNSt8functionIFvdRdRdEEERN5Eigen8VectorXdERN5Eigen8MatrixXdE"></span><span class="target" id="class_marmot_1_1_discretizations_1_1_elements_1_1_boundary_element_1a28f7174c66c843f92174250471205201"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">computeFieldDependentScalarLoadVector</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">VectorXd</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">boundaryField</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">(</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">loadDensity</span></span>, <a class="reference internal" href="mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">VectorXd</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">P</span></span>, <a class="reference internal" href="mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">MatrixXd</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">dP_dField</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6Marmot15Discretizations8Elements15BoundaryElement37computeFieldDependentScalarLoadVectorERKN5Eigen8VectorXdERKNSt8functionIFvdRdRdEEERN5Eigen8VectorXdERN5Eigen8MatrixXdE" title="Link to this definition"></a><br /></dt>
+<dd><p>Integrate a scalar surface load density which depends on a scalar field on the face, e.g. a convective (film) or a radiative heat flux. </p>
+<p>With the field <span class="math notranslate nohighlight">\(u = \mathbf{N}\,\mathbf{u}_b\)</span> interpolated from its values <span class="math notranslate nohighlight">\(\mathbf{u}_b\)</span> at the boundary nodes and the load density <span class="math notranslate nohighlight">\(f(u)\)</span> per unit area:     <div class="math notranslate nohighlight">
+\[  \mathbf{P} = \int_{\Gamma} \mathbf{N}^\mathsf{T} f(u)\,\mathrm{d}\Gamma,\qquad
+  \frac{\partial\mathbf{P}}{\partial\mathbf{u}_b}
+    = \int_{\Gamma} \mathbf{N}^\mathsf{T} f'(u)\,\mathbf{N}\,\mathrm{d}\Gamma,
+\]</div>
+ integrated over the ring for an axisymmetric boundary element. Both results are boundary-element-sized. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>boundaryField</strong> – <strong>[in]</strong> The nodal values <span class="math notranslate nohighlight">\(\mathbf{u}_b\)</span> at the boundary nodes, in boundary node order. </p></li>
+<li><p><strong>loadDensity</strong> – <strong>[in]</strong> Evaluates <span class="math notranslate nohighlight">\(f(u)\)</span> and <span class="math notranslate nohighlight">\(f'(u)\)</span>: called as loadDensity( u, f, dF_du ). </p></li>
+<li><p><strong>P</strong> – <strong>[out]</strong> The load vector. </p></li>
+<li><p><strong>dP_dField</strong> – <strong>[out]</strong> Its derivative with respect to <span class="math notranslate nohighlight">\(\mathbf{u}_b\)</span>. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot15Discretizations8Elements15BoundaryElement30getBoundaryNodeIndicesInParentEv">
+<span id="_CPPv3NK6Marmot15Discretizations8Elements15BoundaryElement30getBoundaryNodeIndicesInParentEv"></span><span id="_CPPv2NK6Marmot15Discretizations8Elements15BoundaryElement30getBoundaryNodeIndicesInParentEv"></span><span id="Marmot::Discretizations::Elements::BoundaryElement::getBoundaryNodeIndicesInParentC"></span><span class="target" id="class_marmot_1_1_discretizations_1_1_elements_1_1_boundary_element_1a8b592d99b89328310b3fc48305dc151c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">VectorXi</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">getBoundaryNodeIndicesInParent</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6Marmot15Discretizations8Elements15BoundaryElement30getBoundaryNodeIndicesInParentEv" title="Link to this definition"></a><br /></dt>
+<dd><p>The local node numbers in the parent element of the nodes of the boundary element. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>One zero based parent node number per boundary node, in boundary node order. </p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -936,6 +972,24 @@
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements7Element20DistributedLoadTypes15SurfaceTractionE">
 <span id="_CPPv3N6Marmot15Discretizations8Elements7Element20DistributedLoadTypes15SurfaceTractionE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements7Element20DistributedLoadTypes15SurfaceTractionE"></span><span class="target" id="class_marmot_1_1_discretizations_1_1_elements_1_1_element_1a7fb37496e1f3ed20eb957e3368ed75faa2bf845491316cc456238850e39fc831b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SurfaceTraction</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements7Element20DistributedLoadTypes15SurfaceTractionE" title="Link to this definition"></a><br /></dt>
 <dd><p>Surface traction vector. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements7Element20DistributedLoadTypes8HeatFluxE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements7Element20DistributedLoadTypes8HeatFluxE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements7Element20DistributedLoadTypes8HeatFluxE"></span><span class="target" id="class_marmot_1_1_discretizations_1_1_elements_1_1_element_1a7fb37496e1f3ed20eb957e3368ed75faa50734a7f1700d8d45d9223a071606db5"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HeatFlux</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements7Element20DistributedLoadTypes8HeatFluxE" title="Link to this definition"></a><br /></dt>
+<dd><p>Prescribed heat flux into the body per unit area: load = [q]. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements7Element20DistributedLoadTypes8HeatFilmE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements7Element20DistributedLoadTypes8HeatFilmE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements7Element20DistributedLoadTypes8HeatFilmE"></span><span class="target" id="class_marmot_1_1_discretizations_1_1_elements_1_1_element_1a7fb37496e1f3ed20eb957e3368ed75faa4ac7d89492eab266a90358159dcf4775"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HeatFilm</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements7Element20DistributedLoadTypes8HeatFilmE" title="Link to this definition"></a><br /></dt>
+<dd><p>Convective (film) heat flux out of the body, q = h (T - T_inf): load = [h, T_inf]. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements7Element20DistributedLoadTypes13HeatRadiationE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements7Element20DistributedLoadTypes13HeatRadiationE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements7Element20DistributedLoadTypes13HeatRadiationE"></span><span class="target" id="class_marmot_1_1_discretizations_1_1_elements_1_1_element_1a7fb37496e1f3ed20eb957e3368ed75faa2b14ff81e2eb8596f45508c652723976"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HeatRadiation</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements7Element20DistributedLoadTypes13HeatRadiationE" title="Link to this definition"></a><br /></dt>
+<dd><p>Radiative heat flux out of the body, q = c ((T - T_0)^4 - (T_inf - T_0)^4), c the product of the emissivity and the Stefan-Boltzmann constant, T_0 the absolute zero of the temperature scale (0 for K, -273.15 for degrees Celsius): load = [c, T_inf, T_0] </p>
 </dd></dl>
 
 </dd></dl>
@@ -4964,26 +5018,28 @@ J_0 w\)</span>, without forming the B-operator. </p>
 <em>#include &lt;vector&gt;</em></div>
 <p>Include dependency graph for MarmotConsistentMass.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-b3b83064b800a7784b7afc4c08b0124e6c3ee964.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-7e3da23a76c4201f73d1b233c646e329f25a146c.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
     &quot;1&quot; [label=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteElementCore/include/Marmot/MarmotConsistentMass.h&quot; tooltip=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteElementCore/include/Marmot/MarmotConsistentMass.h&quot; fillcolor=&quot;#BFBFBF&quot;]
     &quot;2&quot; [label=&quot;Marmot/MarmotFiniteElement.h&quot; tooltip=&quot;Marmot/MarmotFiniteElement.h&quot;]
-    &quot;6&quot; [label=&quot;Eigen/Core&quot; tooltip=&quot;Eigen/Core&quot;]
+    &quot;7&quot; [label=&quot;Eigen/Core&quot; tooltip=&quot;Eigen/Core&quot;]
     &quot;3&quot; [label=&quot;Marmot/MarmotTypedefs.h&quot; tooltip=&quot;Marmot/MarmotTypedefs.h&quot;]
-    &quot;7&quot; [label=&quot;cstddef&quot; tooltip=&quot;cstddef&quot;]
-    &quot;8&quot; [label=&quot;limits&quot; tooltip=&quot;limits&quot;]
-    &quot;4&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
-    &quot;5&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
+    &quot;8&quot; [label=&quot;cstddef&quot; tooltip=&quot;cstddef&quot;]
+    &quot;4&quot; [label=&quot;functional&quot; tooltip=&quot;functional&quot;]
+    &quot;9&quot; [label=&quot;limits&quot; tooltip=&quot;limits&quot;]
+    &quot;5&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
+    &quot;6&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;2&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -5332,22 +5388,26 @@ J_0 w\)</span>, without forming the B-operator. </p>
 <dd><div class="docutils container">
 <em>#include “Marmot/MarmotTypedefs.h”</em></div>
 <div class="docutils container">
+<em>#include &lt;functional&gt;</em></div>
+<div class="docutils container">
 <em>#include &lt;stdexcept&gt;</em></div>
 <div class="docutils container">
 <em>#include &lt;vector&gt;</em></div>
 <p>Include dependency graph for MarmotFiniteElement.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-55f4db1e9553ff4899160af7358ab722feaa4d1d.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-8a198af6b37cca1b0ac77c8dbaa43c634ccd38b1.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
     &quot;1&quot; [label=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteElementCore/include/Marmot/MarmotFiniteElement.h&quot; tooltip=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteElementCore/include/Marmot/MarmotFiniteElement.h&quot; fillcolor=&quot;#BFBFBF&quot;]
     &quot;2&quot; [label=&quot;Marmot/MarmotTypedefs.h&quot; tooltip=&quot;Marmot/MarmotTypedefs.h&quot;]
-    &quot;3&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
-    &quot;4&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
+    &quot;3&quot; [label=&quot;functional&quot; tooltip=&quot;functional&quot;]
+    &quot;4&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
+    &quot;5&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -5443,31 +5503,33 @@ J_0 w\)</span>, without forming the B-operator. </p>
 <em>#include &lt;stdexcept&gt;</em></div>
 <p>Include dependency graph for MarmotGeometryElement.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-6337f25a6f6e03430c7be66b07a6d95c66ae25ea.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-78bb4c64a4cc008d34e082e8ee32704e143ebeca.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
     &quot;2&quot; [label=&quot;Marmot/MarmotFiniteElement.h&quot; tooltip=&quot;Marmot/MarmotFiniteElement.h&quot;]
     &quot;1&quot; [label=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteElementCore/include/Marmot/MarmotGeometryElement.h&quot; tooltip=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteElementCore/include/Marmot/MarmotGeometryElement.h&quot; fillcolor=&quot;#BFBFBF&quot;]
-    &quot;6&quot; [label=&quot;Marmot/MarmotJournal.h&quot; tooltip=&quot;Marmot/MarmotJournal.h&quot;]
+    &quot;7&quot; [label=&quot;Marmot/MarmotJournal.h&quot; tooltip=&quot;Marmot/MarmotJournal.h&quot;]
     &quot;3&quot; [label=&quot;Marmot/MarmotTypedefs.h&quot; tooltip=&quot;Marmot/MarmotTypedefs.h&quot;]
-    &quot;7&quot; [label=&quot;Marmot/MarmotVoigt.h&quot; tooltip=&quot;Marmot/MarmotVoigt.h&quot;]
-    &quot;8&quot; [label=&quot;cmath&quot; tooltip=&quot;cmath&quot;]
-    &quot;9&quot; [label=&quot;iostream&quot; tooltip=&quot;iostream&quot;]
-    &quot;10&quot; [label=&quot;map&quot; tooltip=&quot;map&quot;]
-    &quot;4&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
-    &quot;5&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
+    &quot;8&quot; [label=&quot;Marmot/MarmotVoigt.h&quot; tooltip=&quot;Marmot/MarmotVoigt.h&quot;]
+    &quot;9&quot; [label=&quot;cmath&quot; tooltip=&quot;cmath&quot;]
+    &quot;4&quot; [label=&quot;functional&quot; tooltip=&quot;functional&quot;]
+    &quot;10&quot; [label=&quot;iostream&quot; tooltip=&quot;iostream&quot;]
+    &quot;11&quot; [label=&quot;map&quot; tooltip=&quot;map&quot;]
+    &quot;5&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
+    &quot;6&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
     &quot;2&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;2&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -5492,29 +5554,31 @@ J_0 w\)</span>, without forming the B-operator. </p>
 <em>#include &lt;string&gt;</em></div>
 <p>Include dependency graph for MarmotGeometryInterfaceElement.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-34bf90e359592b9c41484a7501ad7c063f9b1a58.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-4897b81a1763898d429562183672ec0d0c2b59b3.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
     &quot;2&quot; [label=&quot;Marmot/MarmotFiniteElement.h&quot; tooltip=&quot;Marmot/MarmotFiniteElement.h&quot;]
     &quot;1&quot; [label=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteElementCore/include/Marmot/MarmotGeometryInterfaceElement.h&quot; tooltip=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteElementCore/include/Marmot/MarmotGeometryInterfaceElement.h&quot; fillcolor=&quot;#BFBFBF&quot;]
-    &quot;6&quot; [label=&quot;Eigen/Dense&quot; tooltip=&quot;Eigen/Dense&quot;]
+    &quot;7&quot; [label=&quot;Eigen/Dense&quot; tooltip=&quot;Eigen/Dense&quot;]
     &quot;3&quot; [label=&quot;Marmot/MarmotTypedefs.h&quot; tooltip=&quot;Marmot/MarmotTypedefs.h&quot;]
-    &quot;7&quot; [label=&quot;cmath&quot; tooltip=&quot;cmath&quot;]
-    &quot;8&quot; [label=&quot;map&quot; tooltip=&quot;map&quot;]
-    &quot;4&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
-    &quot;9&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
-    &quot;5&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
+    &quot;8&quot; [label=&quot;cmath&quot; tooltip=&quot;cmath&quot;]
+    &quot;4&quot; [label=&quot;functional&quot; tooltip=&quot;functional&quot;]
+    &quot;9&quot; [label=&quot;map&quot; tooltip=&quot;map&quot;]
+    &quot;5&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
+    &quot;10&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
+    &quot;6&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
     &quot;2&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;2&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -5535,27 +5599,29 @@ J_0 w\)</span>, without forming the B-operator. </p>
 <em>#include &lt;limits&gt;</em></div>
 <p>Include dependency graph for MarmotMassLumping.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-2416a633b7af5ecf3c09c89fd57d8252cb4dcfdb.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-d0cabd4a6962b89e9da4939abe54f9429b8a47ed.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
     &quot;2&quot; [label=&quot;Marmot/MarmotFiniteElement.h&quot; tooltip=&quot;Marmot/MarmotFiniteElement.h&quot;]
     &quot;1&quot; [label=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteElementCore/include/Marmot/MarmotMassLumping.h&quot; tooltip=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteElementCore/include/Marmot/MarmotMassLumping.h&quot; fillcolor=&quot;#BFBFBF&quot;]
-    &quot;6&quot; [label=&quot;Eigen/Core&quot; tooltip=&quot;Eigen/Core&quot;]
+    &quot;7&quot; [label=&quot;Eigen/Core&quot; tooltip=&quot;Eigen/Core&quot;]
     &quot;3&quot; [label=&quot;Marmot/MarmotTypedefs.h&quot; tooltip=&quot;Marmot/MarmotTypedefs.h&quot;]
-    &quot;7&quot; [label=&quot;algorithm&quot; tooltip=&quot;algorithm&quot;]
-    &quot;8&quot; [label=&quot;cmath&quot; tooltip=&quot;cmath&quot;]
-    &quot;9&quot; [label=&quot;limits&quot; tooltip=&quot;limits&quot;]
-    &quot;4&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
-    &quot;5&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
+    &quot;8&quot; [label=&quot;algorithm&quot; tooltip=&quot;algorithm&quot;]
+    &quot;9&quot; [label=&quot;cmath&quot; tooltip=&quot;cmath&quot;]
+    &quot;4&quot; [label=&quot;functional&quot; tooltip=&quot;functional&quot;]
+    &quot;10&quot; [label=&quot;limits&quot; tooltip=&quot;limits&quot;]
+    &quot;5&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
+    &quot;6&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
     &quot;2&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;2&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>

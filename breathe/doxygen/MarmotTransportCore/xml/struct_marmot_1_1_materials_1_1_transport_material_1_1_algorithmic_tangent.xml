@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_materials_1_1_transport_material_1_1_algorithmic_tangent" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::Materials::TransportMaterial::AlgorithmicTangent</compoundname>
+    <includes refid="_marmot_transport_material_8h" local="no">MarmotTransportMaterial.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_transport_material_1_1_algorithmic_tangent_1ad549d0ffd992ec95bb8ae18d441f3684" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_transport_material_1a7d93988d00d4bb207faf122a6a8113cf" kindref="member">FieldMatrix</ref></type>
+        <definition>FieldMatrix Marmot::Materials::TransportMaterial::AlgorithmicTangent::dContentIncrement_dField</definition>
+        <argsstring></argsstring>
+        <name>dContentIncrement_dField</name>
+        <qualifiedname>Marmot::Materials::TransportMaterial::AlgorithmicTangent::dContentIncrement_dField</qualifiedname>
+        <briefdescription>
+<para><formula id="15">$\partial\Delta m_a / \partial\phi_b$</formula> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="124" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="124" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_transport_material_1_1_algorithmic_tangent_1a09e661a37e31ece8f93d75eef4145c7c" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_transport_material_1ad1fc8be49cc7e07504f72a3e0ecd2143" kindref="member">FluxFieldMatrix</ref></type>
+        <definition>FluxFieldMatrix Marmot::Materials::TransportMaterial::AlgorithmicTangent::dFlux_dField</definition>
+        <argsstring></argsstring>
+        <name>dFlux_dField</name>
+        <qualifiedname>Marmot::Materials::TransportMaterial::AlgorithmicTangent::dFlux_dField</qualifiedname>
+        <briefdescription>
+<para><formula id="16">$\partial\mathbf{q}_a / \partial\phi_b$</formula> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="125" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="125" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_transport_material_1_1_algorithmic_tangent_1ad9dc85f22238a90ee0c905ed883332c7" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_transport_material_1a6f15347391d869b6044c3a957fa92235" kindref="member">FluxGradientMatrix</ref></type>
+        <definition>FluxGradientMatrix Marmot::Materials::TransportMaterial::AlgorithmicTangent::dFlux_dGradient</definition>
+        <argsstring></argsstring>
+        <name>dFlux_dGradient</name>
+        <qualifiedname>Marmot::Materials::TransportMaterial::AlgorithmicTangent::dFlux_dGradient</qualifiedname>
+        <briefdescription>
+<para><formula id="17">$\partial\mathbf{q}_a / \partial\nabla\phi_b$</formula> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="126" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="126" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_transport_material_1_1_algorithmic_tangent_1a3940b5ba6b1e7af053514d4fc153ebd6" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_transport_material_1a7d93988d00d4bb207faf122a6a8113cf" kindref="member">FieldMatrix</ref></type>
+        <definition>FieldMatrix Marmot::Materials::TransportMaterial::AlgorithmicTangent::dSource_dField</definition>
+        <argsstring></argsstring>
+        <name>dSource_dField</name>
+        <qualifiedname>Marmot::Materials::TransportMaterial::AlgorithmicTangent::dSource_dField</qualifiedname>
+        <briefdescription>
+<para><formula id="18">$\partial r_a / \partial\phi_b$</formula> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="127" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="127" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The algorithmic tangent of the response with respect to the fields and gradients at the end of the increment. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="123" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="123" bodyend="128"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_algorithmic_tangent_1ad549d0ffd992ec95bb8ae18d441f3684" prot="public" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial::AlgorithmicTangent</scope><name>dContentIncrement_dField</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_algorithmic_tangent_1a09e661a37e31ece8f93d75eef4145c7c" prot="public" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial::AlgorithmicTangent</scope><name>dFlux_dField</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_algorithmic_tangent_1ad9dc85f22238a90ee0c905ed883332c7" prot="public" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial::AlgorithmicTangent</scope><name>dFlux_dGradient</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_algorithmic_tangent_1a3940b5ba6b1e7af053514d4fc153ebd6" prot="public" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial::AlgorithmicTangent</scope><name>dSource_dField</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

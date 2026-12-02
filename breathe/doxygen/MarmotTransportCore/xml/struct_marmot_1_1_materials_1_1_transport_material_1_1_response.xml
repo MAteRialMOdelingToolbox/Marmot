@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_materials_1_1_transport_material_1_1_response" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::Materials::TransportMaterial::Response</compoundname>
+    <includes refid="_marmot_transport_material_8h" local="no">MarmotTransportMaterial.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_transport_material_1_1_response_1a54441c46e0fc7811bc90e1b16f9b561f" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_transport_material_1a877f5593656eac70209345f2cf302309" kindref="member">FieldVector</ref></type>
+        <definition>FieldVector Marmot::Materials::TransportMaterial::Response::contentIncrement</definition>
+        <argsstring></argsstring>
+        <name>contentIncrement</name>
+        <qualifiedname>Marmot::Materials::TransportMaterial::Response::contentIncrement</qualifiedname>
+        <briefdescription>
+<para><formula id="7">$\Delta m_a = m_a(\boldsymbol{\phi}_{n+1}) - m_a(\boldsymbol{\phi}_n)$</formula> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="116" column="22" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="116" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_transport_material_1_1_response_1a39dfa3543a9f76034d3813020a478b76" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_transport_material_1aaa5817ea5d805c3c473ed23b5ad10080" kindref="member">GradientVector</ref></type>
+        <definition>GradientVector Marmot::Materials::TransportMaterial::Response::flux</definition>
+        <argsstring></argsstring>
+        <name>flux</name>
+        <qualifiedname>Marmot::Materials::TransportMaterial::Response::flux</qualifiedname>
+        <briefdescription>
+<para><formula id="13">$\mathbf{q}_a$</formula> at the end of the increment, three components per field </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="117" column="22" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="117" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_transport_material_1_1_response_1ad0f8124fd9caf5e0db66cbacf58c6793" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_transport_material_1a877f5593656eac70209345f2cf302309" kindref="member">FieldVector</ref></type>
+        <definition>FieldVector Marmot::Materials::TransportMaterial::Response::source</definition>
+        <argsstring></argsstring>
+        <name>source</name>
+        <qualifiedname>Marmot::Materials::TransportMaterial::Response::source</qualifiedname>
+        <briefdescription>
+<para><formula id="14">$r_a$</formula>, volumetric production rate at the end of the increment </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="118" column="22" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="118" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_transport_material_1_1_response_1af8f2683c5602b8d8eb6ce60dda669db6" prot="public" static="no" mutable="no">
+        <type>double *</type>
+        <definition>double* Marmot::Materials::TransportMaterial::Response::stateVars</definition>
+        <argsstring></argsstring>
+        <name>stateVars</name>
+        <qualifiedname>Marmot::Materials::TransportMaterial::Response::stateVars</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+<para>state variables: values at the beginning of the increment on entry </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="119" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="119" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The response of the material at the end of the increment. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="115" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="115" bodyend="120"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_response_1a54441c46e0fc7811bc90e1b16f9b561f" prot="public" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial::Response</scope><name>contentIncrement</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_response_1a39dfa3543a9f76034d3813020a478b76" prot="public" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial::Response</scope><name>flux</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_response_1ad0f8124fd9caf5e0db66cbacf58c6793" prot="public" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial::Response</scope><name>source</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_response_1af8f2683c5602b8d8eb6ce60dda669db6" prot="public" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial::Response</scope><name>stateVars</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

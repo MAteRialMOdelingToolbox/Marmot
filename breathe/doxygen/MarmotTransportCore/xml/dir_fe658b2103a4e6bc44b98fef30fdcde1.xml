@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_fe658b2103a4e6bc44b98fef30fdcde1" kind="dir">
+    <compoundname>/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include</compoundname>
+    <innerdir refid="dir_35934b0be54c8cd45d5befe498dff886">/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot</innerdir>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/"/>
+  </compounddef>
+</doxygen>

@@ -12,6 +12,8 @@
     <member refid="class_marmot_1_1_discretizations_1_1_elements_1_1_boundary_element_1a5a9d3964011899492bb19bbfdec6e49a" kind="variable"><name>coordinates</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_elements_1_1_boundary_element_1a1350aca5001afd981703c1e77ce783b2" kind="function"><name>BoundaryElement</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_elements_1_1_boundary_element_1a7bc31a8475392dad18416bf8625f2472" kind="function"><name>computeScalarLoadVector</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_elements_1_1_boundary_element_1a28f7174c66c843f92174250471205201" kind="function"><name>computeFieldDependentScalarLoadVector</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_elements_1_1_boundary_element_1a8b592d99b89328310b3fc48305dc151c" kind="function"><name>getBoundaryNodeIndicesInParent</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_elements_1_1_boundary_element_1a111d60ec628cfcb224571cbf34e7bcb2" kind="function"><name>computeDScalarLoadVector_dCoordinates</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_elements_1_1_boundary_element_1abc027b63598e4b76987d1350b7918701" kind="function"><name>computeSurfaceNormalVectorialLoadVector</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_elements_1_1_boundary_element_1a3e8715c47360084aa06b500e7a7846b5" kind="function"><name>computeSurfaceNormalVectorialLoadVectorForAxisymmetricElements</name></member>
@@ -56,6 +58,9 @@
     <member refid="class_marmot_1_1_discretizations_1_1_elements_1_1_element_1a7fb37496e1f3ed20eb957e3368ed75faa8a14b7949f9b56bd11c790176e657204" kind="enumvalue"><name>Pressure</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_elements_1_1_element_1a7fb37496e1f3ed20eb957e3368ed75faa1bec408a27828ff9989811d49e2a39c3" kind="enumvalue"><name>SurfaceTorsion</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_elements_1_1_element_1a7fb37496e1f3ed20eb957e3368ed75faa2bf845491316cc456238850e39fc831b" kind="enumvalue"><name>SurfaceTraction</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_elements_1_1_element_1a7fb37496e1f3ed20eb957e3368ed75faa50734a7f1700d8d45d9223a071606db5" kind="enumvalue"><name>HeatFlux</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_elements_1_1_element_1a7fb37496e1f3ed20eb957e3368ed75faa4ac7d89492eab266a90358159dcf4775" kind="enumvalue"><name>HeatFilm</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_elements_1_1_element_1a7fb37496e1f3ed20eb957e3368ed75faa2b14ff81e2eb8596f45508c652723976" kind="enumvalue"><name>HeatRadiation</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_elements_1_1_element_1a2779ed04727b13059805194acf951c7e" kind="function"><name>~Element</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_elements_1_1_element_1a07a2925b44c1cf5d164d712e9f49b274" kind="function"><name>getNumberOfRequiredStateVars</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_elements_1_1_element_1ab5119c9d217cc4567c5e5fc0dd9d8b78" kind="function"><name>getNodeFields</name></member>

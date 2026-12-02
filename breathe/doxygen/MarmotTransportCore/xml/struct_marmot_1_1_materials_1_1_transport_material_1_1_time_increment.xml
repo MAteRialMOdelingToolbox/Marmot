@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_materials_1_1_transport_material_1_1_time_increment" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::Materials::TransportMaterial::TimeIncrement</compoundname>
+    <includes refid="_marmot_transport_material_8h" local="no">MarmotTransportMaterial.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_transport_material_1_1_time_increment_1ae13a5ed436f1a035782fe95c10bbde0f" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Marmot::Materials::TransportMaterial::TimeIncrement::time</definition>
+        <argsstring></argsstring>
+        <name>time</name>
+        <qualifiedname>Marmot::Materials::TransportMaterial::TimeIncrement::time</qualifiedname>
+        <briefdescription>
+<para>time at the beginning of the increment </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="132" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="132" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_transport_material_1_1_time_increment_1a971c24846530941e049b1c89ed45a792" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Marmot::Materials::TransportMaterial::TimeIncrement::dT</definition>
+        <argsstring></argsstring>
+        <name>dT</name>
+        <qualifiedname>Marmot::Materials::TransportMaterial::TimeIncrement::dT</qualifiedname>
+        <briefdescription>
+<para>size of the time increment </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="133" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="133" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Time at the beginning of the increment and size of the time increment. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="131" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="131" bodyend="134"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_time_increment_1a971c24846530941e049b1c89ed45a792" prot="public" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial::TimeIncrement</scope><name>dT</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_time_increment_1ae13a5ed436f1a035782fe95c10bbde0f" prot="public" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial::TimeIncrement</scope><name>time</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

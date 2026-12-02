@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_materials_1_1_transport_material_1_1_field_state" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::Materials::TransportMaterial::FieldState</compoundname>
+    <includes refid="_marmot_transport_material_8h" local="no">MarmotTransportMaterial.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_transport_material_1_1_field_state_1a1a5ece312f58bb540da728c08a948c6a" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_transport_material_1a877f5593656eac70209345f2cf302309" kindref="member">FieldVector</ref></type>
+        <definition>FieldVector Marmot::Materials::TransportMaterial::FieldState::field</definition>
+        <argsstring></argsstring>
+        <name>field</name>
+        <qualifiedname>Marmot::Materials::TransportMaterial::FieldState::field</qualifiedname>
+        <briefdescription>
+<para><formula id="10">$\boldsymbol{\phi}_{n+1}$</formula>, the fields at the end of the increment </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="109" column="22" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="109" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_transport_material_1_1_field_state_1a4e58aa3f068964a6ac7260796887649c" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_transport_material_1a877f5593656eac70209345f2cf302309" kindref="member">FieldVector</ref></type>
+        <definition>FieldVector Marmot::Materials::TransportMaterial::FieldState::fieldOld</definition>
+        <argsstring></argsstring>
+        <name>fieldOld</name>
+        <qualifiedname>Marmot::Materials::TransportMaterial::FieldState::fieldOld</qualifiedname>
+        <briefdescription>
+<para><formula id="11">$\boldsymbol{\phi}_n$</formula>, the fields at the beginning of the increment </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="110" column="22" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="110" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_transport_material_1_1_field_state_1a0517057c0d537e2d2230cd32e6f80976" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_transport_material_1aaa5817ea5d805c3c473ed23b5ad10080" kindref="member">GradientVector</ref></type>
+        <definition>GradientVector Marmot::Materials::TransportMaterial::FieldState::gradient</definition>
+        <argsstring></argsstring>
+        <name>gradient</name>
+        <qualifiedname>Marmot::Materials::TransportMaterial::FieldState::gradient</qualifiedname>
+        <briefdescription>
+<para><formula id="12">$\nabla\boldsymbol{\phi}_{n+1}$</formula>, three components per field </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="111" column="22" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="111" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The fields at a material point. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="108" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="108" bodyend="112"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_field_state_1a1a5ece312f58bb540da728c08a948c6a" prot="public" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial::FieldState</scope><name>field</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_field_state_1a4e58aa3f068964a6ac7260796887649c" prot="public" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial::FieldState</scope><name>fieldOld</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_field_state_1a0517057c0d537e2d2230cd32e6f80976" prot="public" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial::FieldState</scope><name>gradient</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

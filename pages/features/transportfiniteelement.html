@@ -1,0 +1,864 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transport Finite Element (heat conduction) &mdash; Marmot  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=6bdb3f50" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/configmacros"]}, "tex": {"packages": {"[+]": ["configmacros"]}, "macros": {"sig": "\\boldsymbol{\\sigma}", "sigRate": "\\dot{\\sig}", "eps": "\\boldsymbol{\\varepsilon}", "epsE": "\\eps^{\\mathrm{el}}", "epsERate": "\\dot{\\eps}^{\\mathrm{el}}", "epsVE": "\\eps^{\\mathrm{ve}}", "epsVERate": "\\dot{\\eps}^{\\mathrm{ve}}", "epsF": "\\eps^{\\mathrm{f}}", "epsFRate": "\\dot{\\eps}^{\\mathrm{f}}", "epsDC": "\\eps^{\\mathrm{dc}}", "epsDCRate": "\\dot{\\eps}^{\\mathrm{dc}}", "epsSHR": "\\eps^{\\mathrm{shr}}", "epsRate": "\\dot{\\eps}", "Cel": "\\mathbb{C}", "CelInv": "\\mathbb{C}^{-1}", "DelNu": "\\mathbb{D}_\\nu", "PhiRate": "\\dot{\\Phi}", "JRate": "\\dot{J}", "kl": "\\kappa", "knl": "\\bar{\\kl}", "Nk": "\\mathbf{N}^{\\mathrm{\\knl}}", "fuint": "f^{\\mathrm{u}}_\\mathrm{int,e}", "fext": "f_\\mathrm{ext,e}", "fextb": "f_\\mathrm{ext,e}^\\mathrm{b}", "fextp": "f_\\mathrm{ext,e}^\\mathrm{p}", "fk": "f^{\\mathrm{\\knl}}_\\mathrm{e}", "qu": "q^{\\mathrm{u}}", "qk": "q^{\\mathrm{\\knl}}", "ru": "r^{\\mathrm{u}}", "rk": "r^{\\mathrm{\\knl}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Explicit dynamics devices" href="explicitdynamicsdevices.html" />
+    <link rel="prev" title="Embedded Bond Element" href="embeddedbondelement.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Marmot
+              <img src="../../_static/marmot_transparent.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interfaces.html">Interfaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python_bindings.html">Python Bindings</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../features.html">Features</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="voigtnotation.html">Voigt Notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="automaticdifferentiation.html">Automatic Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="materials.html">Material models</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="elements.html">Finite elements</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="displacementfiniteelement.html">Displacement Finite Element</a></li>
+<li class="toctree-l3"><a class="reference internal" href="displacementfinitestrainelement.html">Displacement Finite Strain Element</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generalgradientenhanceddisplacementfiniteelement.html">General Gradient-Enhanced Displacement Finite Element</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gradientenhancedfinitestraindisplacementelement.html">Gradient-Enhanced Finite-Strain Displacement Element</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interfacefiniteelement.html">Interface Finite Element</a></li>
+<li class="toctree-l3"><a class="reference internal" href="beamelement.html">Beam Element</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trusselement.html">Truss Element</a></li>
+<li class="toctree-l3"><a class="reference internal" href="embeddedbondelement.html">Embedded Bond Element</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Transport Finite Element (heat conduction)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#theory">Theory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#elements">Elements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#loads">Loads</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="explicitdynamicsdevices.html">Explicit dynamics devices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="energygradients.html">Energy gradients</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="meshfree.html">Meshfree methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Code documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../publications.html">Publications</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Marmot</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../features.html">Features</a></li>
+          <li class="breadcrumb-item"><a href="elements.html">Finite elements</a></li>
+      <li class="breadcrumb-item active">Transport Finite Element (heat conduction)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/features/transportfiniteelement.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="transport-finite-element-heat-conduction">
+<span id="transportfiniteelement"></span><h1>Transport Finite Element (heat conduction)<a class="headerlink" href="#transport-finite-element-heat-conduction" title="Link to this heading"></a></h1>
+<section id="theory">
+<h2>Theory<a class="headerlink" href="#theory" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">TransportFiniteElement&lt;</span> <span class="pre">nDim,</span> <span class="pre">nNodes,</span> <span class="pre">nFields</span> <span class="pre">&gt;</span></code> integrates the balance of <span class="math notranslate nohighlight">\(n_f\)</span> scalar fields
+<span class="math notranslate nohighlight">\(\phi_a\)</span> (the temperature for heat conduction),</p>
+<div class="math notranslate nohighlight">
+\[\dot m_a + \nabla\cdot\mathbf{q}_a = r_a + s_a ,\]</div>
+<p>with the content <span class="math notranslate nohighlight">\(m_a\)</span> (enthalpy per unit volume), the flux <span class="math notranslate nohighlight">\(\mathbf{q}_a\)</span> and the material source
+<span class="math notranslate nohighlight">\(r_a\)</span> of a transport material (<a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterialE" title="Marmot::Materials::TransportMaterial"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Marmot::Materials::TransportMaterial</span></code></a>), and the external body source
+<span class="math notranslate nohighlight">\(s_a\)</span>. On the boundary, the field is prescribed or the outward normal flux <span class="math notranslate nohighlight">\(q_{n,a}\)</span> is given by a surface
+load. The weak form is</p>
+<div class="math notranslate nohighlight">
+\[\int_\Omega \delta\phi_a\,\dot m_a\,\mathrm{d}V - \int_\Omega \nabla\delta\phi_a\cdot\mathbf{q}_a\,\mathrm{d}V
+- \int_\Omega \delta\phi_a\,r_a\,\mathrm{d}V
+= \int_\Omega \delta\phi_a\,s_a\,\mathrm{d}V - \int_\Gamma \delta\phi_a\,q_{n,a}\,\mathrm{d}\Gamma .\]</div>
+<p>Time integration is backward Euler in conservative form,
+<span class="math notranslate nohighlight">\(\dot m_a \approx (m_a(\boldsymbol\phi_{n+1}) - m_a(\boldsymbol\phi_n))/\Delta t\)</span>, which conserves the content also for
+a field dependent capacity. With the interpolation operator <span class="math notranslate nohighlight">\(\mathbf{N}_\phi\)</span> and the gradient operator
+<span class="math notranslate nohighlight">\(\mathbf{B}_\phi\)</span> (three rows per field, padded with zeros in 2D), the residual and its consistent tangent are</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{P}_e = \sum_{qp} \Big[ \mathbf{N}_\phi^\mathsf{T}\big(\tfrac{\Delta\mathbf{m}}{\Delta t} - \mathbf{r}\big)
+- \mathbf{B}_\phi^\mathsf{T}\mathbf{q} \Big] J_0 w, \qquad
+\mathbf{K}_e = \sum_{qp} \Big[ \mathbf{N}_\phi^\mathsf{T}\big(\tfrac{1}{\Delta t}
+\tfrac{\partial\Delta\mathbf{m}}{\partial\boldsymbol\phi} - \tfrac{\partial\mathbf{r}}{\partial\boldsymbol\phi}\big)
+\mathbf{N}_\phi - \mathbf{B}_\phi^\mathsf{T}\big(\tfrac{\partial\mathbf{q}}{\partial\boldsymbol\phi}\mathbf{N}_\phi
++ \tfrac{\partial\mathbf{q}}{\partial\nabla\boldsymbol\phi}\mathbf{B}_\phi\big) \Big] J_0 w,\]</div>
+<p>with <span class="math notranslate nohighlight">\(J_0 w\)</span> including the thickness (plane), <span class="math notranslate nohighlight">\(2\pi r\)</span> (axisymmetric) or 1 (solid). A zero time increment
+lets no time pass: the element balances the content increment only (<span class="math notranslate nohighlight">\(\mathbf{P}_e = \sum
+\mathbf{N}_\phi^\mathsf{T}\Delta\mathbf{m}\,J_0 w\)</span>) and the loads vanish, unless the material has no storage
+(zero capacity), which gives the steady state equations for any time increment.</p>
+<p>The dofs are ordered node by node, the fields of a node in the order of the element’s field names.</p>
+</section>
+<section id="elements">
+<h2>Elements<a class="headerlink" href="#elements" title="Link to this heading"></a></h2>
+<p>Named after the diffusive heat transfer elements of Abaqus, with a suffix for the nodal fields (<code class="docutils literal notranslate"><span class="pre">T</span></code>: temperature):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Section</p></th>
+<th class="head"><p>Shape</p></th>
+<th class="head"><p>Quadrature</p></th>
+<th class="head"><p>Fields</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DC2D3T</span></code></p></td>
+<td><p>plane</p></td>
+<td><p>Tri3</p></td>
+<td><p>3 points</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DC2D4T</span></code></p></td>
+<td><p>plane</p></td>
+<td><p>Quad4</p></td>
+<td><p>2 x 2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DC2D8T</span></code></p></td>
+<td><p>plane</p></td>
+<td><p>Quad8</p></td>
+<td><p>3 x 3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DCAX4T</span></code></p></td>
+<td><p>axisym.</p></td>
+<td><p>Quad4</p></td>
+<td><p>2 x 2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DCAX8T</span></code></p></td>
+<td><p>axisym.</p></td>
+<td><p>Quad8</p></td>
+<td><p>3 x 3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DC3D4T</span></code></p></td>
+<td><p>solid</p></td>
+<td><p>Tetra4</p></td>
+<td><p>4 points</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DC3D8T</span></code></p></td>
+<td><p>solid</p></td>
+<td><p>Hexa8</p></td>
+<td><p>2 x 2 x 2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DC3D20T</span></code></p></td>
+<td><p>solid</p></td>
+<td><p>Hexa20</p></td>
+<td><p>3 x 3 x 3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Element properties: the thickness of plane elements. Axisymmetric elements use <span class="math notranslate nohighlight">\(r = x_1 \geq 0\)</span>,
+<span class="math notranslate nohighlight">\(z = x_2\)</span>, and integrate over the full ring.</p>
+</section>
+<section id="loads">
+<h2>Loads<a class="headerlink" href="#loads" title="Link to this heading"></a></h2>
+<p>Distributed loads act on the field <code class="docutils literal notranslate"><span class="pre">temperature</span></code> (load values in brackets); plane elements multiply by the
+thickness, axisymmetric ones integrate over the ring:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">HeatFlux</span></code> [<span class="math notranslate nohighlight">\(\bar q\)</span>]: heat flux into the body per unit area, <span class="math notranslate nohighlight">\(q_n = -\bar q\)</span>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HeatFilm</span></code> [<span class="math notranslate nohighlight">\(h, T_\infty\)</span>]: convection, <span class="math notranslate nohighlight">\(q_n = h\,(T - T_\infty)\)</span>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HeatRadiation</span></code> [<span class="math notranslate nohighlight">\(c, T_\infty, T_0\)</span>]: radiation, <span class="math notranslate nohighlight">\(q_n = c\,((T-T_0)^4 - (T_\infty-T_0)^4)\)</span>, with
+<span class="math notranslate nohighlight">\(c = \varepsilon\sigma\)</span> and <span class="math notranslate nohighlight">\(T_0\)</span> the absolute zero of the temperature scale (0 for K, -273.15 for °C).</p></li>
+</ul>
+<p>Film and radiation depend on the temperature and add their tangent. The body force is a volumetric heat source, one
+value per field.</p>
+<p>States per quadrature point: <code class="docutils literal notranslate"><span class="pre">field</span></code>, <code class="docutils literal notranslate"><span class="pre">field</span> <span class="pre">gradient</span></code>, <code class="docutils literal notranslate"><span class="pre">flux</span></code> (three components per field), and the states of
+the material.</p>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I_i_i_iEN6Marmot15Discretizations8Elements22TransportFiniteElementE">
+<span id="_CPPv3I_i_i_iEN6Marmot15Discretizations8Elements22TransportFiniteElementE"></span><span id="_CPPv2I_i_i_iEN6Marmot15Discretizations8Elements22TransportFiniteElementE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nDim</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nNodes</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nFields</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TransportFiniteElement</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15DiscretizationsE" title="Marmot::Discretizations"><span class="n"><span class="pre">Discretizations</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15Discretizations8ElementsE" title="Marmot::Discretizations::Elements"><span class="n"><span class="pre">Elements</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15Discretizations8Elements7ElementE" title="Marmot::Discretizations::Elements::Element"><span class="n"><span class="pre">Element</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15DiscretizationsE" title="Marmot::Discretizations"><span class="n"><span class="pre">Discretizations</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15Discretizations8ElementsE" title="Marmot::Discretizations::Elements"><span class="n"><span class="pre">Elements</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4I_i_iEN6Marmot15Discretizations8Elements15GeometryElementE" title="Marmot::Discretizations::Elements::GeometryElement"><span class="n"><span class="pre">GeometryElement</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_i_i_iEN6Marmot15Discretizations8Elements22TransportFiniteElementE" title="Marmot::Discretizations::Elements::TransportFiniteElement::nDim"><span class="n"><span class="pre">nDim</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_i_i_iEN6Marmot15Discretizations8Elements22TransportFiniteElementE" title="Marmot::Discretizations::Elements::TransportFiniteElement::nNodes"><span class="n"><span class="pre">nNodes</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4I_i_i_iEN6Marmot15Discretizations8Elements22TransportFiniteElementE" title="Link to this definition"></a><br /></dt>
+<dd><p>Continuum element for (coupled) transient scalar transport, e.g. heat conduction. </p>
+<p>
+The element integrates the balance <span class="math notranslate nohighlight">\(\dot m_a + \nabla\cdot\mathbf{q}_a = r_a + s_a\)</span> of each field <span class="math notranslate nohighlight">\(\phi_a\)</span>, with the content <span class="math notranslate nohighlight">\(m_a\)</span>, the flux <span class="math notranslate nohighlight">\(\mathbf{q}_a\)</span> and the material source <span class="math notranslate nohighlight">\(r_a\)</span> from a <a class="reference internal" href="heatconduction.html#classMarmot_1_1Materials_1_1TransportMaterial"><span class="std std-ref">Marmot::Materials::TransportMaterial</span></a>, and the external body source <span class="math notranslate nohighlight">\(s_a\)</span> from <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a7b546ed0ecd65059cfb648d5ad75808b"><span class="std std-ref">computeBodyForce()</span></a>. The weak form     <div class="math notranslate nohighlight">
+\[  \int_\Omega \delta\phi_a\,\dot m_a\,\mathrm{d}V - \int_\Omega \nabla\delta\phi_a\cdot\mathbf{q}_a\,\mathrm{d}V
+  - \int_\Omega \delta\phi_a\,r_a\,\mathrm{d}V
+  = \int_\Omega \delta\phi_a\,s_a\,\mathrm{d}V - \int_{\Gamma} \delta\phi_a\,q_{n,a}\,\mathrm{d}\Gamma
+\]</div>
+ with the outward normal flux <span class="math notranslate nohighlight">\(q_{n,a}\)</span> on the boundary is integrated in time with the backward Euler method in conservative form, <span class="math notranslate nohighlight">\(\dot m_a \approx (m_a(\boldsymbol{\phi}_{n+1}) - m_a(\boldsymbol{\phi}_n))/\Delta t\)</span>, with <span class="math notranslate nohighlight">\(\boldsymbol{\phi}_n\)</span> = QTotal - dQ and <span class="math notranslate nohighlight">\(\boldsymbol{\phi}_{n+1}\)</span> = QTotal.</p>
+<p>A zero time increment <span class="math notranslate nohighlight">\(\Delta t = 0\)</span> (e.g. the zero increment a solver makes at the beginning of a step) is the limit <span class="math notranslate nohighlight">\(\Delta t \to 0\)</span> of the balance multiplied by <span class="math notranslate nohighlight">\(\Delta t\)</span>: no time passes, so nothing flows and the content cannot change, <span class="math notranslate nohighlight">\(\mathbf{P}_e = \sum_{qp}\mathbf{N}_\phi^\mathsf{T}\Delta\mathbf{m}\,J_0 w\)</span>, and the distributed and body loads vanish. Prescribed field values then spread by the capacity-weighted projection only. A material without storage (<a class="reference internal" href="heatconduction.html#classMarmot_1_1Materials_1_1TransportMaterial_1a7d819ef9967bad5e8fea16e918902b57"><span class="std std-ref">Marmot::Materials::TransportMaterial::hasStorage()</span></a>, e.g. a zero heat capacity) instead gives the steady state equations, whatever the time increment.</p>
+<p>The zero increment is decided per element, so it is consistent only for a model whose transport elements all have storage and that has no nodal (concentrated) fluxes: elements without storage that share nodes with elements with storage, and nodal fluxes applied by the host, still contribute their flux in a zero increment, so that the field changes although no time passes. Do not mix sections with and without storage in a model that makes zero increments, and do not apply nodal fluxes in them.</p>
+<p>The material is evaluated in a zero increment as well: the “flux” state of a quadrature point then holds the constitutive flux of the current field, although it does not enter the balance, and the state variables of the material are updated.</p>
+<p>The dofs are ordered node by node, the fields of a node in the order of the field names given to the constructor: dof <span class="math notranslate nohighlight">\(i\,n_f + a\)</span> is field <span class="math notranslate nohighlight">\(a\)</span> at node <span class="math notranslate nohighlight">\(i\)</span>. With the interpolation operator <span class="math notranslate nohighlight">\(\mathbf{N}_\phi\)</span> ( <span class="math notranslate nohighlight">\(\boldsymbol{\phi} = \mathbf{N}_\phi\mathbf{Q}\)</span>) and the gradient operator <span class="math notranslate nohighlight">\(\mathbf{B}_\phi\)</span> ( <span class="math notranslate nohighlight">\(\nabla\boldsymbol{\phi} = \mathbf{B}_\phi\mathbf{Q}\)</span>, three rows per field), the residual (internal flux vector) and its tangent are          <div class="math notranslate nohighlight">
+\[  \mathbf{P}_e = \sum_{qp} \left[ \mathbf{N}_\phi^\mathsf{T}\left(\frac{\Delta\mathbf{m}}{\Delta t}
+                 - \mathbf{r}\right) - \mathbf{B}_\phi^\mathsf{T}\mathbf{q} \right] J_0 w,\qquad
+  \mathbf{K}_e = \sum_{qp} \left[ \mathbf{N}_\phi^\mathsf{T}\left(\frac{1}{\Delta t}
+                 \frac{\partial\Delta\mathbf{m}}{\partial\boldsymbol{\phi}}
+                 - \frac{\partial\mathbf{r}}{\partial\boldsymbol{\phi}}\right)\mathbf{N}_\phi
+                 - \mathbf{B}_\phi^\mathsf{T}\left(\frac{\partial\mathbf{q}}{\partial\boldsymbol{\phi}}
+                 \mathbf{N}_\phi + \frac{\partial\mathbf{q}}{\partial\nabla\boldsymbol{\phi}}
+                 \mathbf{B}_\phi\right) \right] J_0 w,
+\]</div>
+ <span class="math notranslate nohighlight">\(J_0 w = w \det\mathbf{J}\, s\)</span> with the section factor <span class="math notranslate nohighlight">\(s\)</span>: the thickness (plane), <span class="math notranslate nohighlight">\(2\pi r\)</span> (axisymmetric, <span class="math notranslate nohighlight">\(r = x_1\)</span>), or 1 (solid). </p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>nDim</strong> – Number of spatial dimensions (2 or 3). </p></li>
+<li><p><strong>nNodes</strong> – Number of element nodes. </p></li>
+<li><p><strong>nFields</strong> – Number of transported scalar fields per node (1 for heat conduction or moisture diffusion, 2 for coupled heat and moisture transport). </p></li>
+</ul>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11SectionTypeE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement11SectionTypeE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement11SectionTypeE"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a28aef98021eba2b3775069d8a5279bcd"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SectionType</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11SectionTypeE" title="Link to this definition"></a><br /></dt>
+<dd><p>The section assumption. </p>
+<p><ul class="simple">
+<li><p>Plane: 2D, integrated over the thickness (element property 0).</p></li>
+<li><p>Axisymmetric: 2D, <span class="math notranslate nohighlight">\(r = x_1 \geq 0\)</span>, <span class="math notranslate nohighlight">\(z = x_2\)</span>, integrated over the full ring.</p></li>
+<li><p>Solid: 3D. </p></li>
+</ul>
+</p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11SectionType5PlaneE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement11SectionType5PlaneE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement11SectionType5PlaneE"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a28aef98021eba2b3775069d8a5279bcda9349f3d47689a54149b9c0af26ae1ee5"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Plane</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11SectionType5PlaneE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11SectionType12AxisymmetricE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement11SectionType12AxisymmetricE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement11SectionType12AxisymmetricE"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a28aef98021eba2b3775069d8a5279bcda220a72716a810e2713d018f36113a834"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Axisymmetric</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11SectionType12AxisymmetricE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11SectionType5SolidE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement11SectionType5SolidE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement11SectionType5SolidE"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a28aef98021eba2b3775069d8a5279bcdae488a673d52c0a7d92a8abeeaa02dc6f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Solid</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11SectionType5SolidE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement21ParentGeometryElementE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement21ParentGeometryElementE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement21ParentGeometryElementE"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a4a01ffae00c6d5fcb5be8a5ccb97f7e2"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ParentGeometryElement</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15DiscretizationsE" title="Marmot::Discretizations"><span class="n"><span class="pre">Discretizations</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15Discretizations8ElementsE" title="Marmot::Discretizations::Elements"><span class="n"><span class="pre">Elements</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4I_i_iEN6Marmot15Discretizations8Elements15GeometryElementE" title="Marmot::Discretizations::Elements::GeometryElement"><span class="n"><span class="pre">GeometryElement</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_i_i_iEN6Marmot15Discretizations8Elements22TransportFiniteElementE" title="Marmot::Discretizations::Elements::TransportFiniteElement::nDim"><span class="n"><span class="pre">nDim</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_i_i_iEN6Marmot15Discretizations8Elements22TransportFiniteElementE" title="Marmot::Discretizations::Elements::TransportFiniteElement::nNodes"><span class="n"><span class="pre">nNodes</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement21ParentGeometryElementE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement13JacobianSizedE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement13JacobianSizedE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement13JacobianSizedE"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a4d28743d5435cd0f007e50e3a799c5f9"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">JacobianSized</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement21ParentGeometryElementE" title="Marmot::Discretizations::Elements::TransportFiniteElement::ParentGeometryElement"><span class="n"><span class="pre">ParentGeometryElement</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">JacobianSized</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement13JacobianSizedE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement10dNdXiSizedE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement10dNdXiSizedE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement10dNdXiSizedE"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a2c8c192edd90e0cef794d762e81f03be"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dNdXiSized</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement21ParentGeometryElementE" title="Marmot::Discretizations::Elements::TransportFiniteElement::ParentGeometryElement"><span class="n"><span class="pre">ParentGeometryElement</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">dNdXiSized</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement10dNdXiSizedE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement7XiSizedE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement7XiSizedE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement7XiSizedE"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a9c01ad8a642582e132743890a16172e9"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XiSized</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement21ParentGeometryElementE" title="Marmot::Discretizations::Elements::TransportFiniteElement::ParentGeometryElement"><span class="n"><span class="pre">ParentGeometryElement</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">XiSized</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement7XiSizedE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement6NSizedE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement6NSizedE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement6NSizedE"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1add7adc26feb9d99b197ec5f8242b452b"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">NSized</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement21ParentGeometryElementE" title="Marmot::Discretizations::Elements::TransportFiniteElement::ParentGeometryElement"><span class="n"><span class="pre">ParentGeometryElement</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">NSized</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement6NSizedE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement8RhsSizedE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement8RhsSizedE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement8RhsSizedE"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a79ffef0da65abcb21940ca83a529c190"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">RhsSized</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement14sizeLoadVectorE" title="Marmot::Discretizations::Elements::TransportFiniteElement::sizeLoadVector"><span class="n"><span class="pre">sizeLoadVector</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement8RhsSizedE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement13KeSizedMatrixE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement13KeSizedMatrixE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement13KeSizedMatrixE"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1ad78be80943e13c9e01f21289d6026d04"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">KeSizedMatrix</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement14sizeLoadVectorE" title="Marmot::Discretizations::Elements::TransportFiniteElement::sizeLoadVector"><span class="n"><span class="pre">sizeLoadVector</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement14sizeLoadVectorE" title="Marmot::Discretizations::Elements::TransportFiniteElement::sizeLoadVector"><span class="n"><span class="pre">sizeLoadVector</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement13KeSizedMatrixE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11NFieldSizedE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement11NFieldSizedE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement11NFieldSizedE"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a3e2fd4998e615b599959ba7b1b45619f"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">NFieldSized</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_i_i_iEN6Marmot15Discretizations8Elements22TransportFiniteElementE" title="Marmot::Discretizations::Elements::TransportFiniteElement::nFields"><span class="n"><span class="pre">nFields</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement14sizeLoadVectorE" title="Marmot::Discretizations::Elements::TransportFiniteElement::sizeLoadVector"><span class="n"><span class="pre">sizeLoadVector</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11NFieldSizedE" title="Link to this definition"></a><br /></dt>
+<dd><p><span class="math notranslate nohighlight">\(\mathbf{N}_\phi\)</span></p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11BFieldSizedE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement11BFieldSizedE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement11BFieldSizedE"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1af5831271f73c6f6e7e970025632c99c2"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BFieldSized</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement9nGradientE" title="Marmot::Discretizations::Elements::TransportFiniteElement::nGradient"><span class="n"><span class="pre">nGradient</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement14sizeLoadVectorE" title="Marmot::Discretizations::Elements::TransportFiniteElement::sizeLoadVector"><span class="n"><span class="pre">sizeLoadVector</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11BFieldSizedE" title="Link to this definition"></a><br /></dt>
+<dd><p><span class="math notranslate nohighlight">\(\mathbf{B}_\phi\)</span></p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement10FieldNamesE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement10FieldNamesE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement10FieldNamesE"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1afda90169529eb08fd0f19dd09039c61f"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FieldNames</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_i_i_iEN6Marmot15Discretizations8Elements22TransportFiniteElementE" title="Marmot::Discretizations::Elements::TransportFiniteElement::nFields"><span class="n"><span class="pre">nFields</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement10FieldNamesE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot15Discretizations8Elements22TransportFiniteElement15isInstantaneousEd">
+<span id="_CPPv3NK6Marmot15Discretizations8Elements22TransportFiniteElement15isInstantaneousEd"></span><span id="_CPPv2NK6Marmot15Discretizations8Elements22TransportFiniteElement15isInstantaneousEd"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::isInstantaneous__doubleC"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1aed7b7624877c0fa05797c18b8d15308e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isInstantaneous</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dT</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6Marmot15Discretizations8Elements22TransportFiniteElement15isInstantaneousEd" title="Link to this definition"></a><br /></dt>
+<dd><p>Whether a time increment lets no time pass: then, with storage, nothing flows (see the class description). </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dT</strong> – The time increment. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True for a zero time increment of an element with storage. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement22TransportFiniteElementEiN15Discretizations8Elements10Quadrature14QuadratureRuleE11SectionTypeRK10FieldNames">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement22TransportFiniteElementEiN15Discretizations8Elements10Quadrature14QuadratureRuleE11SectionTypeRK10FieldNames"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement22TransportFiniteElementEiN15Discretizations8Elements10Quadrature14QuadratureRuleE11SectionTypeRK10FieldNames"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::TransportFiniteElement__i.Discretizations::Elements::Quadrature::QuadratureRule.SectionType.FieldNamesCR"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a04527cb1eb093f68fb905fa5ba6cce0d"></span><span class="sig-name descname"><span class="n"><span class="pre">TransportFiniteElement</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">elementID</span></span>, <a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15DiscretizationsE" title="Marmot::Discretizations"><span class="n"><span class="pre">Discretizations</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15Discretizations8ElementsE" title="Marmot::Discretizations::Elements"><span class="n"><span class="pre">Elements</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15Discretizations8Elements10QuadratureE" title="Marmot::Discretizations::Elements::Quadrature"><span class="n"><span class="pre">Quadrature</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15Discretizations8Elements10Quadrature14QuadratureRuleE" title="Marmot::Discretizations::Elements::Quadrature::QuadratureRule"><span class="n"><span class="pre">QuadratureRule</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">quadratureRule</span></span>, <a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11SectionTypeE" title="Marmot::Discretizations::Elements::TransportFiniteElement::SectionType"><span class="n"><span class="pre">SectionType</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">sectionType</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement10FieldNamesE" title="Marmot::Discretizations::Elements::TransportFiniteElement::FieldNames"><span class="n"><span class="pre">FieldNames</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">fieldNames</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement22TransportFiniteElementEiN15Discretizations8Elements10Quadrature14QuadratureRuleE11SectionTypeRK10FieldNames" title="Link to this definition"></a><br /></dt>
+<dd><p>Construct the element. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>elementID</strong> – Element label. </p></li>
+<li><p><strong>quadratureRule</strong> – Quadrature rule. </p></li>
+<li><p><strong>sectionType</strong> – Section assumption. </p></li>
+<li><p><strong>fieldNames</strong> – The names of the nodal fields, e.g. { “temperature” }. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n">std</span></a><span class="p">::</span><span class="n">invalid_argument</span></span></span> – for a section not matching nDim. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement28getNumberOfRequiredStateVarsEv">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement28getNumberOfRequiredStateVarsEv"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement28getNumberOfRequiredStateVarsEv"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::getNumberOfRequiredStateVars"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1ae817c1864d360cb3d9d0c04b0426fc6e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getNumberOfRequiredStateVars</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement28getNumberOfRequiredStateVarsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Total number of state variables of the element. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement13getNodeFieldsEv">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement13getNodeFieldsEv"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement13getNodeFieldsEv"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::getNodeFields"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1ac65c1247c8923f75e46dfb8c356aa3c2"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getNodeFields</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement13getNodeFieldsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>The field names, the same at each node. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement31getDofIndicesPermutationPatternEv">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement31getDofIndicesPermutationPatternEv"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement31getDofIndicesPermutationPatternEv"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::getDofIndicesPermutationPattern"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a8411b4e06e0a60fc562bbf253a502741"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getDofIndicesPermutationPattern</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement31getDofIndicesPermutationPatternEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Identity: the element orders its dofs node by node already. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement9getNNodesEv">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement9getNNodesEv"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement9getNNodesEv"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::getNNodes"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1af154890921912d6e12a90683f974d817"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getNNodes</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement9getNNodesEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Number of nodes. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement21getNSpatialDimensionsEv">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement21getNSpatialDimensionsEv"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement21getNSpatialDimensionsEv"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::getNSpatialDimensions"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a9da4336aa379c105f4229c7ee12cede3"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getNSpatialDimensions</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement21getNSpatialDimensionsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Number of spatial dimensions. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement17getNDofPerElementEv">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement17getNDofPerElementEv"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement17getNDofPerElementEv"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::getNDofPerElement"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a0a954453758dbb65fb16a273c63a18bb"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getNDofPerElement</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement17getNDofPerElementEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Number of dofs (nNodes * nFields). </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15getElementShapeEv">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15getElementShapeEv"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15getElementShapeEv"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::getElementShape"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a2c069c3cc4c375562623a43ec043ee54"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getElementShape</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15getElementShapeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Ensight shape of the element. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15assignStateVarsEPdi">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15assignStateVarsEPdi"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15assignStateVarsEPdi"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::assignStateVars__doubleP.i"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a8af52196ce61b8feffc1a22233eefd55"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">assignStateVars</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">stateVars</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nStateVars</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15assignStateVarsEPdi" title="Link to this definition"></a><br /></dt>
+<dd><p>Map the element state variables to the quadrature points. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement14assignPropertyERKN6Marmot15Discretizations17ElementPropertiesE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement14assignPropertyERKN6Marmot15Discretizations17ElementPropertiesE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement14assignPropertyERKN6Marmot15Discretizations17ElementPropertiesE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::assignProperty__Marmot::Discretizations::ElementPropertiesCR"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1ac3fe5287df6f783d04acbb6d201b7c3b"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">assignProperty</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15DiscretizationsE" title="Marmot::Discretizations"><span class="n"><span class="pre">Discretizations</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15Discretizations17ElementPropertiesE" title="Marmot::Discretizations::ElementProperties"><span class="n"><span class="pre">ElementProperties</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">elementPropertiesInfo</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement14assignPropertyERKN6Marmot15Discretizations17ElementPropertiesE" title="Link to this definition"></a><br /></dt>
+<dd><p>Assign the element properties: the thickness of a plane element. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement14assignPropertyERKN6Marmot15Discretizations15MaterialSectionE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement14assignPropertyERKN6Marmot15Discretizations15MaterialSectionE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement14assignPropertyERKN6Marmot15Discretizations15MaterialSectionE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::assignProperty__Marmot::Discretizations::MaterialSectionCR"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1afc2b8de6657e4bbc415ec324cd94998b"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">assignProperty</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15DiscretizationsE" title="Marmot::Discretizations"><span class="n"><span class="pre">Discretizations</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15Discretizations15MaterialSectionE" title="Marmot::Discretizations::MaterialSection"><span class="n"><span class="pre">MaterialSection</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">section</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement14assignPropertyERKN6Marmot15Discretizations15MaterialSectionE" title="Link to this definition"></a><br /></dt>
+<dd><p>Create the transport materials at the quadrature points. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n">std</span></a><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if the material is no transport material or describes another number of fields. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement21assignNodeCoordinatesEPKd">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement21assignNodeCoordinatesEPKd"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement21assignNodeCoordinatesEPKd"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::assignNodeCoordinates__doubleCP"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a829f7afffeef7b6ecf72a2cf128668d1"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">assignNodeCoordinates</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">coordinates</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement21assignNodeCoordinatesEPKd" title="Link to this definition"></a><br /></dt>
+<dd><p>Map the nodal coordinates. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement18initializeYourselfEv">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement18initializeYourselfEv"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement18initializeYourselfEv"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::initializeYourself"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a5d65aeb523ca631f40482e51a2326394"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">initializeYourself</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement18initializeYourselfEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Precompute the operators and <span class="math notranslate nohighlight">\(J_0 w\)</span> at the quadrature points. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n">std</span></a><span class="p">::</span><span class="n">invalid_argument</span></span></span> – for a plane element without thickness, an axisymmetric element with a node at <span class="math notranslate nohighlight">\(r &lt; 0\)</span>, or a non-positive <span class="math notranslate nohighlight">\(J_0 w\)</span>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot15Discretizations8Elements22TransportFiniteElement15sectionFactorAtERK7XiSized">
+<span id="_CPPv3NK6Marmot15Discretizations8Elements22TransportFiniteElement15sectionFactorAtERK7XiSized"></span><span id="_CPPv2NK6Marmot15Discretizations8Elements22TransportFiniteElement15sectionFactorAtERK7XiSized"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::sectionFactorAt__XiSizedCRC"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a8c2912bed200fadb2e62d6943255b27a"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sectionFactorAt</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement7XiSizedE" title="Marmot::Discretizations::Elements::TransportFiniteElement::XiSized"><span class="n"><span class="pre">XiSized</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">xi</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6Marmot15Discretizations8Elements22TransportFiniteElement15sectionFactorAtERK7XiSized" title="Link to this definition"></a><br /></dt>
+<dd><p>The section factor at <code class="docutils literal notranslate"><span class="pre">xi</span></code>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>xi</strong> – Parametric coordinates. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The thickness (plane), <span class="math notranslate nohighlight">\(2\pi r\)</span> (axisymmetric), or 1 (solid). </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement20setInitialConditionsE10StateTypesPKd">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement20setInitialConditionsE10StateTypesPKd"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement20setInitialConditionsE10StateTypesPKd"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::setInitialConditions__StateTypes.doubleCP"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1ac3d9341b6a28ba0cca2689021980a7da"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setInitialConditions</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">StateTypes</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">state</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">values</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement20setInitialConditionsE10StateTypesPKd" title="Link to this definition"></a><br /></dt>
+<dd><p>Initial conditions: only MarmotMaterialInitialization is supported. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>state</strong> – The state type. </p></li>
+<li><p><strong>values</strong> – Not used. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement14computeKernelsEPKdPKdPdPddd">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement14computeKernelsEPKdPKdPdPddd"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement14computeKernelsEPKdPKdPdPddd"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::computeKernels__doubleCP.doubleCP.doubleP.doubleP.double.double"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1ae610c627ebbbb1b56d0ad556cd4687c4"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">computeKernels</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">QTotal</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dQ</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">Pe</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">Ke</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">time</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dT</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement14computeKernelsEPKdPKdPdPddd" title="Link to this definition"></a><br /></dt>
+<dd><p>Residual (internal flux vector) and its tangent, see the class description. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>QTotal</strong> – Nodal fields at the end of the increment. </p></li>
+<li><p><strong>dQ</strong> – Their increment. </p></li>
+<li><p><strong>Pe</strong> – Residual (accumulated). </p></li>
+<li><p><strong>Ke</strong> – Tangent (accumulated). </p></li>
+<li><p><strong>time</strong> – Time at the beginning of the increment. </p></li>
+<li><p><strong>dT</strong> – Time increment, see the class description for a zero one. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement22computeDistributedLoadEN6Marmot15Discretizations8Elements7Element20DistributedLoadTypesEPdPdiPKdPKddd">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement22computeDistributedLoadEN6Marmot15Discretizations8Elements7Element20DistributedLoadTypesEPdPdiPKdPKddd"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement22computeDistributedLoadEN6Marmot15Discretizations8Elements7Element20DistributedLoadTypesEPdPdiPKdPKddd"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::computeDistributedLoad__Marmot::Discretizations::Elements::Element::DistributedLoadTypes.doubleP.doubleP.i.doubleCP.doubleCP.double.double"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a21652e7fe47fdc1798256812248a2f33"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">computeDistributedLoad</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15DiscretizationsE" title="Marmot::Discretizations"><span class="n"><span class="pre">Discretizations</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15Discretizations8ElementsE" title="Marmot::Discretizations::Elements"><span class="n"><span class="pre">Elements</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15Discretizations8Elements7ElementE" title="Marmot::Discretizations::Elements::Element"><span class="n"><span class="pre">Element</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15Discretizations8Elements7Element20DistributedLoadTypesE" title="Marmot::Discretizations::Elements::Element::DistributedLoadTypes"><span class="n"><span class="pre">DistributedLoadTypes</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">loadType</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">P</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">K</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">elementFace</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">load</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">QTotal</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">time</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dT</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement22computeDistributedLoadEN6Marmot15Discretizations8Elements7Element20DistributedLoadTypesEPdPdiPKdPKddd" title="Link to this definition"></a><br /></dt>
+<dd><p>Surface flux loads: HeatFlux, HeatFilm and HeatRadiation, acting on the field “temperature”. </p>
+<p>The EXTERNAL load <span class="math notranslate nohighlight">\(\mathbf{P} = -\int_\Gamma \mathbf{N}^\mathsf{T} q_n\,\mathrm{d}\Gamma\)</span> (inflow positive) is added to <code class="docutils literal notranslate"><span class="pre">P</span></code>, the tangent of the residual <span class="math notranslate nohighlight">\(-\partial\mathbf{P}/\partial\mathbf{Q}\)</span> to <code class="docutils literal notranslate"><span class="pre">K:</span></code> <ul class="simple">
+<li><p>HeatFlux, load = [ <span class="math notranslate nohighlight">\(\bar q\)</span>]: <span class="math notranslate nohighlight">\(q_n = -\bar q\)</span> ( <span class="math notranslate nohighlight">\(\bar q\)</span> flows into the body),</p></li>
+<li><p>HeatFilm, load = [ <span class="math notranslate nohighlight">\(h\)</span>, <span class="math notranslate nohighlight">\(T_\infty\)</span>]: <span class="math notranslate nohighlight">\(q_n = h\,(T - T_\infty)\)</span>,</p></li>
+<li><p>HeatRadiation, load = [ <span class="math notranslate nohighlight">\(c\)</span>, <span class="math notranslate nohighlight">\(T_\infty\)</span>, <span class="math notranslate nohighlight">\(T_0\)</span>]: <span class="math notranslate nohighlight">\(q_n = c\,((T - T_0)^4 - (T_\infty - T_0)^4)\)</span>, <span class="math notranslate nohighlight">\(c = \varepsilon\sigma\)</span>, <span class="math notranslate nohighlight">\(T_0\)</span> the absolute zero of the temperature scale used; <span class="math notranslate nohighlight">\(c \geq 0\)</span>, <span class="math notranslate nohighlight">\(T_\infty \geq T_0\)</span> and <span class="math notranslate nohighlight">\(T \geq T_0\)</span> are required.</p></li>
+</ul>
+</p>
+<p>Plane elements multiply by the thickness, axisymmetric ones integrate over the ring. Nothing is added for a zero time increment of an element with storage (see the class description). </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>loadType</strong> – The load type. </p></li>
+<li><p><strong>P</strong> – External load vector (accumulated). </p></li>
+<li><p><strong>K</strong> – Tangent of the residual (accumulated). </p></li>
+<li><p><strong>elementFace</strong> – Face (1-based). </p></li>
+<li><p><strong>load</strong> – The load values, see above. </p></li>
+<li><p><strong>QTotal</strong> – Nodal fields at the end of the increment. </p></li>
+<li><p><strong>time</strong> – Not used. </p></li>
+<li><p><strong>dT</strong> – Time increment. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n">std</span></a><span class="p">::</span><span class="n">invalid_argument</span></span></span> – for another load type, if the element has no field the load acts on, or for HeatRadiation with c &lt; 0 or T_inf &lt; T_0. </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n">std</span></a><span class="p">::</span><span class="n">runtime_error</span></span></span> – for HeatRadiation at a temperature below T_0. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement16computeBodyForceEPdPdPKdPKddd">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement16computeBodyForceEPdPdPKdPKddd"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement16computeBodyForceEPdPdPKdPKddd"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::computeBodyForce__doubleP.doubleP.doubleCP.doubleCP.double.double"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a7b546ed0ecd65059cfb648d5ad75808b"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">computeBodyForce</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">P</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">K</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">load</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">QTotal</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">time</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dT</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement16computeBodyForceEPdPdPKdPKddd" title="Link to this definition"></a><br /></dt>
+<dd><p>Volumetric source: <span class="math notranslate nohighlight">\(\mathbf{P} = \int_\Omega \mathbf{N}_\phi^\mathsf{T}\mathbf{s}\,\mathrm{d}V\)</span>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>P</strong> – External load vector (accumulated). </p></li>
+<li><p><strong>K</strong> – Not used. </p></li>
+<li><p><strong>load</strong> – The source per unit volume, one value per field. </p></li>
+<li><p><strong>QTotal</strong> – Not used. </p></li>
+<li><p><strong>time</strong> – Not used. </p></li>
+<li><p><strong>dT</strong> – Time increment: nothing is added for a zero time increment of an element with storage. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement22getCoordinatesAtCenterEv">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement22getCoordinatesAtCenterEv"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement22getCoordinatesAtCenterEv"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::getCoordinatesAtCenter"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a2faa4991dc24c7cd481fa63cdaf4a030"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getCoordinatesAtCenter</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement22getCoordinatesAtCenterEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Coordinates of the element center. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement32getCoordinatesAtQuadraturePointsEv">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement32getCoordinatesAtQuadraturePointsEv"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement32getCoordinatesAtQuadraturePointsEv"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::getCoordinatesAtQuadraturePoints"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a01df286c532a4283c4378d13f44a395e"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getCoordinatesAtQuadraturePoints</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement32getCoordinatesAtQuadraturePointsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Coordinates of the quadrature points. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement27getNumberOfQuadraturePointsEv">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement27getNumberOfQuadraturePointsEv"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement27getNumberOfQuadraturePointsEv"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::getNumberOfQuadraturePoints"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1aaa5122158315299b6b79290480650eba"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getNumberOfQuadraturePoints</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement27getNumberOfQuadraturePointsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Number of quadrature points. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot15Discretizations8Elements22TransportFiniteElement16fieldIndexOfLoadEN6Marmot15Discretizations8Elements7Element20DistributedLoadTypesE">
+<span id="_CPPv3NK6Marmot15Discretizations8Elements22TransportFiniteElement16fieldIndexOfLoadEN6Marmot15Discretizations8Elements7Element20DistributedLoadTypesE"></span><span id="_CPPv2NK6Marmot15Discretizations8Elements22TransportFiniteElement16fieldIndexOfLoadEN6Marmot15Discretizations8Elements7Element20DistributedLoadTypesE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::fieldIndexOfLoad__Marmot::Discretizations::Elements::Element::DistributedLoadTypesC"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a4fa964ffd27203588dd60ba848fc182e"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fieldIndexOfLoad</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15DiscretizationsE" title="Marmot::Discretizations"><span class="n"><span class="pre">Discretizations</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15Discretizations8ElementsE" title="Marmot::Discretizations::Elements"><span class="n"><span class="pre">Elements</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15Discretizations8Elements7ElementE" title="Marmot::Discretizations::Elements::Element"><span class="n"><span class="pre">Element</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15Discretizations8Elements7Element20DistributedLoadTypesE" title="Marmot::Discretizations::Elements::Element::DistributedLoadTypes"><span class="n"><span class="pre">DistributedLoadTypes</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">loadType</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6Marmot15Discretizations8Elements22TransportFiniteElement16fieldIndexOfLoadEN6Marmot15Discretizations8Elements7Element20DistributedLoadTypesE" title="Link to this definition"></a><br /></dt>
+<dd><p>The index of the field a distributed load acts on. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>loadType</strong> – The load type. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n">std</span></a><span class="p">::</span><span class="n">invalid_argument</span></span></span> – for a load type that is no transport load, or if the element has no such field. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The index into fieldNames. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement17elementPropertiesE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement17elementPropertiesE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement17elementPropertiesE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::elementProperties__Eigen::Map:Eigen::VectorXdC:"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1ae2a76845d2abb56e20adb56ddc3add9c"></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Map</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">VectorXd</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">elementProperties</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement17elementPropertiesE" title="Link to this definition"></a><br /></dt>
+<dd><p>Element properties: the thickness of a plane element. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement7elLabelE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement7elLabelE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement7elLabelE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::elLabel__iC"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1af6e3e1689ed058fddbb39edbfb8a8788"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">elLabel</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement7elLabelE" title="Link to this definition"></a><br /></dt>
+<dd><p>Element label (ID). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11sectionTypeE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement11sectionTypeE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement11sectionTypeE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::sectionType__SectionTypeC"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a6a913e30cc8e65314787c6c9eac58eda"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11SectionTypeE" title="Marmot::Discretizations::Elements::TransportFiniteElement::SectionType"><span class="n"><span class="pre">SectionType</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sectionType</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11sectionTypeE" title="Link to this definition"></a><br /></dt>
+<dd><p>Section assumption. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement10fieldNamesE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement10fieldNamesE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement10fieldNamesE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::fieldNames__FieldNamesC"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a34f4d129776de6463ecdb1d837eaa067"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement10FieldNamesE" title="Marmot::Discretizations::Elements::TransportFiniteElement::FieldNames"><span class="n"><span class="pre">FieldNames</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fieldNames</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement10fieldNamesE" title="Link to this definition"></a><br /></dt>
+<dd><p>The names of the nodal fields, e.g. “temperature”. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11withStorageE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement11withStorageE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement11withStorageE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::withStorage__b"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a5cdc2013f42a890eb434c7d6250e61f8"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">withStorage</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">true</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11withStorageE" title="Link to this definition"></a><br /></dt>
+<dd><p>Whether the material stores content; false: steady state transport, see the class description. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement3qpsE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement3qpsE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement3qpsE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::qps__std::vector:QuadraturePoint:"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a7e855aac4fa6a0a97867602c3fed0b0a"></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePointE" title="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint"><span class="n"><span class="pre">QuadraturePoint</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qps</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement3qpsE" title="Link to this definition"></a><br /></dt>
+<dd><p>Quadrature points. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement14sizeLoadVectorE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement14sizeLoadVectorE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement14sizeLoadVectorE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::sizeLoadVector__i"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1abf1ba257452c0f6d94da0268b5230e7c"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sizeLoadVector</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_i_i_iEN6Marmot15Discretizations8Elements22TransportFiniteElementE" title="Marmot::Discretizations::Elements::TransportFiniteElement::nNodes"><span class="n"><span class="pre">nNodes</span></span></a><span class="w"> </span><span class="o"><span class="pre">*</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_i_i_iEN6Marmot15Discretizations8Elements22TransportFiniteElementE" title="Marmot::Discretizations::Elements::TransportFiniteElement::nFields"><span class="n"><span class="pre">nFields</span></span></a><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement14sizeLoadVectorE" title="Link to this definition"></a><br /></dt>
+<dd><p>dofs per element </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement9nGradientE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement9nGradientE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement9nGradientE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::nGradient__i"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1a68410b82158e642300726f8065ca0f5d"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nGradient</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="w"> </span><span class="o"><span class="pre">*</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_i_i_iEN6Marmot15Discretizations8Elements22TransportFiniteElementE" title="Marmot::Discretizations::Elements::TransportFiniteElement::nFields"><span class="n"><span class="pre">nFields</span></span></a><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement9nGradientE" title="Link to this definition"></a><br /></dt>
+<dd><p>gradient (and flux) components, three per field </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-protected-functions">Protected Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement29getStateViewAtQuadraturePointERKNSt6stringEi">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement29getStateViewAtQuadraturePointERKNSt6stringEi"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement29getStateViewAtQuadraturePointERKNSt6stringEi"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::getStateViewAtQuadraturePoint__ssCR.i"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1ae95f0f3de3e5a869dc02d9098462a44f"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9UtilitiesE" title="Marmot::Utilities"><span class="n"><span class="pre">Utilities</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/utilitiescore.html#_CPPv4N6Marmot9Utilities9StateViewE" title="Marmot::Utilities::StateView"><span class="n"><span class="pre">StateView</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getStateViewAtQuadraturePoint</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">stateName</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">qpNumber</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement29getStateViewAtQuadraturePointERKNSt6stringEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Access a state of a quadrature point: “field”, “field gradient”, “flux”, or a state of the material. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stateName</strong> – The name. </p></li>
+<li><p><strong>qpNumber</strong> – The quadrature point, checked by Element::getStateView(). </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The view. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePointE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePointE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePointE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint"></span><span class="target" id="structMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QuadraturePoint</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePointE" title="Link to this definition"></a><br /></dt>
+<dd><p>Data and state of a quadrature point. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint28getNumberOfRequiredStateVarsEv">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint28getNumberOfRequiredStateVarsEv"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint28getNumberOfRequiredStateVarsEv"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::getNumberOfRequiredStateVars"></span><span class="target" id="structMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint_1aab480a1a565de6e02f767b2a8a502604"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getNumberOfRequiredStateVars</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint28getNumberOfRequiredStateVarsEv" title="Link to this definition"></a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The number of state variables of the quadrature point including the material’s </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint15assignStateVarsEPdi">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint15assignStateVarsEPdi"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint15assignStateVarsEPdi"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::assignStateVars__doubleP.i"></span><span class="target" id="structMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint_1a2d95e6c76769ed06c4bb7859ceb7a267"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">assignStateVars</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">stateVars</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nStateVars</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint15assignStateVarsEPdi" title="Link to this definition"></a><br /></dt>
+<dd><p>Map the state variables. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stateVars</strong> – The state variables of the quadrature point. </p></li>
+<li><p><strong>nStateVars</strong> – Their number. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint15QuadraturePointE7XiSizedd">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint15QuadraturePointE7XiSizedd"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint15QuadraturePointE7XiSizedd"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::QuadraturePoint__XiSized.double"></span><span class="target" id="structMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint_1a505545bff6ada2535f35cd8bb5d4aadb"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QuadraturePoint</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement7XiSizedE" title="Marmot::Discretizations::Elements::TransportFiniteElement::XiSized"><span class="n"><span class="pre">XiSized</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">xi</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">weight</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint15QuadraturePointE7XiSizedd" title="Link to this definition"></a><br /></dt>
+<dd><p>Construct the quadrature point. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>xi</strong> – Parametric coordinates. </p></li>
+<li><p><strong>weight</strong> – Quadrature weight. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint2xiE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint2xiE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint2xiE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::xi__XiSizedC"></span><span class="target" id="structMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint_1a99406376a4ca146ed5afffbaaa8b54ab"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement7XiSizedE" title="Marmot::Discretizations::Elements::TransportFiniteElement::XiSized"><span class="n"><span class="pre">XiSized</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xi</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint2xiE" title="Link to this definition"></a><br /></dt>
+<dd><p>parametric coordinates </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint6weightE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint6weightE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint6weightE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::weight__doubleC"></span><span class="target" id="structMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint_1ab2a1d216b1f01d717ece59086ed09159"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">weight</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint6weightE" title="Link to this definition"></a><br /></dt>
+<dd><p>quadrature weight </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint4J0xWE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint4J0xWE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint4J0xWE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::J0xW__double"></span><span class="target" id="structMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint_1add943f5111dfa3efd8cb546580a5ca69"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">J0xW</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint4J0xWE" title="Link to this definition"></a><br /></dt>
+<dd><p><span class="math notranslate nohighlight">\(J_0 w\)</span> including the section factor </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint4NPhiE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint4NPhiE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint4NPhiE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::NPhi__NFieldSized"></span><span class="target" id="structMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint_1a7b0af621322134af8ef3cf89edf19b63"></span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11NFieldSizedE" title="Marmot::Discretizations::Elements::TransportFiniteElement::NFieldSized"><span class="n"><span class="pre">NFieldSized</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">NPhi</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint4NPhiE" title="Link to this definition"></a><br /></dt>
+<dd><p>interpolation operator </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint4BPhiE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint4BPhiE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint4BPhiE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::BPhi__BFieldSized"></span><span class="target" id="structMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint_1a63674cb6007fe96af5ae4e83d8c9ae0c"></span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement11BFieldSizedE" title="Marmot::Discretizations::Elements::TransportFiniteElement::BFieldSized"><span class="n"><span class="pre">BFieldSized</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BPhi</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint4BPhiE" title="Link to this definition"></a><br /></dt>
+<dd><p>gradient operator </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint16managedStateVarsE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint16managedStateVarsE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint16managedStateVarsE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::managedStateVars__std::unique_ptr:QPStateVarManager:"></span><span class="target" id="structMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint_1a1a0b58e5110c539b1bcaed4f11ce0e8f"></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">unique_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManagerE" title="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::QPStateVarManager"><span class="n"><span class="pre">QPStateVarManager</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">managedStateVars</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint16managedStateVarsE" title="Link to this definition"></a><br /></dt>
+<dd><p>the state variables </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint8materialE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint8materialE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint8materialE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::material__std::unique_ptr:Marmot::Materials::TransportMaterial:"></span><span class="target" id="structMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint_1acb82bd1aa3c93558a39f17f5417918a6"></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">unique_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot9MaterialsE" title="Marmot::Materials"><span class="n"><span class="pre">Materials</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/transportcore.html#_CPPv4N6Marmot9Materials17TransportMaterialE" title="Marmot::Materials::TransportMaterial"><span class="n"><span class="pre">TransportMaterial</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">material</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint8materialE" title="Link to this definition"></a><br /></dt>
+<dd><p>the material </p>
+</dd></dl>
+
+</div>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManagerE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManagerE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManagerE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::QPStateVarManager"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint_1_1QPStateVarManager"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QPStateVarManager</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9UtilitiesE" title="Marmot::Utilities"><span class="n"><span class="pre">Utilities</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Utilities21StateVarVectorManagerE" title="Marmot::Utilities::StateVarVectorManager"><span class="n"><span class="pre">StateVarVectorManager</span></span></a><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManagerE" title="Link to this definition"></a><br /></dt>
+<dd><p>The state variables of a quadrature point: [field (nFields), field gradient (3 nFields), flux (3 nFields), material state (…)]. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager17QPStateVarManagerEPdi">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager17QPStateVarManagerEPdi"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager17QPStateVarManagerEPdi"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::QPStateVarManager::QPStateVarManager__doubleP.i"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint_1_1QPStateVarManager_1a4b055940d7a1fd912595d934e88a95f7"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QPStateVarManager</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">theStateVarVector</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nStateVars</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager17QPStateVarManagerEPdi" title="Link to this definition"></a><br /></dt>
+<dd><p>Map the state variables of a quadrature point. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>theStateVarVector</strong> – The state variables. </p></li>
+<li><p><strong>nStateVars</strong> – Their number. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager5fieldE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager5fieldE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager5fieldE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::QPStateVarManager::field__Eigen::Map:Eigen::Matrix:double.nFields.1::"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint_1_1QPStateVarManager_1aa7e907991a5eacf7c141699593cdc58f"></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Map</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_i_i_iEN6Marmot15Discretizations8Elements22TransportFiniteElementE" title="Marmot::Discretizations::Elements::TransportFiniteElement::nFields"><span class="n"><span class="pre">nFields</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">field</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager5fieldE" title="Link to this definition"></a><br /></dt>
+<dd><p>fields at the end of the increment </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager8gradientE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager8gradientE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager8gradientE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::QPStateVarManager::gradient__Eigen::Map:Eigen::Matrix:double.nGradient.1::"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint_1_1QPStateVarManager_1ab73f7c9024e12330649ab623620300fc"></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Map</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement9nGradientE" title="Marmot::Discretizations::Elements::TransportFiniteElement::nGradient"><span class="n"><span class="pre">nGradient</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">gradient</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager8gradientE" title="Link to this definition"></a><br /></dt>
+<dd><p>their gradients </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager4fluxE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager4fluxE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager4fluxE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::QPStateVarManager::flux__Eigen::Map:Eigen::Matrix:double.nGradient.1::"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint_1_1QPStateVarManager_1a5a02c1ee312df9f359fb42e3cb5b93e8"></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Map</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement9nGradientE" title="Marmot::Discretizations::Elements::TransportFiniteElement::nGradient"><span class="n"><span class="pre">nGradient</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flux</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager4fluxE" title="Link to this definition"></a><br /></dt>
+<dd><p>the fluxes </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager17materialStateVarsE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager17materialStateVarsE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager17materialStateVarsE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::QPStateVarManager::materialStateVars__Eigen::Map:Eigen::VectorXd:"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint_1_1QPStateVarManager_1aa5852b9107b2ee8c131e13aa81fe9361"></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Map</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">VectorXd</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">materialStateVars</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager17materialStateVarsE" title="Link to this definition"></a><br /></dt>
+<dd><p>state of the material </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager47getNumberOfRequiredStateVarsQuadraturePointOnlyEv">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager47getNumberOfRequiredStateVarsQuadraturePointOnlyEv"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager47getNumberOfRequiredStateVarsQuadraturePointOnlyEv"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::QPStateVarManager::getNumberOfRequiredStateVarsQuadraturePointOnly"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint_1_1QPStateVarManager_1a27d4ea3fdc827d0d5873c8af49a31873"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getNumberOfRequiredStateVarsQuadraturePointOnly</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager47getNumberOfRequiredStateVarsQuadraturePointOnlyEv" title="Link to this definition"></a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The number of state variables of the quadrature point without the material’s </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-private-static-attributes">Private Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager6layoutE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager6layoutE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager6layoutE"></span><span id="Marmot::Discretizations::Elements::TransportFiniteElement::QuadraturePoint::QPStateVarManager::layout__autoC"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Elements_1_1TransportFiniteElement_1_1QuadraturePoint_1_1QPStateVarManager_1a7e5af34feff6a22bee8a2db42ddb2a0e"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">layout</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements22TransportFiniteElement15QuadraturePoint17QPStateVarManager6layoutE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="embeddedbondelement.html" class="btn btn-neutral float-left" title="Embedded Bond Element" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="explicitdynamicsdevices.html" class="btn btn-neutral float-right" title="Explicit dynamics devices" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, University of Innsbruck, BOKU Vienna and other authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.18.0" xml:lang="en-US">
+  <compound refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_algorithmic_tangent" kind="struct"><name>Marmot::Materials::TransportMaterial::AlgorithmicTangent</name>
+    <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_algorithmic_tangent_1ad549d0ffd992ec95bb8ae18d441f3684" kind="variable"><name>dContentIncrement_dField</name></member>
+    <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_algorithmic_tangent_1a09e661a37e31ece8f93d75eef4145c7c" kind="variable"><name>dFlux_dField</name></member>
+    <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_algorithmic_tangent_1ad9dc85f22238a90ee0c905ed883332c7" kind="variable"><name>dFlux_dGradient</name></member>
+    <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_algorithmic_tangent_1a3940b5ba6b1e7af053514d4fc153ebd6" kind="variable"><name>dSource_dField</name></member>
+  </compound>
+  <compound refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_field_state" kind="struct"><name>Marmot::Materials::TransportMaterial::FieldState</name>
+    <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_field_state_1a1a5ece312f58bb540da728c08a948c6a" kind="variable"><name>field</name></member>
+    <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_field_state_1a4e58aa3f068964a6ac7260796887649c" kind="variable"><name>fieldOld</name></member>
+    <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_field_state_1a0517057c0d537e2d2230cd32e6f80976" kind="variable"><name>gradient</name></member>
+  </compound>
+  <compound refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_response" kind="struct"><name>Marmot::Materials::TransportMaterial::Response</name>
+    <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_response_1a54441c46e0fc7811bc90e1b16f9b561f" kind="variable"><name>contentIncrement</name></member>
+    <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_response_1a39dfa3543a9f76034d3813020a478b76" kind="variable"><name>flux</name></member>
+    <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_response_1ad0f8124fd9caf5e0db66cbacf58c6793" kind="variable"><name>source</name></member>
+    <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_response_1af8f2683c5602b8d8eb6ce60dda669db6" kind="variable"><name>stateVars</name></member>
+  </compound>
+  <compound refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_time_increment" kind="struct"><name>Marmot::Materials::TransportMaterial::TimeIncrement</name>
+    <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_time_increment_1ae13a5ed436f1a035782fe95c10bbde0f" kind="variable"><name>time</name></member>
+    <member refid="struct_marmot_1_1_materials_1_1_transport_material_1_1_time_increment_1a971c24846530941e049b1c89ed45a792" kind="variable"><name>dT</name></member>
+  </compound>
+  <compound refid="class_marmot_1_1_materials_1_1_transport_material" kind="class"><name>Marmot::Materials::TransportMaterial</name>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1a877f5593656eac70209345f2cf302309" kind="typedef"><name>FieldVector</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1a7d93988d00d4bb207faf122a6a8113cf" kind="typedef"><name>FieldMatrix</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1aaa5817ea5d805c3c473ed23b5ad10080" kind="typedef"><name>GradientVector</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1ad1fc8be49cc7e07504f72a3e0ecd2143" kind="typedef"><name>FluxFieldMatrix</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1a6f15347391d869b6044c3a957fa92235" kind="typedef"><name>FluxGradientMatrix</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1a6133eea8759a9dac75dc7270de4d596f" kind="variable"><name>materialProperties</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1a9f594fc2bc101d854f9d54a42b73adfe" kind="variable"><name>nMaterialProperties</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1adbe07c3a485726dc19c910de040e9cee" kind="variable"><name>materialNumber</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1a0843bde0058b4b55f2eb21dbbc2e90c3" kind="variable"><name>stateLayout</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1ae53b0405018e3de587a1c4c72e12d682" kind="variable"><name>maxNumberOfFields</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1ac3bd7f58ff10c6ffe1c0f15d1ec1ad1f" kind="function"><name>TransportMaterial</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1a1c935113a0c32b491659ab69b5f7a79c" kind="function"><name>~TransportMaterial</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1a8f48d57abaf6bd78fd8fdbe28eb0e673" kind="function"><name>getNumberOfFields</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1a7d819ef9967bad5e8fea16e918902b57" kind="function"><name>hasStorage</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1a0b6810c8260eefc2dc548ae14bbac881" kind="function"><name>computeTransport</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1a62aa7e593f828e24fda84f6b0b97864c" kind="function"><name>initializeResponse</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1a6f41ac9df7cc72fba2023ad721ff391a" kind="function"><name>getStateView</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1a7cf1c7fa9e2459379e1ed93b20953330" kind="function"><name>getNumberOfRequiredStateVars</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1a06a63b26ee84f8aa3b1cc19c6a526e89" kind="function"><name>initializeYourself</name></member>
+  </compound>
+  <compound refid="class_marmot_1_1_registry_1_1_transport_material_factory" kind="class"><name>Marmot::Registry::TransportMaterialFactory</name>
+    <member refid="class_marmot_1_1_registry_1_1_transport_material_factory_1ab423cb75aaaea6088d52e936a4861a34" kind="typedef"><name>transportMaterialFactoryFunction</name></member>
+    <member refid="class_marmot_1_1_registry_1_1_transport_material_factory_1af60afc68727b9c353dff6c700b53143f" kind="typedef"><name>TransportMaterialFactoryMap</name></member>
+    <member refid="class_marmot_1_1_registry_1_1_transport_material_factory_1a183b74f593d4618c2fccccbbc48b9c06" kind="function"><name>TransportMaterialFactory</name></member>
+    <member refid="class_marmot_1_1_registry_1_1_transport_material_factory_1a7dd4db179149c9ae54dd4e2b9965cbc8" kind="function"><name>createMaterial</name></member>
+    <member refid="class_marmot_1_1_registry_1_1_transport_material_factory_1aba84269424debb75bb1d150499f24f52" kind="function"><name>registerMaterial</name></member>
+    <member refid="class_marmot_1_1_registry_1_1_transport_material_factory_1a1b72553474994ef838e2115c13120fc8" kind="function"><name>transportMaterialFactoryFunctionByName</name></member>
+  </compound>
+  <compound refid="namespace_marmot" kind="namespace"><name>Marmot</name>
+  </compound>
+  <compound refid="namespace_marmot_1_1_materials" kind="namespace"><name>Marmot::Materials</name>
+  </compound>
+  <compound refid="namespace_marmot_1_1_registry" kind="namespace"><name>Marmot::Registry</name>
+  </compound>
+  <compound refid="_marmot_transport_material_8h" kind="file"><name>MarmotTransportMaterial.h</name>
+  </compound>
+  <compound refid="_marmot_transport_material_factory_8h" kind="file"><name>MarmotTransportMaterialFactory.h</name>
+  </compound>
+  <compound refid="dir_6d4da112a1331882b0b6514a341190a0" kind="dir"><name>/home/runner/work/Marmot/Marmot/modules/core</name>
+  </compound>
+  <compound refid="dir_fe658b2103a4e6bc44b98fef30fdcde1" kind="dir"><name>/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include</name>
+  </compound>
+  <compound refid="dir_35934b0be54c8cd45d5befe498dff886" kind="dir"><name>/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot</name>
+  </compound>
+  <compound refid="dir_9a7ea745a57a334a88adc16daeaa77f2" kind="dir"><name>/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore</name>
+  </compound>
+  <compound refid="dir_e05d7e2b1ecd646af5bb94391405f3b5" kind="dir"><name>/home/runner/work/Marmot/Marmot/modules</name>
+  </compound>
+</doxygenindex>
