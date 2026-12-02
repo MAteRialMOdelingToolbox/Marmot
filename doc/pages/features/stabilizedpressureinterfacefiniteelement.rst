@@ -27,7 +27,8 @@ The volumetric law is enforced weakly,
 
 .. math::
 
-   R_u = \mathbf{W}^{T} \mathbf{f} + \mathbf{B}^{+T} \mathbf{S}^{+} + \mathbf{B}^{-T} \mathbf{S}^{-}, \qquad
+   R_u = \mathbf{N}_{\mathrm{jump}}^\mathsf{T} \mathbf{f} + \mathbf{B}_{+}^\mathsf{T} \mathbf{S}^{+}
+     + \mathbf{B}_{-}^\mathsf{T} \mathbf{S}^{-}, \qquad
    R_p = h \, \mathbf{N}^{T} r_p ,
 
 with :math:`r_p = \langle \operatorname{tr}\Delta\boldsymbol{\varepsilon} \rangle + \Delta p / K`. The unknowns of the
@@ -60,7 +61,9 @@ Usage
 -----
 
 As for ``YIQUAD4``, see :ref:`equilibratedinterfacematerialhypoelastic`, with the element name ``YIQUAD4_STABP_MINI``.
-The bottom nodes carry the field ``interfacePressure`` in addition to the displacement:
+The midsurface has no nodes of its own. The pressure is interpolated with the shape functions of one face, which are
+those of the midsurface, so the nodes of the face :math:`-` (bottom) carry the field ``interfacePressure`` in
+addition to the displacement:
 
 .. code-block:: cpp
 
@@ -70,9 +73,9 @@ The bottom nodes carry the field ``interfacePressure`` in addition to the displa
    std::unique_ptr< Marmot::Discretizations::Elements::Element > element(
      Marmot::Registry::ElementFactory::createElement( "YIQUAD4_STABP_MINI", 1 ) );
    element->assignProperty( Marmot::Discretizations::MaterialSection( "VONMISES", properties, 7 ) );
-   element->assignNodeCoordinates( coordinates ); // the 4 nodes of the bottom face, then the 4 of the top face
+   element->assignNodeCoordinates( coordinates ); // the 4 nodes of the face -, then the 4 of the face +
    element->initializeYourself();
-   // 28 degrees of freedom: the 24 displacements, then the 4 pressures of the bottom nodes
+   // 28 degrees of freedom: the 24 displacements, then the 4 pressures of the nodes of the face -
 
 References
 ----------

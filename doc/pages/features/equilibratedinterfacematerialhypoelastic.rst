@@ -10,15 +10,16 @@ Theory
 constitutive law of a thin interface layer of thickness :math:`h`, like the
 :ref:`interface material <interfacematerialhypoelastic>`. Instead of one material that sees the average of the two
 interface sides, the layer is made of **two faces of thickness** :math:`h/2`, each with its own bulk material,
-its own state variables and its own surface gradient :math:`\mathbf{A}^{+}` and :math:`\mathbf{A}^{-}`.
+its own state variables and its own surface gradient :math:`\mathbf{A}^{+}` and :math:`\mathbf{A}^{-}`. The face
+:math:`+` is the top face of the element and the face :math:`-` the bottom face.
 
 Normal-gradient jump
 ^^^^^^^^^^^^^^^^^^^^
 
-With the displacement jump :math:`\mathbf{w} = [\![\mathbf{u}]\!]`, the average surface gradient
+With the displacement jump :math:`\mathbf{w} = \mathbf{u}^{+} - \mathbf{u}^{-}`, the average surface gradient
 :math:`\bar{\mathbf{A}} = \tfrac{1}{2}(\mathbf{A}^{+} + \mathbf{A}^{-})` and the connector
-:math:`\mathbf{d}` between the two faces, split into its normal part :math:`\ell` and its tangential part
-:math:`\mathbf{d}_\tau`, the shared average of the normal gradient is
+:math:`\mathbf{d}` from the face :math:`-` to the face :math:`+`, split into its normal part :math:`\ell` and its
+tangential part :math:`\mathbf{d}_\tau`, the shared average of the normal gradient is
 
 .. math::
 
@@ -59,8 +60,15 @@ Generalized stress and condensed tangent
 
 The external generalized strain is :math:`\mathbf{x} = (\mathbf{w}, \mathbf{A}^{+}, \mathbf{A}^{-})` and the
 generalized stress :math:`\mathbf{p} = (\mathbf{f}, \mathbf{S}^{+}, \mathbf{S}^{-})`, where :math:`\mathbf{f}` is
-conjugate to the jump and :math:`\mathbf{S}^{\pm}` to the surface gradients. The stress of a face is recovered as
-:math:`\sig^{\pm} = (\mathbf{S}^{\pm} + \mathbf{f} \otimes \mathbf{d}_\tau)/(h/2)`.
+conjugate to the jump and :math:`\mathbf{S}^{\pm}` to the surface gradients,
+
+.. math::
+
+   \mathbf{f} = \frac{h}{2\ell}\left(\sig^{+}\mathbf{n} + \sig^{-}\mathbf{n}\right), \qquad
+   \mathbf{S}^{\pm} = \frac{h}{2}\,\sig^{\pm} - \tfrac{1}{2}\,\mathbf{f} \otimes \mathbf{d}_\tau .
+
+The generalized stress therefore determines the stress of each face,
+:math:`\sig^{\pm} = (\mathbf{S}^{\pm} + \tfrac{1}{2}\,\mathbf{f} \otimes \mathbf{d}_\tau)/(h/2)`.
 
 The internal variable :math:`\mathbf{z}` is condensed statically. The resulting tangent is a full :math:`3 \times 3`
 block tangent over :math:`\mathbf{x}`,
@@ -104,7 +112,7 @@ name of the bulk material. For a von Mises layer of thickness :math:`h = 0.01`, 
    std::unique_ptr< Marmot::Discretizations::Elements::Element > element(
      Marmot::Registry::ElementFactory::createElement( "YIQUAD4", 1 ) );
    element->assignProperty( Marmot::Discretizations::MaterialSection( "VONMISES", properties, 7 ) );
-   element->assignNodeCoordinates( coordinates ); // the 4 nodes of the bottom face, then the 4 of the top face
+   element->assignNodeCoordinates( coordinates ); // the 4 nodes of the face -, then the 4 of the face +
    element->initializeYourself();
 
 The faces may coincide, then the layer has the thickness :math:`h`, or be separated by the meshed thickness of the
@@ -113,11 +121,15 @@ layer.
 State variables
 ---------------
 
-Per quadrature point the material stores the state variables of the bulk materials of the top and of the bottom
-face (``topMaterialStateVars``, ``bottomMaterialStateVars``), the internal normal-gradient jump
-(``normalGradientJump``) as a warm start for the next increment, and the committed stress of each face
-(``stressPlus``, ``stressMinus``) in Voigt notation. The stress of a face is stored separately, because recovering
-it from the single generalized force is exact only where the tractions are identical.
+Per quadrature point the material stores the state variables of the bulk materials of the faces :math:`+` and
+:math:`-` (``materialStateVarsPlus``, ``materialStateVarsMinus``), the increment of the normal-gradient jump of the
+last increment (``normalGradientJumpIncrement``), and the committed stress of each face (``stressPlus``,
+``stressMinus``) in Voigt notation, from which the bulk material of the face continues in the next increment. The
+material keeps the stresses of the faces in its own state, so that it does not depend on the generalized stress the
+element stores.
+
+A state variable of a bulk material is requested with the suffix of its face: ``kappaPlus`` is the hardening
+variable ``kappa`` of the von Mises material of the face :math:`+`.
 
 References
 ----------

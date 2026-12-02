@@ -4,6 +4,7 @@
 #include "Marmot/MarmotElementProperty.h"
 #include "Marmot/MarmotExceptions.h"
 #include "Marmot/MarmotMaterialHypoElasticFactory.h"
+#include "Marmot/MarmotNumericalDifferentiation.h"
 #include "Marmot/MarmotTesting.h"
 #include "Marmot/StabilizedPressureInterfaceFiniteElement.h"
 
@@ -33,7 +34,7 @@ namespace {
   using DofVector = Eigen::Matrix< double, nDofs, 1 >;
   using KeMatrix  = Eigen::Matrix< double, nDofs, nDofs >;
 
-  /// bottom nodes first, then the top nodes at the gap of 0.1
+  /// the nodes of the face - (bottom) first, then those of the face + (top) at the gap of 0.1
   const std::array< double, 24 > flatCoordinates = { -0.5, -0.5, 0.0, 0.5, -0.5, 0.0, 0.5, 0.5, 0.0, -0.5, 0.5, 0.0,
                                                      -0.5, -0.5, 0.1, 0.5, -0.5, 0.1, 0.5, 0.5, 0.1, -0.5, 0.5, 0.1 };
 
@@ -137,18 +138,14 @@ namespace {
                              context + ": residual or tangent contains nan or inf." );
     throwExceptionOnFailure( base.residual.norm() > 0.0, context + ": the increment must produce a residual." );
 
-    KeMatrix finiteDifference;
-    for ( int i = 0; i < nDofs; ++i ) {
-      const double perturbation = 1e-7 * std::max( 1.0, std::abs( dQ( i ) ) );
-
-      DofVector plus  = dQ;
-      DofVector minus = dQ;
-      plus( i ) += perturbation;
-      minus( i ) -= perturbation;
-
-      finiteDifference.col( i ) = ( evaluateFrom( plus ).residual - evaluateFrom( minus ).residual ) /
-                                  ( 2.0 * perturbation );
-    }
+    // The relative step of the default, the cubic root of eps (6e-6), crosses the yield surface in the plastic
+    // cases and leaves errors of 1e-4.
+    constexpr double      finiteDifferenceStep = 1e-7;
+    const Eigen::MatrixXd finiteDifference     = Marmot::Math::Differentiation::Numerical::
+      centralDifference( [&]( const Eigen::VectorXd& increment )
+                           -> Eigen::VectorXd { return evaluateFrom( DofVector( increment ) ).residual; },
+                         dQ,
+                         finiteDifferenceStep );
 
     const double error = ( finiteDifference - base.tangent ).norm();
     const double scale = std::max( 1.0, base.tangent.norm() );
@@ -296,11 +293,10 @@ namespace {
     for ( int node = 0; node < 8; ++node ) {
       const bool hasPressure = std::find( fields[node].begin(), fields[node].end(), "interfacePressure" ) !=
                                fields[node].end();
-      throwExceptionOnFailure( hasPressure == ( node < 4 ),
-                               "The pressure lives on the nodes of the bottom side only." );
+      throwExceptionOnFailure( hasPressure == ( node < 4 ), "The pressure lives on the nodes of the face - only." );
     }
 
-    // 4 bottom nodes with [u(3), p] and 4 top nodes with u(3): the pattern is a permutation of 0..27
+    // 4 nodes of the face - with [u(3), p] and 4 nodes of the face + with u(3): the pattern is a permutation of 0..27
     auto permutation = element->getDofIndicesPermutationPattern();
     throwExceptionOnFailure( permutation.size() == nDofs, "The pattern places every degree of freedom." );
     std::sort( permutation.begin(), permutation.end() );

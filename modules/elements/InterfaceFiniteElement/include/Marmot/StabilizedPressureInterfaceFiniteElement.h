@@ -44,7 +44,7 @@
  * @f$p_h = N \hat p@f$. The equilibrium of the displacements uses @f$\tilde\sigma = \operatorname{dev}\sigma - p_h
  * I@f$, and the volumetric law is enforced weakly,
  * @f[
- *   R_u = W^T f + B^{+T} S^+ + B^{-T} S^- ,\qquad
+ *   R_u = N_\mathrm{jump}^T f + B_+^T S^+ + B_-^T S^- ,\qquad
  *   R_p = h \, N^T r_p ,
  * @f]
  * see Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic. The unknowns of the element are
@@ -70,7 +70,6 @@
  */
 #pragma once
 
-#include "Marmot/EquilibratedInterfaceFiniteElement.h"
 #include "Marmot/InterfaceFiniteElementBase.h"
 #include "Marmot/MarmotDofLayoutTools.h"
 #include "Marmot/MarmotExceptions.h"
@@ -78,6 +77,7 @@
 #include "Marmot/MarmotMath.h"
 #include "Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h"
 #include "Marmot/MarmotStateVarVectorManager.h"
+#include "Marmot/TwoFaceInterfaceFormulation.h"
 
 #include <Eigen/Dense>
 #include <algorithm>
@@ -120,12 +120,18 @@ namespace Marmot::Discretizations::Elements {
     static constexpr int maxBubbleIterations = 20;
     static constexpr int maxBubbleTrials     = 10; ///< maximum number of line-search trials
 
-    /// displacements of both sides, top first
+    /// displacements of both faces, [u+, u-]
     using InterfaceDisplSized       = Eigen::Matrix< double, 2 * nDim, 1 >;
-    using InterfaceSurfaceGradSized = Eigen::Matrix< double, 2 * nTensor, 1 >;          ///< gradients of both sides
-    using BubbleOperatorSized       = Eigen::Matrix< double, nTensor, nDim >;           ///< bubble gradient operator
+    using InterfaceSurfaceGradSized = Eigen::Matrix< double, 2 * nTensor, 1 >;    ///< surface gradients, [A+, A-]
+    using BubbleOperatorSized       = Eigen::Matrix< double, nTensor, nDim >;     ///< bubble gradient operator
+    using VectorSized               = Eigen::Matrix< double, nDim, 1 >;           ///< vector
+    using TensorSized               = Eigen::Matrix< double, nTensor, 1 >;        ///< second-order tensor
+    using VectorRowSized            = Eigen::Matrix< double, 1, nDim >;           ///< vector as a row
+    using TensorRowSized            = Eigen::Matrix< double, 1, nTensor >;        ///< second-order tensor as a row
+    using RhsSized                  = Eigen::Matrix< double, sizeLoadVector, 1 >; ///< element vector
+    using KeSized                   = Eigen::Matrix< double, sizeLoadVector, sizeLoadVector >; ///< element matrix
 
-    using Material = Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic; ///< interface material
+    using Material = Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic;        ///< interface material
 
     /**
      * @brief Named state-variable manager for interface quadrature points.
@@ -193,8 +199,11 @@ namespace Marmot::Discretizations::Elements {
     };
 
     /**
-     * @brief Sizes of the nodal fields: the displacement on every node and the pressure on the nodes of the bottom
-     * side, the midsurface.
+     * @brief Sizes of the nodal fields: the displacement on every node and the pressure on the nodes of the face -.
+     *
+     * The pressure is a field of the midsurface, which has no nodes of its own. It is interpolated with the shape
+     * functions of one face, which are those of the midsurface, so its values are carried by the nodes of one face,
+     * the face - (the bottom face).
      *
      * @return the number of components and the number of nodes of each field
      */
@@ -204,7 +213,7 @@ namespace Marmot::Discretizations::Elements {
     }
 
     /**
-     * @brief Nodal fields: the displacement on every node, and the pressure on the nodes of the bottom side.
+     * @brief Nodal fields: the displacement on every node, and the pressure on the nodes of the face -.
      *
      * @return the names of the fields of every node
      */
@@ -213,8 +222,8 @@ namespace Marmot::Discretizations::Elements {
     /**
      * @brief Place of the degrees of freedom of the element in the degrees of freedom of the nodes.
      *
-     * The vectors of the element hold the displacements of all nodes first and then the pressures, while a bottom
-     * node holds [u(3), p(1)] and a top node u(3).
+     * The vectors of the element hold the displacements of all nodes first and then the pressures, while a node of
+     * the face - holds [u(3), p(1)] and a node of the face + u(3).
      *
      * @return the position of every degree of freedom of the element
      */
@@ -249,19 +258,44 @@ namespace Marmot::Discretizations::Elements {
       const Eigen::Matrix< double, nDim, 1 > gradBubble = qp.J * qp.G.inverse() * Spatial2D::Quad4::dBubbleDXi( qp.xi );
 
       // Bbubble_(ij,k) = delta_ik (grad_s b)_j, the map of beta to beta (x) grad_s b
-      const Marmot::Math::Tensors::FastorTensors::Tensor93d Bbubble = Fastor::reshape< 9, 3 >(
+      const Marmot::Math::Tensors::FastorTensors::Tensor93d Bbubble = Fastor::reshape< nTensor, nDim >(
         Marmot::Math::Tensors::FastorTensors::Tensor333d(
           Fastor::einsum< ik, j, to_ijk >( I, Marmot::Math::Tensors::FastorTensors::Tensor3d( gradBubble.data() ) ) ) );
       qp.formulationData.Bbubble = mapEigenToFastor( Bbubble );
     }
 
+    /// copies of the material state variables of all quadrature points
+    using MaterialStates = std::vector< std::vector< double > >;
+
     /**
-     * @brief Evaluate the whole element: the inner iteration on the bubble, its condensation, the residual and the
+     * @brief Everything one evaluation of the element at an amplitude of the bubble produces.
+     *
+     * The residual and the tangent are those of the displacements and the pressure at fixed amplitude; the blocks
+     * with the index b are those of the amplitude, which is condensed by condenseBubble().
+     */
+    struct ElementEvaluationAtBubble {
+      RhsSized                             Pe;                 ///< residual of the displacements and the pressure
+      KeSized                              Ke;                 ///< their tangent at fixed amplitude
+      VectorSized                          Rb;                 ///< residual of the amplitude
+      Eigen::Matrix< double, nDim, nDim >  Kbb;                ///< d(Rb)/d(beta)
+      Eigen::Matrix< double, nDim, nDofU > Kbu;                ///< d(Rb)/d(u)
+      Eigen::Matrix< double, nDofU, nDim > Kub;                ///< d(Ru)/d(beta)
+      Eigen::Matrix< double, nDim, nDofP > Kbp;                ///< d(Rb)/d(p)
+      Eigen::Matrix< double, nDofP, nDim > Kpb;                ///< d(Rp)/d(beta)
+      std::vector< VectorSized >           force;              ///< f at every quadrature point
+      std::vector< TensorSized >           surfacePlus;        ///< S+ at every quadrature point
+      std::vector< TensorSized >           surfaceMinus;       ///< S- at every quadrature point
+      std::vector< double >                volumetricResidual; ///< r_p at every quadrature point
+      MaterialStates                       materialStates;     ///< material state left by this evaluation
+    };
+
+    /**
+     * @brief Evaluate the element: the inner iteration on the bubble, its condensation, the residual and the
      * tangent.
      *
      * The residual is the internal force, so that the tangent is its derivative. The residual of the bubble is
-     * @f$R_\beta = \sum_q B_\beta^T (S^+ + S^-) J_0 W@f$. It is solved to zero, and then the displacements and
-     * the pressure are condensed, @f$K \leftarrow K_{xx} - K_{x\beta} K_{\beta\beta}^{-1} K_{\beta x}@f$.
+     * @f$R_\beta = \sum_q B_\beta^T (S^+ + S^-) J_0 W@f$. It is solved to zero by solveBubbleAmplitude(), and then
+     * the amplitude is condensed by condenseBubble().
      *
      * @tparam Element type of the element
      * @tparam QType type of the nodal values
@@ -286,230 +320,314 @@ namespace Marmot::Discretizations::Elements {
     {
       (void)QTotal;
 
-      using RowMajor9 = Eigen::Matrix< double, 1, 9 >;
-      using RhsSized  = Eigen::Matrix< double, sizeLoadVector, 1 >;
-      using KeSized   = Eigen::Matrix< double, sizeLoadVector, sizeLoadVector >;
+      // The material commits its state in every evaluation, so every evaluation starts from the state at the
+      // beginning of the increment.
+      const MaterialStates stateAtStart = saveMaterialStates( element );
 
+      VectorSized                     beta       = element.qps[0].managedStateVars->bubbleAlpha;
+      const ElementEvaluationAtBubble evaluation = solveBubbleAmplitude( element, dQ, stateAtStart, beta, time, dT );
+
+      commitQuadraturePoints( element, evaluation, beta );
+      condenseBubble( evaluation, Pe, Ke );
+    }
+
+    /**
+     * @brief Copy the material state variables of all quadrature points.
+     *
+     * @tparam Element type of the element
+     * @param[in] element the element
+     * @return the copies
+     */
+    template < class Element >
+    static MaterialStates saveMaterialStates( const Element& element )
+    {
+      MaterialStates states;
+      for ( const auto& qp : element.qps ) {
+        const auto& state = qp.managedStateVars->materialStateVars;
+        states.emplace_back( state.data(), state.data() + state.size() );
+      }
+      return states;
+    }
+
+    /**
+     * @brief Write copies of the material state variables back to the quadrature points.
+     *
+     * @tparam Element type of the element
+     * @param[in,out] element the element
+     * @param[in] states the copies, one per quadrature point
+     */
+    template < class Element >
+    static void restoreMaterialStates( Element& element, const MaterialStates& states )
+    {
+      for ( size_t iq = 0; iq < element.qps.size(); ++iq )
+        std::copy( states[iq].begin(), states[iq].end(), element.qps[iq].managedStateVars->materialStateVars.data() );
+    }
+
+    /**
+     * @brief Evaluate the material at all quadrature points at an amplitude of the bubble, from the state at the
+     * beginning of the increment, and assemble the residuals and the tangents of the displacements, the pressure and
+     * the amplitude.
+     *
+     * The bubble perturbs the mean in-plane displacement: @f$A_{ij} \mathrel{+}= \beta_i (\nabla_s b)_j@f$, equally
+     * on both faces.
+     *
+     * @tparam Element type of the element
+     * @tparam QType type of the nodal values
+     * @param[in,out] element the element, whose material state is overwritten by this evaluation
+     * @param[in] dQ increment of the nodal values of the element
+     * @param[in] beta amplitude of the bubble
+     * @param[in] stateAtStart material state at the beginning of the increment
+     * @param[in] time time at the beginning of the increment
+     * @param[in] dT time increment
+     * @return the evaluation
+     *
+     * @throws Marmot::Utilities::StressUpdateFailed if the material fails at a quadrature point
+     */
+    template < class Element, class QType >
+    static ElementEvaluationAtBubble evaluateAtBubbleAmplitude( Element&              element,
+                                                                const QType&          dQ,
+                                                                const VectorSized&    beta,
+                                                                const MaterialStates& stateAtStart,
+                                                                double                time,
+                                                                double                dT )
+    {
       auto&        qps       = element.qps;
       const size_t nQp       = qps.size();
       const auto   dP        = dQ.template segment< nDofP >( offP );
       const double thickness = element.material->getInterfaceThickness();
 
-      // The material commits its state in every evaluation, so every pass starts from the state at the beginning
-      // of the increment.
-      auto copyMaterialStates = [&]() {
-        std::vector< std::vector< double > > states( nQp );
-        for ( size_t iq = 0; iq < nQp; ++iq ) {
-          const auto& state = qps[iq].managedStateVars->materialStateVars;
-          states[iq]        = std::vector< double >( state.data(), state.data() + state.size() );
-        }
-        return states;
-      };
-      auto writeMaterialStates = [&]( const std::vector< std::vector< double > >& states ) {
-        for ( size_t iq = 0; iq < nQp; ++iq ) {
-          std::copy( states[iq].begin(), states[iq].end(), qps[iq].managedStateVars->materialStateVars.data() );
-        }
-      };
-      const std::vector< std::vector< double > > materialStateIn = copyMaterialStates();
+      ElementEvaluationAtBubble pass;
+      pass.Pe.setZero();
+      pass.Ke.setZero();
+      pass.Rb.setZero();
+      pass.Kbb.setZero();
+      pass.Kbu.setZero();
+      pass.Kub.setZero();
+      pass.Kbp.setZero();
+      pass.Kpb.setZero();
+      pass.force.resize( nQp );
+      pass.surfacePlus.resize( nQp );
+      pass.surfaceMinus.resize( nQp );
+      pass.volumetricResidual.resize( nQp );
 
-      // Everything one pass over the quadrature points produces.
-      struct Pass {
-        RhsSized                              Pe;
-        KeSized                               Ke;
-        Marmot::Math::Vector3d                Rb;
-        Marmot::Math::Matrix3d                Kbb;
-        Eigen::Matrix< double, 3, nDofU >     Kbu;
-        Eigen::Matrix< double, nDofU, 3 >     Kub;
-        Eigen::Matrix< double, 3, nDofP >     Kbp;
-        Eigen::Matrix< double, nDofP, 3 >     Kpb;
-        std::vector< Marmot::Math::Vector3d > force;
-        std::vector< Marmot::Math::Vector9d > surfacePlus;
-        std::vector< Marmot::Math::Vector9d > surfaceMinus;
-        std::vector< double >                 volumetricResidual;
-      };
+      for ( size_t iq = 0; iq < nQp; ++iq ) {
+        auto&       qp      = qps[iq];
+        auto&       data    = qp.formulationData;
+        const auto& Njump   = qp.NmatJump;
+        const auto& Np      = qp.N;
+        const auto& Bbubble = data.Bbubble;
 
-      auto assemble = [&]( const Marmot::Math::Vector3d& beta ) {
-        Pass pass;
-        pass.Pe.setZero();
-        pass.Ke.setZero();
-        pass.Rb.setZero();
-        pass.Kbb.setZero();
-        pass.Kbu.setZero();
-        pass.Kub.setZero();
-        pass.Kbp.setZero();
-        pass.Kpb.setZero();
-        pass.force.resize( nQp );
-        pass.surfacePlus.resize( nQp );
-        pass.surfaceMinus.resize( nQp );
-        pass.volumetricResidual.resize( nQp );
+        std::copy( stateAtStart[iq].begin(), stateAtStart[iq].end(), qp.managedStateVars->materialStateVars.data() );
 
-        for ( size_t iq = 0; iq < nQp; ++iq ) {
-          auto&       qp      = qps[iq];
-          auto&       data    = qp.formulationData;
-          const auto& Njump   = qp.NmatJump;
-          const auto& Np      = qp.N;
-          const auto& Bbubble = data.Bbubble;
+        const InterfaceDisplSized dUSides  = qp.interpolateToSides( dQ );
+        InterfaceSurfaceGradSized dSurface = qp.surfaceGradientsAtSides( dQ );
+        dSurface.template segment< nTensor >( 0 ) += Bbubble * beta;
+        dSurface.template segment< nTensor >( nTensor ) += Bbubble * beta;
 
-          std::copy( materialStateIn[iq].begin(),
-                     materialStateIn[iq].end(),
-                     qp.managedStateVars->materialStateVars.data() );
+        element.material->setCharacteristicElementLength( qp.characteristicLength );
 
-          // the bubble perturbs the mean in-plane displacement: A_ij += beta_i (grad_s b)_j, equally on both faces
-          const InterfaceDisplSized dUSides  = qp.interpolateToSides( dQ );
-          InterfaceSurfaceGradSized dSurface = qp.surfaceGradientsAtSides( dQ );
-          dSurface.template segment< nTensor >( 0 ) += Bbubble * beta;
-          dSurface.template segment< nTensor >( nTensor ) += Bbubble * beta;
+        typename Material::State             state{ Material::Tensor3d( 0.0 ),
+                                        Material::Tensor33d( 0.0 ),
+                                        Material::Tensor33d( 0.0 ),
+                                        0.0,
+                                        qp.managedStateVars->materialStateVars.data() };
+        typename Material::Tangents          tangents{};
+        const typename Material::Deformation deformation{ { Material::Tensor6d( dUSides.data() ),
+                                                            Material::Tensor18d( dSurface.data() ),
+                                                            Material::Tensor3d( qp.normal.data() ),
+                                                            Material::Tensor3d( data.separationVector.data() ) },
+                                                          ( Np * dP )( 0, 0 ) };
 
-          element.material->setCharacteristicElementLength( qp.characteristicLength );
+        element.material->computeStress( state, tangents, deformation, typename Material::TimeIncrement{ time, dT } );
 
-          typename Material::State             state{ Material::Tensor3d( 0.0 ),
-                                          Material::Tensor33d( 0.0 ),
-                                          Material::Tensor33d( 0.0 ),
-                                          0.0,
-                                          qp.managedStateVars->materialStateVars.data() };
-          typename Material::Tangents          tangents{};
-          const typename Material::Deformation deformation{ { Material::Tensor6d( dUSides.data() ),
-                                                              Material::Tensor18d( dSurface.data() ),
-                                                              Material::Tensor3d( qp.normal.data() ),
-                                                              Material::Tensor3d( data.separationVector.data() ) },
-                                                            ( Np * dP )( 0, 0 ) };
+        const TwoFaceResponse< nDim >               response( state, tangents );
+        const FaceGradientOperators< nDim, nNodes > B( qp );
+        const VectorSized&                          f  = response.generalizedForce;
+        const TensorSized&                          Sp = response.surfaceStressPlus;
+        const TensorSized&                          Sm = response.surfaceStressMinus;
+        const double                                rp = state.volumetricResidual;
 
-          element.material->computeStress( state, tangents, deformation, typename Material::TimeIncrement{ time, dT } );
+        // the blocks of the pressure, purely geometric
+        const Eigen::Map< const VectorSized >    Qwp( tangents.Q_wp.data() );
+        const Eigen::Map< const TensorSized >    QApp( tangents.Q_App.data() );
+        const Eigen::Map< const TensorSized >    QAmp( tangents.Q_Amp.data() );
+        const Eigen::Map< const VectorRowSized > Qpw( tangents.Q_pw.data() );
+        const Eigen::Map< const TensorRowSized > QpAp( tangents.Q_pAp.data() );
+        const Eigen::Map< const TensorRowSized > QpAm( tangents.Q_pAm.data() );
+        const double                             Qpp = tangents.Q_pp;
 
-          const TwoFaceResponse< nDim >               response( state, tangents );
-          const FaceGradientOperators< nDim, nNodes > B( qp );
-          const Marmot::Math::Vector3d&               f  = response.generalizedForce;
-          const Marmot::Math::Vector9d&               Sp = response.surfaceStressPlus;
-          const Marmot::Math::Vector9d&               Sm = response.surfaceStressMinus;
-          const double                                rp = state.volumetricResidual;
+        pass.force[iq]              = f;
+        pass.surfacePlus[iq]        = Sp;
+        pass.surfaceMinus[iq]       = Sm;
+        pass.volumetricResidual[iq] = rp;
 
-          // the blocks of the pressure, purely geometric
-          const Eigen::Map< const Marmot::Math::Vector3d >        Qwp( tangents.Q_wp.data() );
-          const Eigen::Map< const Marmot::Math::Vector9d >        QApp( tangents.Q_App.data() );
-          const Eigen::Map< const Marmot::Math::Vector9d >        QAmp( tangents.Q_Amp.data() );
-          const Eigen::Map< const Eigen::Matrix< double, 1, 3 > > Qpw( tangents.Q_pw.data() );
-          const Eigen::Map< const RowMajor9 >                     QpAp( tangents.Q_pAp.data() );
-          const Eigen::Map< const RowMajor9 >                     QpAm( tangents.Q_pAm.data() );
-          const double                                            Qpp = tangents.Q_pp;
+        const Eigen::Matrix< double, nDofU, 1 > Ru = Njump.transpose() * f + B.BPlus.transpose() * Sp +
+                                                     B.BMinus.transpose() * Sm;
+        const Eigen::Matrix< double, nDofP, 1 > Rp = thickness * ( Np.transpose() * rp );
 
-          pass.force[iq]              = f;
-          pass.surfacePlus[iq]        = Sp;
-          pass.surfaceMinus[iq]       = Sm;
-          pass.volumetricResidual[iq] = rp;
+        pass.Pe.template segment< nDofU >( offU ) += Ru * qp.J0xW;
+        pass.Pe.template segment< nDofP >( offP ) += Rp * qp.J0xW;
+        pass.Rb += ( Bbubble.transpose() * ( Sp + Sm ) ) * qp.J0xW;
 
-          const Eigen::Matrix< double, nDofU, 1 > Ru = Njump.transpose() * f + B.BPlus.transpose() * Sp +
-                                                       B.BMinus.transpose() * Sm;
-          const Eigen::Matrix< double, nDofP, 1 > Rp = thickness * ( Np.transpose() * rp );
+        const Eigen::Matrix< double, nDofU, nDofU > Kuu = response.template stiffness< nNodes >( Njump, B );
+        const Eigen::Matrix< double, nDofU, nDofP > Kup = ( Njump.transpose() * Qwp + B.BPlus.transpose() * QApp +
+                                                            B.BMinus.transpose() * QAmp ) *
+                                                          Np;
+        const Eigen::Matrix< double, nDofP, nDofU > Kpu = thickness *
+                                                          ( Np.transpose() *
+                                                            ( Qpw * Njump + QpAp * B.BPlus + QpAm * B.BMinus ) );
+        // evaluated before the scaling, so that Eigen does not fold the thickness into the product
+        const Eigen::Matrix< double, nDofP, nDofP > NpQppNp = Np.transpose() * Qpp * Np;
+        const Eigen::Matrix< double, nDofP, nDofP > Kpp     = thickness * NpQppNp;
 
-          pass.Pe.template segment< nDofU >( offU ) += Ru * qp.J0xW;
-          pass.Pe.template segment< nDofP >( offP ) += Rp * qp.J0xW;
-          pass.Rb += ( Bbubble.transpose() * ( Sp + Sm ) ) * qp.J0xW;
+        pass.Ke.template block< nDofU, nDofU >( offU, offU ) += Kuu * qp.J0xW;
+        pass.Ke.template block< nDofU, nDofP >( offU, offP ) += Kup * qp.J0xW;
+        pass.Ke.template block< nDofP, nDofU >( offP, offU ) += Kpu * qp.J0xW;
+        pass.Ke.template block< nDofP, nDofP >( offP, offP ) += Kpp * qp.J0xW;
 
-          const Eigen::Matrix< double, nDofU, nDofU > Kuu = response.template stiffness< nNodes >( Njump, B );
-          const Eigen::Matrix< double, nDofU, nDofP > Kup = ( Njump.transpose() * Qwp + B.BPlus.transpose() * QApp +
-                                                              B.BMinus.transpose() * QAmp ) *
-                                                            Np;
-          const Eigen::Matrix< double, nDofP, nDofU > Kpu = thickness *
-                                                            ( Np.transpose() *
-                                                              ( Qpw * Njump + QpAp * B.BPlus + QpAm * B.BMinus ) );
-          // evaluated before the scaling, so that Eigen does not fold the thickness into the product
-          const Eigen::Matrix< double, nDofP, nDofP > NpQppNp = Np.transpose() * Qpp * Np;
-          const Eigen::Matrix< double, nDofP, nDofP > Kpp     = thickness * NpQppNp;
+        // the coupling of the bubble with the displacements and the pressure
+        const Eigen::Matrix< double, nTensor, nDim > dSpdb = ( response.Q_ApAp + response.Q_ApAm ) * Bbubble;
+        const Eigen::Matrix< double, nTensor, nDim > dSmdb = ( response.Q_AmAp + response.Q_AmAm ) * Bbubble;
+        const Eigen::Matrix< double, nDim, nDim >    dfdb  = ( response.Q_wAp + response.Q_wAm ) * Bbubble;
 
-          pass.Ke.template block< nDofU, nDofU >( offU, offU ) += Kuu * qp.J0xW;
-          pass.Ke.template block< nDofU, nDofP >( offU, offP ) += Kup * qp.J0xW;
-          pass.Ke.template block< nDofP, nDofU >( offP, offU ) += Kpu * qp.J0xW;
-          pass.Ke.template block< nDofP, nDofP >( offP, offP ) += Kpp * qp.J0xW;
+        pass.Kbb += ( Bbubble.transpose() * ( dSpdb + dSmdb ) ) * qp.J0xW;
+        pass.Kbu += ( Bbubble.transpose() *
+                      ( ( response.Q_Apw + response.Q_Amw ) * Njump + ( response.Q_ApAp + response.Q_AmAp ) * B.BPlus +
+                        ( response.Q_ApAm + response.Q_AmAm ) * B.BMinus ) ) *
+                    qp.J0xW;
+        pass.Kub += ( Njump.transpose() * dfdb + B.BPlus.transpose() * dSpdb + B.BMinus.transpose() * dSmdb ) * qp.J0xW;
+        pass.Kbp += ( Bbubble.transpose() * ( QApp + QAmp ) * Np ) * qp.J0xW;
+        pass.Kpb += ( thickness * ( Np.transpose() * ( QpAp + QpAm ) * Bbubble ) ) * qp.J0xW;
+      }
 
-          // the coupling of the bubble with the displacements and the pressure
-          const Eigen::Matrix< double, nTensor, nDim > dSpdb = ( response.Q_ApAp + response.Q_ApAm ) * Bbubble;
-          const Eigen::Matrix< double, nTensor, nDim > dSmdb = ( response.Q_AmAp + response.Q_AmAm ) * Bbubble;
-          const Eigen::Matrix< double, nDim, nDim >    dfdb  = ( response.Q_wAp + response.Q_wAm ) * Bbubble;
+      pass.materialStates = saveMaterialStates( element );
+      return pass;
+    }
 
-          pass.Kbb += ( Bbubble.transpose() * ( dSpdb + dSmdb ) ) * qp.J0xW;
-          pass.Kbu += ( Bbubble.transpose() * ( ( response.Q_Apw + response.Q_Amw ) * Njump +
-                                                ( response.Q_ApAp + response.Q_AmAp ) * B.BPlus +
-                                                ( response.Q_ApAm + response.Q_AmAm ) * B.BMinus ) ) *
-                      qp.J0xW;
-          pass.Kub += ( Njump.transpose() * dfdb + B.BPlus.transpose() * dSpdb + B.BMinus.transpose() * dSmdb ) *
-                      qp.J0xW;
-          pass.Kbp += ( Bbubble.transpose() * ( QApp + QAmp ) * Np ) * qp.J0xW;
-          pass.Kpb += ( thickness * ( Np.transpose() * ( QpAp + QpAm ) * Bbubble ) ) * qp.J0xW;
-        }
-        return pass;
-      };
-
-      // Inner Newton iteration on the amplitude of the bubble, R_beta(beta) = 0. The amplitude enters the strain and
-      // therefore the return map, so that R_beta is nonlinear in it. The backtracking line search is required for
-      // robustness: a full step can increase the residual at the onset of yield, drive the strain to a state in which
-      // the local solve of the material cannot converge, and the failure propagates as a cutback of the increment. A
-      // trial whose stress update fails is treated like a trial that does not improve. The material state left after a
-      // pass belongs to the amplitude of that pass; it is saved whenever a pass is accepted, so that a rejected trial
-      // is undone.
-      Marmot::Math::Vector3d               beta                  = qps[0].managedStateVars->bubbleAlpha;
-      Pass                                 pass                  = assemble( beta );
-      std::vector< std::vector< double > > acceptedMaterialState = copyMaterialStates();
+    /**
+     * @brief Inner Newton iteration on the amplitude of the bubble, @f$R_\beta(\beta) = 0@f$.
+     *
+     * The amplitude enters the strain and therefore the return map, so that @f$R_\beta@f$ is nonlinear in it. The
+     * backtracking line search is required for robustness: a full step can increase the residual at the onset of
+     * yield, drive the strain to a state in which the local solve of the material cannot converge, and the failure
+     * propagates as a cutback of the increment. A trial whose stress update fails is treated like a trial that does
+     * not improve. Without an improving trial the iteration stops at the last accepted amplitude; the global
+     * iteration continues from there.
+     *
+     * @tparam Element type of the element
+     * @tparam QType type of the nodal values
+     * @param[in,out] element the element, whose material state is overwritten by the evaluations
+     * @param[in] dQ increment of the nodal values of the element
+     * @param[in] stateAtStart material state at the beginning of the increment
+     * @param[in,out] beta starting amplitude on entry, the accepted amplitude on exit
+     * @param[in] time time at the beginning of the increment
+     * @param[in] dT time increment
+     * @return the evaluation at the accepted amplitude
+     */
+    template < class Element, class QType >
+    static ElementEvaluationAtBubble solveBubbleAmplitude( Element&              element,
+                                                           const QType&          dQ,
+                                                           const MaterialStates& stateAtStart,
+                                                           VectorSized&          beta,
+                                                           double                time,
+                                                           double                dT )
+    {
+      ElementEvaluationAtBubble evaluation = evaluateAtBubbleAmplitude( element, dQ, beta, stateAtStart, time, dT );
 
       for ( int iteration = 0; iteration < maxBubbleIterations; ++iteration ) {
-        const double residualNorm = pass.Rb.norm();
-        const double tolerance    = 1.0e-10 * std::max( 1.0, pass.Pe.norm() );
+        const double residualNorm = evaluation.Rb.norm();
+        const double tolerance    = 1.0e-10 * std::max( 1.0, evaluation.Pe.norm() );
         if ( residualNorm <= tolerance ) {
           break;
         }
 
-        const Marmot::Math::Vector3d dBeta = -pass.Kbb.fullPivLu().solve( pass.Rb );
+        const VectorSized dBeta = -evaluation.Kbb.fullPivLu().solve( evaluation.Rb );
 
         auto step = Marmot::Math::backtrackingLineSearch(
-          [&]( double stepLength ) -> std::optional< Pass > {
-            writeMaterialStates( acceptedMaterialState );
+          [&]( double stepLength ) -> std::optional< ElementEvaluationAtBubble > {
             try {
-              return assemble( beta + stepLength * dBeta );
+              return evaluateAtBubbleAmplitude( element,
+                                                dQ,
+                                                VectorSized( beta + stepLength * dBeta ),
+                                                stateAtStart,
+                                                time,
+                                                dT );
             }
             catch ( const Marmot::Utilities::StressUpdateFailed& ) {
               return std::nullopt;
             }
           },
-          []( const Pass& trial ) { return trial.Rb.norm(); },
+          []( const ElementEvaluationAtBubble& trial ) { return trial.Rb.norm(); },
           residualNorm,
           tolerance,
           maxBubbleTrials );
 
         if ( !step.accepted ) {
-          break; // keep the last good amplitude; the global iteration continues from there
+          break;
         }
         beta += step.stepLength * dBeta;
-        pass                  = std::move( step.evaluation );
-        acceptedMaterialState = copyMaterialStates();
+        evaluation = std::move( step.evaluation );
       }
+      return evaluation;
+    }
 
-      // The accepted pass evaluated everything at this amplitude, so the state is written from it. The material state
-      // is restored from the saved copy, which undoes a rejected trial that ran afterwards.
-      writeMaterialStates( acceptedMaterialState );
-      for ( size_t iq = 0; iq < nQp; ++iq ) {
-        auto& managed                   = *qps[iq].managedStateVars;
-        managed.generalizedForce        = pass.force[iq];
-        managed.surfaceStressPlus       = pass.surfacePlus[iq];
-        managed.surfaceStressMinus      = pass.surfaceMinus[iq];
-        managed.volumetricResidual( 0 ) = pass.volumetricResidual[iq];
+    /**
+     * @brief Write the state of the accepted evaluation to the quadrature points.
+     *
+     * The material state is the one the accepted evaluation left, which undoes a rejected trial that ran afterwards.
+     *
+     * @tparam Element type of the element
+     * @param[in,out] element the element
+     * @param[in] evaluation the accepted evaluation
+     * @param[in] beta the accepted amplitude of the bubble
+     */
+    template < class Element >
+    static void commitQuadraturePoints( Element&                         element,
+                                        const ElementEvaluationAtBubble& evaluation,
+                                        const VectorSized&               beta )
+    {
+      restoreMaterialStates( element, evaluation.materialStates );
+      for ( size_t iq = 0; iq < element.qps.size(); ++iq ) {
+        auto& managed                   = *element.qps[iq].managedStateVars;
+        managed.generalizedForce        = evaluation.force[iq];
+        managed.surfaceStressPlus       = evaluation.surfacePlus[iq];
+        managed.surfaceStressMinus      = evaluation.surfaceMinus[iq];
+        managed.volumetricResidual( 0 ) = evaluation.volumetricResidual[iq];
       }
+      element.qps[0].managedStateVars->bubbleAlpha = beta;
+    }
 
+    /**
+     * @brief Condense the amplitude of the bubble and add the residual and the tangent of the displacements and the
+     * pressure.
+     *
+     * @f$K \leftarrow K_{xx} - K_{x\beta} K_{\beta\beta}^{-1} K_{\beta x}@f$, and the residual keeps the term of the
+     * remainder of @f$R_\beta@f$, so that it stays consistent with the tangent if the iteration stopped early.
+     *
+     * @tparam PeType type of the element residual
+     * @tparam KeType type of the element tangent
+     * @param[in] evaluation the accepted evaluation
+     * @param[in,out] Pe element residual, to which the contribution is added
+     * @param[in,out] Ke element tangent, to which the contribution is added
+     */
+    template < class PeType, class KeType >
+    static void condenseBubble( const ElementEvaluationAtBubble& evaluation, PeType& Pe, KeType& Ke )
+    {
       // one factorisation for the three right-hand sides
-      const auto                              KbbFactorisation = pass.Kbb.fullPivLu();
-      const Marmot::Math::Vector3d            KbbInvRb         = KbbFactorisation.solve( pass.Rb );
-      const Eigen::Matrix< double, 3, nDofU > KbbInvKbu        = KbbFactorisation.solve( pass.Kbu );
-      const Eigen::Matrix< double, 3, nDofP > KbbInvKbp        = KbbFactorisation.solve( pass.Kbp );
+      const auto                                 KbbFactorisation = evaluation.Kbb.fullPivLu();
+      const VectorSized                          KbbInvRb         = KbbFactorisation.solve( evaluation.Rb );
+      const Eigen::Matrix< double, nDim, nDofU > KbbInvKbu        = KbbFactorisation.solve( evaluation.Kbu );
+      const Eigen::Matrix< double, nDim, nDofP > KbbInvKbp        = KbbFactorisation.solve( evaluation.Kbp );
 
-      // R_beta is zero after the iteration, so the condensed residual is the residual of the displacements and the
-      // pressure; the term of the remainder keeps the residual consistent with the tangent if the iteration stopped
-      Pe.template segment< nDofU >( offU ) += pass.Pe.template segment< nDofU >( offU ) - pass.Kub * KbbInvRb;
-      Pe.template segment< nDofP >( offP ) += pass.Pe.template segment< nDofP >( offP ) - pass.Kpb * KbbInvRb;
-      Ke += pass.Ke;
-      Ke.template block< nDofU, nDofU >( offU, offU ) -= pass.Kub * KbbInvKbu;
-      Ke.template block< nDofU, nDofP >( offU, offP ) -= pass.Kub * KbbInvKbp;
-      Ke.template block< nDofP, nDofU >( offP, offU ) -= pass.Kpb * KbbInvKbu;
-      Ke.template block< nDofP, nDofP >( offP, offP ) -= pass.Kpb * KbbInvKbp;
-
-      qps[0].managedStateVars->bubbleAlpha = beta;
+      Pe.template segment< nDofU >( offU ) += evaluation.Pe.template segment< nDofU >( offU ) -
+                                              evaluation.Kub * KbbInvRb;
+      Pe.template segment< nDofP >( offP ) += evaluation.Pe.template segment< nDofP >( offP ) -
+                                              evaluation.Kpb * KbbInvRb;
+      Ke += evaluation.Ke;
+      Ke.template block< nDofU, nDofU >( offU, offU ) -= evaluation.Kub * KbbInvKbu;
+      Ke.template block< nDofU, nDofP >( offU, offP ) -= evaluation.Kub * KbbInvKbp;
+      Ke.template block< nDofP, nDofU >( offP, offU ) -= evaluation.Kpb * KbbInvKbu;
+      Ke.template block< nDofP, nDofP >( offP, offP ) -= evaluation.Kpb * KbbInvKbp;
     }
   };
 

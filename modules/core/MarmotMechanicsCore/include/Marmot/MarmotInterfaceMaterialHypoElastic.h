@@ -29,12 +29,12 @@
 #pragma once
 
 #include "Marmot/MarmotFastorTensorBasics.h"
+#include "Marmot/MarmotInterfaceLayerMaterialHypoElastic.h"
 #include "Marmot/MarmotMaterialHypoElastic.h"
 #include "Marmot/MarmotStateHelpers.h"
 
 #include <memory>
 #include <string>
-#include <vector>
 
 namespace Marmot::Materials {
 
@@ -44,27 +44,14 @@ namespace Marmot::Materials {
    *
    * This class remains an independent interface-material base class
    * because interface materials have their own stress-update signature.
+   * The properties, the thickness and the state layout are kept by InterfaceLayerMaterialHypoElastic.
    */
-  class InterfaceMaterialHypoElastic {
+  class InterfaceMaterialHypoElastic : public InterfaceLayerMaterialHypoElastic {
 
   protected:
-    const double*         materialProperties;  ///< material properties [E, nu, h, properties of the base material...]
-    const int             nMaterialProperties; ///< number of material properties
-    const double          h;                   ///< thickness of the interface, the third material property
-    std::vector< double > baseMaterialProperties;        ///< properties handed to the base material
     std::unique_ptr< MaterialHypoElastic > baseMaterial; ///< hypoelastic material of the bulk
 
   public:
-    using Tensor3d    = Marmot::Math::Tensors::FastorTensors::Tensor3d;    ///< first order tensor in 3D
-    using Tensor33d   = Marmot::Math::Tensors::FastorTensors::Tensor33d;   ///< second order tensor in 3D
-    using Tensor333d  = Marmot::Math::Tensors::FastorTensors::Tensor333d;  ///< third order tensor in 3D
-    using Tensor3333d = Marmot::Math::Tensors::FastorTensors::Tensor3333d; ///< fourth order tensor in 3D
-    using Tensor6d  = Marmot::Math::Tensors::FastorTensors::Tensor6d;  ///< vector of six components, one block per side
-    using Tensor18d = Marmot::Math::Tensors::FastorTensors::Tensor18d; ///< vector of 18 components, one block per side
-
-    /// number of the material
-    const int materialNumber;
-
     /**
      * @brief Construct an interface material from a registered hypoelastic material.
      *
@@ -85,12 +72,6 @@ namespace Marmot::Materials {
 
     /// Default destructor
     virtual ~InterfaceMaterialHypoElastic() = default;
-
-    /// Layout of the state variables
-    Marmot::Utilities::StateLayoutDynamic stateLayout;
-
-    /// Characteristic element length
-    double characteristicElementLength;
 
     /**
      * Set the characteristic element length at the considered quadrature point.
@@ -122,12 +103,6 @@ namespace Marmot::Materials {
       Tensor6d  dU;             ///< displacement jump increment of the two interface sides
       Tensor18d dSurfaceStrain; ///< surface displacement gradient increment of the two interface sides
       Tensor3d  normal;         ///< interface normal
-    };
-
-    /// Time at the beginning of the increment and time increment.
-    struct TimeIncrement {
-      double timeOld; ///< time at the beginning of the increment
-      double dT;      ///< time increment
     };
 
     /**

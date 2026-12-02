@@ -25,6 +25,10 @@
  * ---------------------------------------------------------------------
  */
 
+/**
+ * @file MarmotEquilibratedInterfaceMaterialHypoElastic.h
+ * @brief Equilibrated two-face hypoelastic interface material.
+ */
 #pragma once
 
 #include "Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h"
@@ -69,13 +73,16 @@ namespace Marmot::Materials {
                                               int                materialNumber_ );
 
     /**
-     * @brief State of the interface at a quadrature point: previous values on entry, updated values on exit.
+     * @brief Result of a stress update and the state variables of the quadrature point.
+     *
+     * The generalized stress is an output only: it is computed from the committed stresses of the faces, which
+     * the state variables hold, and the values on entry are not read.
      */
     struct State {
-      Tensor3d  generalizedForce;   ///< equilibrated generalized force, conjugate to the jump w = [u]
-      Tensor33d surfaceStressPlus;  ///< generalized surface resultant, conjugate to A+
-      Tensor33d surfaceStressMinus; ///< generalized surface resultant, conjugate to A-
-      double*   stateVars;          ///< pointer to the state variables
+      Tensor3d  generalizedForce;   ///< output: equilibrated generalized force, conjugate to the jump w = u+ - u-
+      Tensor33d surfaceStressPlus;  ///< output: generalized surface resultant, conjugate to A+
+      Tensor33d surfaceStressMinus; ///< output: generalized surface resultant, conjugate to A-
+      double*   stateVars;          ///< state variables, at the beginning of the increment on entry, updated on exit
     };
 
     /**
@@ -85,7 +92,7 @@ namespace Marmot::Materials {
      * condition @f$t^+(z) = t^-(z)@f$ may have no solution, so the best iterate is accepted and the global Newton
      * iteration carries the remaining imbalance.
      *
-     * @param[in,out] state generalized stress and state variables
+     * @param[in,out] state state variables on entry; generalized stress and updated state variables on exit
      * @param[out] tangents condensed tangent
      * @param[in] deformation increment of the interface kinematics
      * @param[in] timeIncrement time and time increment
@@ -93,10 +100,10 @@ namespace Marmot::Materials {
      * @throws std::invalid_argument if the interface normal is zero, or if the connector between the faces has no
      * positive normal component
      */
-    virtual void computeStress( State&               state,
-                                Tangents&            tangents,
-                                const Deformation&   deformation,
-                                const TimeIncrement& timeIncrement );
+    void computeStress( State&               state,
+                        Tangents&            tangents,
+                        const Deformation&   deformation,
+                        const TimeIncrement& timeIncrement );
   };
 
 } // namespace Marmot::Materials

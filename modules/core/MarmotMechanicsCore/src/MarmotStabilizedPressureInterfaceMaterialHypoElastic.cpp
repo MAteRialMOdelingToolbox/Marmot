@@ -182,16 +182,16 @@ namespace Marmot::Materials {
 
     // d(p)/d(pressure) = -h/2 ( BxPlus^T + BxMinus^T ) vec(I) and d(r_p)/d(x) = 1/2 vec(I)^T ( BxPlus + BxMinus ),
     // purely geometric because dz/dp = 0 and d(r_p)/dz = 0
-    const Eigen::Map< const Vector9d >   eI( I.data() );
-    const Vector21d                      dydp = -0.5 * h * ( layer.BxPlus + layer.BxMinus ).transpose() * eI;
-    const Eigen::Matrix< double, 1, 21 > drdx = 0.5 * eI.transpose() * ( layer.BxPlus + layer.BxMinus );
+    const Eigen::Map< const Vector9d > eI( I.data() );
+    const Vector21d                    dydp = -0.5 * h * ( layer.BxPlus + layer.BxMinus ).transpose() * eI;
+    const Eigen::Matrix< double, 1, nGeneralizedStrain > drdx = 0.5 * eI.transpose() * ( layer.BxPlus + layer.BxMinus );
 
     mapEigenToFastor( tangents.Q_wp )               = dydp.segment< 3 >( 0 );
-    Eigen::Map< Vector9d >( tangents.Q_App.data() ) = dydp.segment< 9 >( 3 );
-    Eigen::Map< Vector9d >( tangents.Q_Amp.data() ) = dydp.segment< 9 >( 12 );
+    Eigen::Map< Vector9d >( tangents.Q_App.data() ) = dydp.segment< 9 >( offsetAPlus );
+    Eigen::Map< Vector9d >( tangents.Q_Amp.data() ) = dydp.segment< 9 >( offsetAMinus );
     mapEigenToFastor( tangents.Q_pw )               = drdx.segment< 3 >( 0 ).transpose();
-    Eigen::Map< Vector9d >( tangents.Q_pAp.data() ) = drdx.segment< 9 >( 3 ).transpose();
-    Eigen::Map< Vector9d >( tangents.Q_pAm.data() ) = drdx.segment< 9 >( 12 ).transpose();
+    Eigen::Map< Vector9d >( tangents.Q_pAp.data() ) = drdx.segment< 9 >( offsetAPlus ).transpose();
+    Eigen::Map< Vector9d >( tangents.Q_pAm.data() ) = drdx.segment< 9 >( offsetAMinus ).transpose();
     tangents.Q_pp                                   = 1.0 / bulkModulus;
   }
 

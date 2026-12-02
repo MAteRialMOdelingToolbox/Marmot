@@ -25,10 +25,14 @@
  * ---------------------------------------------------------------------
  */
 
+/**
+ * @file MarmotTwoFaceInterfaceMaterialHypoElastic.h
+ * @brief Common base of the hypoelastic interface materials whose two faces carry their own state.
+ */
 #pragma once
 
 #include "Marmot/MarmotFastorTensorBasics.h"
-#include "Marmot/MarmotInterfaceMaterialHypoElastic.h"
+#include "Marmot/MarmotInterfaceLayerMaterialHypoElastic.h"
 #include "Marmot/MarmotMaterialHypoElastic.h"
 #include "Marmot/MarmotStateHelpers.h"
 #include "Marmot/MarmotTypedefs.h"
@@ -44,20 +48,21 @@ namespace Marmot::Materials {
   /**
    * @brief Common base of the hypoelastic interface materials whose two faces carry their own state.
    *
-   * The interface layer of thickness @f$h@f$ is represented by its two faces. The surface gradients @f$A^+@f$ and
-   * @f$A^-@f$ of the top and of the bottom face drive two embedded bulk materials, one per face, created from the
-   * same registered hypoelastic material. Each face carries its own state variables and its own committed Cauchy
-   * stress.
+   * The interface layer of thickness @f$h@f$ is represented by its two faces, the face @f$+@f$ (the top face of the
+   * element) and the face @f$-@f$ (the bottom face). Their surface gradients @f$A^+@f$ and @f$A^-@f$ drive two
+   * embedded bulk materials, one per face, created from the same registered hypoelastic material. Each face carries
+   * its own state variables and its own committed Cauchy stress.
    *
    * The displacement gradient of a face is
    * @f[
    *   G^\pm = A^\pm + g^\pm \otimes n , \qquad g^\pm = \bar{g} \pm \tfrac{1}{2} z ,
    *   \qquad \bar{g} = \frac{1}{\ell} \left( w - \bar{A} \, d_\tau \right) ,
    * @f]
-   * with the displacement jump @f$w = [\![u]\!]@f$, the average surface gradient @f$\bar{A} = (A^+ + A^-)/2@f$,
-   * the normal separation @f$\ell@f$ and the tangential separation @f$d_\tau@f$ of the connector between the faces,
-   * and the jump @f$z@f$ of the normal gradient between the faces. The derived materials determine @f$z@f$ from the
-   * equilibrium of the tractions of the two faces and condense it.
+   * with the displacement jump @f$w = u^+ - u^-@f$, the average surface gradient @f$\bar{A} = (A^+ + A^-)/2@f$,
+   * the normal separation @f$\ell@f$ and the tangential separation @f$d_\tau@f$ of the connector from the face
+   * @f$-@f$ to the face @f$+@f$, and the jump @f$z@f$ of the normal gradient between the faces. All of them are
+   * increments of the current increment. The derived materials determine @f$z@f$ from the equilibrium of the
+   * tractions of the two faces and condense it.
    *
    * The class provides what the derived materials have in common: the two face materials, the layout of the state
    * variables, the kinematics of the layer, the trial evaluation of the faces, the commit of their state, the
@@ -66,25 +71,9 @@ namespace Marmot::Materials {
    * The material properties are [E, nu, h, properties of the base material...]. Both faces receive E, nu and the
    * properties after h.
    */
-  class TwoFaceInterfaceMaterialHypoElastic {
+  class TwoFaceInterfaceMaterialHypoElastic : public InterfaceLayerMaterialHypoElastic {
 
   public:
-    using Tensor3d    = Marmot::Math::Tensors::FastorTensors::Tensor3d;    ///< first order tensor in 3D
-    using Tensor33d   = Marmot::Math::Tensors::FastorTensors::Tensor33d;   ///< second order tensor in 3D
-    using Tensor333d  = Marmot::Math::Tensors::FastorTensors::Tensor333d;  ///< third order tensor in 3D
-    using Tensor3333d = Marmot::Math::Tensors::FastorTensors::Tensor3333d; ///< fourth order tensor in 3D
-    using Tensor6d  = Marmot::Math::Tensors::FastorTensors::Tensor6d;  ///< vector of six components, one block per side
-    using Tensor18d = Marmot::Math::Tensors::FastorTensors::Tensor18d; ///< vector of 18 components, one block per side
-
-    /// number of the material
-    const int materialNumber;
-
-    /// Layout of the state variables
-    Marmot::Utilities::StateLayoutDynamic stateLayout;
-
-    /// Characteristic element length
-    double characteristicElementLength = 0.0;
-
     /**
      * @brief Tangent after the static condensation of the normal-gradient jump z.
      *
@@ -107,19 +96,13 @@ namespace Marmot::Materials {
 
     /// Increment of the interface kinematics.
     struct Deformation {
-      Tensor6d  dU;             ///< displacement increment of the two interface sides, the top side first
-      Tensor18d dSurfaceStrain; ///< surface displacement gradient increment of the two sides, the top side first
+      Tensor6d  dU;             ///< displacement increment of the faces, [du+, du-]
+      Tensor18d dSurfaceStrain; ///< surface displacement gradient increment of the faces, [dA+, dA-]
       Tensor3d  normal;         ///< interface normal
-      /// connector between the two faces, from the bottom to the top; zero for coincident faces, for which the
-      /// material uses the normal separation h and the tangential separation 0
+      /// connector from the face - to the face +; zero for coincident faces, for which the material uses the normal
+      /// separation h and the tangential separation 0
       Tensor3d separationVector;
     };
-
-    /// Time at the beginning of the increment and time increment, as for the single-face interface material.
-    using TimeIncrement = InterfaceMaterialHypoElastic::TimeIncrement;
-
-    /// Default destructor
-    virtual ~TwoFaceInterfaceMaterialHypoElastic() = default;
 
     /**
      * @brief Set the characteristic element length at the considered quadrature point.
@@ -130,13 +113,11 @@ namespace Marmot::Materials {
      */
     void setCharacteristicElementLength( double length );
 
-    /// @return the thickness h of the interface layer
-    double getInterfaceThickness() const { return h; }
-
     /**
      * @brief Get a view to the state variables.
      *
-     * A name that ends in Top or Bottom is handed to the base material of that face.
+     * A state variable of the interface itself is looked up first. Otherwise, a name that ends in Plus or Minus is
+     * handed, without the suffix, to the base material of that face: kappaPlus is the kappa of the face +.
      *
      * @param[in] stateName name of the state variable
      * @param[in] stateVars pointer to the state variable array
@@ -149,7 +130,7 @@ namespace Marmot::Materials {
      *
      * @return the number of state variables of the base materials of both faces and of the interface itself
      */
-    virtual int getNumberOfRequiredStateVars() const { return stateLayout.totalSize(); }
+    int getNumberOfRequiredStateVars() const { return stateLayout.totalSize(); }
 
     /**
      * @brief Initialize the state variables at a material point.
@@ -159,39 +140,45 @@ namespace Marmot::Materials {
      * @param[in,out] stateVars state variables of the material point
      * @param[in] nStateVars number of state variables
      */
-    virtual void initializeYourself( double* stateVars, int nStateVars );
+    void initializeYourself( double* stateVars, int nStateVars );
 
     /**
      * @brief Get the density of the material.
      *
      * @return the density of the base material
      */
-    virtual double getDensity();
+    double getDensity();
 
   protected:
     using Tensor39d = Marmot::Math::Tensors::FastorTensors::Tensor39d; ///< map of a second order tensor to a vector
     using Tensor93d = Marmot::Math::Tensors::FastorTensors::Tensor93d; ///< map of a vector to a second order tensor
     using Tensor99d = Marmot::Math::Tensors::FastorTensors::Tensor99d; ///< map of second order tensors
-    // The generalized strain x = (w, A+, A-) has 21 components; its maps are Eigen matrices, stored row by row as
-    // the Fastor tensors they are combined with.
-    using Vector21d          = Eigen::Matrix< double, 21, 1 >;                   ///< generalized strain or stress
-    using Matrix9x21RowMajor = Eigen::Matrix< double, 9, 21, Eigen::RowMajor >;  ///< map of x to a face gradient
-    using Matrix3x21RowMajor = Eigen::Matrix< double, 3, 21, Eigen::RowMajor >;  ///< map of x to a vector
-    using Matrix21x3RowMajor = Eigen::Matrix< double, 21, 3, Eigen::RowMajor >;  ///< map of a vector to p
-    using Matrix21dRowMajor  = Eigen::Matrix< double, 21, 21, Eigen::RowMajor >; ///< tangent over x
 
-    const double*         materialProperties;  ///< material properties [E, nu, h, properties of the base material...]
-    const int             nMaterialProperties; ///< number of material properties
-    const double          h;                   ///< thickness of the interface layer, the third material property
-    std::vector< double > baseMaterialProperties;          ///< properties handed to the base materials of both faces
-    std::unique_ptr< MaterialHypoElastic > topMaterial;    ///< hypoelastic material of the top face
-    std::unique_ptr< MaterialHypoElastic > bottomMaterial; ///< hypoelastic material of the bottom face
+    /// number of components of the generalized strain x = (w, A+, A-) and of the generalized stress p = (f, S+, S-)
+    static constexpr int nGeneralizedStrain = 3 + 9 + 9;
+    static constexpr int offsetAPlus        = 3;     ///< offset of A+ in x, and of S+ in p
+    static constexpr int offsetAMinus       = 3 + 9; ///< offset of A- in x, and of S- in p
+
+    // The maps of x are Eigen matrices, stored row by row as the Fastor tensors they are combined with; neither
+    // Fastor nor MarmotTypedefs.h has a type of 21 components.
+    using Vector21d          = Eigen::Matrix< double, nGeneralizedStrain, 1 >; ///< generalized strain or stress
+    using Matrix9x21RowMajor = Eigen::Matrix< double, 9, nGeneralizedStrain, Eigen::RowMajor >; ///< x to a gradient
+    using Matrix3x21RowMajor = Eigen::Matrix< double, 3, nGeneralizedStrain, Eigen::RowMajor >; ///< x to a vector
+    using Matrix21x3RowMajor = Eigen::Matrix< double, nGeneralizedStrain, 3, Eigen::RowMajor >; ///< a vector to p
+    using Matrix21dRowMajor  = Eigen::Matrix< double,
+                                             nGeneralizedStrain,
+                                             nGeneralizedStrain,
+                                             Eigen::RowMajor >; ///< tangent over x
+
+    std::unique_ptr< MaterialHypoElastic > plusMaterial;         ///< hypoelastic material of the face +
+    std::unique_ptr< MaterialHypoElastic > minusMaterial;        ///< hypoelastic material of the face -
 
     /**
      * @brief Construct the two face materials from a registered hypoelastic material.
      *
-     * Adds the state variables the derived materials have in common: those of both faces, the normal-gradient jump
-     * and the committed Cauchy stress of each face. The derived material adds its own and finalizes the layout.
+     * Adds the state variables the derived materials have in common: those of both faces, the increment of the
+     * normal-gradient jump and the committed Cauchy stress of each face. The derived material adds its own and
+     * finalizes the layout.
      *
      * @param[in] materialName name of the base material, registered in the MaterialHypoElasticFactory
      * @param[in] matProperties_ material properties
@@ -206,6 +193,9 @@ namespace Marmot::Materials {
                                          int                nMaterialProperties_,
                                          int                materialNumber_ );
 
+    /// Destroyed only through the derived materials.
+    ~TwoFaceInterfaceMaterialHypoElastic() = default;
+
     /**
      * @brief Kinematics of the layer in an increment, independent of z and of the state of the faces.
      *
@@ -215,8 +205,8 @@ namespace Marmot::Materials {
       Tensor3d           normal;               ///< unit normal of the interface
       double             normalSeparation;     ///< normal separation of the two faces
       Tensor3d           tangentialSeparation; ///< tangential part of the connector between the faces
-      Tensor33d          APlus;                ///< increment of the surface gradient of the top face
-      Tensor33d          AMinus;               ///< increment of the surface gradient of the bottom face
+      Tensor33d          APlus;                ///< increment of the surface gradient of the face +
+      Tensor33d          AMinus;               ///< increment of the surface gradient of the face -
       Tensor3d           gBar;                 ///< average increment of the normal gradient
       Tensor39d          Rt;                   ///< map of vec(sigma) to the traction sigma n
       Tensor93d          Bn;                   ///< map of g to vec(g (x) n)
@@ -240,23 +230,22 @@ namespace Marmot::Materials {
      * increment. The state variables of the material point are not modified by a trial.
      */
     struct FaceTrial {
-      Tensor33d             stress;               ///< updated Cauchy stress
-      Tensor3333d           C;                    ///< tangent d(sigma_ij)/d(G_kl)
-      std::vector< double > trialStateVars;       ///< updated state variables of the base material
-      bool                  stateChanged = false; ///< the base material updated its state variables
+      Tensor33d             stress;         ///< updated Cauchy stress
+      Tensor3333d           C;              ///< tangent d(sigma_ij)/d(G_kl)
+      std::vector< double > trialStateVars; ///< updated state variables of the base material
     };
 
     /// Trial responses of both faces at one value of z.
     struct FaceTrials {
-      FaceTrial plus;  ///< top face
-      FaceTrial minus; ///< bottom face
+      FaceTrial plus;  ///< face +
+      FaceTrial minus; ///< face -
     };
 
     /**
-     * @brief Evaluate the trial response of both faces at a normal-gradient jump.
+     * @brief Evaluate the trial response of both faces at an increment of the normal-gradient jump.
      *
      * @param[in] layer kinematics of the layer
-     * @param[in] z normal-gradient jump
+     * @param[in] z increment of the normal-gradient jump
      * @param[in] stateVars state variables of the material point, at the beginning of the increment
      * @param[in] timeIncrement time and time increment
      * @return the trial responses of both faces
@@ -267,10 +256,11 @@ namespace Marmot::Materials {
                               const TimeIncrement& timeIncrement ) const;
 
     /**
-     * @brief Commit the normal-gradient jump, the state variables and the Cauchy stress of both faces.
+     * @brief Commit the increment of the normal-gradient jump, the state variables and the Cauchy stress of both
+     * faces.
      *
      * @param[in,out] stateVars state variables of the material point
-     * @param[in] z normal-gradient jump
+     * @param[in] z increment of the normal-gradient jump
      * @param[in] faces accepted trial responses of both faces
      */
     void commitFaces( double* stateVars, const Tensor3d& z, const FaceTrials& faces ) const;
@@ -287,8 +277,7 @@ namespace Marmot::Materials {
     /**
      * @brief Blocks of the static condensation of z, for the tangents CPlus and CMinus of the face stresses.
      *
-     * The condensed tangent over x is @f$K = p_x - p_z \langle Q \rangle^{-1} r_x@f$, where the derived material
-     * chooses how @f$\langle Q \rangle@f$ is inverted.
+     * The condensed tangent over x is @f$K = p_x - p_z \langle Q \rangle^{-1} r_x@f$.
      */
     struct CondensationBlocks {
       Matrix3x21RowMajor rx; ///< derivative of the traction mismatch with respect to x
@@ -300,8 +289,8 @@ namespace Marmot::Materials {
      * @brief Compute the blocks of the static condensation of z.
      *
      * @param[in] layer kinematics of the layer
-     * @param[in] CPlus tangent of the stress of the top face with respect to its gradient
-     * @param[in] CMinus tangent of the stress of the bottom face with respect to its gradient
+     * @param[in] CPlus tangent of the stress of the face + with respect to its gradient
+     * @param[in] CMinus tangent of the stress of the face - with respect to its gradient
      * @return the blocks
      */
     CondensationBlocks condensationBlocks( const Layer&       layer,
@@ -312,8 +301,8 @@ namespace Marmot::Materials {
      * @brief Generalized stress p = (f, S+, S-) of the stresses of both faces.
      *
      * @param[in] layer kinematics of the layer
-     * @param[in] stressPlus stress of the top face
-     * @param[in] stressMinus stress of the bottom face
+     * @param[in] stressPlus stress of the face +
+     * @param[in] stressMinus stress of the face -
      * @return the generalized stress
      */
     Vector21d generalizedStress( const Layer& layer, const Tensor33d& stressPlus, const Tensor33d& stressMinus ) const;

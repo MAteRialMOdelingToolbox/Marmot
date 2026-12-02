@@ -57,6 +57,17 @@ void testNumericalDifferntiationForVectorValuedFunctions()
                            Marmot::Utilities::MakeString()
                              << __PRETTY_FUNCTION__
                              << " failed: jacobian with central difference doesn't yield the right result" );
+
+  // with a given relative step, and the default step reproduced exactly
+  const auto J_central_step = centralDifference( vector_func, X, 1e-5 );
+  throwExceptionOnFailure( checkIfEqual< double >( J_central_step, target, 1e-6 ),
+                           Marmot::Utilities::MakeString()
+                             << __PRETTY_FUNCTION__
+                             << " failed: jacobian with central difference and a given step is not right" );
+  throwExceptionOnFailure( centralDifference( vector_func, X, Marmot::Math::Constants::CubicRootEps ) == J_central,
+                           Marmot::Utilities::MakeString()
+                             << __PRETTY_FUNCTION__
+                             << " failed: the default step is the relative step of the cubic root of eps" );
 }
 
 void testComplexStepDerivativeForScalars()

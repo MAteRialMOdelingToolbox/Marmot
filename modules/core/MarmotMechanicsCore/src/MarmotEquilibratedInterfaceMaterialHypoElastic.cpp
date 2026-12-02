@@ -103,7 +103,7 @@ namespace Marmot::Materials {
     // both faces sit on the yield surface, their deviatoric tractions stop responding to z, and an initial deviatoric
     // difference cannot be removed by any z. The iteration then floors at a small residual, the best iterate is
     // accepted, and the global Newton iteration carries the remaining imbalance.
-    Tensor3d        z( stateLayout.getPtr( state.stateVars, "normalGradientJump" ) );
+    Tensor3d        z( stateLayout.getPtr( state.stateVars, "normalGradientJumpIncrement" ) );
     LocalEvaluation current  = evaluateLocal( z );
     Tensor3d        bestZ    = z;
     LocalEvaluation bestEval = current;

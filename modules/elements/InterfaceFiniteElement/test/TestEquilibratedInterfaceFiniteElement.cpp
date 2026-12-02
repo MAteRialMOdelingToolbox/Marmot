@@ -2,6 +2,7 @@
 #include "Marmot/InterfaceFiniteElement.h"
 #include "Marmot/MarmotElementFactory.h"
 #include "Marmot/MarmotElementProperty.h"
+#include "Marmot/MarmotNumericalDifferentiation.h"
 #include "Marmot/MarmotTesting.h"
 
 #include <Eigen/Dense>
@@ -21,7 +22,7 @@ using namespace Marmot::Discretizations::Elements;
 
 namespace {
 
-  /// bottom nodes first, then the top nodes at the gap of 0.1
+  /// the nodes of the face - (bottom) first, then those of the face + (top) at the gap of 0.1
   const std::array< double, 24 > flatCoordinates = { -0.5, -0.5, 0.0, 0.5, -0.5, 0.0, 0.5, 0.5, 0.0, -0.5, 0.5, 0.0,
                                                      -0.5, -0.5, 0.1, 0.5, -0.5, 0.1, 0.5, 0.5, 0.1, -0.5, 0.5, 0.1 };
 
@@ -30,17 +31,17 @@ namespace {
                                                        -0.5, -0.5, 0.188163,  0.5,  -0.5, 0.011837,
                                                        0.5,  0.5,  0.011837,  -0.5, 0.5,  0.188163 };
 
-  /// the top nodes lie below the bottom nodes
+  /// the nodes of the face + lie below those of the face -
   const std::array< double, 24 > invertedCoordinates = { -0.5, -0.5, 0.1, 0.5, -0.5, 0.1,  0.5, 0.5,
                                                          0.1,  -0.5, 0.5, 0.1, -0.5, -0.5, 0.0, 0.5,
                                                          -0.5, 0.0,  0.5, 0.5, 0.0,  -0.5, 0.5, 0.0 };
 
-  /// the top nodes are shifted along the interface only, so that the connector has no normal component
+  /// the nodes of the face + are shifted along the interface only, so that the connector has no normal component
   const std::array< double, 24 > slidingCoordinates = { -0.5, -0.5, 0.0, 0.5, -0.5, 0.0,  0.5, 0.5,
                                                         0.0,  -0.5, 0.5, 0.0, -0.4, -0.5, 0.0, 0.6,
                                                         -0.5, 0.0,  0.6, 0.5, 0.0,  -0.4, 0.5, 0.0 };
 
-  /// a line in 2D, bottom nodes first
+  /// a line in 2D, the nodes of the face - first
   const std::array< double, 8 > lineCoordinates = { 0.0, 0.0, 1.0, 0.05, 0.0, 0.11, 1.0, 0.1 };
 
   const std::vector< double > elasticProperties = { 2e5, 0.3, 0.1 };
@@ -145,8 +146,6 @@ namespace {
                                              double                                     tolerance,
                                              const std::string&                         context )
   {
-    constexpr int nDofs = nDim * nNodes;
-
     const auto evaluateFrom = [&]( const ElementDofVector< nDim, nNodes >& increment ) {
       std::vector< double > state = committedState ? *committedState : std::vector< double >();
       return evaluate< ElementType, nDim, nNodes >( coordinates,
@@ -161,18 +160,15 @@ namespace {
                              context + ": residual or tangent contains nan or inf." );
     throwExceptionOnFailure( base.residual.norm() > 0.0, context + ": the increment must produce a residual." );
 
-    Eigen::Matrix< double, nDofs, nDofs, Eigen::RowMajor > finiteDifference;
-    for ( int i = 0; i < nDofs; ++i ) {
-      const double perturbation = 1e-7 * std::max( 1.0, std::abs( dQ( i ) ) );
-
-      ElementDofVector< nDim, nNodes > plus  = dQ;
-      ElementDofVector< nDim, nNodes > minus = dQ;
-      plus( i ) += perturbation;
-      minus( i ) -= perturbation;
-
-      finiteDifference.col( i ) = ( evaluateFrom( plus ).residual - evaluateFrom( minus ).residual ) /
-                                  ( 2.0 * perturbation );
-    }
+    // The relative step of the default, the cubic root of eps (6e-6), crosses the yield surface in the plastic
+    // cases and leaves errors of 1e-4.
+    constexpr double      finiteDifferenceStep = 1e-7;
+    const Eigen::MatrixXd finiteDifference     = Marmot::Math::Differentiation::Numerical::
+      centralDifference( [&]( const Eigen::VectorXd& increment )
+                           -> Eigen::
+                             VectorXd { return evaluateFrom( ElementDofVector< nDim, nNodes >( increment ) ).residual; },
+                         dQ,
+                         finiteDifferenceStep );
 
     const double error = ( finiteDifference - base.tangent ).norm();
     const double scale = std::max( 1.0, base.tangent.norm() );
@@ -268,9 +264,9 @@ namespace {
   }
 
   /**
-   * For a uniform shift of the top nodes, the surface gradients vanish and the jump is the shift. With the thickness
-   * equal to the gap of the faces, both faces see the same normal gradient and the response is the one of the plain
-   * element, which averages the two sides.
+   * For a uniform shift of the nodes of the face +, the surface gradients vanish and the jump is the shift. With the
+   * thickness equal to the gap of the faces, both faces see the same normal gradient and the response is the one of the
+   * plain element, which averages the two sides.
    */
   void testAgreesWithThePlainElementForAUniformShift()
   {
@@ -294,15 +290,15 @@ namespace {
 
     throwExceptionOnFailure( ( equilibrated.residual - plain.residual ).norm() < 1e-9 * plain.residual.norm(),
                              "The equilibrated element must give the residual of the plain element for a "
-                             "uniform shift of the top face." );
+                             "uniform shift of the face +." );
 
     // the shift is a direction in which both residuals agree, so their tangents agree in that direction
     throwExceptionOnFailure( ( ( equilibrated.tangent - plain.tangent ) * shift ).norm() <
                                1e-9 * ( plain.tangent * shift ).norm(),
-                             "The tangents must agree in the direction of a uniform shift of the top face." );
+                             "The tangents must agree in the direction of a uniform shift of the face +." );
   }
 
-  void testNormalPointsFromTheBottomToTheTopFace()
+  void testNormalPointsFromTheFaceMinusToTheFacePlus()
   {
     for ( const auto* coordinates : { &flatCoordinates, &skewedCoordinates, &invertedCoordinates } ) {
       std::vector< double > stateVars;
@@ -315,7 +311,7 @@ namespace {
         const auto& data = qp.formulationData;
         throwExceptionOnFailure( data.separationVector.norm() > 0.0, "The faces are apart at every quadrature point." );
         throwExceptionOnFailure( data.separationVector.dot( qp.normal ) > 0.0,
-                                 "The normal must point from the bottom to the top face, also for inverted nodes." );
+                                 "The normal must point from the face - to the face +, also for inverted nodes." );
       }
     }
   }
@@ -360,7 +356,7 @@ namespace {
     const int nMaterial = element->material->getNumberOfRequiredStateVars();
     throwExceptionOnFailure( element->getNumberOfRequiredStateVars() == 4 * ( 48 + nMaterial ),
                              "Four quadrature points with 48 own entries and the state of the material each." );
-    throwExceptionOnFailure( element->getStateView( "topMaterialStateVars", 0 ).stateSize > 0,
+    throwExceptionOnFailure( element->getStateView( "materialStateVarsPlus", 0 ).stateSize > 0,
                              "The state of the material is reachable through the element." );
   }
 
@@ -385,7 +381,7 @@ int main()
                                                    testTangentMatchesResidualFiniteDifferencePlasticSkewed,
                                                    testTangentMatchesResidualFiniteDifferenceTwoDimensional,
                                                    testAgreesWithThePlainElementForAUniformShift,
-                                                   testNormalPointsFromTheBottomToTheTopFace,
+                                                   testNormalPointsFromTheFaceMinusToTheFacePlus,
                                                    testConnectorWithoutNormalComponentThrows,
                                                    testStateVariablesAreNamed,
                                                    testRegistration };

@@ -35,7 +35,12 @@
  * state variables, the assignment of the material and the kinematic increments at the quadrature
  * points. What differs between the interface elements, namely the material, the state variables stored at
  * a quadrature point and the evaluation of the material response together with the assembly of the
- * residual and the tangent, is supplied by a formulation, see InterfaceFiniteElementBase.
+ * residual and the tangent, is supplied by a formulation, see InterfaceFormulation.
+ *
+ * The two faces of an interface element are the face - (the first half of the nodes, the bottom face) and the face +
+ * (the second half, the top face), and the jump is w = u+ - u-. The vectors of the element hold the nodes of the face
+ * - first. The values at both faces that are handed to the materials hold the face + first, as [u+, u-] and
+ * [A+, A-].
  */
 #pragma once
 
@@ -50,30 +55,91 @@
 
 #include <Eigen/Dense>
 #include <Eigen/StdVector>
+#include <concepts>
 #include <memory>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 namespace Marmot::Discretizations::Elements {
 
   /**
-   * @brief Number of degrees of freedom of the element in addition to the displacements.
+   * @brief What a formulation of an interface element has to provide.
    *
-   * A formulation may carry further fields, for instance a nonlocal field, on the nodes of the element. It declares
-   * the number of these degrees of freedom of the element with a static member `nExtraDofs`, which is placed after the
-   * displacements in the vectors of the element; a formulation without the member has none.
+   * A formulation supplies what differs between the interface elements:
+   * - `Material`: the interface material class, which can be created from a material name, its properties, their
+   *   number and the element label, and which provides `setCharacteristicElementLength()`,
+   *   `getNumberOfRequiredStateVars()`, `initializeYourself()` and `getStateView()`,
+   * - `QPStateVarManager`: the named state variables of a quadrature point, a Marmot::Utilities::StateVarVectorManager
+   *   that can be created from a pointer to them and their number, provides the vector `materialStateVars` of the
+   *   material state variables and the static function `getNumberOfRequiredStateVarsQuadraturePointOnly()`,
+   * - `QuadraturePointData`: the data a formulation keeps at each quadrature point besides the state variables, for
+   *   instance additional geometry; it can be default constructed and may be an empty class,
+   * - `initializeQuadraturePoint( element, qp )`: a static function template that is called for every quadrature point
+   *   once the geometry of the point has been evaluated; it completes the geometry and fills the QuadraturePointData,
+   * - `computeElementKernels( element, QTotal, dQ, time, dT, Pe, Ke )`: a static function template that evaluates the
+   *   element from the total nodal values and their increment, updates the state variables and adds the
+   *   contributions to the residual and the tangent. A formulation whose quadrature points are independent loops over
+   *   them with integrateQuadraturePoints().
+   *
+   * The two function templates take the element as argument, whose type depends on the formulation, so they cannot be
+   * part of the concept. The compiler checks them where InterfaceFiniteElementBase calls them.
    *
    * @tparam Formulation the formulation of the element
-   * @return the number of additional degrees of freedom
+   */
+  template < class Formulation >
+  concept InterfaceFormulation = requires {
+    typename Formulation::Material;
+    typename Formulation::QPStateVarManager;
+    typename Formulation::QuadraturePointData;
+    {
+      Formulation::QPStateVarManager::getNumberOfRequiredStateVarsQuadraturePointOnly()
+    } -> std::convertible_to< int >;
+  };
+
+  /**
+   * @brief A formulation that carries further fields on the nodes, for instance a pressure.
+   *
+   * Their `nExtraDofs` degrees of freedom are placed after the displacements in the vectors of the element. The
+   * static functions `nodeFields()` and `dofIndicesPermutationPattern()` describe their place on the nodes.
+   *
+   * @tparam Formulation the formulation of the element
+   */
+  template < class Formulation >
+  concept InterfaceFormulationWithExtraDofs = InterfaceFormulation< Formulation > && requires {
+    {
+      Formulation::nExtraDofs
+    } -> std::convertible_to< int >;
+    {
+      Formulation::nodeFields()
+    } -> std::convertible_to< std::vector< std::vector< std::string > > >;
+    {
+      Formulation::dofIndicesPermutationPattern()
+    } -> std::convertible_to< std::vector< int > >;
+  };
+
+  /**
+   * @brief Number of degrees of freedom of the element in addition to the displacements.
+   *
+   * @tparam Formulation the formulation of the element
+   * @return `nExtraDofs` of a InterfaceFormulationWithExtraDofs, and 0 otherwise
    */
   template < class Formulation >
   constexpr int numberOfExtraDofs()
   {
-    if constexpr ( requires { Formulation::nExtraDofs; } )
+    if constexpr ( InterfaceFormulationWithExtraDofs< Formulation > )
       return Formulation::nExtraDofs;
     else
       return 0;
   }
+
+  /**
+   * @name Two-dimensional elements and the three-dimensional interface materials
+   * @brief The interface materials are fixed to three dimensions. A two-dimensional element embeds what it hands to
+   * the material in 3D, and reduces the response of the material to 2D. For a three-dimensional element both are
+   * copies.
+   */
+  ///@{
 
   /**
    * @brief Embed a vector with one block of the interface quantity per side in the 3D layout of the materials.
@@ -82,8 +148,8 @@ namespace Marmot::Discretizations::Elements {
    * interface sides, which are stored side after side, in the 3D layout: each block is expanded with expandTo3D().
    *
    * @tparam nDim spatial dimension of the element, 2 or 3
-   * @tparam rank 1 for a vector per side (jump), 2 for a second-order tensor per side (surface gradient)
-   * @param[in] sides the blocks of the bottom and the top side, each holding nDim^rank entries
+   * @tparam rank 1 for a vector per side (displacement), 2 for a second-order tensor per side (surface gradient)
+   * @param[in] sides the blocks of the face + and of the face -, each holding nDim^rank entries
    * @return the expanded blocks, each holding 3^rank entries
    */
   template < int nDim, int rank >
@@ -118,6 +184,60 @@ namespace Marmot::Discretizations::Elements {
   }
 
   /**
+   * @brief Embed a vector of the element in 3D.
+   *
+   * @tparam nDim spatial dimension of the element
+   * @param[in] data the nDim entries of the vector
+   * @return the vector in 3D
+   */
+  template < int nDim >
+  Fastor::Tensor< double, 3 > embedVectorIn3D( const double* data )
+  {
+    if constexpr ( nDim == 3 )
+      return Fastor::Tensor< double, 3 >( data );
+    else
+      return Marmot::Math::Tensors::expandTo3D( Fastor::Tensor< double, nDim >( data ) );
+  }
+
+  /**
+   * @brief Embed a second-order tensor of the element in 3D.
+   *
+   * @tparam nDim spatial dimension of the element
+   * @param[in] data the nDim x nDim entries of the tensor, row by row
+   * @return the tensor in 3D
+   */
+  template < int nDim >
+  Fastor::Tensor< double, 3, 3 > embedTensorIn3D( const double* data )
+  {
+    if constexpr ( nDim == 3 )
+      return Fastor::Tensor< double, 3, 3 >( data );
+    else
+      return Marmot::Math::Tensors::expandTo3D( Fastor::Tensor< double, nDim, nDim >( data ) );
+  }
+
+  /**
+   * @brief Reduce a tensor of a material to the dimension of the element, the inverse of embedVectorIn3D() and
+   * embedTensorIn3D().
+   *
+   * @tparam nDim spatial dimension of the element
+   * @tparam dims3D the dimensions of the tensor, all 3
+   * @param[in] tensor3D the tensor in 3D
+   * @return the tensor with all dimensions nDim
+   */
+  template < int nDim, size_t... dims3D >
+  auto reduceFrom3D( const Fastor::Tensor< double, dims3D... >& tensor3D )
+  {
+    using Marmot::Math::Tensors::U;
+    if constexpr ( nDim == 3 )
+      return tensor3D;
+    else
+      return Fastor::Tensor< double, ( dims3D * 0 + nDim )... >(
+        Marmot::Math::Tensors::reduceTo2D< ( (void)dims3D, U )... >( tensor3D ) );
+  }
+
+  ///@}
+
+  /**
    * @class InterfaceFiniteElementBase
    * @tparam nDim Spatial embedding dimension.
    * @tparam nNodes Number of element nodes.
@@ -130,34 +250,10 @@ namespace Marmot::Discretizations::Elements {
    * quadrature point it stores state variables, and it assembles the element residual vector and the algorithmic
    * tangent matrix. Inertia, distributed loads and body forces are not implemented.
    *
-   * The @p Formulation has to provide
-   * - `Material`: the interface material class, which can be created from a material name, its properties, their
-   *   number and the element label, and which provides `setCharacteristicElementLength()`,
-   *   `getNumberOfRequiredStateVars()`, `initializeYourself()` and `getStateView()`,
-   * - `QPStateVarManager`: the named state variables of a quadrature point. It can be created from a pointer to
-   *   them and their number, provides the static function `getNumberOfRequiredStateVarsQuadraturePointOnly()` and
-   *   the vector `materialStateVars` of the material state variables, and is a
-   * Marmot::Utilities::StateVarVectorManager,
-   * - `QuadraturePointData`: the data a formulation keeps at each quadrature point besides the state variables,
-   *   for instance additional geometry. It can be default constructed, and may be an empty class,
-   * - `initializeQuadraturePoint()`: a static function template that is called for every quadrature point once the
-   *   geometry of the point has been evaluated, with the element and the point. It completes the geometry and
-   *   fills the QuadraturePointData,
-   * - optionally `nExtraDofs`, a static member with the number of degrees of freedom in addition to the displacements,
-   *   which are placed after them in the vectors of the element, together with the static functions `nodeFields()` and
-   *   `dofIndicesPermutationPattern()` that describe their place on the nodes,
-   * - optionally `computeElementKernels()`, a static function template that evaluates the whole element from the
-   *   total nodal values and their increment, the time and the time increment, and adds the contributions to the
-   *   residual and the tangent. A formulation with an unknown that couples the quadrature points, for instance an
-   *   internal degree of freedom that is condensed at the level of the element, has to provide it, and then needs
-   *   no `integrate()`,
-   * - `integrate()`: a static function template that evaluates the material at a quadrature point from the
-   *   total nodal displacements of the element and the increments of the interface displacement and of the surface
-   *   gradient, updates the state variables of the
-   *   quadrature point, and adds the contributions to the residual and the tangent of the element, see
-   *   DisplacementJumpFormulation and EquilibratedTwoFaceFormulation.
+   * What the @p Formulation has to provide is stated by the concepts InterfaceFormulation and
+   * InterfaceFormulationWithExtraDofs.
    */
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   class InterfaceFiniteElementBase
     : public Marmot::Discretizations::Elements::Element,
       public Marmot::Discretizations::Elements::GeometryInterfaceElement< nDim, nNodes > {
@@ -173,7 +269,7 @@ namespace Marmot::Discretizations::Elements {
     static constexpr int nDofPerNodeU    = nDim;       ///< number of displacement degrees of freedom per node
     static constexpr int nInterfaceNodes = nNodes / 2; ///< number of nodes of one interface side
 
-    /// number of degrees of freedom of the displacements, the bottom side first
+    /// number of degrees of freedom of the displacements, the nodes of the face - first
     static constexpr int nDofDisplacement = nNodes * nDim;
 
     /// number of degrees of freedom of the formulation in addition to the displacements, placed after them
@@ -264,14 +360,14 @@ namespace Marmot::Discretizations::Elements {
       BSurfaceSized BmatSide; ///< maps the displacements of one side to the surface gradient
 
       /*
-       * Whole-element operators:
+       * Whole-element operators, over the displacements of the face - followed by those of the face +:
        *
        * NmatJump:
-       *   jump u = u_top - u_bottom
+       *   jump w = u+ - u-
        *   NmatJump = [ -Nside , +Nside ]
        *
        * BmatAverage:
-       *   grad_s u_avg = 0.5 * (grad_s u_bottom + grad_s u_top)
+       *   grad_s u_avg = 0.5 * (grad_s u- + grad_s u+)
        *   BmatAverage = 0.5 * [ Bside , Bside ]
        */
       NJumpMatrixSized NmatJump;    ///< maps the element displacements to the displacement jump
@@ -296,9 +392,9 @@ namespace Marmot::Discretizations::Elements {
        * @brief Interpolate a field of nodal values to the quadrature point on both interface sides.
        *
        * @tparam Vector type of the nodal vector
-       * @param[in] q nodal values of the element, for instance the displacements or their increments, the bottom
-       * side first
-       * @return the values of the top side followed by the values of the bottom side
+       * @param[in] q nodal values of the element, for instance the displacements or their increments, the face -
+       * first
+       * @return the values of the face + followed by the values of the face -
        */
       template < class Vector >
       InterfaceDisplSized interpolateToSides( const Vector& q ) const
@@ -316,9 +412,9 @@ namespace Marmot::Discretizations::Elements {
        * sides.
        *
        * @tparam Vector type of the nodal vector
-       * @param[in] q nodal values of the element, for instance the displacements or their increments, the bottom
-       * side first
-       * @return the surface gradients of the top side followed by the ones of the bottom side
+       * @param[in] q nodal values of the element, for instance the displacements or their increments, the face -
+       * first
+       * @return the surface gradients of the face + followed by the ones of the face -
        */
       template < class Vector >
       InterfaceSurfaceGradSized surfaceGradientsAtSides( const Vector& q ) const
@@ -618,7 +714,7 @@ namespace Marmot::Discretizations::Elements {
    */
   ///@{
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   InterfaceFiniteElementBase< nDim, nNodes, Formulation >::InterfaceFiniteElementBase(
     int                                                           elementID,
     Marmot::Discretizations::Elements::Quadrature::QuadratureRule quadratureRule,
@@ -637,7 +733,7 @@ namespace Marmot::Discretizations::Elements {
     }
   }
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   int InterfaceFiniteElementBase< nDim, nNodes, Formulation >::getNumberOfRequiredStateVars()
   {
     const int nMaterialStateVars = material ? material->getNumberOfRequiredStateVars() : 0;
@@ -645,7 +741,7 @@ namespace Marmot::Discretizations::Elements {
     return qps[0].getNumberOfRequiredStateVars( nMaterialStateVars ) * static_cast< int >( qps.size() );
   }
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   std::vector< std::vector< std::string > > InterfaceFiniteElementBase< nDim, nNodes, Formulation >::getNodeFields()
   {
     using namespace std;
@@ -653,7 +749,7 @@ namespace Marmot::Discretizations::Elements {
     static vector< vector< string > > nodeFields;
 
     if ( nodeFields.empty() ) {
-      if constexpr ( requires { Formulation::nodeFields(); } ) {
+      if constexpr ( InterfaceFormulationWithExtraDofs< Formulation > ) {
         nodeFields = Formulation::nodeFields();
       }
       else {
@@ -667,13 +763,13 @@ namespace Marmot::Discretizations::Elements {
     return nodeFields;
   }
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   std::vector< int > InterfaceFiniteElementBase< nDim, nNodes, Formulation >::getDofIndicesPermutationPattern()
   {
     static std::vector< int > permutationPattern;
 
     if ( permutationPattern.empty() ) {
-      if constexpr ( requires { Formulation::dofIndicesPermutationPattern(); } ) {
+      if constexpr ( InterfaceFormulationWithExtraDofs< Formulation > ) {
         permutationPattern = Formulation::dofIndicesPermutationPattern();
       }
       else {
@@ -685,7 +781,7 @@ namespace Marmot::Discretizations::Elements {
     return permutationPattern;
   }
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   void InterfaceFiniteElementBase< nDim, nNodes, Formulation >::assignStateVars( double* stateVars, int nStateVars )
   {
     const int nQpStateVars = nStateVars / static_cast< int >( qps.size() );
@@ -697,7 +793,7 @@ namespace Marmot::Discretizations::Elements {
     }
   }
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   void InterfaceFiniteElementBase< nDim, nNodes, Formulation >::assignProperty(
     const Marmot::Discretizations::ElementProperties& elementPropertiesInfo )
   {
@@ -705,7 +801,7 @@ namespace Marmot::Discretizations::Elements {
                                                                     elementPropertiesInfo.nElementProperties );
   }
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   void InterfaceFiniteElementBase< nDim, nNodes, Formulation >::assignProperty(
     const Marmot::Discretizations::MaterialSection& section )
   {
@@ -715,7 +811,7 @@ namespace Marmot::Discretizations::Elements {
                                              elLabel );
   }
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   void InterfaceFiniteElementBase< nDim, nNodes, Formulation >::assignMaterial( const std::string& materialName,
                                                                                 const double*      materialProperties,
                                                                                 int                nMaterialProperties )
@@ -723,13 +819,13 @@ namespace Marmot::Discretizations::Elements {
     material = std::make_unique< Material >( materialName, materialProperties, nMaterialProperties, elLabel );
   }
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   void InterfaceFiniteElementBase< nDim, nNodes, Formulation >::assignNodeCoordinates( const double* coordinates )
   {
     ParentGeometryElement::assignNodeCoordinates( coordinates );
   }
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   void InterfaceFiniteElementBase< nDim, nNodes, Formulation >::initializeYourself()
   {
     const double thickness = elementProperties.size() > 0 ? elementProperties[0] : 1.0;
@@ -766,7 +862,7 @@ namespace Marmot::Discretizations::Elements {
     }
   }
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   void InterfaceFiniteElementBase< nDim, nNodes, Formulation >::computeKernels( const double* QTotal_,
                                                                                 const double* dQ_,
                                                                                 double*       Pe_,
@@ -779,24 +875,10 @@ namespace Marmot::Discretizations::Elements {
     Eigen::Map< KeSizedMatrix >  Ke( Ke_ );
     Eigen::Map< RhsSized >       Pe( Pe_ );
 
-    if constexpr ( requires { Formulation::computeElementKernels( *this, QTotal, dQ, time, dT, Pe, Ke ); } ) {
-      Formulation::computeElementKernels( *this, QTotal, dQ, time, dT, Pe, Ke );
-    }
-    else {
-      for ( QuadraturePoint& qp : qps ) {
-        const InterfaceDisplSized       dU_GPs              = qp.interpolateToSides( dQ );
-        const InterfaceSurfaceGradSized dSurface_strain_GPs = qp.surfaceGradientsAtSides( dQ );
-
-        // the shared material carries no per-quadrature-point state, so the characteristic length of
-        // THIS point has to be installed before every evaluation
-        material->setCharacteristicElementLength( qp.characteristicLength );
-
-        Formulation::integrate( *this, qp, QTotal, dU_GPs, dSurface_strain_GPs, time, dT, Pe, Ke );
-      }
-    }
+    Formulation::computeElementKernels( *this, QTotal, dQ, time, dT, Pe, Ke );
   }
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   void InterfaceFiniteElementBase< nDim, nNodes, Formulation >::setInitialConditions( StateTypes    state,
                                                                                       const double* values )
   {
@@ -820,7 +902,7 @@ namespace Marmot::Discretizations::Elements {
     }
   }
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   void InterfaceFiniteElementBase< nDim, nNodes, Formulation >::computeDistributedLoad(
     Marmot::Discretizations::Elements::Element::DistributedLoadTypes loadType,
     double*                                                          P,
@@ -836,7 +918,7 @@ namespace Marmot::Discretizations::Elements {
                                  << ": distributed loads are not implemented for interface finite elements." );
   }
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   void InterfaceFiniteElementBase< nDim, nNodes, Formulation >::computeBodyForce( double*       P,
                                                                                   double*       K,
                                                                                   const double* load,
@@ -849,21 +931,21 @@ namespace Marmot::Discretizations::Elements {
                                  << ": body forces are not implemented for interface finite elements." );
   }
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   void InterfaceFiniteElementBase< nDim, nNodes, Formulation >::computeConsistentInertia( double* M )
   {
     throw std::runtime_error( Marmot::Utilities::MakeString()
                               << __PRETTY_FUNCTION__ << ": inertia is not implemented for interface finite elements." );
   }
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   void InterfaceFiniteElementBase< nDim, nNodes, Formulation >::computeLumpedInertia( double* M )
   {
     throw std::runtime_error( Marmot::Utilities::MakeString()
                               << __PRETTY_FUNCTION__ << ": inertia is not implemented for interface finite elements." );
   }
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   std::vector< double > InterfaceFiniteElementBase< nDim, nNodes, Formulation >::getCoordinatesAtCenter()
   {
     std::vector< double > coords( nDim );
@@ -881,7 +963,7 @@ namespace Marmot::Discretizations::Elements {
     return coords;
   }
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   std::vector< std::vector< double > > InterfaceFiniteElementBase< nDim, nNodes, Formulation >::
     getCoordinatesAtQuadraturePoints()
   {
@@ -901,12 +983,47 @@ namespace Marmot::Discretizations::Elements {
     return listedCoords;
   }
 
-  template < int nDim, int nNodes, class Formulation >
+  template < int nDim, int nNodes, InterfaceFormulation Formulation >
   int InterfaceFiniteElementBase< nDim, nNodes, Formulation >::getNumberOfQuadraturePoints()
   {
     return static_cast< int >( qps.size() );
   }
 
   ///@}
+
+  /**
+   * @brief Evaluate the quadrature points of an element one after the other.
+   *
+   * For a formulation whose quadrature points are independent, computeElementKernels() is this loop. At every point
+   * the characteristic length of the point is installed in the shared material, the increments of the displacements
+   * and of the surface gradients of both faces are interpolated, and `Formulation::integrate( element, qp, dU,
+   * dSurfaceGradient, time, dT, Pe, Ke )` evaluates the material and adds the contributions of the point.
+   *
+   * @tparam Formulation the formulation of the element
+   * @tparam Element type of the element
+   * @tparam QType type of the nodal values
+   * @tparam PeType type of the element residual
+   * @tparam KeType type of the element tangent
+   * @param[in,out] element the element, whose quadrature points hold the state
+   * @param[in] dQ increment of the nodal values of the element
+   * @param[in] time time at the beginning of the increment
+   * @param[in] dT time increment
+   * @param[in,out] Pe element residual, to which the contributions are added
+   * @param[in,out] Ke element tangent, to which the contributions are added
+   */
+  template < class Formulation, class Element, class QType, class PeType, class KeType >
+  void integrateQuadraturePoints( Element& element, const QType& dQ, double time, double dT, PeType& Pe, KeType& Ke )
+  {
+    for ( auto& qp : element.qps ) {
+      const typename Element::InterfaceDisplSized       dU               = qp.interpolateToSides( dQ );
+      const typename Element::InterfaceSurfaceGradSized dSurfaceGradient = qp.surfaceGradientsAtSides( dQ );
+
+      // the shared material carries no per-quadrature-point state, so the characteristic length of THIS point has to
+      // be installed before every evaluation
+      element.material->setCharacteristicElementLength( qp.characteristicLength );
+
+      Formulation::integrate( element, qp, dU, dSurfaceGradient, time, dT, Pe, Ke );
+    }
+  }
 
 } // namespace Marmot::Discretizations::Elements

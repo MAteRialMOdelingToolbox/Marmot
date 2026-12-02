@@ -1,6 +1,7 @@
 #include "Marmot/LinearElastic.h"
 #include "Marmot/MarmotEquilibratedInterfaceMaterialHypoElastic.h"
 #include "Marmot/MarmotMaterialHypoElasticFactory.h"
+#include "Marmot/MarmotNumericalDifferentiation.h"
 #include "Marmot/MarmotTesting.h"
 #include "Marmot/MarmotTypedefs.h"
 #include "Marmot/MarmotVoigt.h"
@@ -302,7 +303,7 @@ namespace {
     EqResponse      response;
     computeEqStress( material, response, stateVars.data(), dU, dSurfaceStrain, normal, noSeparation, 0.0, 1.0 );
 
-    const double* z = material.getStateView( "normalGradientJump", stateVars.data() ).stateLocation;
+    const double* z = material.getStateView( "normalGradientJumpIncrement", stateVars.data() ).stateLocation;
     throwExceptionOnFailure( std::abs( z[0] ) < 1e-10 && std::abs( z[1] ) < 1e-10 && std::abs( z[2] ) < 1e-10,
                              "Uniform-side loading should converge to a zero internal normal-gradient jump." );
 
@@ -345,6 +346,51 @@ namespace {
                                geometry.dTangential,
                                0.5 * geometry.h,
                                "Elastic skewed equilibrium" );
+  }
+
+  /**
+   * The generalized stress determines the stress of each face, sigma+- = ( S+- + f (x) d_tau / 2 ) / ( h / 2 ), as
+   * the documentation states. The committed stress of a face, which the material keeps in its state, is that stress.
+   */
+  void testFaceStressesFollowFromTheGeneralizedStress()
+  {
+    const SkewedInterface geometry;
+    const double          interfaceProperties[3] = { 1e5, 0.3, geometry.h };
+
+    EqMaterial material( "LINEARELASTIC", interfaceProperties, 3, 1 );
+
+    const double dU[6]     = { 1.2e-4, -0.4e-4, 2.0e-4, 0.3e-4, 0.5e-4, -0.6e-4 };
+    const double aPlus[9]  = { 1.0e-4, -2.0e-4, 0.5e-4, 0.8e-4, 1.5e-4, -0.7e-4, 0.3e-4, -1.1e-4, 0.9e-4 };
+    const double aMinus[9] = { -0.4e-4, 0.9e-4, -0.2e-4, 0.6e-4, -1.0e-4, 0.3e-4, -0.8e-4, 0.2e-4, 0.5e-4 };
+    double       dSurfaceStrain[18];
+    std::copy( aPlus, aPlus + 9, dSurfaceStrain );
+    std::copy( aMinus, aMinus + 9, dSurfaceStrain + 9 );
+
+    Eigen::VectorXd stateVars = makeInitializedStateVars( material );
+    EqResponse      response;
+    computeEqStress( material,
+                     response,
+                     stateVars.data(),
+                     dU,
+                     dSurfaceStrain,
+                     geometry.n.data(),
+                     geometry.separation.data(),
+                     0.0,
+                     1.0 );
+
+    for ( const auto& [name, S] : { std::pair{ "stressPlus", response.surfaceStressPlus },
+                                    std::pair{ "stressMinus", response.surfaceStressMinus } } ) {
+      const Matrix3dRowMajor recovered = ( S + 0.5 * response.generalizedForce * geometry.dTangential.transpose() ) /
+                                         ( 0.5 * geometry.h );
+      const Marmot::Math::Vector6d committedVoigt = Eigen::Map< const Marmot::Math::Vector6d >(
+        material.getStateView( name, stateVars.data() ).stateLocation );
+      const Eigen::Matrix3d committed = Marmot::ContinuumMechanics::Voigt::voigtToStress( committedVoigt );
+
+      assertMatrixNear( recovered,
+                        committed,
+                        1e-10 * std::max( 1.0, committed.lpNorm< Eigen::Infinity >() ),
+                        std::string( name ) + " recovered from the generalized stress" );
+    }
   }
 
   /**
@@ -455,30 +501,28 @@ namespace {
                                                         geometry.n.data(),
                                                         geometry.separation.data() );
 
-    const double eps = 1e-7;
-
-    auto perturbedResponse = [&]( int externalIndex, double delta ) {
+    // the generalized stress as a function of a perturbation of x = (w, A+, A-)
+    auto perturbedStress = [&]( const Eigen::VectorXd& dx ) -> Eigen::VectorXd {
       double dUp[6];
       double dSp[18];
       std::copy( dU, dU + 6, dUp );
       std::copy( dSurfaceStrain, dSurfaceStrain + 18, dSp );
-      if ( externalIndex < 3 ) {
-        // w = dU_top - dU_bottom: perturbing dU_top alone changes w by exactly delta
-        dUp[externalIndex] += delta;
-      }
-      else {
-        dSp[externalIndex - 3] += delta;
-      }
-      return evaluateVirginResponse( material, dUp, dSp, geometry.n.data(), geometry.separation.data() );
+      // w = du+ - du-: perturbing du+ alone changes w by exactly dx
+      for ( int i = 0; i < 3; ++i )
+        dUp[i] += dx( i );
+      for ( int i = 0; i < 18; ++i )
+        dSp[i] += dx( 3 + i );
+      return generalizedStress(
+        evaluateVirginResponse( material, dUp, dSp, geometry.n.data(), geometry.separation.data() ) );
     };
 
-    Matrix21dRowMajor KFiniteDifference;
-    for ( int col = 0; col < 21; ++col ) {
-      const EqResponse plus  = perturbedResponse( col, eps );
-      const EqResponse minus = perturbedResponse( col, -eps );
-
-      KFiniteDifference.col( col ) = ( generalizedStress( plus ) - generalizedStress( minus ) ) / ( 2.0 * eps );
-    }
+    // The relative step of the default, the cubic root of eps (6e-6), crosses the yield surface in the plastic
+    // cases and leaves errors of 1e-4.
+    constexpr double finiteDifferenceStep = 1e-7;
+    const Matrix21dRowMajor
+      KFiniteDifference = Marmot::Math::Differentiation::Numerical::centralDifference( perturbedStress,
+                                                                                       Eigen::VectorXd::Zero( 21 ),
+                                                                                       finiteDifferenceStep );
 
     const double relTol = 1e-6 * std::max( 1.0, KFiniteDifference.lpNorm< Eigen::Infinity >() );
     assertMatrixNear( condensedTangent( analytic ),
@@ -542,7 +586,8 @@ namespace {
                              "Every evaluation of the base materials must see the characteristic length." );
   }
 
-  /// A state name with the suffix Top or Bottom is the state variable of the base material of that face.
+  /// A state name with the suffix Plus or Minus is the state variable of the base material of that face, unless the
+  /// interface has a state variable of that name.
   void testStateViewsOfTheFaces()
   {
     const double          properties[8] = { 210000., 0.3, 0.2, 120., 2100., 20., 20., 2400. };
@@ -550,16 +595,20 @@ namespace {
     std::vector< double > stateVars( material.getNumberOfRequiredStateVars(), 0.0 );
     material.initializeYourself( stateVars.data(), static_cast< int >( stateVars.size() ) );
 
-    const auto top    = material.getStateView( "kappaTop", stateVars.data() );
-    const auto bottom = material.getStateView( "kappaBottom", stateVars.data() );
-    const auto jump   = material.getStateView( "normalGradientJump", stateVars.data() );
-    throwExceptionOnFailure( top.stateSize == 1 && bottom.stateSize == 1 && jump.stateSize == 3,
+    const auto plus   = material.getStateView( "kappaPlus", stateVars.data() );
+    const auto minus  = material.getStateView( "kappaMinus", stateVars.data() );
+    const auto jump   = material.getStateView( "normalGradientJumpIncrement", stateVars.data() );
+    const auto stress = material.getStateView( "stressPlus", stateVars.data() );
+    throwExceptionOnFailure( plus.stateSize == 1 && minus.stateSize == 1 && jump.stateSize == 3 &&
+                               stress.stateSize == 6,
                              "The state views have the sizes of the state variables." );
-    throwExceptionOnFailure( top.stateLocation ==
-                                 material.stateLayout.getPtr( stateVars.data(), "topMaterialStateVars" ) &&
-                               bottom.stateLocation ==
-                                 material.stateLayout.getPtr( stateVars.data(), "bottomMaterialStateVars" ),
-                             "kappaTop and kappaBottom are the hardening variables of the top and the bottom face." );
+    throwExceptionOnFailure( plus.stateLocation ==
+                                 material.stateLayout.getPtr( stateVars.data(), "materialStateVarsPlus" ) &&
+                               minus.stateLocation ==
+                                 material.stateLayout.getPtr( stateVars.data(), "materialStateVarsMinus" ),
+                             "kappaPlus and kappaMinus are the hardening variables of the faces + and -." );
+    throwExceptionOnFailure( stress.stateLocation == material.stateLayout.getPtr( stateVars.data(), "stressPlus" ),
+                             "stressPlus is the committed stress of the face +, a state variable of the interface." );
   }
 
 } // namespace
@@ -571,6 +620,7 @@ int main()
                                                    testCoincidentFacesAreAZeroConnector,
                                                    testUniformSidesGiveZeroInternalJump,
                                                    testTractionEquilibriumElasticSkewed,
+                                                   testFaceStressesFollowFromTheGeneralizedStress,
                                                    testTractionEquilibriumAndNonzeroCrossBlocksPlastic,
                                                    testFullCondensedTangentMatchesFiniteDifference,
                                                    testCharacteristicLengthReachesBothFaces,

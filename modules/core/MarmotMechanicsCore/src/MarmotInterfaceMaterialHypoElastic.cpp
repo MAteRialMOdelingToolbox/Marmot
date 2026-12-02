@@ -20,14 +20,9 @@ Marmot::Materials::InterfaceMaterialHypoElastic::InterfaceMaterialHypoElastic( c
                                                                                const double*      matProperties_,
                                                                                int                nMaterialProperties_,
                                                                                int                materialNumber_ )
-  : materialProperties( matProperties_ ),
-    nMaterialProperties( nMaterialProperties_ ),
-    h( Marmot::Utilities::checkedMaterialProperty( matProperties_, nMaterialProperties_, 2 ) ),
-    baseMaterialProperties(
-      InterfaceMaterialHelperFunctions::baseMaterialProperties( matProperties_, nMaterialProperties_ ) ),
+  : InterfaceLayerMaterialHypoElastic( matProperties_, nMaterialProperties_, materialNumber_ ),
     baseMaterial(
-      InterfaceMaterialHelperFunctions::createBaseMaterial( materialName, baseMaterialProperties, materialNumber_ ) ),
-    materialNumber( materialNumber_ )
+      InterfaceMaterialHelperFunctions::createBaseMaterial( materialName, baseMaterialProperties, materialNumber_ ) )
 {
   stateLayout.add( "baseMaterialStateVars", baseMaterial->getNumberOfRequiredStateVars() );
   stateLayout.finalize();

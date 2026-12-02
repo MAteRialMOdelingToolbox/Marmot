@@ -2,6 +2,7 @@
 #include "Marmot/MarmotEquilibratedInterfaceMaterialHypoElastic.h"
 #include "Marmot/MarmotExceptions.h"
 #include "Marmot/MarmotMaterialHypoElasticFactory.h"
+#include "Marmot/MarmotNumericalDifferentiation.h"
 #include "Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h"
 #include "Marmot/MarmotTesting.h"
 
@@ -141,15 +142,14 @@ namespace {
     const Result base = evaluateAt( xp0 );
     throwExceptionOnFailure( base.response.allFinite() && base.tangent.allFinite(), context + ": nan or inf." );
 
-    Matrix22d finiteDifference;
-    for ( int i = 0; i < 22; ++i ) {
-      const double perturbation = 1e-7;
-      Vector22d    plus = xp0, minus = xp0;
-      plus( i ) += perturbation;
-      minus( i ) -= perturbation;
-      finiteDifference.col( i ) = ( evaluateAt( plus ).response - evaluateAt( minus ).response ) /
-                                  ( 2.0 * perturbation );
-    }
+    // The relative step of the default, the cubic root of eps (6e-6), crosses the yield surface in the plastic
+    // cases and leaves errors of 1e-4.
+    constexpr double      finiteDifferenceStep = 1e-7;
+    const Eigen::MatrixXd finiteDifference     = Marmot::Math::Differentiation::Numerical::
+      centralDifference( [&]( const Eigen::VectorXd& xp )
+                           -> Eigen::VectorXd { return evaluateAt( Vector22d( xp ) ).response; },
+                         xp0,
+                         finiteDifferenceStep );
 
     const double error = ( finiteDifference - base.tangent ).norm();
     const double scale = std::max( 1.0, base.tangent.norm() );

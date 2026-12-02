@@ -104,10 +104,10 @@ namespace Marmot::Discretizations::Elements {
        * displacement, surface strain, and material state variables.
        *
        * The displacement and surface strain entries store the accumulated
-       * top/bottom quantities:
+       * quantities of the faces + (top) and - (bottom):
        *
-       *   displacement   = [u_top, u_bottom]
-       *   surface strain = [grad_s u_top, grad_s u_bottom]
+       *   displacement   = [u+, u-]
+       *   surface strain = [grad_s u+, grad_s u-]
        */
       /// @cond INTERNAL (designated initializers are not parseable by the Sphinx C++ domain)
       inline const static auto layout = makeLayout( {
@@ -126,8 +126,8 @@ namespace Marmot::Discretizations::Elements {
     public:
       Eigen::Map< ForceSized >                force;         ///< accumulated traction
       Eigen::Map< SurfaceStressSized >        surfaceStress; ///< accumulated surface stress
-      Eigen::Map< InterfaceDisplSized >       displacement;  ///< accumulated displacements, top side first
-      Eigen::Map< InterfaceSurfaceGradSized > surfaceStrain; ///< accumulated surface gradients, top side first
+      Eigen::Map< InterfaceDisplSized >       displacement;  ///< accumulated displacements, [u+, u-]
+      Eigen::Map< InterfaceSurfaceGradSized > surfaceStrain; ///< accumulated surface gradients, [A+, A-]
 
       Eigen::Map< Eigen::VectorXd > materialStateVars;       ///< state variables of the material
 
@@ -157,6 +157,34 @@ namespace Marmot::Discretizations::Elements {
     };
 
     /**
+     * @brief Evaluate the element: its quadrature points are independent.
+     *
+     * @tparam Element type of the element
+     * @tparam QType type of the nodal values
+     * @tparam PeType type of the element residual
+     * @tparam KeType type of the element tangent
+     * @param[in,out] element the element, whose quadrature points hold the state
+     * @param[in] QTotal total nodal displacements of the element, which this formulation does not need
+     * @param[in] dQ increment of the nodal displacements of the element
+     * @param[in] time time at the beginning of the increment
+     * @param[in] dT time increment
+     * @param[in,out] Pe element residual, to which the contribution is added
+     * @param[in,out] Ke element tangent, to which the contribution is added
+     */
+    template < class Element, class QType, class PeType, class KeType >
+    static void computeElementKernels( Element&     element,
+                                       const QType& QTotal,
+                                       const QType& dQ,
+                                       double       time,
+                                       double       dT,
+                                       PeType&      Pe,
+                                       KeType&      Ke )
+    {
+      (void)QTotal;
+      integrateQuadraturePoints< DisplacementJumpFormulation >( element, dQ, time, dT, Pe, Ke );
+    }
+
+    /**
      * @brief Evaluate the material at a quadrature point and add its contributions to the element.
      *
      * Updates the state variables of the quadrature point and adds the contributions of the quadrature point to
@@ -168,7 +196,6 @@ namespace Marmot::Discretizations::Elements {
      * @tparam KeType type of the element tangent
      * @param[in] element the element, which holds the material
      * @param[in,out] qp quadrature point, whose state variables are updated
-     * @param[in] QTotal total nodal displacements of the element, which this formulation does not need
      * @param[in] dU_GPs increment of the displacements of both interface sides at the quadrature point
      * @param[in] dSurface_strain_GPs increment of the surface gradient of both interface sides at the quadrature
      * point
@@ -177,10 +204,9 @@ namespace Marmot::Discretizations::Elements {
      * @param[in,out] Pe element residual, to which the contribution is added
      * @param[in,out] Ke element tangent, to which the contribution is added
      */
-    template < class Element, class QuadraturePoint, class QType, class PeType, class KeType >
+    template < class Element, class QuadraturePoint, class PeType, class KeType >
     static void integrate( Element&                         element,
                            QuadraturePoint&                 qp,
-                           const QType&                     QTotal,
                            const InterfaceDisplSized&       dU_GPs,
                            const InterfaceSurfaceGradSized& dSurface_strain_GPs,
                            double                           time,
@@ -188,7 +214,7 @@ namespace Marmot::Discretizations::Elements {
                            PeType&                          Pe,
                            KeType&                          Ke )
     {
-      (void)QTotal;
+      using Marmot::Math::Tensors::mapEigenToFastor;
 
       const auto& Njump    = qp.NmatJump;
       const auto& Bavg     = qp.BmatAverage;
@@ -197,81 +223,32 @@ namespace Marmot::Discretizations::Elements {
       ForceSized         force          = qp.managedStateVars->force;
       SurfaceStressSized surface_stress = qp.managedStateVars->surfaceStress;
 
-      QMatrixSized Q_ij;
-      ZMatrixSized Z_ijkl;
-      HMatrixSized H_ijk;
-      YMatrixSized Y_ijkl;
+      // Marmot::Materials::InterfaceMaterialHypoElastic is fixed to 3D Fastor tensor types, so a 2D element embeds its
+      // quadrature-point state into the 3D layout and reduces the response.
+      const Marmot::Math::Vector6d         dU3d             = expandSidesTo3D< nDim, 1 >( dU_GPs );
+      const Eigen::Matrix< double, 18, 1 > dSurfaceStrain3d = expandSidesTo3D< nDim, 2 >( dSurface_strain_GPs );
 
-      Q_ij.setZero();
-      Z_ijkl.setZero();
-      H_ijk.setZero();
-      Y_ijkl.setZero();
+      Material::State         materialState{ embedVectorIn3D< nDim >( force.data() ),
+                                     embedTensorIn3D< nDim >( surface_stress.data() ),
+                                     qp.managedStateVars->materialStateVars.data() };
+      Material::Tangents      materialTangents{ Material::Tensor33d( 0.0 ),
+                                           Material::Tensor3333d( 0.0 ),
+                                           Material::Tensor333d( 0.0 ),
+                                           Material::Tensor3333d( 0.0 ) };
+      Material::Deformation   materialDeformation{ Material::Tensor6d( dU3d.data() ),
+                                                 Material::Tensor18d( dSurfaceStrain3d.data() ),
+                                                 embedVectorIn3D< nDim >( qp.normal.data() ) };
+      Material::TimeIncrement materialTimeIncrement{ time, dT };
 
-      if constexpr ( nDim == 3 ) {
-        Material::State         materialState{ Material::Tensor3d( force.data() ),
-                                       Material::Tensor33d( surface_stress.data() ),
-                                       qp.managedStateVars->materialStateVars.data() };
-        Material::Tangents      materialTangents{ Material::Tensor33d( 0.0 ),
-                                             Material::Tensor3333d( 0.0 ),
-                                             Material::Tensor333d( 0.0 ),
-                                             Material::Tensor3333d( 0.0 ) };
-        Material::Deformation   materialDeformation{ Material::Tensor6d( dU_GPs.data() ),
-                                                   Material::Tensor18d( dSurface_strain_GPs.data() ),
-                                                   Material::Tensor3d( qp.normal.data() ) };
-        Material::TimeIncrement materialTimeIncrement{ time, dT };
+      material->computeStress( materialState, materialTangents, materialDeformation, materialTimeIncrement );
 
-        material->computeStress( materialState, materialTangents, materialDeformation, materialTimeIncrement );
-
-        force          = Marmot::Math::Tensors::mapEigenToFastor( materialState.force );
-        surface_stress = Eigen::Map< const SurfaceStressSized >( materialState.surfaceStress.data() );
-        Q_ij           = Marmot::Math::Tensors::mapEigenToFastor( materialTangents.Q_ij );
-        H_ijk          = Marmot::Math::Tensors::mapEigenToFastor( materialTangents.H_ijk );
-        Z_ijkl         = Marmot::Math::Tensors::mapEigenToFastor( materialTangents.Z_ijkl );
-        Y_ijkl         = Marmot::Math::Tensors::mapEigenToFastor( materialTangents.Y_ijkl );
-      }
-      else if constexpr ( nDim == 2 ) {
-        using namespace Marmot::Math::Tensors;
-
-        /*
-         * Marmot::Materials::InterfaceMaterialHypoElastic is fixed to 3D Fastor tensor types, so a 2D element has
-         * to embed its quadrature-point state into the 3D layout and pull the response back out.
-         * expandTo3D / reduceTo2D do exactly that, and both place the 2D block at indices [0,2),
-         * which is the layout the material's tensors expect.
-         */
-        Fastor::Tensor< double, 3 >    force3d         = expandTo3D( Fastor::Tensor< double, 2 >( force.data() ) );
-        Fastor::Tensor< double, 3 >    normal3d        = expandTo3D( Fastor::Tensor< double, 2 >( qp.normal.data() ) );
-        Fastor::Tensor< double, 3, 3 > surfaceStress3d = expandTo3D(
-          Fastor::Tensor< double, 2, 2 >( surface_stress.data() ) );
-
-        const Marmot::Math::Vector6d         dU3d             = expandSidesTo3D< nDim, 1 >( dU_GPs );
-        const Eigen::Matrix< double, 18, 1 > dSurfaceStrain3d = expandSidesTo3D< nDim, 2 >( dSurface_strain_GPs );
-
-        Material::State       materialState{ force3d, surfaceStress3d, qp.managedStateVars->materialStateVars.data() };
-        Material::Tangents    materialTangents{ Material::Tensor33d( 0.0 ),
-                                             Material::Tensor3333d( 0.0 ),
-                                             Material::Tensor333d( 0.0 ),
-                                             Material::Tensor3333d( 0.0 ) };
-        Material::Deformation materialDeformation{ Material::Tensor6d( dU3d.data() ),
-                                                   Material::Tensor18d( dSurfaceStrain3d.data() ),
-                                                   normal3d };
-        Material::TimeIncrement materialTimeIncrement{ time, dT };
-
-        material->computeStress( materialState, materialTangents, materialDeformation, materialTimeIncrement );
-
-        const Fastor::Tensor< double, 2 >          force2d         = reduceTo2D< U >( materialState.force );
-        const Fastor::Tensor< double, 2, 2 >       surfaceStress2d = reduceTo2D< U, U >( materialState.surfaceStress );
-        const Fastor::Tensor< double, 2, 2 >       Q2d             = reduceTo2D< U, U >( materialTangents.Q_ij );
-        const Fastor::Tensor< double, 2, 2, 2 >    H2d             = reduceTo2D< U, U, U >( materialTangents.H_ijk );
-        const Fastor::Tensor< double, 2, 2, 2, 2 > Z2d = reduceTo2D< U, U, U, U >( materialTangents.Z_ijkl );
-        const Fastor::Tensor< double, 2, 2, 2, 2 > Y2d = reduceTo2D< U, U, U, U >( materialTangents.Y_ijkl );
-
-        force          = Marmot::Math::Tensors::mapEigenToFastor( force2d );
-        surface_stress = Eigen::Map< const SurfaceStressSized >( surfaceStress2d.data() );
-        Q_ij           = Marmot::Math::Tensors::mapEigenToFastor( Q2d );
-        H_ijk          = Marmot::Math::Tensors::mapEigenToFastor( H2d );
-        Z_ijkl         = Marmot::Math::Tensors::mapEigenToFastor( Z2d );
-        Y_ijkl         = Marmot::Math::Tensors::mapEigenToFastor( Y2d );
-      }
+      force          = mapEigenToFastor( reduceFrom3D< nDim >( materialState.force ) );
+      surface_stress = Eigen::Map< const SurfaceStressSized >(
+        reduceFrom3D< nDim >( materialState.surfaceStress ).data() );
+      const QMatrixSized Q_ij   = mapEigenToFastor( reduceFrom3D< nDim >( materialTangents.Q_ij ) );
+      const HMatrixSized H_ijk  = mapEigenToFastor( reduceFrom3D< nDim >( materialTangents.H_ijk ) );
+      const ZMatrixSized Z_ijkl = mapEigenToFastor( reduceFrom3D< nDim >( materialTangents.Z_ijkl ) );
+      const YMatrixSized Y_ijkl = mapEigenToFastor( reduceFrom3D< nDim >( materialTangents.Y_ijkl ) );
 
       qp.managedStateVars->force         = force;
       qp.managedStateVars->surfaceStress = surface_stress;

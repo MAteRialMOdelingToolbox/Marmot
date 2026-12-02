@@ -25,6 +25,10 @@
  * ---------------------------------------------------------------------
  */
 
+/**
+ * @file MarmotStabilizedPressureInterfaceMaterialHypoElastic.h
+ * @brief Equilibrated two-face hypoelastic interface material with an independent pressure.
+ */
 #pragma once
 
 #include "Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h"
@@ -96,11 +100,11 @@ namespace Marmot::Materials {
      * residual.
      */
     struct State {
-      Tensor3d  generalizedForce;   ///< generalized force, conjugate to the jump w = [u]
-      Tensor33d surfaceStressPlus;  ///< generalized surface resultant, conjugate to A+
-      Tensor33d surfaceStressMinus; ///< generalized surface resultant, conjugate to A-
-      double    volumetricResidual; ///< r_p = <tr dEps> + dp / K
-      double*   stateVars;          ///< pointer to the state variables
+      Tensor3d  generalizedForce;   ///< output: generalized force, conjugate to the jump w = u+ - u-
+      Tensor33d surfaceStressPlus;  ///< output: generalized surface resultant, conjugate to A+
+      Tensor33d surfaceStressMinus; ///< output: generalized surface resultant, conjugate to A-
+      double    volumetricResidual; ///< output: r_p = <tr dEps> + dp / K
+      double*   stateVars;          ///< state variables, at the beginning of the increment on entry, updated on exit
     };
 
     /**
@@ -137,10 +141,10 @@ namespace Marmot::Materials {
      * positive normal component
      * @throws Marmot::Utilities::StressUpdateFailed if the local traction-equilibrium solve does not converge
      */
-    virtual void computeStress( State&               state,
-                                Tangents&            tangents,
-                                const Deformation&   deformation,
-                                const TimeIncrement& timeIncrement );
+    void computeStress( State&               state,
+                        Tangents&            tangents,
+                        const Deformation&   deformation,
+                        const TimeIncrement& timeIncrement );
 
   protected:
     double bulkModulus; ///< bulk modulus K of the layer, from E and nu
