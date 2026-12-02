@@ -37,7 +37,11 @@ element are the 24 displacements and the 4 pressures.
 The displacement of the midsurface is enriched with the bubble :math:`b = (1 - \xi^{2})(1 - \eta^{2})` and a vector
 amplitude :math:`\boldsymbol{\beta}`, as in the MINI element. The bubble stabilizes the equal-order pairing of the
 displacement and the pressure. The amplitude enters the surface gradient of both faces equally, and it is condensed at
-every call by an inner Newton iteration with a backtracking line search, because it enters the return map.
+every call by an inner Newton iteration with a backtracking line search, because it enters the return map. Like the
+normal-gradient jump of the material, :math:`\boldsymbol{\beta}` is the increment in the current increment, and the
+iteration starts from :math:`\boldsymbol{\beta} = \mathbf{0}`. It stops when no trial step reduces the residual of
+the bubble. Once the residual is below the tolerance, one more Newton step takes it to round-off, as in the material,
+and the condensation keeps the remaining residual consistent with the tangent.
 
 The material state is committed by every evaluation of the material. The element therefore restarts every trial of the
 bubble iteration from the state at the beginning of the increment, and undoes a rejected trial before the next one.
@@ -46,8 +50,12 @@ Material
 --------
 
 ``StabilizedPressureInterfaceMaterialHypoElastic`` provides the generalized stress from :math:`\tilde{\boldsymbol{\sigma}}`,
-the volumetric residual and the tangent, which has purely geometric blocks for the pressure. It shares the two faces
-and the kinematics of the layer with the :ref:`equilibrated interface material <equilibratedinterfacematerialhypoelastic>`.
+the volumetric residual and the tangent, which has purely geometric blocks for the pressure. It shares the two faces,
+the kinematics of the layer and the local solve with the
+:ref:`equilibrated interface material <equilibratedinterfacematerialhypoelastic>`; its local solve brings the
+deviators of the face stresses into equilibrium, because the term :math:`-p\,\mathbf{I}` cancels in the traction
+mismatch. The element hands it the interpolated pressure :math:`p_h` and its increment; the material keeps no pressure
+of its own.
 Replacing the volumetric part is admissible only for a yield surface that is independent of the pressure, as the one
 of von Mises. The bulk modulus :math:`K = E / (3(1 - 2\nu))` is fixed at construction.
 
@@ -56,6 +64,16 @@ Parameters
 
 The material properties are those of the :ref:`equilibrated interface material <equilibratedinterfacematerialhypoelastic>`.
 The first (optional) element property is the thickness of the element.
+
+State variables
+---------------
+
+Per quadrature point the element stores the generalized stress (``generalizedForce``, ``surfaceStressPlus``,
+``surfaceStressMinus``) and the volumetric residual (``volumetricResidual``) of the last increment, and the increment
+of the amplitude of the bubble in the last increment (``bubbleAmplitudeIncrement``), a quantity of the element that is
+the same at every quadrature point. All of them are outputs. The state variables of the material follow, as for the
+:ref:`equilibrated interface material <equilibratedinterfacematerialhypoelastic>`. The pressure is a nodal field and
+is not stored at the quadrature points.
 
 Usage
 -----

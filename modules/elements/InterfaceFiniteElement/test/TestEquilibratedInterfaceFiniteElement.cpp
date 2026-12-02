@@ -309,8 +309,8 @@ namespace {
 
       for ( const auto& qp : element->qps ) {
         const auto& data = qp.formulationData;
-        throwExceptionOnFailure( data.separationVector.norm() > 0.0, "The faces are apart at every quadrature point." );
-        throwExceptionOnFailure( data.separationVector.dot( qp.normal ) > 0.0,
+        throwExceptionOnFailure( data.connector.norm() > 0.0, "The faces are apart at every quadrature point." );
+        throwExceptionOnFailure( data.connector.dot( qp.normal ) > 0.0,
                                  "The normal must point from the face - to the face +, also for inverted nodes." );
       }
     }

@@ -813,7 +813,7 @@ void test_backtrackingLineSearch()
 
   // two trials do not reach 1/4: no step is accepted, and the step length is halved after the last trial
   const auto rejected = Marmot::Math::backtrackingLineSearch( evaluate, norm, 1.0, 1e-12, 2 );
-  throwExceptionOnFailure( !rejected.accepted && checkIfEqual( rejected.stepLength, 0.25 ),
+  throwExceptionOnFailure( !rejected.accepted && checkIfEqual( rejected.stepLength, 0.0 ),
                            Marmot::Utilities::MakeString() << __PRETTY_FUNCTION__ << ": a step was accepted" );
 
   // a failed evaluation counts as a trial that does not reduce the norm

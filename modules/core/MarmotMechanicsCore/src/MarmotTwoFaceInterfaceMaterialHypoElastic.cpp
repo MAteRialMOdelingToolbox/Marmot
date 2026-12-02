@@ -29,12 +29,14 @@
 
 #include "Marmot/MarmotFastorTensorBasics.h"
 #include "Marmot/MarmotInterfaceMaterialHelperFunctions.h"
+#include "Marmot/MarmotMath.h"
 #include "Marmot/MarmotTypedefs.h"
 #include "Marmot/MarmotVoigt.h"
 
 #include <Eigen/Dense>
 
 #include <algorithm>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -43,6 +45,18 @@ namespace {
 
   /// tolerance of the geometry of the connector and of the interface normal
   constexpr double geometryTolerance = 1.0e-12;
+
+  /// maximum number of iterations of the local solve for the normal-gradient jump
+  constexpr int maxLocalIterations = 40;
+
+  /// maximum number of trials of the line search of the local solve
+  constexpr int maxLineSearchTrials = 12;
+
+  /// tolerance of the relative traction mismatch of the local solve
+  constexpr double localTolerance = 1.0e-10;
+
+  /// step length of the last trial of the line search, taken if no trial reduces the residual
+  constexpr double smallestTrialStep = 1.0 / ( 1 << maxLineSearchTrials );
 
 } // namespace
 
@@ -64,6 +78,7 @@ namespace Marmot::Materials {
 
     stateLayout.add( "materialStateVarsPlus", plusMaterial->getNumberOfRequiredStateVars() );
     stateLayout.add( "materialStateVarsMinus", minusMaterial->getNumberOfRequiredStateVars() );
+    // the z of the last increment, an output: the local solve starts from z = 0
     stateLayout.add( "normalGradientJumpIncrement", 3 );
     // Each face carries its own committed Cauchy stress, from which its base material continues in the next
     // increment. The stress of a face cannot be recovered from the generalized stress, see the documentation.
@@ -130,14 +145,14 @@ namespace Marmot::Materials {
     normal = normal / normalNorm;
 
     // the connector between the faces; coincident faces are separated by the thickness along the normal
-    const Tensor3d& separation = deformation.separationVector;
-    if ( Fastor::norm( separation ) > geometryTolerance ) {
-      normalSeparation = Fastor::inner( separation, normal );
+    const Tensor3d& connector = deformation.connector;
+    if ( Fastor::norm( connector ) > geometryTolerance ) {
+      normalSeparation = Fastor::inner( connector, normal );
       if ( normalSeparation <= geometryTolerance ) {
         throw std::invalid_argument( "TwoFaceInterfaceMaterialHypoElastic: the connector from the face - to the face + "
                                      "must have a positive normal component." );
       }
-      tangentialSeparation = separation - normalSeparation * normal;
+      tangentialSeparation = connector - normalSeparation * normal;
     }
     const double ell = normalSeparation;
 
@@ -279,6 +294,128 @@ namespace Marmot::Materials {
                                                  layer.BxMinus.transpose() * Cm * layer.BxMinus ),
                                0.5 * sideThickness *
                                  ( layer.BxPlus.transpose() * Cp * Bn - layer.BxMinus.transpose() * Cm * Bn ) };
+  }
+
+  TwoFaceInterfaceMaterialHypoElastic::EquilibratedFaces TwoFaceInterfaceMaterialHypoElastic::solveTractionEquilibrium(
+    const Layer&         layer,
+    double*              stateVars,
+    const TimeIncrement& timeIncrement,
+    const Tensor3333d&   tractionProjection ) const
+  {
+    using namespace Marmot::Math::Tensors::FastorIndices;
+    using Marmot::Math::Matrix3d;
+    using Marmot::Math::Vector3d;
+    using Marmot::Math::Tensors::mapEigenToFastor;
+
+    struct LocalEvaluation {
+      FaceTrials faces;
+      Tensor3d   r;
+      double     rNorm = 0.0;
+    };
+
+    // the traction (P : sigma) n of a face
+    auto traction = [&]( const Tensor33d& stress ) {
+      return Tensor3d(
+        Fastor::einsum< ij, j, to_i >( Tensor33d( Fastor::einsum< ijkl, kl, to_ij >( tractionProjection, stress ) ),
+                                       layer.normal ) );
+    };
+
+    // the traction mismatch of the faces at an increment of the normal-gradient jump
+    auto evaluateLocal = [&]( const Tensor3d& zTrial ) {
+      LocalEvaluation evaluation;
+      evaluation.faces      = evaluateFaces( layer, zTrial, stateVars, timeIncrement );
+      const Tensor3d tPlus  = traction( evaluation.faces.plus.stress );
+      const Tensor3d tMinus = traction( evaluation.faces.minus.stress );
+      evaluation.r          = tPlus - tMinus;
+      evaluation.rNorm      = Fastor::norm( evaluation.r ) /
+                         std::max( 1.0, std::max( Fastor::norm( tPlus ), Fastor::norm( tMinus ) ) );
+      return evaluation;
+    };
+    auto rNorm = []( const LocalEvaluation& e ) { return e.rNorm; };
+
+    Tensor3d        z( 0.0 );
+    LocalEvaluation current  = evaluateLocal( z );
+    Tensor3d        bestZ    = z;
+    LocalEvaluation bestEval = current;
+
+    auto newtonCorrection = [&]( const LocalEvaluation& evaluation ) {
+      const Matrix3d Q   = averagedAcousticTensor( layer, evaluation.faces, tractionProjection );
+      const Vector3d dzE = Q.fullPivLu().solve( -mapEigenToFastor( evaluation.r ) );
+      return Tensor3d( dzE.data() );
+    };
+
+    for ( int iteration = 0; iteration < maxLocalIterations && current.rNorm > localTolerance; ++iteration ) {
+      const Tensor3d dz = newtonCorrection( current );
+
+      auto step = Marmot::Math::backtrackingLineSearch(
+        [&]( double stepLength ) {
+          return std::optional< LocalEvaluation >( evaluateLocal( Tensor3d( z + stepLength * dz ) ) );
+        },
+        rNorm,
+        current.rNorm,
+        localTolerance,
+        maxLineSearchTrials );
+
+      if ( step.accepted ) {
+        z       = z + step.stepLength * dz;
+        current = std::move( step.evaluation );
+      }
+      else {
+        // Near a kink of the yield surface the residual need not decrease along the Newton direction, although
+        // the iteration converges past the kink. The smallest trial step is taken nevertheless; the best iterate is
+        // kept, so that this can only improve the result.
+        z       = z + smallestTrialStep * dz;
+        current = evaluateLocal( z );
+      }
+      if ( current.rNorm < bestEval.rNorm ) {
+        bestEval = current;
+        bestZ    = z;
+      }
+    }
+
+    // One more Newton step from a converged iterate reaches round-off. Without it the solution would vary within
+    // the tolerance with the path of the iteration, and the global Newton method would see this as noise.
+    if ( bestEval.rNorm <= localTolerance && bestEval.rNorm > 0.0 ) {
+      const Tensor3d  zPolished    = bestZ + newtonCorrection( bestEval );
+      LocalEvaluation evalPolished = evaluateLocal( zPolished );
+      if ( evalPolished.rNorm < bestEval.rNorm ) {
+        bestEval = std::move( evalPolished );
+        bestZ    = zPolished;
+      }
+    }
+
+    return EquilibratedFaces{ bestZ, std::move( bestEval.faces ) };
+  }
+
+  Marmot::Math::Matrix3d TwoFaceInterfaceMaterialHypoElastic::averagedAcousticTensor(
+    const Layer&       layer,
+    const FaceTrials&  faces,
+    const Tensor3333d& tractionProjection )
+  {
+    using Marmot::Math::Tensors::mapEigenToFastor;
+    return Marmot::Math::Matrix3d( mapEigenToFastor(
+      Tensor33d( 0.5 * ( acousticTensor( layer, projectedTangent( tractionProjection, faces.plus.C ) ) +
+                         acousticTensor( layer, projectedTangent( tractionProjection, faces.minus.C ) ) ) ) ) );
+  }
+
+  TwoFaceInterfaceMaterialHypoElastic::Tensor3333d TwoFaceInterfaceMaterialHypoElastic::projectedTangent(
+    const Tensor3333d& tractionProjection,
+    const Tensor3333d& C )
+  {
+    using namespace Marmot::Math::Tensors::FastorIndices;
+    return Fastor::einsum< ijmn, mnkl, to_ijkl >( tractionProjection, C );
+  }
+
+  TwoFaceInterfaceMaterialHypoElastic::Matrix21dRowMajor TwoFaceInterfaceMaterialHypoElastic::condensedTangent(
+    const Layer&       layer,
+    const FaceTrials&  faces,
+    const Tensor3333d& tractionProjection ) const
+  {
+    const CondensationBlocks blocks = condensationBlocks( layer,
+                                                          projectedTangent( tractionProjection, faces.plus.C ),
+                                                          projectedTangent( tractionProjection, faces.minus.C ) );
+    return blocks.px -
+           blocks.pz * averagedAcousticTensor( layer, faces, tractionProjection ).fullPivLu().solve( blocks.rx );
   }
 
   TwoFaceInterfaceMaterialHypoElastic::Vector21d TwoFaceInterfaceMaterialHypoElastic::generalizedStress(

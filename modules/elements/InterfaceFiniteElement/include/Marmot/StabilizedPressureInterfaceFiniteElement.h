@@ -56,7 +56,9 @@
  * the equal-order pairing of the displacement and the pressure. The amplitude is internal to the element. It enters
  * the surface gradient of both faces equally, and it is condensed at every call: an inner Newton iteration solves
  * @f$R_\beta(\beta) = 0@f$ with a backtracking line search, because @f$\beta@f$ enters the return map and
- * @f$R_\beta@f$ is nonlinear in it.
+ * @f$R_\beta@f$ is nonlinear in it. @f$\beta@f$ is the increment of the amplitude in the increment, like the
+ * normal-gradient jump of the material, and the iteration starts from @f$\beta = 0@f$, as the local solve of the
+ * material starts from @f$z = 0@f$.
  *
  * @par State of the trial evaluations
  * The material commits its state in every evaluation, so every trial of the bubble iteration restarts from the
@@ -140,16 +142,15 @@ namespace Marmot::Discretizations::Elements {
 
       /// @cond INTERNAL (designated initializers are not parseable by the Sphinx C++ domain)
       /*
-       * Persistent state layout of a quadrature point. The amplitude of the bubble is a quantity of the element,
-       * parked in the state block of the first quadrature point, because that is the only persistent storage an
-       * element is given.
+       * Persistent state layout of a quadrature point. The increment of the amplitude of the bubble in the last
+       * increment is a quantity of the element, an output, which is stored at every quadrature point.
        */
       inline const static auto layout = makeLayout( {
         { .name = "generalizedForce", .length = nDim },
         { .name = "surfaceStressPlus", .length = nTensor },
         { .name = "surfaceStressMinus", .length = nTensor },
         { .name = "volumetricResidual", .length = 1 },
-        { .name = "bubbleAlpha", .length = nDim },
+        { .name = "bubbleAmplitudeIncrement", .length = nDim },
         // The material state starts at a multiple of four entries.
         { .name = "state block alignment padding", .length = ( 4 - ( ( nDim + 2 * nTensor + 1 + nDim ) % 4 ) ) % 4 },
         { .name = "begin of material state", .length = 0 },
@@ -161,8 +162,9 @@ namespace Marmot::Discretizations::Elements {
       Eigen::Map< Eigen::Matrix< double, nTensor, 1 > > surfaceStressPlus;  ///< S+
       Eigen::Map< Eigen::Matrix< double, nTensor, 1 > > surfaceStressMinus; ///< S-
       Eigen::Map< Eigen::Matrix< double, 1, 1 > >       volumetricResidual; ///< r_p
-      Eigen::Map< Eigen::Matrix< double, nDim, 1 > >    bubbleAlpha;        ///< amplitude of the bubble
-      Eigen::Map< Eigen::VectorXd >                     materialStateVars;  ///< state variables of the material
+      /// increment of the amplitude beta of the bubble in the last increment, the same at every quadrature point
+      Eigen::Map< Eigen::Matrix< double, nDim, 1 > > bubbleAmplitudeIncrement;
+      Eigen::Map< Eigen::VectorXd >                  materialStateVars; ///< state variables of the material
 
       /**
        * @brief Number of state variables of the quadrature point itself, without the material state variables.
@@ -183,7 +185,7 @@ namespace Marmot::Discretizations::Elements {
           surfaceStressPlus( &find( "surfaceStressPlus" ) ),
           surfaceStressMinus( &find( "surfaceStressMinus" ) ),
           volumetricResidual( &find( "volumetricResidual" ) ),
-          bubbleAlpha( &find( "bubbleAlpha" ) ),
+          bubbleAmplitudeIncrement( &find( "bubbleAmplitudeIncrement" ) ),
           materialStateVars( &find( "begin of material state" ),
                              nStateVars - getNumberOfRequiredStateVarsQuadraturePointOnly() )
       {
@@ -318,14 +320,13 @@ namespace Marmot::Discretizations::Elements {
                                        PeType&      Pe,
                                        KeType&      Ke )
     {
-      (void)QTotal;
-
       // The material commits its state in every evaluation, so every evaluation starts from the state at the
       // beginning of the increment.
       const MaterialStates stateAtStart = saveMaterialStates( element );
 
-      VectorSized                     beta       = element.qps[0].managedStateVars->bubbleAlpha;
-      const ElementEvaluationAtBubble evaluation = solveBubbleAmplitude( element, dQ, stateAtStart, beta, time, dT );
+      VectorSized beta = VectorSized::Zero();
+      const ElementEvaluationAtBubble
+        evaluation = solveBubbleAmplitude( element, QTotal, dQ, stateAtStart, beta, time, dT );
 
       commitQuadraturePoints( element, evaluation, beta );
       condenseBubble( evaluation, Pe, Ke );
@@ -374,8 +375,9 @@ namespace Marmot::Discretizations::Elements {
      * @tparam Element type of the element
      * @tparam QType type of the nodal values
      * @param[in,out] element the element, whose material state is overwritten by this evaluation
+     * @param[in] QTotal total nodal values of the element, of which the pressure is used
      * @param[in] dQ increment of the nodal values of the element
-     * @param[in] beta amplitude of the bubble
+     * @param[in] beta increment of the amplitude of the bubble
      * @param[in] stateAtStart material state at the beginning of the increment
      * @param[in] time time at the beginning of the increment
      * @param[in] dT time increment
@@ -385,6 +387,7 @@ namespace Marmot::Discretizations::Elements {
      */
     template < class Element, class QType >
     static ElementEvaluationAtBubble evaluateAtBubbleAmplitude( Element&              element,
+                                                                const QType&          QTotal,
                                                                 const QType&          dQ,
                                                                 const VectorSized&    beta,
                                                                 const MaterialStates& stateAtStart,
@@ -393,6 +396,7 @@ namespace Marmot::Discretizations::Elements {
     {
       auto&        qps       = element.qps;
       const size_t nQp       = qps.size();
+      const auto   P         = QTotal.template segment< nDofP >( offP );
       const auto   dP        = dQ.template segment< nDofP >( offP );
       const double thickness = element.material->getInterfaceThickness();
 
@@ -435,7 +439,8 @@ namespace Marmot::Discretizations::Elements {
         const typename Material::Deformation deformation{ { Material::Tensor6d( dUSides.data() ),
                                                             Material::Tensor18d( dSurface.data() ),
                                                             Material::Tensor3d( qp.normal.data() ),
-                                                            Material::Tensor3d( data.separationVector.data() ) },
+                                                            Material::Tensor3d( data.connector.data() ) },
+                                                          ( Np * P )( 0, 0 ),
                                                           ( Np * dP )( 0, 0 ) };
 
         element.material->computeStress( state, tangents, deformation, typename Material::TimeIncrement{ time, dT } );
@@ -517,6 +522,7 @@ namespace Marmot::Discretizations::Elements {
      * @tparam Element type of the element
      * @tparam QType type of the nodal values
      * @param[in,out] element the element, whose material state is overwritten by the evaluations
+     * @param[in] QTotal total nodal values of the element
      * @param[in] dQ increment of the nodal values of the element
      * @param[in] stateAtStart material state at the beginning of the increment
      * @param[in,out] beta starting amplitude on entry, the accepted amplitude on exit
@@ -526,18 +532,35 @@ namespace Marmot::Discretizations::Elements {
      */
     template < class Element, class QType >
     static ElementEvaluationAtBubble solveBubbleAmplitude( Element&              element,
+                                                           const QType&          QTotal,
                                                            const QType&          dQ,
                                                            const MaterialStates& stateAtStart,
                                                            VectorSized&          beta,
                                                            double                time,
                                                            double                dT )
     {
-      ElementEvaluationAtBubble evaluation = evaluateAtBubbleAmplitude( element, dQ, beta, stateAtStart, time, dT );
+      ElementEvaluationAtBubble
+        evaluation = evaluateAtBubbleAmplitude( element, QTotal, dQ, beta, stateAtStart, time, dT );
 
       for ( int iteration = 0; iteration < maxBubbleIterations; ++iteration ) {
         const double residualNorm = evaluation.Rb.norm();
         const double tolerance    = 1.0e-10 * std::max( 1.0, evaluation.Pe.norm() );
         if ( residualNorm <= tolerance ) {
+          // One more Newton step reaches round-off, so that the amplitude does not vary within the tolerance with
+          // the path of the iteration, which the global Newton method would see as noise.
+          if ( residualNorm > 0.0 ) {
+            const VectorSized polishedBeta = beta - evaluation.Kbb.fullPivLu().solve( evaluation.Rb );
+            try {
+              ElementEvaluationAtBubble
+                polished = evaluateAtBubbleAmplitude( element, QTotal, dQ, polishedBeta, stateAtStart, time, dT );
+              if ( polished.Rb.norm() < residualNorm ) {
+                beta       = polishedBeta;
+                evaluation = std::move( polished );
+              }
+            }
+            catch ( const Marmot::Utilities::StressUpdateFailed& ) {
+            }
+          }
           break;
         }
 
@@ -547,6 +570,7 @@ namespace Marmot::Discretizations::Elements {
           [&]( double stepLength ) -> std::optional< ElementEvaluationAtBubble > {
             try {
               return evaluateAtBubbleAmplitude( element,
+                                                QTotal,
                                                 dQ,
                                                 VectorSized( beta + stepLength * dBeta ),
                                                 stateAtStart,
@@ -579,7 +603,7 @@ namespace Marmot::Discretizations::Elements {
      * @tparam Element type of the element
      * @param[in,out] element the element
      * @param[in] evaluation the accepted evaluation
-     * @param[in] beta the accepted amplitude of the bubble
+     * @param[in] beta the accepted increment of the amplitude of the bubble
      */
     template < class Element >
     static void commitQuadraturePoints( Element&                         element,
@@ -588,13 +612,13 @@ namespace Marmot::Discretizations::Elements {
     {
       restoreMaterialStates( element, evaluation.materialStates );
       for ( size_t iq = 0; iq < element.qps.size(); ++iq ) {
-        auto& managed                   = *element.qps[iq].managedStateVars;
-        managed.generalizedForce        = evaluation.force[iq];
-        managed.surfaceStressPlus       = evaluation.surfacePlus[iq];
-        managed.surfaceStressMinus      = evaluation.surfaceMinus[iq];
-        managed.volumetricResidual( 0 ) = evaluation.volumetricResidual[iq];
+        auto& managed                    = *element.qps[iq].managedStateVars;
+        managed.generalizedForce         = evaluation.force[iq];
+        managed.surfaceStressPlus        = evaluation.surfacePlus[iq];
+        managed.surfaceStressMinus       = evaluation.surfaceMinus[iq];
+        managed.volumetricResidual( 0 )  = evaluation.volumetricResidual[iq];
+        managed.bubbleAmplitudeIncrement = beta;
       }
-      element.qps[0].managedStateVars->bubbleAlpha = beta;
     }
 
     /**

@@ -27,29 +27,12 @@
 
 #include "Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h"
 
-#include "Marmot/MarmotExceptions.h"
 #include "Marmot/MarmotFastorTensorBasics.h"
-#include "Marmot/MarmotMath.h"
 
 #include <Eigen/Dense>
 
-#include <algorithm>
 #include <cmath>
-#include <optional>
 #include <stdexcept>
-
-namespace {
-
-  /// maximum number of iterations of the local Newton solve for the normal-gradient jump
-  constexpr int maxLocalIterations = 40;
-
-  /// maximum number of trials of the line search of the local Newton solve
-  constexpr int maxLineSearchTrials = 12;
-
-  /// tolerance of the relative traction mismatch of the local Newton solve
-  constexpr double localTolerance = 1.0e-10;
-
-} // namespace
 
 namespace Marmot::Materials {
 
@@ -69,7 +52,6 @@ namespace Marmot::Materials {
     }
     bulkModulus = E / ( 3.0 * ( 1.0 - 2.0 * nu ) );
 
-    stateLayout.add( "pressure", 1 );
     stateLayout.finalize();
   }
 
@@ -79,8 +61,6 @@ namespace Marmot::Materials {
                                                                       const TimeIncrement& timeIncrement )
   {
     using namespace Marmot::Math::Tensors::FastorIndices;
-    using Marmot::Math::Matrix3d;
-    using Marmot::Math::Vector3d;
     using Marmot::Math::Vector9d;
     using Marmot::Math::Tensors::deviatoric;
     using Marmot::Math::Tensors::mapEigenToFastor;
@@ -89,84 +69,17 @@ namespace Marmot::Materials {
 
     const Layer layer( deformation, h );
 
-    double*      pressureStore = stateLayout.getPtr( state.stateVars, "pressure" );
-    const double pressureTotal = pressureStore[0] + deformation.dPressure;
+    // the term -p I cancels in the traction mismatch of the faces, so the deviator is in equilibrium
+    const auto [z, faces] = solveTractionEquilibrium( layer, state.stateVars, timeIncrement, Deviatoric );
 
-    struct LocalEvaluation {
-      FaceTrials faces;
-      Tensor3d   r;
-      double     rNorm = 0.0;
-    };
-
-    // The equilibrated stress is dev(sigma) - p I. The term -p I cancels in the difference of the two faces, so the
-    // traction mismatch is that of the deviators.
-    auto evaluateLocal = [&]( const Tensor3d& zTrial ) {
-      LocalEvaluation evaluation;
-      evaluation.faces      = evaluateFaces( layer, zTrial, state.stateVars, timeIncrement );
-      const Tensor3d tPlus  = Fastor::einsum< ij, j, to_i >( deviatoric( evaluation.faces.plus.stress ), layer.normal );
-      const Tensor3d tMinus = Fastor::einsum< ij, j, to_i >( deviatoric( evaluation.faces.minus.stress ),
-                                                             layer.normal );
-      evaluation.r          = tPlus - tMinus;
-      evaluation.rNorm      = Fastor::norm( evaluation.r ) /
-                         std::max( 1.0, std::max( Fastor::norm( tPlus ), Fastor::norm( tMinus ) ) );
-      return evaluation;
-    };
-    auto rNorm = []( const LocalEvaluation& e ) { return e.rNorm; };
-
-    // the tangent of the deviatoric stress
-    auto deviatoricTangent = []( const Tensor3333d& C ) {
-      return Tensor3333d( Fastor::einsum< ijmn, mnkl, to_ijkl >( Deviatoric, C ) );
-    };
-    auto averagedAcousticTensor = [&]( const FaceTrials& faces ) {
-      return Matrix3d(
-        mapEigenToFastor( Tensor33d( 0.5 * ( acousticTensor( layer, deviatoricTangent( faces.plus.C ) ) +
-                                             acousticTensor( layer, deviatoricTangent( faces.minus.C ) ) ) ) ) );
-    };
-
-    // z enters the strain of both faces as an increment, like gBar, so the solve starts from zero. The committed z of
-    // the previous increment is not a starting guess for this one: at a load reversal it has the wrong sign, and at a
-    // zero increment it is applied as a strain increment to faces that should not move.
-    Tensor3d        z( 0.0 );
-    LocalEvaluation current   = evaluateLocal( z );
-    bool            converged = current.rNorm <= localTolerance;
-
-    for ( int iteration = 0; iteration < maxLocalIterations && !converged; ++iteration ) {
-      const Vector3d dzE = averagedAcousticTensor( current.faces ).fullPivLu().solve( -mapEigenToFastor( current.r ) );
-      const Tensor3d dz( dzE.data() );
-
-      auto step = Marmot::Math::backtrackingLineSearch(
-        [&]( double stepLength ) {
-          return std::optional< LocalEvaluation >( evaluateLocal( Tensor3d( z + stepLength * dz ) ) );
-        },
-        rNorm,
-        current.rNorm,
-        localTolerance,
-        maxLineSearchTrials );
-
-      // without an accepted step, the smallest trial step is taken nevertheless
-      z         = z + step.stepLength * dz;
-      current   = step.accepted ? std::move( step.evaluation ) : evaluateLocal( z );
-      converged = current.rNorm <= localTolerance;
-    }
-
-    if ( !converged ) {
-      throw Marmot::Utilities::StressUpdateFailed( "StabilizedPressureInterfaceMaterialHypoElastic: local "
-                                                   "traction-equilibrium solve did not converge." );
-    }
-
-    const FaceTrials& faces = current.faces;
     commitFaces( state.stateVars, z, faces );
-    pressureStore[0] = pressureTotal;
-
-    const CondensationBlocks blocks = condensationBlocks( layer,
-                                                          deviatoricTangent( faces.plus.C ),
-                                                          deviatoricTangent( faces.minus.C ) );
-    writeTangents( blocks.px - blocks.pz * averagedAcousticTensor( faces ).fullPivLu().solve( blocks.rx ), tangents );
+    writeTangents( condensedTangent( layer, faces, Deviatoric ), tangents );
 
     // generalized stress of the equilibrated stress dev(sigma) - p I
+    const double p = deformation.pressure;
     writeGeneralizedStress( generalizedStress( layer,
-                                               Tensor33d( deviatoric( faces.plus.stress ) - pressureTotal * I ),
-                                               Tensor33d( deviatoric( faces.minus.stress ) - pressureTotal * I ) ),
+                                               Tensor33d( deviatoric( faces.plus.stress ) - p * I ),
+                                               Tensor33d( deviatoric( faces.minus.stress ) - p * I ) ),
                             state.generalizedForce,
                             state.surfaceStressPlus,
                             state.surfaceStressMinus );

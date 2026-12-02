@@ -313,8 +313,8 @@ namespace {
                                      "surfaceStressPlus",
                                      "surfaceStressMinus",
                                      "volumetricResidual",
-                                     "bubbleAlpha",
-                                     "pressure" } ) {
+                                     "bubbleAmplitudeIncrement",
+                                     "normalGradientJumpIncrement" } ) {
       const Marmot::Utilities::StateView view = element->getStateView( name, 0 );
       throwExceptionOnFailure( view.stateSize > 0, name + " is not a state variable of the element." );
     }

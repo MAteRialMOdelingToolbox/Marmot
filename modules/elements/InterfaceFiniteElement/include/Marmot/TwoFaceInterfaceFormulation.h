@@ -56,7 +56,7 @@ namespace Marmot::Discretizations::Elements {
   template < int nDim >
   struct TwoFaceGeometryData {
     /// connector between the two faces at the quadrature point, from the face - to the face +
-    Eigen::Matrix< double, nDim, 1 > separationVector = Eigen::Matrix< double, nDim, 1 >::Zero();
+    Eigen::Matrix< double, nDim, 1 > connector = Eigen::Matrix< double, nDim, 1 >::Zero();
   };
 
   /**
@@ -83,17 +83,16 @@ namespace Marmot::Discretizations::Elements {
     const VectorDim xMinus = qp.NmatSide * element.getSideCoordinates( 0 );
     const VectorDim xPlus  = qp.NmatSide * element.getSideCoordinates( 1 );
 
-    auto& data            = qp.formulationData;
-    data.separationVector = xPlus - xMinus;
+    auto& data     = qp.formulationData;
+    data.connector = xPlus - xMinus;
 
-    if ( data.separationVector.norm() > geometryTolerance && data.separationVector.dot( qp.normal ) < 0.0 ) {
+    if ( data.connector.norm() > geometryTolerance && data.connector.dot( qp.normal ) < 0.0 ) {
       qp.normal *= -1.0;
     }
     qp.normalProjection  = qp.normal * qp.normal.transpose();
     qp.tangentProjection = TensorDim::Identity() - qp.normalProjection;
 
-    if ( data.separationVector.norm() > geometryTolerance &&
-         data.separationVector.dot( qp.normal ) <= geometryTolerance ) {
+    if ( data.connector.norm() > geometryTolerance && data.connector.dot( qp.normal ) <= geometryTolerance ) {
       throw std::invalid_argument( std::string( elementName ) +
                                    ": paired faces have no positive separation in the interface-normal direction." );
     }

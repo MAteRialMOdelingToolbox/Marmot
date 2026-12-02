@@ -65,8 +65,29 @@ namespace Marmot::Materials {
    * tractions of the two faces and condense it.
    *
    * The class provides what the derived materials have in common: the two face materials, the layout of the state
-   * variables, the kinematics of the layer, the trial evaluation of the faces, the commit of their state, the
-   * generalized stress and the blocks of the static condensation of @f$z@f$. It is not used on its own.
+   * variables, the kinematics of the layer, the trial evaluation of the faces, the local solve for @f$z@f$, the commit
+   * of their state, the generalized stress and the static condensation of @f$z@f$. It is not used on its own. The
+   * derived materials differ in the part of the stress that has to be in equilibrium: the whole stress, or its
+   * deviator if the pressure is an independent field.
+   *
+   * @par Local solve
+   * The increment @f$z@f$ is determined from the traction equilibrium @f$r(z) = t^+(z) - t^-(z) = 0@f$ of the faces,
+   * by a Newton iteration with the averaged acoustic tensor @f$\langle Q \rangle = \tfrac{1}{2}(n C^+ n + n C^- n)@f$
+   * as Jacobian. @f$\langle Q \rangle@f$ stays invertible where the acoustic tensor of one face degenerates, for
+   * instance at yield. The policy is the same for all derived materials:
+   * - The iteration starts from @f$z = 0@f$ in every increment. @f$z@f$ is an increment, like @f$\bar g@f$; the
+   *   @f$z@f$ of the last increment has the wrong sign at a load reversal, and applied to a zero increment it would
+   *   move faces that should not move.
+   * - Each step is shortened by a backtracking line search, because a full step can cross a kink of the yield surface
+   *   and increase the residual. Past such a kink the residual need not decrease along the Newton direction,
+   *   although the iteration converges, so if no trial step reduces it the smallest trial step is taken.
+   * - Once the residual is below the tolerance, one more Newton step takes it to round-off. Since every evaluation
+   *   starts from zero, the solution would otherwise vary within the tolerance between evaluations at nearly the
+   *   same deformation, and the global Newton iteration would see this variation as noise.
+   * - If the residual has not reached the tolerance, the best iterate is accepted. Near perfect plasticity both faces
+   *   sit on the yield surface, their deviatoric tractions stop responding to @f$z@f$, and the nonlinear condition
+   *   may have no solution. The condensed tangent still imposes the linearized condition, and the global Newton
+   *   iteration carries the remaining imbalance.
    *
    * The material properties are [E, nu, h, properties of the base material...]. Both faces receive E, nu and the
    * properties after h.
@@ -101,7 +122,7 @@ namespace Marmot::Materials {
       Tensor3d  normal;         ///< interface normal
       /// connector from the face - to the face +; zero for coincident faces, for which the material uses the normal
       /// separation h and the tangential separation 0
-      Tensor3d separationVector;
+      Tensor3d connector;
     };
 
     /**
@@ -275,9 +296,31 @@ namespace Marmot::Materials {
     static Tensor33d acousticTensor( const Layer& layer, const Tensor3333d& C );
 
     /**
+     * @brief Tangent @f$P : C@f$ of the projected stress of a face.
+     *
+     * @param[in] tractionProjection the projection P
+     * @param[in] C tangent of the stress of the face
+     * @return the projected tangent
+     */
+    static Tensor3333d projectedTangent( const Tensor3333d& tractionProjection, const Tensor3333d& C );
+
+    /**
+     * @brief Averaged acoustic tensor @f$\langle Q \rangle = \tfrac{1}{2}(n (P : C^+) n + n (P : C^-) n)@f$, the
+     * Jacobian of the traction mismatch with respect to z.
+     *
+     * @param[in] layer kinematics of the layer
+     * @param[in] faces trial responses of both faces
+     * @param[in] tractionProjection the projection P
+     * @return the averaged acoustic tensor
+     */
+    static Marmot::Math::Matrix3d averagedAcousticTensor( const Layer&       layer,
+                                                          const FaceTrials&  faces,
+                                                          const Tensor3333d& tractionProjection );
+
+    /**
      * @brief Blocks of the static condensation of z, for the tangents CPlus and CMinus of the face stresses.
      *
-     * The condensed tangent over x is @f$K = p_x - p_z \langle Q \rangle^{-1} r_x@f$.
+     * The condensed tangent over x is @f$K = p_x - p_z \langle Q \rangle^{-1} r_x@f$, see condensedTangent().
      */
     struct CondensationBlocks {
       Matrix3x21RowMajor rx; ///< derivative of the traction mismatch with respect to x
@@ -296,6 +339,42 @@ namespace Marmot::Materials {
     CondensationBlocks condensationBlocks( const Layer&       layer,
                                            const Tensor3333d& CPlus,
                                            const Tensor3333d& CMinus ) const;
+
+    /// The increment of the normal-gradient jump found by the local solve, and the trial responses of the faces there.
+    struct EquilibratedFaces {
+      Tensor3d   z;     ///< increment of the normal-gradient jump
+      FaceTrials faces; ///< trial responses of both faces at z
+    };
+
+    /**
+     * @brief Solve the traction equilibrium of the faces for the increment z of the normal-gradient jump.
+     *
+     * See the local solve in the description of the class. The traction of a face is @f$(P : \sigma) n@f$, where the
+     * projection @f$P@f$ selects the part of the stress that has to be in equilibrium.
+     *
+     * @param[in] layer kinematics of the layer
+     * @param[in] stateVars state variables of the material point, at the beginning of the increment
+     * @param[in] timeIncrement time and time increment
+     * @param[in] tractionProjection the projection P, the identity I4 or the deviatoric projection
+     * @return z and the trial responses of the faces at z
+     */
+    EquilibratedFaces solveTractionEquilibrium( const Layer&         layer,
+                                                double*              stateVars,
+                                                const TimeIncrement& timeIncrement,
+                                                const Tensor3333d&   tractionProjection ) const;
+
+    /**
+     * @brief Tangent over x after the static condensation of z, @f$K = p_x - p_z \langle Q \rangle^{-1} r_x@f$, for the
+     * tangents @f$P : C^\pm@f$ of the faces.
+     *
+     * @param[in] layer kinematics of the layer
+     * @param[in] faces trial responses of both faces at the solution of the local solve
+     * @param[in] tractionProjection the projection P of solveTractionEquilibrium()
+     * @return the condensed tangent
+     */
+    Matrix21dRowMajor condensedTangent( const Layer&       layer,
+                                        const FaceTrials&  faces,
+                                        const Tensor3333d& tractionProjection ) const;
 
     /**
      * @brief Generalized stress p = (f, S+, S-) of the stresses of both faces.

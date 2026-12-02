@@ -71,8 +71,11 @@ namespace Marmot::Materials {
    * @f$\partial r_p/\partial z = 0@f$. The coupling to the pressure is therefore purely geometric.
    *
    * @par Local solve
-   * A Newton iteration with a backtracking line search on the deviatoric traction mismatch, started from
-   * @f$z = 0@f$, which throws if it does not converge.
+   * The local solve of TwoFaceInterfaceMaterialHypoElastic, on the traction mismatch of the deviators.
+   *
+   * @par State
+   * The pressure is a field of the element, which hands its total value and its increment to the material; the
+   * material keeps no pressure of its own.
    */
   class StabilizedPressureInterfaceMaterialHypoElastic : public TwoFaceInterfaceMaterialHypoElastic {
 
@@ -124,8 +127,9 @@ namespace Marmot::Materials {
       double    Q_pp;  ///< d(r_p)/d(p) = 1 / K
     };
 
-    /// Increment of the interface kinematics and of the pressure.
+    /// Increment of the interface kinematics, and the independent pressure.
     struct Deformation : TwoFaceInterfaceMaterialHypoElastic::Deformation {
+      double pressure;  ///< independent pressure p at the end of the increment
       double dPressure; ///< increment of the independent pressure p
     };
 
@@ -139,7 +143,6 @@ namespace Marmot::Materials {
      *
      * @throws std::invalid_argument if the interface normal is zero, or if the connector between the faces has no
      * positive normal component
-     * @throws Marmot::Utilities::StressUpdateFailed if the local traction-equilibrium solve does not converge
      */
     void computeStress( State&               state,
                         Tangents&            tangents,

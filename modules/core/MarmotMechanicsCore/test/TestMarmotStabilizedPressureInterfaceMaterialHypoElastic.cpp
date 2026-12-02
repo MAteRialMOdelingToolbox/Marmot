@@ -1,6 +1,5 @@
 #include "Marmot/LinearElastic.h"
 #include "Marmot/MarmotEquilibratedInterfaceMaterialHypoElastic.h"
-#include "Marmot/MarmotExceptions.h"
 #include "Marmot/MarmotMaterialHypoElasticFactory.h"
 #include "Marmot/MarmotNumericalDifferentiation.h"
 #include "Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h"
@@ -42,14 +41,16 @@ namespace {
     Matrix22d tangent  = Matrix22d::Zero(); ///< rows: (f, S+, S-, r_p), columns: (w, A+, A-, p)
   };
 
+  /// One stress update; the pressure at the end of the increment is pressureOld + dPressure.
   Result update( Material&              material,
                  std::vector< double >& stateVars,
                  const Vector21d&       x,
                  double                 dPressure,
                  const double*          normal,
                  const double*          separation,
-                 double                 timeOld = 0.0,
-                 double                 dT      = 1.0 )
+                 double                 timeOld     = 0.0,
+                 double                 dT          = 1.0,
+                 double                 pressureOld = 0.0 )
   {
     Material::State state{ Material::Tensor3d( 0.0 ),
                            Material::Tensor33d( 0.0 ),
@@ -66,6 +67,7 @@ namespace {
                                          Material::Tensor18d( x.data() + 3 ),
                                          Material::Tensor3d( normal ),
                                          Material::Tensor3d( separation ) },
+                                       pressureOld + dPressure,
                                        dPressure };
 
     material.computeStress( state, tangents, deformation, Material::TimeIncrement{ timeOld, dT } );
@@ -126,15 +128,16 @@ namespace {
     material.setCharacteristicElementLength( 1.0 );
 
     // a plastic history first, so that the two faces differ
-    std::vector< double > history = initialState( material );
-    update( material, history, makeStrain( 1.0, 2 ), 1.0e-1, normal, separation );
+    std::vector< double > history         = initialState( material );
+    const double          historyPressure = 1.0e-1;
+    update( material, history, makeStrain( 1.0, 2 ), historyPressure, normal, separation );
 
     const Vector21d x0 = makeStrain( 0.25, 3 );
     const double    p0 = 2.0e-2;
 
     const auto evaluateAt = [&]( const Vector22d& xp ) {
       std::vector< double > state = history;
-      return update( material, state, xp.head< 21 >(), xp( 21 ), normal, separation );
+      return update( material, state, xp.head< 21 >(), xp( 21 ), normal, separation, 0.0, 1.0, historyPressure );
     };
 
     Vector22d xp0;
@@ -269,7 +272,8 @@ namespace {
 
     std::vector< double > stateVars = initialState( material );
     const Result loaded = update( material, stateVars, makeStrain( 5.0, 2 ), 1.0e-1, normalTilt, tiltSeparation );
-    const Result inert  = update( material, stateVars, Vector21d::Zero(), 0.0, normalTilt, tiltSeparation, 1.0, 0.0 );
+    const Result
+      inert = update( material, stateVars, Vector21d::Zero(), 0.0, normalTilt, tiltSeparation, 1.0, 0.0, 1.0e-1 );
 
     throwExceptionOnFailure( loaded.response.allFinite() && inert.response.allFinite(), "nan or inf." );
     const double scale = std::max( 1.0, loaded.response.head< 21 >().norm() );
@@ -294,8 +298,8 @@ namespace {
     }
   };
 
-  /// Without a solution of the local problem, the stabilized-pressure material reports a failed stress update, and the
-  /// equilibrated material keeps its best iterate and leaves the remaining imbalance to the global iteration.
+  /// Without a solution of the local problem, both materials keep their best iterate and leave the remaining imbalance
+  /// to the global iteration.
   void testLocalSolveWithoutSolution()
   {
     static const bool registered = Marmot::Registry::MaterialHypoElasticFactory::registerMaterial< SignStressMaterial >(
@@ -310,14 +314,9 @@ namespace {
     Material              material( "SIGNSTRESSTEST", elasticProperties.data(), 3, 1 );
     std::vector< double > stateVars( material.getNumberOfRequiredStateVars(), 0.0 );
     material.initializeYourself( stateVars.data(), static_cast< int >( stateVars.size() ) );
-    bool failed = false;
-    try {
-      update( material, stateVars, x, 0.0, normalZ, noSeparation );
-    }
-    catch ( const Marmot::Utilities::StressUpdateFailed& ) {
-      failed = true;
-    }
-    throwExceptionOnFailure( failed, "The stabilized-pressure material must report the failed local solve." );
+    const Result best = update( material, stateVars, x, 0.0, normalZ, noSeparation );
+    throwExceptionOnFailure( best.response.allFinite() && best.response.head< 21 >().norm() > 0.0,
+                             "The stabilized-pressure material must return the response of its best iterate." );
 
     EqMaterial            equilibrated( "SIGNSTRESSTEST", elasticProperties.data(), 3, 1 );
     std::vector< double > eqStateVars( equilibrated.getNumberOfRequiredStateVars(), 0.0 );

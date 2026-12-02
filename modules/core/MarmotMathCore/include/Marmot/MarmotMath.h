@@ -450,7 +450,7 @@ namespace Marmot::Math {
   template < typename Evaluation >
   struct LineSearchResult {
     bool       accepted;   ///< a trial step was accepted
-    double     stepLength; ///< the accepted step length, or the halved step length after the last trial
+    double     stepLength; ///< the accepted step length, 0 if no trial was accepted
     Evaluation evaluation; ///< the evaluation of the accepted trial, default constructed if none was accepted
   };
 
@@ -489,7 +489,7 @@ namespace Marmot::Math {
       }
       stepLength *= 0.5;
     }
-    return LineSearchResult< Evaluation >{ false, stepLength, Evaluation() };
+    return LineSearchResult< Evaluation >{ false, 0.0, Evaluation() };
   }
 
   /**

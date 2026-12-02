@@ -226,7 +226,7 @@ namespace Marmot::Discretizations::Elements {
       const Material::Deformation deformation{ Material::Tensor6d( dU3d.data() ),
                                                Material::Tensor18d( dSurfaceStrain3d.data() ),
                                                embedVectorIn3D< nDim >( qp.normal.data() ),
-                                               embedVectorIn3D< nDim >( qp.formulationData.separationVector.data() ) };
+                                               embedVectorIn3D< nDim >( qp.formulationData.connector.data() ) };
 
       element.material->computeStress( state, tangents, deformation, Material::TimeIncrement{ time, dT } );
 

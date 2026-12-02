@@ -41,14 +41,11 @@ namespace Marmot::Materials {
    * @brief Equilibrated two-face hypoelastic interface material.
    *
    * The normal-gradient jump @f$z = g^+ - g^-@f$ between the faces (see TwoFaceInterfaceMaterialHypoElastic) is
-   * an internal variable, which is condensed at every stress update by a local Newton iteration that enforces the
-   * traction equilibrium
+   * an internal variable, which is condensed at every stress update by the local solve of the base class, which
+   * enforces the traction equilibrium
    * @f[
    *   \sigma^+ n = \sigma^- n .
    * @f]
-   * The Jacobian of the equilibrium residual @f$r(z) = t^+(z) - t^-(z)@f$ is the average one-sided acoustic tensor
-   * @f$\langle Q \rangle = \tfrac{1}{2} ( n C^+ n + n C^- n )@f$. It stays invertible where @f$Q^+@f$ or @f$Q^-@f$
-   * degenerates individually, for instance at yield, so only @f$\langle Q \rangle@f$ is ever inverted.
    *
    * After the local solve the generalized stress and the condensed tangent are returned. The tangent has nonzero
    * cross blocks between @f$A^+@f$ and @f$A^-@f$, which the equilibrium constraint introduces.
@@ -88,9 +85,7 @@ namespace Marmot::Materials {
     /**
      * @brief Compute the generalized stress and the condensed tangent for an increment.
      *
-     * The local solve starts from the committed normal-gradient jump. Near perfect plasticity the nonlinear
-     * condition @f$t^+(z) = t^-(z)@f$ may have no solution, so the best iterate is accepted and the global Newton
-     * iteration carries the remaining imbalance.
+     * See the local solve of TwoFaceInterfaceMaterialHypoElastic.
      *
      * @param[in,out] state state variables on entry; generalized stress and updated state variables on exit
      * @param[out] tangents condensed tangent

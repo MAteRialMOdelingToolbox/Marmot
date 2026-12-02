@@ -51,9 +51,22 @@ Every trial evaluation restarts from the committed state of the two bulk materia
 accumulated over the local iterations. The Jacobian is the average one-sided acoustic tensor
 :math:`\langle \mathbf{Q} \rangle = \tfrac{1}{2}(\mathbf{n}\,\mathbb{C}^{+}\mathbf{n} + \mathbf{n}\,\mathbb{C}^{-}\mathbf{n})`.
 It stays invertible where the acoustic tensor of a single face degenerates, for instance at yield, so only the
-average is ever inverted. Near perfect plasticity the nonlinear condition may have no solution at all, because both
-faces sit on the yield surface and their tractions stop responding to :math:`\mathbf{z}`. The iteration then
-floors at a small residual and the best iterate is accepted.
+average is ever inverted. The iteration follows one policy, shared with the
+:ref:`stabilized-pressure material <stabilizedpressureinterfacefiniteelement>` through the base class:
+
+- It starts from :math:`\mathbf{z} = \mathbf{0}` in every increment. :math:`\mathbf{z}` is an increment, like
+  :math:`\bar{\mathbf{g}}`; the :math:`\mathbf{z}` of the last increment has the wrong sign at a load reversal, and
+  applied to a zero increment it would move faces that should not move.
+- Each step is shortened by a backtracking line search, because a full step can cross a kink of the yield surface.
+  Past such a kink the residual need not decrease along the Newton direction, although the iteration converges, so
+  if no trial step reduces it the smallest trial step is taken.
+- Once the residual is below the tolerance, one more Newton step takes it to round-off. Since every evaluation starts
+  from zero, the solution would otherwise vary within the tolerance between evaluations at nearly the same
+  deformation, and the global Newton iteration would see this variation as noise.
+- If the residual has not reached the tolerance, the best iterate is accepted. Near perfect plasticity both faces
+  sit on the yield surface, their tractions stop responding to :math:`\mathbf{z}`, and the nonlinear condition may
+  have no solution. The condensed tangent imposes the linearized condition, and the global Newton iteration carries
+  the remaining imbalance.
 
 Generalized stress and condensed tangent
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -123,7 +136,7 @@ State variables
 
 Per quadrature point the material stores the state variables of the bulk materials of the faces :math:`+` and
 :math:`-` (``materialStateVarsPlus``, ``materialStateVarsMinus``), the increment of the normal-gradient jump of the
-last increment (``normalGradientJumpIncrement``), and the committed stress of each face (``stressPlus``,
+last increment (``normalGradientJumpIncrement``, an output only), and the committed stress of each face (``stressPlus``,
 ``stressMinus``) in Voigt notation, from which the bulk material of the face continues in the next increment. The
 material keeps the stresses of the faces in its own state, so that it does not depend on the generalized stress the
 element stores.
