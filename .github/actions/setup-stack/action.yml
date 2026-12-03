@@ -20,7 +20,7 @@ runs:
         curl -sfL --retry 3 -o "$RUNNER_TEMP/conda-lock.yml" \
           https://raw.githubusercontent.com/Edelweiss-Numerics/EdelweissFE/master/conda-lock.yml
 
-    - uses: mamba-org/setup-micromamba@v2
+    - uses: mamba-org/setup-micromamba@v3
       with:
         environment-file: ${{ runner.temp }}/conda-lock.yml
         environment-name: stack

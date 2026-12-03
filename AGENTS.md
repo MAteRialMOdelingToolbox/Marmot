@@ -123,6 +123,8 @@ Every `modules/<category>/<Name>/` with a `module.cmake` is auto-discovered (fil
 3. `elements` — formulations (`Marmot::Discretizations::Elements::{Element, GeometryElement<nDim, nNodes>}`)
 4. `particles` | 5. `materialpoints` | 6. `cells` | 7. `cellelements`
 
+Further module roots laid out like `modules/` (e.g. a private superproject's `modules/`, with Marmot added via `add_subdirectory`) are listed in `MARMOT_EXTRA_MODULE_DIRS`; their modules are discovered, filtered and built into `libMarmot` alike. Module names are unique across all roots. Never reference such modules from Marmot itself.
+
 `modules/python` is *not* a category in this scan — it is a single, standalone nanobind extension (`modules/python/CMakeLists.txt`) added via `add_subdirectory` only when `MARMOT_BUILD_PYTHON_BINDINGS=ON`, wrapping the material point solvers on top of `libMarmot`. New materials/elements are registered through the C++ factories above; they do not need bindings added by hand.
 
 Standard `module.cmake` (name = directory name; sources default to `src/*.cpp`):

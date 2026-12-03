@@ -47,6 +47,11 @@ namespace Marmot::Math::Differentiation::Numerical {
 
   MatrixXd centralDifference( const vector_to_vector_function_type& F, const VectorXd& X )
   {
+    return centralDifference( F, X, Marmot::Math::Constants::CubicRootEps );
+  }
+
+  MatrixXd centralDifference( const vector_to_vector_function_type& F, const VectorXd& X, const double relativeStep )
+  {
     const auto xSize = X.rows();
 
     MatrixXd J;
@@ -55,7 +60,7 @@ namespace Marmot::Math::Differentiation::Numerical {
     VectorXd rightX( xSize );
 
     for ( auto i = 0; i < xSize; i++ ) {
-      double volatile h = std::max( 1.0, std::abs( X( i ) ) ) * Marmot::Math::Constants::CubicRootEps;
+      double volatile h = std::max( 1.0, std::abs( X( i ) ) ) * relativeStep;
 
       leftX  = X;
       rightX = X;

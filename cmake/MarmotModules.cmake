@@ -2,8 +2,10 @@
 # *
 # * Marmot's module system.
 # *
-# * Every directory modules/<category>/<Name>/ containing a module.cmake is a module. Discovery is
-# * automatic; the *_MODULES variables (CORE_MODULES, MATERIAL_MODULES, ...) filter it.
+# * Every directory modules/<category>/<Name>/ containing a module.cmake is a module, as is every
+# * <root>/<category>/<Name>/ of a further module root listed in MARMOT_EXTRA_MODULE_DIRS. Discovery is
+# * automatic; the *_MODULES variables (CORE_MODULES, MATERIAL_MODULES, ...) filter it. Module names are unique
+# * across all roots.
 # *
 # * A module.cmake declares its module with a single call:
 # *
@@ -122,13 +124,19 @@ function(_marmot_read_module module_dir)
             list(APPEND _added_dirs "${_dir}")
         endif()
     endforeach()
-    # Directories within modules/ hold module headers (installed, and part of libMarmot's interface); any other
-    # directory is used only to compile Marmot_legacy.
+    # Directories within modules/ (or another module root, see MARMOT_EXTRA_MODULE_DIRS) hold module headers
+    # (installed, and part of libMarmot's interface); any other directory is used only to compile Marmot_legacy.
     set(_include_dirs "")
     set(_extra_include_dirs "")
     foreach(_dir IN LISTS _added_dirs)
-        string(FIND "${_dir}" "${MODULES_DIR}/" _pos)
-        if(_pos EQUAL 0)
+        set(_in_root FALSE)
+        foreach(_root IN LISTS MARMOT_MODULE_ROOTS)
+            string(FIND "${_dir}" "${_root}/" _pos)
+            if(_pos EQUAL 0)
+                set(_in_root TRUE)
+            endif()
+        endforeach()
+        if(_in_root)
             list(APPEND _include_dirs "${_dir}")
         else()
             list(APPEND _extra_include_dirs "${_dir}")
