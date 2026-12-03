@@ -140,6 +140,17 @@ filtered out or does not exist is skipped with a warning; if it was selected exp
 A module sees only the headers of the modules it requires, so a missing ``REQUIRES`` shows as a compile error.
 All modules are compiled into the one library ``libMarmot``.
 
+Modules kept outside the Marmot source tree, e.g. in a private repository, are added with
+``-DMARMOT_EXTRA_MODULE_DIRS="<dir>[;<dir>...]"``, each directory laid out like ``modules/``
+(``<dir>/<category>/<Name>/module.cmake``). They are found, filtered and built like the modules in ``modules/``;
+module names must be unique across all directories. Marmot can also be added to another CMake project with
+``add_subdirectory``, which then sets ``MARMOT_EXTRA_MODULE_DIRS`` before adding it:
+
+.. code-block:: cmake
+
+    set(MARMOT_EXTRA_MODULE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/modules" CACHE STRING "" FORCE)
+    add_subdirectory(external/Marmot)
+
 Installing copies the headers of every built module to ``<prefix>/include/Marmot``.
 Other CMake projects use the installed library through ``find_package``:
 
