@@ -7,6 +7,11 @@ All notable changes to Marmot are documented in this file. The format follows
 ## [Unreleased]
 
 ### Added
+- `MARMOT_EXTRA_MODULE_DIRS`: further directories laid out like `modules/` whose modules are built into
+  `libMarmot` too, e.g. those of a private repository. Marmot can be added to another CMake project with
+  `add_subdirectory` (it now uses `PROJECT_SOURCE_DIR`/`PROJECT_BINARY_DIR` instead of `CMAKE_SOURCE_DIR`/
+  `CMAKE_BINARY_DIR`). A module name used twice across all module directories, filtered out or not, fails
+  configuring.
 - Marmot's own automatic differentiation types, without dependencies (`Math::Differentiation::Automatic`):
   - `ScalarMode::Dual< T >` / `ScalarMode::HyperDual< order >` (`MarmotAutomaticDifferentiationScalarMode.h`):
     nested hyper-dual numbers of any order, and `ScalarMode::Taylor< order >`, univariate truncated Taylor numbers.

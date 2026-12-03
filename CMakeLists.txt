@@ -44,7 +44,7 @@ message(STATUS "")
 project(Marmot VERSION 27.05.0 LANGUAGES CXX)
 
 # avoid in-source compilation
-if(${CMAKE_SOURCE_DIR} STREQUAL ${CMAKE_BINARY_DIR})
+if("${PROJECT_SOURCE_DIR}" STREQUAL "${PROJECT_BINARY_DIR}")
   message(FATAL_ERROR "In-source builds are not allowed. Create and/or change to your build \
 folder and run cmake from there, e.g.:\n  mkdir build && cd build && cmake ../\n\
 You may need to remove CMakeCache.txt and CMakeFiles/ first.")
@@ -54,10 +54,10 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_POSITION_INDEPENDENT_CODE TRUE)
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
-set(CMAKE_BUILD_RPATH "${CMAKE_BINARY_DIR}/lib")
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/lib)
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/lib)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/bin)
+set(CMAKE_BUILD_RPATH "${PROJECT_BINARY_DIR}/lib")
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # set install directories
@@ -199,7 +199,7 @@ endif()
 
 include(cmake/MarmotModules.cmake)
 
-set(MODULES_DIR ${CMAKE_SOURCE_DIR}/modules)
+set(MODULES_DIR ${PROJECT_SOURCE_DIR}/modules)
 
 # ── Module discovery helpers ──────────────────────────────────────────────────
 
@@ -267,13 +267,61 @@ set(MARMOT_EXPLICIT_MODULES "")
 set(MARMOT_EXISTING_MODULES "")
 set(MARMOT_MODULES_FILTERED FALSE)
 
-register_module_category("${MODULES_DIR}/core"           CORE_MODULES          "Core")
-register_module_category("${MODULES_DIR}/materials"      MATERIAL_MODULES      "Material")
-register_module_category("${MODULES_DIR}/elements"       ELEMENT_MODULES       "Element")
-register_module_category("${MODULES_DIR}/particles"      PARTICLE_MODULES      "Particle")
-register_module_category("${MODULES_DIR}/materialpoints" MATERIALPOINT_MODULES "MaterialPoint")
-register_module_category("${MODULES_DIR}/cells"          CELL_MODULES          "Cell")
-register_module_category("${MODULES_DIR}/cellelements"   CELLELEMENT_MODULES   "CellElement")
+# Further module roots outside this source tree, each laid out like modules/ (<root>/<category>/<Name>/module.cmake),
+# e.g. the modules of a private superproject that adds Marmot with add_subdirectory(). Their modules are built into
+# libMarmot like those in modules/, and the *_MODULES filters apply to them alike.
+set(MARMOT_EXTRA_MODULE_DIRS "" CACHE STRING
+    "Further directories laid out like modules/ (<dir>/<category>/<Name>/module.cmake) whose modules are built too")
+set(MARMOT_MODULE_ROOTS "${MODULES_DIR}")
+foreach(_root IN LISTS MARMOT_EXTRA_MODULE_DIRS)
+    if(_root STREQUAL "")
+        continue()
+    endif()
+    get_filename_component(_root "${_root}" ABSOLUTE BASE_DIR "${PROJECT_SOURCE_DIR}")
+    if(NOT IS_DIRECTORY "${_root}")
+        message(FATAL_ERROR "MARMOT_EXTRA_MODULE_DIRS: '${_root}' is not a directory.")
+    endif()
+    list(APPEND MARMOT_MODULE_ROOTS "${_root}")
+endforeach()
+list(REMOVE_DUPLICATES MARMOT_MODULE_ROOTS)
+
+foreach(_root IN LISTS MARMOT_MODULE_ROOTS)
+    register_module_category("${_root}/core"           CORE_MODULES          "Core")
+    register_module_category("${_root}/materials"      MATERIAL_MODULES      "Material")
+    register_module_category("${_root}/elements"       ELEMENT_MODULES       "Element")
+    register_module_category("${_root}/particles"      PARTICLE_MODULES      "Particle")
+    register_module_category("${_root}/materialpoints" MATERIALPOINT_MODULES "MaterialPoint")
+    register_module_category("${_root}/cells"          CELL_MODULES          "Cell")
+    register_module_category("${_root}/cellelements"   CELLELEMENT_MODULES   "CellElement")
+endforeach()
+
+# A module name is unique across all module roots, filtered out or not: e.g. a module moved from a further root into
+# modules/ must be removed there.
+set(_seen_modules "")
+set(_duplicate_modules "")
+foreach(_module IN LISTS MARMOT_EXISTING_MODULES)
+    if(_module IN_LIST _seen_modules)
+        list(APPEND _duplicate_modules "${_module}")
+    endif()
+    list(APPEND _seen_modules "${_module}")
+endforeach()
+foreach(_module IN LISTS _duplicate_modules)
+    set(_dirs "")
+    foreach(_root IN LISTS MARMOT_MODULE_ROOTS)
+        file(GLOB _found LIST_DIRECTORIES true "${_root}/*/${_module}/module.cmake")
+        foreach(_file IN LISTS _found)
+            get_filename_component(_dir "${_file}" DIRECTORY)
+            list(APPEND _dirs "${_dir}")
+        endforeach()
+    endforeach()
+    list(LENGTH _dirs _count)
+    if(_count GREATER 1)
+        list(JOIN _dirs "\n  " _dirs)
+        message(FATAL_ERROR "Two modules are named ${_module}; module names must be unique:\n  ${_dirs}")
+    endif()
+endforeach()
+unset(_seen_modules)
+unset(_duplicate_modules)
 
 message("+------------------------------------------------------------------------------+")
 message("Check the list above: if a module is missing despite being in the correct")
