@@ -214,6 +214,15 @@ a module whose repository is not checked out) fails configuring. With a filter, 
 filtered out or does not exist is skipped with a warning; if it was selected explicitly, configuring fails instead.
 A module sees only the headers of the modules it requires, so a missing <code class="docutils literal notranslate"><span class="pre">REQUIRES</span></code> shows as a compile error.
 All modules are compiled into the one library <code class="docutils literal notranslate"><span class="pre">libMarmot</span></code>.</p>
+<p>Modules kept outside the Marmot source tree, e.g. in a private repository, are added with
+<code class="docutils literal notranslate"><span class="pre">-DMARMOT_EXTRA_MODULE_DIRS=&quot;&lt;dir&gt;[;&lt;dir&gt;...]&quot;</span></code>, each directory laid out like <code class="docutils literal notranslate"><span class="pre">modules/</span></code>
+(<code class="docutils literal notranslate"><span class="pre">&lt;dir&gt;/&lt;category&gt;/&lt;Name&gt;/module.cmake</span></code>). They are found, filtered and built like the modules in <code class="docutils literal notranslate"><span class="pre">modules/</span></code>;
+module names must be unique across all directories. Marmot can also be added to another CMake project with
+<code class="docutils literal notranslate"><span class="pre">add_subdirectory</span></code>, which then sets <code class="docutils literal notranslate"><span class="pre">MARMOT_EXTRA_MODULE_DIRS</span></code> before adding it:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">set</span><span class="p">(</span><span class="s">MARMOT_EXTRA_MODULE_DIRS</span><span class="w"> </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}/modules"</span><span class="w"> </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="s">FORCE</span><span class="p">)</span>
+<span class="nb">add_subdirectory</span><span class="p">(</span><span class="s">external/Marmot</span><span class="p">)</span>
+</pre></div>
+</div>
 <p>Installing copies the headers of every built module to <code class="docutils literal notranslate"><span class="pre">&lt;prefix&gt;/include/Marmot</span></code>.
 Other CMake projects use the installed library through <code class="docutils literal notranslate"><span class="pre">find_package</span></code>:</p>
 <div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">find_package</span><span class="p">(</span><span class="s">Marmot</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
