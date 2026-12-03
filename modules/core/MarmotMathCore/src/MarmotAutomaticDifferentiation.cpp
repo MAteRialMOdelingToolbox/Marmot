@@ -44,24 +44,32 @@ namespace Marmot::Math::Differentiation::Automatic {
   std::pair< Eigen::VectorXd, Eigen::MatrixXd > dF_dX( const vector_to_vector_function_type_dual& F,
                                                        const Eigen::VectorXd&                     X )
   {
-    VectorXdual     X_ = X.cast< dual >();
-    VectorXdual     F_right;
-    const size_t    sizeX = X_.rows();
-    Eigen::MatrixXd J( sizeX, sizeX );
-    Eigen::VectorXd F_( sizeX );
+    VectorXdual        X_    = X.cast< dual >();
+    const Eigen::Index sizeX = X_.rows();
+    VectorXdual        F_right;
+    Eigen::MatrixXd    J;
 
-    // J_ij = d F_i / d x_j
-    for ( size_t j = 0; j < sizeX; j++ ) {
+    // J_ij = d F_i / d x_j, one evaluation per column j
+    for ( Eigen::Index j = 0; j < sizeX; j++ ) {
 
       seed< 1 >( X_( j ), 1.0 );
       F_right = F( X_ );
-
-      for ( size_t i = 0; i < sizeX; i++ ) {
-        J( i, j ) = derivative< 1 >( F_right( i ) );
-      }
       seed< 1 >( X_( j ), 0.0 );
-      F_( j ) = value( F_right( j ) );
+
+      if ( j == 0 )
+        J.resize( F_right.rows(), sizeX );
+      for ( Eigen::Index i = 0; i < F_right.rows(); i++ )
+        J( i, j ) = derivative< 1 >( F_right( i ) );
     }
+    if ( sizeX == 0 ) {
+      F_right = F( X_ );
+      J.resize( F_right.rows(), 0 );
+    }
+
+    // the value does not depend on the seeded direction
+    Eigen::VectorXd F_( F_right.rows() );
+    for ( Eigen::Index i = 0; i < F_right.rows(); i++ )
+      F_( i ) = value( F_right( i ) );
 
     return { F_, J };
   }
@@ -69,28 +77,32 @@ namespace Marmot::Math::Differentiation::Automatic {
   std::pair< VectorXdual, MatrixXdual > dF_dX_2nd( const vector_to_vector_function_type_dual2nd& F,
                                                    const VectorXdual&                            X )
   {
-    VectorXdual2nd X_ = increaseDualOrderWithShift< 1 >( X );
-    VectorXdual2nd F_right;
-    const size_t   sizeX = X_.rows();
-    MatrixXdual    J( sizeX, sizeX );
-    VectorXdual    F_( sizeX );
+    VectorXdual2nd     X_    = increaseDualOrderWithShift< 1 >( X );
+    const Eigen::Index sizeX = X_.rows();
+    VectorXdual2nd     F_right;
+    MatrixXdual        J;
 
-    // J_ij = d F_i / d x_j
-    for ( size_t j = 0; j < sizeX; j++ ) {
+    // J_ij = d F_i / d x_j, one evaluation per column j
+    for ( Eigen::Index j = 0; j < sizeX; j++ ) {
 
       seed< 1 >( X_( j ), 1.0 );
       F_right = F( X_ );
+      seed< 1 >( X_( j ), 0.0 );
 
-      for ( size_t i = 0; i < sizeX; i++ ) {
+      if ( j == 0 )
+        J.resize( F_right.rows(), sizeX );
+      for ( Eigen::Index i = 0; i < F_right.rows(); i++ )
         // ( derivative< 1 >, derivative< 2 > ) of F_right( i )
         J( i, j ) = decreaseDualOrderWithShift< 2 >( F_right( i ) );
-      }
-
-      seed< 1 >( X_( j ), 0.0 );
+    }
+    if ( sizeX == 0 ) {
+      F_right = F( X_ );
+      J.resize( F_right.rows(), 0 );
     }
 
     // the value nodes ( F, dF/dt ), with t the outer variable of X, do not depend on the seeded direction j
-    for ( size_t i = 0; i < sizeX; i++ )
+    VectorXdual F_( F_right.rows() );
+    for ( Eigen::Index i = 0; i < F_right.rows(); i++ )
       F_( i ) = decreaseDualOrder< 2 >( F_right( i ) );
 
     return { F_, J };
