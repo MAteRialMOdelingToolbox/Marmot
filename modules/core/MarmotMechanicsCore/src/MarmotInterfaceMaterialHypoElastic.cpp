@@ -2,7 +2,6 @@
 
 #include "Marmot/MarmotFastorTensorBasics.h"
 #include "Marmot/MarmotInterfaceMaterialHelperFunctions.h"
-#include "Marmot/MarmotMaterialHypoElasticFactory.h"
 #include "Marmot/MarmotTypedefs.h"
 #include "Marmot/MarmotUtils.h"
 #include "Marmot/MarmotVoigt.h"
@@ -21,28 +20,10 @@ Marmot::Materials::InterfaceMaterialHypoElastic::InterfaceMaterialHypoElastic( c
                                                                                const double*      matProperties_,
                                                                                int                nMaterialProperties_,
                                                                                int                materialNumber_ )
-  : materialProperties( matProperties_ ),
-    nMaterialProperties( nMaterialProperties_ ),
-    h( Marmot::Utilities::checkedMaterialProperty( matProperties_, nMaterialProperties_, 2 ) ),
-    materialNumber( materialNumber_ )
+  : InterfaceLayerMaterialHypoElastic( matProperties_, nMaterialProperties_, materialNumber_ ),
+    baseMaterial(
+      InterfaceMaterialHelperFunctions::createBaseMaterial( materialName, baseMaterialProperties, materialNumber_ ) )
 {
-  baseMaterialProperties.reserve( nMaterialProperties - 1 );
-  baseMaterialProperties.push_back( materialProperties[0] );
-  baseMaterialProperties.push_back( materialProperties[1] );
-  baseMaterialProperties.insert( baseMaterialProperties.end(),
-                                 materialProperties + 3,
-                                 materialProperties + nMaterialProperties );
-
-  baseMaterial = std::unique_ptr< Marmot::Materials::MaterialHypoElastic >(
-    Marmot::Registry::MaterialHypoElasticFactory::createMaterial( materialName,
-                                                                  baseMaterialProperties.data(),
-                                                                  static_cast< int >( baseMaterialProperties.size() ),
-                                                                  materialNumber ) );
-  if ( !baseMaterial ) {
-    throw std::invalid_argument( "Unknown base material for Marmot::Materials::InterfaceMaterialHypoElastic: " +
-                                 materialName );
-  }
-
   stateLayout.add( "baseMaterialStateVars", baseMaterial->getNumberOfRequiredStateVars() );
   stateLayout.finalize();
 }

@@ -1,6 +1,7 @@
 #include "Marmot/MarmotJournal.h"
 #include "Marmot/MarmotMath.h"
 #include "Marmot/MarmotTesting.h"
+#include <optional>
 
 using namespace Marmot::Math;
 using namespace Marmot::Testing;
@@ -799,6 +800,31 @@ void test_explicitEulerRichardsonWithErrorEstimator()
                            Marmot::Utilities::MakeString() << __PRETTY_FUNCTION__ << " failed" );
 }
 
+void test_backtrackingLineSearch()
+{
+  // the residual norm |1 - 4 alpha| is reduced by the step lengths 1/4 < alpha < 1/2, but not by 1 or 1/2
+  auto evaluate = []( double stepLength ) { return std::optional< double >( std::abs( 1.0 - 4.0 * stepLength ) ); };
+  auto norm     = []( double residualNorm ) { return residualNorm; };
+
+  const auto accepted = Marmot::Math::backtrackingLineSearch( evaluate, norm, 1.0, 1e-12, 10 );
+  throwExceptionOnFailure( accepted.accepted && checkIfEqual( accepted.stepLength, 0.25 ) &&
+                             checkIfEqual( accepted.evaluation, 0.0 ),
+                           Marmot::Utilities::MakeString() << __PRETTY_FUNCTION__ << ": wrong accepted step" );
+
+  // two trials do not reach 1/4: no step is accepted, and the step length is halved after the last trial
+  const auto rejected = Marmot::Math::backtrackingLineSearch( evaluate, norm, 1.0, 1e-12, 2 );
+  throwExceptionOnFailure( !rejected.accepted && checkIfEqual( rejected.stepLength, 0.0 ),
+                           Marmot::Utilities::MakeString() << __PRETTY_FUNCTION__ << ": a step was accepted" );
+
+  // a failed evaluation counts as a trial that does not reduce the norm
+  auto failing = []( double stepLength ) {
+    return stepLength > 0.3 ? std::optional< double >() : std::optional< double >( 0.5 );
+  };
+  const auto afterFailure = Marmot::Math::backtrackingLineSearch( failing, norm, 1.0, 1e-12, 10 );
+  throwExceptionOnFailure( afterFailure.accepted && checkIfEqual( afterFailure.stepLength, 0.25 ),
+                           Marmot::Utilities::MakeString() << __PRETTY_FUNCTION__ << ": a failed trial was accepted" );
+}
+
 int main()
 {
   auto tests = std::vector< std::function< void() > >{ test_linearInterpolation,
@@ -818,7 +844,8 @@ int main()
                                                        test_explicitEuler,
                                                        test_semiImplicitEuler,
                                                        test_explicitEulerRichardson,
-                                                       test_explicitEulerRichardsonWithErrorEstimator };
+                                                       test_explicitEulerRichardsonWithErrorEstimator,
+                                                       test_backtrackingLineSearch };
 
   executeTestsAndCollectExceptions( tests );
 

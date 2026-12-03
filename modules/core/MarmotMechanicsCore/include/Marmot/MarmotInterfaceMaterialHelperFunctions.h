@@ -26,9 +26,14 @@
  */
 #pragma once
 #include "Marmot/MarmotFastorTensorBasics.h"
+#include "Marmot/MarmotMaterialHypoElastic.h"
 #include "Marmot/MarmotTypedefs.h"
 
+#include <memory>
+#include <string>
+
 #include <tuple>
+#include <vector>
 
 namespace Marmot::Materials::InterfaceMaterialHelperFunctions {
 
@@ -118,4 +123,27 @@ namespace Marmot::Materials::InterfaceMaterialHelperFunctions {
   std::tuple< Tensor3333d, Tensor33d, Tensor333d, Tensor3333d > calculateInterfaceMaterialParameters(
     const Tensor3d&               normal,
     const Marmot::Math::Matrix6d& C_ep_voigt );
+
+  /**
+   * @brief Properties of the bulk material of an interface material.
+   *
+   * @param[in] interfaceProperties properties of the interface material [E, nu, h, properties of the bulk material...]
+   * @param[in] nInterfaceProperties number of properties of the interface material, at least three
+   * @return the properties of the bulk material [E, nu, properties of the bulk material...]
+   */
+  std::vector< double > baseMaterialProperties( const double* interfaceProperties, int nInterfaceProperties );
+
+  /**
+   * @brief Create the registered hypoelastic bulk material of an interface material.
+   *
+   * @param[in] materialName name of the bulk material, registered in the MaterialHypoElasticFactory
+   * @param[in] properties properties of the bulk material, see baseMaterialProperties()
+   * @param[in] materialNumber number of the material
+   * @return the bulk material
+   *
+   * @throws std::invalid_argument if the bulk material is not registered
+   */
+  std::unique_ptr< MaterialHypoElastic > createBaseMaterial( const std::string&           materialName,
+                                                             const std::vector< double >& properties,
+                                                             int                          materialNumber );
 } // namespace Marmot::Materials::InterfaceMaterialHelperFunctions

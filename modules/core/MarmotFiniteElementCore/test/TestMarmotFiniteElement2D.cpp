@@ -49,6 +49,29 @@ void testModifyCharElemLengthAbaqusLikeLeavesLengthUnchangedForUnhandledIndex()
                            "An unhandled integration point index must leave the length unchanged." );
 }
 
+void testQuad4BubbleDerivativeMatchesFiniteDifference()
+{
+  using namespace Marmot::Discretizations::Elements::Spatial2D;
+
+  const auto bubble = []( const Eigen::Vector2d& xi ) {
+    return ( 1.0 - xi( 0 ) * xi( 0 ) ) * ( 1.0 - xi( 1 ) * xi( 1 ) );
+  };
+
+  for ( const Eigen::Vector2d& xi :
+        { Eigen::Vector2d( 0.3, -0.45 ), Eigen::Vector2d( -1.0, 0.2 ), Eigen::Vector2d( 0.0, 0.0 ) } ) {
+    const double    h = 1e-6;
+    Eigen::Vector2d finiteDifference;
+    for ( int i = 0; i < 2; i++ ) {
+      Eigen::Vector2d plus = xi, minus = xi;
+      plus( i ) += h;
+      minus( i ) -= h;
+      finiteDifference( i ) = ( bubble( plus ) - bubble( minus ) ) / ( 2 * h );
+    }
+    throwExceptionOnFailure( checkIfEqual< double >( Quad4::dBubbleDXi( xi ), finiteDifference, 1e-8 ),
+                             "The derivative of the bubble does not match its finite difference." );
+  }
+}
+
 int main()
 {
   auto tests = std::vector< std::function< void() > >{
@@ -56,6 +79,7 @@ int main()
     testModifyCharElemLengthAbaqusLikeCornerNodes,
     testModifyCharElemLengthAbaqusLikeMiddleNodes,
     testModifyCharElemLengthAbaqusLikeLeavesLengthUnchangedForUnhandledIndex,
+    testQuad4BubbleDerivativeMatchesFiniteDifference,
   };
 
   executeTestsAndCollectExceptions( tests );
