@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trial" kind="struct" language="C++" prot="protected">
+    <compoundname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrial</compoundname>
+    <includes refid="_marmot_two_face_interface_material_hypo_elastic_8h" local="no">MarmotTwoFaceInterfaceMaterialHypoElastic.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trial_1ac5c8dfeba4bc06a7689585e7692e8e77" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a410b0b81580a10afa1c4b88a7e452580" kindref="member">Tensor33d</ref></type>
+        <definition>Tensor33d Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrial::stress</definition>
+        <argsstring></argsstring>
+        <name>stress</name>
+        <qualifiedname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrial::stress</qualifiedname>
+        <briefdescription>
+<para>updated Cauchy stress </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="254" column="29" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="254" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trial_1a9ab5511a0058e897fbd4af8cbc8c47ca" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a82aef6bba388610bf1bae93b56e599e1" kindref="member">Tensor3333d</ref></type>
+        <definition>Tensor3333d Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrial::C</definition>
+        <argsstring></argsstring>
+        <name>C</name>
+        <qualifiedname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrial::C</qualifiedname>
+        <briefdescription>
+<para>tangent d(sigma_ij)/d(G_kl) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="255" column="29" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="255" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trial_1a6debf5db1342b0460b4c722752321180" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt; double &gt; Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrial::trialStateVars</definition>
+        <argsstring></argsstring>
+        <name>trialStateVars</name>
+        <qualifiedname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrial::trialStateVars</qualifiedname>
+        <briefdescription>
+<para>updated state variables of the base material </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="256" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="256" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Trial response of one face, evaluated from a scratch copy of its state at the beginning of the increment. The state variables of the material point are not modified by a trial. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="253" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="253" bodyend="257"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trial_1a9ab5511a0058e897fbd4af8cbc8c47ca" prot="public" virt="non-virtual"><scope>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrial</scope><name>C</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trial_1ac5c8dfeba4bc06a7689585e7692e8e77" prot="public" virt="non-virtual"><scope>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrial</scope><name>stress</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trial_1a6debf5db1342b0460b4c722752321180" prot="public" virt="non-virtual"><scope>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrial</scope><name>trialStateVars</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

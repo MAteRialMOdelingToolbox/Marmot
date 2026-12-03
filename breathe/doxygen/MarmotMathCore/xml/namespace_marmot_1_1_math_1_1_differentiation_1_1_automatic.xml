@@ -1979,7 +1979,7 @@ The number type is a template parameter of its own, scalar, which must be <ref r
 <para>Compute the gradient of a tensor-to-tensor function with respect to a symmetric (dim x dim) tensor. </para>
         </briefdescription>
         <detaileddescription>
-<para>The function is differentiated along the dim*(dim+1)/2 symmetric directions <formula id="81">$ \mathrm{sym}(\boldsymbol e_k \otimes \boldsymbol e_l) $</formula>, so the result is the gradient of <formula id="82">$ F \circ \mathrm{sym} $</formula>,    <formula id="83">\[  \frac{\partial F_{\dots}}{\partial T_{kl}}\bigg|_{\rm sym} = \frac12 \left( \frac{\partial F_{\dots}}{\partial
+<para>The function is differentiated along the dim*(dim+1)/2 symmetric directions <formula id="85">$ \mathrm{sym}(\boldsymbol e_k \otimes \boldsymbol e_l) $</formula>, so the result is the gradient of <formula id="86">$ F \circ \mathrm{sym} $</formula>,    <formula id="87">\[  \frac{\partial F_{\dots}}{\partial T_{kl}}\bigg|_{\rm sym} = \frac12 \left( \frac{\partial F_{\dots}}{\partial
   T_{kl}} + \frac{\partial F_{\dots}}{\partial T_{lk}} \right),
 \]</formula> which is symmetric in its last index pair and is the part of the gradient that acts on symmetric increments of T. In contrast to the symmetric mode of #dF_dT, the output of F may have any shape and F does not have to be transpose-equivariant; e.g. F may be the closed-form second derivative of a hyperelastic potential w.r.t. the right Cauchy-Green tensor, which yields its third derivative with dim*(dim+1)/2 evaluations.</para>
 <para><parameterlist kind="templateparam"><parameteritem>

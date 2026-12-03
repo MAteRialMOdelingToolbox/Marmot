@@ -3,16 +3,20 @@
   <compounddef id="namespace_marmot_1_1_materials" kind="namespace" language="C++">
     <compoundname>Marmot::Materials</compoundname>
     <innerclass refid="class_marmot_1_1_materials_1_1_bond_slip_law" prot="public">Marmot::Materials::BondSlipLaw</innerclass>
+    <innerclass refid="class_marmot_1_1_materials_1_1_equilibrated_interface_material_hypo_elastic" prot="public">Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic</innerclass>
     <innerclass refid="class_marmot_1_1_materials_1_1_hypo_elastic_energy_tangent_provider" prot="public">Marmot::Materials::HypoElasticEnergyTangentProvider</innerclass>
+    <innerclass refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic" prot="public">Marmot::Materials::InterfaceLayerMaterialHypoElastic</innerclass>
     <innerclass refid="class_marmot_1_1_materials_1_1_interface_material_hypo_elastic" prot="public">Marmot::Materials::InterfaceMaterialHypoElastic</innerclass>
     <innerclass refid="class_marmot_1_1_materials_1_1_material_hypo_elastic" prot="public">Marmot::Materials::MaterialHypoElastic</innerclass>
     <innerclass refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_a_d" prot="public">Marmot::Materials::MaterialHypoElasticAD</innerclass>
     <innerclass refid="class_marmot_1_1_materials_1_1_material_point_solver_hypo_elastic" prot="public">Marmot::Materials::MaterialPointSolverHypoElastic</innerclass>
+    <innerclass refid="class_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic" prot="public">Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic</innerclass>
+    <innerclass refid="class_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic" prot="public">Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic</innerclass>
     <innernamespace refid="namespace_marmot_1_1_materials_1_1_interface_material_helper_functions">Marmot::Materials::InterfaceMaterialHelperFunctions</innernamespace>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="33" column="1"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="46" column="1"/>
   </compounddef>
 </doxygen>

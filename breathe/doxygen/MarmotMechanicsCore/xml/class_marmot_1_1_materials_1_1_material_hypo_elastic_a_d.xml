@@ -58,10 +58,10 @@
           <declname>timeInfo</declname>
         </param>
         <briefdescription>
-<para>Compute the Cauchy stress tensor <formula id="38">$\boldsymbol{\sigma}$</formula> given an increment of the linearized strain tensor <formula id="39">$\Delta\boldsymbol{\varepsilon}$</formula>. </para>
+<para>Compute the Cauchy stress tensor <formula id="78">$\boldsymbol{\sigma}$</formula> given an increment of the linearized strain tensor <formula id="79">$\Delta\boldsymbol{\varepsilon}$</formula>. </para>
         </briefdescription>
         <detaileddescription>
-<para><ref refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_a_d_1a6e30f9a867242166244d00b3d66f7ed0" kindref="member">ADScalar</ref> numbers are used for both the Cauchy stress tensor and the linearized strain increment, such that the algorithmic tangent operator <formula id="40">$\frac{\partial\boldsymbol{\sigma}^{(n+1)}}{\partial\boldsymbol{\varepsilon}^{(n+1)}}$</formula> can be obtained by means of automatic differentiation.</para>
+<para><ref refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_a_d_1a6e30f9a867242166244d00b3d66f7ed0" kindref="member">ADScalar</ref> numbers are used for both the Cauchy stress tensor and the linearized strain increment, such that the algorithmic tangent operator <formula id="80">$\frac{\partial\boldsymbol{\sigma}^{(n+1)}}{\partial\boldsymbol{\varepsilon}^{(n+1)}}$</formula> can be obtained by means of automatic differentiation.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="inout">state</parametername>
@@ -119,7 +119,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>For a given linearized strain increment <formula id="39">$\Delta\boldsymbol{\varepsilon}$</formula> at the old and the current time, compute the Cauchy stress and the algorithmic tangent <formula id="40">$\frac{\partial\boldsymbol{\sigma}^{(n+1)}}{\partial\boldsymbol{\varepsilon}^{(n+1)}}$</formula>.</para>
+<para>For a given linearized strain increment <formula id="79">$\Delta\boldsymbol{\varepsilon}$</formula> at the old and the current time, compute the Cauchy stress and the algorithmic tangent <formula id="80">$\frac{\partial\boldsymbol{\sigma}^{(n+1)}}{\partial\boldsymbol{\varepsilon}^{(n+1)}}$</formula>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="inout">state</parametername>

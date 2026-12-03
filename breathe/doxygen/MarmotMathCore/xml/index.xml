@@ -153,6 +153,11 @@
     <member refid="struct_marmot_1_1_math_1_1_tensors_1_1_is_square_rank2_tensor_1a357ae7cfa81b24936703e73e397d997c" kind="variable"><name>value</name></member>
     <member refid="struct_marmot_1_1_math_1_1_tensors_1_1_is_square_rank2_tensor_1a27c5a286c2b86dac5b61a272c7c22003" kind="variable"><name>dim</name></member>
   </compound>
+  <compound refid="struct_marmot_1_1_math_1_1_line_search_result" kind="struct"><name>Marmot::Math::LineSearchResult</name>
+    <member refid="struct_marmot_1_1_math_1_1_line_search_result_1a6c7edc8a613c1d0a25eb034984f88163" kind="variable"><name>accepted</name></member>
+    <member refid="struct_marmot_1_1_math_1_1_line_search_result_1af5df43da54772c2241730fc1bb6a879c" kind="variable"><name>stepLength</name></member>
+    <member refid="struct_marmot_1_1_math_1_1_line_search_result_1a0eaa0a1ecc9c57968bb8b611f6965453" kind="variable"><name>evaluation</name></member>
+  </compound>
   <compound refid="class_marmot_1_1_math_1_1_newton_convergence_checker" kind="class"><name>Marmot::Math::NewtonConvergenceChecker</name>
     <member refid="class_marmot_1_1_math_1_1_newton_convergence_checker_1a2099999da785d7d2d9ba2b3e9f79a3ee" kind="variable"><name>residualScaleVector</name></member>
     <member refid="class_marmot_1_1_math_1_1_newton_convergence_checker_1a78d7a0ef93d4f369d6ed46012ac5d4b4" kind="variable"><name>nMaxNewtonCycles</name></member>
@@ -364,6 +369,7 @@
     <member refid="_marmot_math_8h_1aa70f058118d023378595a10df1872291" kind="function"><name>semiImplicitEuler</name></member>
     <member refid="_marmot_math_8h_1a50eb2b47c8a8215c8edd2b67a3939183" kind="function"><name>explicitEulerRichardson</name></member>
     <member refid="_marmot_math_8h_1ae0bc2ac83263a20489572132640c80e5" kind="function"><name>explicitEulerRichardsonWithErrorEstimator</name></member>
+    <member refid="_marmot_math_8h_1a89b020f291ced55bba438ae95a980ee5" kind="function"><name>backtrackingLineSearch</name></member>
     <member refid="_marmot_math_8h_1a456780870f78a31af50f759172ce8d2b" kind="function"><name>directionCosines</name></member>
     <member refid="_marmot_math_8h_1a2411fcd98637f5b6ae0cfed2cd3ee71c" kind="function"><name>orthonormalCoordinateSystem</name></member>
     <member refid="_marmot_math_8h_1a963f6ddfedacd4c9afb3a13bcd1e705b" kind="function"><name>orthonormalCoordinateSystem</name></member>
@@ -728,6 +734,7 @@
     <member refid="_marmot_numerical_differentiation_8h_1a8497f279c698725eafa1fca2d5a7bff1" kind="function"><name>centralDifference</name></member>
     <member refid="_marmot_numerical_differentiation_8h_1a61d32ccf76c0c3b9f083b8db6c77b0dc" kind="function"><name>forwardDifference</name></member>
     <member refid="_marmot_numerical_differentiation_8h_1afbf7a18b877ae6105a8fab1043535caa" kind="function"><name>centralDifference</name></member>
+    <member refid="_marmot_numerical_differentiation_8h_1a46545c78890f666af7798167029f251b" kind="function"><name>centralDifference</name></member>
   </compound>
   <compound refid="namespace_marmot_1_1_math_1_1_differentiation_1_1_numerical_1_1_complex" kind="namespace"><name>Marmot::Math::Differentiation::Numerical::Complex</name>
     <member refid="_marmot_numerical_differentiation_8h_1a8fadc3ea40d7fc2d0ac6a8ec34bf13f9" kind="typedef"><name>scalar_to_scalar_function_type</name></member>
@@ -1009,6 +1016,7 @@
     <member refid="_marmot_fastor_tensor_basics_8h_1a6709c40e5cede07ea7447c30db4b675e" kind="typedef"><name>mnBj</name></member>
     <member refid="_marmot_fastor_tensor_basics_8h_1a502de03a1d1e4abf417d4c8405f7fb4b" kind="typedef"><name>mnKL</name></member>
     <member refid="_marmot_fastor_tensor_basics_8h_1a2b818eb5dcef06ea07fc0c1930179ef1" kind="typedef"><name>mnij</name></member>
+    <member refid="_marmot_fastor_tensor_basics_8h_1a5525dff716f0d82377b30b71b9d54246" kind="typedef"><name>mnkl</name></member>
     <member refid="_marmot_fastor_tensor_basics_8h_1ad5d873b16c3e041a98a8d2959610871d" kind="typedef"><name>mnkB</name></member>
     <member refid="_marmot_fastor_tensor_basics_8h_1a2de33d2619e983ad2726bbcbd5267f14" kind="typedef"><name>mnkL</name></member>
     <member refid="_marmot_fastor_tensor_basics_8h_1af46a1cd65f5608ce449aa372178f4bca" kind="typedef"><name>nB</name></member>

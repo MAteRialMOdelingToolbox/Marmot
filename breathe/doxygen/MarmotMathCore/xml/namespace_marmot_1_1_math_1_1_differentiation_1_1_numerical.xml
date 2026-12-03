@@ -215,6 +215,61 @@ It actually approximates the Jacobian matrix by   <formula id="9">\[  J_{ij} \ap
         </inbodydescription>
         <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotNumericalDifferentiation.h" line="95" column="19" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotNumericalDifferentiation.h" declline="95" declcolumn="19"/>
       </memberdef>
+      <memberdef kind="function" id="_marmot_numerical_differentiation_8h_1a46545c78890f666af7798167029f251b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Eigen::MatrixXd</type>
+        <definition>Eigen::MatrixXd Marmot::Math::Differentiation::Numerical::centralDifference</definition>
+        <argsstring>(const vector_to_vector_function_type &amp;F, const Eigen::VectorXd &amp;X, double relativeStep)</argsstring>
+        <name>centralDifference</name>
+        <qualifiedname>Marmot::Math::Differentiation::Numerical::centralDifference</qualifiedname>
+        <param>
+          <type>const vector_to_vector_function_type &amp;</type>
+          <declname>F</declname>
+        </param>
+        <param>
+          <type>const Eigen::VectorXd &amp;</type>
+          <declname>X</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>relativeStep</declname>
+        </param>
+        <briefdescription>
+<para>Approximates the Jacobian matrix of a vector function F at point X using the central difference method with a given relative step. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>F</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vector function for which the Jacobian matrix is to be approximated. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>X</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The point at which the Jacobian matrix is to be approximated. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>relativeStep</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The relative step <formula id="11">$ \delta $</formula>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The approximated Jacobian matrix of F at point X.</para>
+</simplesect>
+As centralDifference( F, X ), with <formula id="12">$ h = \delta \max(1, |X_j|) $</formula>. A step smaller than <formula id="13">$ \sqrt[3]{\epsilon} $</formula> suits a function with a kink close to X, for instance at a yield surface, which the default step would cross. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotNumericalDifferentiation.h" line="108" column="19" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotNumericalDifferentiation.h" declline="108" declcolumn="19"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>

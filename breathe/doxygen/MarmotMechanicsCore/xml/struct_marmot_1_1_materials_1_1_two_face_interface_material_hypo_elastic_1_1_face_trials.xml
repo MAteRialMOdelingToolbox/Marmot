@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trials" kind="struct" language="C++" prot="protected">
+    <compoundname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrials</compoundname>
+    <includes refid="_marmot_two_face_interface_material_hypo_elastic_8h" local="no">MarmotTwoFaceInterfaceMaterialHypoElastic.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trials_1aa037c9c3afe3c1dbb745b25166e216a0" prot="public" static="no" mutable="no">
+        <type><ref refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trial" kindref="compound">FaceTrial</ref></type>
+        <definition>FaceTrial Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrials::plus</definition>
+        <argsstring></argsstring>
+        <name>plus</name>
+        <qualifiedname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrials::plus</qualifiedname>
+        <briefdescription>
+<para>face + </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="261" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="261" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trials_1a35f7c80dd121edd87f23c4ac9f6eeb2e" prot="public" static="no" mutable="no">
+        <type><ref refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trial" kindref="compound">FaceTrial</ref></type>
+        <definition>FaceTrial Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrials::minus</definition>
+        <argsstring></argsstring>
+        <name>minus</name>
+        <qualifiedname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrials::minus</qualifiedname>
+        <briefdescription>
+<para>face - </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="262" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="262" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Trial responses of both faces at one value of z. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrial</label>
+        <link refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trial"/>
+      </node>
+      <node id="1">
+        <label>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrials</label>
+        <link refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trials"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>minus</edgelabel>
+          <edgelabel>plus</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="260" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="260" bodyend="263"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trials_1a35f7c80dd121edd87f23c4ac9f6eeb2e" prot="public" virt="non-virtual"><scope>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrials</scope><name>minus</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trials_1aa037c9c3afe3c1dbb745b25166e216a0" prot="public" virt="non-virtual"><scope>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrials</scope><name>plus</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

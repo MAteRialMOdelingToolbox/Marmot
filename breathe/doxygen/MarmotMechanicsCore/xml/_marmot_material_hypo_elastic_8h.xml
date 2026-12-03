@@ -8,12 +8,14 @@
     <includes local="no">algorithm</includes>
     <includes local="no">cmath</includes>
     <includes local="no">vector</includes>
+    <includedby refid="_marmot_interface_material_helper_functions_8h" local="yes">/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h</includedby>
     <includedby refid="_marmot_interface_material_hypo_elastic_8h" local="yes">/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHypoElastic.h</includedby>
     <includedby refid="_marmot_material_hypo_elastic_a_d_8h" local="yes">/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotMaterialHypoElasticAD.h</includedby>
     <includedby refid="_marmot_material_hypo_elastic_energy_tangents_8h" local="yes">/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotMaterialHypoElasticEnergyTangents.h</includedby>
     <includedby refid="_marmot_material_hypo_elastic_factory_8h" local="yes">/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotMaterialHypoElasticFactory.h</includedby>
     <includedby refid="_marmot_material_point_solver_hypo_elastic_8h" local="yes">/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotMaterialPointSolverHypoElastic.h</includedby>
     <includedby refid="_marmot_testing_8h" local="yes">/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTesting.h</includedby>
+    <includedby refid="_marmot_two_face_interface_material_hypo_elastic_8h" local="yes">/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h</includedby>
     <incdepgraph>
       <node id="1">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotMaterialHypoElastic.h</label>
@@ -51,7 +53,15 @@
       </node>
     </incdepgraph>
     <invincdepgraph>
+      <node id="10">
+        <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotEquilibratedInterfaceMaterialHypoElastic.h</label>
+        <link refid="_marmot_equilibrated_interface_material_hypo_elastic_8h"/>
+      </node>
       <node id="2">
+        <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h</label>
+        <link refid="_marmot_interface_material_helper_functions_8h_source"/>
+      </node>
+      <node id="3">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHypoElastic.h</label>
         <link refid="_marmot_interface_material_hypo_elastic_8h_source"/>
       </node>
@@ -70,28 +80,44 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
       </node>
-      <node id="3">
+      <node id="4">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotMaterialHypoElasticAD.h</label>
         <link refid="_marmot_material_hypo_elastic_a_d_8h_source"/>
       </node>
-      <node id="4">
+      <node id="5">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotMaterialHypoElasticEnergyTangents.h</label>
         <link refid="_marmot_material_hypo_elastic_energy_tangents_8h_source"/>
       </node>
-      <node id="5">
+      <node id="6">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotMaterialHypoElasticFactory.h</label>
         <link refid="_marmot_material_hypo_elastic_factory_8h_source"/>
       </node>
-      <node id="6">
+      <node id="7">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotMaterialPointSolverHypoElastic.h</label>
         <link refid="_marmot_material_point_solver_hypo_elastic_8h_source"/>
-        <childnode refid="7" relation="include">
+        <childnode refid="8" relation="include">
         </childnode>
       </node>
-      <node id="7">
+      <node id="11">
+        <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h</label>
+        <link refid="_marmot_stabilized_pressure_interface_material_hypo_elastic_8h"/>
+      </node>
+      <node id="8">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTesting.h</label>
         <link refid="_marmot_testing_8h"/>
+      </node>
+      <node id="9">
+        <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h</label>
+        <link refid="_marmot_two_face_interface_material_hypo_elastic_8h"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
       </node>
     </invincdepgraph>
     <innerclass refid="class_marmot_1_1_materials_1_1_material_hypo_elastic" prot="public">Marmot::Materials::MaterialHypoElastic</innerclass>

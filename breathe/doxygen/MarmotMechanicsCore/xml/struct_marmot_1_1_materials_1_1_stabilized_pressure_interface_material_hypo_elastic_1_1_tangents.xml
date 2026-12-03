@@ -1,0 +1,165 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</compoundname>
+    <basecompoundref refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_tangents" prot="public" virt="non-virtual">Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::Tangents</basecompoundref>
+    <includes refid="_marmot_stabilized_pressure_interface_material_hypo_elastic_8h" local="no">MarmotStabilizedPressureInterfaceMaterialHypoElastic.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1aef153367b40b386938d36f8d53572a1f" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a61f2ab5df86e179f5f50ef1d4f567450" kindref="member">Tensor3d</ref></type>
+        <definition>Tensor3d Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents::Q_wp</definition>
+        <argsstring></argsstring>
+        <name>Q_wp</name>
+        <qualifiedname>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents::Q_wp</qualifiedname>
+        <briefdescription>
+<para>d(f)/d(p), 3x1 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" line="121" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" bodystart="121" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a1468829fdea37ace6892c8b9c70cb3ea" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a410b0b81580a10afa1c4b88a7e452580" kindref="member">Tensor33d</ref></type>
+        <definition>Tensor33d Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents::Q_App</definition>
+        <argsstring></argsstring>
+        <name>Q_App</name>
+        <qualifiedname>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents::Q_App</qualifiedname>
+        <briefdescription>
+<para>d(S+)/d(p), 9x1 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" line="122" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1adfbfbe77b1316513b28288d0a03d5bc6" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a410b0b81580a10afa1c4b88a7e452580" kindref="member">Tensor33d</ref></type>
+        <definition>Tensor33d Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents::Q_Amp</definition>
+        <argsstring></argsstring>
+        <name>Q_Amp</name>
+        <qualifiedname>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents::Q_Amp</qualifiedname>
+        <briefdescription>
+<para>d(S-)/d(p), 9x1 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" line="123" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" bodystart="123" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a5d9684e1084fa355351787fcb5ed62d4" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a61f2ab5df86e179f5f50ef1d4f567450" kindref="member">Tensor3d</ref></type>
+        <definition>Tensor3d Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents::Q_pw</definition>
+        <argsstring></argsstring>
+        <name>Q_pw</name>
+        <qualifiedname>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents::Q_pw</qualifiedname>
+        <briefdescription>
+<para>d(r_p)/d(w), 1x3 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" line="124" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" bodystart="124" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a73b7c5fe397356b7b1b96454712f59f0" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a410b0b81580a10afa1c4b88a7e452580" kindref="member">Tensor33d</ref></type>
+        <definition>Tensor33d Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents::Q_pAp</definition>
+        <argsstring></argsstring>
+        <name>Q_pAp</name>
+        <qualifiedname>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents::Q_pAp</qualifiedname>
+        <briefdescription>
+<para>d(r_p)/d(A+), 1x9 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" line="125" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" bodystart="125" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a91e4d262caf28535fc7fe9e9a779062f" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a410b0b81580a10afa1c4b88a7e452580" kindref="member">Tensor33d</ref></type>
+        <definition>Tensor33d Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents::Q_pAm</definition>
+        <argsstring></argsstring>
+        <name>Q_pAm</name>
+        <qualifiedname>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents::Q_pAm</qualifiedname>
+        <briefdescription>
+<para>d(r_p)/d(A-), 1x9 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" line="126" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" bodystart="126" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a9feee46ba10e7bfdc134dff744abbed4" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents::Q_pp</definition>
+        <argsstring></argsstring>
+        <name>Q_pp</name>
+        <qualifiedname>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents::Q_pp</qualifiedname>
+        <briefdescription>
+<para>d(r_p)/d(p) = 1 / K </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" line="127" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" bodystart="127" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Tangent after the static condensation of z, over the generalized strain x = (w, A+, A-) and the pressure. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The blocks over x are those of <ref refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_tangents" kindref="compound">TwoFaceInterfaceMaterialHypoElastic::Tangents</ref>, built from  <formula id="56">$P_\mathrm{dev}
+C$</formula>. The blocks of the pressure are purely geometric. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</label>
+        <link refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::Tangents</label>
+        <link refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_tangents"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</label>
+        <link refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::Tangents</label>
+        <link refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_tangents"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" line="120" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" bodystart="120" bodyend="128"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_tangents_1aa27a1f9c67a9b133aa51590c5af14fa0" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</scope><name>Q_AmAm</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_tangents_1a9281fe551137fd4416319f9621e33452" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</scope><name>Q_AmAp</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1adfbfbe77b1316513b28288d0a03d5bc6" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</scope><name>Q_Amp</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_tangents_1acc218f38423d303a8f04238c5c3a4277" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</scope><name>Q_Amw</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_tangents_1ad2491df8d301f7c7dc3c9fd6a24914e1" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</scope><name>Q_ApAm</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_tangents_1a3b2d9c319085fc00b8f3148c7c6c5699" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</scope><name>Q_ApAp</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a1468829fdea37ace6892c8b9c70cb3ea" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</scope><name>Q_App</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_tangents_1a70eec8ff69a25edd061363791b63b97d" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</scope><name>Q_Apw</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a91e4d262caf28535fc7fe9e9a779062f" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</scope><name>Q_pAm</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a73b7c5fe397356b7b1b96454712f59f0" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</scope><name>Q_pAp</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a9feee46ba10e7bfdc134dff744abbed4" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</scope><name>Q_pp</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a5d9684e1084fa355351787fcb5ed62d4" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</scope><name>Q_pw</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_tangents_1a2cf15c4414a5bb1fa8406aa3a109ee19" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</scope><name>Q_wAm</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_tangents_1a43dda570446caafcf96af49d53ce6a7c" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</scope><name>Q_wAp</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1aef153367b40b386938d36f8d53572a1f" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</scope><name>Q_wp</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_tangents_1ad0705e969076d2dd336055cb0e699455" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</scope><name>Q_ww</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

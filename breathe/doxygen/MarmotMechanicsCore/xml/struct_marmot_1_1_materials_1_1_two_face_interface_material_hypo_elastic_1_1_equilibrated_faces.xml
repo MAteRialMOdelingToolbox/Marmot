@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_equilibrated_faces" kind="struct" language="C++" prot="protected">
+    <compoundname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::EquilibratedFaces</compoundname>
+    <includes refid="_marmot_two_face_interface_material_hypo_elastic_8h" local="no">MarmotTwoFaceInterfaceMaterialHypoElastic.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_equilibrated_faces_1a776feacaac7cdf1d11f902c29f56b866" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a61f2ab5df86e179f5f50ef1d4f567450" kindref="member">Tensor3d</ref></type>
+        <definition>Tensor3d Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::EquilibratedFaces::z</definition>
+        <argsstring></argsstring>
+        <name>z</name>
+        <qualifiedname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::EquilibratedFaces::z</qualifiedname>
+        <briefdescription>
+<para>increment of the normal-gradient jump </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="345" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="345" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_equilibrated_faces_1ac7b77016d9a6241b35f80651adddcff1" prot="public" static="no" mutable="no">
+        <type><ref refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trials" kindref="compound">FaceTrials</ref></type>
+        <definition>FaceTrials Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::EquilibratedFaces::faces</definition>
+        <argsstring></argsstring>
+        <name>faces</name>
+        <qualifiedname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::EquilibratedFaces::faces</qualifiedname>
+        <briefdescription>
+<para>trial responses of both faces at z </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="346" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="346" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The increment of the normal-gradient jump found by the local solve, and the trial responses of the faces there. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::EquilibratedFaces</label>
+        <link refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_equilibrated_faces"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>faces</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrial</label>
+        <link refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trial"/>
+      </node>
+      <node id="2">
+        <label>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::FaceTrials</label>
+        <link refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_face_trials"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>minus</edgelabel>
+          <edgelabel>plus</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="344" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="344" bodyend="347"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_equilibrated_faces_1ac7b77016d9a6241b35f80651adddcff1" prot="public" virt="non-virtual"><scope>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::EquilibratedFaces</scope><name>faces</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_equilibrated_faces_1a776feacaac7cdf1d11f902c29f56b866" prot="public" virt="non-virtual"><scope>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::EquilibratedFaces</scope><name>z</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

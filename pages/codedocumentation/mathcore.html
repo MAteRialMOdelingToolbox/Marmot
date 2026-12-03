@@ -216,6 +216,12 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math7Tensors19IsSquareRank2Tensor3dimE"><code class="docutils literal notranslate"><span class="pre">dim</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#_CPPv4I0EN6Marmot4Math16LineSearchResultE"><code class="docutils literal notranslate"><span class="pre">Marmot::Math::LineSearchResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math16LineSearchResult8acceptedE"><code class="docutils literal notranslate"><span class="pre">accepted</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math16LineSearchResult10stepLengthE"><code class="docutils literal notranslate"><span class="pre">stepLength</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math16LineSearchResult10evaluationE"><code class="docutils literal notranslate"><span class="pre">evaluation</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="#_CPPv4N6Marmot4Math24NewtonConvergenceCheckerE"><code class="docutils literal notranslate"><span class="pre">Marmot::Math::NewtonConvergenceChecker</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math24NewtonConvergenceChecker24NewtonConvergenceCheckerERKN5Eigen8VectorXdEiidddd"><code class="docutils literal notranslate"><span class="pre">NewtonConvergenceChecker()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math24NewtonConvergenceChecker12relativeNormERKN5Eigen8VectorXdERKN5Eigen8VectorXdE"><code class="docutils literal notranslate"><span class="pre">relativeNorm()</span></code></a></li>
@@ -405,6 +411,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I_i0DpEN6Marmot4Math17semiImplicitEulerEN5Eigen6MatrixId5ySizeXL1EEEEN5Eigen6MatrixId5ySizeXL1EEEEKd12functionTypeDpRR4Args"><code class="docutils literal notranslate"><span class="pre">semiImplicitEuler()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I00DpEN6Marmot4Math23explicitEulerRichardsonE5yType5yTypeKd12functionTypeDpRR4Args"><code class="docutils literal notranslate"><span class="pre">explicitEulerRichardson()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I_i0DpEN6Marmot4Math41explicitEulerRichardsonWithErrorEstimatorENSt5tupleIN5Eigen6MatrixId5ySizeXL1EEEEdEEN5Eigen6MatrixId5ySizeXL1EEEEKdKd12functionTypeDpRR4Args"><code class="docutils literal notranslate"><span class="pre">explicitEulerRichardsonWithErrorEstimator()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4I00EN6Marmot4Math22backtrackingLineSearchEDaRR16EvaluateFunctionRR12NormFunctionddi"><code class="docutils literal notranslate"><span class="pre">backtrackingLineSearch()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math16directionCosinesERKN6Marmot4Math8Matrix3dE"><code class="docutils literal notranslate"><span class="pre">directionCosines()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math27orthonormalCoordinateSystemERN6Marmot4Math8Vector3dE"><code class="docutils literal notranslate"><span class="pre">orthonormalCoordinateSystem()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math27orthonormalCoordinateSystemERKN6Marmot4Math8Vector3dERKN6Marmot4Math8Vector3dE"><code class="docutils literal notranslate"><span class="pre">orthonormalCoordinateSystem()</span></code></a></li>
@@ -757,6 +764,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math15Differentiation9Numerical17centralDifferenceERK30scalar_to_scalar_function_typeKd"><code class="docutils literal notranslate"><span class="pre">centralDifference()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math15Differentiation9Numerical17forwardDifferenceERK30vector_to_vector_function_typeRKN5Eigen8VectorXdE"><code class="docutils literal notranslate"><span class="pre">forwardDifference()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math15Differentiation9Numerical17centralDifferenceERK30vector_to_vector_function_typeRKN5Eigen8VectorXdE"><code class="docutils literal notranslate"><span class="pre">centralDifference()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math15Differentiation9Numerical17centralDifferenceERK30vector_to_vector_function_typeRKN5Eigen8VectorXdEd"><code class="docutils literal notranslate"><span class="pre">centralDifference()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#_CPPv4N6Marmot4Math15Differentiation9Numerical7ComplexE"><code class="docutils literal notranslate"><span class="pre">Marmot::Math::Differentiation::Numerical::Complex</span></code></a><ul>
@@ -1025,6 +1033,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math7Tensors13FastorIndices4mnBjE"><code class="docutils literal notranslate"><span class="pre">mnBj</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math7Tensors13FastorIndices4mnKLE"><code class="docutils literal notranslate"><span class="pre">mnKL</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math7Tensors13FastorIndices4mnijE"><code class="docutils literal notranslate"><span class="pre">mnij</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math7Tensors13FastorIndices4mnklE"><code class="docutils literal notranslate"><span class="pre">mnkl</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math7Tensors13FastorIndices4mnkBE"><code class="docutils literal notranslate"><span class="pre">mnkB</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math7Tensors13FastorIndices4mnkLE"><code class="docutils literal notranslate"><span class="pre">mnkL</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot4Math7Tensors13FastorIndices2nBE"><code class="docutils literal notranslate"><span class="pre">nB</span></code></a></li>
@@ -3038,6 +3047,40 @@ Used to gate symmetry-exploiting code paths in numerical/automatic differentiati
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot4Math7Tensors19IsSquareRank2Tensor3dimE">
 <span id="_CPPv3N6Marmot4Math7Tensors19IsSquareRank2Tensor3dimE"></span><span id="_CPPv2N6Marmot4Math7Tensors19IsSquareRank2Tensor3dimE"></span><span id="Marmot::Math::Tensors::IsSquareRank2Tensor::dim__s"></span><span class="target" id="struct_marmot_1_1_math_1_1_tensors_1_1_is_square_rank2_tensor_1a27c5a286c2b86dac5b61a272c7c22003"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dim</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N6Marmot4Math7Tensors19IsSquareRank2Tensor3dimE" title="Link to this definition"></a><br /></dt>
 <dd><p>Dimension of the square rank-2 tensor (0 for the general case). </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN6Marmot4Math16LineSearchResultE">
+<span id="_CPPv3I0EN6Marmot4Math16LineSearchResultE"></span><span id="_CPPv2I0EN6Marmot4Math16LineSearchResultE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Evaluation</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="struct_marmot_1_1_math_1_1_line_search_result"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LineSearchResult</span></span></span><a class="headerlink" href="#_CPPv4I0EN6Marmot4Math16LineSearchResultE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;<a class="reference internal" href="#_marmot_math_8h"><span class="std std-ref">MarmotMath.h</span></a>&gt;</em></div>
+<p>Result of backtrackingLineSearch(). </p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Evaluation</strong> – type of the evaluation of a trial step </p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot4Math16LineSearchResult8acceptedE">
+<span id="_CPPv3N6Marmot4Math16LineSearchResult8acceptedE"></span><span id="_CPPv2N6Marmot4Math16LineSearchResult8acceptedE"></span><span id="Marmot::Math::LineSearchResult::accepted__b"></span><span class="target" id="struct_marmot_1_1_math_1_1_line_search_result_1a6c7edc8a613c1d0a25eb034984f88163"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">accepted</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot4Math16LineSearchResult8acceptedE" title="Link to this definition"></a><br /></dt>
+<dd><p>a trial step was accepted </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot4Math16LineSearchResult10stepLengthE">
+<span id="_CPPv3N6Marmot4Math16LineSearchResult10stepLengthE"></span><span id="_CPPv2N6Marmot4Math16LineSearchResult10stepLengthE"></span><span id="Marmot::Math::LineSearchResult::stepLength__double"></span><span class="target" id="struct_marmot_1_1_math_1_1_line_search_result_1af5df43da54772c2241730fc1bb6a879c"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stepLength</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot4Math16LineSearchResult10stepLengthE" title="Link to this definition"></a><br /></dt>
+<dd><p>the accepted step length, 0 if no trial was accepted </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot4Math16LineSearchResult10evaluationE">
+<span id="_CPPv3N6Marmot4Math16LineSearchResult10evaluationE"></span><span id="_CPPv2N6Marmot4Math16LineSearchResult10evaluationE"></span><span id="Marmot::Math::LineSearchResult::evaluation__Evaluation"></span><span class="target" id="struct_marmot_1_1_math_1_1_line_search_result_1a0eaa0a1ecc9c57968bb8b611f6965453"></span><a class="reference internal" href="#_CPPv4I0EN6Marmot4Math16LineSearchResultE" title="Marmot::Math::LineSearchResult::Evaluation"><span class="n"><span class="pre">Evaluation</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">evaluation</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot4Math16LineSearchResult10evaluationE" title="Link to this definition"></a><br /></dt>
+<dd><p>the evaluation of the accepted trial, default constructed if none was accepted </p>
 </dd></dl>
 
 </div>
@@ -5126,6 +5169,33 @@ f(\boldsymbol{y}_n) \Delta t \right) \]</div>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Tuple containing the updated value after time step and the new time step size</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I00EN6Marmot4Math22backtrackingLineSearchEDaRR16EvaluateFunctionRR12NormFunctionddi">
+<span id="_CPPv3I00EN6Marmot4Math22backtrackingLineSearchERR16EvaluateFunctionRR12NormFunctionddi"></span><span id="_CPPv2I00EN6Marmot4Math22backtrackingLineSearchERR16EvaluateFunctionRR12NormFunctionddi"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EvaluateFunction</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">NormFunction</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="_marmot_math_8h_1a89b020f291ced55bba438ae95a980ee5"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">backtrackingLineSearch</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I00EN6Marmot4Math22backtrackingLineSearchEDaRR16EvaluateFunctionRR12NormFunctionddi" title="Marmot::Math::backtrackingLineSearch::EvaluateFunction"><span class="n"><span class="pre">EvaluateFunction</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">evaluate</span></span>, <a class="reference internal" href="#_CPPv4I00EN6Marmot4Math22backtrackingLineSearchEDaRR16EvaluateFunctionRR12NormFunctionddi" title="Marmot::Math::backtrackingLineSearch::NormFunction"><span class="n"><span class="pre">NormFunction</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">norm</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">currentNorm</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">tolerance</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">maxTrials</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I00EN6Marmot4Math22backtrackingLineSearchEDaRR16EvaluateFunctionRR12NormFunctionddi" title="Link to this definition"></a><br /></dt>
+<dd><p>Backtracking line search on the norm of a residual. </p>
+<p>Tries the step lengths <span class="math notranslate nohighlight">\( \alpha = 1, \tfrac{1}{2}, \tfrac{1}{4}, \dots \)</span> and accepts the first trial whose residual norm is at most <code class="docutils literal notranslate"><span class="pre">tolerance</span></code> or smaller than <code class="docutils literal notranslate"><span class="pre">currentNorm</span></code>. A trial whose evaluation fails, signalled by an empty optional, is treated like a trial that does not reduce the norm.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>EvaluateFunction</strong> – callable <code class="docutils literal notranslate"><span class="pre">std::optional&lt;</span> <span class="pre">Evaluation</span> <span class="pre">&gt;(</span> <span class="pre">double</span> <span class="pre">stepLength</span> <span class="pre">)</span></code></p></li>
+<li><p><strong>NormFunction</strong> – callable <code class="docutils literal notranslate"><span class="pre">double(</span> <span class="pre">const</span> <span class="pre">Evaluation&amp;</span> <span class="pre">)</span></code></p></li>
+</ul>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>evaluate</strong> – evaluates the trial at a step length </p></li>
+<li><p><strong>norm</strong> – residual norm of an evaluation </p></li>
+<li><p><strong>currentNorm</strong> – residual norm at the current iterate </p></li>
+<li><p><strong>tolerance</strong> – residual norm that is accepted in any case </p></li>
+<li><p><strong>maxTrials</strong> – maximum number of trials </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>whether a trial was accepted, its step length and its evaluation </p>
 </dd>
 </dl>
 </dd></dl>
@@ -11571,6 +11641,26 @@ It actually approximates the Jacobian matrix by   <div class="math notranslate n
 </dl>
 </dd></dl>
 
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot4Math15Differentiation9Numerical17centralDifferenceERK30vector_to_vector_function_typeRKN5Eigen8VectorXdEd">
+<span id="_CPPv3N6Marmot4Math15Differentiation9Numerical17centralDifferenceERK30vector_to_vector_function_typeRKN5Eigen8VectorXdEd"></span><span id="_CPPv2N6Marmot4Math15Differentiation9Numerical17centralDifferenceERK30vector_to_vector_function_typeRKN5Eigen8VectorXdEd"></span><span id="Marmot::Math::Differentiation::Numerical::centralDifference__vector_to_vector_function_typeCR.Eigen::VectorXdCR.double"></span><span class="target" id="_marmot_numerical_differentiation_8h_1a46545c78890f666af7798167029f251b"></span><a class="reference internal" href="#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">MatrixXd</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">centralDifference</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot4Math15Differentiation9Numerical30vector_to_vector_function_typeE" title="Marmot::Math::Differentiation::Numerical::vector_to_vector_function_type"><span class="n"><span class="pre">vector_to_vector_function_type</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">F</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">VectorXd</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">X</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">relativeStep</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot4Math15Differentiation9Numerical17centralDifferenceERK30vector_to_vector_function_typeRKN5Eigen8VectorXdEd" title="Link to this definition"></a><br /></dt>
+<dd><p>Approximates the Jacobian matrix of a vector function F at point X using the central difference method with a given relative step. </p>
+<p>
+As centralDifference( F, X ), with <span class="math notranslate nohighlight">\( h = \delta \max(1, |X_j|) \)</span>. A step smaller than <span class="math notranslate nohighlight">\( \sqrt[3]{\epsilon} \)</span> suits a function with a kink close to X, for instance at a yield surface, which the default step would cross. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>F</strong> – The vector function for which the Jacobian matrix is to be approximated. </p></li>
+<li><p><strong>X</strong> – The point at which the Jacobian matrix is to be approximated. </p></li>
+<li><p><strong>relativeStep</strong> – The relative step <span class="math notranslate nohighlight">\( \delta \)</span>. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The approximated Jacobian matrix of F at point X.</p>
+</dd>
+</dl>
+</dd></dl>
+
 </div>
 </dd></dl>
 
@@ -13936,6 +14026,11 @@ s_{ij}}{\partial\sigma_{kl}} =
 <dd></dd></dl>
 
 <dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot4Math7Tensors13FastorIndices4mnklE">
+<span id="_CPPv3N6Marmot4Math7Tensors13FastorIndices4mnklE"></span><span id="_CPPv2N6Marmot4Math7Tensors13FastorIndices4mnklE"></span><span class="target" id="_marmot_fastor_tensor_basics_8h_1a5525dff716f0d82377b30b71b9d54246"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mnkl</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">Fastor</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Index</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N6Marmot4Math7Tensors13FastorIndices8IndexTag2m_E" title="Marmot::Math::Tensors::FastorIndices::m_"><span class="n"><span class="pre">m_</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot4Math7Tensors13FastorIndices8IndexTag2n_E" title="Marmot::Math::Tensors::FastorIndices::n_"><span class="n"><span class="pre">n_</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot4Math7Tensors13FastorIndices8IndexTag2k_E" title="Marmot::Math::Tensors::FastorIndices::k_"><span class="n"><span class="pre">k_</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot4Math7Tensors13FastorIndices8IndexTag2l_E" title="Marmot::Math::Tensors::FastorIndices::l_"><span class="n"><span class="pre">l_</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N6Marmot4Math7Tensors13FastorIndices4mnklE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot4Math7Tensors13FastorIndices4mnkBE">
 <span id="_CPPv3N6Marmot4Math7Tensors13FastorIndices4mnkBE"></span><span id="_CPPv2N6Marmot4Math7Tensors13FastorIndices4mnkBE"></span><span class="target" id="_marmot_fastor_tensor_basics_8h_1ad5d873b16c3e041a98a8d2959610871d"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mnkB</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">Fastor</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Index</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N6Marmot4Math7Tensors13FastorIndices8IndexTag2m_E" title="Marmot::Math::Tensors::FastorIndices::m_"><span class="n"><span class="pre">m_</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot4Math7Tensors13FastorIndices8IndexTag2n_E" title="Marmot::Math::Tensors::FastorIndices::n_"><span class="n"><span class="pre">n_</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot4Math7Tensors13FastorIndices8IndexTag2k_E" title="Marmot::Math::Tensors::FastorIndices::k_"><span class="n"><span class="pre">k_</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot4Math7Tensors13FastorIndices8IndexTag2B_E" title="Marmot::Math::Tensors::FastorIndices::B_"><span class="n"><span class="pre">B_</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N6Marmot4Math7Tensors13FastorIndices4mnkBE" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
@@ -15491,7 +15586,7 @@ s_{ij}}{\partial\sigma_{kl}} =
 <em>#include &lt;utility&gt;</em></div>
 <p>Include dependency graph for MarmotEigenSystems.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-cd2b73fb6b466bdde779a0ee6951349fab56bc8b.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-ddbbb48ea5ab22b225f54d5abe54d23ec02e799b.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -15519,6 +15614,7 @@ s_{ij}}{\partial\sigma_{kl}} =
     &quot;17&quot; [label=&quot;cstdint&quot; tooltip=&quot;cstdint&quot;]
     &quot;20&quot; [label=&quot;limits&quot; tooltip=&quot;limits&quot;]
     &quot;10&quot; [label=&quot;numbers&quot; tooltip=&quot;numbers&quot;]
+    &quot;29&quot; [label=&quot;optional&quot; tooltip=&quot;optional&quot;]
     &quot;11&quot; [label=&quot;ostream&quot; tooltip=&quot;ostream&quot;]
     &quot;12&quot; [label=&quot;type_traits&quot; tooltip=&quot;type_traits&quot;]
     &quot;25&quot; [label=&quot;unsupported/Eigen/CXX11/Tensor&quot; tooltip=&quot;unsupported/Eigen/CXX11/Tensor&quot;]
@@ -15585,7 +15681,9 @@ s_{ij}}{\partial\sigma_{kl}} =
     &quot;26&quot; -&gt; &quot;23&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;26&quot; -&gt; &quot;27&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;26&quot; -&gt; &quot;28&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;26&quot; -&gt; &quot;29&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;26&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;26&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;21&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;21&quot; -&gt; &quot;22&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;21&quot; -&gt; &quot;23&quot; [dir=forward tooltip=&quot;include&quot;]
@@ -15735,10 +15833,14 @@ s_{ij}}{\partial\sigma_{kl}} =
 <div class="docutils container">
 <em>#include &lt;complex&gt;</em></div>
 <div class="docutils container">
+<em>#include &lt;optional&gt;</em></div>
+<div class="docutils container">
 <em>#include &lt;type_traits&gt;</em></div>
+<div class="docutils container">
+<em>#include &lt;utility&gt;</em></div>
 <p>Include dependency graph for MarmotMath.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-5cf123ac0b6835ea6b131d5e8534e1bea15b0424.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-b5feddc90e147347680876a58d194fb8c8a45b6d.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -15761,6 +15863,7 @@ s_{ij}}{\partial\sigma_{kl}} =
     &quot;15&quot; [label=&quot;cstdint&quot; tooltip=&quot;cstdint&quot;]
     &quot;18&quot; [label=&quot;limits&quot; tooltip=&quot;limits&quot;]
     &quot;8&quot; [label=&quot;numbers&quot; tooltip=&quot;numbers&quot;]
+    &quot;24&quot; [label=&quot;optional&quot; tooltip=&quot;optional&quot;]
     &quot;9&quot; [label=&quot;ostream&quot; tooltip=&quot;ostream&quot;]
     &quot;10&quot; [label=&quot;type_traits&quot; tooltip=&quot;type_traits&quot;]
     &quot;21&quot; [label=&quot;unsupported/Eigen/CXX11/Tensor&quot; tooltip=&quot;unsupported/Eigen/CXX11/Tensor&quot;]
@@ -15817,7 +15920,9 @@ s_{ij}}{\partial\sigma_{kl}} =
     &quot;1&quot; -&gt; &quot;19&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;22&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;23&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;24&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;19&quot; -&gt; &quot;20&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;19&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;19&quot; -&gt; &quot;21&quot; [dir=forward tooltip=&quot;include&quot;]
@@ -15855,7 +15960,7 @@ s_{ij}}{\partial\sigma_{kl}} =
 <em>#include &lt;functional&gt;</em></div>
 <p>Include dependency graph for MarmotNumericalDifferentiation.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-e50484b2580322e200f9e6e19492118716c1987c.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-2fef422511de99dd38c8d74846fdde70fc528a98.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -15877,9 +15982,10 @@ s_{ij}}{\partial\sigma_{kl}} =
     &quot;24&quot; [label=&quot;complex&quot; tooltip=&quot;complex&quot;]
     &quot;8&quot; [label=&quot;cstddef&quot; tooltip=&quot;cstddef&quot;]
     &quot;16&quot; [label=&quot;cstdint&quot; tooltip=&quot;cstdint&quot;]
-    &quot;25&quot; [label=&quot;functional&quot; tooltip=&quot;functional&quot;]
+    &quot;26&quot; [label=&quot;functional&quot; tooltip=&quot;functional&quot;]
     &quot;19&quot; [label=&quot;limits&quot; tooltip=&quot;limits&quot;]
     &quot;9&quot; [label=&quot;numbers&quot; tooltip=&quot;numbers&quot;]
+    &quot;25&quot; [label=&quot;optional&quot; tooltip=&quot;optional&quot;]
     &quot;10&quot; [label=&quot;ostream&quot; tooltip=&quot;ostream&quot;]
     &quot;11&quot; [label=&quot;type_traits&quot; tooltip=&quot;type_traits&quot;]
     &quot;22&quot; [label=&quot;unsupported/Eigen/CXX11/Tensor&quot; tooltip=&quot;unsupported/Eigen/CXX11/Tensor&quot;]
@@ -15936,10 +16042,12 @@ s_{ij}}{\partial\sigma_{kl}} =
     &quot;2&quot; -&gt; &quot;20&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;23&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;24&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;2&quot; -&gt; &quot;25&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;2&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;20&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;25&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;26&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;20&quot; -&gt; &quot;21&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;20&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;20&quot; -&gt; &quot;22&quot; [dir=forward tooltip=&quot;include&quot;]
@@ -15977,7 +16085,7 @@ s_{ij}}{\partial\sigma_{kl}} =
 <em>#include &lt;functional&gt;</em></div>
 <p>Include dependency graph for MarmotNumericalDifferentiationForFastor.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-3726b2871198aa36433ec4a2721cfe0b8830e96c.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-2b2f5939fb7b8e8e56ddb2715836772381c95c64.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -15996,8 +16104,8 @@ s_{ij}}{\partial\sigma_{kl}} =
     &quot;6&quot; [label=&quot;Eigen/Core&quot; tooltip=&quot;Eigen/Core&quot;]
     &quot;24&quot; [label=&quot;Eigen/Dense&quot; tooltip=&quot;Eigen/Dense&quot;]
     &quot;7&quot; [label=&quot;Fastor/Fastor.h&quot; tooltip=&quot;Fastor/Fastor.h&quot;]
-    &quot;31&quot; [label=&quot;Fastor/config/macros.h&quot; tooltip=&quot;Fastor/config/macros.h&quot;]
-    &quot;32&quot; [label=&quot;Fastor/tensor/Tensor.h&quot; tooltip=&quot;Fastor/tensor/Tensor.h&quot;]
+    &quot;32&quot; [label=&quot;Fastor/config/macros.h&quot; tooltip=&quot;Fastor/config/macros.h&quot;]
+    &quot;33&quot; [label=&quot;Fastor/tensor/Tensor.h&quot; tooltip=&quot;Fastor/tensor/Tensor.h&quot;]
     &quot;22&quot; [label=&quot;Marmot/MarmotJournal.h&quot; tooltip=&quot;Marmot/MarmotJournal.h&quot;]
     &quot;28&quot; [label=&quot;algorithm&quot; tooltip=&quot;algorithm&quot;]
     &quot;10&quot; [label=&quot;array&quot; tooltip=&quot;array&quot;]
@@ -16006,9 +16114,10 @@ s_{ij}}{\partial\sigma_{kl}} =
     &quot;29&quot; [label=&quot;complex&quot; tooltip=&quot;complex&quot;]
     &quot;11&quot; [label=&quot;cstddef&quot; tooltip=&quot;cstddef&quot;]
     &quot;19&quot; [label=&quot;cstdint&quot; tooltip=&quot;cstdint&quot;]
-    &quot;30&quot; [label=&quot;functional&quot; tooltip=&quot;functional&quot;]
+    &quot;31&quot; [label=&quot;functional&quot; tooltip=&quot;functional&quot;]
     &quot;4&quot; [label=&quot;limits&quot; tooltip=&quot;limits&quot;]
     &quot;12&quot; [label=&quot;numbers&quot; tooltip=&quot;numbers&quot;]
+    &quot;30&quot; [label=&quot;optional&quot; tooltip=&quot;optional&quot;]
     &quot;13&quot; [label=&quot;ostream&quot; tooltip=&quot;ostream&quot;]
     &quot;14&quot; [label=&quot;type_traits&quot; tooltip=&quot;type_traits&quot;]
     &quot;25&quot; [label=&quot;unsupported/Eigen/CXX11/Tensor&quot; tooltip=&quot;unsupported/Eigen/CXX11/Tensor&quot;]
@@ -16070,16 +16179,18 @@ s_{ij}}{\partial\sigma_{kl}} =
     &quot;27&quot; -&gt; &quot;23&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;27&quot; -&gt; &quot;28&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;27&quot; -&gt; &quot;29&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;27&quot; -&gt; &quot;30&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;27&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;27&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;26&quot; -&gt; &quot;27&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;26&quot; -&gt; &quot;23&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;26&quot; -&gt; &quot;30&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;26&quot; -&gt; &quot;31&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;26&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;31&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;32&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;30&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;33&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;31&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;21&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;21&quot; -&gt; &quot;22&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;21&quot; -&gt; &quot;23&quot; [dir=forward tooltip=&quot;include&quot;]
@@ -16235,7 +16346,7 @@ s_{ij}}{\partial\sigma_{kl}} =
 <em>#include &lt;iostream&gt;</em></div>
 <p>Include dependency graph for MarmotTensorExponential.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-672186a9990b03ab6da8c080cfef631f2adb8020.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-f24bd20919ecc7fcd641163417436fd23f2563d2.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -16258,9 +16369,10 @@ s_{ij}}{\partial\sigma_{kl}} =
     &quot;25&quot; [label=&quot;complex&quot; tooltip=&quot;complex&quot;]
     &quot;9&quot; [label=&quot;cstddef&quot; tooltip=&quot;cstddef&quot;]
     &quot;17&quot; [label=&quot;cstdint&quot; tooltip=&quot;cstdint&quot;]
-    &quot;26&quot; [label=&quot;iostream&quot; tooltip=&quot;iostream&quot;]
+    &quot;27&quot; [label=&quot;iostream&quot; tooltip=&quot;iostream&quot;]
     &quot;20&quot; [label=&quot;limits&quot; tooltip=&quot;limits&quot;]
     &quot;10&quot; [label=&quot;numbers&quot; tooltip=&quot;numbers&quot;]
+    &quot;26&quot; [label=&quot;optional&quot; tooltip=&quot;optional&quot;]
     &quot;11&quot; [label=&quot;ostream&quot; tooltip=&quot;ostream&quot;]
     &quot;12&quot; [label=&quot;type_traits&quot; tooltip=&quot;type_traits&quot;]
     &quot;23&quot; [label=&quot;unsupported/Eigen/CXX11/Tensor&quot; tooltip=&quot;unsupported/Eigen/CXX11/Tensor&quot;]
@@ -16317,10 +16429,12 @@ s_{ij}}{\partial\sigma_{kl}} =
     &quot;3&quot; -&gt; &quot;21&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;24&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;25&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;3&quot; -&gt; &quot;26&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;3&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;26&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;27&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;21&quot; -&gt; &quot;22&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;21&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;21&quot; -&gt; &quot;23&quot; [dir=forward tooltip=&quot;include&quot;]

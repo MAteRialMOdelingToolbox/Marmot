@@ -10,7 +10,9 @@
     <innerfile refid="_marmot_bond_slip_law_8h">MarmotBondSlipLaw.h</innerfile>
     <innerfile refid="_marmot_bond_slip_law_factory_8h">MarmotBondSlipLawFactory.h</innerfile>
     <innerfile refid="_marmot_elasticity_8h">MarmotElasticity.h</innerfile>
+    <innerfile refid="_marmot_equilibrated_interface_material_hypo_elastic_8h">MarmotEquilibratedInterfaceMaterialHypoElastic.h</innerfile>
     <innerfile refid="_marmot_geostatic_stress_8h">MarmotGeostaticStress.h</innerfile>
+    <innerfile refid="_marmot_interface_layer_material_hypo_elastic_8h">MarmotInterfaceLayerMaterialHypoElastic.h</innerfile>
     <innerfile refid="_marmot_interface_material_helper_functions_8h">MarmotInterfaceMaterialHelperFunctions.h</innerfile>
     <innerfile refid="_marmot_interface_material_hypo_elastic_8h">MarmotInterfaceMaterialHypoElastic.h</innerfile>
     <innerfile refid="_marmot_kelvin_chain_8h">MarmotKelvinChain.h</innerfile>
@@ -24,8 +26,10 @@
     <innerfile refid="_marmot_material_point_solver_hypo_elastic_8h">MarmotMaterialPointSolverHypoElastic.h</innerfile>
     <innerfile refid="_marmot_microplane_8h">MarmotMicroplane.h</innerfile>
     <innerfile refid="_marmot_prony_series_8h">MarmotPronySeries.h</innerfile>
+    <innerfile refid="_marmot_stabilized_pressure_interface_material_hypo_elastic_8h">MarmotStabilizedPressureInterfaceMaterialHypoElastic.h</innerfile>
     <innerfile refid="_marmot_state_var_vector_manager_8h">MarmotStateVarVectorManager.h</innerfile>
     <innerfile refid="_marmot_testing_8h">MarmotTesting.h</innerfile>
+    <innerfile refid="_marmot_two_face_interface_material_hypo_elastic_8h">MarmotTwoFaceInterfaceMaterialHypoElastic.h</innerfile>
     <innerfile refid="_marmot_viscoelasticity_8h">MarmotViscoelasticity.h</innerfile>
     <innerfile refid="_marmot_voigt_8h">MarmotVoigt.h</innerfile>
     <innerfile refid="_marmot_wiechert_8h">MarmotWiechert.h</innerfile>

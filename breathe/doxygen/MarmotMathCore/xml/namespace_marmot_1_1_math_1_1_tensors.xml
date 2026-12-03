@@ -35,7 +35,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="513" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="513" bodyend="516"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="514" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="514" bodyend="517"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="typedef">
@@ -199,7 +199,7 @@
         <qualifiedname>Marmot::Math::Tensors::I2xI2</qualifiedname>
         <initializer>= Initialize_I2xI2()</initializer>
         <briefdescription>
-<para>Fourth-order tensor <formula id="45">$I_{ijkl} = \delta_{ij}\delta_{kl}$</formula>. </para>
+<para>Fourth-order tensor <formula id="49">$I_{ijkl} = \delta_{ij}\delta_{kl}$</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -215,7 +215,7 @@
         <qualifiedname>Marmot::Math::Tensors::Isym</qualifiedname>
         <initializer>= Initialize_Isym()</initializer>
         <briefdescription>
-<para>Symmetric fourth-order identity tensor <formula id="47">$ I_{ijkl}^{sym}=\frac{1}{2}(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}) $</formula>. </para>
+<para>Symmetric fourth-order identity tensor <formula id="51">$ I_{ijkl}^{sym}=\frac{1}{2}(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}) $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -231,7 +231,7 @@
         <qualifiedname>Marmot::Math::Tensors::Iskew</qualifiedname>
         <initializer>= Initialize_Iskew()</initializer>
         <briefdescription>
-<para>Skew-symmetric part of the fourth-order identity tensor  <formula id="49">$I_{ijkl}^{skew}=\frac{1}{2}(\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk}) $</formula>. </para>
+<para>Skew-symmetric part of the fourth-order identity tensor  <formula id="53">$I_{ijkl}^{skew}=\frac{1}{2}(\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk}) $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -247,7 +247,7 @@
         <qualifiedname>Marmot::Math::Tensors::IFourthOrder</qualifiedname>
         <initializer>= Initialize_IFourthOrder()</initializer>
         <briefdescription>
-<para>Fourth-order identity tensor <formula id="50">$ I_{ijkl} = \delta_{ik}\delta_{jl} $</formula>. </para>
+<para>Fourth-order identity tensor <formula id="54">$ I_{ijkl} = \delta_{ik}\delta_{jl} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -263,7 +263,7 @@
         <qualifiedname>Marmot::Math::Tensors::IFourthOrderTranspose</qualifiedname>
         <initializer>= Initialize_IFourthOrderTranspose()</initializer>
         <briefdescription>
-<para>Transposed fourth-order identity tensor <formula id="51">$ I_{ijkl}^{T} = \delta_{il}\delta_{jk} $</formula>. </para>
+<para>Transposed fourth-order identity tensor <formula id="55">$ I_{ijkl}^{T} = \delta_{il}\delta_{jk} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -279,7 +279,7 @@
         <qualifiedname>Marmot::Math::Tensors::dDeviatoricStress_dStress</qualifiedname>
         <initializer>= Initialize_dDeviatoricStress_dStress()</initializer>
         <briefdescription>
-<para>Derivative of the deviatoric stress with respect to stress   <formula id="53">$ \frac{\partial
+<para>Derivative of the deviatoric stress with respect to stress   <formula id="57">$ \frac{\partial
 s_{ij}}{\partial\sigma_{kl}} =
 \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\delta_{kl} $</formula>. </para>
         </briefdescription>
@@ -297,10 +297,10 @@ s_{ij}}{\partial\sigma_{kl}} =
         <qualifiedname>Marmot::Math::Tensors::LeviCivita3D</qualifiedname>
         <initializer>= Initialize_LeviCivita3D()</initializer>
         <briefdescription>
-<para>3D Levi-Civita permutation tensor <formula id="54">$E_{ijk}$</formula>. </para>
+<para>3D Levi-Civita permutation tensor <formula id="58">$E_{ijk}$</formula>. </para>
         </briefdescription>
         <detaileddescription>
-<para>A fully antisymmetric third-order tensor defined as        <formula id="55">\[  E_{ijk} =
+<para>A fully antisymmetric third-order tensor defined as        <formula id="59">\[  E_{ijk} =
   \begin{cases}
     +1 &amp; \text{if } (i,j,k) \text{ is an even permutation of } (1,2,3), \\
     -1 &amp; \text{if } (i,j,k) \text{ is an odd permutation of } (1,2,3), \\
@@ -320,10 +320,10 @@ s_{ij}}{\partial\sigma_{kl}} =
         <qualifiedname>Marmot::Math::Tensors::LeviCivita2D</qualifiedname>
         <initializer>= Initialize_LeviCivita2D()</initializer>
         <briefdescription>
-<para>2D Levi-Civita permutation tensor <formula id="58">$\varepsilon_{ij}$</formula>. </para>
+<para>2D Levi-Civita permutation tensor <formula id="62">$\varepsilon_{ij}$</formula>. </para>
         </briefdescription>
         <detaileddescription>
-<para>A fully antisymmetric second-order tensor defined as        <formula id="57">\[  E_{ij} =
+<para>A fully antisymmetric second-order tensor defined as        <formula id="61">\[  E_{ij} =
   \begin{cases}
     +1 &amp; \text{if } (i,j) = (1,2), \\
     -1 &amp; \text{if } (i,j) = (2,1), \\
@@ -346,7 +346,7 @@ s_{ij}}{\partial\sigma_{kl}} =
 <para>Second-order identity tensor. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="59">$ I_{ij} = \delta_{ij} $</formula>.    </para>
+<para><formula id="63">$ I_{ij} = \delta_{ij} $</formula>.    </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -391,7 +391,7 @@ This function converts input values of different numeric types, including:<itemi
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="199" column="12" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="199" declcolumn="12"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="201" column="12" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="201" declcolumn="12"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1aef1b47c7411971ea7c0fa7c6cfbd47d8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -409,7 +409,7 @@ This function converts input values of different numeric types, including:<itemi
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="200" column="12" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="200" declcolumn="12"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="202" column="12" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="202" declcolumn="12"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1abdce1c5528229e7f274d105f11a404ca" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -427,7 +427,7 @@ This function converts input values of different numeric types, including:<itemi
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="201" column="12" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="201" declcolumn="12"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="203" column="12" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="203" declcolumn="12"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1aa984c158b8e9e6bafa313e5444f170ac" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -476,7 +476,7 @@ This function converts input values of different numeric types, including:<itemi
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="215" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="215" bodyend="218"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="217" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="217" bodyend="220"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1a60ba0283b78d3cbfc4cdedb97e5bcf97" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -534,7 +534,7 @@ This function converts input values of different numeric types, including:<itemi
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="227" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="227" bodyend="239"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="229" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="229" bodyend="241"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1a3242077a65351ba12d46a33e30a44147" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -579,7 +579,7 @@ This function converts input values of different numeric types, including:<itemi
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="247" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="247" bodyend="256"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="249" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="249" bodyend="258"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_tensor_8h_1ac02a8d7d36016510aa285200b45377e2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="_marmot_typedefs_8h_1a9b15d9009f033e1b1093c4470e08b16c" kindref="member">Tensor3333d</ref></type>
@@ -588,7 +588,7 @@ This function converts input values of different numeric types, including:<itemi
         <name>Initialize_I2xI2</name>
         <qualifiedname>Marmot::Math::Tensors::Initialize_I2xI2</qualifiedname>
         <briefdescription>
-<para>Initializes the fourth-order tensor <formula id="45">$I_{ijkl} = \delta_{ij}\delta_{kl}$</formula>. </para>
+<para>Initializes the fourth-order tensor <formula id="49">$I_{ijkl} = \delta_{ij}\delta_{kl}$</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -603,7 +603,7 @@ This function converts input values of different numeric types, including:<itemi
         <name>Initialize_Isym</name>
         <qualifiedname>Marmot::Math::Tensors::Initialize_Isym</qualifiedname>
         <briefdescription>
-<para>Initializes the symmetric fourth-order identity tensor  <formula id="46">$I_{ijkl}^{sym}=\frac{1}{2}(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}) $</formula>. </para>
+<para>Initializes the symmetric fourth-order identity tensor  <formula id="50">$I_{ijkl}^{sym}=\frac{1}{2}(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}) $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -618,7 +618,7 @@ This function converts input values of different numeric types, including:<itemi
         <name>Initialize_Iskew</name>
         <qualifiedname>Marmot::Math::Tensors::Initialize_Iskew</qualifiedname>
         <briefdescription>
-<para>Initializes the skew-symmetric fourth-order identity tensor <formula id="48">$ I_{ijkl}^{skew}=\frac{1}{2}(\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk}) $</formula>. </para>
+<para>Initializes the skew-symmetric fourth-order identity tensor <formula id="52">$ I_{ijkl}^{skew}=\frac{1}{2}(\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk}) $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -633,7 +633,7 @@ This function converts input values of different numeric types, including:<itemi
         <name>Initialize_IFourthOrder</name>
         <qualifiedname>Marmot::Math::Tensors::Initialize_IFourthOrder</qualifiedname>
         <briefdescription>
-<para>Initializes the fourth-order identity tensor <formula id="50">$ I_{ijkl} = \delta_{ik}\delta_{jl} $</formula>. </para>
+<para>Initializes the fourth-order identity tensor <formula id="54">$ I_{ijkl} = \delta_{ik}\delta_{jl} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -648,7 +648,7 @@ This function converts input values of different numeric types, including:<itemi
         <name>Initialize_IFourthOrderTranspose</name>
         <qualifiedname>Marmot::Math::Tensors::Initialize_IFourthOrderTranspose</qualifiedname>
         <briefdescription>
-<para>Initializes the transposed fourth-order identity tensor <formula id="51">$ I_{ijkl}^{T} = \delta_{il}\delta_{jk} $</formula>. </para>
+<para>Initializes the transposed fourth-order identity tensor <formula id="55">$ I_{ijkl}^{T} = \delta_{il}\delta_{jk} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -663,7 +663,7 @@ This function converts input values of different numeric types, including:<itemi
         <name>Initialize_dDeviatoricStress_dStress</name>
         <qualifiedname>Marmot::Math::Tensors::Initialize_dDeviatoricStress_dStress</qualifiedname>
         <briefdescription>
-<para>Initializes the derivative tensor of deviatoric stress w.r.t. stress  <formula id="52">$ \frac{\partial
+<para>Initializes the derivative tensor of deviatoric stress w.r.t. stress  <formula id="56">$ \frac{\partial
 s_{ij}}{\partial\sigma_{kl}} = \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\delta_{kl} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
@@ -679,10 +679,10 @@ s_{ij}}{\partial\sigma_{kl}} = \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\
         <name>Initialize_LeviCivita3D</name>
         <qualifiedname>Marmot::Math::Tensors::Initialize_LeviCivita3D</qualifiedname>
         <briefdescription>
-<para>Initializes the 3D Levi-Civita permutation tensor <formula id="54">$E_{ijk}$</formula>. </para>
+<para>Initializes the 3D Levi-Civita permutation tensor <formula id="58">$E_{ijk}$</formula>. </para>
         </briefdescription>
         <detaileddescription>
-<para>A fully antisymmetric third-order tensor defined as        <formula id="55">\[  E_{ijk} =
+<para>A fully antisymmetric third-order tensor defined as        <formula id="59">\[  E_{ijk} =
   \begin{cases}
     +1 &amp; \text{if } (i,j,k) \text{ is an even permutation of } (1,2,3), \\
     -1 &amp; \text{if } (i,j,k) \text{ is an odd permutation of } (1,2,3), \\
@@ -701,10 +701,10 @@ s_{ij}}{\partial\sigma_{kl}} = \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\
         <name>Initialize_LeviCivita2D</name>
         <qualifiedname>Marmot::Math::Tensors::Initialize_LeviCivita2D</qualifiedname>
         <briefdescription>
-<para>2D Levi-Civita permutation tensor <formula id="56">$E_{ij}$</formula>. </para>
+<para>2D Levi-Civita permutation tensor <formula id="60">$E_{ij}$</formula>. </para>
         </briefdescription>
         <detaileddescription>
-<para>A fully antisymmetric second-order tensor defined as        <formula id="57">\[  E_{ij} =
+<para>A fully antisymmetric second-order tensor defined as        <formula id="61">\[  E_{ij} =
   \begin{cases}
     +1 &amp; \text{if } (i,j) = (1,2), \\
     -1 &amp; \text{if } (i,j) = (2,1), \\
@@ -726,7 +726,7 @@ s_{ij}}{\partial\sigma_{kl}} = \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\
 <para>Initializes the second-order identity tensor. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="59">$ I_{ij} = \delta_{ij} $</formula>. </para>
+<para><formula id="63">$ I_{ij} = \delta_{ij} $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -785,7 +785,7 @@ s_{ij}}{\partial\sigma_{kl}} = \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\
 <para>Constructs an aux. matrix, which helps to swap indices in Eigen::Matrices abused as higher order Tensors by multiplication. </para>
         </briefdescription>
         <detaileddescription>
-<para>The transformation is defined as:   <formula id="60">\[  T_{(ij)(kl)} \cdot P_{(kl)(lk)} = T_{(ij)(lk)}
+<para>The transformation is defined as:   <formula id="64">\[  T_{(ij)(kl)} \cdot P_{(kl)(lk)} = T_{(ij)(lk)}
 \]</formula></para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
@@ -850,14 +850,14 @@ s_{ij}}{\partial\sigma_{kl}} = \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\
 </parameteritem>
 </parameterlist>
 <simplesect kind="return"><para>The Levi-Civita tensor:<itemizedlist>
-<listitem><para>In 2D: <formula id="56">$E_{ij}$</formula>, a second-order antisymmetric tensor with components   A fully antisymmetric second-order tensor defined as        <formula id="57">\[  E_{ij} =
+<listitem><para>In 2D: <formula id="60">$E_{ij}$</formula>, a second-order antisymmetric tensor with components   A fully antisymmetric second-order tensor defined as        <formula id="61">\[  E_{ij} =
   \begin{cases}
     +1 &amp; \text{if } (i,j) = (1,2), \\
     -1 &amp; \text{if } (i,j) = (2,1), \\
      0 &amp; \text{if } i=j.
   \end{cases}
 \]</formula> Commonly used to represent 2D cross products and rotations in tensor notation.   </para>
-</listitem><listitem><para>In 3D: <formula id="54">$E_{ijk}$</formula>, a third-order antisymmetric tensor with components   A fully antisymmetric third-order tensor defined as        <formula id="55">\[  E_{ijk} =
+</listitem><listitem><para>In 3D: <formula id="58">$E_{ijk}$</formula>, a third-order antisymmetric tensor with components   A fully antisymmetric third-order tensor defined as        <formula id="59">\[  E_{ijk} =
   \begin{cases}
     +1 &amp; \text{if } (i,j,k) \text{ is an even permutation of } (1,2,3), \\
     -1 &amp; \text{if } (i,j,k) \text{ is an odd permutation of } (1,2,3), \\
@@ -888,7 +888,7 @@ s_{ij}}{\partial\sigma_{kl}} = \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\
           <declname>b</declname>
         </param>
         <briefdescription>
-<para>Kronecker delta function <formula id="61">$ \delta_{ab} $</formula>. </para>
+<para>Kronecker delta function <formula id="65">$ \delta_{ab} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><simplesect kind="return"><para>1 if a == b, otherwise 0. </para>
@@ -1184,7 +1184,7 @@ s_{ij}}{\partial\sigma_{kl}} = \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\
 <para>Compute the dyadic (outer) product of two 3D vectors. </para>
         </briefdescription>
         <detaileddescription>
-<para>Forms a 3x3 matrix where each entry is given by <formula id="62">$ a_{ij} = b_i c_j $</formula>.</para>
+<para>Forms a 3x3 matrix where each entry is given by <formula id="66">$ a_{ij} = b_i c_j $</formula>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>vector1</parametername>
@@ -1285,7 +1285,7 @@ s_{ij}}{\partial\sigma_{kl}} = \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="361" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="361" bodyend="364"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="362" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="362" bodyend="365"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1acd430f186d90c7a20afd6f81c6b6884f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1362,7 +1362,7 @@ s_{ij}}{\partial\sigma_{kl}} = \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="376" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="376" bodyend="379"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="377" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="377" bodyend="380"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1a036f7c4a03ff896c1e64ed93be0bc943" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1426,7 +1426,7 @@ s_{ij}}{\partial\sigma_{kl}} = \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="390" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="390" bodyend="393"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="391" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="391" bodyend="394"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1a5a0efd7a5134ac9f7276706dd0729abc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1490,7 +1490,7 @@ s_{ij}}{\partial\sigma_{kl}} = \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="404" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="404" bodyend="407"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="405" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="405" bodyend="408"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1a847e2adadc826212d58d730275452fe4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1567,7 +1567,7 @@ s_{ij}}{\partial\sigma_{kl}} = \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="421" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="421" bodyend="424"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="422" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="422" bodyend="425"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1a02f48fb4eb89b3b0b36ed9a7403757e9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1653,7 +1653,7 @@ s_{ij}}{\partial\sigma_{kl}} = \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="438" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="438" bodyend="441"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="439" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="439" bodyend="442"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1ad87a631c6f82111db26c57f7f56ee2ca" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1739,7 +1739,7 @@ s_{ij}}{\partial\sigma_{kl}} = \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="455" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="455" bodyend="458"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="456" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="456" bodyend="459"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1ab6e60a747a084136ed42bea26d9a9211" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1838,7 +1838,7 @@ s_{ij}}{\partial\sigma_{kl}} = \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="473" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="473" bodyend="476"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="474" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="474" bodyend="477"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1a6a305c4d10ec1b6c6aa11244a2f809b5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1937,7 +1937,7 @@ s_{ij}}{\partial\sigma_{kl}} = \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="491" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="491" bodyend="494"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="492" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="492" bodyend="495"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1a914a49f213be85f3c60f5ec1f7390f46" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -2018,7 +2018,7 @@ s_{ij}}{\partial\sigma_{kl}} = \delta_{ik}\delta_{jl} - \frac{1}{3} \delta_{ij}\
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="505" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="505" bodyend="508"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="506" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="506" bodyend="509"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1acb5e2f167e09f8a32b0f5a70c2e183ed" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -2089,7 +2089,7 @@ This function is used to reduce a displacement and/or rotation tensor in 3D to a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="532" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="532" bodyend="539"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="533" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="533" bodyend="540"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1a47639f58b1857e11b6c6795e3825a0d8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -2147,7 +2147,7 @@ This function is used to reduce a displacement and/or rotation tensor in 3D to a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="549" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="549" bodyend="553"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="550" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="550" bodyend="554"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1a9e525daf78cc59a9641c92c42d1f4522" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -2178,7 +2178,7 @@ This function is used to reduce a displacement and/or rotation tensor in 3D to a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="560" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="560" bodyend="563"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="561" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="561" bodyend="564"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1ac03f7135fc38f149e3210e1e21cadf29" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -2244,7 +2244,7 @@ This function is used to expand a displacement and/or rotation tensor in 2D to a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="579" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="579" bodyend="589"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="580" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="580" bodyend="590"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1aefd997e2eedb9ef0c2f16cc91fa81198" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -2302,7 +2302,7 @@ This function is used to expand a displacement and/or rotation tensor in 2D to a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="599" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="599" bodyend="603"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="600" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="600" bodyend="604"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1a968f464c4a38339255c7cd1b87a6fd98" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -2374,7 +2374,7 @@ This function is used to expand a displacement and/or rotation tensor in 2D to a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="616" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="616" bodyend="627"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="617" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="617" bodyend="628"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1ac1eefd1b2b6cbb5f0406b20f8e40fe84" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -2427,14 +2427,14 @@ This function is used to expand a displacement and/or rotation tensor in 2D to a
 </parameterlist>
 <simplesect kind="return"><para>the resulting scalar</para>
 </simplesect>
-This function computes the Einstein summation for two second order tensors A and B: <formula id="63">$ C = A_{ij} B_{ij} $</formula></para>
+This function computes the Einstein summation for two second order tensors A and B: <formula id="67">$ C = A_{ij} B_{ij} $</formula></para>
 <para><simplesect kind="note"><para>This function is a workaround for cases in which Fastor::to_scalar does not work. This is the case for example when T is <ref refid="_marmot_automatic_differentiation_types_8h_1a37ea4e88d613408c6747a75c74ac2a87" kindref="member">Marmot::Math::Differentiation::Automatic::dual</ref>. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="642" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="642" bodyend="653"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="643" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="643" bodyend="654"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1aeb74b3a80ccf94aa06016178a0a97bdf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -2492,7 +2492,7 @@ This function computes the Einstein summation for two second order tensors A and
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="663" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="663" bodyend="666"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="664" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="664" bodyend="667"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1a3b61516fecf79c3871cac43aaa6e31ef" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -2552,7 +2552,7 @@ This function computes the Einstein summation for two second order tensors A and
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="678" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="678" bodyend="686"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="679" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="679" bodyend="687"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1a8e926f1ee161c26d1a0ea4bd5faa69ac" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -2610,7 +2610,7 @@ This function computes the Einstein summation for two second order tensors A and
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="697" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="697" bodyend="700"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="698" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="698" bodyend="701"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1a4f68f70e7bc15b6cc898b2974d52ba3a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -2668,7 +2668,7 @@ This function computes the Einstein summation for two second order tensors A and
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="712" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="712" bodyend="716"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="713" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="713" bodyend="717"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1a148f08b053b9bf6425d13537fb9be9d0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -2728,7 +2728,7 @@ This function computes the Einstein summation for two second order tensors A and
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="727" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="727" bodyend="731"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="728" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="728" bodyend="732"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1a336021d42a2218433f4c54eb7784273b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -2786,7 +2786,7 @@ This function computes the Einstein summation for two second order tensors A and
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="741" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="741" bodyend="744"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="742" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="742" bodyend="745"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1ad481a326ac492a4923c090a871580cff" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -2827,11 +2827,11 @@ This function computes the Einstein summation for two second order tensors A and
 </parameterlist>
 <simplesect kind="return"><para>the symmetric part of the tensor</para>
 </simplesect>
-It actually computes <formula id="64">$ \text{sym}\, t_ij = 0.5 ( t_{ij} + t_{ji} ) $</formula> </para>
+It actually computes <formula id="68">$ \text{sym}\, t_ij = 0.5 ( t_{ij} + t_{ji} ) $</formula> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="755" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="755" bodyend="759"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="756" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="756" bodyend="760"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1a0b055002ee2240568230db2522117125" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -2872,11 +2872,11 @@ It actually computes <formula id="64">$ \text{sym}\, t_ij = 0.5 ( t_{ij} + t_{ji
 </parameterlist>
 <simplesect kind="return"><para>the deviatoric part of the tensor</para>
 </simplesect>
-It actually computes <formula id="65">$ \text{dev} \, t_{ij} = t_{ij} - \frac{1}{3}t_{kk}\delta_{ij}$</formula> </para>
+It actually computes <formula id="69">$ \text{dev} \, t_{ij} = t_{ij} - \frac{1}{3}t_{kk}\delta_{ij}$</formula> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="770" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="770" bodyend="776"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="771" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" bodystart="771" bodyend="777"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_fastor_tensor_basics_8h_1aa48706fff547530cdd813bf00af43821" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>FastorTensors::Tensor3333d</type>
@@ -2912,13 +2912,13 @@ It actually computes <formula id="65">$ \text{dev} \, t_{ij} = t_{ij} - \frac{1}
 </parameterlist>
 <simplesect kind="return"><para>the inverse of the input tensor </para>
 </simplesect>
-<simplesect kind="note"><para>A minor symmetric fourth order tensor is a fourth order tensor that is symmetric with respect to the first and second pair of indices, i.e. <formula id="66">$ C_{ijkl} = C_{jikl} = C_{ijlk} $</formula>. It actually computes <formula id="67">$ C^{-1}_{ijkl} $</formula> such that <formula id="68">$ C^{-1}_{ijmn} C_{mnkl} = \delta_{ik}\delta_{jl} $</formula> using Mandel notation and Fastor&apos;s inverse function for second order tensors. </para>
+<simplesect kind="note"><para>A minor symmetric fourth order tensor is a fourth order tensor that is symmetric with respect to the first and second pair of indices, i.e. <formula id="70">$ C_{ijkl} = C_{jikl} = C_{ijlk} $</formula>. It actually computes <formula id="71">$ C^{-1}_{ijkl} $</formula> such that <formula id="72">$ C^{-1}_{ijmn} C_{mnkl} = \delta_{ik}\delta_{jl} $</formula> using Mandel notation and Fastor&apos;s inverse function for second order tensors. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="788" column="30" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" declline="788" declcolumn="30"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" line="789" column="30" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotFastorTensorBasics.h" declline="789" declcolumn="30"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

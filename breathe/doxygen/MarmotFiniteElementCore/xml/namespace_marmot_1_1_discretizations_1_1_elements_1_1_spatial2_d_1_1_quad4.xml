@@ -125,6 +125,38 @@
         </inbodydescription>
         <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteElementCore/include/Marmot/MarmotFiniteElement.h" line="467" column="23" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteElementCore/include/Marmot/MarmotFiniteElement.h" declline="467" declcolumn="23"/>
       </memberdef>
+      <memberdef kind="function" id="_marmot_finite_element_8h_1a22ff70dbe69fa387e86fb7ee0c3edb29" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Eigen::Vector2d</type>
+        <definition>Eigen::Vector2d Marmot::Discretizations::Elements::Spatial2D::Quad4::dBubbleDXi</definition>
+        <argsstring>(const Eigen::Vector2d &amp;xi)</argsstring>
+        <name>dBubbleDXi</name>
+        <qualifiedname>Marmot::Discretizations::Elements::Spatial2D::Quad4::dBubbleDXi</qualifiedname>
+        <param>
+          <type>const Eigen::Vector2d &amp;</type>
+          <declname>xi</declname>
+        </param>
+        <briefdescription>
+<para>Evaluate the natural derivatives of the bubble function <formula id="104">$ b = (1 - \xi^2)(1 - \eta^2) $</formula> at <computeroutput>xi</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The bubble vanishes on the boundary of the element and enriches an interpolation with an element-internal mode, as in the MINI element.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">xi</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>natural coordinates </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>the derivatives of the bubble function with respect to the natural coordinates </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteElementCore/include/Marmot/MarmotFiniteElement.h" line="479" column="23" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteElementCore/include/Marmot/MarmotFiniteElement.h" declline="479" declcolumn="23"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>

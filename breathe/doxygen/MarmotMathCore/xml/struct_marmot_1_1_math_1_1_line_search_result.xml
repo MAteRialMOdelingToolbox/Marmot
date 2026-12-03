@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_math_1_1_line_search_result" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::Math::LineSearchResult</compoundname>
+    <includes refid="_marmot_math_8h" local="no">MarmotMath.h</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Evaluation</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_math_1_1_line_search_result_1a6c7edc8a613c1d0a25eb034984f88163" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool Marmot::Math::LineSearchResult&lt; Evaluation &gt;::accepted</definition>
+        <argsstring></argsstring>
+        <name>accepted</name>
+        <qualifiedname>Marmot::Math::LineSearchResult::accepted</qualifiedname>
+        <briefdescription>
+<para>a trial step was accepted </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="452" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="452" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_math_1_1_line_search_result_1af5df43da54772c2241730fc1bb6a879c" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Marmot::Math::LineSearchResult&lt; Evaluation &gt;::stepLength</definition>
+        <argsstring></argsstring>
+        <name>stepLength</name>
+        <qualifiedname>Marmot::Math::LineSearchResult::stepLength</qualifiedname>
+        <briefdescription>
+<para>the accepted step length, 0 if no trial was accepted </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="453" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="453" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_math_1_1_line_search_result_1a0eaa0a1ecc9c57968bb8b611f6965453" prot="public" static="no" mutable="no">
+        <type>Evaluation</type>
+        <definition>Evaluation Marmot::Math::LineSearchResult&lt; Evaluation &gt;::evaluation</definition>
+        <argsstring></argsstring>
+        <name>evaluation</name>
+        <qualifiedname>Marmot::Math::LineSearchResult::evaluation</qualifiedname>
+        <briefdescription>
+<para>the evaluation of the accepted trial, default constructed if none was accepted </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="454" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="454" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Result of backtrackingLineSearch(). </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Evaluation</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>type of the evaluation of a trial step </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="451" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="451" bodyend="455"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_math_1_1_line_search_result_1a6c7edc8a613c1d0a25eb034984f88163" prot="public" virt="non-virtual"><scope>Marmot::Math::LineSearchResult</scope><name>accepted</name></member>
+      <member refid="struct_marmot_1_1_math_1_1_line_search_result_1a0eaa0a1ecc9c57968bb8b611f6965453" prot="public" virt="non-virtual"><scope>Marmot::Math::LineSearchResult</scope><name>evaluation</name></member>
+      <member refid="struct_marmot_1_1_math_1_1_line_search_result_1af5df43da54772c2241730fc1bb6a879c" prot="public" virt="non-virtual"><scope>Marmot::Math::LineSearchResult</scope><name>stepLength</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

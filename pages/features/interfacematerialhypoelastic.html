@@ -23,7 +23,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Microplane model M7" href="microplanem7.html" />
+    <link rel="next" title="Equilibrated interface material (hypoelastic bulk material)" href="equilibratedinterfacematerialhypoelastic.html" />
     <link rel="prev" title="Linear Viscoelastic Wiechert model" href="linearviscoelasticwiechert.html" /> 
 </head>
 
@@ -75,6 +75,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#implementation">Implementation</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="equilibratedinterfacematerialhypoelastic.html">Equilibrated interface material (hypoelastic bulk material)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="microplanem7.html">Microplane model M7</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gm7.html">Gradient-enhanced microplane model M7 (GM7)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="vonmises.html">Von Mises model</a></li>
@@ -185,60 +186,35 @@ stored in the state-variable block <code class="docutils literal notranslate"><s
 <h2>Implementation<a class="headerlink" href="#implementation" title="Link to this heading"></a></h2>
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElasticE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElasticE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElasticE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">InterfaceMaterialHypoElastic</span></span></span><br /></dt>
-<dd><p>Collaboration diagram for Marmot::Materials::InterfaceMaterialHypoElastic:</p>
+<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElasticE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElasticE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">InterfaceMaterialHypoElastic</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot9MaterialsE" title="Marmot::Materials"><span class="n"><span class="pre">Materials</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials33InterfaceLayerMaterialHypoElasticE" title="Marmot::Materials::InterfaceLayerMaterialHypoElastic"><span class="n"><span class="pre">InterfaceLayerMaterialHypoElastic</span></span></a><br /></dt>
+<dd><p>Inheritance diagram for Marmot::Materials::InterfaceMaterialHypoElastic:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-542d1064fd45e766e4530dd467024f828ea380c2.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-a871da3baf789a3d474b9dd136838c55294b072b.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
+    &quot;2&quot; [label=&quot;Marmot::Materials::InterfaceLayerMaterialHypoElastic&quot; tooltip=&quot;Marmot::Materials::InterfaceLayerMaterialHypoElastic&quot;]
     &quot;1&quot; [label=&quot;Marmot::Materials::InterfaceMaterialHypoElastic&quot; tooltip=&quot;Marmot::Materials::InterfaceMaterialHypoElastic&quot; fillcolor=&quot;#BFBFBF&quot;]
-    &quot;2&quot; [label=&quot;Marmot::Utilities::StateLayoutDynamic&quot; tooltip=&quot;Marmot::Utilities::StateLayoutDynamic&quot;]
-    &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;usage&quot;]
+    &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
+}" class="graphviz" /></div>
+</div>
+</figure>
+<p>Collaboration diagram for Marmot::Materials::InterfaceMaterialHypoElastic:</p>
+<figure class="align-default">
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-1eed76619374fbbbf3c9e98e039da17d736f4ccf.png" alt="digraph {
+    graph [bgcolor=&quot;#00000000&quot;]
+    node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
+    edge [color=&quot;#1414CE&quot;]
+    &quot;2&quot; [label=&quot;Marmot::Materials::InterfaceLayerMaterialHypoElastic&quot; tooltip=&quot;Marmot::Materials::InterfaceLayerMaterialHypoElastic&quot;]
+    &quot;1&quot; [label=&quot;Marmot::Materials::InterfaceMaterialHypoElastic&quot; tooltip=&quot;Marmot::Materials::InterfaceMaterialHypoElastic&quot; fillcolor=&quot;#BFBFBF&quot;]
+    &quot;3&quot; [label=&quot;Marmot::Utilities::StateLayoutDynamic&quot; tooltip=&quot;Marmot::Utilities::StateLayoutDynamic&quot;]
+    &quot;2&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;usage&quot;]
+    &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
 <p>Abstract base class for hypoelastic interface materials.</p>
-<p>This class remains an independent interface-material base class because interface materials have their own stress-update signature. </p>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
-<dl class="cpp type">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic8Tensor3dE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic8Tensor3dE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic8Tensor3dE"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1afddbbba8effd91c8da1077774455603b"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Tensor3d</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4MathE" title="Marmot::Math"><span class="n"><span class="pre">Math</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math7TensorsE" title="Marmot::Math::Tensors"><span class="n"><span class="pre">Tensors</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math7Tensors13FastorTensorsE" title="Marmot::Math::Tensors::FastorTensors"><span class="n"><span class="pre">FastorTensors</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math7Tensors13FastorTensors8Tensor3dE" title="Marmot::Math::Tensors::FastorTensors::Tensor3d"><span class="n"><span class="pre">Tensor3d</span></span></a><br /></dt>
-<dd><p>first order tensor in 3D </p>
-</dd></dl>
-
-<dl class="cpp type">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic9Tensor33dE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic9Tensor33dE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic9Tensor33dE"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1a053563d78e4d48c52d59b2af828137b3"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Tensor33d</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4MathE" title="Marmot::Math"><span class="n"><span class="pre">Math</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math7TensorsE" title="Marmot::Math::Tensors"><span class="n"><span class="pre">Tensors</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math7Tensors13FastorTensorsE" title="Marmot::Math::Tensors::FastorTensors"><span class="n"><span class="pre">FastorTensors</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math7Tensors13FastorTensors9Tensor33dE" title="Marmot::Math::Tensors::FastorTensors::Tensor33d"><span class="n"><span class="pre">Tensor33d</span></span></a><br /></dt>
-<dd><p>second order tensor in 3D </p>
-</dd></dl>
-
-<dl class="cpp type">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic10Tensor333dE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic10Tensor333dE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic10Tensor333dE"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1aee86ca94b641b0368ee6bea9bbffebd1"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Tensor333d</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4MathE" title="Marmot::Math"><span class="n"><span class="pre">Math</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math7TensorsE" title="Marmot::Math::Tensors"><span class="n"><span class="pre">Tensors</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math7Tensors13FastorTensorsE" title="Marmot::Math::Tensors::FastorTensors"><span class="n"><span class="pre">FastorTensors</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math7Tensors13FastorTensors10Tensor333dE" title="Marmot::Math::Tensors::FastorTensors::Tensor333d"><span class="n"><span class="pre">Tensor333d</span></span></a><br /></dt>
-<dd><p>third order tensor in 3D </p>
-</dd></dl>
-
-<dl class="cpp type">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic11Tensor3333dE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic11Tensor3333dE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic11Tensor3333dE"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1a2e56ab744ffa60d3a47702d951dc9a67"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Tensor3333d</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4MathE" title="Marmot::Math"><span class="n"><span class="pre">Math</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math7TensorsE" title="Marmot::Math::Tensors"><span class="n"><span class="pre">Tensors</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math7Tensors13FastorTensorsE" title="Marmot::Math::Tensors::FastorTensors"><span class="n"><span class="pre">FastorTensors</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math7Tensors13FastorTensors11Tensor3333dE" title="Marmot::Math::Tensors::FastorTensors::Tensor3333d"><span class="n"><span class="pre">Tensor3333d</span></span></a><br /></dt>
-<dd><p>fourth order tensor in 3D </p>
-</dd></dl>
-
-<dl class="cpp type">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic8Tensor6dE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic8Tensor6dE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic8Tensor6dE"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1ac94fa407decc32f4b7ddca371d0c2eb8"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Tensor6d</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4MathE" title="Marmot::Math"><span class="n"><span class="pre">Math</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math7TensorsE" title="Marmot::Math::Tensors"><span class="n"><span class="pre">Tensors</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math7Tensors13FastorTensorsE" title="Marmot::Math::Tensors::FastorTensors"><span class="n"><span class="pre">FastorTensors</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math7Tensors13FastorTensors8Tensor6dE" title="Marmot::Math::Tensors::FastorTensors::Tensor6d"><span class="n"><span class="pre">Tensor6d</span></span></a><br /></dt>
-<dd><p>vector of six components, one block per side </p>
-</dd></dl>
-
-<dl class="cpp type">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic9Tensor18dE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic9Tensor18dE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic9Tensor18dE"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1aa23ac900b9e3c559bd2b03c12ae2a9a6"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Tensor18d</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4MathE" title="Marmot::Math"><span class="n"><span class="pre">Math</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math7TensorsE" title="Marmot::Math::Tensors"><span class="n"><span class="pre">Tensors</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math7Tensors13FastorTensorsE" title="Marmot::Math::Tensors::FastorTensors"><span class="n"><span class="pre">FastorTensors</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4N6Marmot4Math7Tensors13FastorTensors9Tensor18dE" title="Marmot::Math::Tensors::FastorTensors::Tensor18d"><span class="n"><span class="pre">Tensor18d</span></span></a><br /></dt>
-<dd><p>vector of 18 components, one block per side </p>
-</dd></dl>
-
-</div>
+<p>This class remains an independent interface-material base class because interface materials have their own stress-update signature. The properties, the thickness and the state layout are kept by InterfaceLayerMaterialHypoElastic. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
@@ -273,14 +249,14 @@ stored in the state-variable block <code class="docutils literal notranslate"><s
 <dd><p>Set the characteristic element length at the considered quadrature point. It is needed for the regularization of materials with softening behavior based on the mesh-adjusted softening modulus.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>length</strong> – <strong>[in]</strong> characteristic length; will be assigned to <a class="reference internal" href="#classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1a966de380024ecf13c8a7973b9e04198f"><span class="std std-ref">characteristicElementLength</span></a></p>
+<dd class="field-odd"><p><strong>length</strong> – <strong>[in]</strong> characteristic length; will be assigned to characteristicElementLength</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic13computeStressER5StateR8TangentsRK11DeformationRK13TimeIncrement">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic13computeStressER5StateR8TangentsRK11DeformationRK13TimeIncrement"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic13computeStressER5StateR8TangentsRK11DeformationRK13TimeIncrement"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::computeStress__StateR.TangentsR.DeformationCR.TimeIncrementCR"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1af028e3596d67b1c751c9f74535d3c130"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">computeStress</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic5StateE" title="Marmot::Materials::InterfaceMaterialHypoElastic::State"><span class="n"><span class="pre">State</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">state</span></span>, <a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic8TangentsE" title="Marmot::Materials::InterfaceMaterialHypoElastic::Tangents"><span class="n"><span class="pre">Tangents</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">tangents</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic11DeformationE" title="Marmot::Materials::InterfaceMaterialHypoElastic::Deformation"><span class="n"><span class="pre">Deformation</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">deformation</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic13TimeIncrementE" title="Marmot::Materials::InterfaceMaterialHypoElastic::TimeIncrement"><span class="n"><span class="pre">TimeIncrement</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">timeIncrement</span></span><span class="sig-paren">)</span><br /></dt>
+<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic13computeStressER5StateR8TangentsRK11DeformationRK13TimeIncrement"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic13computeStressER5StateR8TangentsRK11DeformationRK13TimeIncrement"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::computeStress__StateR.TangentsR.DeformationCR.TimeIncrementCR"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1af028e3596d67b1c751c9f74535d3c130"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">computeStress</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic5StateE" title="Marmot::Materials::InterfaceMaterialHypoElastic::State"><span class="n"><span class="pre">State</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">state</span></span>, <a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic8TangentsE" title="Marmot::Materials::InterfaceMaterialHypoElastic::Tangents"><span class="n"><span class="pre">Tangents</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">tangents</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic11DeformationE" title="Marmot::Materials::InterfaceMaterialHypoElastic::Deformation"><span class="n"><span class="pre">Deformation</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">deformation</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">TimeIncrement</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">timeIncrement</span></span><span class="sig-paren">)</span><br /></dt>
 <dd><p>For a given interface displacement jump increment and surface strain increment, compute the conjugate interface quantities and algorithmic tangent terms. </p>
 </dd></dl>
 
@@ -332,52 +308,7 @@ stored in the state-variable block <code class="docutils literal notranslate"><s
 
 </div>
 <div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic14materialNumberE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic14materialNumberE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic14materialNumberE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::materialNumber__iC"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1ab0b520ff001e99de5a4ac1727efe1a1b"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">materialNumber</span></span></span><br /></dt>
-<dd><p>number of the material </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic11stateLayoutE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic11stateLayoutE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic11stateLayoutE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::stateLayout__Marmot::Utilities::StateLayoutDynamic"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1abc695685169b91e3d008a7f08ca72582"></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9UtilitiesE" title="Marmot::Utilities"><span class="n"><span class="pre">Utilities</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/utilitiescore.html#_CPPv4N6Marmot9Utilities18StateLayoutDynamicE" title="Marmot::Utilities::StateLayoutDynamic"><span class="n"><span class="pre">StateLayoutDynamic</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stateLayout</span></span></span><br /></dt>
-<dd><p>Layout of the state variables. </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic27characteristicElementLengthE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic27characteristicElementLengthE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic27characteristicElementLengthE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::characteristicElementLength__double"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1a966de380024ecf13c8a7973b9e04198f"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">characteristicElementLength</span></span></span><br /></dt>
-<dd><p>Characteristic element length. </p>
-</dd></dl>
-
-</div>
-<div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-protected-attributes">Protected Attributes</p>
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic18materialPropertiesE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic18materialPropertiesE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic18materialPropertiesE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::materialProperties__doubleCP"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1a27078f2795fb77da5670bea5ee605473"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">materialProperties</span></span></span><br /></dt>
-<dd><p>material properties [E, nu, h, properties of the base material…] </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic19nMaterialPropertiesE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic19nMaterialPropertiesE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic19nMaterialPropertiesE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::nMaterialProperties__iC"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1a9e4c9b0cc0e7b3344816c61a59462d59"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nMaterialProperties</span></span></span><br /></dt>
-<dd><p>number of material properties </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic1hE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic1hE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic1hE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::h__doubleC"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1a106b4072d2728e2d9139f2236bd3ff39"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">h</span></span></span><br /></dt>
-<dd><p>thickness of the interface, the third material property </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic22baseMaterialPropertiesE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic22baseMaterialPropertiesE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic22baseMaterialPropertiesE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::baseMaterialProperties__std::vector:double:"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1a65d34cfa5c362fff63ce9b16b6e21b7f"></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">baseMaterialProperties</span></span></span><br /></dt>
-<dd><p>properties handed to the base material </p>
-</dd></dl>
-
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic12baseMaterialE">
 <span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic12baseMaterialE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic12baseMaterialE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::baseMaterial__std::unique_ptr:MaterialHypoElastic:"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1a48ff992c63683201c2f568b66203c145"></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">unique_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials19MaterialHypoElasticE" title="Marmot::Materials::MaterialHypoElastic"><span class="n"><span class="pre">MaterialHypoElastic</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">baseMaterial</span></span></span><br /></dt>
@@ -393,13 +324,13 @@ stored in the state-variable block <code class="docutils literal notranslate"><s
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic5State5forceE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic5State5forceE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic5State5forceE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::State::force__Tensor3d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1State_1a91747d8ea48e78f32aebf1897de774ba"></span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic8Tensor3dE" title="Marmot::Materials::InterfaceMaterialHypoElastic::Tensor3d"><span class="n"><span class="pre">Tensor3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">force</span></span></span><br /></dt>
+<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic5State5forceE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic5State5forceE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::State::force__Tensor3d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1State_1a91747d8ea48e78f32aebf1897de774ba"></span><span class="n"><span class="pre">Tensor3d</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">force</span></span></span><br /></dt>
 <dd><p>traction on the interface </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic5State13surfaceStressE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic5State13surfaceStressE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic5State13surfaceStressE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::State::surfaceStress__Tensor33d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1State_1a9fb076a93490374dd0fe948853f0b5b4"></span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic9Tensor33dE" title="Marmot::Materials::InterfaceMaterialHypoElastic::Tensor33d"><span class="n"><span class="pre">Tensor33d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">surfaceStress</span></span></span><br /></dt>
+<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic5State13surfaceStressE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic5State13surfaceStressE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::State::surfaceStress__Tensor33d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1State_1a9fb076a93490374dd0fe948853f0b5b4"></span><span class="n"><span class="pre">Tensor33d</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">surfaceStress</span></span></span><br /></dt>
 <dd><p>surface stress </p>
 </dd></dl>
 
@@ -420,25 +351,25 @@ stored in the state-variable block <code class="docutils literal notranslate"><s
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents4Q_ijE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents4Q_ijE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents4Q_ijE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::Tangents::Q_ij__Tensor33d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1Tangents_1ae8675639b0746e8a500104892f4d8f85"></span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic9Tensor33dE" title="Marmot::Materials::InterfaceMaterialHypoElastic::Tensor33d"><span class="n"><span class="pre">Tensor33d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Q_ij</span></span></span><br /></dt>
+<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents4Q_ijE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents4Q_ijE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::Tangents::Q_ij__Tensor33d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1Tangents_1ae8675639b0746e8a500104892f4d8f85"></span><span class="n"><span class="pre">Tensor33d</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Q_ij</span></span></span><br /></dt>
 <dd><p>tangent term acting on the displacement jump </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents6Z_ijklE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents6Z_ijklE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents6Z_ijklE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::Tangents::Z_ijkl__Tensor3333d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1Tangents_1a549e605ab6bc3ffe016616efaff11e98"></span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic11Tensor3333dE" title="Marmot::Materials::InterfaceMaterialHypoElastic::Tensor3333d"><span class="n"><span class="pre">Tensor3333d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Z_ijkl</span></span></span><br /></dt>
+<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents6Z_ijklE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents6Z_ijklE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::Tangents::Z_ijkl__Tensor3333d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1Tangents_1a549e605ab6bc3ffe016616efaff11e98"></span><span class="n"><span class="pre">Tensor3333d</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Z_ijkl</span></span></span><br /></dt>
 <dd><p>tangent term acting on the average surface gradient </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents5H_ijkE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents5H_ijkE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents5H_ijkE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::Tangents::H_ijk__Tensor333d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1Tangents_1a16c42eafee583361379139bf134b3994"></span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic10Tensor333dE" title="Marmot::Materials::InterfaceMaterialHypoElastic::Tensor333d"><span class="n"><span class="pre">Tensor333d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">H_ijk</span></span></span><br /></dt>
+<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents5H_ijkE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents5H_ijkE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::Tangents::H_ijk__Tensor333d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1Tangents_1a16c42eafee583361379139bf134b3994"></span><span class="n"><span class="pre">Tensor333d</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">H_ijk</span></span></span><br /></dt>
 <dd><p>coupling term between the displacement jump and the average surface gradient </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents6Y_ijklE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents6Y_ijklE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents6Y_ijklE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::Tangents::Y_ijkl__Tensor3333d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1Tangents_1acfcb979857c5410dcbec58a81c2506fb"></span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic11Tensor3333dE" title="Marmot::Materials::InterfaceMaterialHypoElastic::Tensor3333d"><span class="n"><span class="pre">Tensor3333d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Y_ijkl</span></span></span><br /></dt>
+<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents6Y_ijklE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic8Tangents6Y_ijklE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::Tangents::Y_ijkl__Tensor3333d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1Tangents_1acfcb979857c5410dcbec58a81c2506fb"></span><span class="n"><span class="pre">Tensor3333d</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Y_ijkl</span></span></span><br /></dt>
 <dd><p>additional tangent term acting on the average surface gradient </p>
 </dd></dl>
 
@@ -453,41 +384,20 @@ stored in the state-variable block <code class="docutils literal notranslate"><s
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic11Deformation2dUE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic11Deformation2dUE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic11Deformation2dUE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::Deformation::dU__Tensor6d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1Deformation_1a55af3155ccbcb453f31e750017945af3"></span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic8Tensor6dE" title="Marmot::Materials::InterfaceMaterialHypoElastic::Tensor6d"><span class="n"><span class="pre">Tensor6d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dU</span></span></span><br /></dt>
+<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic11Deformation2dUE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic11Deformation2dUE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::Deformation::dU__Tensor6d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1Deformation_1a55af3155ccbcb453f31e750017945af3"></span><span class="n"><span class="pre">Tensor6d</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dU</span></span></span><br /></dt>
 <dd><p>displacement jump increment of the two interface sides </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic11Deformation14dSurfaceStrainE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic11Deformation14dSurfaceStrainE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic11Deformation14dSurfaceStrainE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::Deformation::dSurfaceStrain__Tensor18d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1Deformation_1ab582394da924d35f279a0cbf6ff6ee4a"></span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic9Tensor18dE" title="Marmot::Materials::InterfaceMaterialHypoElastic::Tensor18d"><span class="n"><span class="pre">Tensor18d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dSurfaceStrain</span></span></span><br /></dt>
+<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic11Deformation14dSurfaceStrainE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic11Deformation14dSurfaceStrainE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::Deformation::dSurfaceStrain__Tensor18d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1Deformation_1ab582394da924d35f279a0cbf6ff6ee4a"></span><span class="n"><span class="pre">Tensor18d</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dSurfaceStrain</span></span></span><br /></dt>
 <dd><p>surface displacement gradient increment of the two interface sides </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic11Deformation6normalE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic11Deformation6normalE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic11Deformation6normalE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::Deformation::normal__Tensor3d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1Deformation_1a03ced0aef988f6238fb44e8a14b951b2"></span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic8Tensor3dE" title="Marmot::Materials::InterfaceMaterialHypoElastic::Tensor3d"><span class="n"><span class="pre">Tensor3d</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">normal</span></span></span><br /></dt>
+<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic11Deformation6normalE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic11Deformation6normalE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::Deformation::normal__Tensor3d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1Deformation_1a03ced0aef988f6238fb44e8a14b951b2"></span><span class="n"><span class="pre">Tensor3d</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">normal</span></span></span><br /></dt>
 <dd><p>interface normal </p>
-</dd></dl>
-
-</div>
-</dd></dl>
-
-<dl class="cpp struct">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic13TimeIncrementE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic13TimeIncrementE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic13TimeIncrementE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::TimeIncrement"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1TimeIncrement"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TimeIncrement</span></span></span><br /></dt>
-<dd><p>Time at the beginning of the increment and time increment. </p>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic13TimeIncrement7timeOldE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic13TimeIncrement7timeOldE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic13TimeIncrement7timeOldE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::TimeIncrement::timeOld__double"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1TimeIncrement_1a775eb81e6307c9784253a570e72342a0"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timeOld</span></span></span><br /></dt>
-<dd><p>time at the beginning of the increment </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic13TimeIncrement2dTE">
-<span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic13TimeIncrement2dTE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic13TimeIncrement2dTE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::TimeIncrement::dT__double"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1TimeIncrement_1a649a94f245e7fe80baea527285e0398d"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dT</span></span></span><br /></dt>
-<dd><p>time increment </p>
 </dd></dl>
 
 </div>
@@ -620,6 +530,44 @@ stored in the state-variable block <code class="docutils literal notranslate"><s
 </dl>
 </dd></dl>
 
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials32InterfaceMaterialHelperFunctions22baseMaterialPropertiesEPKdi">
+<span id="_CPPv3N6Marmot9Materials32InterfaceMaterialHelperFunctions22baseMaterialPropertiesEPKdi"></span><span id="_CPPv2N6Marmot9Materials32InterfaceMaterialHelperFunctions22baseMaterialPropertiesEPKdi"></span><span id="Marmot::Materials::InterfaceMaterialHelperFunctions::baseMaterialProperties__doubleCP.i"></span><span class="target" id="namespaceMarmot_1_1Materials_1_1InterfaceMaterialHelperFunctions_1a251601f6bf82ae3bd259ad88b3553443"></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">baseMaterialProperties</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">interfaceProperties</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nInterfaceProperties</span></span><span class="sig-paren">)</span><br /></dt>
+<dd><p>Properties of the bulk material of an interface material. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>interfaceProperties</strong> – <strong>[in]</strong> properties of the interface material [E, nu, h, properties of the bulk material…] </p></li>
+<li><p><strong>nInterfaceProperties</strong> – <strong>[in]</strong> number of properties of the interface material, at least three </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the properties of the bulk material [E, nu, properties of the bulk material…] </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials32InterfaceMaterialHelperFunctions18createBaseMaterialERKNSt6stringERKNSt6vectorIdEEi">
+<span id="_CPPv3N6Marmot9Materials32InterfaceMaterialHelperFunctions18createBaseMaterialERKNSt6stringERKNSt6vectorIdEEi"></span><span id="_CPPv2N6Marmot9Materials32InterfaceMaterialHelperFunctions18createBaseMaterialERKNSt6stringERKNSt6vectorIdEEi"></span><span id="Marmot::Materials::InterfaceMaterialHelperFunctions::createBaseMaterial__ssCR.std::vector:double:CR.i"></span><span class="target" id="namespaceMarmot_1_1Materials_1_1InterfaceMaterialHelperFunctions_1ac3c9648d2c91b5eb54146790301b03e5"></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">unique_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials19MaterialHypoElasticE" title="Marmot::Materials::MaterialHypoElastic"><span class="n"><span class="pre">MaterialHypoElastic</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">createBaseMaterial</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">materialName</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">properties</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">materialNumber</span></span><span class="sig-paren">)</span><br /></dt>
+<dd><p>Create the registered hypoelastic bulk material of an interface material. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>materialName</strong> – <strong>[in]</strong> name of the bulk material, registered in the MaterialHypoElasticFactory </p></li>
+<li><p><strong>properties</strong> – <strong>[in]</strong> properties of the bulk material, see <a class="reference internal" href="#namespaceMarmot_1_1Materials_1_1InterfaceMaterialHelperFunctions_1a251601f6bf82ae3bd259ad88b3553443"><span class="std std-ref">baseMaterialProperties()</span></a></p></li>
+<li><p><strong>materialNumber</strong> – <strong>[in]</strong> number of the material </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n">std</span></a><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if the bulk material is not registered </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the bulk material</p>
+</dd>
+</dl>
+</dd></dl>
+
 </div>
 </dd></dl>
 
@@ -631,7 +579,7 @@ stored in the state-variable block <code class="docutils literal notranslate"><s
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="linearviscoelasticwiechert.html" class="btn btn-neutral float-left" title="Linear Viscoelastic Wiechert model" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="microplanem7.html" class="btn btn-neutral float-right" title="Microplane model M7" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="equilibratedinterfacematerialhypoelastic.html" class="btn btn-neutral float-right" title="Equilibrated interface material (hypoelastic bulk material)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

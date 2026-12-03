@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_deformation" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::Deformation</compoundname>
+    <derivedcompoundref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_deformation" prot="public" virt="non-virtual">Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Deformation</derivedcompoundref>
+    <includes refid="_marmot_two_face_interface_material_hypo_elastic_8h" local="no">MarmotTwoFaceInterfaceMaterialHypoElastic.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_deformation_1aad0d362b2396525e0ee6936014b1f149" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1af3aa2f19fd11ccd6320fdb3c9d6febd2" kindref="member">Tensor6d</ref></type>
+        <definition>Tensor6d Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::Deformation::dU</definition>
+        <argsstring></argsstring>
+        <name>dU</name>
+        <qualifiedname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::Deformation::dU</qualifiedname>
+        <briefdescription>
+<para>displacement increment of the faces, [du+, du-] </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="120" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="120" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_deformation_1afb557aecc81d21183ae73b276d6775ce" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a7a2e1c63f7a02b3290db2c09b6e7805b" kindref="member">Tensor18d</ref></type>
+        <definition>Tensor18d Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::Deformation::dSurfaceStrain</definition>
+        <argsstring></argsstring>
+        <name>dSurfaceStrain</name>
+        <qualifiedname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::Deformation::dSurfaceStrain</qualifiedname>
+        <briefdescription>
+<para>surface displacement gradient increment of the faces, [dA+, dA-] </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="121" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="121" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_deformation_1a38ddf766597d1379a0765e45d6121458" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a61f2ab5df86e179f5f50ef1d4f567450" kindref="member">Tensor3d</ref></type>
+        <definition>Tensor3d Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::Deformation::normal</definition>
+        <argsstring></argsstring>
+        <name>normal</name>
+        <qualifiedname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::Deformation::normal</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>interface normal </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="122" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_deformation_1a5dea773341ddda78416fdac172c36344" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a61f2ab5df86e179f5f50ef1d4f567450" kindref="member">Tensor3d</ref></type>
+        <definition>Tensor3d Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::Deformation::connector</definition>
+        <argsstring></argsstring>
+        <name>connector</name>
+        <qualifiedname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::Deformation::connector</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>connector from the face - to the face +; zero for coincident faces, for which the material uses the normal separation h and the tangential separation 0 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="125" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="125" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Increment of the interface kinematics. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Deformation</label>
+        <link refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_deformation"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::Deformation</label>
+        <link refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_deformation"/>
+      </node>
+    </inheritancegraph>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="119" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="119" bodyend="126"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_deformation_1a5dea773341ddda78416fdac172c36344" prot="public" virt="non-virtual"><scope>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::Deformation</scope><name>connector</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_deformation_1afb557aecc81d21183ae73b276d6775ce" prot="public" virt="non-virtual"><scope>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::Deformation</scope><name>dSurfaceStrain</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_deformation_1aad0d362b2396525e0ee6936014b1f149" prot="public" virt="non-virtual"><scope>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::Deformation</scope><name>dU</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_deformation_1a38ddf766597d1379a0765e45d6121458" prot="public" virt="non-virtual"><scope>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::Deformation</scope><name>normal</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

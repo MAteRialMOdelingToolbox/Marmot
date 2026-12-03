@@ -450,6 +450,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements9Spatial2D5Quad41NERKN5Eigen8Vector2dE"><code class="docutils literal notranslate"><span class="pre">N()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements9Spatial2D5Quad45dNdXiERKN5Eigen8Vector2dE"><code class="docutils literal notranslate"><span class="pre">dNdXi()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements9Spatial2D5Quad425getBoundaryElementIndicesEi"><code class="docutils literal notranslate"><span class="pre">getBoundaryElementIndices()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements9Spatial2D5Quad410dBubbleDXiERKN5Eigen8Vector2dE"><code class="docutils literal notranslate"><span class="pre">dBubbleDXi()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Elements9Spatial2D5Quad46nNodesE"><code class="docutils literal notranslate"><span class="pre">nNodes</span></code></a></li>
 </ul>
 </li>
@@ -4501,6 +4502,21 @@ J_0 w\)</span>, without forming the B-operator. </p>
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements9Spatial2D5Quad425getBoundaryElementIndicesEi">
 <span id="_CPPv3N6Marmot15Discretizations8Elements9Spatial2D5Quad425getBoundaryElementIndicesEi"></span><span id="_CPPv2N6Marmot15Discretizations8Elements9Spatial2D5Quad425getBoundaryElementIndicesEi"></span><span id="Marmot::Discretizations::Elements::Spatial2D::Quad4::getBoundaryElementIndices__i"></span><span class="target" id="_marmot_finite_element_8h_1a91557cc3ee80d17eab2bf4c8fd8d9e5a"></span><a class="reference internal" href="mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Vector2i</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getBoundaryElementIndices</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">faceID</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements9Spatial2D5Quad425getBoundaryElementIndicesEi" title="Link to this definition"></a><br /></dt>
 <dd><p>Return the local node indices for boundary face <code class="docutils literal notranslate"><span class="pre">faceID</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Elements9Spatial2D5Quad410dBubbleDXiERKN5Eigen8Vector2dE">
+<span id="_CPPv3N6Marmot15Discretizations8Elements9Spatial2D5Quad410dBubbleDXiERKN5Eigen8Vector2dE"></span><span id="_CPPv2N6Marmot15Discretizations8Elements9Spatial2D5Quad410dBubbleDXiERKN5Eigen8Vector2dE"></span><span id="Marmot::Discretizations::Elements::Spatial2D::Quad4::dBubbleDXi__Eigen::Vector2dCR"></span><span class="target" id="_marmot_finite_element_8h_1a22ff70dbe69fa387e86fb7ee0c3edb29"></span><a class="reference internal" href="mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Vector2d</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dBubbleDXi</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Vector2d</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">xi</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Elements9Spatial2D5Quad410dBubbleDXiERKN5Eigen8Vector2dE" title="Link to this definition"></a><br /></dt>
+<dd><p>Evaluate the natural derivatives of the bubble function <span class="math notranslate nohighlight">\( b = (1 - \xi^2)(1 - \eta^2) \)</span> at <code class="docutils literal notranslate"><span class="pre">xi</span></code>. </p>
+<p>The bubble vanishes on the boundary of the element and enriches an interpolation with an element-internal mode, as in the MINI element.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>xi</strong> – <strong>[in]</strong> natural coordinates </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the derivatives of the bubble function with respect to the natural coordinates </p>
+</dd>
+</dl>
 </dd></dl>
 
 </div>

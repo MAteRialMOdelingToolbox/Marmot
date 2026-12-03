@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_materials_1_1_equilibrated_interface_material_hypo_elastic_1_1_state" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic::State</compoundname>
+    <includes refid="_marmot_equilibrated_interface_material_hypo_elastic_8h" local="no">MarmotEquilibratedInterfaceMaterialHypoElastic.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_equilibrated_interface_material_hypo_elastic_1_1_state_1a42eede371dbdb3ea33a79c94fb84c6b8" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a61f2ab5df86e179f5f50ef1d4f567450" kindref="member">Tensor3d</ref></type>
+        <definition>Tensor3d Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic::State::generalizedForce</definition>
+        <argsstring></argsstring>
+        <name>generalizedForce</name>
+        <qualifiedname>Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic::State::generalizedForce</qualifiedname>
+        <briefdescription>
+<para>output: equilibrated generalized force, conjugate to the jump w = u+ - u- </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotEquilibratedInterfaceMaterialHypoElastic.h" line="79" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotEquilibratedInterfaceMaterialHypoElastic.h" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_equilibrated_interface_material_hypo_elastic_1_1_state_1a4f5e11f54736c6abda7bd22faf5b5ef7" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a410b0b81580a10afa1c4b88a7e452580" kindref="member">Tensor33d</ref></type>
+        <definition>Tensor33d Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic::State::surfaceStressPlus</definition>
+        <argsstring></argsstring>
+        <name>surfaceStressPlus</name>
+        <qualifiedname>Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic::State::surfaceStressPlus</qualifiedname>
+        <briefdescription>
+<para>output: generalized surface resultant, conjugate to A+ </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotEquilibratedInterfaceMaterialHypoElastic.h" line="80" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotEquilibratedInterfaceMaterialHypoElastic.h" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_equilibrated_interface_material_hypo_elastic_1_1_state_1a440d836ef5dedaffea71e171bdc72a37" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a410b0b81580a10afa1c4b88a7e452580" kindref="member">Tensor33d</ref></type>
+        <definition>Tensor33d Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic::State::surfaceStressMinus</definition>
+        <argsstring></argsstring>
+        <name>surfaceStressMinus</name>
+        <qualifiedname>Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic::State::surfaceStressMinus</qualifiedname>
+        <briefdescription>
+<para>output: generalized surface resultant, conjugate to A- </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotEquilibratedInterfaceMaterialHypoElastic.h" line="81" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotEquilibratedInterfaceMaterialHypoElastic.h" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_equilibrated_interface_material_hypo_elastic_1_1_state_1a169723e04cdd3f4b9a1cde0d371f9f5a" prot="public" static="no" mutable="no">
+        <type>double *</type>
+        <definition>double* Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic::State::stateVars</definition>
+        <argsstring></argsstring>
+        <name>stateVars</name>
+        <qualifiedname>Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic::State::stateVars</qualifiedname>
+        <briefdescription>
+<para>state variables, at the beginning of the increment on entry, updated on exit </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotEquilibratedInterfaceMaterialHypoElastic.h" line="82" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotEquilibratedInterfaceMaterialHypoElastic.h" bodystart="82" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Result of a stress update and the state variables of the quadrature point. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The generalized stress is an output only: it is computed from the committed stresses of the faces, which the state variables hold, and the values on entry are not read. </para>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotEquilibratedInterfaceMaterialHypoElastic.h" line="78" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotEquilibratedInterfaceMaterialHypoElastic.h" bodystart="78" bodyend="83"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_materials_1_1_equilibrated_interface_material_hypo_elastic_1_1_state_1a42eede371dbdb3ea33a79c94fb84c6b8" prot="public" virt="non-virtual"><scope>Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic::State</scope><name>generalizedForce</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_equilibrated_interface_material_hypo_elastic_1_1_state_1a169723e04cdd3f4b9a1cde0d371f9f5a" prot="public" virt="non-virtual"><scope>Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic::State</scope><name>stateVars</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_equilibrated_interface_material_hypo_elastic_1_1_state_1a440d836ef5dedaffea71e171bdc72a37" prot="public" virt="non-virtual"><scope>Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic::State</scope><name>surfaceStressMinus</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_equilibrated_interface_material_hypo_elastic_1_1_state_1a4f5e11f54736c6abda7bd22faf5b5ef7" prot="public" virt="non-virtual"><scope>Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic::State</scope><name>surfaceStressPlus</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

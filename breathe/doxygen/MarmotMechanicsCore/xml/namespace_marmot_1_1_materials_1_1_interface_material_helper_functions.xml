@@ -15,7 +15,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="35" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" bodystart="35" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="40" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" bodystart="40" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_marmot_interface_material_helper_functions_8h_1ae2a6b146d6e90dba72ce01952119ad1b" prot="public" static="no">
         <type>Marmot::Math::Tensors::FastorTensors::Tensor333d</type>
@@ -29,7 +29,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="36" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" bodystart="36" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="41" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" bodystart="41" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_marmot_interface_material_helper_functions_8h_1a715d673cb0a2201e7c6a71a5dc74a644" prot="public" static="no">
         <type>Marmot::Math::Tensors::FastorTensors::Tensor33d</type>
@@ -43,7 +43,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="37" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" bodystart="37" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="42" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" bodystart="42" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_marmot_interface_material_helper_functions_8h_1a6b0ad0130dc7c7ee4f89379cf3a35eda" prot="public" static="no">
         <type>Marmot::Math::Tensors::FastorTensors::Tensor3d</type>
@@ -57,7 +57,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="38" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" bodystart="38" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="43" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" bodystart="43" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
@@ -79,13 +79,13 @@
 <para>Computes the geometry-system coupling tensors for an interface. </para>
         </briefdescription>
         <detaileddescription>
-<para>Forms the contracted matrix <formula id="0">$Q = L:N$</formula> and its inverse <formula id="1">$G$</formula>, then computes the coupling tensor <formula id="2">$A = G \otimes N$</formula> and the condensed constitutive tensor <formula id="3">$B = L - L:A:L$</formula>.</para>
+<para>Forms the contracted matrix <formula id="23">$Q = L:N$</formula> and its inverse <formula id="24">$G$</formula>, then computes the coupling tensor <formula id="25">$A = G \otimes N$</formula> and the condensed constitutive tensor <formula id="26">$B = L - L:A:L$</formula>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">N</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Normal projector <formula id="4">$\boldsymbol{n} \otimes \boldsymbol{n}$</formula>. </para>
+<para>Normal projector <formula id="27">$\boldsymbol{n} \otimes \boldsymbol{n}$</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -98,10 +98,10 @@
 </parameteritem>
 </parameterlist>
 <simplesect kind="return"><para>Tuple containing, in order:<itemizedlist>
-<listitem><para><formula id="5">$B$</formula>: condensed fourth-order constitutive tensor,</para>
-</listitem><listitem><para><formula id="6">$L$</formula>: unchanged input constitutive tensor,</para>
-</listitem><listitem><para><formula id="7">$A$</formula>: fourth-order geometry-system coupling tensor,</para>
-</listitem><listitem><para><formula id="8">$G = Q^{-1}$</formula>: inverse contracted constitutive matrix. </para>
+<listitem><para><formula id="28">$B$</formula>: condensed fourth-order constitutive tensor,</para>
+</listitem><listitem><para><formula id="29">$L$</formula>: unchanged input constitutive tensor,</para>
+</listitem><listitem><para><formula id="30">$A$</formula>: fourth-order geometry-system coupling tensor,</para>
+</listitem><listitem><para><formula id="31">$G = Q^{-1}$</formula>: inverse contracted constitutive matrix. </para>
 </listitem></itemizedlist>
 </para>
 </simplesect>
@@ -109,7 +109,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="56" column="14" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" declline="56" declcolumn="14"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="61" column="14" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" declline="61" declcolumn="14"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_interface_material_helper_functions_8h_1a18b5f6da796e248890273b73cf0dc65f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::tuple&lt; Tensor3333d, Tensor33d, Tensor333d, Tensor3333d &gt;</type>
@@ -147,7 +147,7 @@
 <parametername direction="in">N</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Normal projector <formula id="4">$\boldsymbol{n} \otimes \boldsymbol{n}$</formula>. </para>
+<para>Normal projector <formula id="27">$\boldsymbol{n} \otimes \boldsymbol{n}$</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -160,10 +160,10 @@
 </parameteritem>
 </parameterlist>
 <simplesect kind="return"><para>Tuple containing, in order:<itemizedlist>
-<listitem><para><formula id="9">$Z$</formula>: condensed fourth-order surface-strain operator,</para>
-</listitem><listitem><para><formula id="10">$H^{-1}$</formula>: second-order displacement-jump operator,</para>
-</listitem><listitem><para><formula id="11">$H^{-1}nF$</formula>: third-order jump/surface-strain coupling operator,</para>
-</listitem><listitem><para><formula id="12">$nYH^{-1}Fn$</formula>: fourth-order coupling correction. </para>
+<listitem><para><formula id="32">$Z$</formula>: condensed fourth-order surface-strain operator,</para>
+</listitem><listitem><para><formula id="33">$H^{-1}$</formula>: second-order displacement-jump operator,</para>
+</listitem><listitem><para><formula id="34">$H^{-1}nF$</formula>: third-order jump/surface-strain coupling operator,</para>
+</listitem><listitem><para><formula id="35">$nYH^{-1}Fn$</formula>: fourth-order coupling correction. </para>
 </listitem></itemizedlist>
 </para>
 </simplesect>
@@ -171,7 +171,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="77" column="14" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" declline="77" declcolumn="14"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="82" column="14" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" declline="82" declcolumn="14"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_interface_material_helper_functions_8h_1aa9ef94ca150f62d505cb25df51ae5d72" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::tuple&lt; Tensor3333d, Tensor33d, Tensor333d, Tensor3333d &gt;</type>
@@ -221,7 +221,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="98" column="14" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" declline="98" declcolumn="14"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="103" column="14" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" declline="103" declcolumn="14"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_interface_material_helper_functions_8h_1ab047314b82f46dbf9a4fa4c7fb43d90f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::tuple&lt; Tensor3333d, Tensor33d, Tensor333d, Tensor3333d &gt;</type>
@@ -271,13 +271,120 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="118" column="14" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" declline="118" declcolumn="14"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="123" column="14" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" declline="123" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_interface_material_helper_functions_8h_1a251601f6bf82ae3bd259ad88b3553443" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt; double &gt; Marmot::Materials::InterfaceMaterialHelperFunctions::baseMaterialProperties</definition>
+        <argsstring>(const double *interfaceProperties, int nInterfaceProperties)</argsstring>
+        <name>baseMaterialProperties</name>
+        <qualifiedname>Marmot::Materials::InterfaceMaterialHelperFunctions::baseMaterialProperties</qualifiedname>
+        <param>
+          <type>const double *</type>
+          <declname>interfaceProperties</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>nInterfaceProperties</declname>
+        </param>
+        <briefdescription>
+<para>Properties of the bulk material of an interface material. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">interfaceProperties</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>properties of the interface material [E, nu, h, properties of the bulk material...] </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">nInterfaceProperties</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>number of properties of the interface material, at least three </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>the properties of the bulk material [E, nu, properties of the bulk material...] </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="134" column="15" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" declline="134" declcolumn="15"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_interface_material_helper_functions_8h_1ac3c9648d2c91b5eb54146790301b03e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::unique_ptr&lt; <ref refid="class_marmot_1_1_materials_1_1_material_hypo_elastic" kindref="compound">MaterialHypoElastic</ref> &gt;</type>
+        <definition>std::unique_ptr&lt; MaterialHypoElastic &gt; Marmot::Materials::InterfaceMaterialHelperFunctions::createBaseMaterial</definition>
+        <argsstring>(const std::string &amp;materialName, const std::vector&lt; double &gt; &amp;properties, int materialNumber)</argsstring>
+        <name>createBaseMaterial</name>
+        <qualifiedname>Marmot::Materials::InterfaceMaterialHelperFunctions::createBaseMaterial</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>materialName</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; double &gt; &amp;</type>
+          <declname>properties</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>materialNumber</declname>
+        </param>
+        <briefdescription>
+<para>Create the registered hypoelastic bulk material of an interface material. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">materialName</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>name of the bulk material, registered in the MaterialHypoElasticFactory </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">properties</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>properties of the bulk material, see baseMaterialProperties() </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">materialNumber</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>number of the material </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>the bulk material</para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the bulk material is not registered </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="146" column="19" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" declline="146" declcolumn="19"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="33" column="1"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHelperFunctions.h" line="38" column="1"/>
   </compounddef>
 </doxygen>

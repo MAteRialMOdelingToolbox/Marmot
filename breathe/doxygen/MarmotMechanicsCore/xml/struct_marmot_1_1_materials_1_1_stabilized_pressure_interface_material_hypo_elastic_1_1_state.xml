@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::State</compoundname>
+    <includes refid="_marmot_stabilized_pressure_interface_material_hypo_elastic_8h" local="no">MarmotStabilizedPressureInterfaceMaterialHypoElastic.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1a7a0297608a3aaefe21a1ccb7ef05a927" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a61f2ab5df86e179f5f50ef1d4f567450" kindref="member">Tensor3d</ref></type>
+        <definition>Tensor3d Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::State::generalizedForce</definition>
+        <argsstring></argsstring>
+        <name>generalizedForce</name>
+        <qualifiedname>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::State::generalizedForce</qualifiedname>
+        <briefdescription>
+<para>output: generalized force, conjugate to the jump w = u+ - u- </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" line="106" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" bodystart="106" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1a787b2a010b581858f482b862c1b3dc3e" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a410b0b81580a10afa1c4b88a7e452580" kindref="member">Tensor33d</ref></type>
+        <definition>Tensor33d Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::State::surfaceStressPlus</definition>
+        <argsstring></argsstring>
+        <name>surfaceStressPlus</name>
+        <qualifiedname>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::State::surfaceStressPlus</qualifiedname>
+        <briefdescription>
+<para>output: generalized surface resultant, conjugate to A+ </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" line="107" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" bodystart="107" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1a5339b036c8ac85c0f353b9d8e4f5bc5a" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a410b0b81580a10afa1c4b88a7e452580" kindref="member">Tensor33d</ref></type>
+        <definition>Tensor33d Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::State::surfaceStressMinus</definition>
+        <argsstring></argsstring>
+        <name>surfaceStressMinus</name>
+        <qualifiedname>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::State::surfaceStressMinus</qualifiedname>
+        <briefdescription>
+<para>output: generalized surface resultant, conjugate to A- </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" line="108" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" bodystart="108" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1af85b1f6cfd4d9b2e64952c97096f7063" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::State::volumetricResidual</definition>
+        <argsstring></argsstring>
+        <name>volumetricResidual</name>
+        <qualifiedname>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::State::volumetricResidual</qualifiedname>
+        <briefdescription>
+<para>output: r_p = </para>
+<para>+ dp / K </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" line="109" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" bodystart="109" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1a68804d8ae1d273200ef6a4a8e377f180" prot="public" static="no" mutable="no">
+        <type>double *</type>
+        <definition>double* Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::State::stateVars</definition>
+        <argsstring></argsstring>
+        <name>stateVars</name>
+        <qualifiedname>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::State::stateVars</qualifiedname>
+        <briefdescription>
+<para>state variables, at the beginning of the increment on entry, updated on exit </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" line="110" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" bodystart="110" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Result of a stress update: the generalized stress, computed from <formula id="48">$\tilde\sigma$</formula>, and the volumetric residual. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" line="105" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h" bodystart="105" bodyend="111"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1a7a0297608a3aaefe21a1ccb7ef05a927" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::State</scope><name>generalizedForce</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1a68804d8ae1d273200ef6a4a8e377f180" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::State</scope><name>stateVars</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1a5339b036c8ac85c0f353b9d8e4f5bc5a" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::State</scope><name>surfaceStressMinus</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1a787b2a010b581858f482b862c1b3dc3e" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::State</scope><name>surfaceStressPlus</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1af85b1f6cfd4d9b2e64952c97096f7063" prot="public" virt="non-virtual"><scope>Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::State</scope><name>volumetricResidual</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

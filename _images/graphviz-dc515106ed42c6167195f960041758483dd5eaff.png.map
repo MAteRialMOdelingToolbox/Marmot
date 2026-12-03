@@ -1,0 +1,5 @@
+<map id="%1" name="%1">
+<area shape="rect" id="node1" title="Marmot::Materials::InterfaceLayerMaterialHypoElastic" alt="" coords="20,101,568,149"/>
+<area shape="rect" id="node2" title="Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic" alt="" coords="5,5,583,53"/>
+<area shape="poly" id="edge1" title="public&#45;inheritance" alt="" coords="296,52,296,87,292,84,292,56"/>
+</map>

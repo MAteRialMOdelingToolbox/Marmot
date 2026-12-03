@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_condensation_blocks" kind="struct" language="C++" prot="protected">
+    <compoundname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::CondensationBlocks</compoundname>
+    <includes refid="_marmot_two_face_interface_material_hypo_elastic_8h" local="no">MarmotTwoFaceInterfaceMaterialHypoElastic.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_condensation_blocks_1ab586379a1fc1aebbb5d317344e35912b" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1a504ad2c958754cfc952d43dfdbb7901b" kindref="member">Matrix3x21RowMajor</ref></type>
+        <definition>Matrix3x21RowMajor Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::CondensationBlocks::rx</definition>
+        <argsstring></argsstring>
+        <name>rx</name>
+        <qualifiedname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::CondensationBlocks::rx</qualifiedname>
+        <briefdescription>
+<para>derivative of the traction mismatch with respect to x </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="326" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="326" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_condensation_blocks_1afb89165fef6cdd3fd300d71272b39812" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1a1ce04806edd857acb19c4936795608ad" kindref="member">Matrix21dRowMajor</ref></type>
+        <definition>Matrix21dRowMajor Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::CondensationBlocks::px</definition>
+        <argsstring></argsstring>
+        <name>px</name>
+        <qualifiedname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::CondensationBlocks::px</qualifiedname>
+        <briefdescription>
+<para>derivative of the generalized stress with respect to x at fixed z </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="327" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="327" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_condensation_blocks_1a110ff84d3dfb6c96f1912890886f2667" prot="public" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1a6ed790279552a001481a936584cdfdd5" kindref="member">Matrix21x3RowMajor</ref></type>
+        <definition>Matrix21x3RowMajor Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::CondensationBlocks::pz</definition>
+        <argsstring></argsstring>
+        <name>pz</name>
+        <qualifiedname>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::CondensationBlocks::pz</qualifiedname>
+        <briefdescription>
+<para>derivative of the generalized stress with respect to z </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="328" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="328" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Blocks of the static condensation of z, for the tangents CPlus and CMinus of the face stresses. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The condensed tangent over x is <formula id="19">$K = p_x - p_z \langle Q \rangle^{-1} r_x$</formula>, see <ref refid="class_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1a382b2c84052c363f14018bf2da5045b4" kindref="member">condensedTangent()</ref>. </para>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" line="325" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h" bodystart="325" bodyend="329"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_condensation_blocks_1afb89165fef6cdd3fd300d71272b39812" prot="public" virt="non-virtual"><scope>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::CondensationBlocks</scope><name>px</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_condensation_blocks_1a110ff84d3dfb6c96f1912890886f2667" prot="public" virt="non-virtual"><scope>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::CondensationBlocks</scope><name>pz</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_condensation_blocks_1ab586379a1fc1aebbb5d317344e35912b" prot="public" virt="non-virtual"><scope>Marmot::Materials::TwoFaceInterfaceMaterialHypoElastic::CondensationBlocks</scope><name>rx</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

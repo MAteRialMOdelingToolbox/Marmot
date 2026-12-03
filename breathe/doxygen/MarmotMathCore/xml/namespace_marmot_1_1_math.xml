@@ -2,6 +2,7 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="namespace_marmot_1_1_math" kind="namespace" language="C++">
     <compoundname>Marmot::Math</compoundname>
+    <innerclass refid="struct_marmot_1_1_math_1_1_line_search_result" prot="public">Marmot::Math::LineSearchResult</innerclass>
     <innerclass refid="class_marmot_1_1_math_1_1_newton_convergence_checker" prot="public">Marmot::Math::NewtonConvergenceChecker</innerclass>
     <innernamespace refid="namespace_marmot_1_1_math_1_1_constants">Marmot::Math::Constants</innernamespace>
     <innernamespace refid="namespace_marmot_1_1_math_1_1_differentiation">Marmot::Math::Differentiation</innernamespace>
@@ -504,7 +505,7 @@ Checks if value x is NaN (not a number). This is done by checking if x is unequa
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="44" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="44" bodyend="47"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="46" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="46" bodyend="49"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1aa14a646adfd201e379c86f6bd85d942a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -583,7 +584,7 @@ Performs linear interpolation to find the value at point x given two known point
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="60" column="10" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="60" declcolumn="10"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="62" column="10" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="62" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1a20088570076b71e5f4f0bb08fa7ba44d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -614,7 +615,7 @@ If x is larger than the maximum limit of double precision floating point numbers
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="69" column="10" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="69" declcolumn="10"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="71" column="10" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="71" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1aaafa5eacbbe8796046e2c9bf0202f510" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>unsigned long</type>
@@ -645,7 +646,7 @@ If x is larger than the maximum limit of double precision floating point numbers
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="76" column="17" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="76" declcolumn="17"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="78" column="17" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="78" declcolumn="17"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1ae070a2cdcdf4ae5cb71899ba67edc62e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -676,7 +677,7 @@ This function extracts the exponent to the power of ten from a given floating po
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="86" column="7" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="86" declcolumn="7"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="88" column="7" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="88" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1a5a688bedd924217d02e9c1773907ee82" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -707,7 +708,7 @@ Converts angle alpha given in radiant to degree. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="94" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="94" bodyend="97"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="96" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="96" bodyend="99"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1aabc6dcb6af42136caacd1b79a1750b54" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -738,7 +739,7 @@ Converts angle alpha given in degree to radiant. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="105" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="105" bodyend="108"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="107" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="107" bodyend="110"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1a6df59eeb030f379b61b830c7bd115fe7" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -765,7 +766,7 @@ Converts angle alpha given in degree to radiant. </para>
 </parameterlist>
 <simplesect kind="return"><para>Positive part of scalar</para>
 </simplesect>
-The Macaulay function, also as positive part operator, is defined as:       <formula id="21">\[\langle x \rangle =
+The Macaulay function, also as positive part operator, is defined as:       <formula id="24">\[\langle x \rangle =
 \begin{cases}
 x, &amp; x \geq 0 \\
 0, &amp; x &lt; 0
@@ -774,7 +775,7 @@ x, &amp; x \geq 0 \\
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="123" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="123" bodyend="126"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="125" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="125" bodyend="128"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1a057c092d86779e08ca193ccc04f41901" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -801,7 +802,7 @@ x, &amp; x \geq 0 \\
 </parameterlist>
 <simplesect kind="return"><para>1 if scalar &gt;= 0, 0 otherwise</para>
 </simplesect>
-The Heaviside step function is defined as:       <formula id="22">\[H(x) =
+The Heaviside step function is defined as:       <formula id="25">\[H(x) =
 \begin{cases}
 1, &amp; x \geq 0 \\
 0, &amp; x &lt; 0
@@ -810,7 +811,7 @@ The Heaviside step function is defined as:       <formula id="22">\[H(x) =
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="141" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="141" bodyend="144"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="143" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="143" bodyend="146"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1a986ba8aa6ef55e38d21228170220325b" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -837,7 +838,7 @@ The Heaviside step function is defined as:       <formula id="22">\[H(x) =
 </parameterlist>
 <simplesect kind="return"><para>1 if scalar &gt; 0, 0 otherwise</para>
 </simplesect>
-The Heaviside step function excluding zero is defined as:       <formula id="23">\[H(x) =
+The Heaviside step function excluding zero is defined as:       <formula id="26">\[H(x) =
 \begin{cases}
 1, &amp; x &gt; 0 \\
 0, &amp; x \leq 0
@@ -846,7 +847,7 @@ The Heaviside step function excluding zero is defined as:       <formula id="23"
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="159" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="159" bodyend="162"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="161" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="161" bodyend="164"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1aeab5c0a8ec2b02dccbcabcec543f2765" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -878,7 +879,7 @@ The Heaviside step function excluding zero is defined as:       <formula id="23"
 </parameterlist>
 <simplesect kind="return"><para>1 if val &gt; 0, -1 if val &lt; 0, 0 if val == 0</para>
 </simplesect>
-The sign function is defined as:        <formula id="24">\[ \text{sign}(x) =
+The sign function is defined as:        <formula id="27">\[ \text{sign}(x) =
  \begin{cases}
  1, &amp; x &gt; 0 \\
  0, &amp; x = 0 \\
@@ -888,7 +889,7 @@ The sign function is defined as:        <formula id="24">\[ \text{sign}(x) =
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="179" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="179" bodyend="182"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="181" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="181" bodyend="184"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1a17783b288ece1a97c5a43490744c98c2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -950,7 +951,7 @@ Applies the Macaulay function element-wise to the input matrix.</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="272" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="272" bodyend="281"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="274" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="274" bodyend="283"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1a459bb7440ffa3c6e0af2dc7069973663" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1026,11 +1027,11 @@ Applies the Macaulay function element-wise to the input matrix.</para>
 </parameterlist>
 <simplesect kind="return"><para>Updated value after time step</para>
 </simplesect>
-This function computes one single time step using the explicit Euler method: <formula id="25">\[ \boldsymbol{y}_{n+1} = \boldsymbol{y}_n + f(\boldsymbol{y}_n) * \Delta t \]</formula> where <formula id="26">$ \boldsymbol{y}_n $</formula> is the current value, <formula id="27">$ \Delta t $</formula> is the time step size, and <formula id="28">$ f(\boldsymbol{y}_n) $</formula> is the rate of change. </para>
+This function computes one single time step using the explicit Euler method: <formula id="28">\[ \boldsymbol{y}_{n+1} = \boldsymbol{y}_n + f(\boldsymbol{y}_n) * \Delta t \]</formula> where <formula id="29">$ \boldsymbol{y}_n $</formula> is the current value, <formula id="30">$ \Delta t $</formula> is the time step size, and <formula id="31">$ f(\boldsymbol{y}_n) $</formula> is the rate of change. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="297" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="297" bodyend="300"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="299" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="299" bodyend="302"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1aa70f058118d023378595a10df1872291" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1108,14 +1109,14 @@ This function computes one single time step using the explicit Euler method: <fo
 </parameterlist>
 <simplesect kind="return"><para>Updated value after time step</para>
 </simplesect>
-This function computes one single time step using the implicit Euler method for a linear vector-valued rate equation: <formula id="29">\[ \boldsymbol{y}_{n+1} = \boldsymbol{y}_n + f(\boldsymbol{y}_{n+1}) \Delta t \]</formula> where  <formula id="30">$\boldsymbol{y}_n $</formula> is the current value, <formula id="27">$ \Delta t $</formula> is the time step size, and <formula id="31">$ f(\boldsymbol{y}) $</formula> is the linear rate of change evaluated at the next time step.</para>
+This function computes one single time step using the implicit Euler method for a linear vector-valued rate equation: <formula id="32">\[ \boldsymbol{y}_{n+1} = \boldsymbol{y}_n + f(\boldsymbol{y}_{n+1}) \Delta t \]</formula> where  <formula id="33">$\boldsymbol{y}_n $</formula> is the current value, <formula id="30">$ \Delta t $</formula> is the time step size, and <formula id="34">$ f(\boldsymbol{y}) $</formula> is the linear rate of change evaluated at the next time step.</para>
 <para><xrefsect id="todo_1_todo000002"><xreftitle>Todo</xreftitle><xrefdescription><para>: Is this really semi-implicit? It looks like a fully implicit Euler step for linear systems. </para>
 <para>: Use external central difference function?</para>
 </xrefdescription></xrefsect></para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="321" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="321" bodyend="351"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="323" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="323" bodyend="353"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1a50eb2b47c8a8215c8edd2b67a3939183" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1216,13 +1217,13 @@ This function computes one single time step using the implicit Euler method for 
 </parameterlist>
 <simplesect kind="return"><para>Updated value after time step</para>
 </simplesect>
-This function computes one single time step using the explicit Euler method with Richardson extrapolation for error estimation:   <formula id="32">\[ \boldsymbol{y}_{n+1} = 2 \left( \boldsymbol{y}_n + f\left(\boldsymbol{y}_n
+This function computes one single time step using the explicit Euler method with Richardson extrapolation for error estimation:   <formula id="35">\[ \boldsymbol{y}_{n+1} = 2 \left( \boldsymbol{y}_n + f\left(\boldsymbol{y}_n
 + \frac{f(\boldsymbol{y}_n) \Delta t}{2}\right) \frac{\Delta t}{2} \right) - \left( \boldsymbol{y}_n +
-f(\boldsymbol{y}_n) \Delta t \right) \]</formula> where <formula id="26">$ \boldsymbol{y}_n $</formula> is the current value, <formula id="27">$ \Delta t $</formula> is the time step size, and <formula id="31">$ f(\boldsymbol{y}) $</formula> is the rate of change. </para>
+f(\boldsymbol{y}_n) \Delta t \right) \]</formula> where <formula id="29">$ \boldsymbol{y}_n $</formula> is the current value, <formula id="30">$ \Delta t $</formula> is the time step size, and <formula id="34">$ f(\boldsymbol{y}) $</formula> is the rate of change. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="372" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="372" bodyend="380"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="374" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="374" bodyend="382"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1ae0bc2ac83263a20489572132640c80e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1337,18 +1338,123 @@ f(\boldsymbol{y}_n) \Delta t \right) \]</formula> where <formula id="26">$ \bold
 </parameterlist>
 <simplesect kind="return"><para>Tuple containing the updated value after time step and the new time step size</para>
 </simplesect>
-This function computes one single time step using the explicit Euler method with Richardson extrapolation for error estimation and adaptive time stepping:    <formula id="33">\[ \boldsymbol{y}_{n+1} = 2 \left( \boldsymbol{y}_n +
+This function computes one single time step using the explicit Euler method with Richardson extrapolation for error estimation and adaptive time stepping:    <formula id="36">\[ \boldsymbol{y}_{n+1} = 2 \left( \boldsymbol{y}_n +
 f\left(\boldsymbol{y}_n
 + \frac{f(\boldsymbol{y}_n) \Delta t}{2}\right) \frac{\Delta t}{2} \right) - \left( \boldsymbol{y}_n +
-f(\boldsymbol{y}_n) \Delta t \right) \]</formula> where <formula id="26">$ \boldsymbol{y}_n $</formula> is the current value, <formula id="27">$ \Delta t $</formula> is the current time step size, and <formula id="31">$ f(\boldsymbol{y}) $</formula> is the rate of change.</para>
-<para>The function also estimates the error of the time step and adjusts the time step size for the next iteration based on the desired tolerance <computeroutput>TOL</computeroutput>. The new time step size is computed as:  <formula id="34">\[ \Delta t_{\text{new}} =
-\Delta t \cdot \min\left(2, \max\left(0.2, 0.9 \sqrt{\frac{TOL}{EST}}\right)\right) \]</formula> where <formula id="35">$ EST $</formula> is the estimated error.</para>
+f(\boldsymbol{y}_n) \Delta t \right) \]</formula> where <formula id="29">$ \boldsymbol{y}_n $</formula> is the current value, <formula id="30">$ \Delta t $</formula> is the current time step size, and <formula id="34">$ f(\boldsymbol{y}) $</formula> is the rate of change.</para>
+<para>The function also estimates the error of the time step and adjusts the time step size for the next iteration based on the desired tolerance <computeroutput>TOL</computeroutput>. The new time step size is computed as:  <formula id="37">\[ \Delta t_{\text{new}} =
+\Delta t \cdot \min\left(2, \max\left(0.2, 0.9 \sqrt{\frac{TOL}{EST}}\right)\right) \]</formula> where <formula id="38">$ EST $</formula> is the estimated error.</para>
 <para><xrefsect id="todo_1_todo000003"><xreftitle>Todo</xreftitle><xrefdescription><para>: reuse explicitEulerRichardson function? </para>
 </xrefdescription></xrefsect></para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="410" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="410" bodyend="441"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="412" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="412" bodyend="443"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_math_8h_1a89b020f291ced55bba438ae95a980ee5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename EvaluateFunction</type>
+          </param>
+          <param>
+            <type>typename NormFunction</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto Marmot::Math::backtrackingLineSearch</definition>
+        <argsstring>(EvaluateFunction &amp;&amp;evaluate, NormFunction &amp;&amp;norm, double currentNorm, double tolerance, int maxTrials)</argsstring>
+        <name>backtrackingLineSearch</name>
+        <qualifiedname>Marmot::Math::backtrackingLineSearch</qualifiedname>
+        <param>
+          <type>EvaluateFunction &amp;&amp;</type>
+          <declname>evaluate</declname>
+        </param>
+        <param>
+          <type>NormFunction &amp;&amp;</type>
+          <declname>norm</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>currentNorm</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>tolerance</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>maxTrials</declname>
+        </param>
+        <briefdescription>
+<para>Backtracking line search on the norm of a residual. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Tries the step lengths <formula id="39">$ \alpha = 1, \tfrac{1}{2}, \tfrac{1}{4}, \dots $</formula> and accepts the first trial whose residual norm is at most <computeroutput>tolerance</computeroutput> or smaller than <computeroutput>currentNorm</computeroutput>. A trial whose evaluation fails, signalled by an empty optional, is treated like a trial that does not reduce the norm.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>EvaluateFunction</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>callable <computeroutput>std::optional&lt; Evaluation &gt;( double stepLength )</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>NormFunction</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>callable <computeroutput>double( const Evaluation&amp; )</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>evaluate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>evaluates the trial at a step length </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>norm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>residual norm of an evaluation </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>currentNorm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>residual norm at the current iterate </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>tolerance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>residual norm that is accepted in any case </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>maxTrials</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>maximum number of trials </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>whether a trial was accepted, its step length and its evaluation </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="474" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" bodystart="474" bodyend="493"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1a456780870f78a31af50f759172ce8d2b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="_marmot_typedefs_8h_1a182d047cb088cfa1dfa13ea27785622d" kindref="member">Marmot::Math::Matrix3d</ref></type>
@@ -1379,7 +1485,7 @@ The direction cosines are computed as the dot products between the basis vectors
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="451" column="26" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="451" declcolumn="26"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="503" column="26" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="503" declcolumn="26"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1a2411fcd98637f5b6ae0cfed2cd3ee71c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="_marmot_typedefs_8h_1a182d047cb088cfa1dfa13ea27785622d" kindref="member">Marmot::Math::Matrix3d</ref></type>
@@ -1392,7 +1498,7 @@ The direction cosines are computed as the dot products between the basis vectors
           <declname>normalVector</declname>
         </param>
         <briefdescription>
-<para>Constructs a orthonormal coordinate system with a given normal vector as <formula id="36">$x_1$</formula>-axis. </para>
+<para>Constructs a orthonormal coordinate system with a given normal vector as <formula id="40">$x_1$</formula>-axis. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -1400,16 +1506,16 @@ The direction cosines are computed as the dot products between the basis vectors
 <parametername>normalVector</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Input normal vector, which will be normalized and used as <formula id="36">$x_1$</formula>-axis. </para>
+<para>Input normal vector, which will be normalized and used as <formula id="40">$x_1$</formula>-axis. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
 <simplesect kind="return"><para>Orthonormal coordinate system as a 3x3 matrix.</para>
 </simplesect>
 The orthonormal coordinate system is constructed such that:<itemizedlist>
-<listitem><para>The first column corresponds to the normalized input normal vector ( <formula id="36">$x_1$</formula>-axis).</para>
-</listitem><listitem><para>The second column is a unit vector orthogonal to the first ( <formula id="37">$x_2$</formula>-axis).</para>
-</listitem><listitem><para>The third column is the cross product of the first two columns ( <formula id="38">$x_3$</formula>-axis).</para>
+<listitem><para>The first column corresponds to the normalized input normal vector ( <formula id="40">$x_1$</formula>-axis).</para>
+</listitem><listitem><para>The second column is a unit vector orthogonal to the first ( <formula id="41">$x_2$</formula>-axis).</para>
+</listitem><listitem><para>The third column is the cross product of the first two columns ( <formula id="42">$x_3$</formula>-axis).</para>
 </listitem></itemizedlist>
 </para>
 <para><simplesect kind="note"><para>Do not use this function if you want to control the direction of the axes in the plane orthogonal to the normal vector.</para>
@@ -1419,7 +1525,7 @@ The orthonormal coordinate system is constructed such that:<itemizedlist>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="467" column="26" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="467" declcolumn="26"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="519" column="26" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="519" declcolumn="26"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1a963f6ddfedacd4c9afb3a13bcd1e705b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="_marmot_typedefs_8h_1a182d047cb088cfa1dfa13ea27785622d" kindref="member">Marmot::Math::Matrix3d</ref></type>
@@ -1468,15 +1574,15 @@ The orthonormal coordinate system is constructed such that:<itemizedlist>
 </parameteritem>
 </parameterlist>
 The orthonormal coordinate system is constructed such that:<itemizedlist>
-<listitem><para>The first column corresponds to the normalized first input normal vector ( <formula id="36">$x_1$</formula>-axis).</para>
-</listitem><listitem><para>The second colum corresponds to the normalized second input normal vector ( <formula id="37">$x_2$</formula>-axis).</para>
-</listitem><listitem><para>The third column is the normalized cross product of the first two columns ( <formula id="38">$x_3$</formula>-axis). </para>
+<listitem><para>The first column corresponds to the normalized first input normal vector ( <formula id="40">$x_1$</formula>-axis).</para>
+</listitem><listitem><para>The second colum corresponds to the normalized second input normal vector ( <formula id="41">$x_2$</formula>-axis).</para>
+</listitem><listitem><para>The third column is the normalized cross product of the first two columns ( <formula id="42">$x_3$</formula>-axis). </para>
 </listitem></itemizedlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="482" column="26" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="482" declcolumn="26"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="534" column="26" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="534" declcolumn="26"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1adebc2432366832f97c34c377d24d4261" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="_marmot_typedefs_8h_1a182d047cb088cfa1dfa13ea27785622d" kindref="member">Marmot::Math::Matrix3d</ref></type>
@@ -1515,11 +1621,11 @@ The orthonormal coordinate system is constructed such that:<itemizedlist>
 </parameterlist>
 <simplesect kind="return"><para>The tensor represented in the local coordinate system as a 3x3 matrix.</para>
 </simplesect>
-The transformation is performed as: <formula id="39">$ T_{local} = Q^T \, T_{global} \, Q $</formula>, where <formula id="40">$ Q $</formula> is the transformation matrix. </para>
+The transformation is performed as: <formula id="43">$ T_{local} = Q^T \, T_{global} \, Q $</formula>, where <formula id="44">$ Q $</formula> is the transformation matrix. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="495" column="26" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="495" declcolumn="26"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="547" column="26" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="547" declcolumn="26"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_math_8h_1abbe32fe2bc90fcd454c73e7703756ef4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="_marmot_typedefs_8h_1a182d047cb088cfa1dfa13ea27785622d" kindref="member">Marmot::Math::Matrix3d</ref></type>
@@ -1558,11 +1664,11 @@ The transformation is performed as: <formula id="39">$ T_{local} = Q^T \, T_{glo
 </parameterlist>
 <simplesect kind="return"><para>The tensor represented in the global coordinate system as a 3x3 matrix.</para>
 </simplesect>
-The transformation is performed as: <formula id="41">$ T_{global} = Q \, T_{local} \, Q^T $</formula>, where <formula id="40">$ Q $</formula> is the transformation matrix. </para>
+The transformation is performed as: <formula id="45">$ T_{global} = Q \, T_{local} \, Q^T $</formula>, where <formula id="44">$ Q $</formula> is the transformation matrix. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="508" column="26" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="508" declcolumn="26"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" line="560" column="26" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotMath.h" declline="560" declcolumn="26"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_eigen_systems_8h_1a6875b17c5951047ce4a1196823a15083" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>

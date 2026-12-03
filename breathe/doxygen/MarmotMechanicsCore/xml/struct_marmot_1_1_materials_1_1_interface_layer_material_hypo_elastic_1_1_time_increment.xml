@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1_1_time_increment" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::Materials::InterfaceLayerMaterialHypoElastic::TimeIncrement</compoundname>
+    <includes refid="_marmot_interface_layer_material_hypo_elastic_8h" local="no">MarmotInterfaceLayerMaterialHypoElastic.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1_1_time_increment_1a6cd0338258818f038100b83d0070ecf6" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Marmot::Materials::InterfaceLayerMaterialHypoElastic::TimeIncrement::timeOld</definition>
+        <argsstring></argsstring>
+        <name>timeOld</name>
+        <qualifiedname>Marmot::Materials::InterfaceLayerMaterialHypoElastic::TimeIncrement::timeOld</qualifiedname>
+        <briefdescription>
+<para>time at the beginning of the increment </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" line="62" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1_1_time_increment_1aab71caeb745390a7a2198b7d6d45ff49" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Marmot::Materials::InterfaceLayerMaterialHypoElastic::TimeIncrement::dT</definition>
+        <argsstring></argsstring>
+        <name>dT</name>
+        <qualifiedname>Marmot::Materials::InterfaceLayerMaterialHypoElastic::TimeIncrement::dT</qualifiedname>
+        <briefdescription>
+<para>time increment </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" line="63" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" bodystart="63" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Time at the beginning of the increment and time increment. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" line="61" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" bodystart="61" bodyend="64"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1_1_time_increment_1aab71caeb745390a7a2198b7d6d45ff49" prot="public" virt="non-virtual"><scope>Marmot::Materials::InterfaceLayerMaterialHypoElastic::TimeIncrement</scope><name>dT</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1_1_time_increment_1a6cd0338258818f038100b83d0070ecf6" prot="public" virt="non-virtual"><scope>Marmot::Materials::InterfaceLayerMaterialHypoElastic::TimeIncrement</scope><name>timeOld</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

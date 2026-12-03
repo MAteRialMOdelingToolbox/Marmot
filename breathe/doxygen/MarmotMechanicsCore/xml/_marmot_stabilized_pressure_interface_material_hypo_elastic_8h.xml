@@ -1,0 +1,186 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_marmot_stabilized_pressure_interface_material_hypo_elastic_8h" kind="file" language="C++">
+    <compoundname>MarmotStabilizedPressureInterfaceMaterialHypoElastic.h</compoundname>
+    <includes refid="_marmot_two_face_interface_material_hypo_elastic_8h" local="yes">Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h</includes>
+    <includes local="no">string</includes>
+    <incdepgraph>
+      <node id="4">
+        <label>Marmot/MarmotInterfaceLayerMaterialHypoElastic.h</label>
+        <link refid="_marmot_interface_layer_material_hypo_elastic_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>Marmot/MarmotMaterialHypoElastic.h</label>
+        <link refid="_marmot_material_hypo_elastic_8h_source"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h</label>
+        <link refid="_marmot_stabilized_pressure_interface_material_hypo_elastic_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h</label>
+        <link refid="_marmot_two_face_interface_material_hypo_elastic_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>Eigen/Core</label>
+      </node>
+      <node id="3">
+        <label>Marmot/MarmotFastorTensorBasics.h</label>
+      </node>
+      <node id="8">
+        <label>Marmot/MarmotPortability.h</label>
+      </node>
+      <node id="5">
+        <label>Marmot/MarmotStateHelpers.h</label>
+      </node>
+      <node id="9">
+        <label>Marmot/MarmotTypedefs.h</label>
+      </node>
+      <node id="10">
+        <label>algorithm</label>
+      </node>
+      <node id="11">
+        <label>cmath</label>
+      </node>
+      <node id="13">
+        <label>memory</label>
+      </node>
+      <node id="14">
+        <label>string</label>
+      </node>
+      <node id="6">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="class_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic" prot="public">Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic</innerclass>
+    <innerclass refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state" prot="public">Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::State</innerclass>
+    <innerclass refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents" prot="public">Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Tangents</innerclass>
+    <innerclass refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_deformation" prot="public">Marmot::Materials::StabilizedPressureInterfaceMaterialHypoElastic::Deformation</innerclass>
+    <innernamespace refid="namespace_marmot">Marmot</innernamespace>
+    <innernamespace refid="namespace_marmot_1_1_materials">Marmot::Materials</innernamespace>
+    <briefdescription>
+<para>Equilibrated two-face hypoelastic interface material with an independent pressure. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*<sp/>---------------------------------------------------------------------</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*<sp/><sp/>_<sp/>__<sp/>___<sp/><sp/><sp/>__<sp/>_<sp/>_<sp/>__<sp/>_<sp/>__<sp/>___<sp/><sp/><sp/>___<sp/>|<sp/>|_</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/>|<sp/>&apos;_<sp/>`<sp/>_<sp/>\<sp/>/<sp/>_`<sp/>|<sp/>&apos;__|<sp/>&apos;_<sp/>`<sp/>_<sp/>\<sp/>/<sp/>_<sp/>\|<sp/>__|</highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>|<sp/>|<sp/>|<sp/>|<sp/>|<sp/>|<sp/>(_|<sp/>|<sp/>|<sp/><sp/>|<sp/>|<sp/>|<sp/>|<sp/>|<sp/>|<sp/>(_)<sp/>|<sp/>|_</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*<sp/>|_|<sp/>|_|<sp/>|_|\__,_|_|<sp/><sp/>|_|<sp/>|_|<sp/>|_|\___/<sp/>\__|</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/>*<sp/>Unit<sp/>of<sp/>Strength<sp/>of<sp/>Materials<sp/>and<sp/>Structural<sp/>Analysis</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/>*<sp/>University<sp/>of<sp/>Innsbruck,</highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/>*<sp/>2020<sp/>-<sp/>today</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/>*<sp/>festigkeitslehre@uibk.ac.at</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*<sp/>Alexandros<sp/>Stathas<sp/>alexandros.stathas@boku.ac.at</highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*<sp/>This<sp/>file<sp/>is<sp/>part<sp/>of<sp/>the<sp/>MAteRialMOdellingToolbox<sp/>(marmot).</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/>*<sp/>This<sp/>library<sp/>is<sp/>free<sp/>software;<sp/>you<sp/>can<sp/>redistribute<sp/>it<sp/>and/or</highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/>*<sp/>modify<sp/>it<sp/>under<sp/>the<sp/>terms<sp/>of<sp/>the<sp/>GNU<sp/>Lesser<sp/>General<sp/>Public</highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/>*<sp/>License<sp/>as<sp/>published<sp/>by<sp/>the<sp/>Free<sp/>Software<sp/>Foundation;<sp/>either</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/>*<sp/>version<sp/>2.1<sp/>of<sp/>the<sp/>License,<sp/>or<sp/>(at<sp/>your<sp/>option)<sp/>any<sp/>later<sp/>version.</highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/>*<sp/>The<sp/>full<sp/>text<sp/>of<sp/>the<sp/>license<sp/>can<sp/>be<sp/>found<sp/>in<sp/>the<sp/>file<sp/>LICENSE.md<sp/>at</highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/>*<sp/>the<sp/>top<sp/>level<sp/>directory<sp/>of<sp/>marmot.</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*<sp/>---------------------------------------------------------------------</highlight></codeline>
+<codeline lineno="26"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_marmot_two_face_interface_material_hypo_elastic_8h" kindref="compound">Marmot/MarmotTwoFaceInterfaceMaterialHypoElastic.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">Marmot::Materials<sp/>{</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="80" refid="class_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic" refkind="compound"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1ab2248b0135106904cb81bede7c534eaf" kindref="member">StabilizedPressureInterfaceMaterialHypoElastic</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="class_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1a90ac3a0cd538f3868dd05f31be7d3976" kindref="member">TwoFaceInterfaceMaterialHypoElastic</ref><sp/>{</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="96" refid="class_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1ab2248b0135106904cb81bede7c534eaf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1ab2248b0135106904cb81bede7c534eaf" kindref="member">StabilizedPressureInterfaceMaterialHypoElastic</ref>(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>materialName,</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal">*<sp/><sp/><sp/><sp/><sp/><sp/>matProperties_,</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>nMaterialProperties_,</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>materialNumber_<sp/>);</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight></codeline>
+<codeline lineno="105" refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state" kindref="compound">State</ref><sp/>{</highlight></codeline>
+<codeline lineno="106" refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1a7a0297608a3aaefe21a1ccb7ef05a927" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a61f2ab5df86e179f5f50ef1d4f567450" kindref="member">Tensor3d</ref><sp/><sp/><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1a7a0297608a3aaefe21a1ccb7ef05a927" kindref="member">generalizedForce</ref>;<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="107" refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1a787b2a010b581858f482b862c1b3dc3e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a410b0b81580a10afa1c4b88a7e452580" kindref="member">Tensor33d</ref><sp/><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1a787b2a010b581858f482b862c1b3dc3e" kindref="member">surfaceStressPlus</ref>;<sp/><sp/></highlight></codeline>
+<codeline lineno="108" refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1a5339b036c8ac85c0f353b9d8e4f5bc5a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a410b0b81580a10afa1c4b88a7e452580" kindref="member">Tensor33d</ref><sp/><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1a5339b036c8ac85c0f353b9d8e4f5bc5a" kindref="member">surfaceStressMinus</ref>;<sp/></highlight></codeline>
+<codeline lineno="109" refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1af85b1f6cfd4d9b2e64952c97096f7063" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1af85b1f6cfd4d9b2e64952c97096f7063" kindref="member">volumetricResidual</ref>;<sp/></highlight></codeline>
+<codeline lineno="110" refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1a68804d8ae1d273200ef6a4a8e377f180" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal">*<sp/><sp/><sp/><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state_1a68804d8ae1d273200ef6a4a8e377f180" kindref="member">stateVars</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"></highlight></codeline>
+<codeline lineno="120" refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents" kindref="compound">Tangents</ref><sp/>:<sp/><ref refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_tangents" kindref="compound">TwoFaceInterfaceMaterialHypoElastic::Tangents</ref><sp/>{</highlight></codeline>
+<codeline lineno="121" refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1aef153367b40b386938d36f8d53572a1f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a61f2ab5df86e179f5f50ef1d4f567450" kindref="member">Tensor3d</ref><sp/><sp/><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1aef153367b40b386938d36f8d53572a1f" kindref="member">Q_wp</ref>;<sp/><sp/></highlight></codeline>
+<codeline lineno="122" refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a1468829fdea37ace6892c8b9c70cb3ea" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a410b0b81580a10afa1c4b88a7e452580" kindref="member">Tensor33d</ref><sp/><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a1468829fdea37ace6892c8b9c70cb3ea" kindref="member">Q_App</ref>;<sp/></highlight></codeline>
+<codeline lineno="123" refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1adfbfbe77b1316513b28288d0a03d5bc6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a410b0b81580a10afa1c4b88a7e452580" kindref="member">Tensor33d</ref><sp/><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1adfbfbe77b1316513b28288d0a03d5bc6" kindref="member">Q_Amp</ref>;<sp/></highlight></codeline>
+<codeline lineno="124" refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a5d9684e1084fa355351787fcb5ed62d4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a61f2ab5df86e179f5f50ef1d4f567450" kindref="member">Tensor3d</ref><sp/><sp/><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a5d9684e1084fa355351787fcb5ed62d4" kindref="member">Q_pw</ref>;<sp/><sp/></highlight></codeline>
+<codeline lineno="125" refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a73b7c5fe397356b7b1b96454712f59f0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a410b0b81580a10afa1c4b88a7e452580" kindref="member">Tensor33d</ref><sp/><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a73b7c5fe397356b7b1b96454712f59f0" kindref="member">Q_pAp</ref>;<sp/></highlight></codeline>
+<codeline lineno="126" refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a91e4d262caf28535fc7fe9e9a779062f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a410b0b81580a10afa1c4b88a7e452580" kindref="member">Tensor33d</ref><sp/><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a91e4d262caf28535fc7fe9e9a779062f" kindref="member">Q_pAm</ref>;<sp/></highlight></codeline>
+<codeline lineno="127" refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a9feee46ba10e7bfdc134dff744abbed4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents_1a9feee46ba10e7bfdc134dff744abbed4" kindref="member">Q_pp</ref>;<sp/><sp/></highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"></highlight></codeline>
+<codeline lineno="131" refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_deformation" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_deformation" kindref="compound">Deformation</ref><sp/>:<sp/><ref refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_deformation" kindref="compound">TwoFaceInterfaceMaterialHypoElastic::Deformation</ref><sp/>{</highlight></codeline>
+<codeline lineno="132" refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_deformation_1a14bacbe56740f55b753c7ceb07fd7f51" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_deformation_1a14bacbe56740f55b753c7ceb07fd7f51" kindref="member">pressure</ref>;<sp/><sp/></highlight></codeline>
+<codeline lineno="133" refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_deformation_1a05df879437bc6688b2232e529a63c042" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_deformation_1a05df879437bc6688b2232e529a63c042" kindref="member">dPressure</ref>;<sp/></highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight></codeline>
+<codeline lineno="147" refid="class_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1ab6e74513e476903b346ad1b7aaa0f790" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1ab6e74513e476903b346ad1b7aaa0f790" kindref="member">computeStress</ref>(<sp/><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_state" kindref="compound">State</ref>&amp;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>state,</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_tangents" kindref="compound">Tangents</ref>&amp;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tangents,</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="struct_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1_1_deformation" kindref="compound">Deformation</ref>&amp;<sp/><sp/><sp/>deformation,</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="struct_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1_1_time_increment" kindref="compound">TimeIncrement</ref>&amp;<sp/>timeIncrement<sp/>);</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"></highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">protected</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="153" refid="class_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1a7cbce9eefc04bf4f3c0c74b982305a22" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/><ref refid="class_marmot_1_1_materials_1_1_stabilized_pressure_interface_material_hypo_elastic_1a7cbce9eefc04bf4f3c0c74b982305a22" kindref="member">bulkModulus</ref>;<sp/></highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/>};</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"></highlight></codeline>
+<codeline lineno="156"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Marmot::Materials</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotStabilizedPressureInterfaceMaterialHypoElastic.h"/>
+  </compounddef>
+</doxygen>
