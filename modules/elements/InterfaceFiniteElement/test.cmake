@@ -3,3 +3,9 @@ SET(CURR_TEST_SOURCE_DIR "${CMAKE_CURRENT_LIST_DIR}/test")
 
 # Tests for InterfaceFiniteElement
 add_marmot_test("TestInterfaceFiniteElement" "${CURR_TEST_SOURCE_DIR}/TestInterfaceFiniteElement.cpp")
+
+# Tests for EquilibratedInterfaceFiniteElement
+add_marmot_test("TestEquilibratedInterfaceFiniteElement" "${CURR_TEST_SOURCE_DIR}/TestEquilibratedInterfaceFiniteElement.cpp" REQUIRES LinearElastic VonMises)
+
+# Tests for StabilizedPressureInterfaceFiniteElement
+add_marmot_test("TestStabilizedPressureInterfaceFiniteElement" "${CURR_TEST_SOURCE_DIR}/TestStabilizedPressureInterfaceFiniteElement.cpp" REQUIRES LinearElastic VonMises)

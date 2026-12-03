@@ -72,10 +72,55 @@ Elements
      - 8
      - Three-dimensional interface element between two bilinear quadrilaterals (4 bottom and 4 top nodes), Gauss
        rule ``gauss( 2 )`` (2x2 points)
+   * - ``YIQUAD4``
+     - 8
+     - As ``IQUAD4``, with the :ref:`equilibrated two-face interface material <equilibratedinterfacematerialhypoelastic>`
+   * - ``YILINE2``
+     - 4
+     - Two-dimensional counterpart of ``YIQUAD4``
+   * - ``YIQUAD4_STABP_MINI``
+     - 8
+     - As ``YIQUAD4``, with an independent nodal pressure on the face :math:`-` and a condensed bubble, see
+       :ref:`stabilizedpressureinterfacefiniteelement`
 
-The class is a template in the spatial dimension and the number of nodes. Besides the registered
-three-dimensional ``IQUAD4``, a two-dimensional instantiation embeds its quadrature-point state in the
-three-dimensional material layout.
+The prefix ``Y`` marks the elements with two faces that carry their own state; it has no further meaning.
+``STABP`` stands for the stabilized independent pressure and ``MINI`` for the bubble of the MINI element that
+stabilizes it.
+
+Both faces of an element have the same nodes on their side: the first half of the nodes is the face :math:`-`
+(bottom), the second half the face :math:`+` (top), and the jump is
+:math:`\mathbf{w} = \mathbf{u}^{+} - \mathbf{u}^{-}`. The vectors of the element hold the face :math:`-` first, while
+the values at the faces that are handed to the materials hold the face :math:`+` first,
+:math:`[\mathbf{u}^{+}, \mathbf{u}^{-}]` and :math:`[\mathbf{A}^{+}, \mathbf{A}^{-}]`.
+
+The elements are templates in the spatial dimension and the number of nodes. A two-dimensional instantiation embeds
+its quadrature-point state in the three-dimensional material layout.
+
+The elements are built from two parts. ``InterfaceFiniteElementBase`` holds what all interface elements have in
+common: the geometry of the interface and of its quadrature points, the nodes, degrees of freedom and state
+variables, the assignment of the material and the kinematic increments at the quadrature points. A *formulation*
+supplies what differs between the elements: the interface material, the state variables stored at a quadrature
+point, and the evaluation of the element, ``computeElementKernels``, together with the assembly of the residual and
+the tangent. The concept ``InterfaceFormulation`` states what a formulation provides. A formulation whose quadrature
+points are independent evaluates them one after the other with ``integrateQuadraturePoints``.
+``DisplacementJumpFormulation`` is the formulation described above, and ``InterfaceFiniteElement`` is the base with
+this formulation.
+
+The ``Y`` elements use ``EquilibratedTwoFaceFormulation``. Each face keeps its own surface gradient
+:math:`\mathbf{A}^{\pm}`, and the material condenses the normal-gradient jump by enforcing traction equilibrium
+:math:`\boldsymbol{\sigma}^{+}\mathbf{n} = \boldsymbol{\sigma}^{-}\mathbf{n}`. The faces may be separated: the
+normal is oriented from the face :math:`-` to the face :math:`+`, and nodes with a connector that has no component
+along the normal are rejected when the element is initialized. What the two-face formulations share is in
+``TwoFaceInterfaceFormulation.h``, as the two-face materials share ``TwoFaceInterfaceMaterialHypoElastic``. The
+residual is
+
+.. math::
+
+   \mathbf{P}_e = \sum_{qp} \Big( \mathbf{N}_{\mathrm{jump}}^\mathsf{T}\mathbf{f}
+     + \mathbf{B}_{+}^\mathsf{T}\mathbf{S}^{+} + \mathbf{B}_{-}^\mathsf{T}\mathbf{S}^{-} \Big) J_0\, w,
+
+and the tangent is assembled from the nine blocks of the condensed material tangent over
+:math:`(\mathbf{w}, \mathbf{A}^{+}, \mathbf{A}^{-})`.
 
 Properties
 ----------
@@ -94,5 +139,11 @@ surface strains, followed by the state variables of the interface material (padd
 Implementation
 --------------
 
-.. doxygenclass:: Marmot::Discretizations::Elements::InterfaceFiniteElement
+.. doxygenclass:: Marmot::Discretizations::Elements::InterfaceFiniteElementBase
    :allow-dot-graphs:
+
+.. doxygenstruct:: Marmot::Discretizations::Elements::DisplacementJumpFormulation
+   :members:
+
+.. doxygenstruct:: Marmot::Discretizations::Elements::EquilibratedTwoFaceFormulation
+   :members:

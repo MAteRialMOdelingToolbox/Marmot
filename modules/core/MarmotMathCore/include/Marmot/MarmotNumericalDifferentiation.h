@@ -94,6 +94,21 @@ namespace Marmot::Math::Differentiation::Numerical {
    */
   Eigen::MatrixXd centralDifference( const vector_to_vector_function_type& F, const Eigen::VectorXd& X );
 
+  /** @brief Approximates the Jacobian matrix of a vector function F at point X using the central difference method
+   * with a given relative step.
+   *  @param F The vector function for which the Jacobian matrix is to be approximated.
+   *  @param X The point at which the Jacobian matrix is to be approximated.
+   *  @param relativeStep The relative step \f$ \delta \f$.
+   *  @return The approximated Jacobian matrix of F at point X.
+   *
+   *  As centralDifference( F, X ), with \f$ h = \delta \max(1, |X_j|) \f$. A step smaller than
+   *  \f$ \sqrt[3]{\epsilon} \f$ suits a function with a kink close to X, for instance at a yield surface, which the
+   *  default step would cross.
+   */
+  Eigen::MatrixXd centralDifference( const vector_to_vector_function_type& F,
+                                     const Eigen::VectorXd&                X,
+                                     double                                relativeStep );
+
   namespace Complex {
 
     /// A variable representing \f$ 0 + 1i \f$

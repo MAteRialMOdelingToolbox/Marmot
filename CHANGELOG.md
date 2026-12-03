@@ -7,6 +7,11 @@ All notable changes to Marmot are documented in this file. The format follows
 ## [Unreleased]
 
 ### Added
+- `MARMOT_EXTRA_MODULE_DIRS`: further directories laid out like `modules/` whose modules are built into
+  `libMarmot` too, e.g. those of a private repository. Marmot can be added to another CMake project with
+  `add_subdirectory` (it now uses `PROJECT_SOURCE_DIR`/`PROJECT_BINARY_DIR` instead of `CMAKE_SOURCE_DIR`/
+  `CMAKE_BINARY_DIR`). A module name used twice across all module directories, filtered out or not, fails
+  configuring.
 - Marmot's own automatic differentiation types, without dependencies (`Math::Differentiation::Automatic`):
   - `ScalarMode::Dual< T >` / `ScalarMode::HyperDual< order >` (`MarmotAutomaticDifferentiationScalarMode.h`):
     nested hyper-dual numbers of any order, and `ScalarMode::Taylor< order >`, univariate truncated Taylor numbers.
@@ -288,6 +293,21 @@ All notable changes to Marmot are documented in this file. The format follows
   out-of-plane stretch increment ΔF_33 (`addToOutOfPlaneStretchIncrement`, `outOfPlaneStretchIncrement`) and return
   the out-of-plane stress τ_33 and tangents (`OutOfPlaneTangents`, `MarmotOutOfPlaneTangents.h`); plane strain is
   unchanged.
+- `elements/InterfaceFiniteElement`: the equilibrated two-face interface elements `YIQUAD4` and `YILINE2`, whose two
+  faces carry their own state and are coupled by the traction equilibrium of the layer, and `YIQUAD4_STABP_MINI`,
+  the same element with an independent nodal pressure stabilized by a condensed bubble, for incompressible (perfectly
+  plastic von Mises) layers. Their materials `EquilibratedInterfaceMaterialHypoElastic` and
+  `StabilizedPressureInterfaceMaterialHypoElastic` turn any registered hypoelastic material into the law of the
+  layer and share the base class `TwoFaceInterfaceMaterialHypoElastic`.
+- `InterfaceFiniteElementBase`, the common base of the interface elements, with the concepts
+  `InterfaceFormulation` and `InterfaceFormulationWithExtraDofs` of its formulations; `IQUAD4` and `ILINE2` are built
+  on it with unchanged results.
+- `Marmot::Math::backtrackingLineSearch`, the derivative `Spatial2D::Quad4::dBubbleDXi` of the bubble function in
+  `MarmotFiniteElementCore`, the einsum index `mnkl` in `Marmot::Math::Tensors::FastorIndices`, and
+  `Marmot::Math::Differentiation::Numerical::centralDifference( F, X, relativeStep )` with a given relative step.
+- `InterfaceLayerMaterialHypoElastic`, the common base of the interface materials with the properties, the
+  thickness and the state layout, and `InterfaceMaterialHelperFunctions::baseMaterialProperties` and
+  `createBaseMaterial`, shared by all interface materials to set up their bulk material.
 
 ### Changed
 - `StressMeasures::FirstOrder::KirchhoffStressAndTangentFromPK2( PK2, dPK2_dC, F )`: the Kirchhoff stress and its
