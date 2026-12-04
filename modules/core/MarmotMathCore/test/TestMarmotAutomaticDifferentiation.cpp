@@ -56,11 +56,7 @@ void testADForVectorValuedFunctions()
   // check jacobian with dual2nd: F( x ) = ( x0 x1, x1^2, x0 + x2^3 ), with x carrying its derivative with respect to an
   // outer variable t (dx/dt = s); F_ and J_ must carry dF/dt and dJ/dt
   auto vector_func_2nd = [&]( const VectorXdual2nd& x ) {
-    VectorXdual2nd res( 3 );
-    res( 0 ) = x( 0 ) * x( 1 );
-    res( 1 ) = x( 1 ) * x( 1 );
-    res( 2 ) = x( 0 ) + x( 2 ) * x( 2 ) * x( 2 );
-    return res;
+    return ( VectorXdual2nd( 3 ) << x( 0 ) * x( 1 ), x( 1 ) * x( 1 ), x( 0 ) + x( 2 ) * x( 2 ) * x( 2 ) ).finished();
   };
 
   const double x[3] = { 1.5, -0.5, 2.0 }, s[3] = { 0.5, -1.0, 2.0 };
@@ -143,21 +139,15 @@ void testNonSquareJacobians()
 
   // dynamic size, dual: one evaluation per variable
   {
-    const auto [F, J] = dF_dX(
-      []( const VectorXdual& x_ ) {
-        VectorXdual F_( 2 );
-        F_( 0 ) = x_( 0 ) * x_( 1 ) + x_( 2 );
-        F_( 1 ) = exp( x_( 0 ) );
-        return F_;
-      },
-      Eigen::VectorXd( x ) );
+    const auto
+      [F,
+       J]              = dF_dX( []( const VectorXdual&
+                         x_ ) { return ( VectorXdual( 2 ) << x_( 0 ) * x_( 1 ) + x_( 2 ), exp( x_( 0 ) ) ).finished(); },
+                   Eigen::VectorXd( x ) );
     const auto [G, dG] = dF_dX(
       []( const VectorXdual& y_ ) {
-        VectorXdual G_( 3 );
-        G_( 0 ) = y_( 0 ) * y_( 1 );
-        G_( 1 ) = y_( 0 ) * y_( 0 );
-        G_( 2 ) = y_( 0 ) + y_( 1 ) * y_( 1 ) * y_( 1 );
-        return G_;
+        return ( VectorXdual( 3 ) << y_( 0 ) * y_( 1 ), y_( 0 ) * y_( 0 ), y_( 0 ) + y_( 1 ) * y_( 1 ) * y_( 1 ) )
+          .finished();
       },
       Eigen::VectorXd( y ) );
     check( F, J, FRef, dFRef, "dF_dX with 3 variables and 2 components" );
@@ -175,10 +165,7 @@ void testNonSquareJacobians()
     }
     const auto [F, J] = dF_dX_2nd(
       []( const VectorXdual2nd& x_ ) {
-        VectorXdual2nd F_( 2 );
-        F_( 0 ) = x_( 0 ) * x_( 1 ) + x_( 2 );
-        F_( 1 ) = x_( 0 ) * x_( 0 );
-        return F_;
+        return ( VectorXdual2nd( 2 ) << x_( 0 ) * x_( 1 ) + x_( 2 ), x_( 0 ) * x_( 0 ) ).finished();
       },
       XDual );
     const double F2[2]     = { x( 0 ) * x( 1 ) + x( 2 ), x( 0 ) * x( 0 ) };
@@ -218,26 +205,16 @@ void testNonSquareJacobians()
 
   // no variables: the Jacobian has no columns, the value is still evaluated
   {
-    const auto [F, J] = dF_dX(
-      []( const VectorXdual& ) {
-        VectorXdual F_( 2 );
-        F_( 0 ) = dual( 1.5 );
-        F_( 1 ) = dual( -2.0 );
-        return F_;
-      },
-      Eigen::VectorXd( 0 ) );
+    const auto
+      [F, J] = dF_dX( []( const VectorXdual& ) { return ( VectorXdual( 2 ) << dual( 1.5 ), dual( -2.0 ) ).finished(); },
+                      Eigen::VectorXd( 0 ) );
     throwExceptionOnFailure( F.rows() == 2 && J.rows() == 2 && J.cols() == 0,
                              "Error in the sizes of dF_dX without variables" );
     throwExceptionOnFailure( checkIfEqual( F( 0 ), 1.5, 1e-14 ) && checkIfEqual( F( 1 ), -2.0, 1e-14 ),
                              "Error in the value of dF_dX without variables" );
 
     const auto [F2nd, J2nd] = dF_dX_2nd(
-      []( const VectorXdual2nd& ) {
-        VectorXdual2nd F_( 2 );
-        F_( 0 ) = dual2nd( 1.5 );
-        F_( 1 ) = dual2nd( -2.0 );
-        return F_;
-      },
+      []( const VectorXdual2nd& ) { return ( VectorXdual2nd( 2 ) << dual2nd( 1.5 ), dual2nd( -2.0 ) ).finished(); },
       VectorXdual( 0 ) );
     throwExceptionOnFailure( F2nd.rows() == 2 && J2nd.rows() == 2 && J2nd.cols() == 0,
                              "Error in the sizes of dF_dX_2nd without variables" );
