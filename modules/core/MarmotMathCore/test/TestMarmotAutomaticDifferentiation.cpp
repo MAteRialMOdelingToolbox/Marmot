@@ -215,6 +215,36 @@ void testNonSquareJacobians()
     dHRef << 2. * y( 0 ), 0., y( 1 ), y( 0 );
     check( H, J, HRef, dHRef, "dF_dX< 2 >" );
   }
+
+  // no variables: the Jacobian has no columns, the value is still evaluated
+  {
+    const auto [F, J] = dF_dX(
+      []( const VectorXdual& ) {
+        VectorXdual F_( 2 );
+        F_( 0 ) = dual( 1.5 );
+        F_( 1 ) = dual( -2.0 );
+        return F_;
+      },
+      Eigen::VectorXd( 0 ) );
+    throwExceptionOnFailure( F.rows() == 2 && J.rows() == 2 && J.cols() == 0,
+                             "Error in the sizes of dF_dX without variables" );
+    throwExceptionOnFailure( checkIfEqual( F( 0 ), 1.5, 1e-14 ) && checkIfEqual( F( 1 ), -2.0, 1e-14 ),
+                             "Error in the value of dF_dX without variables" );
+
+    const auto [F2nd, J2nd] = dF_dX_2nd(
+      []( const VectorXdual2nd& ) {
+        VectorXdual2nd F_( 2 );
+        F_( 0 ) = dual2nd( 1.5 );
+        F_( 1 ) = dual2nd( -2.0 );
+        return F_;
+      },
+      VectorXdual( 0 ) );
+    throwExceptionOnFailure( F2nd.rows() == 2 && J2nd.rows() == 2 && J2nd.cols() == 0,
+                             "Error in the sizes of dF_dX_2nd without variables" );
+    throwExceptionOnFailure( checkIfEqual( value( F2nd( 0 ) ), 1.5, 1e-14 ) &&
+                               checkIfEqual( value( F2nd( 1 ) ), -2.0, 1e-14 ),
+                             "Error in the value of dF_dX_2nd without variables" );
+  }
 }
 
 void testShiftTo2ndOrderDualForVectors()
