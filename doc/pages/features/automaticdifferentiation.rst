@@ -241,7 +241,7 @@ function chosen.
      - :math:`f(x),\ f'(x),\ \dots,\ f^{(\mathrm{order})}(x)`
      - ``Taylor< order >``
      - 1
-   * - ``dF_dX< n >``
+   * - ``dF_dX< m, n >``
      - :math:`\boldsymbol{F},\ \partial\boldsymbol{F}/\partial\boldsymbol{X}`
      - ``JacobianDual< n >``
      - 1
@@ -272,8 +272,10 @@ function chosen.
      - 1
 
 Lower case :math:`f` is a scalar function, :math:`x` and :math:`s` are scalars, :math:`\boldsymbol{X}` is an Eigen
-vector with :math:`n` entries and :math:`\boldsymbol{T}` a Fastor tensor with ``nComponents`` components, e.g. 9 for
-a :math:`3\times3` tensor. ``dF_dX< n >`` takes vectors of fixed size, ``dF_dX`` vectors of dynamic size. The three
+vector with :math:`n` entries, :math:`\boldsymbol{F}` one with :math:`m` entries, so that
+:math:`\partial\boldsymbol{F}/\partial\boldsymbol{X}` is an :math:`m\times n` matrix, and :math:`\boldsymbol{T}` a
+Fastor tensor with ``nComponents`` components, e.g. 9 for a :math:`3\times3` tensor. ``dF_dX< m, n >`` takes vectors
+of fixed size, ``dF_dX`` vectors of dynamic size. The three
 last functions are limited to tensors of second order, of size ``dim`` :math:`\times` ``dim``. A derivative with
 respect to a tensor carries the indices of the tensor last: ``dF_dT`` of two second order tensors returns
 :math:`\partial F_{ij} / \partial T_{kl}` as component ``( i, j, k, l )``.
@@ -310,9 +312,27 @@ The Jacobian of a residual vector, as it is needed for a Newton iteration:
      },
      X );
 
+The template arguments of ``dF_dX< m, n >`` are ordered like those of ``Eigen::Matrix< double, m, n >``, the type
+of the Jacobian: :math:`m` is the size of the value, which must be given, and :math:`n` the size of the argument,
+which is deduced from :math:`\boldsymbol{X}`. ``dF_dX< 2 >`` above is the square case. A function with two
+components of four variables:
+
+.. code-block:: cpp
+
+   using scalar = JacobianDual< 4 >;
+
+   const auto [F, dF_dX_] = dF_dX< 2, 4 >(  // dF_dX_ is a 2 x 4 matrix
+     []( const Eigen::Vector< scalar, 4 >& X_ ) {
+       Eigen::Vector< scalar, 2 > F_;
+       F_( 0 ) = X_( 0 ) * X_( 1 ) + X_( 2 );
+       F_( 1 ) = X_( 3 ) * X_( 3 );
+       return F_;
+     },
+     Eigen::Vector4d( 1., 2., 3., 4. ) );
+
 If the number of unknowns is known only at run time, write the function with ``VectorXdual`` and call
-``dF_dX( F, X )`` with an ``Eigen::VectorXd``. It evaluates the function once per unknown; prefer ``dF_dX< n >``
-whenever the size is fixed.
+``dF_dX( F, X )`` with an ``Eigen::VectorXd``. It evaluates the function once per unknown; prefer ``dF_dX< m, n >``
+whenever the sizes are fixed.
 
 Tensors
 .......
