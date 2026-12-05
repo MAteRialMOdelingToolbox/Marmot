@@ -24,7 +24,6 @@
  */
 
 #pragma once
-#include "Marmot/MarmotJournal.h"
 #include "Marmot/MarmotMath.h"
 #include "Marmot/MarmotTypedefs.h"
 
@@ -53,7 +52,7 @@ namespace Marmot::ContinuumMechanics::Algorithms {
     /**
      * @brief Construct a PerezFougetSubstepper.
      * @param initialStepSize   Initial sub-step size as a fraction of the total increment (0, 1].
-     * @param minimumStepSize   Minimum allowable sub-step size; triggers a warning if reached.
+     * @param minimumStepSize   Minimum allowable sub-step size; decreaseSubstepSize() fails below it.
      * @param scaleUpFactor     Factor by which the sub-step size is increased after @p nPassesToIncrease successes.
      * @param scaleDownFactor   Factor applied to the sub-step size when convergence fails.
      * @param nPassesToIncrease Number of successful sub-steps before the step size may be increased.
@@ -156,13 +155,7 @@ namespace Marmot::ContinuumMechanics::Algorithms {
 
     currentSubstepSize *= scaleDownFactor;
 
-    if ( currentSubstepSize < minimumStepSize ) {
-      Marmot::Utilities::Journal::warningToMSG( "Substepper: minimum step size reached" );
-      return false;
-    }
-
-    Marmot::Utilities::Journal::notificationToMSG( "Substepper: decreasing the step size" );
-    return true;
+    return currentSubstepSize >= minimumStepSize;
   }
 
   template < int n >

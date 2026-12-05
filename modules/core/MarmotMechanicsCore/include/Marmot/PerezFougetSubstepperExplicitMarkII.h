@@ -24,7 +24,6 @@
  */
 
 #pragma once
-#include "Marmot/MarmotJournal.h"
 #include "Marmot/MarmotTypedefs.h"
 
 /**
@@ -158,13 +157,7 @@ namespace Marmot::ContinuumMechanics::Algorithms {
 
     currentSubstepSize *= scaleDownFactor;
 
-    if ( currentSubstepSize < minimumStepSize ) {
-      Marmot::Utilities::Journal::warningToMSG( "Substepper: minimum step size reached" );
-      return false;
-    }
-
-    Marmot::Utilities::Journal::notificationToMSG( "Substepper: decreasing the step size" );
-    return true;
+    return currentSubstepSize >= minimumStepSize;
   }
 
   template < int n >
