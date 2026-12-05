@@ -72,7 +72,11 @@ namespace Marmot::ContinuumMechanics::Algorithms {
     double getNextSubstep();
     /// get the total finished progress of the subincrementation process
     double getFinishedProgress();
-    /// decrease the next subincrement
+    /**
+     * @brief Discard the current subincrement and retry it with a smaller size.
+     * @return false if the smaller size falls below the minimum step size, i.e. the subincrementation has failed;
+     *         true otherwise.
+     */
     bool decreaseSubstepSize();
 
     /**
@@ -166,10 +170,13 @@ namespace Marmot::ContinuumMechanics::Algorithms {
 
     currentSubstepSize *= scaleDownFactor;
 
-    if ( currentSubstepSize < minimumStepSize )
-      return Marmot::Utilities::Journal::warningToMSG( "UMAT: Substepper: Minimal stepzsize reached" );
-    else
-      return Marmot::Utilities::Journal::notificationToMSG( "UMAT: Substepper: Decreasing stepsize" );
+    if ( currentSubstepSize < minimumStepSize ) {
+      Marmot::Utilities::Journal::warningToMSG( "Substepper: minimum step size reached" );
+      return false;
+    }
+
+    Marmot::Utilities::Journal::notificationToMSG( "Substepper: decreasing the step size" );
+    return true;
   }
 
   template < int s >
