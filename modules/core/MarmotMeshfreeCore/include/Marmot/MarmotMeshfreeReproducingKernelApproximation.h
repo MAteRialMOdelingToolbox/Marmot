@@ -103,10 +103,11 @@ namespace Marmot::Discretizations::Meshfree {
    * @f$ D_{kk} = M_{kk}^{-1/2} @f$ (conditionOfMomentMatrix()): the scaling makes it independent of the unit of length
    * and of a constant factor of the kernels. Without a limit (the default, @f$ \kappa_\mathrm{max} = \infty @f$) the
    * condition is not computed; with a limit, a point below it is evaluated exactly as without one, and a moment
-   * matrix of order @f$ n \ge 1 @f$ that is singular is evaluated with a lower order as well (only a point that no
-   * kernel covers still throws). The lower order costs the point its polynomial completeness: the shape functions
-   * jump where the condition crosses the limit, in space and in time, and a particle integrated with such a point no
-   * longer passes the patch test of that order.
+   * matrix of order @f$ n \ge 1 @f$ that is singular is evaluated with a lower order as well. A point that no kernel
+   * covers has no moment matrix at all; with a limit it takes the nearest candidate kernel alone
+   * (evaluateAtAnUncoveredPoint()): the Shepard function of a single kernel, continued beyond its support. The lower
+   * order costs the point its polynomial completeness: the shape functions jump where the condition crosses the limit,
+   * in space and in time, and a particle integrated with such a point no longer passes the patch test of that order.
    *
    * See ReproducingKernelApproximationImplicit for the variant with implicit gradients.
    */
@@ -155,6 +156,32 @@ namespace Marmot::Discretizations::Meshfree {
                                  const std::vector< const KernelFunction* >& kernelFunctions,
                                  double*                                     phi,
                                  double*                                     dPhi_dx ) const;
+
+    /**
+     * @brief The shape functions of a point that no candidate kernel covers, with a limit on the condition of the
+     * moment matrix: the candidate kernel whose centre is nearest to the point alone, @f$ \Psi_A = 1 @f$, all others
+     * @f$ 0 @f$, and zero gradients.
+     *
+     * Such a point has no moment matrix (it is infinitely ill-conditioned); the order 0, the last resort of the limit,
+     * is the Shepard functions @f$ \phi_A / \sum_B \phi_B @f$, and the Shepard function of a single covering kernel is
+     * @f$ 1 @f$ wherever that kernel covers the point. As the point leaves the support of its last covering kernel,
+     * this continues that function: the point moves rigidly with the node of the nearest kernel. It happens to a
+     * face point of a particle stretched beyond the supports of all kernels (a fragment thrown off a body); such a
+     * point reproduces nothing but a translation. Without a limit, the point throws as before
+     * (factorizeMomentMatrix()).
+     * @param[in]  coord           Evaluation point @f$ \boldsymbol{x} @f$.
+     * @param[in]  kernelFunctions The @f$ n_\mathrm{c} @f$ candidate kernel functions.
+     * @param[in]  nCovering       The number of kernels that cover the point, from evaluateKernelFunctions().
+     * @param[out] Psi             The shape functions, length @f$ n_\mathrm{c} @f$; written only if the point is
+     *                             handled here.
+     * @param[out] dPsi_dx         Their gradients, column-major @f$ d \times n_\mathrm{c} @f$; nullptr if not needed.
+     * @return Whether the point was handled here: no kernel covers it, a limit is set, and there is a candidate.
+     */
+    bool evaluateAtAnUncoveredPoint( const double*                               coord,
+                                     const std::vector< const KernelFunction* >& kernelFunctions,
+                                     int                                         nCovering,
+                                     double*                                     Psi,
+                                     double*                                     dPsi_dx ) const;
 
     /**
      * @brief The monomial basis @f$ \boldsymbol{H}(\boldsymbol{x} - \boldsymbol{x}_A) @f$ of every covering kernel at

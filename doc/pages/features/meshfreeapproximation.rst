@@ -110,7 +110,12 @@ factor as well. :math:`\kappa` is estimated from an :math:`\boldsymbol{L}\boldsy
 the scaled matrix, in the way of LAPACK's reciprocal condition estimate; for the small moment matrices this costs less
 than the QR factorization of the evaluation itself. A pivot of the scaled matrix at the rounding level marks it as
 singular. A singular :math:`\boldsymbol{M}` of order :math:`n \ge 1` counts as infinitely ill-conditioned and is
-evaluated with a lower order as well; only a point that no kernel covers still throws.
+evaluated with a lower order as well. A point that no kernel covers has no moment matrix at all; with a limit it takes
+the candidate kernel whose centre is nearest to it alone, :math:`\Psi_A = 1` and zero gradients: the Shepard function
+of a single kernel (1 wherever that kernel covers the point), continued beyond its support, so that the point moves
+rigidly with that kernel's node. This is the face point of a particle stretched beyond the supports of all kernels, a
+fragment thrown off a body (an ogive nose pushing the concrete at the crater lip outward, for instance); it reproduces
+nothing but a translation. Without a limit, such a point throws.
 
 The default is no limit (:math:`\kappa_\mathrm{max} = \infty`): then :math:`\kappa` is not computed. With a limit, a
 point below it is evaluated bit for bit as without one, so the limit changes the results only where it acts.

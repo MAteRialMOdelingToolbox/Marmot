@@ -7,6 +7,10 @@ All notable changes to Marmot are documented in this file. The format follows
 ## [Unreleased]
 
 ### Added
+- With a limit on the condition of the moment matrix (`momentMatrixConditionLimit`), a point that no kernel covers no
+  longer throws: it takes the nearest candidate kernel alone (shape function 1, zero gradients), the Shepard function
+  of a single kernel continued beyond its support (`ReproducingKernelApproximation::evaluateAtAnUncoveredPoint`).
+  **Results** only where it acts; without a limit such a point still throws.
 - `MARMOT_EXTRA_MODULE_DIRS`: further directories laid out like `modules/` whose modules are built into
   `libMarmot` too, e.g. those of a private repository. Marmot can be added to another CMake project with
   `add_subdirectory` (it now uses `PROJECT_SOURCE_DIR`/`PROJECT_BINARY_DIR` instead of `CMAKE_SOURCE_DIR`/
