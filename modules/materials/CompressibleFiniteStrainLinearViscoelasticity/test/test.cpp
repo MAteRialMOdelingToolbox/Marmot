@@ -19,6 +19,18 @@ using namespace Marmot::Math::Tensors::FastorTensors;
 using namespace Marmot::Math::Tensors::FastorIndices;
 using namespace Marmot::ContinuumMechanics;
 
+namespace {
+
+  /* The largest absolute entry of a Fastor tensor. Fastor::max( Fastor::abs( t ) ) is not used: its SIMD vector has no
+   * maximum() for AVX-512, so the test did not compile for such a target (e.g. -march=znver4). */
+  template < size_t... dims >
+  double maxAbsoluteEntry( const Fastor::Tensor< double, dims... >& t )
+  {
+    return Eigen::Map< const Eigen::VectorXd >( t.data(), t.size() ).cwiseAbs().maxCoeff();
+  }
+
+} // namespace
+
 // -----------------------------------------------------------------------
 // Material property helpers
 // -----------------------------------------------------------------------
@@ -541,7 +553,7 @@ void testAnalyticalInitialShearModulusMatchesInitialStiffness()
       deviatoricStiffness = Fastor::einsum< ijmn, mnKL >( Dev, Fastor::einsum< ijmn, mnKL >( initialStiffness, Dev ) );
     const Tensor3333d difference = deviatoricStiffness - 2. * G0 * Dev;
 
-    throwExceptionOnFailure( Fastor::max( Fastor::abs( difference ) ) < 1e-9 * G0,
+    throwExceptionOnFailure( maxAbsoluteEntry( difference ) < 1e-9 * G0,
                              "I-14: deviatoric initial stiffness is not 2 G0 Dev for base " +
                                std::to_string( static_cast< int >( matProps[0] ) ) + " in " +
                                std::string( __PRETTY_FUNCTION__ ) );
@@ -554,7 +566,7 @@ void testAnalyticalInitialShearModulusMatchesInitialStiffness()
                                              Marmot::Math::Tensors::invertMinorSymmetricFourthOrderTensor(
                                                initialStiffness );
 
-    throwExceptionOnFailure( Fastor::max( Fastor::abs( complianceDifference ) ) < 1e-9 / G0,
+    throwExceptionOnFailure( maxAbsoluteEntry( complianceDifference ) < 1e-9 / G0,
                              "I-14: analytical full-creep compliance is not the inverse of the initial stiffness "
                              "for base " +
                                std::to_string( static_cast< int >( matProps[0] ) ) + " in " +
@@ -664,10 +676,9 @@ void testEnergyDensityDerivativesMatchThirdOrderAutodiff()
     const Tensor3333d   difference2 = d2Psi_dCdC - d2PsiRef;
     const Tensor333333d difference3 = d3Psi - d3PsiRef;
 
-    throwExceptionOnFailure( std::abs( psi - psiRef ) < 1e-10 * K &&
-                               Fastor::max( Fastor::abs( difference1 ) ) < 1e-10 * K &&
-                               Fastor::max( Fastor::abs( difference2 ) ) < 1e-10 * K &&
-                               Fastor::max( Fastor::abs( difference3 ) ) < 1e-9 * K,
+    throwExceptionOnFailure( std::abs( psi - psiRef ) < 1e-10 * K && maxAbsoluteEntry( difference1 ) < 1e-10 * K &&
+                               maxAbsoluteEntry( difference2 ) < 1e-10 * K &&
+                               maxAbsoluteEntry( difference3 ) < 1e-9 * K,
                              "I-16: energy density derivatives do not match third-order autodiff for base " +
                                std::to_string( static_cast< int >( matProps[0] ) ) + " in " +
                                std::string( __PRETTY_FUNCTION__ ) );
