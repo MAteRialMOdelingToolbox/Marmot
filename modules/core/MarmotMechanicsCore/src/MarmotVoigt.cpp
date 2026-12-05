@@ -256,13 +256,13 @@ namespace Marmot::ContinuumMechanics::Invariants {
 
   double J2Strain( const Marmot::Math::Vector6d& strain )
   {
-    const double res = 1. / 3. * std::pow( I1( strain ), 2. ) - I2Strain( strain );
-    return res > 0 ? res : 0;
+    const Marmot::Math::Vector6d e = deviatoricPart( strain );
+    return 0.5 * e.head( 3 ).squaredNorm() + 0.25 * e.tail( 3 ).squaredNorm();
   }
 
   double J3Strain( const Marmot::Math::Vector6d& strain ) // determinant of the deviatoric strain tensor
   {
-    return voigtToStrain< double >( IDev * strain ).determinant();
+    return voigtToStrain< double >( deviatoricPart( strain ) ).determinant();
   }
 
 } // namespace Marmot::ContinuumMechanics::Invariants

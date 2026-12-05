@@ -493,6 +493,30 @@ namespace Marmot::ContinuumMechanics::Voigt {
                                    << __PRETTY_FUNCTION__ << ": invalid dimension specified" );
   }
 
+  /**
+   * @brief Computes the deviatoric part of a stress or strain tensor in Voigt notation.
+   *
+   * @details The mean of the normal components is subtracted from each of them; the shear components are kept, so
+   * that the result is the deviatoric part of a stress in Voigt notation, and of a strain with engineering shear
+   * components:
+   * \f[
+   *   \boldsymbol{s} = \boldsymbol{\sigma} - \tfrac{1}{3} \operatorname{tr}(\boldsymbol{\sigma}) \boldsymbol{I}
+   * \f]
+   * Equal to `IDev * voigt`, but for any scalar type (automatic or complex-step differentiation).
+   * @tparam T Scalar type.
+   * @param voigt 6-component stress or strain vector in Voigt notation.
+   * @return The deviatoric part in the same Voigt notation.
+   */
+  template < typename T >
+  Eigen::Matrix< T, 6, 1 > deviatoricPart( const Eigen::Matrix< T, 6, 1 >& voigt )
+  {
+    Eigen::Matrix< T, 6, 1 > deviator = voigt;
+    const T                  mean     = ( voigt( 0 ) + voigt( 1 ) + voigt( 2 ) ) / 3.;
+    for ( int i = 0; i < 3; i++ )
+      deviator( i ) -= mean;
+    return deviator;
+  }
+
 } // namespace Marmot::ContinuumMechanics::Voigt
 
 namespace Marmot::ContinuumMechanics::Invariants {
@@ -782,19 +806,21 @@ namespace Marmot::ContinuumMechanics::Invariants {
    *
    * @details For the deviatoric stress tensor \f$ \boldsymbol{s} \f$:
    * \f[
-   *   J_2 = \tfrac{1}{3} I_1^2 - I_2
+   *   J_2 = \tfrac{1}{2} \boldsymbol{s} : \boldsymbol{s} = \tfrac{1}{3} I_1^2 - I_2
    * \f]
+   * It is computed from the deviator, not from \f$ I_1 \f$ and \f$ I_2 \f$: near the hydrostatic axis, the
+   * latter form subtracts two numbers of the order of the squared mean stress, and its rounding error swamps
+   * \f$ J_2 \f$.
    * @tparam T Scalar type (e.g., double, float).
    * @param stress 6-component stress vector in Voigt notation.
-   * @return Value of the second deviatoric invariant \f$ J_2 \f$ (clamped to non-negative).
+   * @return Value of the second deviatoric invariant \f$ J_2 \f$.
    */
   template < typename T >
   T J2( const Eigen::Matrix< T, 6, 1 >& stress )
   {
-    const T I1_ = I1( stress );
-    const T I2_ = I2( stress );
-    const T res = ( 1. / 3 ) * I1_ * I1_ - I2_;
-    return Marmot::Math::Tensors::makeReal( res ) >= 0 ? res : T( 0.0 );
+    const Eigen::Matrix< T, 6, 1 > s = Voigt::deviatoricPart( stress );
+    return 0.5 * ( s( 0 ) * s( 0 ) + s( 1 ) * s( 1 ) + s( 2 ) * s( 2 ) ) + s( 3 ) * s( 3 ) + s( 4 ) * s( 4 ) +
+           s( 5 ) * s( 5 );
   }
 
   /**
@@ -802,10 +828,11 @@ namespace Marmot::ContinuumMechanics::Invariants {
    *
    * @details For the deviatoric strain tensor \f$ \boldsymbol{e} \f$:
    * \f[
-   *   J^{(\varepsilon)}_2 =
+   *   J^{(\varepsilon)}_2 = \tfrac{1}{2} \boldsymbol{e} : \boldsymbol{e} =
    *     \tfrac{1}{3} \left(I^{(\varepsilon)}_1\right)^2
    *     - I^{(\varepsilon)}_2
    * \f]
+   * Computed from the deviator, as J2() is.
    * @param strain 6-component strain vector in Voigt notation.
    * @return Value of the second deviatoric strain invariant \f$ J^{(\varepsilon)}_2 \f$.
    */
@@ -816,8 +843,9 @@ namespace Marmot::ContinuumMechanics::Invariants {
    *
    * @details For the deviatoric stress tensor \f$ \boldsymbol{s} \f$:
    * \f[
-   *   J_3 = \tfrac{2}{27} I_1^3 - \tfrac{1}{3} I_1 I_2 + I_3
+   *   J_3 = \det( \boldsymbol{s} ) = \tfrac{2}{27} I_1^3 - \tfrac{1}{3} I_1 I_2 + I_3
    * \f]
+   * It is computed as the determinant of the deviator, for the reason given at J2().
    * @tparam T Scalar type (e.g., double, float).
    * @param stress 6-component stress vector in Voigt notation.
    * @return Value of the third deviatoric stress invariant \f$ J_3 \f$.
@@ -825,11 +853,7 @@ namespace Marmot::ContinuumMechanics::Invariants {
   template < typename T >
   T J3( const Eigen::Matrix< T, 6, 1 >& stress )
   {
-    const T I1_ = I1( stress );
-    const T I2_ = I2( stress );
-    const T I3_ = I3( stress );
-
-    return ( 2. / 27 ) * pow( I1_, 3 ) - ( 1. / 3 ) * I1_ * I2_ + I3_;
+    return I3( Voigt::deviatoricPart( stress ) );
   }
 
   /**
