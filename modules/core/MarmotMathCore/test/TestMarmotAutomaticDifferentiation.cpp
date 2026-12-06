@@ -1,5 +1,7 @@
 #include "Marmot/MarmotAutomaticDifferentiation.h"
 #include "Marmot/MarmotTesting.h"
+#include <cmath>
+#include <string>
 
 using namespace Marmot::Testing;
 
@@ -54,11 +56,7 @@ void testADForVectorValuedFunctions()
   // check jacobian with dual2nd: F( x ) = ( x0 x1, x1^2, x0 + x2^3 ), with x carrying its derivative with respect to an
   // outer variable t (dx/dt = s); F_ and J_ must carry dF/dt and dJ/dt
   auto vector_func_2nd = [&]( const VectorXdual2nd& x ) {
-    VectorXdual2nd res( 3 );
-    res( 0 ) = x( 0 ) * x( 1 );
-    res( 1 ) = x( 1 ) * x( 1 );
-    res( 2 ) = x( 0 ) + x( 2 ) * x( 2 ) * x( 2 );
-    return res;
+    return ( VectorXdual2nd( 3 ) << x( 0 ) * x( 1 ), x( 1 ) * x( 1 ), x( 0 ) + x( 2 ) * x( 2 ) * x( 2 ) ).finished();
   };
 
   const double x[3] = { 1.5, -0.5, 2.0 }, s[3] = { 0.5, -1.0, 2.0 };
@@ -82,6 +80,147 @@ void testADForVectorValuedFunctions()
       throwExceptionOnFailure( checkIfEqual( value( J_( i, j ) ), J2[i][j], 1e-14 ) &&
                                  checkIfEqual( derivative< 1 >( J_( i, j ) ), dJ2[i][j], 1e-14 ),
                                "Error in vector function jacobian with dual2nd" );
+  }
+}
+
+// Jacobians of functions whose value has a different size than their argument (m x n Jacobians):
+// F( x ) = ( x0 x1 + x2, exp( x0 ) ) of 3 variables with 2 components, and G( y ) = ( y0 y1, y0^2, y0 + y1^3 ) of 2
+// variables with 3 components
+void testNonSquareJacobians()
+{
+  using namespace Marmot::Math::Differentiation::Automatic;
+
+  const Eigen::Vector3d x( 1.5, -0.5, 2.0 );
+  const Eigen::Vector2d y( 0.5, -1.5 );
+
+  Eigen::VectorXd FRef( 2 ), GRef( 3 );
+  Eigen::MatrixXd dFRef( 2, 3 ), dGRef( 3, 2 );
+  FRef << x( 0 ) * x( 1 ) + x( 2 ), std::exp( x( 0 ) );
+  dFRef << x( 1 ), x( 0 ), 1., std::exp( x( 0 ) ), 0., 0.;
+  GRef << y( 0 ) * y( 1 ), y( 0 ) * y( 0 ), y( 0 ) + y( 1 ) * y( 1 ) * y( 1 );
+  dGRef << y( 1 ), y( 0 ), 2. * y( 0 ), 0., 1., 3. * y( 1 ) * y( 1 );
+
+  const auto check = [&]( const Eigen::VectorXd& F,
+                          const Eigen::MatrixXd& J,
+                          const Eigen::VectorXd& FReference,
+                          const Eigen::MatrixXd& JReference,
+                          const std::string&     what ) {
+    throwExceptionOnFailure( checkIfEqual< double >( Eigen::MatrixXd( F ), Eigen::MatrixXd( FReference ), 1e-14 ),
+                             "Error in the value of " + what );
+    throwExceptionOnFailure( checkIfEqual< double >( J, JReference, 1e-14 ), "Error in the Jacobian of " + what );
+  };
+
+  // fixed size, JacobianDual: one evaluation
+  {
+    using Scalar3 = JacobianDual< 3 >;
+    const auto f  = []( const Eigen::Vector< Scalar3, 3 >& x_ ) {
+      Eigen::Vector< Scalar3, 2 > F_;
+      F_( 0 ) = x_( 0 ) * x_( 1 ) + x_( 2 );
+      F_( 1 ) = exp( x_( 0 ) );
+      return F_;
+    };
+    const auto [F, J] = dF_dX< 2, 3 >( f, x );
+    // the size of the argument is deduced from x
+    const auto [FDeduced, JDeduced] = dF_dX< 2 >( f, x );
+    check( FDeduced, JDeduced, FRef, dFRef, "dF_dX< 2 > of a function of 3 variables" );
+    using Scalar2      = JacobianDual< 2 >;
+    const auto [G, dG] = dF_dX< 3, 2 >(
+      []( const Eigen::Vector< Scalar2, 2 >& y_ ) {
+        Eigen::Vector< Scalar2, 3 > G_;
+        G_( 0 ) = y_( 0 ) * y_( 1 );
+        G_( 1 ) = y_( 0 ) * y_( 0 );
+        G_( 2 ) = y_( 0 ) + y_( 1 ) * y_( 1 ) * y_( 1 );
+        return G_;
+      },
+      y );
+    check( F, J, FRef, dFRef, "dF_dX< 2, 3 >" );
+    check( G, dG, GRef, dGRef, "dF_dX< 3, 2 >" );
+  }
+
+  // dynamic size, dual: one evaluation per variable
+  {
+    const auto
+      [F,
+       J]              = dF_dX( []( const VectorXdual&
+                         x_ ) { return ( VectorXdual( 2 ) << x_( 0 ) * x_( 1 ) + x_( 2 ), exp( x_( 0 ) ) ).finished(); },
+                   Eigen::VectorXd( x ) );
+    const auto [G, dG] = dF_dX(
+      []( const VectorXdual& y_ ) {
+        return ( VectorXdual( 3 ) << y_( 0 ) * y_( 1 ), y_( 0 ) * y_( 0 ), y_( 0 ) + y_( 1 ) * y_( 1 ) * y_( 1 ) )
+          .finished();
+      },
+      Eigen::VectorXd( y ) );
+    check( F, J, FRef, dFRef, "dF_dX with 3 variables and 2 components" );
+    check( G, dG, GRef, dGRef, "dF_dX with 2 variables and 3 components" );
+  }
+
+  // dynamic size, dual2nd: x carries its derivative s with respect to an outer variable t, F and J carry dF/dt and
+  // dJ/dt; here F( x ) = ( x0 x1 + x2, x0^2 )
+  {
+    const double s[3] = { 0.5, -1.0, 2.0 };
+    VectorXdual  XDual( 3 );
+    for ( int i = 0; i < 3; i++ ) {
+      XDual( i ) = dual( x( i ) );
+      seed< 1 >( XDual( i ), s[i] );
+    }
+    const auto [F, J] = dF_dX_2nd(
+      []( const VectorXdual2nd& x_ ) {
+        return ( VectorXdual2nd( 2 ) << x_( 0 ) * x_( 1 ) + x_( 2 ), x_( 0 ) * x_( 0 ) ).finished();
+      },
+      XDual );
+    const double F2[2]     = { x( 0 ) * x( 1 ) + x( 2 ), x( 0 ) * x( 0 ) };
+    const double dF2[2]    = { s[0] * x( 1 ) + x( 0 ) * s[1] + s[2], 2. * x( 0 ) * s[0] };
+    const double J2[2][3]  = { { x( 1 ), x( 0 ), 1. }, { 2. * x( 0 ), 0., 0. } };
+    const double dJ2[2][3] = { { s[1], s[0], 0. }, { 2. * s[0], 0., 0. } };
+    throwExceptionOnFailure( F.rows() == 2 && J.rows() == 2 && J.cols() == 3,
+                             "Error in the sizes of dF_dX_2nd with 3 variables and 2 components" );
+    for ( int i = 0; i < 2; i++ ) {
+      throwExceptionOnFailure( checkIfEqual( value( F( i ) ), F2[i], 1e-14 ) &&
+                                 checkIfEqual( derivative< 1 >( F( i ) ), dF2[i], 1e-14 ),
+                               "Error in the value of dF_dX_2nd with 3 variables and 2 components" );
+      for ( int j = 0; j < 3; j++ )
+        throwExceptionOnFailure( checkIfEqual( value( J( i, j ) ), J2[i][j], 1e-14 ) &&
+                                   checkIfEqual( derivative< 1 >( J( i, j ) ), dJ2[i][j], 1e-14 ),
+                                 "Error in the Jacobian of dF_dX_2nd with 3 variables and 2 components" );
+    }
+  }
+
+  // the square default of the fixed-size version, dF_dX< m > = dF_dX< m, m >
+  {
+    using Scalar2     = JacobianDual< 2 >;
+    const auto [H, J] = dF_dX< 2 >(
+      []( const Eigen::Vector< Scalar2, 2 >& y_ ) {
+        Eigen::Vector< Scalar2, 2 > H_;
+        H_( 0 ) = y_( 0 ) * y_( 0 );
+        H_( 1 ) = y_( 0 ) * y_( 1 );
+        return H_;
+      },
+      y );
+    Eigen::VectorXd HRef( 2 );
+    Eigen::MatrixXd dHRef( 2, 2 );
+    HRef << y( 0 ) * y( 0 ), y( 0 ) * y( 1 );
+    dHRef << 2. * y( 0 ), 0., y( 1 ), y( 0 );
+    check( H, J, HRef, dHRef, "dF_dX< 2 >" );
+  }
+
+  // no variables: the Jacobian has no columns, the value is still evaluated
+  {
+    const auto
+      [F, J] = dF_dX( []( const VectorXdual& ) { return ( VectorXdual( 2 ) << dual( 1.5 ), dual( -2.0 ) ).finished(); },
+                      Eigen::VectorXd( 0 ) );
+    throwExceptionOnFailure( F.rows() == 2 && J.rows() == 2 && J.cols() == 0,
+                             "Error in the sizes of dF_dX without variables" );
+    throwExceptionOnFailure( checkIfEqual( F( 0 ), 1.5, 1e-14 ) && checkIfEqual( F( 1 ), -2.0, 1e-14 ),
+                             "Error in the value of dF_dX without variables" );
+
+    const auto [F2nd, J2nd] = dF_dX_2nd(
+      []( const VectorXdual2nd& ) { return ( VectorXdual2nd( 2 ) << dual2nd( 1.5 ), dual2nd( -2.0 ) ).finished(); },
+      VectorXdual( 0 ) );
+    throwExceptionOnFailure( F2nd.rows() == 2 && J2nd.rows() == 2 && J2nd.cols() == 0,
+                             "Error in the sizes of dF_dX_2nd without variables" );
+    throwExceptionOnFailure( checkIfEqual( value( F2nd( 0 ) ), 1.5, 1e-14 ) &&
+                               checkIfEqual( value( F2nd( 1 ) ), -2.0, 1e-14 ),
+                             "Error in the value of dF_dX_2nd without variables" );
   }
 }
 
@@ -128,6 +267,7 @@ int main()
 
   auto tests = std::vector< std::function< void() > >{ testAutomaticDifferentiationForScalars,
                                                        testADForVectorValuedFunctions,
+                                                       testNonSquareJacobians,
                                                        testShiftTo2ndOrderDualForVectors };
 
   executeTestsAndCollectExceptions( tests );

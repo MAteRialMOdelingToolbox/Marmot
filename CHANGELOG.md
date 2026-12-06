@@ -7,6 +7,10 @@ All notable changes to Marmot are documented in this file. The format follows
 ## [Unreleased]
 
 ### Added
+- Jacobians of functions whose value has a different size than their argument (m × n): `dF_dX< m, n >` for
+  fixed sizes, ordered like `Eigen::Matrix< double, m, n >` (n is deduced from the argument, so `dF_dX< n >` of a
+  square function is unchanged), and `dF_dX` and `dF_dX_2nd` for dynamic sizes, which so far assumed a value of the
+  size of the argument.
 - `MARMOT_EXTRA_MODULE_DIRS`: further directories laid out like `modules/` whose modules are built into
   `libMarmot` too, e.g. those of a private repository. Marmot can be added to another CMake project with
   `add_subdirectory` (it now uses `PROJECT_SOURCE_DIR`/`PROJECT_BINARY_DIR` instead of `CMAKE_SOURCE_DIR`/
