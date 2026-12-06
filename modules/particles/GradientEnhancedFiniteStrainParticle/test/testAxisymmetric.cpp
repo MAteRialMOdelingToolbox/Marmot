@@ -660,6 +660,31 @@ namespace {
               << std::endl;
   }
 
+  /// A deactivated axisymmetric particle (Particle::deactivate()), as one in the plane
+  /// (Marmot::Testing::checkDeactivatedParticle()), and its deformation gradient, the hoop stretch included, stays as
+  /// it was while it moves outward.
+  void testDeactivation( const ParticleType& type )
+  {
+    Patch           patch( type, 1.0, 0.0, 0.25, 4, 4 );
+    const int       p      = 5;
+    const int       nBlock = type.nBlock;
+    const int       n      = static_cast< int >( patch.nodesOfParticle[p].size() ) * nBlock;
+    const double    dT     = 1e-3;
+    Eigen::VectorXd deforming( n ), outward( n );
+    for ( int a = 0; a < n; a++ ) {
+      deforming( a ) = a % nBlock < 2 ? 0.003 * std::sin( 1.3 * a ) : 1e-4;
+      outward( a )   = a % nBlock < 2 ? 0.002 * std::cos( 0.7 * a ) + ( a % nBlock == 0 ? 0.004 : 0.0 ) : 2e-4;
+    }
+    Particle& particle = *patch.particles[p];
+    checkDeactivatedParticle( type.name, particle, deforming, outward, dT );
+
+    const Eigen::Matrix3d F = patch.stateTensor( p, "deformation gradient" );
+    particle.updatePhysicsExplicit( outward.data(), dT, dT );
+    particle.acceptStateAndPosition();
+    throwExceptionOnFailure( patch.stateTensor( p, "deformation gradient" ) == F,
+                             type.name + ": the deformation gradient of a deactivated particle changes" );
+  }
+
   // Lame's thick-walled cylinder in plane strain (u_z = 0), inner radius a, outer b, inner pressure p:
   // u_r = (1 + nu) p a^2 / (E (b^2 - a^2)) ((1 - 2 nu) r + b^2 / r).
   double lame( double r, double a, double b, double p )
@@ -925,6 +950,7 @@ int main()
   testFunctions.push_back( []() { testStiffnessBound( displacement, false ); } );
   testFunctions.push_back( []() { testStiffnessBound( gradientEnhanced, true ); } );
   testFunctions.push_back( testThickWalledCylinder );
+  testFunctions.push_back( []() { testDeactivation( gradientEnhanced ); } );
 
   executeTestsAndCollectExceptions( testFunctions );
   return 0;

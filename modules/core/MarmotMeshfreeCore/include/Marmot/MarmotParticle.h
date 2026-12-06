@@ -103,6 +103,11 @@ namespace Marmot::Discretizations::Meshfree {
    * Hillman and Rüter (2013), see the vci_... methods. The global assembly and solution of the VCI correction is
    * done by the host framework.
    *
+   * **Deactivation.** In an explicit analysis, a host may deactivate a particle (deactivate()), e.g. once its material
+   * is fully damaged: the particle keeps its mass and moves with the nodes, but it computes no stress any more. The
+   * contract is written down once, at deactivate(). Whether a particle is deactivated is part of its state (the entry
+   * `deactivated` of its state variables), so it is restored, committed and checkpointed with them.
+   *
    * Methods added to this interface are appended at the end of the class, so that the vtable slots of the existing
    * ones do not move: a library and a host built against different versions then fail on the one new call instead of
    * silently calling the wrong method. This is why methods that belong together by subject may stand apart.
@@ -554,11 +559,82 @@ namespace Marmot::Discretizations::Meshfree {
      */
     virtual Section getSection() const { return Section::Cartesian; }
 
+    /**
+     * @brief Deactivate the particle, for good: from now on it is a mass that moves with the nodes, without a stress.
+     * @details Meant for an explicit analysis, where a host deactivates a particle at an accepted state, e.g. once
+     * its material is fully damaged (EdelweissMeshfree decides it with a criterion on a state variable). A deactivated
+     * particle
+     * - keeps its mass: computeLumpedInertia() and computeLumpedDamping() are those of an active particle;
+     * - computes no stress and calls its material no more: computePhysicsKernelsExplicit() adds nothing, and
+     *   describeStiffness() describes nothing, so that it does not take part in the critical time step;
+     * - moves rigidly with its center: updatePhysicsExplicit() takes the increment its shape functions interpolate at
+     *   the center, @f$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}_B @f$, and nothing of its gradient, so that
+     *   its deformation gradient (in an axisymmetric particle the hoop stretch as well) and every other field it
+     *   carries (e.g. a nonlocal field) stay as they were; its velocity and acceleration follow from
+     *   @f$ \Delta\boldsymbol{u} @f$ as before, and so does its lumped momentum;
+     * - moves its own points with its center: getInterpolationVectorLinearizedAboutCenter() is the shape functions at
+     *   the center, @f$ G_B = N_B @f$, at every point, so that a constraint on its vertices or faces (a support, a
+     *   contact) still acts on it, conservatively, and its faces keep their shape.
+     *
+     * Its stress-free motion leaves no state to be computed, so an implicit increment is refused:
+     * computePhysicsKernels() throws. The deactivation is written to the entry `deactivated` of the state variables
+     * (getStateView()): a host commits it with them, and a restored or checkpointed state restores it. A particle can
+     * be deactivated if its state variables have that entry; the particles with an explicit path have it.
+     * @throws std::logic_error if the particle cannot be deactivated (it has no entry `deactivated` in its state).
+     */
+    void deactivate()
+    {
+      if ( _deactivated == nullptr )
+        throw std::logic_error( "Particle::deactivate: this particle cannot be deactivated." );
+      *_deactivated = 1.0;
+    }
+
+    /**
+     * @brief Whether the particle is deactivated (see deactivate()).
+     * @return True if the entry `deactivated` of its state variables is set; false for a particle that cannot be
+     * deactivated.
+     */
+    bool isDeactivated() const { return _deactivated != nullptr && *_deactivated != 0.0; }
+
   protected:
+    /// @brief The number of state variables that hold the deactivation (see deactivate()), which a particle that can be
+    /// deactivated appends to its state.
+    static constexpr int nStateVarsOfTheDeactivation = 1;
+
+    /**
+     * @brief Assign the entry of the state variables that holds the deactivation (see deactivate()); a particle that
+     * can be deactivated calls it in its assignStateVars().
+     * @param[in] deactivated The entry: 1 if the particle is deactivated, 0 if it is active.
+     */
+    void assignTheStateOfTheDeactivation( double* deactivated ) { _deactivated = deactivated; }
+
+    /**
+     * @brief The view on the entry `deactivated` of the state variables (see deactivate()), for getStateView().
+     * @return The view, of size nStateVarsOfTheDeactivation.
+     */
+    Marmot::Utilities::StateView stateViewOfTheDeactivation() const
+    {
+      return { _deactivated, nStateVarsOfTheDeactivation };
+    }
+
+    /**
+     * @brief Refuse an implicit increment of a deactivated particle (see deactivate()).
+     * @param[in] method The name of the method that refuses, for the message.
+     * @throws std::logic_error if the particle is deactivated.
+     */
+    void refuseIfDeactivated( const char* method ) const
+    {
+      if ( isDeactivated() )
+        throw std::logic_error(
+          std::string( method ) +
+          ": the particle is deactivated; a deactivated particle takes explicit increments only." );
+    }
+
     /**
      * @brief The shape functions linearized about the center (see getInterpolationVectorLinearizedAboutCenter()),
      * @f$ G_B = N_B + \partial N_B / \partial \boldsymbol{Y} \cdot (\boldsymbol{Y} - \boldsymbol{Y}_c) @f$, from the
-     * shape functions and gradients that drive the particle's kinematics.
+     * shape functions and gradients that drive the particle's kinematics; for a deactivated particle, which moves
+     * rigidly with its center (see deactivate()), @f$ G_B = N_B @f$.
      * @param[out] vec Array of @p nNodes values.
      * @param[in] N Shape functions at the center, @p nNodes values.
      * @param[in] dN_dY Their gradients, column-major @p nDim x @p nNodes.
@@ -567,20 +643,28 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in] nDim The number of dimensions.
      * @param[in] nNodes The number of nodes.
      */
-    static void interpolationVectorLinearizedAboutCenter( double*       vec,
-                                                          const double* N,
-                                                          const double* dN_dY,
-                                                          const double* centerCoordinates,
-                                                          const double* coordinates,
-                                                          int           nDim,
-                                                          int           nNodes )
+    void interpolationVectorLinearizedAboutCenter( double*       vec,
+                                                   const double* N,
+                                                   const double* dN_dY,
+                                                   const double* centerCoordinates,
+                                                   const double* coordinates,
+                                                   int           nDim,
+                                                   int           nNodes ) const
     {
+      const bool movesWithItsCenter = isDeactivated();
       for ( int B = 0; B < nNodes; B++ ) {
         vec[B] = N[B];
+        if ( movesWithItsCenter )
+          continue;
         for ( int i = 0; i < nDim; i++ )
           vec[B] += dN_dY[B * nDim + i] * ( coordinates[i] - centerCoordinates[i] );
       }
     }
+
+  private:
+    /// The entry of the state variables that holds the deactivation (see deactivate()); null for a particle that cannot
+    /// be deactivated.
+    double* _deactivated = nullptr;
   };
 
 } // namespace Marmot::Discretizations::Meshfree

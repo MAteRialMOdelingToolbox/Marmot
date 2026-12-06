@@ -11,6 +11,16 @@ All notable changes to Marmot are documented in this file. The format follows
   fixed sizes, ordered like `Eigen::Matrix< double, m, n >` (n is deduced from the argument, so `dF_dX< n >` of a
   square function is unchanged), and `dF_dX` and `dF_dX_2nd` for dynamic sizes, which so far assumed a value of the
   size of the argument.
+- Deactivation of particles in an explicit analysis (`Particle::deactivate()`, `Particle::isDeactivated()`): a
+  deactivated particle keeps its mass and moves rigidly with its center (its deformation gradient, hoop stretch and
+  nonlocal fields stay as they were), calls its material no more, adds no internal force, describes no stiffness (so
+  the critical time step does not see it), moves its own points with its center
+  (`getInterpolationVectorLinearizedAboutCenter()` is the shape functions at the center), and refuses an implicit
+  increment. Supported by the gradient-enhanced particles and the displacement NSNI particles; an SDI particle refuses
+  it. Documentation: the page "Deactivated Particles" (Features); tests: `Marmot::Testing::checkDeactivatedParticle()`.
+  **Breaking**: the state variables of the gradient-enhanced and of the displacement particles end with one more
+  entry, `deactivated` (`getStateView("deactivated", 0)`), so a host's checkpoint of such particles written before
+  cannot be restored.
 - `MARMOT_EXTRA_MODULE_DIRS`: further directories laid out like `modules/` whose modules are built into
   `libMarmot` too, e.g. those of a private repository. Marmot can be added to another CMake project with
   `add_subdirectory` (it now uses `PROJECT_SOURCE_DIR`/`PROJECT_BINARY_DIR` instead of `CMAKE_SOURCE_DIR`/

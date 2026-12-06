@@ -226,6 +226,7 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in,out] dFInt_ddQ Pointer to the output tangent stiffness matrix (the contribution is added).
      * @param[in] timeNew Current simulation time.
      * @param[in] dT Time step size.
+     * @throws std::logic_error for a deactivated particle (Particle::deactivate()).
      */
     void computePhysicsKernels( const double* dQ, double* fInt, double* dFInt_ddQ, double timeNew, double dT ) override;
 
@@ -233,7 +234,9 @@ namespace Marmot::Discretizations::Meshfree {
      * @brief Explicit scheme: updates the material point with the increment dQ, stores the second gradient of the
      * increment, and sets @f$ \boldsymbol{v}_{n+1} = \Delta\boldsymbol{u}/\Delta t @f$,
      * @f$ \boldsymbol{a} = (\boldsymbol{v}_{n+1} - \boldsymbol{v}_n)/\Delta t @f$ and the velocity gradient
-     * (skipped for @f$ \Delta t \le 10^{-16} @f$).
+     * (skipped for @f$ \Delta t \le 10^{-16} @f$). A deactivated particle (Particle::deactivate()) takes
+     * @f$ \Delta\boldsymbol{u} @f$ alone: the material point is moved, not evaluated, so that @f$ \boldsymbol{F} @f$
+     * stays as it was.
      * @param[in] dQ Pointer to the incremental nodal displacement vector.
      * @param[in] timeNew Current simulation time.
      * @param[in] dT Time step size.
@@ -242,7 +245,7 @@ namespace Marmot::Discretizations::Meshfree {
 
     /**
      * @brief Explicit scheme: internal force of the current state (as computePhysicsKernels(), without inertia and
-     * tangent), including the NSNI stabilization.
+     * tangent), including the NSNI stabilization. A deactivated particle (Particle::deactivate()) adds nothing.
      * @param[in,out] fInt Pointer to the internal force vector (the contribution is added).
      */
     void computePhysicsKernelsExplicit( double* fInt ) override;
@@ -307,6 +310,8 @@ namespace Marmot::Discretizations::Meshfree {
     using ijmM = Index< i_, j_, m_, M_ >;
     using mMK  = Index< m_, M_, K_ >;
     using ijK  = Fastor::Index< i_, j_, K_ >;
+
+    this->refuseIfDeactivated( __PRETTY_FUNCTION__ );
 
     const auto& _nNodes = this->_nNodes;
     const auto& _N      = this->_N;
@@ -433,6 +438,9 @@ namespace Marmot::Discretizations::Meshfree {
     using mMK  = Index< m_, M_, K_ >;
     using ijK  = Fastor::Index< i_, j_, K_ >;
 
+    if ( this->isDeactivated() )
+      return;
+
     const auto& _nNodes = this->_nNodes;
     const auto& _dT_dY  = this->_dT_dY;
     auto&       _mp     = this->_mp;
@@ -522,8 +530,16 @@ namespace Marmot::Discretizations::Meshfree {
     }
 
     _mp->prepareYourself( timeNew, dT );
-    _mp->incrementDeformation( du, du_dY );
-    _mp->computeYourself( timeNew, dT );
+    if ( this->isDeactivated() ) {
+      // the particle moves rigidly with its center: nothing of the gradient, no material
+      du_dY.zeros();
+      _d2x_dYdY.zeros();
+      _mp->incrementDeformation( du, du_dY );
+    }
+    else {
+      _mp->incrementDeformation( du, du_dY );
+      _mp->computeYourself( timeNew, dT );
+    }
     // a zero-length increment (the start of a step) leaves the rates as they are
     if ( dT <= 0.0 )
       return;

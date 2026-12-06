@@ -843,6 +843,34 @@ namespace {
                                                                                            increment( s.nDof(),
                                                                                                       0.03 ) );
   }
+
+  // A deactivated particle (Particle::deactivate()) with the explicit path, the NSNI particles: no force, no stiffness,
+  // its mass, a rigid motion with its center, its own points move with the center, and no implicit increment
+  template < int nDim >
+  void checkDeactivatedParticle( const std::string& name, const std::string& shape )
+  {
+    Setup< nDim > s( name, vertices( shape ), volumeArgument( shape ) );
+    Marmot::Testing::checkDeactivatedParticle( name,
+                                               *s.particle,
+                                               increment( s.nDof(), 0.02 ),
+                                               increment( s.nDof(), -0.01 ).reverse(),
+                                               1e-3 );
+  }
+
+  // a particle without the entry `deactivated` in its state, an SDI particle, cannot be deactivated
+  template < int nDim >
+  void checkDeactivationIsRefused( const std::string& name, const std::string& shape )
+  {
+    Setup< nDim > s( name, vertices( shape ), volumeArgument( shape ) );
+    bool          refused = false;
+    try {
+      s.particle->deactivate();
+    }
+    catch ( const std::logic_error& ) {
+      refused = true;
+    }
+    throwExceptionOnFailure( refused && !s.particle->isDeactivated(), name + ": an SDI particle is deactivated" );
+  }
 } // namespace
 
 // the NSNI particles keep their former names ("Displacement/SQCNIxNSNI/..." etc.) as aliases of the names of the naming
@@ -938,6 +966,19 @@ int main()
     testFunctions.push_back( [name = name, formerName = formerName]() {
       checkFormerNSNIName< 3 >( name + "/3D/Hexa", formerName + "/3D/Hexa", "Hexa" );
     } );
+  }
+  // deactivation: the particles with the explicit path (NSNI) take it, an SDI particle refuses it
+  for ( const auto& [name, shape] : planeStrain ) {
+    if ( name.find( "NSNI" ) != std::string::npos )
+      testFunctions.push_back( [name = name, shape = shape]() { checkDeactivatedParticle< 2 >( name, shape ); } );
+    if ( name.find( "SDI" ) != std::string::npos )
+      testFunctions.push_back( [name = name, shape = shape]() { checkDeactivationIsRefused< 2 >( name, shape ); } );
+  }
+  for ( const auto& [name, shape] : solid ) {
+    if ( name.find( "NSNI" ) != std::string::npos )
+      testFunctions.push_back( [name = name, shape = shape]() { checkDeactivatedParticle< 3 >( name, shape ); } );
+    if ( name.find( "SDI" ) != std::string::npos )
+      testFunctions.push_back( [name = name, shape = shape]() { checkDeactivationIsRefused< 3 >( name, shape ); } );
   }
 
   executeTestsAndCollectExceptions( testFunctions );

@@ -172,6 +172,10 @@ gives a bound of the critical time step that is too large, with no message.
 A particle without the explicit path refuses calls 1 and 5 (the defaults throw), so the host stops at the first
 increment instead of integrating a mass without a force.
 
+A host may **deactivate** a particle at an accepted state (``deactivate()``), e.g. once its material is fully damaged:
+it takes the same calls, keeps its mass and moves rigidly with its center, but computes no stress and describes no
+stiffness; see :doc:`particledeactivation`.
+
 The tangent through the interpolated increment
 ----------------------------------------------
 
