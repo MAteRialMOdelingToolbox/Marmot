@@ -400,7 +400,7 @@
     <member refid="_marmot_automatic_differentiation_8h_1a245828095f0e5ee2429d48564dd8f705" kind="typedef"><name>scalar_to_scalar_function_type</name></member>
     <member refid="_marmot_automatic_differentiation_8h_1a75be42631adeb3731094f799dde28866" kind="typedef"><name>scalar_to_scalar_function_type_2nd</name></member>
     <member refid="_marmot_automatic_differentiation_8h_1a7a447d8635245248d44e3e24d80b7491" kind="typedef"><name>vector_to_vector_function_type_dual</name></member>
-    <member refid="_marmot_automatic_differentiation_8h_1a4431b8a06ce97beb2e2f930cd86f4683" kind="typedef"><name>fixed_size_vector_to_vector_function_type</name></member>
+    <member refid="_marmot_automatic_differentiation_8h_1a5a8bca9843361b59abba6ffc23432a1f" kind="typedef"><name>fixed_size_vector_to_vector_function_type</name></member>
     <member refid="_marmot_automatic_differentiation_8h_1a4c15d8657165879acd21f35a5461cf39" kind="typedef"><name>vector_to_vector_function_type_dual2nd</name></member>
     <member refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kind="typedef"><name>HyperDual</name></member>
     <member refid="_marmot_automatic_differentiation_types_8h_1a37ea4e88d613408c6747a75c74ac2a87" kind="typedef"><name>dual</name></member>
@@ -428,7 +428,7 @@
     <member refid="_marmot_automatic_differentiation_8h_1ad7b4e93605af562c16573101c580fcc1" kind="function"><name>df_dx</name></member>
     <member refid="_marmot_automatic_differentiation_8h_1a629ecc6fc9564cc5c84dee59f52c0dca" kind="function"><name>df_dx</name></member>
     <member refid="_marmot_automatic_differentiation_8h_1aab9997ae63673c16718dc35b28018d7f" kind="function"><name>dF_dX</name></member>
-    <member refid="_marmot_automatic_differentiation_8h_1a60d3e6f0765c7c5b667d971c5c1a3644" kind="function"><name>dF_dX</name></member>
+    <member refid="_marmot_automatic_differentiation_8h_1ac9755ea4e7cfa3bf269abd57a6784d60" kind="function"><name>dF_dX</name></member>
     <member refid="_marmot_automatic_differentiation_8h_1ad7e747ac5d288bb95b5340d86d9458e0" kind="function"><name>dF_dX_2nd</name></member>
     <member refid="_marmot_automatic_differentiation_types_8h_1a775b2a053283c968c1d8782c31296aad" kind="function"><name>seed</name></member>
     <member refid="_marmot_automatic_differentiation_types_8h_1aafac0e00cb28121c38afbbe54595b138" kind="function"><name>derivative</name></member>

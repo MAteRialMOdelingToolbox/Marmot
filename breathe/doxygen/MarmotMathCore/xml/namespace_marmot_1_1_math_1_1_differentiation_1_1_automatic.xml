@@ -20,7 +20,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="149" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="149" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="150" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="150" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_marmot_automatic_differentiation_8h_1a75be42631adeb3731094f799dde28866" prot="public" static="no">
         <type>std::function&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1aef03392987e4b70229336525201020b7" kindref="member">dual2nd</ref>(const <ref refid="_marmot_automatic_differentiation_types_8h_1aef03392987e4b70229336525201020b7" kindref="member">dual2nd</ref> &amp;) &gt;</type>
@@ -35,7 +35,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="164" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="164" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="165" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="165" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_marmot_automatic_differentiation_8h_1a7a447d8635245248d44e3e24d80b7491" prot="public" static="no">
         <type>std::function&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a2c92d8528e81203e9912d57146069baa" kindref="member">VectorXdual</ref>(const <ref refid="_marmot_automatic_differentiation_types_8h_1a2c92d8528e81203e9912d57146069baa" kindref="member">VectorXdual</ref> &amp;X) &gt;</type>
@@ -50,32 +50,46 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="181" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="181" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="182" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="182" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="_marmot_automatic_differentiation_8h_1a4431b8a06ce97beb2e2f930cd86f4683" prot="public" static="no">
+      <memberdef kind="typedef" id="_marmot_automatic_differentiation_8h_1a5a8bca9843361b59abba6ffc23432a1f" prot="public" static="no">
         <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>m</declname>
+            <defname>m</defname>
+          </param>
           <param>
             <type>int</type>
             <declname>n</declname>
             <defname>n</defname>
+            <defval>m</defval>
           </param>
         </templateparamlist>
-        <type>std::function&lt; Eigen::Vector&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref>&lt; n &gt;, n &gt;( const Eigen::Vector&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref>&lt; n &gt;, n &gt; &amp;X) &gt;</type>
-        <definition>using Marmot::Math::Differentiation::Automatic::fixed_size_vector_to_vector_function_type = std::function&lt; Eigen::Vector&lt; JacobianDual&lt; n &gt;, n &gt;(
+        <type>std::function&lt; Eigen::Vector&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref>&lt; n &gt;, m &gt;( const Eigen::Vector&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref>&lt; n &gt;, n &gt; &amp;X) &gt;</type>
+        <definition>using Marmot::Math::Differentiation::Automatic::fixed_size_vector_to_vector_function_type = std::function&lt; Eigen::Vector&lt; JacobianDual&lt; n &gt;, m &gt;(
    const Eigen::Vector&lt; JacobianDual&lt; n &gt;, n &gt;&amp; X ) &gt;</definition>
         <argsstring></argsstring>
         <name>fixed_size_vector_to_vector_function_type</name>
         <qualifiedname>Marmot::Math::Differentiation::Automatic::fixed_size_vector_to_vector_function_type</qualifiedname>
         <briefdescription>
-<para>A type alias for a function mapping a fixed-size vector to a vector of the same size, with <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref> numbers (one direction per vector component). </para>
+<para>A type alias for a function mapping a fixed-size vector to a fixed-size vector, with <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref> numbers (one direction per component of the argument). </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
+<parametername>m</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>size of the value </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
 <parametername>n</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>size of the vectors </para>
+<para>size of the argument </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -98,7 +112,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="239" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="239" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="244" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="244" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" prot="public" static="no">
         <templateparamlist>
@@ -586,7 +600,7 @@ This function takes a dual number as input and returns a 2nd order hyper-dual nu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="40" column="11" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="40" declcolumn="11"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="41" column="11" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="41" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1ab58699cec7336eaad3c324323f0e20f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="_marmot_automatic_differentiation_types_8h_1a0b5abae2485655ca91be94b8dc1619af" kindref="member">VectorXdual2nd</ref></type>
@@ -617,7 +631,7 @@ This function takes a vector of dual numbers as input and returns a vector of 2n
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="50" column="18" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="50" declcolumn="18"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="51" column="18" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="51" declcolumn="18"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1a82293a6c46a97d187ed8ab82ad300b69" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -664,7 +678,7 @@ This function takes a dual number of a given order and creates a new dual number
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="61" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="61" bodyend="72"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="62" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="62" bodyend="73"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1a5647267270c765fff3a712ec22e8d8d1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -711,7 +725,7 @@ This function takes a dual number of a given order and creates a new dual number
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="84" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="84" bodyend="95"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="85" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="85" bodyend="96"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1a42cdf83ed2e8bfc5d58f60a9c9c208db" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -758,7 +772,7 @@ This function takes a dual number of a given order and creates a new dual number
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="107" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="107" bodyend="119"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="108" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="108" bodyend="120"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1aac6cd1f061767b2d3f374d817d836520" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -805,7 +819,7 @@ This function takes a vector of dual numbers of a given order and creates a new 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="130" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="130" bodyend="144"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="131" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="131" bodyend="145"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1ad7b4e93605af562c16573101c580fcc1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -848,7 +862,7 @@ This function takes a scalar-to-scalar function and a point as input, and return
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="159" column="10" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="159" declcolumn="10"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="160" column="10" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="160" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1a629ecc6fc9564cc5c84dee59f52c0dca" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="_marmot_automatic_differentiation_types_8h_1a37ea4e88d613408c6747a75c74ac2a87" kindref="member">dual</ref></type>
@@ -891,7 +905,7 @@ This function takes a 2nd order dual-valued scalar-to-scalar function and a poin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="176" column="8" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="176" declcolumn="8"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="177" column="8" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="177" declcolumn="8"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1aab9997ae63673c16718dc35b28018d7f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::pair&lt; Eigen::VectorXd, Eigen::MatrixXd &gt;</type>
@@ -916,7 +930,7 @@ This function takes a 2nd order dual-valued scalar-to-scalar function and a poin
 <parametername>F</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The vector-to-vector function to differentiate </para>
+<para>The vector-to-vector function to differentiate; its value may have a different size than X </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -928,45 +942,60 @@ This function takes a 2nd order dual-valued scalar-to-scalar function and a poin
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>A pair containing the function value and the Jacobian matrix at the given point</para>
+<simplesect kind="return"><para>A pair containing the function value F and the Jacobian matrix J_ij = dF_i/dX_j (F.size() x X.size())</para>
 </simplesect>
-This function takes a vector-to-vector function and a point as input, and returns a pair containing the function value and the Jacobian matrix at that point. It uses automatic differentiation to compute the Jacobian accurately. </para>
+F is evaluated once per entry of X. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="192" column="13" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="192" declcolumn="13"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="191" column="13" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="191" declcolumn="13"/>
       </memberdef>
-      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1a60d3e6f0765c7c5b667d971c5c1a3644" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1ac9755ea4e7cfa3bf269abd57a6784d60" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>m</declname>
+            <defname>m</defname>
+          </param>
           <param>
             <type>int</type>
             <declname>n</declname>
             <defname>n</defname>
+            <defval>m</defval>
           </param>
         </templateparamlist>
-        <type>std::pair&lt; Eigen::Vector&lt; double, n &gt;, Eigen::Matrix&lt; double, n, n &gt; &gt;</type>
-        <definition>std::pair&lt; Eigen::Vector&lt; double, n &gt;, Eigen::Matrix&lt; double, n, n &gt; &gt; Marmot::Math::Differentiation::Automatic::dF_dX</definition>
-        <argsstring>(const fixed_size_vector_to_vector_function_type&lt; n &gt; &amp;F, const Eigen::Vector&lt; double, n &gt; &amp;X)</argsstring>
+        <type>std::pair&lt; Eigen::Vector&lt; double, m &gt;, Eigen::Matrix&lt; double, m, n &gt; &gt;</type>
+        <definition>std::pair&lt; Eigen::Vector&lt; double, m &gt;, Eigen::Matrix&lt; double, m, n &gt; &gt; Marmot::Math::Differentiation::Automatic::dF_dX</definition>
+        <argsstring>(const std::type_identity_t&lt; fixed_size_vector_to_vector_function_type&lt; m, n &gt; &gt; &amp;F, const Eigen::Vector&lt; double, n &gt; &amp;X)</argsstring>
         <name>dF_dX</name>
         <qualifiedname>Marmot::Math::Differentiation::Automatic::dF_dX</qualifiedname>
         <param>
-          <type>const fixed_size_vector_to_vector_function_type&lt; n &gt; &amp;</type>
+          <type>const std::type_identity_t&lt; fixed_size_vector_to_vector_function_type&lt; m, n &gt; &gt; &amp;</type>
           <declname>F</declname>
         </param>
         <param>
           <type>const Eigen::Vector&lt; double, n &gt; &amp;</type>
           <declname>X</declname>
         </param>
+    <requiresclause>( m &gt; 0 &amp;&amp; n &gt; 0 )    </requiresclause>
         <briefdescription>
 <para>Computes the Jacobian of a fixed-size vector-to-vector function using automatic differentiation. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
+<parametername>m</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>size of the value F, i.e., the number of rows of the Jacobian; not deduced from a lambda, so it must be given explicitly, e.g. dF_dX&lt; 6 &gt;( ... ) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
 <parametername>n</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>size of the vectors; not deduced from a lambda, so it must be given explicitly, e.g. dF_dX&lt; 6 &gt;( ... ) </para>
+<para>size of the argument X, i.e., the number of columns of the Jacobian; deduced from X, by default m. The template arguments are ordered like those of Eigen::Matrix&lt; double, m, n &gt;: dF_dX&lt; 2, 4 &gt;( ... ) differentiates a function with 2 components of 4 variables and returns a 2 x 4 Jacobian </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -975,7 +1004,7 @@ This function takes a vector-to-vector function and a point as input, and return
 <parametername>F</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The vector-to-vector function to differentiate </para>
+<para>The vector-to-vector function to differentiate (type_identity_t: m is not deduced from a lambda) </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -987,13 +1016,13 @@ This function takes a vector-to-vector function and a point as input, and return
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>A pair containing the function value and the Jacobian matrix at the given point</para>
+<simplesect kind="return"><para>A pair containing the function value F and the m x n Jacobian matrix J_ij = dF_i/dX_j</para>
 </simplesect>
-F is evaluated once. </para>
+F is evaluated once. For vectors of dynamic size (n = Eigen::Dynamic) the non-template dF_dX is used. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="213" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="213" bodyend="234"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="218" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="218" bodyend="239"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1ad7e747ac5d288bb95b5340d86d9458e0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::pair&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a2c92d8528e81203e9912d57146069baa" kindref="member">VectorXdual</ref>, <ref refid="_marmot_automatic_differentiation_types_8h_1a53f5b1edc3b819538eb6eefa7885f312" kindref="member">MatrixXdual</ref> &gt;</type>
@@ -1018,7 +1047,7 @@ F is evaluated once. </para>
 <parametername>F</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The vector-to-vector function to differentiate </para>
+<para>The vector-to-vector function to differentiate; its value may have a different size than X </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -1030,13 +1059,13 @@ F is evaluated once. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>A pair containing the function value and the Jacobian matrix at the given point</para>
+<simplesect kind="return"><para>A pair containing the function value F and the Jacobian matrix J_ij = dF_i/dX_j (F.size() x X.size())</para>
 </simplesect>
 This function takes a 2nd order dual-valued vector-to-vector function and a point as input, and returns a dual-valued pair containing the function value and the Jacobian matrix at that point. Note that the function is 2nd order dual-valued, but the input is only 1st order dual-valued: its derivative is that with respect to an outer variable t, and the returned F and dF/dX carry their derivatives with respect to t. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="252" column="13" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="252" declcolumn="13"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="257" column="13" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="257" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_types_8h_1a775b2a053283c968c1d8782c31296aad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
