@@ -216,6 +216,11 @@ All notable changes to Marmot are documented in this file. The format follows
   (`HEATCONDUCTION`: anisotropic, temperature dependent conductivity and capacity; 3, 6 or 11 properties); the
   distributed load types `HeatFlux`, `HeatFilm` (convection) and `HeatRadiation`. A zero time increment lets
   nothing flow.
+- Moisture transport in concrete: the material `materials/MoistureDiffusion` (`MOISTUREDIFFUSION`: Bažant-Najjar
+  diffusivity, linear or BSB sorption isotherm, self-desiccation integrated exactly over the increment; 4 to 10
+  properties), the elements `DC*H` (field `relative humidity`) of `elements/TransportFiniteElement`, and the load
+  types `MoistureFlux` and `MoistureFilm`. `TransportMaterial::hasStorage( field )` tells the elements per field
+  whether a zero increment may change it.
 - `materials/MicroplaneM7`, `materials/GM7`: optional property `stressUnit`, the value of 1 MPa in the user's stress
   unit (default 1.0, e.g. 1e6 for Pa). It converts the dimensional fixed parameters of Caner and Bažant (2013)
   (`c18`, `c21`, the reference strength and modulus), the default values of `fc` and `transitionWidth` and the
