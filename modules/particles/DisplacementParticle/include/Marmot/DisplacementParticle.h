@@ -286,19 +286,25 @@ namespace Marmot::Discretizations::Meshfree {
     };
 
     /**
-     * @brief Number of state variables: those of the material point, including the material state.
+     * @brief Number of state variables: those of the material point, including the material state, then the entry
+     * `deactivated` (Particle::deactivate()).
      * @return The number of state variables.
      */
-    int getNumberOfRequiredStateVars() const override { return _mp->getNumberOfRequiredStateVars(); };
+    int getNumberOfRequiredStateVars() const override
+    {
+      return _mp->getNumberOfRequiredStateVars() + this->nStateVarsOfTheDeactivation;
+    };
 
     /**
-     * @brief Assigns the state vector to the material point.
+     * @brief Assigns the state vector: to the material point, and its last entry to the deactivation
+     * (Particle::deactivate()).
      * @param[in] stateVars State vector, owned by the host.
      * @param[in] nStateVars Its length.
      */
     void assignStateVars( double* stateVars, int nStateVars ) override
     {
-      _mp->assignStateVars( stateVars, nStateVars );
+      _mp->assignStateVars( stateVars, nStateVars - this->nStateVarsOfTheDeactivation );
+      this->assignTheStateOfTheDeactivation( stateVars + nStateVars - this->nStateVarsOfTheDeactivation );
     }
 
     /**
@@ -374,6 +380,7 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in,out] dFInt_ddQ Tangent @f$ \partial r/\partial\Delta q @f$, the contribution is added.
      * @param[in] timeNew Time at the end of the increment.
      * @param[in] dT Time increment.
+     * @throws std::logic_error for a deactivated particle (Particle::deactivate()).
      */
     void computePhysicsKernels( const double* dQ, double* fInt, double* dFInt_ddQ, double timeNew, double dT ) override;
 
@@ -427,7 +434,8 @@ namespace Marmot::Discretizations::Meshfree {
     /**
      * @brief Describe the stiffness at the current state to a visitor, see Particle::describeStiffness(): the material
      * point is evaluated at a zero increment, the stiffness of every node follows from addStiffnessOfNode(), and the
-     * material point is put back as it was (SavedMaterialPoint). Used by all particles derived from this one.
+     * material point is put back as it was (SavedMaterialPoint). Used by all particles derived from this one. A
+     * deactivated particle (Particle::deactivate()) has no stiffness, and describes nothing.
      * @param[in,out] visitor The visitor.
      * @param[in] timeNew The time of the zero increment.
      * @param[in] dT The time increment of the zero increment.
@@ -435,7 +443,8 @@ namespace Marmot::Discretizations::Meshfree {
     void describeStiffness( StiffnessVisitor& visitor, double timeNew, double dT ) override;
 
     /**
-     * @brief State of the material point (see DisplacementMaterialPoint::getStateView()).
+     * @brief State of the material point (see DisplacementMaterialPoint::getStateView()), and `deactivated`, 1 for a
+     * deactivated particle and 0 for an active one (Particle::deactivate()).
      * @param[in] stateName Name of the state.
      * @param[in] qp Evaluation point (not used; the particle has a single material point).
      * @return The view on the state.
@@ -527,6 +536,8 @@ namespace Marmot::Discretizations::Meshfree {
   Marmot::Utilities::StateView DisplacementParticle< nDim, section >::getStateView( const std::string& stateName,
                                                                                     int                qp ) const
   {
+    if ( stateName == "deactivated" )
+      return this->stateViewOfTheDeactivation();
     return _mp->getStateView( stateName );
   }
 
@@ -569,6 +580,8 @@ namespace Marmot::Discretizations::Meshfree {
 
     using namespace Marmot::Math::Tensors::FastorIndices;
     using namespace Fastor;
+
+    this->refuseIfDeactivated( __PRETTY_FUNCTION__ );
 
     constexpr int nodeBlockSize = nDim;
 
@@ -692,6 +705,9 @@ namespace Marmot::Discretizations::Meshfree {
   template < int nDim, Section section >
   void DisplacementParticle< nDim, section >::describeStiffness( StiffnessVisitor& visitor, double timeNew, double dT )
   {
+    if ( this->isDeactivated() )
+      return;
+
     // what the evaluation changes is put back on return
     const SavedMaterialPoint saved( *_mp );
 

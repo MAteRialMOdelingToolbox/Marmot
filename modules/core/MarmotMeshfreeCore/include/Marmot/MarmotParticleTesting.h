@@ -30,6 +30,7 @@
 #include "Marmot/MarmotParticleStiffnessVisitors.h"
 #include "Marmot/MarmotTesting.h"
 #include <Eigen/Core>
+#include <cmath>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -85,6 +86,115 @@ namespace Marmot::Testing {
                                  << name << ": the bound of |K| W overestimates its largest entry of column " << c
                                  << " by " << overestimate );
     }
+  }
+
+  /**
+   * @brief Check a deactivated particle (Particle::deactivate()) in an explicit increment. The particle, active and
+   * with kernel functions assigned, is advanced by @p deformingIncrement and accepted, so that its deformation is not
+   * the identity, and deactivated; then it is advanced by @p increment over @p dT and accepted, with the shape
+   * functions it has. Its state says `deactivated`; it adds no internal force and describes no stiffness (the bound of
+   * its absolute stiffness is zero); it keeps its lumped inertia; it moves rigidly with its center, by
+   * @f$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}_B @f$ with the shape functions at the center, its vertices
+   * as its center (so its shape is kept); its lumped momentum is its lumped inertia times @f$ \Delta\boldsymbol{u} /
+   * \Delta t @f$ on the rows of the first @f$ n_\mathrm{dim} @f$ dofs of a node, and zero on the rows of every other
+   * field, which it carries unchanged; its own points move with the shape functions at its center
+   * (getInterpolationVectorLinearizedAboutCenter()); and it refuses an implicit increment.
+   * @param name The name of the particle, for the messages.
+   * @param particle The particle.
+   * @param deformingIncrement An increment of its nodes, node-wise, that deforms it.
+   * @param increment An increment of its nodes, node-wise, with a gradient, taken while it is deactivated.
+   * @param dT The time increment of @p increment.
+   * @throws std::runtime_error (throwExceptionOnFailure()) if the particle fails a check.
+   */
+  inline void checkDeactivatedParticle( const std::string&                           name,
+                                        Marmot::Discretizations::Meshfree::Particle& particle,
+                                        const Eigen::VectorXd&                       deformingIncrement,
+                                        const Eigen::VectorXd&                       increment,
+                                        double                                       dT )
+  {
+    const int  nDim        = particle.getDimension();
+    const int  nDofPerNode = particle.getNBaseDof();
+    const auto nDof        = increment.size();
+    const auto nNodes      = nDof / nDofPerNode;
+    const int  nVertices   = particle.getNumberOfVertices();
+
+    particle.updatePhysicsExplicit( deformingIncrement.data(), dT, dT );
+    particle.acceptStateAndPosition();
+    throwExceptionOnFailure( !particle.isDeactivated() &&
+                               particle.getStateView( "deactivated", 0 ).stateLocation[0] == 0,
+                             name + ": a particle starts active" );
+    particle.deactivate();
+    throwExceptionOnFailure( particle.isDeactivated() &&
+                               particle.getStateView( "deactivated", 0 ).stateLocation[0] == 1,
+                             name + ": the state of a deactivated particle says so" );
+
+    Eigen::VectorXd massBefore = Eigen::VectorXd::Zero( nDof );
+    particle.computeLumpedInertia( massBefore.data() );
+    Eigen::VectorXd centerBefore( nDim ), N( nNodes );
+    particle.getCenterCoordinates( centerBefore.data() );
+    particle.getInterpolationVectorLinearizedAboutCenter( N.data(), centerBefore.data() );
+    Eigen::MatrixXd verticesBefore( nDim, nVertices );
+    particle.getVertexCoordinates( verticesBefore.data() );
+
+    // the increment interpolated at the center
+    Eigen::VectorXd du = Eigen::VectorXd::Zero( nDim );
+    for ( int B = 0; B < nNodes; B++ )
+      du += N( B ) * increment.segment( B * nDofPerNode, nDim );
+
+    // its own points move with the shape functions at its center
+    for ( int v = 0; v < nVertices; v++ ) {
+      Eigen::VectorXd G( nNodes );
+      particle.getInterpolationVectorLinearizedAboutCenter( G.data(), verticesBefore.col( v ).data() );
+      throwExceptionOnFailure( ( G - N ).cwiseAbs().maxCoeff() <= 1e-14 * N.cwiseAbs().maxCoeff(),
+                               name + ": a vertex of a deactivated particle does not move with its center" );
+    }
+
+    particle.updatePhysicsExplicit( increment.data(), dT, dT );
+
+    Eigen::VectorXd force = Eigen::VectorXd::Zero( nDof ), mass = force, momentum = force;
+    particle.computePhysicsKernelsExplicit( force.data() );
+    particle.computeLumpedInertia( mass.data() );
+    particle.computeLumpedMomentum( momentum.data() );
+    throwExceptionOnFailure( force.cwiseAbs().maxCoeff() == 0.0, name + ": a deactivated particle has a force" );
+    throwExceptionOnFailure( mass == massBefore, name + ": a deactivated particle does not keep its mass" );
+    const double scaleOfTheMomentum = massBefore.cwiseAbs().maxCoeff() * du.cwiseAbs().maxCoeff() / dT;
+    for ( int B = 0; B < nNodes; B++ )
+      for ( int k = 0; k < nDofPerNode; k++ ) {
+        const int    row      = B * nDofPerNode + k;
+        const double expected = k < nDim ? mass( row ) * du( k ) / dT : 0.0;
+        throwExceptionOnFailure( std::abs( momentum( row ) - expected ) <= 1e-12 * scaleOfTheMomentum,
+                                 Marmot::Utilities::MakeString()
+                                   << name << ": the momentum of a deactivated particle in row " << row << " is "
+                                   << momentum( row ) << ", not " << expected );
+      }
+
+    const Eigen::VectorXd W     = Eigen::VectorXd::Ones( nDof );
+    Eigen::VectorXd       bound = Eigen::VectorXd::Zero( nDof );
+    Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes( particle, W.data(), 1, bound.data(), dT, dT );
+    throwExceptionOnFailure( bound.cwiseAbs().maxCoeff() == 0.0, name + ": a deactivated particle has a stiffness" );
+
+    particle.acceptStateAndPosition();
+    Eigen::VectorXd centerAfter( nDim );
+    particle.getCenterCoordinates( centerAfter.data() );
+    Eigen::MatrixXd verticesAfter( nDim, nVertices );
+    particle.getVertexCoordinates( verticesAfter.data() );
+    const double size = ( verticesBefore.colwise() - centerBefore ).cwiseAbs().maxCoeff() + du.cwiseAbs().maxCoeff();
+    throwExceptionOnFailure( ( centerAfter - centerBefore - du ).cwiseAbs().maxCoeff() <= 1e-13 * ( 1.0 + size ),
+                             name + ": a deactivated particle does not move with the increment at its center" );
+    throwExceptionOnFailure( ( ( verticesAfter - verticesBefore ).colwise() - du ).cwiseAbs().maxCoeff() <=
+                               1e-13 * ( 1.0 + size ),
+                             name + ": a deactivated particle does not keep its shape" );
+
+    bool refused = false;
+    try {
+      Eigen::VectorXd fInt    = Eigen::VectorXd::Zero( nDof );
+      Eigen::MatrixXd tangent = Eigen::MatrixXd::Zero( nDof, nDof );
+      particle.computePhysicsKernels( increment.data(), fInt.data(), tangent.data(), dT, dT );
+    }
+    catch ( const std::logic_error& ) {
+      refused = true;
+    }
+    throwExceptionOnFailure( refused, name + ": a deactivated particle takes an implicit increment" );
   }
 
   /**

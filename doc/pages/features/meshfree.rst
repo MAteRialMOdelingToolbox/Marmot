@@ -37,7 +37,8 @@ The meshfree layer consists of a core module and of formulation modules in the d
      - :doc:`displacementcell`, :doc:`gradientenhancedfinitestraincell`
    * - ``particles/``
      - RKPM particles of a formulation, with their integration schemes
-     - :doc:`displacementparticle`, :doc:`gradientenhancedfinitestrainparticle`, :doc:`axisymmetricparticles`
+     - :doc:`displacementparticle`, :doc:`gradientenhancedfinitestrainparticle`, :doc:`axisymmetricparticles`,
+       :doc:`particledeactivation`
 
 Two formulations are available, each for MPM (material point and cell) and RKPM (particle):
 
@@ -113,3 +114,4 @@ The EdelweissMeshfree examples ``160_gradient_enhanced_finite_strain_mpm_test`` 
   gradientenhancedfinitestraincell
   gradientenhancedfinitestrainparticle
   axisymmetricparticles
+  particledeactivation

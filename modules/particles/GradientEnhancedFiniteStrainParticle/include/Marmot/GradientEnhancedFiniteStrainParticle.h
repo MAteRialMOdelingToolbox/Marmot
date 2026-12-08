@@ -273,17 +273,26 @@ namespace Marmot::Discretizations::Meshfree {
     std::vector< std::string > getPropertyNames() const override { return _validProperties; };
 
     /**
-     * @brief Number of state variables: those of the material point (including the material).
+     * @brief Number of state variables: those of the material point (including the material), then the entry
+     * `deactivated` (Particle::deactivate()).
      * @return Required size of the state variable vector.
      */
-    int getNumberOfRequiredStateVars() const override { return _mp.getNumberOfRequiredStateVars(); };
+    int getNumberOfRequiredStateVars() const override
+    {
+      return _mp.getNumberOfRequiredStateVars() + nStateVarsOfTheDeactivation;
+    };
 
     /**
-     * @brief Assign the state variable vector to the material point.
+     * @brief Assign the state variable vector: to the material point, and its last entry to the deactivation
+     * (Particle::deactivate()).
      * @param[in,out] stateVars  State variable vector.
      * @param[in]     nStateVars Its size.
      */
-    void assignStateVars( double* stateVars, int nStateVars ) override { _mp.assignStateVars( stateVars, nStateVars ); }
+    void assignStateVars( double* stateVars, int nStateVars ) override
+    {
+      _mp.assignStateVars( stateVars, nStateVars - nStateVarsOfTheDeactivation );
+      assignTheStateOfTheDeactivation( stateVars + nStateVars - nStateVarsOfTheDeactivation );
+    }
 
     /**
      * @brief Assign the kernel functions of the nodes and evaluate the shape functions with them
@@ -464,6 +473,7 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in,out] dFInt_ddQ Tangent, column-major.
      * @param[in]     timeNew   Time at the end of the increment.
      * @param[in]     dT        Time increment.
+     * @throws std::logic_error for a deactivated particle (Particle::deactivate()).
      */
     void computePhysicsKernels( const double* dQ, double* fInt, double* dFInt_ddQ, double timeNew, double dT ) override;
 
@@ -513,6 +523,10 @@ namespace Marmot::Discretizations::Meshfree {
      * increment). The forces follow from computePhysicsKernelsExplicit(), after the host has accepted the state and
      * assigned the kernel functions of the new position.
      *
+     * A deactivated particle (Particle::deactivate()) takes @f$ \Delta\boldsymbol{u} @f$ alone: the material point is
+     * moved, not evaluated, so that @f$ \boldsymbol{F} @f$, the hoop stretch of an axisymmetric particle and the
+     * nonlocal fields stay as they were (@f$ \dot{\bar{N}}_K = 0 @f$).
+     *
      * @param[in] dQ      Increment of the nodal dofs, node by node.
      * @param[in] timeNew Time at the end of the increment.
      * @param[in] dT      Time increment.
@@ -531,7 +545,7 @@ namespace Marmot::Discretizations::Meshfree {
      * with the totals the material point keeps: an explicit increment does not start from a balanced state, so the
      * increment form of computePhysicsKernels() would drop the residual of the last one. Its time derivatives,
      * @f$ m_K\ddot{\bar{N}}_K + \eta_K\dot{\bar{N}}_K @f$, are the solver's, from computeLumpedInertia() and
-     * computeLumpedDamping().
+     * computeLumpedDamping(). A deactivated particle (Particle::deactivate()) adds nothing.
      *
      * @param[in,out] fInt Internal force vector, node by node; the contribution is added.
      */
@@ -563,7 +577,8 @@ namespace Marmot::Discretizations::Meshfree {
     /**
      * @brief Describe the stiffness at the current state to a visitor, see Particle::describeStiffness(): the material
      * point is evaluated at a zero increment, the stiffness of every node follows from addStiffnessOfNode(), and the
-     * material point is put back as it was (SavedMaterialPoint). Used by all particles derived from this one.
+     * material point is put back as it was (SavedMaterialPoint). Used by all particles derived from this one. A
+     * deactivated particle (Particle::deactivate()) has no stiffness, and describes nothing.
      * @param[in,out] visitor The visitor.
      * @param[in] timeNew The time of the zero increment.
      * @param[in] dT The time increment of the zero increment.
@@ -573,8 +588,9 @@ namespace Marmot::Discretizations::Meshfree {
     /**
      * @brief Access a state variable.
      *
-     * `vertex displacements` is the displacement of the material point (the single vertex); every other name is
-     * forwarded to GradientEnhancedFiniteStrainMaterialPoint::getStateView.
+     * `vertex displacements` is the displacement of the material point (the single vertex), `deactivated` is 1 for a
+     * deactivated particle and 0 for an active one (Particle::deactivate()); every other name is forwarded to
+     * GradientEnhancedFiniteStrainMaterialPoint::getStateView.
      *
      * @param[in] stateName Name of the state variable.
      * @param[in] qp        Evaluation point (unused, there is only one).
@@ -887,6 +903,8 @@ namespace Marmot::Discretizations::Meshfree {
     if ( stateName == "vertex displacements" )
       // the point particle's single vertex is the material point itself
       return _mp.getStateView( "displacement" );
+    if ( stateName == "deactivated" )
+      return stateViewOfTheDeactivation();
     return _mp.getStateView( stateName );
   }
 
@@ -935,6 +953,8 @@ namespace Marmot::Discretizations::Meshfree {
   {
     using namespace Marmot::Math::Tensors::FastorIndices;
     using namespace Fastor;
+
+    refuseIfDeactivated( __PRETTY_FUNCTION__ );
 
     constexpr int nodeBlockSize = nDim + nNonlocal;
 
@@ -1122,6 +1142,9 @@ namespace Marmot::Discretizations::Meshfree {
                                                                                             double            timeNew,
                                                                                             double            dT )
   {
+    if ( isDeactivated() )
+      return;
+
     // what the evaluation changes is put back on return
     const SavedMaterialPoint saved( _mp );
 
@@ -1211,7 +1234,16 @@ namespace Marmot::Discretizations::Meshfree {
     NonlocalVector                                          dn;
     std::array< Fastor::Tensor< double, nDim >, nNonlocal > dn_dY;
     interpolateIncrement( dQ, du, du_dY, dn, dn_dY );
-    evaluateMaterialPoint( du, du_dY, dn, dn_dY, timeNew, dT );
+    if ( isDeactivated() ) {
+      // the particle moves rigidly with its center: nothing of the gradient, no other field, no material
+      du_dY.zeros();
+      dn.setZero();
+      dn_dY.fill( Fastor::Tensor< double, nDim >( 0.0 ) );
+      _mp.prepareYourself( timeNew, dT );
+      _mp.incrementDeformation( du, du_dY, dn, dn_dY );
+    }
+    else
+      evaluateMaterialPoint( du, du_dY, dn, dn_dY, timeNew, dT );
 
     // a zero-length increment (the start of a step) leaves the rates as they are
     if ( dT <= 0.0 )
@@ -1229,6 +1261,9 @@ namespace Marmot::Discretizations::Meshfree {
   {
     using namespace Marmot::Math::Tensors::FastorIndices;
     using namespace Fastor;
+
+    if ( isDeactivated() )
+      return;
 
     constexpr int nodeBlockSize = nDim + nNonlocal;
 
