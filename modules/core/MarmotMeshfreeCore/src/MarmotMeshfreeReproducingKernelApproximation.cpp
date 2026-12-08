@@ -82,6 +82,36 @@ namespace Marmot::Discretizations::Meshfree {
     return nCovering;
   }
 
+  bool ReproducingKernelApproximation::evaluateAtAnUncoveredPoint(
+    const double*                               coord,
+    const std::vector< const KernelFunction* >& kernelFunctions,
+    int                                         nCovering,
+    double*                                     Psi,
+    double*                                     dPsi_dx ) const
+  {
+    if ( nCovering > 0 || std::isinf( _momentMatrixConditionLimit ) || kernelFunctions.empty() )
+      return false;
+
+    size_t nearest         = 0;
+    double nearestDistance = std::numeric_limits< double >::infinity();
+    for ( size_t A = 0; A < kernelFunctions.size(); A++ ) {
+      const double* xA       = kernelFunctions[A]->getCenterCoordinates();
+      double        distance = 0.0;
+      for ( int i = 0; i < _dim; i++ )
+        distance += ( coord[i] - xA[i] ) * ( coord[i] - xA[i] );
+      if ( distance < nearestDistance ) {
+        nearestDistance = distance;
+        nearest         = A;
+      }
+    }
+    for ( size_t A = 0; A < kernelFunctions.size(); A++ )
+      Psi[A] = A == nearest ? 1.0 : 0.0;
+    if ( dPsi_dx )
+      for ( size_t k = 0; k < static_cast< size_t >( _dim ) * kernelFunctions.size(); k++ )
+        dPsi_dx[k] = 0.0;
+    return true;
+  }
+
   void ReproducingKernelApproximation::evaluateBasisOfKernels(
     const double*                               coord,
     const std::vector< const KernelFunction* >& kernelFunctions,
@@ -246,6 +276,8 @@ namespace Marmot::Discretizations::Meshfree {
     double*   phi       = Psi;
     double*   dPhi_dx   = dPsi_dx;
     const int nCovering = evaluateKernelFunctions( coord, kernelFunctions, phi, dPhi_dx );
+    if ( evaluateAtAnUncoveredPoint( coord, kernelFunctions, nCovering, Psi, dPsi_dx ) )
+      return;
 
     Eigen::MatrixXd      H, dH_dx;
     MomentMatrix         M;

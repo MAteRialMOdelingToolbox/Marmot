@@ -7,6 +7,10 @@ All notable changes to Marmot are documented in this file. The format follows
 ## [Unreleased]
 
 ### Added
+- With a limit on the condition of the moment matrix (`momentMatrixConditionLimit`), a point that no kernel covers no
+  longer throws: it takes the nearest candidate kernel alone (shape function 1, zero gradients), the Shepard function
+  of a single kernel continued beyond its support (`ReproducingKernelApproximation::evaluateAtAnUncoveredPoint`).
+  **Results** only where it acts; without a limit such a point still throws.
 - Jacobians of functions whose value has a different size than their argument (m × n): `dF_dX< m, n >` for
   fixed sizes, ordered like `Eigen::Matrix< double, m, n >` (n is deduced from the argument, so `dF_dX< n >` of a
   square function is unchanged), and `dF_dX` and `dF_dX_2nd` for dynamic sizes, which so far assumed a value of the

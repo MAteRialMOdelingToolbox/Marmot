@@ -636,6 +636,43 @@ void testConditionLimitOfTheMomentMatrix()
   for ( double limit : { 0.5, -1.0, std::numeric_limits< double >::quiet_NaN() } )
     throwExceptionOnFailure( throws( [limit] { RK( 3, 1, limit ); } ) && throws( [limit] { IRK( 3, 1, limit ); } ),
                              Marmot::Utilities::MakeString() << "the condition limit " << limit << " must be refused" );
+
+  // a point that no kernel covers (beyond the supports of the 5 x 5 kernels, nearest to the kernel at (4, 4, 0)):
+  // without a limit it throws; with one, both approximations give the nearest kernel alone, N = 1 there, zero
+  // gradients
+  const Eigen::Vector3d outside( 6.0, 5.5, 0.3 );
+  int                   nearest = -1;
+  for ( int A = 0; A < n; A++ )
+    if ( ( oneSided.centers[A] - Eigen::Vector3d( 4.0, 4.0, oneSided.centers[A][2] ) ).norm() == 0.0 )
+      nearest = A;
+  throwExceptionOnFailure( nearest >= 0, "the kernel at (4, 4) must exist" );
+  for ( int A = 0; A < n; A++ )
+    throwExceptionOnFailure( oneSided.pointers[A]->computeKernelFunction( outside.data() ) == 0.0,
+                             "the outside point must be covered by no kernel" );
+  throwExceptionOnFailure( throws( [&] {
+                             RK( 3, 1 ).computeShapeFunctions( outside.data(), oneSided.pointers, N.data() );
+                           } ) &&
+                             throws( [&] {
+                               IRK( 3, 1 ).computeShapeFunctionsAndGradients( outside.data(),
+                                                                              oneSided.pointers,
+                                                                              N.data(),
+                                                                              dN.data() );
+                             } ),
+                           "an uncovered point must throw without a limit" );
+  for ( bool implicit : { false, true } ) {
+    std::unique_ptr< RK > limited   = implicit ? std::make_unique< IRK >( 3, 1, 1e4 )
+                                               : std::make_unique< RK >( 3, 1, 1e4 );
+    Eigen::VectorXd       NOutside  = Eigen::VectorXd::Constant( n, 7.0 );
+    Eigen::MatrixXd       dNOutside = Eigen::MatrixXd::Constant( 3, n, 7.0 );
+    limited->computeShapeFunctionsAndGradients( outside.data(), oneSided.pointers, NOutside.data(), dNOutside.data() );
+    Eigen::VectorXd expected = Eigen::VectorXd::Zero( n );
+    expected( nearest )      = 1.0;
+    throwExceptionOnFailure( NOutside == expected && dNOutside.isZero( 0.0 ),
+                             "with a limit, an uncovered point takes the nearest kernel alone, with zero gradients" );
+    NOutside.setConstant( 7.0 );
+    limited->computeShapeFunctions( outside.data(), oneSided.pointers, NOutside.data() );
+    throwExceptionOnFailure( NOutside == expected, "the values alone must be the same" );
+  }
 }
 
 // The condition of the scaled moment matrix of the linear basis on a regular lattice of kernels (spacing 1): inside,
