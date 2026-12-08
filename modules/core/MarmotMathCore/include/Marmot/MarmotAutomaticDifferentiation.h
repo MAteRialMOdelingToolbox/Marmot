@@ -27,6 +27,7 @@
 #include "Marmot/MarmotAutomaticDifferentiationTypes.h"
 #include <Eigen/Core>
 #include <functional>
+#include <type_traits>
 
 namespace Marmot::Math::Differentiation::Automatic {
 
@@ -181,50 +182,54 @@ namespace Marmot::Math::Differentiation::Automatic {
   using vector_to_vector_function_type_dual = std::function< VectorXdual( const VectorXdual& X ) >;
 
   /** @brief Computes the Jacobian of a vector-to-vector function at a given point using automatic differentiation
-   *  @param F The vector-to-vector function to differentiate
+   *  @param F The vector-to-vector function to differentiate; its value may have a different size than X
    *  @param X The point at which to evaluate the Jacobian
-   *  @return A pair containing the function value and the Jacobian matrix at the given point
+   *  @return A pair containing the function value F and the Jacobian matrix J_ij = dF_i/dX_j (F.size() x X.size())
    *
-   *  This function takes a vector-to-vector function and a point as input, and returns a pair containing the function
-   * value and the Jacobian matrix at that point. It uses automatic differentiation to compute the Jacobian
-   * accurately.
+   *  F is evaluated once per entry of X.
    */
   std::pair< Eigen::VectorXd, Eigen::MatrixXd > dF_dX( const vector_to_vector_function_type_dual& F,
                                                        const Eigen::VectorXd&                     X );
 
   /** @typedef fixed_size_vector_to_vector_function_type
-   *  @brief A type alias for a function mapping a fixed-size vector to a vector of the same size, with JacobianDual
-   *  numbers (one direction per vector component)
-   *  @tparam n size of the vectors
+   *  @brief A type alias for a function mapping a fixed-size vector to a fixed-size vector, with JacobianDual
+   *  numbers (one direction per component of the argument)
+   *  @tparam m size of the value
+   *  @tparam n size of the argument
    */
-  template < int n >
-  using fixed_size_vector_to_vector_function_type = std::function< Eigen::Vector< JacobianDual< n >, n >(
+  template < int m, int n = m >
+  using fixed_size_vector_to_vector_function_type = std::function< Eigen::Vector< JacobianDual< n >, m >(
     const Eigen::Vector< JacobianDual< n >, n >& X ) >;
 
   /** @brief Computes the Jacobian of a fixed-size vector-to-vector function using automatic differentiation
-   *  @tparam n size of the vectors; not deduced from a lambda, so it must be given explicitly, e.g. dF_dX< 6 >( ... )
-   *  @param F The vector-to-vector function to differentiate
+   *  @tparam m size of the value F, i.e., the number of rows of the Jacobian; not deduced from a lambda, so it must be
+   *  given explicitly, e.g. dF_dX< 6 >( ... )
+   *  @tparam n size of the argument X, i.e., the number of columns of the Jacobian; deduced from X, by default m. The
+   *  template arguments are ordered like those of Eigen::Matrix< double, m, n >: dF_dX< 2, 4 >( ... ) differentiates a
+   *  function with 2 components of 4 variables and returns a 2 x 4 Jacobian
+   *  @param F The vector-to-vector function to differentiate (type_identity_t: m is not deduced from a lambda)
    *  @param X The point at which to evaluate the Jacobian
-   *  @return A pair containing the function value and the Jacobian matrix at the given point
+   *  @return A pair containing the function value F and the m x n Jacobian matrix J_ij = dF_i/dX_j
    *
-   *  F is evaluated once.
+   *  F is evaluated once. For vectors of dynamic size (n = Eigen::Dynamic) the non-template dF_dX is used.
    */
-  template < int n >
-  std::pair< Eigen::Vector< double, n >, Eigen::Matrix< double, n, n > > dF_dX(
-    const fixed_size_vector_to_vector_function_type< n >& F,
-    const Eigen::Vector< double, n >&                     X )
+  template < int m, int n = m >
+    requires( m > 0 && n > 0 )
+  std::pair< Eigen::Vector< double, m >, Eigen::Matrix< double, m, n > > dF_dX(
+    const std::type_identity_t< fixed_size_vector_to_vector_function_type< m, n > >& F,
+    const Eigen::Vector< double, n >&                                                X )
   {
     using scalar = JacobianDual< n >;
 
     Eigen::Vector< scalar, n >    X_ = X.template cast< scalar >();
-    Eigen::Vector< scalar, n >    F_right;
-    Eigen::Vector< double, n >    F_;
-    Eigen::Matrix< double, n, n > J;
+    Eigen::Vector< scalar, m >    F_right;
+    Eigen::Vector< double, m >    F_;
+    Eigen::Matrix< double, m, n > J;
 
     for ( int j = 0; j < n; j++ )
       seedDirection( X_( j ), j );
     F_right = F( X_ );
-    for ( int i = 0; i < n; i++ ) {
+    for ( int i = 0; i < m; i++ ) {
       F_( i ) = value( F_right( i ) );
       for ( int j = 0; j < n; j++ )
         J( i, j ) = partialDerivative( F_right( i ), j );
@@ -240,9 +245,9 @@ namespace Marmot::Math::Differentiation::Automatic {
 
   /** @brief Computes the Jacobian of a dual-valued vector-to-vector function at a given point using automatic
    * differentiation
-   *  @param F The vector-to-vector function to differentiate
+   *  @param F The vector-to-vector function to differentiate; its value may have a different size than X
    *  @param X The point at which to evaluate the Jacobian
-   *  @return A pair containing the function value and the Jacobian matrix at the given point
+   *  @return A pair containing the function value F and the Jacobian matrix J_ij = dF_i/dX_j (F.size() x X.size())
    *
    *  This function takes a 2nd order dual-valued vector-to-vector function and a point as input, and returns a
    * dual-valued pair containing the function value and the Jacobian matrix at that point. Note that the function is
