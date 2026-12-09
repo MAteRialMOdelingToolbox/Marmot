@@ -85,7 +85,8 @@ namespace Marmot::Materials {
    * | @c tangents.dTau_dN[K] | @f$
    * \boldsymbol{R}\,(\partial\hat{\boldsymbol{\tau}}/\partial\bar{N}_K)\,\boldsymbol{R}^T @f$ | | @c tangents.dL_dF[K]
    * | @f$ \partial K^{\text{local}}_K/\partial\hat{\boldsymbol{\varepsilon}} :
-   * \partial\ln\boldsymbol{U}/\partial\boldsymbol{F} @f$ | | @c tangents.dL_dN | @c dKLocalddK |
+   * \partial\ln\boldsymbol{U}/\partial\boldsymbol{F} @f$ | | @c tangents.dL_dN | @c dKLocalddK | | @c
+   * tangents.dc_dN | @c dcddK |
    *
    * **Tangent.** Consistent and analytic:
    * @f[
@@ -451,6 +452,7 @@ namespace Marmot::Materials {
         tangents.dL_dF[K] = dL_dF;
       }
       tangents.dL_dN = tan.dKLocalddK;
+      tangents.dc_dN = tan.dcddK;
     }
   };
 

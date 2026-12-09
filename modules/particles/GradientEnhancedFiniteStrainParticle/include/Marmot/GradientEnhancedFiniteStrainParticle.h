@@ -830,6 +830,20 @@ namespace Marmot::Discretizations::Meshfree {
                                  const Fastor::Tensor< double, nDim >&      dT_A_dx,
                                  StiffnessOfNode< nDim, nDim + nNonlocal >& ofNode ) const;
 
+    /**
+     * @brief Add the derivative of interactions that depend on the nonlocal fields to the stiffness of node @p A:
+     * @f$ \partial f^N_{AK}/\partial\Delta\bar{N}_M \mathrel{+}= V_0\, \partial c_K/\partial\bar{N}_M\,
+     * \partial T_A/\partial X_i\, \partial\Delta\bar{N}_K/\partial X_i @f$, the linearization of the interaction term
+     * of the nonlocal residual in increment form, which addStiffnessOfNode() cannot add since it depends on the
+     * increment. Nothing for a material with constant interactions.
+     * @param[in] A The node.
+     * @param[in] dn_dY @f$ \partial\Delta\bar{N}_K/\partial\boldsymbol{Y} @f$ of the current increment.
+     * @param[in,out] ofNode The derivatives; the interaction terms are added.
+     */
+    void addInteractionStiffnessOfNode( int                                                            A,
+                                        const std::array< Fastor::Tensor< double, nDim >, nNonlocal >& dn_dY,
+                                        StiffnessOfNode< nDim, nDim + nNonlocal >&                     ofNode ) const;
+
   private:
     /// @brief Set the center in the intermediate reference configuration to the accepted material point position.
     virtual void updateParticlePositionToReferenceIntermediate()
@@ -1018,6 +1032,7 @@ namespace Marmot::Discretizations::Meshfree {
       // the rows of the tangent: the stiffness of the node plus its inertia
       rowsOfNode.setZero();
       addStiffnessOfNode( A, dY_dx, rowsOfNode );
+      addInteractionStiffnessOfNode( A, dn_dY, rowsOfNode );
       rowsOfNode.df_dIncrement
         .template topLeftCorner< nDim,
                                  nDim >() += density0 * T_A * V0 *
@@ -1114,6 +1129,32 @@ namespace Marmot::Discretizations::Meshfree {
         ofNode.df_dIncrement( 0, nDim + K ) += T_A * V0 / ( r * deltaF33 ) * t.dTau33_dN( K );
         ofNode.df_dIncrement( nDim + K, 0 ) -= T_A * V0 / r * t.dL_dDeltaF33( K );
       }
+    }
+  }
+
+  template < int nDim, int nNonlocal, Section section >
+  void GradientEnhancedFiniteStrainParticle< nDim, nNonlocal, section >::addInteractionStiffnessOfNode(
+    int                                                            A,
+    const std::array< Fastor::Tensor< double, nDim >, nNonlocal >& dn_dY,
+    StiffnessOfNode< nDim, nDim + nNonlocal >&                     ofNode ) const
+  {
+    using namespace Marmot::Math::Tensors::FastorIndices;
+    using namespace Fastor;
+
+    const auto& dc_dN = _mp.tangents.dc_dN;
+    if ( dc_dN.isZero( 0.0 ) )
+      return;
+
+    const double                       V0      = getVolumeUndeformed();
+    const Tensor< double, nDim, nDim > dY_dX   = _mp.dY_dX();
+    const auto                         dT_A_dY = TensorMap< const double, nDim >( _dT_dY.col( A ).data() );
+    const Tensor< double, nDim >       dT_A_dX = einsum< ji, j >( dY_dX, dT_A_dY );
+
+    for ( int K = 0; K < nNonlocal; K++ ) {
+      const Tensor< double, nDim > dn_dX             = einsum< ji, j >( dY_dX, dn_dY[K] );
+      const double                 dT_A_dX_dot_dn_dX = inner( dT_A_dX, dn_dX );
+      for ( int M = 0; M < nNonlocal; M++ )
+        ofNode.df_dIncrement( nDim + K, nDim + M ) += V0 * dc_dN( K, M ) * dT_A_dX_dot_dn_dX;
     }
   }
 

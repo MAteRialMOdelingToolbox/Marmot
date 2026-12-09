@@ -484,9 +484,10 @@ namespace Marmot::Discretizations::Cells {
       r_N  += ( N * dNonLocalField + c * einsum< iA, iB, B >( dN_dX, dN_dX, dQN ) - N * dLocalField    ) * V0;
       // clang-format on
 
-      const auto SdN_dx  = evaluate( einsum< ij, iB >( S, dN_dx ) );          // S_ij dN_B/dx_i
-      const auto dSdN_dx = evaluate( einsum< ij, iA >( t.dS_dN[0], dN_dx ) ); // dS_ij/dN dN_A/dx_i
-      const auto dNdN_dX = evaluate( einsum< iA, iB >( dN_dX, dN_dX ) );      // dN_A/dX_i dN_B/dX_i
+      const auto SdN_dx   = evaluate( einsum< ij, iB >( S, dN_dx ) );             // S_ij dN_B/dx_i
+      const auto dSdN_dx  = evaluate( einsum< ij, iA >( t.dS_dN[0], dN_dx ) );    // dS_ij/dN dN_A/dx_i
+      const auto dNdN_dX  = evaluate( einsum< iA, iB >( dN_dX, dN_dX ) );         // dN_A/dX_i dN_B/dX_i
+      const auto dNdQN_dX = evaluate( einsum< iA, iB, B >( dN_dX, dN_dX, dQN ) ); // dN_A/dX_i dDeltaN/dX_i
 
       for ( int A = 0; A < nNodes; A++ ) {
         for ( int j = 0; j < nDim; j++ ) {
@@ -508,8 +509,10 @@ namespace Marmot::Discretizations::Cells {
           // K_NU: - N_A dL/dq_Bk V0
           for ( int k = 0; k < nDim; k++ )
             K( rowN, idxU + B * nDim + k ) -= N( A ) * dL_dqU( k, B ) * V0;
-          // K_NN: ( N_A N_B ( 1 - dL/dN ) + c dN_A/dX_i dN_B/dX_i ) V0
-          K( rowN, idxN + B ) += ( N( A ) * N( B ) * ( 1. - t.dL_dN( 0, 0 ) ) + c * dNdN_dX( A, B ) ) * V0;
+          // K_NN: ( N_A N_B ( 1 - dL/dN ) + c dN_A/dX_i dN_B/dX_i + dc/dN dN_A/dX_i dDeltaN/dX_i N_B ) V0
+          K( rowN, idxN + B ) += ( N( A ) * N( B ) * ( 1. - t.dL_dN( 0, 0 ) ) + c * dNdN_dX( A, B ) +
+                                   t.dc_dN( 0, 0 ) * dNdQN_dX( A ) * N( B ) ) *
+                                 V0;
         }
       }
     }

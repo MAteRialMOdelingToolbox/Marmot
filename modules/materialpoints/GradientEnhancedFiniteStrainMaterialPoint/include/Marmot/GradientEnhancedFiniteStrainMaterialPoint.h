@@ -522,12 +522,13 @@ namespace Marmot::Discretizations::MaterialPoints {
     /// @brief Algorithmic tangents of the last computeYourself(), with respect to @f$ \Delta\boldsymbol{F} @f$ and
     /// @f$ \bar{N}_K @f$, in nDim components.
     struct Tangents {
-      TensorDDDD                        dS_dDeltaF;         ///< @f$ \partial\tau_{ij}/\partial\Delta F_{kL} @f$
-      std::array< TensorDD, nNonlocal > dS_dN;              ///< @f$ \partial\tau_{ij}/\partial\bar{N}_K @f$, one per K
-      std::array< TensorDD, nNonlocal > dL_dDeltaF;         ///< @f$ \partial L_K/\partial\Delta F_{kL} @f$, one per K
-      NonlocalMatrix                    dL_dN;              ///< @f$ \partial L_K/\partial\bar{N}_M @f$
-      OutOfPlaneTangents                outOfPlane;         ///< 2D: the out-of-plane parts with respect to
-                                                            ///< @f$ \Delta\boldsymbol{F} @f$
+      TensorDDDD                        dS_dDeltaF; ///< @f$ \partial\tau_{ij}/\partial\Delta F_{kL} @f$
+      std::array< TensorDD, nNonlocal > dS_dN;      ///< @f$ \partial\tau_{ij}/\partial\bar{N}_K @f$, one per K
+      std::array< TensorDD, nNonlocal > dL_dDeltaF; ///< @f$ \partial L_K/\partial\Delta F_{kL} @f$, one per K
+      NonlocalMatrix                    dL_dN;      ///< @f$ \partial L_K/\partial\bar{N}_M @f$
+      NonlocalMatrix                    dc_dN = NonlocalMatrix::Zero(); ///< @f$ \partial c_K/\partial\bar{N}_M @f$
+      OutOfPlaneTangents                outOfPlane;                     ///< 2D: the out-of-plane parts with respect to
+                                                                        ///< @f$ \Delta\boldsymbol{F} @f$
       NonlocalVector dTau33_dN    = NonlocalVector::Zero(); ///< 2D: @f$ \partial\tau_{33}/\partial\bar{N}_K @f$
       NonlocalVector dL_dDeltaF33 = NonlocalVector::Zero(); ///< 2D: @f$ \partial L_K/\partial\Delta F_{33} @f$
     } tangents;

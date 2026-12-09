@@ -459,6 +459,7 @@ namespace Marmot::Discretizations::Meshfree {
       // the rows of the tangent: the stiffness of the node plus its inertia and the stabilization of the increment
       rowsOfNode.setZero();
       addStiffnessOfNode( A, dY_dx, rowsOfNode );
+      this->addInteractionStiffnessOfNode( A, dn_dY, rowsOfNode );
       rowsOfNode.df_dIncrement
         .template topLeftCorner< nDim,
                                  nDim >() += density0 * T_A * V0 *

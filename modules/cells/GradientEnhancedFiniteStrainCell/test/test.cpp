@@ -22,9 +22,11 @@
  * the top level directory of marmot.
  * ---------------------------------------------------------------------
  */
+#include "Marmot/GradientEnhancedCompressibleNeoHookeDamage.h"
 #include "Marmot/GradientEnhancedFiniteStrainCell.h"
 #include "Marmot/MarmotElementProperty.h"
 #include "Marmot/MarmotMPMLibrary.h"
+#include "Marmot/MarmotMaterialGradientEnhancedFiniteStrainFactory.h"
 #include "Marmot/MarmotTesting.h"
 #include <Eigen/Dense>
 #include <cmath>
@@ -42,6 +44,32 @@ namespace {
   // GRADIENTENHANCEDCOMPRESSIBLENEOHOOKEDAMAGE: K, G, kappa0, kappaF, l, rho
   const std::vector< double > matProps = { 3500., 1500., 1e-3, 1e-2, 0.3, 2.0 };
   constexpr int               iRho     = 5;
+
+  // Interactions c = l^2 ( 1 + gamma N ) that depend on the nonlocal field, as decreasing interactions do, so that
+  // dc/dN enters the tangent of the nonlocal balance.
+  class InteractionsDependingOnTheNonlocalField : public Materials::GradientEnhancedCompressibleNeoHookeDamage {
+  public:
+    static constexpr double gamma = 50.0;
+
+    using GradientEnhancedCompressibleNeoHookeDamage::computeStress;
+    using GradientEnhancedCompressibleNeoHookeDamage::GradientEnhancedCompressibleNeoHookeDamage;
+
+    void computeStress( ConstitutiveResponse< 3 >& response,
+                        AlgorithmicModuli< 3 >&    tangents,
+                        const Deformation< 3 >&    deformation,
+                        const TimeIncrement&       timeIncrement ) const override
+    {
+      GradientEnhancedCompressibleNeoHookeDamage::computeStress( response, tangents, deformation, timeIncrement );
+      const double c0              = response.nonLocalRadius( 0 ) * response.nonLocalRadius( 0 );
+      response.nonLocalRadius( 0 ) = std::sqrt( c0 * ( 1. + gamma * deformation.N( 0 ) ) );
+      tangents.dc_dN( 0, 0 )       = c0 * gamma;
+    }
+  };
+
+  const std::string interactionsMaterialName = "TESTINTERACTIONSDEPENDINGONTHENONLOCALFIELD";
+
+  const bool interactionsMaterialRegistered = Marmot::Registry::MaterialGradientEnhancedFiniteStrainFactory<
+    1 >::registerMaterial< InteractionsDependingOnTheNonlocalField >( interactionsMaterialName );
 
   bool throws( const std::function< void() >& f )
   {
@@ -124,13 +152,12 @@ namespace {
     std::unique_ptr< Marmot::Discretizations::Cells::Cell >                                  cell;
     std::vector< std::unique_ptr< Marmot::Discretizations::MaterialPoints::MaterialPoint > > mps;
     std::vector< std::vector< double > >                                                     stateVars;
-    Marmot::Discretizations::MaterialSection section{ "GRADIENTENHANCEDCOMPRESSIBLENEOHOOKEDAMAGE",
-                                                      matProps.data(),
-                                                      (int)matProps.size() };
-    int                                      nDof;
-    double                                   mpVolume;
+    Marmot::Discretizations::MaterialSection                                                 section;
+    int                                                                                      nDof;
+    double                                                                                   mpVolume;
 
-    Setup( const CellGeometry< nDim >& g )
+    Setup( const CellGeometry< nDim >& g, const std::string& material = "GRADIENTENHANCEDCOMPRESSIBLENEOHOOKEDAMAGE" )
+      : section( material, matProps.data(), static_cast< int >( matProps.size() ) )
     {
       if ( g.knots.empty() )
         cell.reset( Marmot::Registry::CellFactory::createCell( g.name,
@@ -368,6 +395,22 @@ namespace {
                                  Marmot::Utilities::MakeString()
                                    << g.name << ": dr_U/dN inconsistent, relative error " << errUN );
       }
+    }
+
+    // the tangent including dc/dN, with a material whose interactions depend on the nonlocal field; checked on the
+    // nonlocal rows along the nonlocal directions too, where the term lives
+    {
+      Setup< nDim >         s( g, interactionsMaterialName );
+      const Eigen::VectorXd dQ = increment( s.nDof, nU, 0.03, 3e-3 );
+      const auto [P, K]        = s.trial( dQ );
+      const auto   numK  = numericalTangent( [&]( const Eigen::VectorXd& q ) { return s.trial( q ).first; }, dQ, nU );
+      const double err   = numK.error( K );
+      const double errNN = numK.error(
+        K, [nU]( int a ) { return a >= nU; }, true );
+      throwExceptionOnFailure( err < 1e-7 && errNN < 1e-7,
+                               Marmot::Utilities::MakeString()
+                                 << g.name << ", dc/dN != 0: tangent inconsistent, relative errors " << err
+                                 << " (all), " << errNN << " (dr_N/dN)" );
     }
 
     // a finite rigid rotation (about z) does not load the cell
