@@ -75,6 +75,32 @@ namespace {
   const bool testMaterialRegistered = Marmot::Registry::MaterialGradientEnhancedFiniteStrainFactory<
     1 >::registerMaterial< LocalFieldDependingOnTheNonlocalField >( testMaterialName );
 
+  // Interactions c = l^2 ( 1 + gamma N ) that depend on the nonlocal field, as decreasing interactions do, so that
+  // dc/dN enters the tangent of the nonlocal balance.
+  class InteractionsDependingOnTheNonlocalField : public Materials::GradientEnhancedCompressibleNeoHookeDamage {
+  public:
+    static constexpr double gamma = 50.0;
+
+    using GradientEnhancedCompressibleNeoHookeDamage::computeStress;
+    using GradientEnhancedCompressibleNeoHookeDamage::GradientEnhancedCompressibleNeoHookeDamage;
+
+    void computeStress( ConstitutiveResponse< 3 >& response,
+                        AlgorithmicModuli< 3 >&    tangents,
+                        const Deformation< 3 >&    deformation,
+                        const TimeIncrement&       timeIncrement ) const override
+    {
+      GradientEnhancedCompressibleNeoHookeDamage::computeStress( response, tangents, deformation, timeIncrement );
+      const double c0              = response.nonLocalRadius( 0 ) * response.nonLocalRadius( 0 );
+      response.nonLocalRadius( 0 ) = std::sqrt( c0 * ( 1. + gamma * deformation.N( 0 ) ) );
+      tangents.dc_dN( 0, 0 )       = c0 * gamma;
+    }
+  };
+
+  const std::string interactionsMaterialName = "TESTINTERACTIONSDEPENDINGONTHENONLOCALFIELD";
+
+  const bool interactionsMaterialRegistered = Marmot::Registry::MaterialGradientEnhancedFiniteStrainFactory<
+    1 >::registerMaterial< InteractionsDependingOnTheNonlocalField >( interactionsMaterialName );
+
   // A nonlocal field with a viscosity and a micro-inertia, for the explicit scheme; eta^2/4 = m would be the best m,
   // any positive pair will do here.
   class ViscousNonlocalField : public Materials::GradientEnhancedCompressibleNeoHookeDamage {
@@ -578,6 +604,22 @@ namespace {
     const auto [P, K]        = s.trial( dQ );
     const auto numK = numericalTangent< nDim >( [&]( const Eigen::VectorXd& q ) { return s.trial( q ).first; }, dQ );
     checkTangent< nDim >( name + ", dL/dN != 0", K, numK, tangentMode( name ) );
+  }
+
+  // the tangent including dc/dN, with a material whose interactions depend on the nonlocal field; checked on the
+  // nonlocal rows along the nonlocal directions too, where the term lives and which are small against the total
+  template < int nDim >
+  void checkTangentWithdc_dN( const std::string& name, const std::string& shape )
+  {
+    Setup< nDim >         s( name, vertices( shape ), volume( shape ), interactionsMaterialName );
+    const Eigen::VectorXd dQ = increment< nDim >( s.nNodes(), 0.02, 3e-3 );
+    const auto [P, K]        = s.trial( dQ );
+    const auto numK = numericalTangent< nDim >( [&]( const Eigen::VectorXd& q ) { return s.trial( q ).first; }, dQ );
+    checkTangent< nDim >( name + ", dc/dN != 0", K, numK, tangentMode( name ) );
+    const double errNN = blockErrors< nDim >( K, numK )[3];
+    throwExceptionOnFailure( errNN < 1e-7,
+                             Marmot::Utilities::MakeString()
+                               << name << ", dc/dN != 0: dr_N/dN inconsistent, relative error " << errNN );
   }
 
   template < int nDim >
@@ -1213,6 +1255,7 @@ int main()
   for ( const auto& [name, shape] : planeStrain ) {
     testFunctions.push_back( [name = name, shape = shape]() { checkParticle< 2 >( name, shape ); } );
     testFunctions.push_back( [name = name, shape = shape]() { checkTangentWithdL_dN< 2 >( name, shape ); } );
+    testFunctions.push_back( [name = name, shape = shape]() { checkTangentWithdc_dN< 2 >( name, shape ); } );
     if ( shape == "Quad" )
       testFunctions.push_back( [name = name, shape = shape]() { checkWeakFormCorrection< 2 >( name, shape ); } );
     testFunctions.push_back( [name = name, shape = shape]() { checkInterface< 2 >( name, shape ); } );
@@ -1220,6 +1263,7 @@ int main()
   for ( const auto& [name, shape] : solid ) {
     testFunctions.push_back( [name = name, shape = shape]() { checkParticle< 3 >( name, shape ); } );
     testFunctions.push_back( [name = name, shape = shape]() { checkTangentWithdL_dN< 3 >( name, shape ); } );
+    testFunctions.push_back( [name = name, shape = shape]() { checkTangentWithdc_dN< 3 >( name, shape ); } );
     if ( shape == "Hexa" )
       testFunctions.push_back( [name = name, shape = shape]() { checkWeakFormCorrection< 3 >( name, shape ); } );
     testFunctions.push_back( [name = name, shape = shape]() { checkInterface< 3 >( name, shape ); } );

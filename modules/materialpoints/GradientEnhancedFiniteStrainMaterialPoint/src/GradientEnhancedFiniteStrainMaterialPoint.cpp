@@ -192,6 +192,7 @@ namespace Marmot::Discretizations::MaterialPoints {
       tangents.dL_dDeltaF[K] = einsum< mn, mnKL >( tangents.dL_dDeltaF[K], dF_dDeltaF );
     }
     tangents.dL_dN = algorithmicModuli3D.dL_dN;
+    tangents.dc_dN = algorithmicModuli3D.dc_dN;
 
     // the out-of-plane parts in 2D, for the hoop terms of an axisymmetric particle (see OutOfPlaneTangents)
     if constexpr ( nDim == 2 ) {

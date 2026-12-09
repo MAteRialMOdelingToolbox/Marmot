@@ -581,6 +581,7 @@ namespace Marmot::Discretizations::Elements {
       tangents.dL_dF[0] = Marmot::Math::Tensors::reduceTo2D< Marmot::Math::Tensors::U, Marmot::Math::Tensors::U >(
         algorithmicModuli3D.dL_dF[0] );
       tangents.dL_dN = algorithmicModuli3D.dL_dN;
+      tangents.dc_dN = algorithmicModuli3D.dc_dN;
 
       qp.managedStateVars->stress = Marmot::Math::Tensors::mapEigenToFastor( response3D.tau ).reshaped();
     }
@@ -681,6 +682,8 @@ namespace Marmot::Discretizations::Elements {
       k_NU += ( -einsum< A, kB >( N, dL_dqU ) ) * J0xW;
       k_NN += ( +einsum< A, B >( N, N ) + einsum< iA, iB >( dNdX, dNdX ) * c ) * J0xW;
       k_NN += ( -einsum< A, B >( N, N ) * t.dL_dN( 0, 0 ) ) * J0xW;
+      // interactions depending on the nonlocal field: d( c(N) dN_A/dX_i dN/dX_i )/dq_B
+      k_NN += ( einsum< A, B >( evaluate( einsum< iA, iB, B >( dNdX, dNdX, qN_np ) ), N ) * t.dc_dN( 0, 0 ) ) * J0xW;
     }
 
     using namespace Eigen;

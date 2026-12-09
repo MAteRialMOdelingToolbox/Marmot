@@ -7,6 +7,13 @@ All notable changes to Marmot are documented in this file. The format follows
 ## [Unreleased]
 
 ### Added
+- `AlgorithmicModuli::dc_dN` of `MaterialGradientEnhancedFiniteStrain`: the derivative of the interactions
+  `c_K = R_K^2` with respect to the nonlocal fields, for interactions that depend on them (e.g. decreasing
+  interactions, `MarmotDecreasingInteractions.h`). The gradient-enhanced Hughes-Winget and co-rotational wrappers
+  forward `dcddK` of the wrapped material (the numerical tangent of the Hughes-Winget wrapper differences
+  `c`), and `GradientEnhancedFiniteStrainDisplacementElement`, `GradientEnhancedFiniteStrainCell` and the
+  `GradientEnhancedFiniteStrainParticle`s add it to the tangent of the nonlocal balance, which so far was
+  incomplete for such materials. Results of materials with constant interactions are unchanged.
 - Jacobians of functions whose value has a different size than their argument (m × n): `dF_dX< m, n >` for
   fixed sizes, ordered like `Eigen::Matrix< double, m, n >` (n is deduced from the argument, so `dF_dX< n >` of a
   square function is unchanged), and `dF_dX` and `dF_dX_2nd` for dynamic sizes, which so far assumed a value of the

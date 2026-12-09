@@ -35,6 +35,7 @@
 #include <cstring>
 #include <limits>
 #include <memory>
+#include <tuple>
 #include <type_traits>
 #include <vector>
 
@@ -72,6 +73,7 @@ namespace Marmot::Materials {
    * | @c tangents.dTau_dN[K] | @f$ J\,\partial\boldsymbol{\sigma}/\partial\bar{N}_K @f$ |
    * | @c tangents.dL_dF[K] | @f$ \partial K^{\text{local}}_K/\partial\Delta\boldsymbol{\varepsilon} @f$ |
    * | @c tangents.dL_dN | @c dKLocalddK |
+   * | @c tangents.dc_dN | @c dcddK |
    *
    * @c dL_dF is chained through the Hughes-Winget kinematics. Each row is kept inside the 120-column
    * limit deliberately: `ReflowComments` would otherwise wrap a longer one onto the next line and
@@ -96,11 +98,9 @@ namespace Marmot::Materials {
    * passed through untouched and are therefore *not* objective under large incremental rotations. A model
    * whose internal state is entirely scalar is unaffected.
    *
-   * @note The interaction @f$ c @f$ is reported through its square root, and its derivative
-   * @f$ \partial c/\partial\bar{N} @f$ **cannot be forwarded at all**: the finite-strain interface has no
-   * slot for it. Harmless for a material whose @f$ c @f$ is constant (`AT2PhaseField` is); a material
-   * built on MarmotDecreasingInteractions would keep a correct residual but lose that term of its
-   * consistent tangent.
+   * @note The interaction @f$ c @f$ is reported through its square root, its derivative
+   * @f$ \partial c/\partial\bar{N} @f$ (a material built on MarmotDecreasingInteractions) as it is. A
+   * dependence of @f$ c @f$ on the strain is not forwarded: neither interface has a slot for it.
    *
    * @note The nonlocal balance is formulated in the material configuration by the consumers of this
    * interface, so @f$ c @f$ is handed over as the material constant the wrapped model reports, neither
@@ -447,6 +447,7 @@ namespace Marmot::Materials {
           tangents.dL_dF[K] = einsum< ij, ijKL, Fastor::OIndex< K_, L_ > >( dL_dEps, dEps_dF );
         }
         tangents.dL_dN = tan.dKLocalddK;
+        tangents.dc_dN = tan.dcddK;
       }
 
       // --- commit ---
@@ -460,7 +461,7 @@ namespace Marmot::Materials {
      *
      * Every evaluation starts from a pristine copy of the incoming state and none of them commits: the
      * caller runs the unperturbed update afterwards. This is the verification oracle for the analytic
-     * tangent, and it differentiates all four blocks.
+     * tangent, and it differentiates all four blocks and the interactions.
      *
      * @param[in]  response      Constitutive response, read for its state pointer and energies only.
      * @param[out] tangents      Algorithmic moduli.
@@ -481,17 +482,18 @@ namespace Marmot::Materials {
       std::vector< double >  scratch( nTotal );
       AlgorithmicModuli< 3 > unused;
 
-      auto evaluate = [&]( const Tensor33d& F, const NonlocalVector& N ) -> std::pair< Tensor33d, NonlocalVector > {
+      auto evaluate = [&]( const Tensor33d&      F,
+                           const NonlocalVector& N ) -> std::tuple< Tensor33d, NonlocalVector, NonlocalVector > {
         std::memcpy( scratch.data(), stateOld.data(), nTotal * sizeof( double ) );
         ConstitutiveResponse< 3 > perturbed;
         perturbed.elasticEnergyDensity = response.elasticEnergyDensity;
         perturbed.dissipation          = response.dissipation;
         perturbed.stateVars            = scratch.data();
         computeStressCore( perturbed, unused, Deformation< 3 >{ F, N }, timeIncrement, false );
-        return { perturbed.tau, perturbed.L };
+        return { perturbed.tau, perturbed.L, perturbed.nonLocalRadius.cwiseAbs2() };
       };
 
-      const auto [tau0, L0] = evaluate( deformation.F, deformation.N );
+      const auto [tau0, L0, c0] = evaluate( deformation.F, deformation.N );
 
       for ( int k = 0; k < 3; ++k )
         for ( int l = 0; l < 3; ++l ) {
@@ -500,7 +502,8 @@ namespace Marmot::Materials {
                            std::max( 1.0, std::abs( F( k, l ) ) );
           F( k, l ) += h;
 
-          const auto [tauPerturbed, LPerturbed] = evaluate( F, deformation.N );
+          // no slot for dc/dF, see MaterialGradientEnhancedFiniteStrain
+          [[maybe_unused]] const auto [tauPerturbed, LPerturbed, cPerturbed] = evaluate( F, deformation.N );
 
           for ( int i = 0; i < 3; ++i )
             for ( int j = 0; j < 3; ++j )
@@ -517,14 +520,16 @@ namespace Marmot::Materials {
         NonlocalVector N = deformation.N;
         N( M ) += hN;
 
-        const auto [tauPerturbed, LPerturbed] = evaluate( deformation.F, N );
+        const auto [tauPerturbed, LPerturbed, cPerturbed] = evaluate( deformation.F, N );
 
         for ( int i = 0; i < 3; ++i )
           for ( int j = 0; j < 3; ++j )
             tangents.dTau_dN[M]( i, j ) = ( tauPerturbed( i, j ) - tau0( i, j ) ) / hN;
 
-        for ( int K = 0; K < nNonlocal; ++K )
+        for ( int K = 0; K < nNonlocal; ++K ) {
           tangents.dL_dN( K, M ) = ( LPerturbed( K ) - L0( K ) ) / hN;
+          tangents.dc_dN( K, M ) = ( cPerturbed( K ) - c0( K ) ) / hN;
+        }
       }
     }
   };

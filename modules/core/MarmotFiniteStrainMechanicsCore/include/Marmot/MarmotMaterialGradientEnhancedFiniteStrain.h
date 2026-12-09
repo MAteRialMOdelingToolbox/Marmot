@@ -61,9 +61,10 @@ namespace Marmot::Materials {
    * components of a nonlocal strain) must therefore be referred to a frame that a superposed rigid rotation does not
    * change, e.g. the frame of the polar rotation (see GradientEnhancedCorotationalWrapper).
    *
-   * @note There is **no slot for @f$ \partial c_K/\partial\bar{N} @f$**: a material with damage-dependent
-   * interactions (see MarmotDecreasingInteractions) can report the current @f$ c_K @f$, but not its derivative, so
-   * its consistent tangent would be incomplete.
+   * @note A material with interactions that depend on the nonlocal fields (see MarmotDecreasingInteractions)
+   * reports @f$ \partial c_K/\partial\bar{N}_M @f$ in AlgorithmicModuli::dc_dN; the consumers linearize the
+   * term @f$ c_K\,\nabla\bar{N}_K\cdot\nabla\delta\bar{N}_K @f$ of the weak form with it. A dependence of
+   * @f$ c_K @f$ on @f$ \boldsymbol{F} @f$ has no slot, as in the small-strain interface.
    */
   template < int nNonlocal >
   class MaterialGradientEnhancedFiniteStrain {
@@ -162,8 +163,9 @@ namespace Marmot::Materials {
      * @brief Algorithmic tangent moduli of a gradient-enhanced material.
      * @tparam nDim Number of spatial dimensions (2 or 3).
      *
-     * The four blocks of the linearized coupled problem. They are zero-initialized, so a material that
-     * legitimately has no coupling in one block may simply leave it alone.
+     * The four blocks of the linearized coupled problem, and the derivative of the interactions. They are
+     * zero-initialized, so a material that legitimately has no coupling in one block, or constant interactions, may
+     * simply leave it alone.
      */
     template < int nDim >
     struct AlgorithmicModuli {
@@ -175,9 +177,12 @@ namespace Marmot::Materials {
       std::array< Fastor::Tensor< double, nDim, nDim >, nNonlocal > dL_dF;
       /// @f$ \partial L_K/\partial\bar{N}_M @f$, row K, column M
       NonlocalMatrix dL_dN;
+      /// @f$ \partial c_K/\partial\bar{N}_M @f$, row K, column M, with @f$ c_K = R_K^2 @f$ the interaction
+      /// reported through ConstitutiveResponse::nonLocalRadius; zero for constant interactions
+      NonlocalMatrix dc_dN;
 
-      /// @brief Zero-initialize all four blocks.
-      AlgorithmicModuli() : dTau_dF( 0.0 ), dL_dN( NonlocalMatrix::Zero() )
+      /// @brief Zero-initialize all blocks.
+      AlgorithmicModuli() : dTau_dF( 0.0 ), dL_dN( NonlocalMatrix::Zero() ), dc_dN( NonlocalMatrix::Zero() )
       {
         dTau_dN.fill( Fastor::Tensor< double, nDim, nDim >( 0.0 ) );
         dL_dF.fill( Fastor::Tensor< double, nDim, nDim >( 0.0 ) );

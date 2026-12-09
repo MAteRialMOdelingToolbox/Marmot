@@ -600,6 +600,65 @@ void testNonlocalMicroInertiaIsForwarded()
 }
 
 /**
+ * @brief Interactions that depend on the nonlocal field: the wrapper reports @f$ c @f$ through its
+ *        square root and forwards @f$ \partial c/\partial\bar N @f$ (@c dcddK) as @c dc_dN.
+ *
+ * With @f$ c = R^2 (1 + \gamma\,\bar N) @f$, the analytic wrapper must report @f$ R^2\gamma @f$ exactly,
+ * and the numerical one, which differences the reported @f$ c @f$, must agree with it.
+ */
+void testInteractionDerivativeIsForwarded()
+{
+  constexpr double gamma = 4.0;
+
+  /// A stub whose interactions grow linearly with the nonlocal field.
+  class InteractionStub : public IncrementalGradientStub {
+  public:
+    using IncrementalGradientStub::IncrementalGradientStub;
+
+    void computeStress( response& res, tangents& tan, const increment& inc ) const override
+    {
+      IncrementalGradientStub::computeStress( res, tan, inc );
+      const double c0   = res.c( 0 );
+      res.c( 0 )        = c0 * ( 1.0 + gamma * inc.K( 0 ) );
+      tan.dcddK( 0, 0 ) = c0 * gamma;
+    }
+  };
+
+  GradientEnhancedHughesWingetWrapper< InteractionStub > wAnalytic( stubProps.data(), int( stubProps.size() ), 1 );
+  GradientEnhancedHughesWingetWrapper< InteractionStub, HughesWingetTangent::Numerical >
+       wNumerical( stubProps.data(), int( stubProps.size() ), 1 );
+  auto sAnalytic  = freshState( wAnalytic );
+  auto sNumerical = freshState( wNumerical );
+
+  Tensor33d F       = Spatial3D::I;
+  F( 0, 0 )         = 1.04;
+  F( 0, 1 )         = 0.05;
+  const double N    = 0.3;
+  const auto   sA   = step( wAnalytic, sAnalytic, F, N );
+  const auto   sN   = step( wNumerical, sNumerical, F, N );
+  const double R    = stubProps[3];
+  const double c    = R * R * ( 1.0 + gamma * N );
+  const double dcdN = R * R * gamma;
+
+  throwExceptionOnFailure( checkIfEqual( sA.nonLocalRadius * sA.nonLocalRadius, c, 1e-15 ),
+                           "the wrapper did not report the interaction of the wrapped material in " +
+                             std::string( __PRETTY_FUNCTION__ ) );
+  throwExceptionOnFailure( sA.tangents.dc_dN( 0, 0 ) == dcdN,
+                           "the wrapper did not forward dc/dN of the wrapped material in " +
+                             std::string( __PRETTY_FUNCTION__ ) );
+  throwExceptionOnFailure( checkIfEqual( sN.tangents.dc_dN( 0, 0 ), dcdN, 1e-6 * dcdN ),
+                           "the numerical tangent's dc/dN deviates from the analytic one in " +
+                             std::string( __PRETTY_FUNCTION__ ) );
+
+  // And a material with constant interactions reports none.
+  Wrapper    plain( stubProps.data(), int( stubProps.size() ), 1 );
+  auto       plainState = freshState( plain );
+  const auto sP         = step( plain, plainState, F, N );
+  throwExceptionOnFailure( sP.tangents.dc_dN( 0, 0 ) == 0.0,
+                           "constant interactions did not report dc/dN = 0 in " + std::string( __PRETTY_FUNCTION__ ) );
+}
+
+/**
  * @brief The energy/dissipation round trip must close at a changing @f$ J @f$.
  *
  * This interface's densities are per unit REFERENCE volume; the wrapped small-strain material knows
@@ -839,6 +898,7 @@ int main()
                                                        testUndeformed,
                                                        testEigenDeformationAtZeroStressConverges,
                                                        testNonlocalMicroInertiaIsForwarded,
+                                                       testInteractionDerivativeIsForwarded,
                                                        testEnergyDensityRoundTripAtChangingJacobian,
                                                        testEigenDeformationAndPlaneStrainOverloads,
                                                        testFactoryRoundTripAndUnknownName,
