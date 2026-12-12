@@ -462,12 +462,43 @@ namespace Marmot::Discretizations::Elements {
     virtual double outOfPlaneStretch( const QuadraturePoint& qp, const double* QTotal ) const;
 
     /**
+     * @brief The 3D deformation gradient of a quadrature point: a 3D element's own, a 2D element's in-plane
+     * deformation gradient with the out-of-plane stretch outOfPlaneStretch() as \f$F_{33}\f$.
+     * @param[in] F The deformation gradient of the element's dimension at the quadrature point.
+     * @param[in] qp The quadrature point.
+     * @param[in] QTotal Total (current) degrees of freedom of the element.
+     * @return The 3D deformation gradient.
+     */
+    Fastor::Tensor< double, 3, 3 > deformationGradient3D( const Fastor::Tensor< double, nDim, nDim >& F,
+                                                          const QuadraturePoint&                      qp,
+                                                          const double*                               QTotal ) const;
+
+    /**
      * @brief Compute the internal energy of the element.
      * @param internalEnergy Output parameter for the computed internal energy.
      */
     void computeInternalEnergy( double& internalEnergy ) override;
 
   protected:
+    /**
+     * @brief Update the material of a quadrature point to the deformation gradient @p F, and store the Kirchhoff
+     * stress, @p F and the energies in the state of the quadrature point.
+     * @details The one material update of every kernel, implicit and explicit, plane and axisymmetric and 3D. It
+     * applies the eigen deformation of an initial geostatic state (setInitialConditions()) whenever there is one. A
+     * 2D element passes its in-plane deformation gradient with the out-of-plane stretch outOfPlaneStretch() as
+     * \f$F_{33}\f$; the material is then updated in plane strain.
+     * @param[inout] qp The quadrature point.
+     * @param[in] F The 3D deformation gradient.
+     * @param[in] timeIncrement The time increment.
+     * @param[out] tangents The algorithmic tangent \f$\partial \boldsymbol{\tau} / \partial \boldsymbol{F}\f$, or
+     * nullptr in explicit dynamics, which needs no tangent.
+     * @return The 3D Kirchhoff stress.
+     */
+    Fastor::Tensor< double, 3, 3 > updateMaterial( QuadraturePoint&                      qp,
+                                                   const Fastor::Tensor< double, 3, 3 >& F,
+                                                   const Material::TimeIncrement&        timeIncrement,
+                                                   Material::AlgorithmicModuli< 3 >*     tangents );
+
     /** @brief Get a view to a state variable at a specific quadrature point of the element
      * @param[in] stateName Name of the state variable
      * @param[in] qpNumber Number of the quadrature point where the state variable is stored
@@ -637,6 +668,70 @@ namespace Marmot::Discretizations::Elements {
   }
 
   template < int nDim, int nNodes >
+  Fastor::Tensor< double, 3, 3 > DisplacementFiniteStrainULElement< nDim, nNodes >::deformationGradient3D(
+    const Fastor::Tensor< double, nDim, nDim >& F,
+    [[maybe_unused]] const QuadraturePoint&     qp,
+    [[maybe_unused]] const double*              QTotal ) const
+  {
+    if constexpr ( nDim == 3 )
+      return F;
+    else {
+      Fastor::Tensor< double, 3, 3 > F3D = Marmot::Math::Tensors::expandTo3D( F );
+      F3D( 2, 2 )                        = outOfPlaneStretch( qp, QTotal );
+      return F3D;
+    }
+  }
+
+  template < int nDim, int nNodes >
+  Fastor::Tensor< double, 3, 3 > DisplacementFiniteStrainULElement< nDim, nNodes >::updateMaterial(
+    QuadraturePoint&                      qp,
+    const Fastor::Tensor< double, 3, 3 >& F,
+    const Material::TimeIncrement&        timeIncrement,
+    Material::AlgorithmicModuli< 3 >*     tangents )
+  {
+    auto& state = *qp.managedStateVars;
+
+    Material::ConstitutiveResponse< 3 > response( Fastor::Tensor< double, 3, 3 >( state.stress.data(),
+                                                                                  Fastor::ColumnMajor ),
+                                                  state.elasticEnergy / qp.J0xW,
+                                                  state.dissipation / qp.J0xW,
+                                                  state.materialStateVars.data() );
+
+    const Material::Deformation< 3 >           deformation{ F };
+    const std::tuple< double, double, double > eigenDeformation{ state.F0_XX, state.F0_YY, state.F0_ZZ };
+
+    if constexpr ( nDim == 3 ) {
+      if ( tangents && hasEigenDeformation )
+        qp.material->computeStress( response, *tangents, deformation, timeIncrement, eigenDeformation );
+      else if ( tangents )
+        qp.material->computeStress( response, *tangents, deformation, timeIncrement );
+      else if ( hasEigenDeformation )
+        qp.material->computeStressExplicit( response, deformation, timeIncrement, eigenDeformation );
+      else
+        qp.material->computeStressExplicit( response, deformation, timeIncrement );
+    }
+    else {
+      if ( tangents && hasEigenDeformation )
+        qp.material->computePlaneStrain( response, *tangents, deformation, timeIncrement, eigenDeformation );
+      else if ( tangents )
+        qp.material->computePlaneStrain( response, *tangents, deformation, timeIncrement );
+      else if ( hasEigenDeformation )
+        qp.material->computePlaneStrainExplicit( response, deformation, timeIncrement, eigenDeformation );
+      else
+        qp.material->computePlaneStrainExplicit( response, deformation, timeIncrement );
+    }
+
+    // implicit conversion to col major
+    state.stress            = Marmot::Math::Tensors::mapEigenToFastor( response.tau ).reshaped();
+    state.F                 = Marmot::Math::Tensors::mapEigenToFastor( F ).reshaped();
+    state.elasticEnergy     = response.elasticEnergyDensity * qp.J0xW;
+    state.dissipation       = response.dissipation * qp.J0xW;
+    state.totalStrainEnergy = ( response.elasticEnergyDensity + response.dissipation ) * qp.J0xW;
+
+    return response.tau;
+  }
+
+  template < int nDim, int nNodes >
   void DisplacementFiniteStrainULElement< nDim, nNodes >::computeKernels( const double* qTotal,
                                                                           const double* dQ,
                                                                           double*       rightHandSide,
@@ -670,90 +765,38 @@ namespace Marmot::Discretizations::Elements {
 
       const auto F_np = evaluate( einsum< Ai, jA >( qU_np, dNdX ) + I );
 
-      const Material::Deformation< nDim > deformation = { F_np };
-
       const Material::TimeIncrement timeIncrement{ time, dT };
 
-      Material::ConstitutiveResponse< nDim > response( Tensor< double, nDim, nDim >( qp.managedStateVars->stress.data(),
-                                                                                     ColumnMajor ),
-                                                       qp.managedStateVars->elasticEnergy / qp.J0xW,
-                                                       qp.managedStateVars->dissipation / qp.J0xW,
-                                                       qp.managedStateVars->materialStateVars.data() );
-      Material::AlgorithmicModuli< nDim >    tangents = { 0 };
-
-      if constexpr ( nDim == 2 ) {
-
-        if ( sectionType == SectionType::PlaneStrain ) {
-
-          using namespace Marmot;
-
-          Material::ConstitutiveResponse< 3 >
-            response3D( Marmot::Math::Tensors::FastorTensors::Tensor33d( qp.managedStateVars->stress.data(),
-                                                                         ColumnMajor ),
-                        response.elasticEnergyDensity,
-                        response.dissipation,
-                        response.stateVars );
-
-          Material::AlgorithmicModuli< 3 > algorithmicModuli3D;
-
-          Material::Deformation< 3 > deformation3D{
-            Marmot::Math::Tensors::expandTo3D( deformation.F ),
-          };
-
-          deformation3D.F( 2, 2 ) = 1.0;
-
-          if ( hasEigenDeformation )
-            qp.material->computePlaneStrain( response3D,
-                                             algorithmicModuli3D,
-                                             deformation3D,
-                                             timeIncrement,
-                                             { qp.managedStateVars->F0_XX,
-                                               qp.managedStateVars->F0_YY,
-                                               qp.managedStateVars->F0_ZZ } );
-          else
-            qp.material->computePlaneStrain( response3D, algorithmicModuli3D, deformation3D, timeIncrement );
-
-          response.tau = Marmot::Math::Tensors::reduceTo2D< Marmot::Math::Tensors::U, Marmot::Math::Tensors::U >(
-            response3D.tau );
-          response.elasticEnergyDensity = response3D.elasticEnergyDensity;
-          response.dissipation          = response3D.dissipation;
-          response.stateVars            = qp.managedStateVars->materialStateVars.data();
-
-          tangents = {
-            Marmot::Math::Tensors::reduceTo2D< Marmot::Math::Tensors::U,
-                                               Marmot::Math::Tensors::U,
-                                               Marmot::Math::Tensors::U,
-                                               Marmot::Math::Tensors::U >( algorithmicModuli3D.dTau_dF ),
-          };
-
-          qp.managedStateVars->stress = Marmot::Math::Tensors::mapEigenToFastor( response3D.tau ).reshaped();
-          qp.managedStateVars->F      = Marmot::Math::Tensors::mapEigenToFastor( deformation3D.F ).reshaped();
-        }
-        else {
+      if constexpr ( nDim == 2 )
+        if ( sectionType != SectionType::PlaneStrain )
           throw std::runtime_error( "Plane stress update is not implemented yet for finite strain materials." );
-        }
+
+      Material::AlgorithmicModuli< 3 > tangents = { 0 };
+      const Tensor< double, 3, 3 >     tau3D    = updateMaterial( qp,
+                                                           deformationGradient3D( F_np, qp, qTotal ),
+                                                           timeIncrement,
+                                                           &tangents );
+
+      Tensor< double, nDim, nDim >             tau;
+      Tensor< double, nDim, nDim, nDim, nDim > dTau_dF;
+      if constexpr ( nDim == 2 ) {
+        tau     = Marmot::Math::Tensors::reduceTo2D< Marmot::Math::Tensors::U, Marmot::Math::Tensors::U >( tau3D );
+        dTau_dF = Marmot::Math::Tensors::reduceTo2D< Marmot::Math::Tensors::U,
+                                                     Marmot::Math::Tensors::U,
+                                                     Marmot::Math::Tensors::U,
+                                                     Marmot::Math::Tensors::U >( tangents.dTau_dF );
       }
       else {
-
-        qp.material->computeStress( response, tangents, deformation, timeIncrement );
-
-        // implicit conversion to col major
-        qp.managedStateVars->stress = Marmot::Math::Tensors::mapEigenToFastor( response.tau ).reshaped();
-        qp.managedStateVars->F      = Marmot::Math::Tensors::mapEigenToFastor( deformation.F ).reshaped();
+        tau     = tau3D;
+        dTau_dF = tangents.dTau_dF;
       }
-      qp.managedStateVars->elasticEnergy     = response.elasticEnergyDensity * qp.J0xW;
-      qp.managedStateVars->dissipation       = response.dissipation * qp.J0xW;
-      qp.managedStateVars->totalStrainEnergy = ( response.elasticEnergyDensity + response.dissipation ) * qp.J0xW;
-      const auto dNdx                        = evaluate( einsum< ji, jA >( inv( F_np ), dNdX ) );
+
+      const auto dNdx = evaluate( einsum< ji, jA >( inv( F_np ), dNdX ) );
 
       const double& J0xW = qp.J0xW;
 
-      const auto& tau = response.tau;
-
-      const auto& t = tangents;
-
       // aux stiffness tensors
-      const auto dTau_dqU = evaluate( +einsum< ijkl, lB >( t.dTau_dF, dNdX ) );
+      const auto dTau_dqU = evaluate( +einsum< ijkl, lB >( dTau_dF, dNdX ) );
 
       // r[ node, dim ] (swap to abuse directly colmajor layout)
       // directly operate via TensorMap
@@ -806,67 +849,26 @@ namespace Marmot::Discretizations::Elements {
 
       const auto F_np = evaluate( einsum< Ai, jA >( qU_np, dNdX ) + I );
 
-      const Material::Deformation< nDim > deformation = { F_np };
-
       const Material::TimeIncrement timeIncrement{ time, dT };
 
-      Material::ConstitutiveResponse< nDim > response( Tensor< double, nDim, nDim >( qp.managedStateVars->stress.data(),
-                                                                                     ColumnMajor ),
-                                                       qp.managedStateVars->elasticEnergy / qp.J0xW,
-                                                       qp.managedStateVars->dissipation / qp.J0xW,
-                                                       qp.managedStateVars->materialStateVars.data() );
-      if constexpr ( nDim == 2 ) {
+      if constexpr ( nDim == 2 )
+        if ( sectionType != SectionType::PlaneStrain )
+          throw std::runtime_error( "Plane stress update is not implemented yet for finite strain materials." );
 
-        if ( sectionType == SectionType::PlaneStrain ) {
+      const Tensor< double, 3, 3 > tau3D = updateMaterial( qp,
+                                                           deformationGradient3D( F_np, qp, qTotal ),
+                                                           timeIncrement,
+                                                           nullptr );
 
-          using namespace Marmot;
+      Tensor< double, nDim, nDim > tau;
+      if constexpr ( nDim == 2 )
+        tau = Marmot::Math::Tensors::reduceTo2D< Marmot::Math::Tensors::U, Marmot::Math::Tensors::U >( tau3D );
+      else
+        tau = tau3D;
 
-          Material::ConstitutiveResponse< 3 >
-            response3D( Marmot::Math::Tensors::FastorTensors::Tensor33d( qp.managedStateVars->stress.data(),
-                                                                         Fastor::ColumnMajor ),
-                        response.elasticEnergyDensity,
-                        response.dissipation,
-                        qp.managedStateVars->materialStateVars.data() );
-
-          Material::Deformation< 3 > deformation3D{
-            Marmot::Math::Tensors::expandTo3D( deformation.F ),
-          };
-
-          deformation3D.F( 2, 2 ) = 1.0;
-
-          if ( hasEigenDeformation )
-            qp.material->computePlaneStrainExplicit( response3D,
-                                                     deformation3D,
-                                                     timeIncrement,
-                                                     { qp.managedStateVars->F0_XX,
-                                                       qp.managedStateVars->F0_YY,
-                                                       qp.managedStateVars->F0_ZZ } );
-          else
-            qp.material->computePlaneStrainExplicit( response3D, deformation3D, timeIncrement );
-
-          response.tau = Marmot::Math::Tensors::reduceTo2D< Marmot::Math::Tensors::U, Marmot::Math::Tensors::U >(
-            response3D.tau );
-          response.elasticEnergyDensity = response3D.elasticEnergyDensity;
-          response.dissipation          = response3D.dissipation;
-          response.stateVars            = qp.managedStateVars->materialStateVars.data();
-
-          qp.managedStateVars->stress = Marmot::Math::Tensors::mapEigenToFastor( response3D.tau ).reshaped();
-        }
-      }
-      else {
-        qp.material->computeStressExplicit( response, deformation, timeIncrement );
-
-        // implicit conversion to col major
-        qp.managedStateVars->stress = Marmot::Math::Tensors::mapEigenToFastor( response.tau ).reshaped();
-      }
-      qp.managedStateVars->elasticEnergy     = response.elasticEnergyDensity * qp.J0xW;
-      qp.managedStateVars->dissipation       = response.dissipation * qp.J0xW;
-      qp.managedStateVars->totalStrainEnergy = ( response.elasticEnergyDensity + response.dissipation ) * qp.J0xW;
-      const auto dNdx                        = evaluate( einsum< ji, jA >( inv( F_np ), dNdX ) );
+      const auto dNdx = evaluate( einsum< ji, jA >( inv( F_np ), dNdX ) );
 
       const double& J0xW = qp.J0xW;
-
-      const auto& tau = response.tau;
 
       // r[ node, dim ] (swap to abuse directly colmajor layout)
       // directly operate via TensorMap
@@ -1104,16 +1106,9 @@ namespace Marmot::Discretizations::Elements {
     for ( int i = 0; i < static_cast< int >( qps.size() ); i++ ) {
       const auto& qp = qps[i];
       using namespace Marmot::Math::Tensors::FastorIndices;
-      const auto                         dNdX = Tensor< double, nDim, nNodes >( qp.dNdX.data(), ColumnMajor );
-      const Tensor< double, nDim, nDim > F_np = evaluate( einsum< Ai, jA >( qU_np, dNdX ) + I );
-      Tensor< double, 3, 3 >             F_np_3D;
-      if constexpr ( nDim == 3 ) {
-        F_np_3D = F_np;
-      }
-      if constexpr ( nDim == 2 ) {
-        F_np_3D         = Marmot::Math::Tensors::expandTo3D( F_np );
-        F_np_3D( 2, 2 ) = outOfPlaneStretch( qp, qTotal );
-      }
+      const auto                         dNdX    = Tensor< double, nDim, nNodes >( qp.dNdX.data(), ColumnMajor );
+      const Tensor< double, nDim, nDim > F_np    = evaluate( einsum< Ai, jA >( qU_np, dNdX ) + I );
+      const Tensor< double, 3, 3 >       F_np_3D = deformationGradient3D( F_np, qp, qTotal );
 
       const double c   = qp.material->getMaximumWaveSpeed( qp.managedStateVars->materialStateVars.data(),
                                                          F_np_3D.data() );
@@ -1338,60 +1333,30 @@ namespace Marmot::Discretizations::Elements {
 
       const auto F_np = evaluate( einsum< Ai, jA >( qU_np, dNdX ) + I );
 
-      const Material::Deformation< nDim > deformation = {
-        F_np,
-      };
+      const Material::TimeIncrement timeIncrement{ time, dT };
 
-      const Material ::TimeIncrement timeIncrement{ time, dT };
+      const Tensor< double, 3, 3 > F_np_3D = this->deformationGradient3D( F_np, qp, qTotal );
+      const double                 F33     = F_np_3D( 2, 2 );
 
-      Material::ConstitutiveResponse< nDim > response;
-      Material::AlgorithmicModuli< nDim >    tangents;
+      Material::AlgorithmicModuli< 3 > algorithmicModuli3D = { 0 };
+      const Tensor< double, 3, 3 >     tau3D = this->updateMaterial( qp, F_np_3D, timeIncrement, &algorithmicModuli3D );
 
-      using namespace Marmot;
-      Material::ConstitutiveResponse< 3 >
-        response3D{ Marmot::Math::Tensors::FastorTensors::Tensor33d( qp.managedStateVars->stress.data(),
-                                                                     Fastor::ColumnMajor ),
-                    qp.managedStateVars->elasticEnergy / qp.J0xW,
-                    qp.managedStateVars->dissipation / qp.J0xW,
-                    qp.managedStateVars->materialStateVars.data() };
+      const Tensor< double, nDim, nDim >
+        tau = Marmot::Math::Tensors::reduceTo2D< Marmot::Math::Tensors::U, Marmot::Math::Tensors::U >( tau3D );
 
-      Material::AlgorithmicModuli< 3 > algorithmicModuli3D;
-
-      Material::Deformation< 3 > deformation3D{ Marmot::Math::Tensors::expandTo3D( deformation.F ) };
-
-      const double F33        = outOfPlaneStretch( qp, qTotal );
-      deformation3D.F( 2, 2 ) = F33;
-
-      qp.material->computePlaneStrain( response3D, algorithmicModuli3D, deformation3D, timeIncrement );
-      response.tau = Marmot::Math::Tensors::reduceTo2D< Marmot::Math::Tensors::U, Marmot::Math::Tensors::U >(
-        response3D.tau );
-      response.elasticEnergyDensity = response3D.elasticEnergyDensity;
-      response.dissipation          = response3D.dissipation;
-      response.stateVars            = qp.managedStateVars->materialStateVars.data();
-
-      tangents = {
-        Marmot::Math::Tensors::reduceTo2D< Marmot::Math::Tensors::U,
-                                           Marmot::Math::Tensors::U,
-                                           Marmot::Math::Tensors::U,
-                                           Marmot::Math::Tensors::U >( algorithmicModuli3D.dTau_dF ),
-      };
-
-      qp.managedStateVars->stress = Marmot::Math::Tensors::mapEigenToFastor( response3D.tau ).reshaped();
+      const Tensor< double, nDim, nDim, nDim, nDim >
+        dTau_dF = Marmot::Math::Tensors::reduceTo2D< Marmot::Math::Tensors::U,
+                                                     Marmot::Math::Tensors::U,
+                                                     Marmot::Math::Tensors::U,
+                                                     Marmot::Math::Tensors::U >( algorithmicModuli3D.dTau_dF );
 
       const auto dNdx = evaluate( einsum< ji, jA >( inv( F_np ), dNdX ) );
 
       // the ring weight 2 pi r is part of J0xW, see sectionFactorAt()
-      const double J0xW                      = qp.J0xW;
-      qp.managedStateVars->elasticEnergy     = response3D.elasticEnergyDensity * J0xW;
-      qp.managedStateVars->dissipation       = response3D.dissipation * J0xW;
-      qp.managedStateVars->totalStrainEnergy = ( response3D.elasticEnergyDensity + response3D.dissipation ) * J0xW;
-
-      const auto& tau = response.tau;
-
-      const auto& t = tangents;
+      const double J0xW = qp.J0xW;
 
       // aux stiffness tensors
-      auto dTau_dqU = evaluate( +einsum< ijkl, lB >( t.dTau_dF, dNdX ) );
+      auto dTau_dqU = evaluate( +einsum< ijkl, lB >( dTau_dF, dNdX ) );
 
       Fastor::Tensor< double, 2, 2 > dTau33_dF_2D( 0.0 );
       for ( int i = 0; i < 2; i++ )
@@ -1418,7 +1383,7 @@ namespace Marmot::Discretizations::Elements {
       const double dInvF33_dF33 = -1. / ( F33 * F33 );
 
       for ( int A = 0; A < nNodes; A++ ) {
-        r_U( A, 0 ) += ( +N( A ) * invF33 * response3D.tau( 2, 2 ) / r ) * J0xW;
+        r_U( A, 0 ) += ( +N( A ) * invF33 * tau3D( 2, 2 ) / r ) * J0xW;
 
         for ( int B = 0; B < nNodes; B++ ) {
           // hoop contribution N(A)*invF33*tau33/r enters r_U(A,0) with the same sign as the in-plane term
@@ -1426,7 +1391,7 @@ namespace Marmot::Discretizations::Elements {
             k_UU( 0, A, j, B ) += ( +N( A ) * invF33 * dTau33_dqU( j, B ) / r ) * J0xW;
           }
           const double dF33_dN_qU_0 = ( N( B ) / r );
-          k_UU( 0, A, 0, B ) += ( +N( A ) * dInvF33_dF33 * dF33_dN_qU_0 * response3D.tau( 2, 2 ) / r ) * J0xW;
+          k_UU( 0, A, 0, B ) += ( +N( A ) * dInvF33_dF33 * dF33_dN_qU_0 * tau3D( 2, 2 ) / r ) * J0xW;
         }
       }
 
@@ -1488,45 +1453,20 @@ namespace Marmot::Discretizations::Elements {
 
       const auto F_np = evaluate( einsum< Ai, jA >( qU_np, dNdX ) + I );
 
-      const Material::Deformation< nDim > deformation = {
-        F_np,
-      };
+      const Material::TimeIncrement timeIncrement{ time, dT };
 
-      const Material ::TimeIncrement timeIncrement{ time, dT };
+      const Tensor< double, 3, 3 > F_np_3D = this->deformationGradient3D( F_np, qp, qTotal );
+      const double                 F33     = F_np_3D( 2, 2 );
 
-      Material::ConstitutiveResponse< nDim > response;
+      const Tensor< double, 3, 3 > tau3D = this->updateMaterial( qp, F_np_3D, timeIncrement, nullptr );
 
-      using namespace Marmot;
-      Material::ConstitutiveResponse< 3 >
-        response3D( Marmot::Math::Tensors::FastorTensors::Tensor33d( qp.managedStateVars->stress.data(),
-                                                                     Fastor::ColumnMajor ),
-                    qp.managedStateVars->elasticEnergy / qp.J0xW,
-                    qp.managedStateVars->dissipation / qp.J0xW,
-                    qp.managedStateVars->materialStateVars.data() );
-
-      Material::Deformation< 3 > deformation3D{ Marmot::Math::Tensors::expandTo3D( deformation.F ) };
-
-      const double F33        = outOfPlaneStretch( qp, qTotal );
-      deformation3D.F( 2, 2 ) = F33;
-
-      qp.material->computePlaneStrainExplicit( response3D, deformation3D, timeIncrement );
-      response.tau = Marmot::Math::Tensors::reduceTo2D< Marmot::Math::Tensors::U, Marmot::Math::Tensors::U >(
-        response3D.tau );
-      response.elasticEnergyDensity = response3D.elasticEnergyDensity;
-      response.dissipation          = response3D.dissipation;
-      response.stateVars            = qp.managedStateVars->materialStateVars.data();
-
-      qp.managedStateVars->stress = Marmot::Math::Tensors::mapEigenToFastor( response3D.tau ).reshaped();
+      const Tensor< double, nDim, nDim >
+        tau = Marmot::Math::Tensors::reduceTo2D< Marmot::Math::Tensors::U, Marmot::Math::Tensors::U >( tau3D );
 
       const auto dNdx = evaluate( einsum< ji, jA >( inv( F_np ), dNdX ) );
 
       // the ring weight 2 pi r is part of J0xW, see sectionFactorAt()
-      const double J0xW                      = qp.J0xW;
-      qp.managedStateVars->elasticEnergy     = response3D.elasticEnergyDensity * J0xW;
-      qp.managedStateVars->dissipation       = response3D.dissipation * J0xW;
-      qp.managedStateVars->totalStrainEnergy = ( response3D.elasticEnergyDensity + response3D.dissipation ) * J0xW;
-
-      const auto& tau = response.tau;
+      const double J0xW = qp.J0xW;
 
       // r[ node, dim ] (swap to abuse directly colmajor layout)
       // directly operate via TensorMap
@@ -1535,7 +1475,7 @@ namespace Marmot::Discretizations::Elements {
       const double invF33 = 1. / F33;
 
       for ( int A = 0; A < nNodes; A++ ) {
-        r_U( A, 0 ) += ( +N( A ) * invF33 * response3D.tau( 2, 2 ) / r ) * J0xW;
+        r_U( A, 0 ) += ( +N( A ) * invF33 * tau3D( 2, 2 ) / r ) * J0xW;
       }
     }
   }

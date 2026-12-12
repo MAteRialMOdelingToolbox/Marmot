@@ -786,6 +786,108 @@ void testComputeKernelsPlaneStrainWithEigenDeformationTangentMatchesNumericalDif
                            "(PlaneStrain with eigen deformation)." );
 }
 
+// Every kernel, implicit and explicit, of every section must start from the geostatic stress and store F. The
+// undeformed element (with an eigen deformation) keeps the prescribed isotropic stress -1 at every quadrature point; a
+// homogeneous deformation x = (1 + a) X is stored as the deformation gradient, with F33 = 1 in plane strain and the
+// hoop stretch 1 + a in an axisymmetric element.
+template < typename TheElement >
+void checkKernelsKeepTheGeostaticStressAndStoreF( const std::vector< double >&     nodeCoordsVec,
+                                                  typename TheElement::SectionType secType,
+                                                  double                           a,
+                                                  double                           expectedF33AtStretch,
+                                                  const std::string&               what )
+{
+  const auto intType = Marmot::Discretizations::Elements::Quadrature::gaussExactToDegree( 2 );
+
+  const std::vector< double > matProps =
+    { 0.0, 6.0, 1.0, 1.0, 1.0, 3.0, 1.0 };                   // NeoHooke, DollSchweizerhof: G, K, alpha, beta, density
+  const std::vector< double > elPropsVec          = { 1.0 }; // thickness of a plane element, not used otherwise
+  const std::vector< double > geostaticDefinition = { -1.0, 0.0, -1.0, 1.0, 1.0, 1.0 };
+
+  for ( const bool explicitKernel : { false, true } ) {
+    const std::string where = what + ( explicitKernel ? ", computeKernelsExplicit()" : ", computeKernels()" );
+
+    std::unique_ptr< Marmot::Discretizations::Elements::Element > element = std::make_unique< TheElement >( 1,
+                                                                                                            intType,
+                                                                                                            secType );
+    element->assignNodeCoordinates( nodeCoordsVec.data() );
+    Marmot::Discretizations::MaterialSection   materialSection( "COMPRESSIBLEHYPERELASTICITY",
+                                                              matProps.data(),
+                                                              static_cast< int >( matProps.size() ) );
+    Marmot::Discretizations::ElementProperties elProps( elPropsVec.data(), static_cast< int >( elPropsVec.size() ) );
+    element->assignProperty( elProps );
+    element->assignProperty( materialSection );
+    const int             nStateVarsTotal = element->getNumberOfRequiredStateVars();
+    std::vector< double > stateVars( nStateVarsTotal, 0.0 );
+    element->assignStateVars( stateVars.data(), nStateVarsTotal );
+    element->initializeYourself();
+
+    element->setInitialConditions( Marmot::Discretizations::Elements::Element::MarmotMaterialInitialization, nullptr );
+    element->setInitialConditions( Marmot::Discretizations::Elements::Element::GeostaticStress,
+                                   geostaticDefinition.data() );
+
+    const int             nDof           = element->getNDofPerElement();
+    const Eigen::VectorXd dQ             = Eigen::VectorXd::Zero( nDof );
+    auto                  computeKernels = [&]( const Eigen::VectorXd& Q ) {
+      Eigen::VectorXd P = Eigen::VectorXd::Zero( nDof );
+      if ( explicitKernel )
+        element->computeKernelsExplicit( Q.data(), dQ.data(), P.data(), 0.0, 1.0 );
+      else {
+        Eigen::MatrixXd K = Eigen::MatrixXd::Zero( nDof, nDof );
+        element->computeKernels( Q.data(), dQ.data(), P.data(), K.data(), 0.0, 1.0 );
+      }
+    };
+
+    computeKernels( Eigen::VectorXd::Zero( nDof ) );
+
+    for ( int i = 0; i < element->getNumberOfQuadraturePoints(); i++ ) {
+      const auto stress = element->getStateView( "stress", i );
+      for ( int j = 0; j < 9; j++ )
+        throwExceptionOnFailure( checkIfEqual( stress.stateLocation[j], j % 4 == 0 ? -1.0 : 0.0, 1e-3 ),
+                                 "The undeformed element does not keep the geostatic stress (" + where + ")." );
+    }
+
+    Eigen::VectorXd Q( nDof );
+    for ( int k = 0; k < nDof; k++ )
+      Q[k] = a * nodeCoordsVec[k];
+    computeKernels( Q );
+
+    for ( int i = 0; i < element->getNumberOfQuadraturePoints(); i++ ) {
+      const auto F = element->getStateView( "F", i );
+      throwExceptionOnFailure( F.stateSize == 9, "getStateView(\"F\") returned the wrong size." );
+      for ( int j = 0; j < 9; j++ ) {
+        const double expected = j == 8 ? expectedF33AtStretch : ( j % 4 == 0 ? 1.0 + a : 0.0 );
+        throwExceptionOnFailure( checkIfEqual( F.stateLocation[j], expected, 1e-12 ),
+                                 "The kernel does not store the deformation gradient F (" + where + ")." );
+      }
+    }
+  }
+}
+
+void testKernelsOfEverySectionKeepTheGeostaticStressAndStoreF()
+{
+  const double a = 0.01;
+  checkKernelsKeepTheGeostaticStressAndStoreF<
+    DisplacementFiniteStrainULElement< 3, 8 > >( { 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0,
+                                                   0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0 },
+                                                 DisplacementFiniteStrainULElement< 3, 8 >::SectionType::Solid,
+                                                 a,
+                                                 1.0 + a,
+                                                 "3D" );
+  checkKernelsKeepTheGeostaticStressAndStoreF<
+    DisplacementFiniteStrainULElement< 2, 4 > >( { 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0 },
+                                                 DisplacementFiniteStrainULElement< 2, 4 >::SectionType::PlaneStrain,
+                                                 a,
+                                                 1.0,
+                                                 "plane strain" );
+  checkKernelsKeepTheGeostaticStressAndStoreF< AxiSymmetricDisplacementFiniteStrainULElement<
+    4 > >( { 1.0, 0.0, 2.0, 0.0, 2.0, 1.0, 1.0, 1.0 },
+           DisplacementFiniteStrainULElement< 2, 4 >::SectionType::PlaneStrain,
+           a,
+           1.0 + a,
+           "axisymmetric" );
+}
+
 // ---------------------------------------------------------------------------------------------
 // computeConsistentInertia(), computeBodyForce(): both integrate a shape-function-weighted field
 // over the element, so a uniform ("rigid-body") field in one direction must integrate to exactly
@@ -1729,6 +1831,7 @@ int main()
     testSetInitialConditionsMaterialInitializationSetsUnitEigenDeformation,
     testSetInitialConditionsGeostaticStressMatchesPrescribedStress,
     testComputeKernelsPlaneStrainWithEigenDeformationTangentMatchesNumericalDifferentiation,
+    testKernelsOfEverySectionKeepTheGeostaticStressAndStoreF,
     testComputeConsistentInertiaConservesTotalMassPerDirection,
     testConsistentInertiaHexa20IsIndependentOfTheElementRule,
     testComputeBodyForceConservesTotalForcePerDirection,

@@ -51,6 +51,19 @@ void Marmot::Materials::MaterialFiniteStrain::computeStress(
   return;
 }
 
+void Marmot::Materials::MaterialFiniteStrain::computeStressExplicit(
+  ConstitutiveResponse< 3 >&                  response,
+  const Deformation< 3 >&                     deformation,
+  const TimeIncrement&                        timeIncrement,
+  const std::tuple< double, double, double >& eigenDeformation ) const
+{
+  const auto& [F0_XX, F0_YY, F0_ZZ]    = eigenDeformation;
+  auto deformationWithEigenDeformation = deformation;
+  applyEigenDeformation_( deformationWithEigenDeformation.F, F0_XX, F0_YY, F0_ZZ );
+
+  computeStressExplicit( response, deformationWithEigenDeformation, timeIncrement );
+}
+
 void Marmot::Materials::MaterialFiniteStrain::computePlaneStrain( ConstitutiveResponse< 3 >& response,
                                                                   AlgorithmicModuli< 3 >&    algorithmicModuli,
                                                                   const Deformation< 3 >&    deformation,

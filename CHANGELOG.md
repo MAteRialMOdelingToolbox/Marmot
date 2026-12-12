@@ -529,6 +529,11 @@ All notable changes to Marmot are documented in this file. The format follows
   only, isotropic). Plane stress is `ReducedStress::planeStressPrescribed` / `planeStressFree`.
 
 ### Fixed
+- **Results** `DisplacementFiniteStrainULElement` applies a geostatic initial state (`GeostaticStress`) in 3D
+  (`C3D8UL`, `C3D20UL`, `C3D20RUL`) and in the axisymmetric elements `CX8UL` and `CX8RUL`, implicit and explicit;
+  it was ignored there. Every kernel stores the deformation gradient in the state `F`, the explicit and the
+  axisymmetric kernels included. The explicit kernel of a 2D element in plane stress throws, as the implicit one does.
+  `MaterialFiniteStrain::computeStressExplicit` gains the overload with eigen deformation.
 - **Results** `ADVonMises` reports the plastic work as dissipation and the elastic energy density
   1/2 sigma : C^-1 : sigma, the closed forms of `VonMises`. The dissipation was the second-order dEp : dsigma, which
   vanishes as the increments get smaller, and the elastic energy was wrong under plastic shear (tensor against

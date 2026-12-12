@@ -203,6 +203,20 @@ namespace Marmot::Materials {
                                 const std::tuple< double, double, double >& eigenDeformation ) const;
 
     /**
+     * @brief Explicit version of computeStress with eigen deformation for use in explicit time integration schemes.
+     * @param[inout] response ConstitutiveResponse instance
+     * @param[in] deformation Deformation instance
+     * @param[in] timeIncrement TimeIncrement instance
+     * @param[in] eigenDeformation Tuple representing eigen deformation in each spatial direction.
+     *
+     * @note The default implementation applies the eigen deformation and calls computeStressExplicit.
+     */
+    virtual void computeStressExplicit( ConstitutiveResponse< 3 >&                  response,
+                                        const Deformation< 3 >&                     deformation,
+                                        const TimeIncrement&                        timeIncrement,
+                                        const std::tuple< double, double, double >& eigenDeformation ) const;
+
+    /**
      * @brief Compute stress under plane strain conditions.
      * @param[inout] response ConstitutiveResponse instance
      * @param[out] algorithmicModuli AlgorithmicModuli instance
