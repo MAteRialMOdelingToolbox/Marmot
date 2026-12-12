@@ -529,6 +529,9 @@ All notable changes to Marmot are documented in this file. The format follows
   only, isotropic). Plane stress is `ReducedStress::planeStressPrescribed` / `planeStressFree`.
 
 ### Fixed
+- The gradient-enhanced finite strain particles (`GradientEnhancedFiniteStrain`, `...SQCNI`, `...SQCNIxNSNI`) own
+  their material point (`std::unique_ptr`) and destroy it with its material; every particle leaked both. They and the
+  `GenericParticle` particles check the number of center coordinates before they read them.
 - **Results** `InterfaceMaterialHypoElastic` keeps the full stress of the layer in its own state variables (state
   `stress`, six more state variables) and starts its base material from it; force and surface stress are outputs.
   A 2D interface element (`ILINE2`) stores only the in-plane block of the surface stress, so an inelastic layer lost
