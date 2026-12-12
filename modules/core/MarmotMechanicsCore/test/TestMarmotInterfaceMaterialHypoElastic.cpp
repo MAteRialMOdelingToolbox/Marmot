@@ -154,7 +154,10 @@ namespace {
                                materialName + ": interface force does not match bulk stress." );
       throwExceptionOnFailure( checkIfEqual< double >( interfaceResponse.surfaceStress, h * expectedStress, 1e-10 ),
                                materialName + ": interface surface stress does not match bulk stress." );
-      throwExceptionOnFailure( checkIfEqual< double >( interfaceStateVars, bulkStateVars, 1e-10 ),
+      const auto baseStateView = interfaceMaterial->getStateView( "baseMaterialStateVars", interfaceStateVars.data() );
+      const Eigen::VectorXd baseStateVars = Eigen::Map< const Eigen::VectorXd >( baseStateView.stateLocation,
+                                                                                 baseStateView.stateSize );
+      throwExceptionOnFailure( checkIfEqual< double >( baseStateVars, bulkStateVars, 1e-10 ),
                                materialName + ": interface state variables do not match bulk state variables." );
 
       const Marmot::Math::Tensors::FastorTensors::Tensor3d normalTensor( normal );
@@ -248,9 +251,13 @@ namespace {
     Eigen::VectorXd                    stateVars = Eigen::VectorXd::Zero( material.getNumberOfRequiredStateVars() );
     const Marmot::Utilities::StateView view      = material.getStateView( "baseMaterialStateVars", stateVars.data() );
 
-    throwExceptionOnFailure( view.stateLocation == stateVars.data() && view.stateSize == stateVars.size() &&
+    throwExceptionOnFailure( view.stateLocation == stateVars.data() && view.stateSize == stateVars.size() - 6 &&
                                view.stateSize > 0,
                              "The base-material state variables must be exposed as one block of the state array." );
+
+    const Marmot::Utilities::StateView stressView = material.getStateView( "stress", stateVars.data() );
+    throwExceptionOnFailure( stressView.stateLocation == stateVars.data() + view.stateSize && stressView.stateSize == 6,
+                             "The stress of the layer must follow the base-material state variables." );
   }
 
   void testUnitModulusOverloadMatchesStiffnessOverload()

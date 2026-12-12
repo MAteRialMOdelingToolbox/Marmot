@@ -9,3 +9,6 @@ add_marmot_test("TestEquilibratedInterfaceFiniteElement" "${CURR_TEST_SOURCE_DIR
 
 # Tests for StabilizedPressureInterfaceFiniteElement
 add_marmot_test("TestStabilizedPressureInterfaceFiniteElement" "${CURR_TEST_SOURCE_DIR}/TestStabilizedPressureInterfaceFiniteElement.cpp" REQUIRES LinearElastic VonMises)
+
+# Tests for the plane strain history of the 2D InterfaceFiniteElement
+add_marmot_test("TestILine2PlaneStrainHistory" "${CURR_TEST_SOURCE_DIR}/TestILine2PlaneStrainHistory.cpp" REQUIRES VonMises)

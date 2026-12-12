@@ -529,6 +529,10 @@ All notable changes to Marmot are documented in this file. The format follows
   only, isotropic). Plane stress is `ReducedStress::planeStressPrescribed` / `planeStressFree`.
 
 ### Fixed
+- **Results** `InterfaceMaterialHypoElastic` keeps the full stress of the layer in its own state variables (state
+  `stress`, six more state variables) and starts its base material from it; force and surface stress are outputs.
+  A 2D interface element (`ILINE2`) stores only the in-plane block of the surface stress, so an inelastic layer lost
+  its out-of-plane stress in every increment and its result depended on the number of increments.
 - **Results** `DisplacementFiniteStrainULElement` applies a geostatic initial state (`GeostaticStress`) in 3D
   (`C3D8UL`, `C3D20UL`, `C3D20RUL`) and in the axisymmetric elements `CX8UL` and `CX8RUL`, implicit and explicit;
   it was ignored there. Every kernel stores the deformation gradient in the state `F`, the explicit and the

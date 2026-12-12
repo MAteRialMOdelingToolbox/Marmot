@@ -35,8 +35,10 @@ The interface returns the traction-like **force** and the **surface stress**,
 
    \mathbf{t} = \sig\, \mathbf{n}, \qquad \mathbf{s} = h\, \sig,
 
-where the surface stress is stored scaled by the thickness :math:`h` and unscaled again when it is
-read back as the bulk stress at the start of the next increment.
+where the surface stress is scaled by the thickness :math:`h`. Both are outputs: the material keeps the full stress
+:math:`\sig` of the layer (six Voigt components) in its own state ``stress``, from which the bulk material starts the
+next increment. A 2D element, which stores only the in-plane block of the surface stress, thus keeps the out-of-plane
+stress :math:`\sigma_{33}` of the plane-strain layer.
 
 Tangents
 ^^^^^^^^
@@ -70,7 +72,7 @@ that is, the thickness :math:`h` is inserted as third entry after :math:`E` and 
 before the array is passed to the bulk material. For example, the
 :ref:`Linear Viscoelastic Wiechert model <linearviscoelasticwiechert>` is used as
 ``[E, nu, h, m, n, nMaxwell, minTau, timeToDays]``. The state variables of the bulk material are
-stored in the state-variable block ``baseMaterialStateVars``.
+stored in the state-variable block ``baseMaterialStateVars``, followed by the stress of the layer, ``stress``.
 
 Implementation
 --------------
