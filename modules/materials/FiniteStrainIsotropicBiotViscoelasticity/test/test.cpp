@@ -1,5 +1,6 @@
 #include "Marmot/FiniteStrainIsotropicBiotViscoelasticity.h"
 #include "Marmot/MarmotTesting.h"
+#include <algorithm>
 #include <functional>
 #include <stdexcept>
 #include <string>
@@ -37,10 +38,23 @@ void testDensityFollowsMaxwellPairs()
   }
 }
 
+// The material keeps its own copy of the properties: changing the caller's array after the construction changes
+// nothing.
+void testMaterialOwnsItsProperties()
+{
+  std::vector< double >                          props = { 3000., 1500., 1, 0.3, 10., 2400. };
+  const FiniteStrainIsotropicBiotViscoelasticity mat( props.data(), static_cast< int >( props.size() ), 1 );
+  std::fill( props.begin(), props.end(), -1e30 );
+  throwExceptionOnFailure( checkIfEqual( mat.getDensity( nullptr ), 2400., 1e-14 ),
+                           "the material reads the caller's property array after its construction in " +
+                             std::string( __PRETTY_FUNCTION__ ) );
+}
+
 int main()
 {
   auto tests = std::vector< std::function< void() > >{
     testDensityFollowsMaxwellPairs, // I-1: optional density after the Maxwell pairs
+    testMaterialOwnsItsProperties,  // I-2: the material owns a copy of its properties
   };
 
   executeTestsAndCollectExceptions( tests );

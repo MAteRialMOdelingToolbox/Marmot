@@ -59,8 +59,8 @@ namespace Marmot::Materials {
   class MaterialHypoElastic {
 
   protected:
-    const double* materialProperties;  ///< Pointer to the array of material properties
-    const int     nMaterialProperties; ///< Number of material properties
+    const std::vector< double > materialProperties;  ///< The material properties, a copy owned by the material
+    const int                   nMaterialProperties; ///< Number of material properties
 
   public:
     const int materialNumber; ///< Integer identifier for this material instance
@@ -71,7 +71,7 @@ namespace Marmot::Materials {
      * @param[in] materialNumber_      Integer identifying this material instance.
      */
     MaterialHypoElastic( const double* matProperties_, int nMaterialProperties_, int materialNumber_ )
-      : materialProperties( matProperties_ ),
+      : materialProperties( matProperties_, matProperties_ + nMaterialProperties_ ),
         nMaterialProperties( nMaterialProperties_ ),
         materialNumber( materialNumber_ )
     {

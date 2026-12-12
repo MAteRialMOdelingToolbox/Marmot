@@ -70,50 +70,47 @@ namespace Marmot::Materials {
 
     /// @brief Young's modulus in \f$x_1\f$-direction
     /** \f$E_1\f$ represents the Young's modulus effective in the direction of the \f$x_1\f$-axis of the user-defined
-     * local coordinate system. It is a reference variable to #materialProperties[0].
+     * local coordinate system. It is #materialProperties[0].
      */
-    const double& E1;
+    const double E1;
 
     /// @brief Young's modulus in \f$x_2\f$-direction
     /** \f$E_2\f$ represents the Young's modulus effective in the direction of the \f$x_2\f$-axis of the user-defined
      * local coordinate system. In case of isotropic behavior it is set to \f$E_1\f$ and does not need to be specified.
-     * Otherwise it is a reference variable to #materialProperties[1].
+     * Otherwise it is #materialProperties[1].
      */
-    const double& E2;
+    const double E2;
 
     /// @brief Young's modulus in \f$x_3\f$-direction
     /** \f$E_3\f$ represents the Young's modulus effective in the direction of the \f$x_3\f$-axis of the user-defined
      * local coordinate system.
-     * - For orthotropic behavior it must be specified and is a reference variable
-     *   to #materialProperties[2].
+     * - For orthotropic behavior it must be specified and is #materialProperties[2].
      * - For transverse-isotropic or isotropic behavior it is automatically set
      *   to \f$E_2\f$ and does not need to be specified.
      */
-    const double& E3;
+    const double E3;
 
     /// @brief Poisson's ratio between axes \f$x_1\f$ and \f$x_2\f$
     /** \details \f$\nu_{12}\f$ represents the Poisson's ratio describing the strain in direction \f$x_2\f$ caused by a
      * load in direction \f$x_1\f$ of the user-defined local coordinate system, i.e.
      * \f$\nu_{12} = -\varepsilon_2/\varepsilon_1\f$ for uniaxial stress in direction \f$x_1\f$.
-     * Depending on the anisotropic type it is
-     * a reference variable to:
+     * Depending on the anisotropic type it is:
      *   - Isotropic:           #materialProperties[1]
      *   - TransverseIsotropic: #materialProperties[2]
      *   - Orthotropic:         #materialProperties[3]
      */
-    const double& nu12;
+    const double nu12;
 
     /// @brief Poisson's ratio between axes \f$x_2\f$ and \f$x_3\f$
     /** \details \f$\nu_{23}\f$ represents the Poisson's ratio describing the strain in direction \f$x_3\f$ caused by a
      * load in direction \f$x_2\f$ of the user-defined local coordinate system, i.e.
      * \f$\nu_{23} = -\varepsilon_3/\varepsilon_2\f$ for uniaxial stress in direction \f$x_2\f$.
-     * Depending on the anisotropic type it is
-     * a reference variable to:
+     * Depending on the anisotropic type it is:
      *   - TransverseIsotropic: #materialProperties[3]
      *   - Orthotropic:         #materialProperties[4]
      * For isotropic behaviour it is set to #nu12 and does not need to be specified.
      */
-    const double& nu23;
+    const double nu23;
 
     /// @brief Poisson's ratio between axes \f$x_1\f$ and \f$x_3\f$
     /** \details \f$\nu_{13}\f$ represents the Poisson's ratio describing the strain in direction \f$x_3\f$ caused by a
@@ -122,13 +119,12 @@ namespace Marmot::Materials {
      * - For orthotropic behaviour it must be specified (#materialProperties[5]).
      * - For transverse-isotropic and isotropic behaviour it is set to #nu23 and does not need to be specified.
      */
-    const double& nu13;
+    const double nu13;
 
     /// @brief Shear modulus between axes \f$x_1\f$ and \f$x_2\f$
     /** \details \f$G_{12}\f$ represents the shear modulus effective between the \f$x_1\f$- and \f$x_2\f$-axes of the
      * user-defined local coordinate system. In case of isotropic behavior it does not need to be specified and is set
-     * to \f$\tfrac{E_1}{2 \cdot (1 + \nu_{12})}\f$. Otherwise, depending on the anisotropic type it is a reference
-     * variable to:
+     * to \f$\tfrac{E_1}{2 \cdot (1 + \nu_{12})}\f$. Otherwise, depending on the anisotropic type it is:
      *   - TransverseIsotropic: #materialProperties[4]
      *   - Orthotropic:         #materialProperties[6]
      */
@@ -137,7 +133,7 @@ namespace Marmot::Materials {
     /// @brief Shear modulus between axes \f$x_2\f$ and \f$x_3\f$
     /** \details \f$G_{23}\f$ represents the shear modulus effective between the \f$x_2\f$- and \f$x_3\f$-axes of the
      * user-defined local coordinate system. For isotropic behavior it is set to #G12. For transverse-isotropic behavior
-     * it is set to \f$\tfrac{E_2}{2 \cdot (1 + \nu_{23})}\f$. For orthotropic behavior it is a reference variable to
+     * it is set to \f$\tfrac{E_2}{2 \cdot (1 + \nu_{23})}\f$. For orthotropic behavior it is
      * #materialProperties[7].
      */
     const double G23;
@@ -146,9 +142,9 @@ namespace Marmot::Materials {
     /** \details \f$G_{13}\f$ represents the shear modulus effective between the \f$x_1\f$- and \f$x_3\f$-axes of the
      * user-defined local coordinate system.
      * - For isotropic and transverse-isotropic behavior it is set to #G12.
-     * - For orthotropic behavior it is a reference variable to #materialProperties[8].
+     * - For orthotropic behavior it is #materialProperties[8].
      */
-    const double& G13;
+    const double G13;
 
     /// @brief Material stiffness tensor.
     /** #globalStiffnessTensor represents the materials stiffness tensor in voigt notation

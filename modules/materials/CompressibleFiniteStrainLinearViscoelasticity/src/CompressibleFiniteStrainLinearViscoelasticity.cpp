@@ -188,7 +188,8 @@ namespace Marmot::Materials {
     : Marmot::Materials::MaterialFiniteStrain( materialProperties, nMaterialProperties, materialLabel ),
       hyperelasticBase( static_cast< HyperelasticBase >( materialProperties[0] ) ),
       onlyShearCreep( materialProperties[1] ),
-      elasticProperties( &materialProperties[2], nElasticPropertiesMap.at( hyperelasticBase ) ),
+      elasticProperties(
+        Eigen::Map< const Eigen::VectorXd >( &materialProperties[2], nElasticPropertiesMap.at( hyperelasticBase ) ) ),
       maxwellProperties(
         ContinuumMechanics::Viscoelasticity::
           createMaxwellProperties( static_cast< int >(

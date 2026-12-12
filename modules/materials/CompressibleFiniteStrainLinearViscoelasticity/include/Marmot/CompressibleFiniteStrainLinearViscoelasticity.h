@@ -120,7 +120,7 @@ namespace Marmot::Materials {
     const double onlyShearCreep;
 
     /// @brief Elastic coefficients of the selected hyperelastic base model.
-    const Eigen::Map< const Eigen::VectorXd > elasticProperties;
+    const Eigen::VectorXd elasticProperties;
 
     /// @brief Generalized Maxwell model parameters.
     const ContinuumMechanics::Viscoelasticity::MaxwellProperties maxwellProperties;

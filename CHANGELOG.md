@@ -309,6 +309,15 @@ All notable changes to Marmot are documented in this file. The format follows
   `createBaseMaterial`, shared by all interface materials to set up their bulk material.
 
 ### Changed
+- **Breaking:** The materials own a copy of their properties: the bases `MaterialHypoElastic`, `MaterialFiniteStrain`,
+  `MaterialGradientEnhancedFiniteStrain`, `MaterialGradientEnhancedHypoElastic`, `InterfaceLayerMaterialHypoElastic`,
+  `BondSlipLaw` and `TransportMaterial` copy them into `std::vector< double > materialProperties` (was a pointer into
+  the caller's array), the materials keep their parameters by value instead of `const double&` into that array, and
+  `BeamElement` copies the material section it keeps until the fibers are known. A host may release or change its
+  property array once the material or element is created. Marmot's Python solvers read freed memory if the property
+  array was a temporary or had to be converted (e.g. `float32`); they no longer do. Materials outside Marmot that keep
+  references or pointers to the constructor's property array must copy them, and code that took the member as a
+  pointer uses `materialProperties.data()`.
 - `StressMeasures::FirstOrder::KirchhoffStressAndTangentFromPK2( PK2, dPK2_dC, F )`: the Kirchhoff stress and its
   total derivative dτ/dF for a 2nd Piola-Kirchhoff stress that depends on F through C, evaluated without the
   fourth-order tensors dτ/dS and dC/dF and their two double contractions. `CompressibleHyperelasticity`,

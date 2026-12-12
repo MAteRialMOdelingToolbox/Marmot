@@ -50,17 +50,17 @@ namespace Marmot::Materials {
     using Marmot::Materials::MaterialHypoElasticAD::MaterialHypoElasticAD;
 
     /// @brief Young’s modulus.
-    const double& E;
+    const double E;
     /// @brief Poisson’s ratio.
-    const double& nu;
+    const double nu;
     /// @brief Initial yield stress.
-    const double& yieldStress;
+    const double yieldStress;
     /// @brief First hardening parameter.
-    const double& HLin;
+    const double HLin;
     /// @brief Second hardening parameter.
-    const double& deltaYieldStress;
+    const double deltaYieldStress;
     /// @brief Third hardening parameter.
-    const double& delta;
+    const double delta;
     /// @brief Shear modulus.
     const double G;
 
