@@ -122,21 +122,6 @@
         </inbodydescription>
         <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialGradientEnhancedCorotational.h" line="140" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialGradientEnhancedCorotational.h" bodystart="140" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1aef8719fab9320791ffb17dad62428f8d" prot="public" static="no">
-        <type>Eigen::Vector&lt; double, nNonlocal &gt;</type>
-        <definition>using Marmot::Materials::MaterialGradientEnhancedFiniteStrain&lt; nNonlocal &gt;::NonlocalVector = Eigen::Vector&lt; double, nNonlocal &gt;</definition>
-        <argsstring></argsstring>
-        <name>NonlocalVector</name>
-        <qualifiedname>Marmot::Materials::GradientEnhancedCorotationalWrapper::NonlocalVector</qualifiedname>
-        <briefdescription>
-<para>a value per nonlocal variable </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialGradientEnhancedCorotational.h" line="129" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialGradientEnhancedFiniteStrain.h" bodystart="81" bodyend="-1"/>
-      </memberdef>
     </sectiondef>
     <sectiondef kind="protected-static-attrib">
       <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1af71f45a566e816395fcaa7682a9c7d8f" prot="protected" static="yes" constexpr="yes" mutable="no">
@@ -147,7 +132,7 @@
         <qualifiedname>Marmot::Materials::GradientEnhancedCorotationalWrapper::logarithmicStrainSlot</qualifiedname>
         <initializer>= &quot;Corotational_logU_n&quot;</initializer>
         <briefdescription>
-<para>Name of the state layout slot holding <formula id="107">$ \ln\boldsymbol{U} $</formula> of the last call (Voigt, engineering shear). </para>
+<para>Name of the state layout slot holding <formula id="14">$ \ln\boldsymbol{U} $</formula> of the last call (Voigt, engineering shear). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -573,7 +558,7 @@
 <parametername direction="in">eigenvalues</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Eigenvalues <formula id="121">$ \lambda_a $</formula> of the tensor. </para>
+<para>Eigenvalues <formula id="29">$ \lambda_a $</formula> of the tensor. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -589,13 +574,13 @@
 <parametername direction="in">dividedDifference</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><formula id="122">$ \theta(\lambda_a, \lambda_b) $</formula>:  <formula id="123">$ (f(\lambda_a) - f(\lambda_b)) /
-                           (\lambda_a - \lambda_b) $</formula>, and <formula id="124">$ f&apos;(\lambda_a) $</formula> for equal arguments. </para>
+<para><formula id="30">$ \theta(\lambda_a, \lambda_b) $</formula>:  <formula id="31">$ (f(\lambda_a) - f(\lambda_b)) /
+                           (\lambda_a - \lambda_b) $</formula>, and <formula id="32">$ f&apos;(\lambda_a) $</formula> for equal arguments. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><formula id="125">$ \partial f(\boldsymbol{C})_{ij}/\partial C_{IJ} = \sum_{a,b} \theta(\lambda_a, \lambda_b)\,
-        Q_{ia} Q_{jb} Q_{Ia} Q_{Jb} $</formula>, for a symmetric increment of <formula id="117">$ \boldsymbol{C} $</formula>.</para>
+<simplesect kind="return"><para><formula id="33">$ \partial f(\boldsymbol{C})_{ij}/\partial C_{IJ} = \sum_{a,b} \theta(\lambda_a, \lambda_b)\,
+        Q_{ia} Q_{jb} Q_{Ia} Q_{Jb} $</formula>, for a symmetric increment of <formula id="24">$ \boldsymbol{C} $</formula>.</para>
 </simplesect>
 The divided difference is continuous where eigenvalues coincide, so the formula holds for repeated eigenvalues as well, whatever eigenvectors the decomposition picks within the eigenspace. </para>
         </detaileddescription>
@@ -669,7 +654,7 @@ The divided difference is continuous where eigenvalues coincide, so the formula 
 <parametername>std::invalid_argument</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>if the determinant of the deformation gradient is not positive: the polar decomposition would then give a reflection for the rotation, and <formula id="117">$ \boldsymbol{C} $</formula> a strain as if nothing were wrong. </para>
+<para>if the determinant of the deformation gradient is not positive: the polar decomposition would then give a reflection for the rotation, and <formula id="24">$ \boldsymbol{C} $</formula> a strain as if nothing were wrong. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -744,7 +729,7 @@ The divided difference is continuous where eigenvalues coincide, so the formula 
 <parametername direction="in">lambda</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Eigenvalues of <formula id="117">$ \boldsymbol{C} $</formula>. </para>
+<para>Eigenvalues of <formula id="24">$ \boldsymbol{C} $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -752,7 +737,7 @@ The divided difference is continuous where eigenvalues coincide, so the formula 
 <parametername direction="in">Q</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Eigenvectors of <formula id="117">$ \boldsymbol{C} $</formula>, by column. </para>
+<para>Eigenvectors of <formula id="24">$ \boldsymbol{C} $</formula>, by column. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -921,22 +906,22 @@ The divided difference is continuous where eigenvalues coincide, so the formula 
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-The deformation gradient is decomposed into the polar rotation and the right stretch, <formula id="97">$ \boldsymbol{F} = \boldsymbol{R}\,\boldsymbol{U} $</formula>, <formula id="98">$ \boldsymbol{U} = \boldsymbol{C}^{1/2} $</formula>, <formula id="99">$ \boldsymbol{C} = \boldsymbol{F}^T\boldsymbol{F} $</formula>. The wrapped material lives in the frame that rotates with <formula id="100">$ \boldsymbol{R} $</formula> (the frame of the material fibres; Green-Naghdi): it is driven by the increment of the logarithmic (Hencky) strain    <formula id="101">\[  \Delta\hat{\boldsymbol{\varepsilon}} = \ln\boldsymbol{U}^{(n+1)} - \ln\boldsymbol{U}^{(n)},
+The deformation gradient is decomposed into the polar rotation and the right stretch, <formula id="4">$ \boldsymbol{F} = \boldsymbol{R}\,\boldsymbol{U} $</formula>, <formula id="5">$ \boldsymbol{U} = \boldsymbol{C}^{1/2} $</formula>, <formula id="6">$ \boldsymbol{C} = \boldsymbol{F}^T\boldsymbol{F} $</formula>. The wrapped material lives in the frame that rotates with <formula id="7">$ \boldsymbol{R} $</formula> (the frame of the material fibres; Green-Naghdi): it is driven by the increment of the logarithmic (Hencky) strain    <formula id="8">\[  \Delta\hat{\boldsymbol{\varepsilon}} = \ln\boldsymbol{U}^{(n+1)} - \ln\boldsymbol{U}^{(n)},
   \qquad \ln\boldsymbol{U} = \tfrac12\ln\boldsymbol{C},
-\]</formula> and its stress is read as the rotated Kirchhoff stress, which is rotated out,   <formula id="102">\[  \boldsymbol{\tau} = \boldsymbol{R}\,\hat{\boldsymbol{\tau}}\,\boldsymbol{R}^T .
+\]</formula> and its stress is read as the rotated Kirchhoff stress, which is rotated out,   <formula id="9">\[  \boldsymbol{\tau} = \boldsymbol{R}\,\hat{\boldsymbol{\tau}}\,\boldsymbol{R}^T .
 \]</formula></para>
-<para><bold>Why this frame.</bold> A superposed rigid rotation changes <formula id="100">$ \boldsymbol{R} $</formula> and leaves <formula id="103">$ \boldsymbol{U} $</formula> <ndash/> and hence everything the wrapped material sees <ndash/> unchanged, so the Kirchhoff stress rotates exactly, whatever the wrapped material does with its own state. That is what <ref refid="class_marmot_1_1_materials_1_1_gradient_enhanced_hughes_winget_wrapper" kindref="compound">Marmot::Materials::GradientEnhancedHughesWingetWrapper</ref> cannot offer a material that recomputes its stress from total strains (GM7 does: its stress is the homogenized microplane stress of its stored strains, and the stress it is handed is overwritten); it rotates the stress it hands over, which such a material discards. Tensor-valued internal variables of the wrapped material (GM7&apos;s microplane state, its stored strains) live in the rotating frame too, so they are objective as well.</para>
-<para><bold>Why the logarithmic strain.</bold> It sums to a total strain,  <formula id="104">$ \sum\Delta\hat{\boldsymbol{\varepsilon}} =
-\ln\boldsymbol{U} $</formula>, independent of the path, so a material that accumulates its strain stores the Hencky strain; and under a pure stretch <formula id="105">$ \lambda $</formula> it hands the material  <formula id="106">$ \ln\lambda = (\lambda-1) + O((\lambda-
-1)^2) $</formula>, i.e. the wrapped model is recovered up to second order in the strain. The rotated Kirchhoff stress is the stress work-conjugate to <formula id="107">$ \ln\boldsymbol{U} $</formula> for an isotropic response, so the elastic and dissipated energies the wrapped material reports are densities per unit reference volume and are passed through unchanged.</para>
-<para>The nonlocal fields are handed over as they are (see <ref refid="class_marmot_1_1_materials_1_1_gradient_enhanced_hypo_elastic_wrapper" kindref="compound">GradientEnhancedHypoElasticWrapper</ref>): they are referred to the rotating frame as well <ndash/> for GM7, the nonlocal strain is the nonlocal counterpart of <formula id="108">$ \hat{\boldsymbol{\varepsilon}} $</formula> <ndash/> and their balance is written in the reference configuration, so they are invariant under a superposed rigid rotation.</para>
+<para><bold>Why this frame.</bold> A superposed rigid rotation changes <formula id="7">$ \boldsymbol{R} $</formula> and leaves <formula id="10">$ \boldsymbol{U} $</formula> <ndash/> and hence everything the wrapped material sees <ndash/> unchanged, so the Kirchhoff stress rotates exactly, whatever the wrapped material does with its own state. That is what <ref refid="class_marmot_1_1_materials_1_1_gradient_enhanced_hughes_winget_wrapper" kindref="compound">Marmot::Materials::GradientEnhancedHughesWingetWrapper</ref> cannot offer a material that recomputes its stress from total strains (GM7 does: its stress is the homogenized microplane stress of its stored strains, and the stress it is handed is overwritten); it rotates the stress it hands over, which such a material discards. Tensor-valued internal variables of the wrapped material (GM7&apos;s microplane state, its stored strains) live in the rotating frame too, so they are objective as well.</para>
+<para><bold>Why the logarithmic strain.</bold> It sums to a total strain,  <formula id="11">$ \sum\Delta\hat{\boldsymbol{\varepsilon}} =
+\ln\boldsymbol{U} $</formula>, independent of the path, so a material that accumulates its strain stores the Hencky strain; and under a pure stretch <formula id="12">$ \lambda $</formula> it hands the material  <formula id="13">$ \ln\lambda = (\lambda-1) + O((\lambda-
+1)^2) $</formula>, i.e. the wrapped model is recovered up to second order in the strain. The rotated Kirchhoff stress is the stress work-conjugate to <formula id="14">$ \ln\boldsymbol{U} $</formula> for an isotropic response, so the elastic and dissipated energies the wrapped material reports are densities per unit reference volume and are passed through unchanged.</para>
+<para>The nonlocal fields are handed over as they are (see <ref refid="class_marmot_1_1_materials_1_1_gradient_enhanced_hypo_elastic_wrapper" kindref="compound">GradientEnhancedHypoElasticWrapper</ref>): they are referred to the rotating frame as well <ndash/> for GM7, the nonlocal strain is the nonlocal counterpart of <formula id="15">$ \hat{\boldsymbol{\varepsilon}} $</formula> <ndash/> and their balance is written in the reference configuration, so they are invariant under a superposed rigid rotation.</para>
 <para><table rows="5" cols="2"><row>
 <entry thead="yes"><para>this interface reports  </para>
 </entry><entry thead="yes"><para>from the wrapped material  </para>
 </entry></row>
 <row>
 <entry thead="no"><para><computeroutput>response.tau</computeroutput>  </para>
-</entry><entry thead="no"><para><formula id="109">$ \boldsymbol{R}\,\hat{\boldsymbol{\tau}}\,\boldsymbol{R}^T $</formula>  </para>
+</entry><entry thead="no"><para><formula id="16">$ \boldsymbol{R}\,\hat{\boldsymbol{\tau}}\,\boldsymbol{R}^T $</formula>  </para>
 </entry></row>
 <row>
 <entry thead="no"><para><computeroutput>response.L</computeroutput>  </para>
@@ -944,23 +929,23 @@ The deformation gradient is decomposed into the polar rotation and the right str
 </entry></row>
 <row>
 <entry thead="no"><para><computeroutput>response.nonLocalRadius</computeroutput>  </para>
-</entry><entry thead="no"><para><formula id="110">$ \sqrt{c_K} $</formula>  </para>
+</entry><entry thead="no"><para><formula id="17">$ \sqrt{c_K} $</formula>  </para>
 </entry></row>
 <row>
 <entry thead="no"><para><computeroutput>tangents.dTau_dN</computeroutput>[K]  </para>
-</entry><entry thead="no"><para><formula id="111">$ \ilinebr &lt;/td&gt;  &lt;/tr&gt;&lt;/table&gt;
-\boldsymbol{R}\,(\partial\hat{\boldsymbol{\tau}}/\partial\bar{N}_K)\,\boldsymbol{R}^T $</formula> | | <computeroutput>tangents.dL_dF</computeroutput>[K] |  <formula id="112">$ \partial K^{\text{local}}_K/\partial\hat{\boldsymbol{\varepsilon}} :
+</entry><entry thead="no"><para><formula id="18">$ \ilinebr &lt;/td&gt;  &lt;/tr&gt;&lt;/table&gt;
+\boldsymbol{R}\,(\partial\hat{\boldsymbol{\tau}}/\partial\bar{N}_K)\,\boldsymbol{R}^T $</formula> | | <computeroutput>tangents.dL_dF</computeroutput>[K] |  <formula id="19">$ \partial K^{\text{local}}_K/\partial\hat{\boldsymbol{\varepsilon}} :
 \partial\ln\boldsymbol{U}/\partial\boldsymbol{F} $</formula> | | <computeroutput>tangents.dL_dN</computeroutput> | <computeroutput>dKLocalddK</computeroutput> |</para>
-<para><bold>Tangent.</bold> Consistent and analytic:        <formula id="113">\[  \frac{\partial\tau_{ij}}{\partial F_{kL}} =
+<para><bold>Tangent.</bold> Consistent and analytic:        <formula id="20">\[  \frac{\partial\tau_{ij}}{\partial F_{kL}} =
     \frac{\partial R_{ia}}{\partial F_{kL}}\,\hat\tau_{ab}\,R_{jb} + R_{ia}\,\hat\tau_{ab}\,
     \frac{\partial R_{jb}}{\partial F_{kL}} + R_{ia}R_{jb}\,\mathbb{C}_{abcd}\,
     \frac{\partial(\ln U)_{cd}}{\partial F_{kL}},
   \qquad \frac{\partial\boldsymbol{R}}{\partial F_{kL}} = \Bigl(\frac{\partial\boldsymbol{F}}{\partial F_{kL}}
     - \boldsymbol{R}\,\frac{\partial\boldsymbol{U}}{\partial F_{kL}}\Bigr)\boldsymbol{U}^{-1},
-\]</formula> with <formula id="114">$ \mathbb{C} $</formula> the algorithmic tangent of the wrapped material and the derivatives of the isotropic tensor functions <formula id="115">$ \ln\boldsymbol{U} = \tfrac12\ln\boldsymbol{C} $</formula> and  <formula id="116">$ \boldsymbol{U} =
-\boldsymbol{C}^{1/2} $</formula> from the spectral decomposition of <formula id="117">$ \boldsymbol{C} $</formula> (<ref refid="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1abaa0d78f9312c3ca78a74dace61c7b54" kindref="member">spectralDerivative()</ref>). It is exact for any wrapped material whose stress does not depend on the stress it is handed (GM7), and for an incremental one too, since the stress it is handed is the rotated stress of the last call, which does not depend on <formula id="64">$ \boldsymbol{F} $</formula>. The explicit path, <ref refid="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1a6b501e4e534c980892429396c9db398b" kindref="member">computeStressExplicit()</ref>, skips it.</para>
-<para><bold>What it refuses.</bold> <formula id="99">$ \boldsymbol{C} = \boldsymbol{F}^T\boldsymbol{F} $</formula> is the same for <formula id="64">$ \boldsymbol{F} $</formula> and for its mirror image, so the strain does not show that a material point is turned inside out ( <formula id="118">$ \det\boldsymbol{F} &lt; 0 $</formula>; <formula id="119">$ \boldsymbol{F} = -\boldsymbol{1} $</formula> would be a point without strain or stress, with a reflection for <formula id="100">$ \boldsymbol{R} $</formula>). A deformation gradient without a positive determinant is refused (std::invalid_argument).</para>
-<para>The state of the wrapper: <formula id="107">$ \ln\boldsymbol{U} $</formula> and <formula id="120">$ \hat{\boldsymbol{\tau}} $</formula> of the last call (both in Voigt notation, the strain with engineering shear), the nonlocal fields of the last call, and the state of the wrapped material. A zero state is the undeformed, stress-free one, so no initialization beyond the wrapped material&apos;s is needed. </para>
+\]</formula> with <formula id="21">$ \mathbb{C} $</formula> the algorithmic tangent of the wrapped material and the derivatives of the isotropic tensor functions <formula id="22">$ \ln\boldsymbol{U} = \tfrac12\ln\boldsymbol{C} $</formula> and  <formula id="23">$ \boldsymbol{U} =
+\boldsymbol{C}^{1/2} $</formula> from the spectral decomposition of <formula id="24">$ \boldsymbol{C} $</formula> (<ref refid="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1abaa0d78f9312c3ca78a74dace61c7b54" kindref="member">spectralDerivative()</ref>). It is exact for any wrapped material whose stress does not depend on the stress it is handed (GM7), and for an incremental one too, since the stress it is handed is the rotated stress of the last call, which does not depend on <formula id="25">$ \boldsymbol{F} $</formula>. The explicit path, <ref refid="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1a6b501e4e534c980892429396c9db398b" kindref="member">computeStressExplicit()</ref>, skips it.</para>
+<para><bold>What it refuses.</bold> <formula id="6">$ \boldsymbol{C} = \boldsymbol{F}^T\boldsymbol{F} $</formula> is the same for <formula id="25">$ \boldsymbol{F} $</formula> and for its mirror image, so the strain does not show that a material point is turned inside out ( <formula id="26">$ \det\boldsymbol{F} &lt; 0 $</formula>; <formula id="27">$ \boldsymbol{F} = -\boldsymbol{1} $</formula> would be a point without strain or stress, with a reflection for <formula id="7">$ \boldsymbol{R} $</formula>). A deformation gradient without a positive determinant is refused (std::invalid_argument).</para>
+<para>The state of the wrapper: <formula id="14">$ \ln\boldsymbol{U} $</formula> and <formula id="28">$ \hat{\boldsymbol{\tau}} $</formula> of the last call (both in Voigt notation, the strain with engineering shear), the nonlocal fields of the last call, and the state of the wrapped material. A zero state is the undeformed, stress-free one, so no initialization beyond the wrapped material&apos;s is needed. </para>
 </entry></row>
 </table>
 </para>
@@ -1036,13 +1021,13 @@ The deformation gradient is decomposed into the polar rotation and the right str
       <member refid="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1af71f45a566e816395fcaa7682a9c7d8f" prot="protected" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedCorotationalWrapper</scope><name>logarithmicStrainSlot</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1adf48d2418423017793cba1f6cd88cc8e" prot="public" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedCorotationalWrapper</scope><name>MaterialGradientEnhancedFiniteStrain</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1a67ba693dc7710c92339f4071f41072eb" prot="public" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedCorotationalWrapper</scope><name>materialNumber</name></member>
-      <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1a54dca7bdbd14c35a638214683b351451" prot="protected" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedCorotationalWrapper</scope><name>materialProperties</name></member>
+      <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1af6506b6aeb1be15239cf112e31386350" prot="protected" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedCorotationalWrapper</scope><name>materialProperties</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1a60300da441e8b673e97f66d262dc9ed6" prot="protected" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedCorotationalWrapper</scope><name>nMaterialProperties</name></member>
       <member refid="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1aa7948a218528c8a5de24e23b23ee42a0" prot="private" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedCorotationalWrapper</scope><name>nNonlocal</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1ad2bd241b80e99a952e1a6a117acc0ffd" prot="public" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedCorotationalWrapper</scope><name>nNonlocalVariables</name></member>
       <member refid="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1a12b14c9db1ca86760d34d0bf6a1ed557" prot="protected" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedCorotationalWrapper</scope><name>nonlocalFieldSlot</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1a0e3cbf4fea7000530ab8777de32a323b" prot="public" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedCorotationalWrapper</scope><name>NonlocalMatrix</name></member>
-      <member refid="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1aef8719fab9320791ffb17dad62428f8d" prot="public" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedCorotationalWrapper</scope><name>NonlocalVector</name></member>
+      <member refid="class_marmot_1_1_materials_1_1_gradient_enhanced_hypo_elastic_wrapper_1aef8719fab9320791ffb17dad62428f8d" prot="public" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedCorotationalWrapper</scope><name>NonlocalVector</name></member>
       <member refid="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1ab8d0e886742a3b11eee55d9f144fa7d8" prot="protected" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedCorotationalWrapper</scope><name>rotatedStressSlot</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1a95d40e8b493a8079910821a045cbaa77" prot="public" virt="virtual"><scope>Marmot::Materials::GradientEnhancedCorotationalWrapper</scope><name>setCharacteristicElementLength</name></member>
       <member refid="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1abaa0d78f9312c3ca78a74dace61c7b54" prot="public" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedCorotationalWrapper</scope><name>spectralDerivative</name></member>

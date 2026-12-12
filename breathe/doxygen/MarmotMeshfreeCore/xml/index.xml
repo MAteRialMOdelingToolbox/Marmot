@@ -629,11 +629,12 @@
     <member refid="_marmot_meshfree_quad_hex_cell_8h_1af0f8e5e34e7d54b22012c2a7bdcecade" kind="typedef"><name>Quad4</name></member>
     <member refid="_marmot_meshfree_quad_hex_cell_8h_1ad371d933cee1560674f5c014f424e590" kind="typedef"><name>Hex8</name></member>
     <member refid="_marmot_particle_stiffness_visitors_8h_1a882210e8d6ace186579151d9004cbe51" kind="variable"><name>maxDofsPerNode</name></member>
+    <member refid="_marmot_particle_stiffness_visitors_8h_1a3d65119bd6c2ee382e8727acb4941ebe" kind="function"><name>addBoundOfAbsoluteStiffnessTimes</name></member>
+    <member refid="_marmot_particle_stiffness_visitors_8h_1ad37467af1b4bb17a958c394b9b7652e5" kind="function"><name>assembleStiffness</name></member>
     <member refid="_marmot_particle_section_integrals_8h_1aba49883bedf19f11012564b2b16f434a" kind="function"><name>checkVCIIsAvailable</name></member>
     <member refid="_marmot_particle_stiffness_8h_1a837f4a950e82657c633fe12de814885c" kind="function"><name>addRowsOfNode</name></member>
     <member refid="_marmot_particle_stiffness_8h_1ae4af54c9858a1b24e669c154a96c4ff7" kind="function"><name>describeStiffnessNodeByNode</name></member>
-    <member refid="_marmot_particle_stiffness_visitors_8h_1a3d65119bd6c2ee382e8727acb4941ebe" kind="function"><name>addBoundOfAbsoluteStiffnessTimes</name></member>
-    <member refid="_marmot_particle_stiffness_visitors_8h_1ad37467af1b4bb17a958c394b9b7652e5" kind="function"><name>assembleStiffness</name></member>
+    <member refid="_marmot_particle_8h_1a23928a46ae93dd4bc0d4f6806c790a04" kind="function"><name>checkedCenterCoordinates</name></member>
   </compound>
   <compound refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_hoop" kind="namespace"><name>Marmot::Discretizations::Meshfree::Hoop</name>
     <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_hoop_1ac255103c5e4065e492ceee386ca172d2" kind="function"><name>radiusOfCenter</name></member>

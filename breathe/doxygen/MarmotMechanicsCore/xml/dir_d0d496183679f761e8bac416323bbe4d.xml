@@ -6,7 +6,6 @@
     <innerfile refid="_adaptive_substepper_explicit_8h">AdaptiveSubstepperExplicit.h</innerfile>
     <innerfile refid="_duvaut_lions_viscosity_8h">DuvautLionsViscosity.h</innerfile>
     <innerfile refid="_haigh_westergaard_8h">HaighWestergaard.h</innerfile>
-    <innerfile refid="_hughes_winget_8h">HughesWinget.h</innerfile>
     <innerfile refid="_marmot_bond_slip_law_8h">MarmotBondSlipLaw.h</innerfile>
     <innerfile refid="_marmot_bond_slip_law_factory_8h">MarmotBondSlipLawFactory.h</innerfile>
     <innerfile refid="_marmot_elasticity_8h">MarmotElasticity.h</innerfile>

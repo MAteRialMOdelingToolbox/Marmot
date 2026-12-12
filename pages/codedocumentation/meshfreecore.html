@@ -696,11 +696,12 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Meshfree5Quad4E"><code class="docutils literal notranslate"><span class="pre">Quad4</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Meshfree4Hex8E"><code class="docutils literal notranslate"><span class="pre">Hex8</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Meshfree7SectionE"><code class="docutils literal notranslate"><span class="pre">Section</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Meshfree32addBoundOfAbsoluteStiffnessTimesER8ParticlePKdiPddd"><code class="docutils literal notranslate"><span class="pre">addBoundOfAbsoluteStiffnessTimes()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Meshfree17assembleStiffnessER8ParticlePddd"><code class="docutils literal notranslate"><span class="pre">assembleStiffness()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I_7SectionEN6Marmot15Discretizations8Meshfree19checkVCIIsAvailableEvRKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">checkVCIIsAvailable()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I_i_iEN6Marmot15Discretizations8Meshfree13addRowsOfNodeEvRK15StiffnessOfNodeI4nDim11nDofPerNodeEiRKN5Eigen8MatrixXdERKN5Eigen8MatrixXdERKN5Eigen8MatrixXdEN5Eigen3RefIN5Eigen8MatrixXdEEE"><code class="docutils literal notranslate"><span class="pre">addRowsOfNode()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I_i_i0EN6Marmot15Discretizations8Meshfree27describeStiffnessNodeByNodeEvR16StiffnessVisitorRKN5Eigen8MatrixXdERKN5Eigen8MatrixXdERKN5Eigen8MatrixXdERK18AddStiffnessOfNode"><code class="docutils literal notranslate"><span class="pre">describeStiffnessNodeByNode()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Meshfree32addBoundOfAbsoluteStiffnessTimesER8ParticlePKdiPddd"><code class="docutils literal notranslate"><span class="pre">addBoundOfAbsoluteStiffnessTimes()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Meshfree17assembleStiffnessER8ParticlePddd"><code class="docutils literal notranslate"><span class="pre">assembleStiffness()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4I_iEN6Marmot15Discretizations8Meshfree24checkedCenterCoordinatesEN5Eigen6MatrixId4nDimXL1EEEEPKdi"><code class="docutils literal notranslate"><span class="pre">checkedCenterCoordinates()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Meshfree14maxDofsPerNodeE"><code class="docutils literal notranslate"><span class="pre">maxDofsPerNode</span></code></a></li>
 </ul>
 </li>
@@ -8191,6 +8192,47 @@ x_r(\boldsymbol{Y}_g)
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree32addBoundOfAbsoluteStiffnessTimesER8ParticlePKdiPddd">
+<span id="_CPPv3N6Marmot15Discretizations8Meshfree32addBoundOfAbsoluteStiffnessTimesER8ParticlePKdiPddd"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree32addBoundOfAbsoluteStiffnessTimesER8ParticlePKdiPddd"></span><span id="Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes__ParticleR.doubleCP.i.doubleP.double.double"></span><span class="target" id="_marmot_particle_stiffness_visitors_8h_1a3d65119bd6c2ee382e8727acb4941ebe"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">addBoundOfAbsoluteStiffnessTimes</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Meshfree8ParticleE" title="Marmot::Discretizations::Meshfree::Particle"><span class="n"><span class="pre">Particle</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">particle</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">columnWeights</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nColumns</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">bound</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeNew</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dT</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Meshfree32addBoundOfAbsoluteStiffnessTimesER8ParticlePKdiPddd" title="Link to this definition"></a><br /></dt>
+<dd><p>Add an upper bound of <span class="math notranslate nohighlight">\( |\boldsymbol{K}|\, \boldsymbol{W} \)</span>, the absolute value of a particle’s stiffness times nonnegative weights, without forming the stiffness (<a class="reference internal" href="#class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound"><span class="std std-ref">AbsoluteStiffnessBound</span></a>, which the particle describes its stiffness to; see <a class="reference internal" href="#class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aab0d22df342729365537585c8b3a6517"><span class="std std-ref">Particle::describeStiffness()</span></a> for the state it is of). The particle is left as it was found. </p>
+<p>The bound a host needs for the critical time step of an explicit scheme, e.g. by the Collatz-Wielandt bound of the mass-scaled stiffness, which needs <span class="math notranslate nohighlight">\( |\boldsymbol{K}|\boldsymbol{w} \)</span> only. It costs O(nodes) instead of the O(nodes^2) of the stiffness. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>particle</strong> – <strong>[inout]</strong> The particle (<a class="reference internal" href="#class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aab0d22df342729365537585c8b3a6517"><span class="std std-ref">Particle::describeStiffness()</span></a>). </p></li>
+<li><p><strong>columnWeights</strong> – <strong>[in]</strong> The nonnegative weights <span class="math notranslate nohighlight">\( \boldsymbol{W} \)</span>, column-major, nDof x nColumns, in the dof order of the particle. </p></li>
+<li><p><strong>nColumns</strong> – <strong>[in]</strong> The number of columns of <code class="docutils literal notranslate"><span class="pre">columnWeights</span></code>. </p></li>
+<li><p><strong>bound</strong> – <strong>[inout]</strong> Column-major, nDof x nColumns: the bound is added. </p></li>
+<li><p><strong>timeNew</strong> – <strong>[in]</strong> The time of the zero increment the stiffness is evaluated with. </p></li>
+<li><p><strong>dT</strong> – <strong>[in]</strong> The time increment of the zero increment. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="mathcore.html#_CPPv4St" title="std"><span class="n">std</span></a><span class="p">::</span><span class="n">invalid_argument</span></span></span> – for a particle of a dimension other than 2 or 3, or with more than maxDofsPerNode dofs per node; std::runtime_error from a particle that does not describe its stiffness. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree17assembleStiffnessER8ParticlePddd">
+<span id="_CPPv3N6Marmot15Discretizations8Meshfree17assembleStiffnessER8ParticlePddd"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree17assembleStiffnessER8ParticlePddd"></span><span id="Marmot::Discretizations::Meshfree::assembleStiffness__ParticleR.doubleP.double.double"></span><span class="target" id="_marmot_particle_stiffness_visitors_8h_1ad37467af1b4bb17a958c394b9b7652e5"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">assembleStiffness</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Meshfree8ParticleE" title="Marmot::Discretizations::Meshfree::Particle"><span class="n"><span class="pre">Particle</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">particle</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">K</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeNew</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dT</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Meshfree17assembleStiffnessER8ParticlePddd" title="Link to this definition"></a><br /></dt>
+<dd><p>Add the stiffness of a particle to a matrix (<a class="reference internal" href="#class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler"><span class="std std-ref">StiffnessAssembler</span></a>, which the particle describes its stiffness to; see <a class="reference internal" href="#class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aab0d22df342729365537585c8b3a6517"><span class="std std-ref">Particle::describeStiffness()</span></a> for the state it is of): the tangent of computePhysicsKernels() at a zero increment, without the inertia. The particle is left as it was found. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>particle</strong> – <strong>[inout]</strong> The particle (<a class="reference internal" href="#class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aab0d22df342729365537585c8b3a6517"><span class="std std-ref">Particle::describeStiffness()</span></a>). </p></li>
+<li><p><strong>K</strong> – <strong>[inout]</strong> Column-major, nDof x nDof, in the dof order of the particle: the stiffness is added. </p></li>
+<li><p><strong>timeNew</strong> – <strong>[in]</strong> The time of the zero increment the stiffness is evaluated with. </p></li>
+<li><p><strong>dT</strong> – <strong>[in]</strong> The time increment of the zero increment. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="mathcore.html#_CPPv4St" title="std"><span class="n">std</span></a><span class="p">::</span><span class="n">invalid_argument</span></span></span> – for a particle of a dimension other than 2 or 3, or with more than maxDofsPerNode dofs per node; std::runtime_error from a particle that does not describe its stiffness. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4I_7SectionEN6Marmot15Discretizations8Meshfree19checkVCIIsAvailableEvRKNSt6stringE">
 <span id="_CPPv3I_7SectionEN6Marmot15Discretizations8Meshfree19checkVCIIsAvailableERKNSt6stringE"></span><span id="_CPPv2I_7SectionEN6Marmot15Discretizations8Meshfree19checkVCIIsAvailableERKNSt6stringE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Meshfree7SectionE" title="Marmot::Discretizations::Meshfree::Section"><span class="n"><span class="pre">Section</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">section</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="_marmot_particle_section_integrals_8h_1aba49883bedf19f11012564b2b16f434a"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">checkVCIIsAvailable</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">caller</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I_7SectionEN6Marmot15Discretizations8Meshfree19checkVCIIsAvailableEvRKNSt6stringE" title="Link to this definition"></a><br /></dt>
 <dd><p>Refuse VCI for a section it is not derived for. </p>
@@ -8257,42 +8299,25 @@ x_r(\boldsymbol{Y}_g)
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree32addBoundOfAbsoluteStiffnessTimesER8ParticlePKdiPddd">
-<span id="_CPPv3N6Marmot15Discretizations8Meshfree32addBoundOfAbsoluteStiffnessTimesER8ParticlePKdiPddd"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree32addBoundOfAbsoluteStiffnessTimesER8ParticlePKdiPddd"></span><span id="Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes__ParticleR.doubleCP.i.doubleP.double.double"></span><span class="target" id="_marmot_particle_stiffness_visitors_8h_1a3d65119bd6c2ee382e8727acb4941ebe"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">addBoundOfAbsoluteStiffnessTimes</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Meshfree8ParticleE" title="Marmot::Discretizations::Meshfree::Particle"><span class="n"><span class="pre">Particle</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">particle</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">columnWeights</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nColumns</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">bound</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeNew</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dT</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Meshfree32addBoundOfAbsoluteStiffnessTimesER8ParticlePKdiPddd" title="Link to this definition"></a><br /></dt>
-<dd><p>Add an upper bound of <span class="math notranslate nohighlight">\( |\boldsymbol{K}|\, \boldsymbol{W} \)</span>, the absolute value of a particle’s stiffness times nonnegative weights, without forming the stiffness (<a class="reference internal" href="#class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound"><span class="std std-ref">AbsoluteStiffnessBound</span></a>, which the particle describes its stiffness to; see <a class="reference internal" href="#class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aab0d22df342729365537585c8b3a6517"><span class="std std-ref">Particle::describeStiffness()</span></a> for the state it is of). The particle is left as it was found. </p>
-<p>The bound a host needs for the critical time step of an explicit scheme, e.g. by the Collatz-Wielandt bound of the mass-scaled stiffness, which needs <span class="math notranslate nohighlight">\( |\boldsymbol{K}|\boldsymbol{w} \)</span> only. It costs O(nodes) instead of the O(nodes^2) of the stiffness. </p>
+<dt class="sig sig-object cpp" id="_CPPv4I_iEN6Marmot15Discretizations8Meshfree24checkedCenterCoordinatesEN5Eigen6MatrixId4nDimXL1EEEEPKdi">
+<span id="_CPPv3I_iEN6Marmot15Discretizations8Meshfree24checkedCenterCoordinatesEPKdi"></span><span id="_CPPv2I_iEN6Marmot15Discretizations8Meshfree24checkedCenterCoordinatesEPKdi"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nDim</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="_marmot_particle_8h_1a23928a46ae93dd4bc0d4f6806c790a04"></span><a class="reference internal" href="mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_iEN6Marmot15Discretizations8Meshfree24checkedCenterCoordinatesEN5Eigen6MatrixId4nDimXL1EEEEPKdi" title="Marmot::Discretizations::Meshfree::checkedCenterCoordinates::nDim"><span class="n"><span class="pre">nDim</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">checkedCenterCoordinates</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">centerCoordinates0</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nCenterCoordinates0</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I_iEN6Marmot15Discretizations8Meshfree24checkedCenterCoordinatesEN5Eigen6MatrixId4nDimXL1EEEEPKdi" title="Link to this definition"></a><br /></dt>
+<dd><p>The center of a particle in the undeformed configuration, read only after its size has been checked. </p>
+<p>For the member initializer lists of the particles, which must not read a short array. </p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>particle</strong> – <strong>[inout]</strong> The particle (<a class="reference internal" href="#class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aab0d22df342729365537585c8b3a6517"><span class="std std-ref">Particle::describeStiffness()</span></a>). </p></li>
-<li><p><strong>columnWeights</strong> – <strong>[in]</strong> The nonnegative weights <span class="math notranslate nohighlight">\( \boldsymbol{W} \)</span>, column-major, nDof x nColumns, in the dof order of the particle. </p></li>
-<li><p><strong>nColumns</strong> – <strong>[in]</strong> The number of columns of <code class="docutils literal notranslate"><span class="pre">columnWeights</span></code>. </p></li>
-<li><p><strong>bound</strong> – <strong>[inout]</strong> Column-major, nDof x nColumns: the bound is added. </p></li>
-<li><p><strong>timeNew</strong> – <strong>[in]</strong> The time of the zero increment the stiffness is evaluated with. </p></li>
-<li><p><strong>dT</strong> – <strong>[in]</strong> The time increment of the zero increment. </p></li>
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nDim</strong> – Spatial dimension of the particle. </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>centerCoordinates0</strong> – <strong>[in]</strong> Coordinates of the center. </p></li>
+<li><p><strong>nCenterCoordinates0</strong> – <strong>[in]</strong> Number of coordinates of the center. </p></li>
 </ul>
 </dd>
-<dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="mathcore.html#_CPPv4St" title="std"><span class="n">std</span></a><span class="p">::</span><span class="n">invalid_argument</span></span></span> – for a particle of a dimension other than 2 or 3, or with more than maxDofsPerNode dofs per node; std::runtime_error from a particle that does not describe its stiffness. </p>
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="mathcore.html#_CPPv4St" title="std"><span class="n">std</span></a><span class="p">::</span><span class="n">invalid_argument</span></span></span> – if <code class="docutils literal notranslate"><span class="pre">nCenterCoordinates0</span></code> is not <code class="docutils literal notranslate"><span class="pre">nDim</span></code>. </p>
 </dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree17assembleStiffnessER8ParticlePddd">
-<span id="_CPPv3N6Marmot15Discretizations8Meshfree17assembleStiffnessER8ParticlePddd"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree17assembleStiffnessER8ParticlePddd"></span><span id="Marmot::Discretizations::Meshfree::assembleStiffness__ParticleR.doubleP.double.double"></span><span class="target" id="_marmot_particle_stiffness_visitors_8h_1ad37467af1b4bb17a958c394b9b7652e5"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">assembleStiffness</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Meshfree8ParticleE" title="Marmot::Discretizations::Meshfree::Particle"><span class="n"><span class="pre">Particle</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">particle</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">K</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeNew</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dT</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Meshfree17assembleStiffnessER8ParticlePddd" title="Link to this definition"></a><br /></dt>
-<dd><p>Add the stiffness of a particle to a matrix (<a class="reference internal" href="#class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler"><span class="std std-ref">StiffnessAssembler</span></a>, which the particle describes its stiffness to; see <a class="reference internal" href="#class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aab0d22df342729365537585c8b3a6517"><span class="std std-ref">Particle::describeStiffness()</span></a> for the state it is of): the tangent of computePhysicsKernels() at a zero increment, without the inertia. The particle is left as it was found. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>particle</strong> – <strong>[inout]</strong> The particle (<a class="reference internal" href="#class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aab0d22df342729365537585c8b3a6517"><span class="std std-ref">Particle::describeStiffness()</span></a>). </p></li>
-<li><p><strong>K</strong> – <strong>[inout]</strong> Column-major, nDof x nDof, in the dof order of the particle: the stiffness is added. </p></li>
-<li><p><strong>timeNew</strong> – <strong>[in]</strong> The time of the zero increment the stiffness is evaluated with. </p></li>
-<li><p><strong>dT</strong> – <strong>[in]</strong> The time increment of the zero increment. </p></li>
-</ul>
-</dd>
-<dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="mathcore.html#_CPPv4St" title="std"><span class="n">std</span></a><span class="p">::</span><span class="n">invalid_argument</span></span></span> – for a particle of a dimension other than 2 or 3, or with more than maxDofsPerNode dofs per node; std::runtime_error from a particle that does not describe its stiffness. </p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The center. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -8843,7 +8868,7 @@ dA / V \)</span>. </p></li>
 <em>#include &lt;vector&gt;</em></div>
 <p>Include dependency graph for GenericParticle.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-a29dfb79de453e80c9898201eb5d27eda2f2c1e7.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-6f7a7d1ecc66e1fdb8d8e757d9eb5a3840a2b435.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -8874,8 +8899,10 @@ dA / V \)</span>. </p></li>
     &quot;3&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;6&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;6&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;8&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;8&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;8&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;8&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;8&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;8&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;8&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
@@ -8914,92 +8941,95 @@ dA / V \)</span>. </p></li>
 <em>#include &lt;vector&gt;</em></div>
 <p>Include dependency graph for GenericSDIParticle.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-c16abbfefe4bc84987a7542dd7c52313bdfb469c.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-abae0ce8931d4d61b164ba7018f5ce5d3dcee09a.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
     &quot;1&quot; [label=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericSDIParticle.h&quot; tooltip=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericSDIParticle.h&quot; fillcolor=&quot;#BFBFBF&quot;]
     &quot;3&quot; [label=&quot;Marmot/MarmotMeshfreeApproximation.h&quot; tooltip=&quot;Marmot/MarmotMeshfreeApproximation.h&quot;]
     &quot;4&quot; [label=&quot;Marmot/MarmotMeshfreeKernelFunction.h&quot; tooltip=&quot;Marmot/MarmotMeshfreeKernelFunction.h&quot;]
-    &quot;14&quot; [label=&quot;Marmot/MarmotMeshfreeQuadHexCell.h&quot; tooltip=&quot;Marmot/MarmotMeshfreeQuadHexCell.h&quot;]
+    &quot;15&quot; [label=&quot;Marmot/MarmotMeshfreeQuadHexCell.h&quot; tooltip=&quot;Marmot/MarmotMeshfreeQuadHexCell.h&quot;]
     &quot;6&quot; [label=&quot;Marmot/MarmotMonomialBasisFunctions.h&quot; tooltip=&quot;Marmot/MarmotMonomialBasisFunctions.h&quot;]
     &quot;8&quot; [label=&quot;Marmot/MarmotParticle.h&quot; tooltip=&quot;Marmot/MarmotParticle.h&quot;]
-    &quot;13&quot; [label=&quot;Marmot/MarmotParticleDomain.h&quot; tooltip=&quot;Marmot/MarmotParticleDomain.h&quot;]
-    &quot;19&quot; [label=&quot;Marmot/MarmotParticleSectionIntegrals.h&quot; tooltip=&quot;Marmot/MarmotParticleSectionIntegrals.h&quot;]
-    &quot;21&quot; [label=&quot;Marmot/MarmotParticleStiffness.h&quot; tooltip=&quot;Marmot/MarmotParticleStiffness.h&quot;]
+    &quot;14&quot; [label=&quot;Marmot/MarmotParticleDomain.h&quot; tooltip=&quot;Marmot/MarmotParticleDomain.h&quot;]
+    &quot;20&quot; [label=&quot;Marmot/MarmotParticleSectionIntegrals.h&quot; tooltip=&quot;Marmot/MarmotParticleSectionIntegrals.h&quot;]
+    &quot;22&quot; [label=&quot;Marmot/MarmotParticleStiffness.h&quot; tooltip=&quot;Marmot/MarmotParticleStiffness.h&quot;]
     &quot;7&quot; [label=&quot;Eigen/Core&quot; tooltip=&quot;Eigen/Core&quot;]
-    &quot;15&quot; [label=&quot;Eigen/Dense&quot; tooltip=&quot;Eigen/Dense&quot;]
-    &quot;22&quot; [label=&quot;Fastor/Fastor.h&quot; tooltip=&quot;Fastor/Fastor.h&quot;]
-    &quot;20&quot; [label=&quot;Marmot/MarmotConstants.h&quot; tooltip=&quot;Marmot/MarmotConstants.h&quot;]
+    &quot;16&quot; [label=&quot;Eigen/Dense&quot; tooltip=&quot;Eigen/Dense&quot;]
+    &quot;23&quot; [label=&quot;Fastor/Fastor.h&quot; tooltip=&quot;Fastor/Fastor.h&quot;]
+    &quot;21&quot; [label=&quot;Marmot/MarmotConstants.h&quot; tooltip=&quot;Marmot/MarmotConstants.h&quot;]
     &quot;2&quot; [label=&quot;Marmot/MarmotFastorTensorBasics.h&quot; tooltip=&quot;Marmot/MarmotFastorTensorBasics.h&quot;]
-    &quot;9&quot; [label=&quot;Marmot/MarmotUtils.h&quot; tooltip=&quot;Marmot/MarmotUtils.h&quot;]
-    &quot;23&quot; [label=&quot;algorithm&quot; tooltip=&quot;algorithm&quot;]
-    &quot;16&quot; [label=&quot;array&quot; tooltip=&quot;array&quot;]
-    &quot;17&quot; [label=&quot;cmath&quot; tooltip=&quot;cmath&quot;]
-    &quot;18&quot; [label=&quot;iostream&quot; tooltip=&quot;iostream&quot;]
-    &quot;10&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
-    &quot;11&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
-    &quot;24&quot; [label=&quot;tuple&quot; tooltip=&quot;tuple&quot;]
-    &quot;12&quot; [label=&quot;unordered_map&quot; tooltip=&quot;unordered_map&quot;]
+    &quot;9&quot; [label=&quot;Marmot/MarmotJournal.h&quot; tooltip=&quot;Marmot/MarmotJournal.h&quot;]
+    &quot;10&quot; [label=&quot;Marmot/MarmotUtils.h&quot; tooltip=&quot;Marmot/MarmotUtils.h&quot;]
+    &quot;24&quot; [label=&quot;algorithm&quot; tooltip=&quot;algorithm&quot;]
+    &quot;17&quot; [label=&quot;array&quot; tooltip=&quot;array&quot;]
+    &quot;18&quot; [label=&quot;cmath&quot; tooltip=&quot;cmath&quot;]
+    &quot;19&quot; [label=&quot;iostream&quot; tooltip=&quot;iostream&quot;]
+    &quot;11&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
+    &quot;12&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
+    &quot;25&quot; [label=&quot;tuple&quot; tooltip=&quot;tuple&quot;]
+    &quot;13&quot; [label=&quot;unordered_map&quot; tooltip=&quot;unordered_map&quot;]
     &quot;5&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;19&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;20&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;22&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;24&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;23&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;25&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;14&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;14&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;14&quot; -&gt; &quot;17&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;14&quot; -&gt; &quot;18&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;14&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;14&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;14&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;15&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;15&quot; -&gt; &quot;17&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;15&quot; -&gt; &quot;18&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;15&quot; -&gt; &quot;19&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;15&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;15&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;15&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;6&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;6&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;8&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;8&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;8&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;8&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;8&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;8&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;8&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;8&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;8&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;13&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;13&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;13&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;13&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;13&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;19&quot; -&gt; &quot;20&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;19&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;19&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;19&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;19&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;19&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;19&quot; -&gt; &quot;21&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;19&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;19&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;19&quot; -&gt; &quot;22&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;19&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;19&quot; -&gt; &quot;17&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;19&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;19&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;19&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;19&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;21&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;21&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;21&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;21&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;21&quot; -&gt; &quot;22&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;21&quot; -&gt; &quot;23&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;21&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;21&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;14&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;14&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;14&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;14&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;14&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;20&quot; -&gt; &quot;21&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;20&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;20&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;20&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;20&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;20&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;20&quot; -&gt; &quot;22&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;20&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;20&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;20&quot; -&gt; &quot;23&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;20&quot; -&gt; &quot;17&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;20&quot; -&gt; &quot;18&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;20&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;20&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;20&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;20&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;22&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;22&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;22&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;22&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;22&quot; -&gt; &quot;23&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;22&quot; -&gt; &quot;24&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;22&quot; -&gt; &quot;17&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;22&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -9846,9 +9876,13 @@ dA / V \)</span>. </p></li>
 <dt class="sig sig-object cpp">
 <span class="target" id="_marmot_particle_8h"></span><em><span class="pre">file</span></em> <span class="sig-name descname"><span class="pre">MarmotParticle.h</span></span></dt>
 <dd><div class="docutils container">
+<em>#include “Marmot/MarmotJournal.h”</em></div>
+<div class="docutils container">
 <em>#include “<a class="reference internal" href="#_marmot_meshfree_kernel_function_8h"><span class="std std-ref">Marmot/MarmotMeshfreeKernelFunction.h</span></a>”</em></div>
 <div class="docutils container">
 <em>#include “Marmot/MarmotUtils.h”</em></div>
+<div class="docutils container">
+<em>#include &lt;Eigen/Core&gt;</em></div>
 <div class="docutils container">
 <em>#include &lt;stdexcept&gt;</em></div>
 <div class="docutils container">
@@ -9859,23 +9893,27 @@ dA / V \)</span>. </p></li>
 <em>#include &lt;vector&gt;</em></div>
 <p>Include dependency graph for MarmotParticle.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-2802029bf1e12dc1cc5a98bb9f3f0169093c49e0.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-d1185ab9575317a30de2325292ee587395afcba7.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
-    &quot;2&quot; [label=&quot;Marmot/MarmotMeshfreeKernelFunction.h&quot; tooltip=&quot;Marmot/MarmotMeshfreeKernelFunction.h&quot;]
+    &quot;3&quot; [label=&quot;Marmot/MarmotMeshfreeKernelFunction.h&quot; tooltip=&quot;Marmot/MarmotMeshfreeKernelFunction.h&quot;]
     &quot;1&quot; [label=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h&quot; tooltip=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h&quot; fillcolor=&quot;#BFBFBF&quot;]
-    &quot;3&quot; [label=&quot;Marmot/MarmotUtils.h&quot; tooltip=&quot;Marmot/MarmotUtils.h&quot;]
-    &quot;4&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
-    &quot;5&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
-    &quot;6&quot; [label=&quot;unordered_map&quot; tooltip=&quot;unordered_map&quot;]
-    &quot;7&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
+    &quot;5&quot; [label=&quot;Eigen/Core&quot; tooltip=&quot;Eigen/Core&quot;]
+    &quot;2&quot; [label=&quot;Marmot/MarmotJournal.h&quot; tooltip=&quot;Marmot/MarmotJournal.h&quot;]
+    &quot;4&quot; [label=&quot;Marmot/MarmotUtils.h&quot; tooltip=&quot;Marmot/MarmotUtils.h&quot;]
+    &quot;6&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
+    &quot;7&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
+    &quot;8&quot; [label=&quot;unordered_map&quot; tooltip=&quot;unordered_map&quot;]
+    &quot;9&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -9980,7 +10018,7 @@ dA / V \)</span>. </p></li>
 <em>#include &lt;unordered_map&gt;</em></div>
 <p>Include dependency graph for MarmotParticleLibrary.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-1bcb4b4341ff77ff9a20f6dc77585b0635a9255c.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-07593bd1dcea118e0253500c8f1da75d57e4452e.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -9988,23 +10026,27 @@ dA / V \)</span>. </p></li>
     &quot;3&quot; [label=&quot;Marmot/MarmotMeshfreeKernelFunction.h&quot; tooltip=&quot;Marmot/MarmotMeshfreeKernelFunction.h&quot;]
     &quot;5&quot; [label=&quot;Marmot/MarmotParticle.h&quot; tooltip=&quot;Marmot/MarmotParticle.h&quot;]
     &quot;1&quot; [label=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleLibrary.h&quot; tooltip=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleLibrary.h&quot; fillcolor=&quot;#BFBFBF&quot;]
-    &quot;6&quot; [label=&quot;Marmot/MarmotUtils.h&quot; tooltip=&quot;Marmot/MarmotUtils.h&quot;]
-    &quot;7&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
-    &quot;8&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
-    &quot;9&quot; [label=&quot;unordered_map&quot; tooltip=&quot;unordered_map&quot;]
+    &quot;8&quot; [label=&quot;Eigen/Core&quot; tooltip=&quot;Eigen/Core&quot;]
+    &quot;6&quot; [label=&quot;Marmot/MarmotJournal.h&quot; tooltip=&quot;Marmot/MarmotJournal.h&quot;]
+    &quot;7&quot; [label=&quot;Marmot/MarmotUtils.h&quot; tooltip=&quot;Marmot/MarmotUtils.h&quot;]
+    &quot;9&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
+    &quot;10&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
+    &quot;11&quot; [label=&quot;unordered_map&quot; tooltip=&quot;unordered_map&quot;]
     &quot;4&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
     &quot;2&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;5&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;5&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;5&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;5&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;5&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;5&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;5&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;5&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;5&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -10047,7 +10089,7 @@ dA / V \)</span>. </p></li>
 <em>#include &lt;vector&gt;</em></div>
 <p>Include dependency graph for MarmotParticleSectionIntegrals.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-3d70a4eaee63a93a6022227b31a098f2f755b527.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-b8276056473bda3b132cdb14308b350b463463ec.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -10056,20 +10098,21 @@ dA / V \)</span>. </p></li>
     &quot;7&quot; [label=&quot;Marmot/MarmotMeshfreeQuadHexCell.h&quot; tooltip=&quot;Marmot/MarmotMeshfreeQuadHexCell.h&quot;]
     &quot;14&quot; [label=&quot;Marmot/MarmotParticle.h&quot; tooltip=&quot;Marmot/MarmotParticle.h&quot;]
     &quot;1&quot; [label=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSectionIntegrals.h&quot; tooltip=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSectionIntegrals.h&quot; fillcolor=&quot;#BFBFBF&quot;]
-    &quot;17&quot; [label=&quot;Marmot/MarmotParticleStiffness.h&quot; tooltip=&quot;Marmot/MarmotParticleStiffness.h&quot;]
-    &quot;18&quot; [label=&quot;Eigen/Core&quot; tooltip=&quot;Eigen/Core&quot;]
+    &quot;19&quot; [label=&quot;Marmot/MarmotParticleStiffness.h&quot; tooltip=&quot;Marmot/MarmotParticleStiffness.h&quot;]
+    &quot;17&quot; [label=&quot;Eigen/Core&quot; tooltip=&quot;Eigen/Core&quot;]
     &quot;8&quot; [label=&quot;Eigen/Dense&quot; tooltip=&quot;Eigen/Dense&quot;]
-    &quot;19&quot; [label=&quot;Fastor/Fastor.h&quot; tooltip=&quot;Fastor/Fastor.h&quot;]
+    &quot;20&quot; [label=&quot;Fastor/Fastor.h&quot; tooltip=&quot;Fastor/Fastor.h&quot;]
     &quot;2&quot; [label=&quot;Marmot/MarmotConstants.h&quot; tooltip=&quot;Marmot/MarmotConstants.h&quot;]
     &quot;3&quot; [label=&quot;Marmot/MarmotFastorTensorBasics.h&quot; tooltip=&quot;Marmot/MarmotFastorTensorBasics.h&quot;]
-    &quot;15&quot; [label=&quot;Marmot/MarmotUtils.h&quot; tooltip=&quot;Marmot/MarmotUtils.h&quot;]
-    &quot;20&quot; [label=&quot;algorithm&quot; tooltip=&quot;algorithm&quot;]
+    &quot;15&quot; [label=&quot;Marmot/MarmotJournal.h&quot; tooltip=&quot;Marmot/MarmotJournal.h&quot;]
+    &quot;16&quot; [label=&quot;Marmot/MarmotUtils.h&quot; tooltip=&quot;Marmot/MarmotUtils.h&quot;]
+    &quot;21&quot; [label=&quot;algorithm&quot; tooltip=&quot;algorithm&quot;]
     &quot;9&quot; [label=&quot;array&quot; tooltip=&quot;array&quot;]
     &quot;10&quot; [label=&quot;cmath&quot; tooltip=&quot;cmath&quot;]
     &quot;11&quot; [label=&quot;iostream&quot; tooltip=&quot;iostream&quot;]
     &quot;12&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
     &quot;13&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
-    &quot;16&quot; [label=&quot;unordered_map&quot; tooltip=&quot;unordered_map&quot;]
+    &quot;18&quot; [label=&quot;unordered_map&quot; tooltip=&quot;unordered_map&quot;]
     &quot;6&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
     &quot;4&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;4&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
@@ -10080,11 +10123,13 @@ dA / V \)</span>. </p></li>
     &quot;7&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;7&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;7&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;14&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;14&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;14&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;14&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;14&quot; -&gt; &quot;17&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;14&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;14&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;14&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;14&quot; -&gt; &quot;18&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;14&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
@@ -10092,24 +10137,24 @@ dA / V \)</span>. </p></li>
     &quot;1&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;17&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;18&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;19&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;17&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;20&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;18&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;17&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;17&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;17&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;17&quot; -&gt; &quot;18&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;17&quot; -&gt; &quot;19&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;17&quot; -&gt; &quot;20&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;17&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;17&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;19&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;19&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;19&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;19&quot; -&gt; &quot;17&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;19&quot; -&gt; &quot;20&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;19&quot; -&gt; &quot;21&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;19&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;19&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -10149,37 +10194,40 @@ dA / V \)</span>. </p></li>
 <em>#include &lt;vector&gt;</em></div>
 <p>Include dependency graph for MarmotParticleStiffness.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-fe07e0cdb382316203e3b29be4b067506dc01122.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-4c4cb9f28f50379771e781272e4e6cf972c26954.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
-    &quot;4&quot; [label=&quot;Marmot/MarmotMeshfreeKernelFunction.h&quot; tooltip=&quot;Marmot/MarmotMeshfreeKernelFunction.h&quot;]
+    &quot;5&quot; [label=&quot;Marmot/MarmotMeshfreeKernelFunction.h&quot; tooltip=&quot;Marmot/MarmotMeshfreeKernelFunction.h&quot;]
     &quot;3&quot; [label=&quot;Marmot/MarmotParticle.h&quot; tooltip=&quot;Marmot/MarmotParticle.h&quot;]
     &quot;1&quot; [label=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h&quot; tooltip=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h&quot; fillcolor=&quot;#BFBFBF&quot;]
-    &quot;10&quot; [label=&quot;Eigen/Core&quot; tooltip=&quot;Eigen/Core&quot;]
-    &quot;11&quot; [label=&quot;Fastor/Fastor.h&quot; tooltip=&quot;Fastor/Fastor.h&quot;]
+    &quot;7&quot; [label=&quot;Eigen/Core&quot; tooltip=&quot;Eigen/Core&quot;]
+    &quot;12&quot; [label=&quot;Fastor/Fastor.h&quot; tooltip=&quot;Fastor/Fastor.h&quot;]
     &quot;2&quot; [label=&quot;Marmot/MarmotFastorTensorBasics.h&quot; tooltip=&quot;Marmot/MarmotFastorTensorBasics.h&quot;]
-    &quot;5&quot; [label=&quot;Marmot/MarmotUtils.h&quot; tooltip=&quot;Marmot/MarmotUtils.h&quot;]
-    &quot;12&quot; [label=&quot;algorithm&quot; tooltip=&quot;algorithm&quot;]
-    &quot;13&quot; [label=&quot;array&quot; tooltip=&quot;array&quot;]
-    &quot;6&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
-    &quot;7&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
-    &quot;8&quot; [label=&quot;unordered_map&quot; tooltip=&quot;unordered_map&quot;]
-    &quot;9&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
+    &quot;4&quot; [label=&quot;Marmot/MarmotJournal.h&quot; tooltip=&quot;Marmot/MarmotJournal.h&quot;]
+    &quot;6&quot; [label=&quot;Marmot/MarmotUtils.h&quot; tooltip=&quot;Marmot/MarmotUtils.h&quot;]
+    &quot;13&quot; [label=&quot;algorithm&quot; tooltip=&quot;algorithm&quot;]
+    &quot;14&quot; [label=&quot;array&quot; tooltip=&quot;array&quot;]
+    &quot;8&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
+    &quot;9&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
+    &quot;10&quot; [label=&quot;unordered_map&quot; tooltip=&quot;unordered_map&quot;]
+    &quot;11&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
     &quot;3&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;3&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;3&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -10216,42 +10264,45 @@ dA / V \)</span>. </p></li>
 <em>#include &lt;vector&gt;</em></div>
 <p>Include dependency graph for MarmotParticleStiffnessVisitors.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-c927c42f627d807927037566f0af2bf8ff6d3f93.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-8614e85b940e433aa32659469bd87ce326cff4f6.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
-    &quot;3&quot; [label=&quot;Marmot/MarmotMeshfreeKernelFunction.h&quot; tooltip=&quot;Marmot/MarmotMeshfreeKernelFunction.h&quot;]
+    &quot;4&quot; [label=&quot;Marmot/MarmotMeshfreeKernelFunction.h&quot; tooltip=&quot;Marmot/MarmotMeshfreeKernelFunction.h&quot;]
     &quot;2&quot; [label=&quot;Marmot/MarmotParticle.h&quot; tooltip=&quot;Marmot/MarmotParticle.h&quot;]
-    &quot;9&quot; [label=&quot;Marmot/MarmotParticleStiffness.h&quot; tooltip=&quot;Marmot/MarmotParticleStiffness.h&quot;]
+    &quot;11&quot; [label=&quot;Marmot/MarmotParticleStiffness.h&quot; tooltip=&quot;Marmot/MarmotParticleStiffness.h&quot;]
     &quot;1&quot; [label=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h&quot; tooltip=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h&quot; fillcolor=&quot;#BFBFBF&quot;]
-    &quot;11&quot; [label=&quot;Eigen/Core&quot; tooltip=&quot;Eigen/Core&quot;]
-    &quot;12&quot; [label=&quot;Fastor/Fastor.h&quot; tooltip=&quot;Fastor/Fastor.h&quot;]
-    &quot;10&quot; [label=&quot;Marmot/MarmotFastorTensorBasics.h&quot; tooltip=&quot;Marmot/MarmotFastorTensorBasics.h&quot;]
-    &quot;4&quot; [label=&quot;Marmot/MarmotUtils.h&quot; tooltip=&quot;Marmot/MarmotUtils.h&quot;]
-    &quot;13&quot; [label=&quot;algorithm&quot; tooltip=&quot;algorithm&quot;]
-    &quot;14&quot; [label=&quot;array&quot; tooltip=&quot;array&quot;]
-    &quot;5&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
-    &quot;6&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
-    &quot;7&quot; [label=&quot;unordered_map&quot; tooltip=&quot;unordered_map&quot;]
-    &quot;8&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
+    &quot;6&quot; [label=&quot;Eigen/Core&quot; tooltip=&quot;Eigen/Core&quot;]
+    &quot;13&quot; [label=&quot;Fastor/Fastor.h&quot; tooltip=&quot;Fastor/Fastor.h&quot;]
+    &quot;12&quot; [label=&quot;Marmot/MarmotFastorTensorBasics.h&quot; tooltip=&quot;Marmot/MarmotFastorTensorBasics.h&quot;]
+    &quot;3&quot; [label=&quot;Marmot/MarmotJournal.h&quot; tooltip=&quot;Marmot/MarmotJournal.h&quot;]
+    &quot;5&quot; [label=&quot;Marmot/MarmotUtils.h&quot; tooltip=&quot;Marmot/MarmotUtils.h&quot;]
+    &quot;14&quot; [label=&quot;algorithm&quot; tooltip=&quot;algorithm&quot;]
+    &quot;15&quot; [label=&quot;array&quot; tooltip=&quot;array&quot;]
+    &quot;7&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
+    &quot;8&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
+    &quot;9&quot; [label=&quot;unordered_map&quot; tooltip=&quot;unordered_map&quot;]
+    &quot;10&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
     &quot;2&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;9&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;9&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;9&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;9&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;9&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;9&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;9&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;9&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;2&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;2&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;11&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;11&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;11&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;11&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;11&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;11&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;11&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;11&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -10293,55 +10344,57 @@ dA / V \)</span>. </p></li>
 <em>#include &lt;vector&gt;</em></div>
 <p>Include dependency graph for MarmotParticleTesting.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-95bc619a7fbf6192491b30de3b1d8ef75e979bea.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-c6bb1828d47df476b9e644933c09b85b6a2f48f1.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
     &quot;4&quot; [label=&quot;Marmot/MarmotMeshfreeKernelFunction.h&quot; tooltip=&quot;Marmot/MarmotMeshfreeKernelFunction.h&quot;]
     &quot;3&quot; [label=&quot;Marmot/MarmotParticle.h&quot; tooltip=&quot;Marmot/MarmotParticle.h&quot;]
-    &quot;11&quot; [label=&quot;Marmot/MarmotParticleStiffness.h&quot; tooltip=&quot;Marmot/MarmotParticleStiffness.h&quot;]
-    &quot;10&quot; [label=&quot;Marmot/MarmotParticleStiffnessVisitors.h&quot; tooltip=&quot;Marmot/MarmotParticleStiffnessVisitors.h&quot;]
+    &quot;12&quot; [label=&quot;Marmot/MarmotParticleStiffness.h&quot; tooltip=&quot;Marmot/MarmotParticleStiffness.h&quot;]
+    &quot;11&quot; [label=&quot;Marmot/MarmotParticleStiffnessVisitors.h&quot; tooltip=&quot;Marmot/MarmotParticleStiffnessVisitors.h&quot;]
     &quot;1&quot; [label=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h&quot; tooltip=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h&quot; fillcolor=&quot;#BFBFBF&quot;]
-    &quot;13&quot; [label=&quot;Eigen/Core&quot; tooltip=&quot;Eigen/Core&quot;]
+    &quot;6&quot; [label=&quot;Eigen/Core&quot; tooltip=&quot;Eigen/Core&quot;]
     &quot;14&quot; [label=&quot;Fastor/Fastor.h&quot; tooltip=&quot;Fastor/Fastor.h&quot;]
-    &quot;12&quot; [label=&quot;Marmot/MarmotFastorTensorBasics.h&quot; tooltip=&quot;Marmot/MarmotFastorTensorBasics.h&quot;]
+    &quot;13&quot; [label=&quot;Marmot/MarmotFastorTensorBasics.h&quot; tooltip=&quot;Marmot/MarmotFastorTensorBasics.h&quot;]
     &quot;2&quot; [label=&quot;Marmot/MarmotJournal.h&quot; tooltip=&quot;Marmot/MarmotJournal.h&quot;]
     &quot;17&quot; [label=&quot;Marmot/MarmotTesting.h&quot; tooltip=&quot;Marmot/MarmotTesting.h&quot;]
     &quot;5&quot; [label=&quot;Marmot/MarmotUtils.h&quot; tooltip=&quot;Marmot/MarmotUtils.h&quot;]
     &quot;15&quot; [label=&quot;algorithm&quot; tooltip=&quot;algorithm&quot;]
     &quot;16&quot; [label=&quot;array&quot; tooltip=&quot;array&quot;]
-    &quot;6&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
-    &quot;7&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
-    &quot;8&quot; [label=&quot;unordered_map&quot; tooltip=&quot;unordered_map&quot;]
+    &quot;7&quot; [label=&quot;stdexcept&quot; tooltip=&quot;stdexcept&quot;]
+    &quot;8&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
+    &quot;9&quot; [label=&quot;unordered_map&quot; tooltip=&quot;unordered_map&quot;]
     &quot;18&quot; [label=&quot;utility&quot; tooltip=&quot;utility&quot;]
-    &quot;9&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
+    &quot;10&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
+    &quot;3&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;11&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;3&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;12&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;12&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;12&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;12&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;12&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;12&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;12&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;12&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;11&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;11&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;11&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;11&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;11&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;11&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;11&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;10&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;10&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;10&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;10&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;11&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;11&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;11&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;17&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;18&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>

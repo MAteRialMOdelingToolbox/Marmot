@@ -17,7 +17,7 @@
         <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::SecondDerivativeCoefficients::dyads</qualifiedname>
         <initializer>{}</initializer>
         <briefdescription>
-<para><formula id="16">$\Gamma_{a,bc}$</formula>, coefficients of the dyads of the first derivatives. </para>
+<para><formula id="284">$\Gamma_{a,bc}$</formula>, coefficients of the dyads of the first derivatives. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -33,7 +33,7 @@
         <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::SecondDerivativeCoefficients::inverse</qualifiedname>
         <initializer>{}</initializer>
         <briefdescription>
-<para><formula id="17">$\beta_a$</formula>, coefficient of <formula id="35">$C^{-1}_{li} C^{-1}_{jk}$</formula>. </para>
+<para><formula id="285">$\beta_a$</formula>, coefficient of <formula id="302">$C^{-1}_{li} C^{-1}_{jk}$</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -49,7 +49,7 @@
         <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::SecondDerivativeCoefficients::identity</qualifiedname>
         <initializer>{}</initializer>
         <briefdescription>
-<para><formula id="18">$\gamma_a$</formula>, coefficient of <formula id="36">$\delta_{ij}\delta_{kl} - \delta_{il}\delta_{jk}$</formula>. </para>
+<para><formula id="286">$\gamma_a$</formula>, coefficient of <formula id="303">$\delta_{ij}\delta_{kl} - \delta_{il}\delta_{jk}$</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -59,14 +59,14 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Second derivatives of three invariants w.r.t. <formula id="0">$\boldsymbol C$</formula> in compact form. </para>
+<para>Second derivatives of three invariants w.r.t. <formula id="79">$\boldsymbol C$</formula> in compact form. </para>
     </briefdescription>
     <detaileddescription>
-<para>The second derivative of each invariant <formula id="14">$x_a$</formula> of <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a346b0e003e52811d671b212d616b6ffc" kindref="member">computeInvariants</ref> and <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1afc6525696afeceb86c26ca8a61afce7f" kindref="member">computeIsochoricInvariants</ref> is a combination of dyads of the first derivatives and of two fixed fourth-order tensors,      <formula id="15">\[  \frac{\partial^2 x_a}{\partial C_{ij}\partial C_{kl}} = \sum_{b,c} \Gamma_{a,bc}\,
+<para>The second derivative of each invariant <formula id="282">$x_a$</formula> of <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a346b0e003e52811d671b212d616b6ffc" kindref="member">computeInvariants</ref> and <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1afc6525696afeceb86c26ca8a61afce7f" kindref="member">computeIsochoricInvariants</ref> is a combination of dyads of the first derivatives and of two fixed fourth-order tensors,      <formula id="283">\[  \frac{\partial^2 x_a}{\partial C_{ij}\partial C_{kl}} = \sum_{b,c} \Gamma_{a,bc}\,
   \frac{\partial x_b}{\partial C_{ij}}\frac{\partial x_c}{\partial C_{kl}}
   + \beta_a\, C^{-1}_{li} C^{-1}_{jk}
   + \gamma_a \left(\delta_{ij}\delta_{kl} - \delta_{il}\delta_{jk}\right),
-\]</formula> so only the scalars <formula id="16">$\Gamma_{a,bc}$</formula>, <formula id="17">$\beta_a$</formula> and <formula id="18">$\gamma_a$</formula> are stored. <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a8ef6cd4ea877b33a66232e915dd0b051" kindref="member">composeWithInvariants</ref> assembles <formula id="2">$\partial^2\Psi/\partial\boldsymbol C\partial\boldsymbol C$</formula> from them in one pass; <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a1550286fcb6cea5a09ed54020ba029d7" kindref="member">secondDerivative</ref> returns the full tensor of one invariant.</para>
+\]</formula> so only the scalars <formula id="284">$\Gamma_{a,bc}$</formula>, <formula id="285">$\beta_a$</formula> and <formula id="286">$\gamma_a$</formula> are stored. <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a8ef6cd4ea877b33a66232e915dd0b051" kindref="member">composeWithInvariants</ref> assembles <formula id="275">$\partial^2\Psi/\partial\boldsymbol C\partial\boldsymbol C$</formula> from them in one pass; <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a1550286fcb6cea5a09ed54020ba029d7" kindref="member">secondDerivative</ref> returns the full tensor of one invariant.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>

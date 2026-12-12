@@ -71,35 +71,31 @@
         <link refid="_haigh_westergaard_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="10" relation="include">
+        <childnode refid="9" relation="include">
         </childnode>
       </node>
       <node id="3">
-        <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/HughesWinget.h</label>
-        <link refid="_hughes_winget_8h"/>
-      </node>
-      <node id="4">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotElasticity.h</label>
         <link refid="_marmot_elasticity_8h_source"/>
       </node>
-      <node id="8">
+      <node id="7">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotKelvinChain.h</label>
         <link refid="_marmot_kelvin_chain_8h_source"/>
       </node>
-      <node id="5">
+      <node id="4">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotKinematics.h</label>
         <link refid="_marmot_kinematics_8h_source"/>
       </node>
-      <node id="6">
+      <node id="5">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotLowerDimensionalStress.h</label>
         <link refid="_marmot_lower_dimensional_stress_8h_source"/>
       </node>
-      <node id="7">
+      <node id="6">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotViscoelasticity.h</label>
         <link refid="_marmot_viscoelasticity_8h_source"/>
-        <childnode refid="8" relation="include">
+        <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="9" relation="include">
+        <childnode refid="8" relation="include">
         </childnode>
       </node>
       <node id="2">
@@ -115,14 +111,12 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
       </node>
-      <node id="9">
+      <node id="8">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotWiechert.h</label>
         <link refid="_marmot_wiechert_8h_source"/>
       </node>
-      <node id="10">
+      <node id="9">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MenetreyWillam.h</label>
         <link refid="_menetrey_willam_8h_source"/>
       </node>
@@ -136,7 +130,7 @@
 <para>Haigh–Westergaard stress and strain invariant coordinates. </para>
     </briefdescription>
     <detaileddescription>
-<para>Provides the <computeroutput>HaighWestergaardCoordinates</computeroutput> aggregate and functions for computing the hydrostatic component <formula id="60">$\xi$</formula>, deviatoric radius <formula id="61">$\rho$</formula>, and Lode angle <formula id="62">$\theta$</formula> from stress or strain tensors in Voigt notation. </para>
+<para>Provides the <computeroutput>HaighWestergaardCoordinates</computeroutput> aggregate and functions for computing the hydrostatic component <formula id="70">$\xi$</formula>, deviatoric radius <formula id="71">$\rho$</formula>, and Lode angle <formula id="72">$\theta$</formula> from stress or strain tensors in Voigt notation. </para>
     </detaileddescription>
     <programlisting>
 <codeline lineno="1"><highlight class="comment">/*<sp/>---------------------------------------------------------------------</highlight></codeline>

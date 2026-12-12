@@ -4,7 +4,6 @@
     <compoundname>Marmot::ContinuumMechanics::Algorithms</compoundname>
     <innerclass refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper" prot="public">Marmot::ContinuumMechanics::Algorithms::AdaptiveSubstepper</innerclass>
     <innerclass refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_explicit" prot="public">Marmot::ContinuumMechanics::Algorithms::AdaptiveSubstepperExplicit</innerclass>
-    <innerclass refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_hughes_winget" prot="public">Marmot::ContinuumMechanics::Algorithms::HughesWinget</innerclass>
     <innerclass refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper" prot="public">Marmot::ContinuumMechanics::Algorithms::PerezFougetSubstepper</innerclass>
     <innerclass refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_time" prot="public">Marmot::ContinuumMechanics::Algorithms::PerezFougetSubstepperTime</innerclass>
     <innerclass refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_yield_surface_combination_manager" prot="public">Marmot::ContinuumMechanics::Algorithms::YieldSurfaceCombinationManager</innerclass>
@@ -12,6 +11,6 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="36" column="1"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperTime.h" line="39" column="1"/>
   </compounddef>
 </doxygen>

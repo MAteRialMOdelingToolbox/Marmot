@@ -13,7 +13,7 @@
     <includedby refid="_marmot_particle_section_integrals_8h" local="yes">/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSectionIntegrals.h</includedby>
     <includedby refid="_marmot_particle_stiffness_visitors_8h" local="yes">/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h</includedby>
     <incdepgraph>
-      <node id="4">
+      <node id="5">
         <label>Marmot/MarmotMeshfreeKernelFunction.h</label>
         <link refid="_marmot_meshfree_kernel_function_8h_source"/>
       </node>
@@ -32,6 +32,10 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
       </node>
       <node id="1">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h</label>
@@ -40,47 +44,50 @@
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="5" relation="include">
+        <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
+        <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
-        <childnode refid="9" relation="include">
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
         </childnode>
       </node>
-      <node id="10">
+      <node id="7">
         <label>Eigen/Core</label>
       </node>
-      <node id="11">
+      <node id="12">
         <label>Fastor/Fastor.h</label>
       </node>
       <node id="2">
         <label>Marmot/MarmotFastorTensorBasics.h</label>
       </node>
-      <node id="5">
-        <label>Marmot/MarmotUtils.h</label>
-      </node>
-      <node id="12">
-        <label>algorithm</label>
-      </node>
-      <node id="13">
-        <label>array</label>
+      <node id="4">
+        <label>Marmot/MarmotJournal.h</label>
       </node>
       <node id="6">
-        <label>stdexcept</label>
+        <label>Marmot/MarmotUtils.h</label>
       </node>
-      <node id="7">
-        <label>string</label>
+      <node id="13">
+        <label>algorithm</label>
+      </node>
+      <node id="14">
+        <label>array</label>
       </node>
       <node id="8">
-        <label>unordered_map</label>
+        <label>stdexcept</label>
       </node>
       <node id="9">
+        <label>string</label>
+      </node>
+      <node id="10">
+        <label>unordered_map</label>
+      </node>
+      <node id="11">
         <label>vector</label>
       </node>
     </incdepgraph>

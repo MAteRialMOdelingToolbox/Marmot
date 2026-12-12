@@ -26,19 +26,19 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="13" relation="include">
+        <childnode refid="14" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
+        <childnode refid="23" relation="include">
         </childnode>
-        <childnode refid="10" relation="include">
+        <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="25" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
@@ -55,20 +55,20 @@
         <label>Marmot/MarmotMeshfreeKernelFunction.h</label>
         <link refid="_marmot_meshfree_kernel_function_8h_source"/>
       </node>
-      <node id="14">
+      <node id="15">
         <label>Marmot/MarmotMeshfreeQuadHexCell.h</label>
         <link refid="_marmot_meshfree_quad_hex_cell_8h"/>
-        <childnode refid="15" relation="include">
-        </childnode>
         <childnode refid="16" relation="include">
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
         <childnode refid="18" relation="include">
         </childnode>
-        <childnode refid="10" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
@@ -84,37 +84,41 @@
       <node id="8">
         <label>Marmot/MarmotParticle.h</label>
         <link refid="_marmot_particle_8h_source"/>
-        <childnode refid="4" relation="include">
-        </childnode>
         <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
         <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>Marmot/MarmotParticleDomain.h</label>
+        <link refid="_marmot_particle_domain_8h_source"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="13">
-        <label>Marmot/MarmotParticleDomain.h</label>
-        <link refid="_marmot_particle_domain_8h_source"/>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-      </node>
-      <node id="19">
+      <node id="20">
         <label>Marmot/MarmotParticleSectionIntegrals.h</label>
         <link refid="_marmot_particle_section_integrals_8h"/>
-        <childnode refid="20" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
@@ -122,47 +126,47 @@
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
+        <childnode refid="22" relation="include">
         </childnode>
-        <childnode refid="9" relation="include">
+        <childnode refid="10" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
-        <childnode refid="16" relation="include">
+        <childnode refid="23" relation="include">
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
-        <childnode refid="10" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="21">
+      <node id="22">
         <label>Marmot/MarmotParticleStiffness.h</label>
         <link refid="_marmot_particle_stiffness_8h_source"/>
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="9" relation="include">
+        <childnode refid="10" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
         <childnode refid="23" relation="include">
         </childnode>
-        <childnode refid="16" relation="include">
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
@@ -170,43 +174,46 @@
       <node id="7">
         <label>Eigen/Core</label>
       </node>
-      <node id="15">
+      <node id="16">
         <label>Eigen/Dense</label>
       </node>
-      <node id="22">
+      <node id="23">
         <label>Fastor/Fastor.h</label>
       </node>
-      <node id="20">
+      <node id="21">
         <label>Marmot/MarmotConstants.h</label>
       </node>
       <node id="2">
         <label>Marmot/MarmotFastorTensorBasics.h</label>
       </node>
       <node id="9">
-        <label>Marmot/MarmotUtils.h</label>
-      </node>
-      <node id="23">
-        <label>algorithm</label>
-      </node>
-      <node id="16">
-        <label>array</label>
-      </node>
-      <node id="17">
-        <label>cmath</label>
-      </node>
-      <node id="18">
-        <label>iostream</label>
+        <label>Marmot/MarmotJournal.h</label>
       </node>
       <node id="10">
-        <label>stdexcept</label>
-      </node>
-      <node id="11">
-        <label>string</label>
+        <label>Marmot/MarmotUtils.h</label>
       </node>
       <node id="24">
-        <label>tuple</label>
+        <label>algorithm</label>
+      </node>
+      <node id="17">
+        <label>array</label>
+      </node>
+      <node id="18">
+        <label>cmath</label>
+      </node>
+      <node id="19">
+        <label>iostream</label>
+      </node>
+      <node id="11">
+        <label>stdexcept</label>
       </node>
       <node id="12">
+        <label>string</label>
+      </node>
+      <node id="25">
+        <label>tuple</label>
+      </node>
+      <node id="13">
         <label>unordered_map</label>
       </node>
       <node id="5">

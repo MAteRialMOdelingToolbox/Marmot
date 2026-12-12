@@ -27,7 +27,7 @@
     <member refid="class_marmot_1_1_materials_1_1_transport_material_1aaa5817ea5d805c3c473ed23b5ad10080" kind="typedef"><name>GradientVector</name></member>
     <member refid="class_marmot_1_1_materials_1_1_transport_material_1ad1fc8be49cc7e07504f72a3e0ecd2143" kind="typedef"><name>FluxFieldMatrix</name></member>
     <member refid="class_marmot_1_1_materials_1_1_transport_material_1a6f15347391d869b6044c3a957fa92235" kind="typedef"><name>FluxGradientMatrix</name></member>
-    <member refid="class_marmot_1_1_materials_1_1_transport_material_1a6133eea8759a9dac75dc7270de4d596f" kind="variable"><name>materialProperties</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_transport_material_1a9916c61b777cc55a6ded187dba894d15" kind="variable"><name>materialProperties</name></member>
     <member refid="class_marmot_1_1_materials_1_1_transport_material_1a9f594fc2bc101d854f9d54a42b73adfe" kind="variable"><name>nMaterialProperties</name></member>
     <member refid="class_marmot_1_1_materials_1_1_transport_material_1adbe07c3a485726dc19c910de040e9cee" kind="variable"><name>materialNumber</name></member>
     <member refid="class_marmot_1_1_materials_1_1_transport_material_1a0843bde0058b4b55f2eb21dbbc2e90c3" kind="variable"><name>stateLayout</name></member>

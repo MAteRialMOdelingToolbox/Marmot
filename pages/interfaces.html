@@ -129,6 +129,8 @@ which belongs to the class of <code class="docutils literal notranslate"><span c
 <span class="w">        </span><span class="n">Marmot</span><span class="o">::</span><span class="n">Registry</span><span class="o">::</span><span class="n">MaterialHypoElasticFactory</span><span class="o">::</span><span class="n">createMaterial</span><span class="p">(</span>
 <span class="w">            </span><span class="s">"LINEARELASTIC"</span><span class="p">,</span><span class="w"> </span><span class="n">materialProperties</span><span class="p">,</span><span class="w"> </span><span class="n">nMaterialProperties</span><span class="p">,</span><span class="w"> </span><span class="n">anArbitraryIdentificationCode</span><span class="w"> </span><span class="p">));</span>
 
+<span class="c1">// the material keeps its own copy of the properties: the array may be released or reused afterwards</span>
+
 <span class="c1">// assign a characteristic length parameter (specific to hypoelastic materials)</span>
 <span class="n">material</span><span class="o">-&gt;</span><span class="n">setCharacteristicElementLength</span><span class="p">(</span><span class="w"> </span><span class="n">theCharacteristicElementLength</span><span class="w"> </span><span class="p">);</span>
 

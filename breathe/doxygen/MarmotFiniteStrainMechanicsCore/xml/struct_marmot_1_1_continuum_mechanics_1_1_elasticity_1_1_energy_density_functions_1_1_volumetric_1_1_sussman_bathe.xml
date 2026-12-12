@@ -42,7 +42,7 @@
           <declname>J</declname>
         </param>
         <briefdescription>
-<para>Value and derivatives up to <computeroutput>Order</computeroutput> w.r.t. <formula id="12">$J$</formula>, stored in the entries of <formula id="12">$J$</formula>. </para>
+<para>Value and derivatives up to <computeroutput>Order</computeroutput> w.r.t. <formula id="77">$J$</formula>, stored in the entries of <formula id="77">$J$</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -64,7 +64,7 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Scalar function <formula id="169">$U(J)$</formula> of the Sussman-Bathe volumetric potential, see <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a270a76c479f9bf6bc2b7edc91281028d" kindref="member">SussmanBathePotential</ref>; for Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::DecoupledPotential. </para>
+<para>Scalar function <formula id="76">$U(J)$</formula> of the Sussman-Bathe volumetric potential, see <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1a270a76c479f9bf6bc2b7edc91281028d" kindref="member">SussmanBathePotential</ref>; for Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::DecoupledPotential. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>

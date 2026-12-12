@@ -114,7 +114,6 @@
     <innernamespace refid="namespace_marmot_1_1_continuum_mechanics">Marmot::ContinuumMechanics</innernamespace>
     <innernamespace refid="namespace_marmot_1_1_continuum_mechanics_1_1_reduced_stress">Marmot::ContinuumMechanics::ReducedStress</innernamespace>
     <innernamespace refid="namespace_marmot_1_1_continuum_mechanics_1_1_plane_strain">Marmot::ContinuumMechanics::PlaneStrain</innernamespace>
-    <innernamespace refid="namespace_marmot_1_1_continuum_mechanics_1_1_plane_stress">Marmot::ContinuumMechanics::PlaneStress</innernamespace>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
@@ -340,19 +339,8 @@
 <codeline lineno="358"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">PlaneStrain<sp/>{</highlight></codeline>
 <codeline lineno="359"><highlight class="normal"></highlight></codeline>
 <codeline lineno="369"><highlight class="normal"><sp/><sp/><sp/><sp/>Eigen::Matrix3d<sp/>getPlaneStrainTangent(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix6d&amp;<sp/>C<sp/>);</highlight></codeline>
-<codeline lineno="370"><highlight class="normal"></highlight></codeline>
-<codeline lineno="382"><highlight class="normal"><sp/><sp/><sp/><sp/>Marmot::Math::Tensors::Tensor322d<sp/>reduce3D_dStress_dDeformationGradient(</highlight></codeline>
-<codeline lineno="383"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Tensors::Tensor633d&amp;<sp/>dStressdDeformationGradient3D<sp/>);</highlight></codeline>
-<codeline lineno="384"><highlight class="normal"></highlight></codeline>
-<codeline lineno="391"><highlight class="normal"><sp/><sp/><sp/><sp/>Eigen::Matrix&lt;<sp/>double,<sp/>6,<sp/>3<sp/>&gt;<sp/>dStrainDStrainPlaneStrain();</highlight></codeline>
-<codeline lineno="392"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>PlaneStrain</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="393"><highlight class="normal"></highlight></codeline>
-<codeline lineno="394"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">PlaneStress<sp/>{</highlight></codeline>
-<codeline lineno="395"><highlight class="normal"></highlight></codeline>
-<codeline lineno="407"><highlight class="normal"><sp/><sp/><sp/><sp/>Marmot::Math::Tensors::Tensor322d<sp/>compute_dStress_dDeformationGradient(</highlight></codeline>
-<codeline lineno="408"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Tensors::Tensor633d&amp;<sp/>dStressdDeformationGradient3D<sp/>);</highlight></codeline>
-<codeline lineno="409"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>PlaneStress</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="410"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Marmot::ContinuumMechanics</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="370"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>PlaneStrain</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="371"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Marmot::ContinuumMechanics</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotLowerDimensionalStress.h"/>
   </compounddef>

@@ -478,8 +478,8 @@ Elements use it to tell the two meanings of a zero time increment apart: with st
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-protected-attributes">Protected Attributes</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials17TransportMaterial18materialPropertiesE">
-<span id="_CPPv3N6Marmot9Materials17TransportMaterial18materialPropertiesE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial18materialPropertiesE"></span><span id="Marmot::Materials::TransportMaterial::materialProperties__doubleCP"></span><span class="target" id="class_marmot_1_1_materials_1_1_transport_material_1a6133eea8759a9dac75dc7270de4d596f"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">materialProperties</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials17TransportMaterial18materialPropertiesE" title="Link to this definition"></a><br /></dt>
-<dd><p>Pointer to the array of material properties. </p>
+<span id="_CPPv3N6Marmot9Materials17TransportMaterial18materialPropertiesE"></span><span id="_CPPv2N6Marmot9Materials17TransportMaterial18materialPropertiesE"></span><span id="Marmot::Materials::TransportMaterial::materialProperties__std::vector:double:C"></span><span class="target" id="class_marmot_1_1_materials_1_1_transport_material_1a9916c61b777cc55a6ded187dba894d15"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">materialProperties</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials17TransportMaterial18materialPropertiesE" title="Link to this definition"></a><br /></dt>
+<dd><p>The material properties, a copy owned by the material. </p>
 </dd></dl>
 
 <dl class="cpp var">
@@ -598,9 +598,11 @@ Elements use it to tell the two meanings of a zero time increment apart: with st
 <em>#include &lt;Eigen/Core&gt;</em></div>
 <div class="docutils container">
 <em>#include &lt;string&gt;</em></div>
+<div class="docutils container">
+<em>#include &lt;vector&gt;</em></div>
 <p>Include dependency graph for MarmotTransportMaterial.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-3dc0333e0f8922246a680469a9666a73f4169843.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-c0cc2d83bbc27c174c16c8afa6b250f10b2d2e96.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -609,10 +611,12 @@ Elements use it to tell the two meanings of a zero time increment apart: with st
     &quot;2&quot; [label=&quot;Marmot/MarmotStateHelpers.h&quot; tooltip=&quot;Marmot/MarmotStateHelpers.h&quot;]
     &quot;3&quot; [label=&quot;Marmot/MarmotUtils.h&quot; tooltip=&quot;Marmot/MarmotUtils.h&quot;]
     &quot;5&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
+    &quot;6&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -647,7 +651,7 @@ Elements use it to tell the two meanings of a zero time increment apart: with st
 <em>#include &lt;unordered_map&gt;</em></div>
 <p>Include dependency graph for MarmotTransportMaterialFactory.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-8f8e9d27e5b3595be4f37bd6a9bac039aec400d4.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-d7ec207ffe3c81e301231071309bd87f9c39126a.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -657,20 +661,22 @@ Elements use it to tell the two meanings of a zero time increment apart: with st
     &quot;2&quot; [label=&quot;Marmot/MarmotPortability.h&quot; tooltip=&quot;Marmot/MarmotPortability.h&quot;]
     &quot;4&quot; [label=&quot;Marmot/MarmotStateHelpers.h&quot; tooltip=&quot;Marmot/MarmotStateHelpers.h&quot;]
     &quot;5&quot; [label=&quot;Marmot/MarmotUtils.h&quot; tooltip=&quot;Marmot/MarmotUtils.h&quot;]
-    &quot;8&quot; [label=&quot;cassert&quot; tooltip=&quot;cassert&quot;]
-    &quot;9&quot; [label=&quot;functional&quot; tooltip=&quot;functional&quot;]
+    &quot;9&quot; [label=&quot;cassert&quot; tooltip=&quot;cassert&quot;]
+    &quot;10&quot; [label=&quot;functional&quot; tooltip=&quot;functional&quot;]
     &quot;7&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
-    &quot;10&quot; [label=&quot;unordered_map&quot; tooltip=&quot;unordered_map&quot;]
+    &quot;11&quot; [label=&quot;unordered_map&quot; tooltip=&quot;unordered_map&quot;]
+    &quot;8&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
     &quot;3&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;3&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>

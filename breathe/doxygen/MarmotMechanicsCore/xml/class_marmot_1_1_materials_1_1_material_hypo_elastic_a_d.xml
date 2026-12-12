@@ -58,10 +58,10 @@
           <declname>timeInfo</declname>
         </param>
         <briefdescription>
-<para>Compute the Cauchy stress tensor <formula id="78">$\boldsymbol{\sigma}$</formula> given an increment of the linearized strain tensor <formula id="79">$\Delta\boldsymbol{\varepsilon}$</formula>. </para>
+<para>Compute the Cauchy stress tensor <formula id="125">$\boldsymbol{\sigma}$</formula> given an increment of the linearized strain tensor <formula id="126">$\Delta\boldsymbol{\varepsilon}$</formula>. </para>
         </briefdescription>
         <detaileddescription>
-<para><ref refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_a_d_1a6e30f9a867242166244d00b3d66f7ed0" kindref="member">ADScalar</ref> numbers are used for both the Cauchy stress tensor and the linearized strain increment, such that the algorithmic tangent operator <formula id="80">$\frac{\partial\boldsymbol{\sigma}^{(n+1)}}{\partial\boldsymbol{\varepsilon}^{(n+1)}}$</formula> can be obtained by means of automatic differentiation.</para>
+<para><ref refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_a_d_1a6e30f9a867242166244d00b3d66f7ed0" kindref="member">ADScalar</ref> numbers are used for both the Cauchy stress tensor and the linearized strain increment, such that the algorithmic tangent operator <formula id="127">$\frac{\partial\boldsymbol{\sigma}^{(n+1)}}{\partial\boldsymbol{\varepsilon}^{(n+1)}}$</formula> can be obtained by means of automatic differentiation.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="inout">state</parametername>
@@ -119,7 +119,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>For a given linearized strain increment <formula id="79">$\Delta\boldsymbol{\varepsilon}$</formula> at the old and the current time, compute the Cauchy stress and the algorithmic tangent <formula id="80">$\frac{\partial\boldsymbol{\sigma}^{(n+1)}}{\partial\boldsymbol{\varepsilon}^{(n+1)}}$</formula>.</para>
+<para>For a given linearized strain increment <formula id="126">$\Delta\boldsymbol{\varepsilon}$</formula> at the old and the current time, compute the Cauchy stress and the algorithmic tangent <formula id="127">$\frac{\partial\boldsymbol{\sigma}^{(n+1)}}{\partial\boldsymbol{\varepsilon}^{(n+1)}}$</formula>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="inout">state</parametername>
@@ -232,7 +232,7 @@
       <member refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1ae23273e1dbdcb870ff86abc0ad686d36" prot="public" virt="virtual"><scope>Marmot::Materials::MaterialHypoElasticAD</scope><name>initializeYourself</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_a_d_1aecc62950e734858fd5a48b2c79f9620c" prot="public" virt="non-virtual"><scope>Marmot::Materials::MaterialHypoElasticAD</scope><name>MaterialHypoElastic</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1a0f9ce72c586d12286e8c5e9660f69500" prot="public" virt="non-virtual"><scope>Marmot::Materials::MaterialHypoElasticAD</scope><name>materialNumber</name></member>
-      <member refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1adf0ade286e4f719e96d12335300fef1f" prot="protected" virt="non-virtual"><scope>Marmot::Materials::MaterialHypoElasticAD</scope><name>materialProperties</name></member>
+      <member refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1ab8bc729560db7781acaddfefddfc376e" prot="protected" virt="non-virtual"><scope>Marmot::Materials::MaterialHypoElasticAD</scope><name>materialProperties</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1ad60cf8c1082de3224a85d7885f616062" prot="protected" virt="non-virtual"><scope>Marmot::Materials::MaterialHypoElasticAD</scope><name>nMaterialProperties</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1a1be16f55bc04e9928a8a6e7d73c7941e" prot="public" virt="non-virtual"><scope>Marmot::Materials::MaterialHypoElasticAD</scope><name>setCharacteristicElementLength</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1a0fd77a4cc730ef2445dd52a895464a04" prot="public" virt="non-virtual"><scope>Marmot::Materials::MaterialHypoElasticAD</scope><name>stateLayout</name></member>

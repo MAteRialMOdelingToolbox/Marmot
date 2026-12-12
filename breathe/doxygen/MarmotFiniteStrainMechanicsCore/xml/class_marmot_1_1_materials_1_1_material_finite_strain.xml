@@ -11,20 +11,20 @@
     <innerclass refid="struct_marmot_1_1_materials_1_1_material_finite_strain_1_1_deformation" prot="public">Marmot::Materials::MaterialFiniteStrain::Deformation</innerclass>
     <innerclass refid="struct_marmot_1_1_materials_1_1_material_finite_strain_1_1_time_increment" prot="public">Marmot::Materials::MaterialFiniteStrain::TimeIncrement</innerclass>
     <sectiondef kind="protected-attrib">
-      <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_material_finite_strain_1a41f788bb3c393b08b579f708e4a6a187" prot="protected" static="no" mutable="no">
-        <type>const double *</type>
-        <definition>const double* Marmot::Materials::MaterialFiniteStrain::materialProperties</definition>
+      <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_material_finite_strain_1aaf06ba1cf3b777dacfe4b6712cef18ff" prot="protected" static="no" mutable="no">
+        <type>const std::vector&lt; double &gt;</type>
+        <definition>const std::vector&lt; double &gt; Marmot::Materials::MaterialFiniteStrain::materialProperties</definition>
         <argsstring></argsstring>
         <name>materialProperties</name>
         <qualifiedname>Marmot::Materials::MaterialFiniteStrain::materialProperties</qualifiedname>
         <briefdescription>
-<para>Pointer to the array of material property values. </para>
+<para>The material properties, a copy owned by the material. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="45" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="45" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="45" column="23" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="45" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_material_finite_strain_1a8db69ec3edfc5f28c6cce88da5224eb7" prot="protected" static="no" mutable="no">
         <type>const int</type>
@@ -39,7 +39,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="46" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="46" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="46" column="33" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="46" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -205,7 +205,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-Computes the Kirchhoff <formula id="73">$\boldsymbol{\tau}$</formula> stress from the deformation gradient <formula id="72">$\boldsymbol{F}$</formula> and the time increment <formula id="74">$\Delta t$</formula>. It further updates the mass density <formula id="75">$\rho$</formula> and the elastic energy density. Additionally, computes the algorithmic tangent moduli <formula id="71">$\frac{\partial \boldsymbol{\tau}}{\partial \boldsymbol{F}}$</formula>. </para>
+Computes the Kirchhoff <formula id="1">$\boldsymbol{\tau}$</formula> stress from the deformation gradient <formula id="0">$\boldsymbol{F}$</formula> and the time increment <formula id="264">$\Delta t$</formula>. It further updates the mass density <formula id="265">$\rho$</formula> and the elastic energy density. Additionally, computes the algorithmic tangent moduli <formula id="263">$\frac{\partial \boldsymbol{\tau}}{\partial \boldsymbol{F}}$</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -346,6 +346,73 @@ Computes the Kirchhoff <formula id="73">$\boldsymbol{\tau}$</formula> stress fro
         </inbodydescription>
         <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="199" column="18"/>
       </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_materials_1_1_material_finite_strain_1aaeac89c96520f4ce6600e3b7ffc5eb4f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>virtual void Marmot::Materials::MaterialFiniteStrain::computeStressExplicit</definition>
+        <argsstring>(ConstitutiveResponse&lt; 3 &gt; &amp;response, const Deformation&lt; 3 &gt; &amp;deformation, const TimeIncrement &amp;timeIncrement, const std::tuple&lt; double, double, double &gt; &amp;eigenDeformation) const</argsstring>
+        <name>computeStressExplicit</name>
+        <qualifiedname>Marmot::Materials::MaterialFiniteStrain::computeStressExplicit</qualifiedname>
+        <param>
+          <type><ref refid="struct_marmot_1_1_materials_1_1_material_finite_strain_1_1_constitutive_response" kindref="compound">ConstitutiveResponse</ref>&lt; 3 &gt; &amp;</type>
+          <declname>response</declname>
+        </param>
+        <param>
+          <type>const <ref refid="struct_marmot_1_1_materials_1_1_material_finite_strain_1_1_deformation" kindref="compound">Deformation</ref>&lt; 3 &gt; &amp;</type>
+          <declname>deformation</declname>
+        </param>
+        <param>
+          <type>const <ref refid="struct_marmot_1_1_materials_1_1_material_finite_strain_1_1_time_increment" kindref="compound">TimeIncrement</ref> &amp;</type>
+          <declname>timeIncrement</declname>
+        </param>
+        <param>
+          <type>const std::tuple&lt; double, double, double &gt; &amp;</type>
+          <declname>eigenDeformation</declname>
+        </param>
+        <briefdescription>
+<para>Explicit version of computeStress with eigen deformation for use in explicit time integration schemes. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">response</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="struct_marmot_1_1_materials_1_1_material_finite_strain_1_1_constitutive_response" kindref="compound">ConstitutiveResponse</ref> instance </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">deformation</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="struct_marmot_1_1_materials_1_1_material_finite_strain_1_1_deformation" kindref="compound">Deformation</ref> instance </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">timeIncrement</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="struct_marmot_1_1_materials_1_1_material_finite_strain_1_1_time_increment" kindref="compound">TimeIncrement</ref> instance </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">eigenDeformation</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Tuple representing eigen deformation in each spatial direction.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>The default implementation applies the eigen deformation and calls computeStressExplicit. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="214" column="18"/>
+      </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_material_finite_strain_1a99c3482792aa78a09d730eef27da2e6f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>void</type>
         <definition>virtual void Marmot::Materials::MaterialFiniteStrain::computePlaneStrain</definition>
@@ -409,7 +476,7 @@ It uses the general 3D computeStress function for a plane strain <ref refid="str
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="215" column="18"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="229" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_material_finite_strain_1a3bf3cf62925f7d455ec4c90174a45bd8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -439,7 +506,7 @@ It uses the general 3D computeStress function for a plane strain <ref refid="str
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="224" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="224" bodyend="230"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="238" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="238" bodyend="244"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_material_finite_strain_1a5a4e6bf35af6720e3f3b2c2b530f1ff5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -516,7 +583,7 @@ It uses the general 3D computeStress function for a plane strain <ref refid="str
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="243" column="18"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="257" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_material_finite_strain_1a04ae82bf6b55b7406402e244056d5c0e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -550,7 +617,7 @@ It uses the general 3D computeStress function for a plane strain <ref refid="str
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="254" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="254" bodyend="261"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="268" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="268" bodyend="275"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_material_finite_strain_1a7b3edcf9103bce626425fbdfec9c019c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -615,7 +682,7 @@ It uses the general 3D computeStress function and iteratively finds the out-of-p
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="273" column="18"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="287" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_material_finite_strain_1afb9af3285d55f00fb3983a9111ad1b7a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -645,7 +712,7 @@ It uses the general 3D computeStress function and iteratively finds the out-of-p
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="282" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="282" bodyend="288"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="296" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="296" bodyend="302"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_material_finite_strain_1aae18c14fa332ebc9d8c0ec1db9dad1c1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -686,7 +753,7 @@ It uses the general 3D computeStress function and iteratively finds the out-of-p
 <parametername direction="out">dTau11_dF11</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>condensed algorithmic tangent <formula id="76">$\frac{\mathrm{d}\tau_{11}}{\mathrm{d}F_{11}}$</formula> under the constraint <formula id="77">$\tau_{22} = \tau_{33} = 0$</formula> </para>
+<para>condensed algorithmic tangent <formula id="266">$\frac{\mathrm{d}\tau_{11}}{\mathrm{d}F_{11}}$</formula> under the constraint <formula id="267">$\tau_{22} = \tau_{33} = 0$</formula> </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -694,7 +761,7 @@ It uses the general 3D computeStress function and iteratively finds the out-of-p
 <parametername direction="inout">deformation</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><ref refid="struct_marmot_1_1_materials_1_1_material_finite_strain_1_1_deformation" kindref="compound">Deformation</ref> instance; <formula id="78">$F_{11}$</formula> is the prescribed axial stretch, <formula id="79">$F_{22}$</formula> and <formula id="80">$F_{33}$</formula> are the initial guess of the lateral stretches on entry and the converged ones on exit. All off-diagonal components must be zero. </para>
+<para><ref refid="struct_marmot_1_1_materials_1_1_material_finite_strain_1_1_deformation" kindref="compound">Deformation</ref> instance; <formula id="268">$F_{11}$</formula> is the prescribed axial stretch, <formula id="269">$F_{22}$</formula> and <formula id="270">$F_{33}$</formula> are the initial guess of the lateral stretches on entry and the converged ones on exit. All off-diagonal components must be zero. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -706,7 +773,7 @@ It uses the general 3D computeStress function and iteratively finds the out-of-p
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-The general 3D computeStress function is called repeatedly, and the lateral stretches are found by a Newton iteration on <formula id="77">$\tau_{22} = \tau_{33} = 0$</formula>. The state variables and the response are reset to their values at the beginning of the increment before every evaluation, so path dependent materials see one single update. The axis <formula id="81">$1$</formula> is the axis of the uniaxial stress state, e.g., the axis of a truss. The reduction requires that the material answers a diagonal deformation gradient with a diagonal stress (e.g., isotropic materials): only <formula id="82">$\tau_{22}$</formula> and <formula id="83">$\tau_{33}$</formula> are condensed. A material with a closed-form uniaxial response may override it.</para>
+The general 3D computeStress function is called repeatedly, and the lateral stretches are found by a Newton iteration on <formula id="267">$\tau_{22} = \tau_{33} = 0$</formula>. The state variables and the response are reset to their values at the beginning of the increment before every evaluation, so path dependent materials see one single update. The axis <formula id="271">$1$</formula> is the axis of the uniaxial stress state, e.g., the axis of a truss. The reduction requires that the material answers a diagonal deformation gradient with a diagonal stress (e.g., isotropic materials): only <formula id="272">$\tau_{22}$</formula> and <formula id="273">$\tau_{33}$</formula> are condensed. A material with a closed-form uniaxial response may override it.</para>
 <para><parameterlist kind="exception"><parameteritem>
 <parameternamelist>
 <parametername>Marmot::Utilities::StressUpdateFailed</parametername>
@@ -728,7 +795,7 @@ The general 3D computeStress function is called repeatedly, and the lateral stre
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="313" column="18"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="327" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_material_finite_strain_1a1a44e61c30c6a18bf204a0375305ddfc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::tuple&lt; double, double, double &gt;</type>
@@ -783,7 +850,7 @@ This function iteratively finds the eigen deformation that corresponds to a give
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="328" column="16"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="342" column="16"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_material_finite_strain_1af07a0556b7f723dd0c1fc47fa33a128e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>Marmot::Utilities::StateView</type>
@@ -827,7 +894,7 @@ This function iteratively finds the eigen deformation that corresponds to a give
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="339" column="42" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="339" bodyend="342"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="353" column="42" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="353" bodyend="356"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_material_finite_strain_1a7ad41a3c35aead0da007341ff2152ef4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>int</type>
@@ -845,7 +912,7 @@ This function iteratively finds the eigen deformation that corresponds to a give
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="348" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="348" bodyend="348"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="362" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="362" bodyend="362"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_material_finite_strain_1ab63e79f271a977946637c538eb4bb1ae" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -890,7 +957,7 @@ This function iteratively finds the eigen deformation that corresponds to a give
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="356" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="356" bodyend="361"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="370" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="370" bodyend="375"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_material_finite_strain_1a85661aaa97a64688d360ac90b3042b4a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>double</type>
@@ -933,7 +1000,7 @@ The default implementation computes diagonal Voigt tangent entries by centered f
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="373" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="373" bodyend="417"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="387" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="387" bodyend="431"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_material_finite_strain_1a3985323a46813f83562a8e8980a6329a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -964,7 +1031,7 @@ The default implementation computes diagonal Voigt tangent entries by centered f
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="427" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="427" bodyend="427"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="441" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="441" bodyend="441"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_material_finite_strain_1ae4d2733228b5cacd8b39cb26c8914b8f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>double</type>
@@ -997,7 +1064,7 @@ The default implementation computes diagonal Voigt tangent entries by centered f
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="434" column="20"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="448" column="20"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1030,7 +1097,7 @@ The default implementation computes diagonal Voigt tangent entries by centered f
         </childnode>
       </node>
     </inheritancegraph>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="42" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="42" bodyend="435"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" line="42" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialFiniteStrain.h" bodystart="42" bodyend="449"/>
     <listofallmembers>
       <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1a99c3482792aa78a09d730eef27da2e6f" prot="public" virt="virtual"><scope>Marmot::Materials::MaterialFiniteStrain</scope><name>computePlaneStrain</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1a5a4e6bf35af6720e3f3b2c2b530f1ff5" prot="public" virt="virtual"><scope>Marmot::Materials::MaterialFiniteStrain</scope><name>computePlaneStrain</name></member>
@@ -1041,6 +1108,7 @@ The default implementation computes diagonal Voigt tangent entries by centered f
       <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1af123a7f01a7534862ec08e82fcc0a443" prot="public" virt="pure-virtual"><scope>Marmot::Materials::MaterialFiniteStrain</scope><name>computeStress</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1aa32851be167d4234e11182aeeb7a32e4" prot="public" virt="virtual"><scope>Marmot::Materials::MaterialFiniteStrain</scope><name>computeStress</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1a6e355595e26df823bae850e03aeacd85" prot="public" virt="virtual"><scope>Marmot::Materials::MaterialFiniteStrain</scope><name>computeStressExplicit</name></member>
+      <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1aaeac89c96520f4ce6600e3b7ffc5eb4f" prot="public" virt="virtual"><scope>Marmot::Materials::MaterialFiniteStrain</scope><name>computeStressExplicit</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1aae18c14fa332ebc9d8c0ec1db9dad1c1" prot="public" virt="virtual"><scope>Marmot::Materials::MaterialFiniteStrain</scope><name>computeUniaxialStress</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1a1a44e61c30c6a18bf204a0375305ddfc" prot="public" virt="non-virtual"><scope>Marmot::Materials::MaterialFiniteStrain</scope><name>findEigenDeformationForEigenStress</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1ae4d2733228b5cacd8b39cb26c8914b8f" prot="public" virt="pure-virtual"><scope>Marmot::Materials::MaterialFiniteStrain</scope><name>getDensity</name></member>
@@ -1050,7 +1118,7 @@ The default implementation computes diagonal Voigt tangent entries by centered f
       <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1ab63e79f271a977946637c538eb4bb1ae" prot="public" virt="virtual"><scope>Marmot::Materials::MaterialFiniteStrain</scope><name>initializeYourself</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1a498833e4f8ad9e29a09f34f1a2a53491" prot="public" virt="non-virtual"><scope>Marmot::Materials::MaterialFiniteStrain</scope><name>MaterialFiniteStrain</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1a635f47030436563d4f79acef59a6aeef" prot="public" virt="non-virtual"><scope>Marmot::Materials::MaterialFiniteStrain</scope><name>materialNumber</name></member>
-      <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1a41f788bb3c393b08b579f708e4a6a187" prot="protected" virt="non-virtual"><scope>Marmot::Materials::MaterialFiniteStrain</scope><name>materialProperties</name></member>
+      <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1aaf06ba1cf3b777dacfe4b6712cef18ff" prot="protected" virt="non-virtual"><scope>Marmot::Materials::MaterialFiniteStrain</scope><name>materialProperties</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1a8db69ec3edfc5f28c6cce88da5224eb7" prot="protected" virt="non-virtual"><scope>Marmot::Materials::MaterialFiniteStrain</scope><name>nMaterialProperties</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1a3985323a46813f83562a8e8980a6329a" prot="public" virt="virtual"><scope>Marmot::Materials::MaterialFiniteStrain</scope><name>setCharacteristicElementLength</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1a9923b35e9bef5a429caadca4c3d3d74a" prot="public" virt="non-virtual"><scope>Marmot::Materials::MaterialFiniteStrain</scope><name>stateLayout</name></member>

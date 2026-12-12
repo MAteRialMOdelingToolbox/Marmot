@@ -9,20 +9,20 @@
     <innerclass refid="struct_marmot_1_1_materials_1_1_material_hypo_elastic_1_1state1_d" prot="public">Marmot::Materials::MaterialHypoElastic::state1D</innerclass>
     <innerclass refid="struct_marmot_1_1_materials_1_1_material_hypo_elastic_1_1time_info" prot="public">Marmot::Materials::MaterialHypoElastic::timeInfo</innerclass>
     <sectiondef kind="protected-attrib">
-      <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_material_hypo_elastic_1adf0ade286e4f719e96d12335300fef1f" prot="protected" static="no" mutable="no">
-        <type>const double *</type>
-        <definition>const double* Marmot::Materials::MaterialHypoElastic::materialProperties</definition>
+      <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_material_hypo_elastic_1ab8bc729560db7781acaddfefddfc376e" prot="protected" static="no" mutable="no">
+        <type>const std::vector&lt; double &gt;</type>
+        <definition>const std::vector&lt; double &gt; Marmot::Materials::MaterialHypoElastic::materialProperties</definition>
         <argsstring></argsstring>
         <name>materialProperties</name>
         <qualifiedname>Marmot::Materials::MaterialHypoElastic::materialProperties</qualifiedname>
         <briefdescription>
-<para>Pointer to the array of material properties. </para>
+<para>The material properties, a copy owned by the material. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotMaterialHypoElastic.h" line="62" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotMaterialHypoElastic.h" bodystart="62" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotMaterialHypoElastic.h" line="62" column="23" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotMaterialHypoElastic.h" bodystart="62" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_material_hypo_elastic_1ad60cf8c1082de3224a85d7885f616062" prot="protected" static="no" mutable="no">
         <type>const int</type>
@@ -37,7 +37,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotMaterialHypoElastic.h" line="63" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotMaterialHypoElastic.h" bodystart="63" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotMaterialHypoElastic.h" line="63" column="33" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotMaterialHypoElastic.h" bodystart="63" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -211,7 +211,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>For a given linearized strain increment <formula id="79">$\Delta\boldsymbol{\varepsilon}$</formula> at the old and the current time, compute the Cauchy stress and the algorithmic tangent <formula id="80">$\frac{\partial\boldsymbol{\sigma}^{(n+1)}}{\partial\boldsymbol{\varepsilon}^{(n+1)}}$</formula>.</para>
+<para>For a given linearized strain increment <formula id="126">$\Delta\boldsymbol{\varepsilon}$</formula> at the old and the current time, compute the Cauchy stress and the algorithmic tangent <formula id="127">$\frac{\partial\boldsymbol{\sigma}^{(n+1)}}{\partial\boldsymbol{\varepsilon}^{(n+1)}}$</formula>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="inout">state</parametername>
@@ -332,7 +332,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>Plane stress implementation of <ref refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1af7065b0795b68e6010b1e313ee962b7e" kindref="member">computeStress()</ref>: <formula id="100">$\sigma_{33} = \sigma_{13} = \sigma_{23} = 0$</formula> for the prescribed in-plane strain increment <formula id="224">$[\Delta\varepsilon_{11}, \Delta\varepsilon_{22}, \Delta\gamma_{12}]$</formula>, by <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_reduced_stress_1a6c9eccb1c84b4124824da2c4d4359081" kindref="member">Marmot::ContinuumMechanics::ReducedStress::computeReducedStress()</ref> around <ref refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1af7065b0795b68e6010b1e313ee962b7e" kindref="member">computeStress</ref>, with the isochoric initial guess <formula id="225">$\Delta\varepsilon_{33} = -\Delta\varepsilon_{11} - \Delta\varepsilon_{22}$</formula>. The tangent is the condensed tangent of the converged 3D state. <parameterlist kind="param"><parameteritem>
+<para>Plane stress implementation of <ref refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1af7065b0795b68e6010b1e313ee962b7e" kindref="member">computeStress()</ref>: <formula id="156">$\sigma_{33} = \sigma_{13} = \sigma_{23} = 0$</formula> for the prescribed in-plane strain increment <formula id="157">$[\Delta\varepsilon_{11}, \Delta\varepsilon_{22}, \Delta\gamma_{12}]$</formula>, by <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_reduced_stress_1a6c9eccb1c84b4124824da2c4d4359081" kindref="member">Marmot::ContinuumMechanics::ReducedStress::computeReducedStress()</ref> around <ref refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1af7065b0795b68e6010b1e313ee962b7e" kindref="member">computeStress</ref>, with the isochoric initial guess <formula id="158">$\Delta\varepsilon_{33} = -\Delta\varepsilon_{11} - \Delta\varepsilon_{22}$</formula>. The tangent is the condensed tangent of the converged 3D state. <parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="inout">stress2D</parametername>
 </parameternamelist>
@@ -405,7 +405,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>Uniaxial stress implementation of <ref refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1af7065b0795b68e6010b1e313ee962b7e" kindref="member">computeStress()</ref>: all stress components but <formula id="102">$\sigma_{11}$</formula> vanish for the prescribed strain increment <formula id="226">$\Delta\varepsilon_{11}$</formula>, by <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_reduced_stress_1a6c9eccb1c84b4124824da2c4d4359081" kindref="member">Marmot::ContinuumMechanics::ReducedStress::computeReducedStress()</ref> around <ref refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1af7065b0795b68e6010b1e313ee962b7e" kindref="member">computeStress</ref>, with the initial guess of zero lateral and shear strains. The tangent is the condensed tangent of the converged 3D state. <parameterlist kind="param"><parameteritem>
+<para>Uniaxial stress implementation of <ref refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1af7065b0795b68e6010b1e313ee962b7e" kindref="member">computeStress()</ref>: all stress components but <formula id="159">$\sigma_{11}$</formula> vanish for the prescribed strain increment <formula id="160">$\Delta\varepsilon_{11}$</formula>, by <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_reduced_stress_1a6c9eccb1c84b4124824da2c4d4359081" kindref="member">Marmot::ContinuumMechanics::ReducedStress::computeReducedStress()</ref> around <ref refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1af7065b0795b68e6010b1e313ee962b7e" kindref="member">computeStress</ref>, with the initial guess of zero lateral and shear strains. The tangent is the condensed tangent of the converged 3D state. <parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="inout">stress1D</parametername>
 </parameternamelist>
@@ -418,7 +418,7 @@
 <parametername direction="out">dStress_dStrain1D</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>the condensed tangent <formula id="227">$\mathrm{d}\sigma_{11} / \mathrm{d}\varepsilon_{11}$</formula> </para>
+<para>the condensed tangent <formula id="161">$\mathrm{d}\sigma_{11} / \mathrm{d}\varepsilon_{11}$</formula> </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -426,7 +426,7 @@
 <parametername direction="in">dStrain</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>the strain increment <formula id="226">$\Delta\varepsilon_{11}$</formula> </para>
+<para>the strain increment <formula id="160">$\Delta\varepsilon_{11}$</formula> </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -624,14 +624,14 @@ The default implementation computes the 3D algorithmic tangent and returns <comp
     </briefdescription>
     <detaileddescription>
 <para>Derived abstract base class for elastic materials expressed purely in rate form.</para>
-<para>In general, the nominal stress rate tensor <formula id="216">$ \sigRate $</formula> can be written as a function of the nominal stress tensor <formula id="217">$ \sig $</formula>, the stretching rate tensor <formula id="218">$ \epsRate $</formula> and the time <formula id="219">$ t $</formula>.</para>
-<para><formula id="220">\[  \displaystyle \sigRate = f( \sig, \epsRate, t, ...) \]</formula></para>
+<para>In general, the nominal stress rate tensor <formula id="148">$ \sigRate $</formula> can be written as a function of the nominal stress tensor <formula id="149">$ \sig $</formula>, the stretching rate tensor <formula id="150">$ \epsRate $</formula> and the time <formula id="151">$ t $</formula>.</para>
+<para><formula id="152">\[  \displaystyle \sigRate = f( \sig, \epsRate, t, ...) \]</formula></para>
 <para>In course of numerical time integration, this relation will be formulated incrementally as</para>
-<para><formula id="221">\[  \displaystyle \Delta \sig = f ( \sig_n, \Delta\eps, \Delta t, t_n, ...) \]</formula></para>
+<para><formula id="153">\[  \displaystyle \Delta \sig = f ( \sig_n, \Delta\eps, \Delta t, t_n, ...) \]</formula></para>
 <para>with</para>
-<para><formula id="222">\[  \displaystyle \Delta\eps =  \epsRate\, \Delta t \]</formula></para>
+<para><formula id="154">\[  \displaystyle \Delta\eps =  \epsRate\, \Delta t \]</formula></para>
 <para>and the algorithmic tangent</para>
-<para><formula id="223">\[ \displaystyle \frac{d \sig }{d \eps } =  \frac{d \Delta \sig }{d \Delta \eps } \]</formula></para>
+<para><formula id="155">\[ \displaystyle \frac{d \sig }{d \eps } =  \frac{d \Delta \sig }{d \Delta \eps } \]</formula></para>
 <para>This formulation is compatible with an Abaqus interface. </para>
     </detaileddescription>
     <inheritancegraph>
@@ -660,7 +660,7 @@ The default implementation computes the 3D algorithmic tangent and returns <comp
       <member refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1ae23273e1dbdcb870ff86abc0ad686d36" prot="public" virt="virtual"><scope>Marmot::Materials::MaterialHypoElastic</scope><name>initializeYourself</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1aecc62950e734858fd5a48b2c79f9620c" prot="public" virt="non-virtual"><scope>Marmot::Materials::MaterialHypoElastic</scope><name>MaterialHypoElastic</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1a0f9ce72c586d12286e8c5e9660f69500" prot="public" virt="non-virtual"><scope>Marmot::Materials::MaterialHypoElastic</scope><name>materialNumber</name></member>
-      <member refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1adf0ade286e4f719e96d12335300fef1f" prot="protected" virt="non-virtual"><scope>Marmot::Materials::MaterialHypoElastic</scope><name>materialProperties</name></member>
+      <member refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1ab8bc729560db7781acaddfefddfc376e" prot="protected" virt="non-virtual"><scope>Marmot::Materials::MaterialHypoElastic</scope><name>materialProperties</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1ad60cf8c1082de3224a85d7885f616062" prot="protected" virt="non-virtual"><scope>Marmot::Materials::MaterialHypoElastic</scope><name>nMaterialProperties</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1a1be16f55bc04e9928a8a6e7d73c7941e" prot="public" virt="non-virtual"><scope>Marmot::Materials::MaterialHypoElastic</scope><name>setCharacteristicElementLength</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_hypo_elastic_1a0fd77a4cc730ef2445dd52a895464a04" prot="public" virt="non-virtual"><scope>Marmot::Materials::MaterialHypoElastic</scope><name>stateLayout</name></member>

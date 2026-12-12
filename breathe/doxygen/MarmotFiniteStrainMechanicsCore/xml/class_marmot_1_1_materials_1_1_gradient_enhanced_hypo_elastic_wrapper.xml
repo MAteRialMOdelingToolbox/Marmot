@@ -40,7 +40,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialGradientEnhancedHypoElasticWrapper.h" line="81" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialGradientEnhancedFiniteStrain.h" bodystart="81" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialGradientEnhancedHypoElasticWrapper.h" line="81" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialGradientEnhancedFiniteStrain.h" bodystart="82" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-type">
@@ -430,7 +430,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The increment for the wrapped material: <computeroutput>dStrain</computeroutput>, <formula id="69">$ K = \bar{N} $</formula>, <formula id="70">$ \Delta K = \bar{N} - \bar{N}_n $</formula> and the time. </para>
+<simplesect kind="return"><para>The increment for the wrapped material: <computeroutput>dStrain</computeroutput>, <formula id="34">$ K = \bar{N} $</formula>, <formula id="35">$ \Delta K = \bar{N} - \bar{N}_n $</formula> and the time. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -608,7 +608,7 @@ What the decorators share: they own the wrapped material, keep its state variabl
       <member refid="class_marmot_1_1_materials_1_1_gradient_enhanced_hypo_elastic_wrapper_1a195bba4e3103111469f8511e6b47de6f" prot="public" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedHypoElasticWrapper</scope><name>Interface</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1adf48d2418423017793cba1f6cd88cc8e" prot="public" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedHypoElasticWrapper</scope><name>MaterialGradientEnhancedFiniteStrain</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1a67ba693dc7710c92339f4071f41072eb" prot="public" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedHypoElasticWrapper</scope><name>materialNumber</name></member>
-      <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1a54dca7bdbd14c35a638214683b351451" prot="protected" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedHypoElasticWrapper</scope><name>materialProperties</name></member>
+      <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1af6506b6aeb1be15239cf112e31386350" prot="protected" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedHypoElasticWrapper</scope><name>materialProperties</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1a60300da441e8b673e97f66d262dc9ed6" prot="protected" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedHypoElasticWrapper</scope><name>nMaterialProperties</name></member>
       <member refid="class_marmot_1_1_materials_1_1_gradient_enhanced_hypo_elastic_wrapper_1aa7948a218528c8a5de24e23b23ee42a0" prot="public" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedHypoElasticWrapper</scope><name>nNonlocal</name></member>
       <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1ad2bd241b80e99a952e1a6a117acc0ffd" prot="public" virt="non-virtual"><scope>Marmot::Materials::GradientEnhancedHypoElasticWrapper</scope><name>nNonlocalVariables</name></member>

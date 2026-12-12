@@ -10,7 +10,6 @@
     <innernamespace refid="namespace_marmot_1_1_continuum_mechanics_1_1_localization_analysis">Marmot::ContinuumMechanics::LocalizationAnalysis</innernamespace>
     <innernamespace refid="namespace_marmot_1_1_continuum_mechanics_1_1_microplane">Marmot::ContinuumMechanics::Microplane</innernamespace>
     <innernamespace refid="namespace_marmot_1_1_continuum_mechanics_1_1_plane_strain">Marmot::ContinuumMechanics::PlaneStrain</innernamespace>
-    <innernamespace refid="namespace_marmot_1_1_continuum_mechanics_1_1_plane_stress">Marmot::ContinuumMechanics::PlaneStress</innernamespace>
     <innernamespace refid="namespace_marmot_1_1_continuum_mechanics_1_1_plasticity">Marmot::ContinuumMechanics::Plasticity</innernamespace>
     <innernamespace refid="namespace_marmot_1_1_continuum_mechanics_1_1_reduced_stress">Marmot::ContinuumMechanics::ReducedStress</innernamespace>
     <innernamespace refid="namespace_marmot_1_1_continuum_mechanics_1_1_time_integration">Marmot::ContinuumMechanics::TimeIntegration</innernamespace>
@@ -21,6 +20,6 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotLocalization.h" line="38" column="1"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperTime.h" line="39" column="1"/>
   </compounddef>
 </doxygen>

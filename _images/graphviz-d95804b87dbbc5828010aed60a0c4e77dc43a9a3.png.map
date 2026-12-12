@@ -1,0 +1,13 @@
+<map id="%1" name="%1">
+<area shape="rect" id="node1" title="Marmot::Discretizations::Meshfree::Approximation" alt="" coords="82,293,589,341"/>
+<area shape="rect" id="node2" title="Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;" alt="" coords="88,197,1103,245"/>
+<area shape="poly" id="edge2" title="usage" alt="" coords="533,245,415,290,414,285,528,246"/>
+<area shape="rect" id="node5" title="Marmot::Discretizations::Meshfree::Particle" alt="" coords="636,293,1075,341"/>
+<area shape="poly" id="edge1" title="public&#45;inheritance" alt="" coords="661,243,779,288,774,288,660,249"/>
+<area shape="rect" id="node3" title="Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, Section::Cartesian &gt;" alt="" coords="35,101,1156,149"/>
+<area shape="poly" id="edge4" title="usage" alt="" coords="185,152,121,172,96,185,79,199,69,214,67,228,71,240,80,251,115,271,164,288,159,290,113,276,77,255,66,243,61,228,64,212,75,196,93,180,119,167,189,148"/>
+<area shape="poly" id="edge5" title="template&#45;instance" alt="" coords="597,148,598,183,593,180,594,152"/>
+<area shape="poly" id="edge3" title="public&#45;inheritance" alt="" coords="1004,147,1072,167,1098,180,1116,196,1127,212,1130,228,1125,243,1114,255,1078,276,1030,292,1029,287,1076,271,1111,251,1120,240,1124,228,1122,214,1112,199,1095,185,1070,172,1004,153"/>
+<area shape="rect" id="node4" title="Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;" alt="" coords="5,5,1186,53"/>
+<area shape="poly" id="edge6" title="public&#45;inheritance" alt="" coords="597,52,598,87,593,85,594,56"/>
+</map>

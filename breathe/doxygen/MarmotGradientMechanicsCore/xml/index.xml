@@ -20,7 +20,7 @@
     <member refid="struct_marmot_1_1_materials_1_1_material_gradient_enhanced_hypo_elastic_1_1increment_1a4e86a7c6e9ac03c8a2953127f9b8f293" kind="variable"><name>dT</name></member>
   </compound>
   <compound refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_hypo_elastic" kind="class"><name>Marmot::Materials::MaterialGradientEnhancedHypoElastic</name>
-    <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_hypo_elastic_1aa9b138ba6cbc1b5eac11ed9971a66519" kind="variable"><name>materialProperties</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_hypo_elastic_1a2d51f92c62981778dcbe60c29af33760" kind="variable"><name>materialProperties</name></member>
     <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_hypo_elastic_1a5956b1941e81c9d34e3bb5bad1af7d9c" kind="variable"><name>nMaterialProperties</name></member>
     <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_hypo_elastic_1ad3c6c463214c15f4ef5108b7dbd43916" kind="variable"><name>materialNumber</name></member>
     <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_hypo_elastic_1a292069e33c0dfd408d075467e17c0285" kind="variable"><name>stateLayout</name></member>

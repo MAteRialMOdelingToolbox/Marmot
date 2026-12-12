@@ -12,7 +12,7 @@
         <qualifiedname>Marmot::Discretizations::MaterialPoints::OutOfPlaneTangents::dTau_dDeltaF33</qualifiedname>
         <initializer>= Fastor::Tensor&lt; double, 2, 2 &gt;( 0.0 )</initializer>
         <briefdescription>
-<para><formula id="243">$ \partial \tau_{ij} / \partial \Delta F_{33} $</formula>, in-plane <formula id="64">$ ij $</formula> </para>
+<para><formula id="425">$ \partial \tau_{ij} / \partial \Delta F_{33} $</formula>, in-plane <formula id="118">$ ij $</formula> </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -28,7 +28,7 @@
         <qualifiedname>Marmot::Discretizations::MaterialPoints::OutOfPlaneTangents::dTau33_dDeltaF</qualifiedname>
         <initializer>= Fastor::Tensor&lt; double, 2, 2 &gt;( 0.0 )</initializer>
         <briefdescription>
-<para><formula id="244">$ \partial \tau_{33} / \partial \Delta F_{kL} $</formula>, in-plane <formula id="245">$ kL $</formula> </para>
+<para><formula id="426">$ \partial \tau_{33} / \partial \Delta F_{kL} $</formula>, in-plane <formula id="427">$ kL $</formula> </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -44,7 +44,7 @@
         <qualifiedname>Marmot::Discretizations::MaterialPoints::OutOfPlaneTangents::dTau33_dDeltaF33</qualifiedname>
         <initializer>= 0.0</initializer>
         <briefdescription>
-<para><formula id="246">$ \partial \tau_{33} / \partial \Delta F_{33} $</formula> </para>
+<para><formula id="428">$ \partial \tau_{33} / \partial \Delta F_{33} $</formula> </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -54,11 +54,11 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>The out-of-plane parts of the tangent of a 2D material point with respect to the increment of the deformation gradient, which the hoop terms of an axisymmetric particle need (the out-of-plane stretch <formula id="238">$ F_{33} $</formula> is the hoop stretch there). </para>
+<para>The out-of-plane parts of the tangent of a 2D material point with respect to the increment of the deformation gradient, which the hoop terms of an axisymmetric particle need (the out-of-plane stretch <formula id="420">$ F_{33} $</formula> is the hoop stretch there). </para>
     </briefdescription>
     <detaileddescription>
-<para>With <formula id="239">$ \boldsymbol{F} = \Delta\boldsymbol{F}\,\boldsymbol{F}_n $</formula>,  <formula id="240">$ \partial F_{iI} / \partial
-\Delta F_{jJ} = \delta_{ij}\, F_{n,JI} $</formula>, and a block-diagonal 2D state (no out-of-plane shear),     <formula id="241">\[  \frac{\partial \tau_{ij}}{\partial \Delta F_{33}} = \frac{\partial \tau_{ij}}{\partial F_{3I}}\, F_{n,3I},
+<para>With <formula id="421">$ \boldsymbol{F} = \Delta\boldsymbol{F}\,\boldsymbol{F}_n $</formula>,  <formula id="422">$ \partial F_{iI} / \partial
+\Delta F_{jJ} = \delta_{ij}\, F_{n,JI} $</formula>, and a block-diagonal 2D state (no out-of-plane shear),     <formula id="423">\[  \frac{\partial \tau_{ij}}{\partial \Delta F_{33}} = \frac{\partial \tau_{ij}}{\partial F_{3I}}\, F_{n,3I},
   \qquad
   \frac{\partial \tau_{33}}{\partial \Delta F_{kL}} = \frac{\partial \tau_{33}}{\partial F_{kI}}\, F_{n,LI} .
 \]</formula> </para>

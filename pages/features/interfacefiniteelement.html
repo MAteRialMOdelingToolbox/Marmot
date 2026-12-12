@@ -199,7 +199,7 @@ stabilizes it.</p>
 the values at the faces that are handed to the materials hold the face <span class="math notranslate nohighlight">\(+\)</span> first,
 <span class="math notranslate nohighlight">\([\mathbf{u}^{+}, \mathbf{u}^{-}]\)</span> and <span class="math notranslate nohighlight">\([\mathbf{A}^{+}, \mathbf{A}^{-}]\)</span>.</p>
 <p>The elements are templates in the spatial dimension and the number of nodes. A two-dimensional instantiation embeds
-its quadrature-point state in the three-dimensional material layout.</p>
+its kinematics in the three-dimensional material layout and reduces the response.</p>
 <p>The elements are built from two parts. <code class="docutils literal notranslate"><span class="pre">InterfaceFiniteElementBase</span></code> holds what all interface elements have in
 common: the geometry of the interface and of its quadrature points, the nodes, degrees of freedom and state
 variables, the assignment of the material and the kinematic increments at the quadrature points. A <em>formulation</em>
@@ -232,7 +232,9 @@ The first (optional) element property scales the integration measure <span class
 <h2>State variables<a class="headerlink" href="#state-variables" title="Link to this heading"></a></h2>
 <p>Per quadrature point the element stores, in this order: the force <span class="math notranslate nohighlight">\(\mathbf{t}\)</span>, the surface stress
 <span class="math notranslate nohighlight">\(\mathbf{s}\)</span>, the accumulated displacements <span class="math notranslate nohighlight">\([\mathbf{u}^{+}, \mathbf{u}^{-}]\)</span>, the accumulated
-surface strains, followed by the state variables of the interface material (padded for alignment).</p>
+surface strains, followed by the state variables of the interface material (padded for alignment). Force and surface
+stress are outputs for postprocessing; the material keeps the full stress of the layer in its own state, so a 2D
+element, which stores only the in-plane block of <span class="math notranslate nohighlight">\(\mathbf{s}\)</span>, does not lose <span class="math notranslate nohighlight">\(\sigma_{33}\)</span>.</p>
 </section>
 <section id="implementation">
 <h2>Implementation<a class="headerlink" href="#implementation" title="Link to this heading"></a></h2>

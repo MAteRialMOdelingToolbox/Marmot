@@ -190,7 +190,10 @@
 </section>
 <section id="implementation">
 <h2>Implementation<a class="headerlink" href="#implementation" title="Link to this heading"></a></h2>
-<p>Implementation follows the <a class="reference internal" href="vonmises.html#vonmisesmodel"><span class="std std-ref">Von Mises model</span></a>, however, automatic differentiation is used to compute the consistent algorithmic tangent operator.</p>
+<p>Implementation follows the <a class="reference internal" href="vonmises.html#vonmisesmodel"><span class="std std-ref">Von Mises model</span></a>, however, automatic differentiation is used to compute the consistent algorithmic tangent operator.
+The yield stress is floored at zero for softening laws, and the elastic energy density and the dissipation are the
+closed forms of the <a class="reference internal" href="vonmises.html#vonmisesmodel"><span class="std std-ref">Von Mises model</span></a>, <span class="math notranslate nohighlight">\(\psi = \frac{1}{2}\,\boldsymbol{\sigma} : \mathbb{C}^{-1} : \boldsymbol{\sigma}\)</span> and
+<span class="math notranslate nohighlight">\(\Delta D = f_\mathrm{y}(\kappa^{n+1})\,\Delta\kappa\)</span>.</p>
 <p>The return mapping uses the same Newton iteration and the same stopping rule, relative to the trial stress
 (<span class="math notranslate nohighlight">\(|g| \leq 10^{-12}\,\|\boldsymbol{s}^\mathrm{trial}\|\)</span>).</p>
 <dl class="cpp class">
@@ -253,37 +256,37 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials10ADVonMises1EE">
-<span id="_CPPv3N6Marmot9Materials10ADVonMises1EE"></span><span id="_CPPv2N6Marmot9Materials10ADVonMises1EE"></span><span id="Marmot::Materials::ADVonMises::E__doubleCR"></span><span class="target" id="classMarmot_1_1Materials_1_1ADVonMises_1a92aa297d9139f7348e4cdc4b7b6343a1"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">E</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials10ADVonMises1EE" title="Link to this definition"></a><br /></dt>
+<span id="_CPPv3N6Marmot9Materials10ADVonMises1EE"></span><span id="_CPPv2N6Marmot9Materials10ADVonMises1EE"></span><span id="Marmot::Materials::ADVonMises::E__doubleC"></span><span class="target" id="classMarmot_1_1Materials_1_1ADVonMises_1af789e61f581d260bd1869cc972b560fc"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">E</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials10ADVonMises1EE" title="Link to this definition"></a><br /></dt>
 <dd><p>Young’s modulus. </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials10ADVonMises2nuE">
-<span id="_CPPv3N6Marmot9Materials10ADVonMises2nuE"></span><span id="_CPPv2N6Marmot9Materials10ADVonMises2nuE"></span><span id="Marmot::Materials::ADVonMises::nu__doubleCR"></span><span class="target" id="classMarmot_1_1Materials_1_1ADVonMises_1a5c8f5f2d2d02310c41f2c44a7367d11f"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">nu</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials10ADVonMises2nuE" title="Link to this definition"></a><br /></dt>
+<span id="_CPPv3N6Marmot9Materials10ADVonMises2nuE"></span><span id="_CPPv2N6Marmot9Materials10ADVonMises2nuE"></span><span id="Marmot::Materials::ADVonMises::nu__doubleC"></span><span class="target" id="classMarmot_1_1Materials_1_1ADVonMises_1a3e395ec37716df856bb26427b1f64a29"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nu</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials10ADVonMises2nuE" title="Link to this definition"></a><br /></dt>
 <dd><p>Poisson’s ratio. </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials10ADVonMises11yieldStressE">
-<span id="_CPPv3N6Marmot9Materials10ADVonMises11yieldStressE"></span><span id="_CPPv2N6Marmot9Materials10ADVonMises11yieldStressE"></span><span id="Marmot::Materials::ADVonMises::yieldStress__doubleCR"></span><span class="target" id="classMarmot_1_1Materials_1_1ADVonMises_1a8094e7a7d5666a41e1a724da7521c6b3"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">yieldStress</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials10ADVonMises11yieldStressE" title="Link to this definition"></a><br /></dt>
+<span id="_CPPv3N6Marmot9Materials10ADVonMises11yieldStressE"></span><span id="_CPPv2N6Marmot9Materials10ADVonMises11yieldStressE"></span><span id="Marmot::Materials::ADVonMises::yieldStress__doubleC"></span><span class="target" id="classMarmot_1_1Materials_1_1ADVonMises_1ab7bf2a7f48ecb36e4a898f8935579402"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">yieldStress</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials10ADVonMises11yieldStressE" title="Link to this definition"></a><br /></dt>
 <dd><p>Initial yield stress. </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials10ADVonMises4HLinE">
-<span id="_CPPv3N6Marmot9Materials10ADVonMises4HLinE"></span><span id="_CPPv2N6Marmot9Materials10ADVonMises4HLinE"></span><span id="Marmot::Materials::ADVonMises::HLin__doubleCR"></span><span class="target" id="classMarmot_1_1Materials_1_1ADVonMises_1a045a5329bbc35c80d2d23410a1756d17"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">HLin</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials10ADVonMises4HLinE" title="Link to this definition"></a><br /></dt>
+<span id="_CPPv3N6Marmot9Materials10ADVonMises4HLinE"></span><span id="_CPPv2N6Marmot9Materials10ADVonMises4HLinE"></span><span id="Marmot::Materials::ADVonMises::HLin__doubleC"></span><span class="target" id="classMarmot_1_1Materials_1_1ADVonMises_1a4f56e5538071bf993844c639a431ded7"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HLin</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials10ADVonMises4HLinE" title="Link to this definition"></a><br /></dt>
 <dd><p>First hardening parameter. </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials10ADVonMises16deltaYieldStressE">
-<span id="_CPPv3N6Marmot9Materials10ADVonMises16deltaYieldStressE"></span><span id="_CPPv2N6Marmot9Materials10ADVonMises16deltaYieldStressE"></span><span id="Marmot::Materials::ADVonMises::deltaYieldStress__doubleCR"></span><span class="target" id="classMarmot_1_1Materials_1_1ADVonMises_1adc3f343d102f92ae15d5c0703a92e940"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">deltaYieldStress</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials10ADVonMises16deltaYieldStressE" title="Link to this definition"></a><br /></dt>
+<span id="_CPPv3N6Marmot9Materials10ADVonMises16deltaYieldStressE"></span><span id="_CPPv2N6Marmot9Materials10ADVonMises16deltaYieldStressE"></span><span id="Marmot::Materials::ADVonMises::deltaYieldStress__doubleC"></span><span class="target" id="classMarmot_1_1Materials_1_1ADVonMises_1a76b58c15ef7869c55c95f27a8582806f"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deltaYieldStress</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials10ADVonMises16deltaYieldStressE" title="Link to this definition"></a><br /></dt>
 <dd><p>Second hardening parameter. </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials10ADVonMises5deltaE">
-<span id="_CPPv3N6Marmot9Materials10ADVonMises5deltaE"></span><span id="_CPPv2N6Marmot9Materials10ADVonMises5deltaE"></span><span id="Marmot::Materials::ADVonMises::delta__doubleCR"></span><span class="target" id="classMarmot_1_1Materials_1_1ADVonMises_1a4c82289298863a0177ecb79e23273fb7"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">delta</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials10ADVonMises5deltaE" title="Link to this definition"></a><br /></dt>
+<span id="_CPPv3N6Marmot9Materials10ADVonMises5deltaE"></span><span id="_CPPv2N6Marmot9Materials10ADVonMises5deltaE"></span><span id="Marmot::Materials::ADVonMises::delta__doubleC"></span><span class="target" id="classMarmot_1_1Materials_1_1ADVonMises_1a81ca7ba8839a47e325e97b4bcfa22f41"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">delta</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials10ADVonMises5deltaE" title="Link to this definition"></a><br /></dt>
 <dd><p>Third hardening parameter. </p>
 </dd></dl>
 
@@ -315,7 +318,7 @@
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4I0ENK6Marmot9Materials10ADVonMises2fyE1T1T">
 <span id="_CPPv3I0ENK6Marmot9Materials10ADVonMises2fyE1T"></span><span id="_CPPv2I0ENK6Marmot9Materials10ADVonMises2fyE1T"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classMarmot_1_1Materials_1_1ADVonMises_1a3c8d17d48401effc06213f389dd93646"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0ENK6Marmot9Materials10ADVonMises2fyE1T1T" title="Marmot::Materials::ADVonMises::fy::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fy</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0ENK6Marmot9Materials10ADVonMises2fyE1T1T" title="Marmot::Materials::ADVonMises::fy::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">kappa_</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4I0ENK6Marmot9Materials10ADVonMises2fyE1T1T" title="Link to this definition"></a><br /></dt>
-<dd><p>Hardening function. </p>
+<dd><p>Hardening function, with the yield stress floored at zero for softening laws. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>T</strong> – Scalar type (double or an automatic differentiation type). </p>

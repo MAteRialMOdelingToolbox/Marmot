@@ -160,9 +160,9 @@
 <para>Equilibrated two-face hypoelastic interface material. </para>
     </briefdescription>
     <detaileddescription>
-<para>The normal-gradient jump <formula id="440">$z = g^+ - g^-$</formula> between the faces (see <ref refid="class_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic" kindref="compound">TwoFaceInterfaceMaterialHypoElastic</ref>) is an internal variable, which is condensed at every stress update by the local solve of the base class, which enforces the traction equilibrium   <formula id="441">\[  \sigma^+ n = \sigma^- n .
+<para>The normal-gradient jump <formula id="123">$z = g^+ - g^-$</formula> between the faces (see <ref refid="class_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic" kindref="compound">TwoFaceInterfaceMaterialHypoElastic</ref>) is an internal variable, which is condensed at every stress update by the local solve of the base class, which enforces the traction equilibrium   <formula id="124">\[  \sigma^+ n = \sigma^- n .
 \]</formula></para>
-<para>After the local solve the generalized stress and the condensed tangent are returned. The tangent has nonzero cross blocks between <formula id="3">$A^+$</formula> and <formula id="4">$A^-$</formula>, which the equilibrium constraint introduces. </para>
+<para>After the local solve the generalized stress and the condensed tangent are returned. The tangent has nonzero cross blocks between <formula id="49">$A^+$</formula> and <formula id="50">$A^-$</formula>, which the equilibrium constraint introduces. </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="1">
@@ -221,7 +221,7 @@
       <member refid="class_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1aea6a6368ca4df80b2696a7a0f2149f2a" prot="public" virt="non-virtual"><scope>Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic</scope><name>initializeYourself</name></member>
       <member refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1ab34ea638ac6117700d71bcbb89793506" prot="protected" virt="non-virtual"><scope>Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic</scope><name>InterfaceLayerMaterialHypoElastic</name></member>
       <member refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a574f6c090bbb565cc3574a0332da9703" prot="public" virt="non-virtual"><scope>Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic</scope><name>materialNumber</name></member>
-      <member refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a4de1e65f14f2bf442cff71accb6d2212" prot="protected" virt="non-virtual"><scope>Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic</scope><name>materialProperties</name></member>
+      <member refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a7980f5089552db6946fcc6aa8d83cccd" prot="protected" virt="non-virtual"><scope>Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic</scope><name>materialProperties</name></member>
       <member refid="class_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1a1ce04806edd857acb19c4936795608ad" prot="protected" virt="non-virtual"><scope>Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic</scope><name>Matrix21dRowMajor</name></member>
       <member refid="class_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1a6ed790279552a001481a936584cdfdd5" prot="protected" virt="non-virtual"><scope>Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic</scope><name>Matrix21x3RowMajor</name></member>
       <member refid="class_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1a504ad2c958754cfc952d43dfdbb7901b" prot="protected" virt="non-virtual"><scope>Marmot::Materials::EquilibratedInterfaceMaterialHypoElastic</scope><name>Matrix3x21RowMajor</name></member>

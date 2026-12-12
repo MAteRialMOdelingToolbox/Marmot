@@ -21,7 +21,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="75" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="75" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="76" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="76" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_marmot_1_1_materials_1_1_transport_material_1a7d93988d00d4bb207faf122a6a8113cf" prot="public" static="no">
         <type>Eigen:: Matrix&lt; double, Eigen::Dynamic, Eigen::Dynamic, Eigen::ColMajor, <ref refid="class_marmot_1_1_materials_1_1_transport_material_1ae53b0405018e3de587a1c4c72e12d682" kindref="member">maxNumberOfFields</ref>, <ref refid="class_marmot_1_1_materials_1_1_transport_material_1ae53b0405018e3de587a1c4c72e12d682" kindref="member">maxNumberOfFields</ref> &gt;</type>
@@ -37,7 +37,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="77" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="77" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="78" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="78" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_marmot_1_1_materials_1_1_transport_material_1aaa5817ea5d805c3c473ed23b5ad10080" prot="public" static="no">
         <type>Eigen::Matrix&lt; double, Eigen::Dynamic, 1, Eigen::ColMajor, 3 *<ref refid="class_marmot_1_1_materials_1_1_transport_material_1ae53b0405018e3de587a1c4c72e12d682" kindref="member">maxNumberOfFields</ref>, 1 &gt;</type>
@@ -52,7 +52,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="80" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="80" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="81" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="81" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_marmot_1_1_materials_1_1_transport_material_1ad1fc8be49cc7e07504f72a3e0ecd2143" prot="public" static="no">
         <type>Eigen:: Matrix&lt; double, Eigen::Dynamic, Eigen::Dynamic, Eigen::ColMajor, 3 *<ref refid="class_marmot_1_1_materials_1_1_transport_material_1ae53b0405018e3de587a1c4c72e12d682" kindref="member">maxNumberOfFields</ref>, <ref refid="class_marmot_1_1_materials_1_1_transport_material_1ae53b0405018e3de587a1c4c72e12d682" kindref="member">maxNumberOfFields</ref> &gt;</type>
@@ -68,7 +68,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="82" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="82" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="83" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="83" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_marmot_1_1_materials_1_1_transport_material_1a6f15347391d869b6044c3a957fa92235" prot="public" static="no">
         <type>Eigen:: Matrix&lt; double, Eigen::Dynamic, Eigen::Dynamic, Eigen::ColMajor, 3 *<ref refid="class_marmot_1_1_materials_1_1_transport_material_1ae53b0405018e3de587a1c4c72e12d682" kindref="member">maxNumberOfFields</ref>, 3 *<ref refid="class_marmot_1_1_materials_1_1_transport_material_1ae53b0405018e3de587a1c4c72e12d682" kindref="member">maxNumberOfFields</ref> &gt;</type>
@@ -84,24 +84,24 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="85" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="85" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="86" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="86" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-attrib">
-      <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_transport_material_1a6133eea8759a9dac75dc7270de4d596f" prot="protected" static="no" mutable="no">
-        <type>const double *</type>
-        <definition>const double* Marmot::Materials::TransportMaterial::materialProperties</definition>
+      <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_transport_material_1a9916c61b777cc55a6ded187dba894d15" prot="protected" static="no" mutable="no">
+        <type>const std::vector&lt; double &gt;</type>
+        <definition>const std::vector&lt; double &gt; Marmot::Materials::TransportMaterial::materialProperties</definition>
         <argsstring></argsstring>
         <name>materialProperties</name>
         <qualifiedname>Marmot::Materials::TransportMaterial::materialProperties</qualifiedname>
         <briefdescription>
-<para>Pointer to the array of material properties. </para>
+<para>The material properties, a copy owned by the material. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="65" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="65" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="66" column="23" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="66" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_transport_material_1a9f594fc2bc101d854f9d54a42b73adfe" prot="protected" static="no" mutable="no">
         <type>const int</type>
@@ -116,7 +116,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="66" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="66" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="67" column="33" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="67" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -133,7 +133,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="69" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="69" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="70" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="70" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_transport_material_1a0843bde0058b4b55f2eb21dbbc2e90c3" prot="public" static="no" mutable="no">
         <type>Marmot::Utilities::StateLayoutDynamic</type>
@@ -148,7 +148,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="105" column="43" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="105" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="106" column="43" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="106" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
@@ -166,7 +166,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="72" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="72" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="73" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="73" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -221,7 +221,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="94" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="94" bodyend="99"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="95" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="95" bodyend="100"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_transport_material_1a1c935113a0c32b491659ab69b5f7a79c" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type></type>
@@ -236,7 +236,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="102" column="13"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="103" column="13"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_transport_material_1a8f48d57abaf6bd78fd8fdbe28eb0e673" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>int</type>
@@ -254,7 +254,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="140" column="17"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="141" column="17"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_transport_material_1a7d819ef9967bad5e8fea16e918902b57" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>bool</type>
@@ -272,7 +272,7 @@ Elements use it to tell the two meanings of a zero time increment apart: with st
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="148" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="148" bodyend="148"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="149" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="149" bodyend="149"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_transport_material_1a0b6810c8260eefc2dc548ae14bbac881" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -337,7 +337,7 @@ Elements use it to tell the two meanings of a zero time increment apart: with st
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="158" column="18"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="159" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_transport_material_1a62aa7e593f828e24fda84f6b0b97864c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -378,7 +378,7 @@ Elements use it to tell the two meanings of a zero time increment apart: with st
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="168" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="168" bodyend="178"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="169" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="169" bodyend="179"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_transport_material_1a6f41ac9df7cc72fba2023ad721ff391a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Marmot::Utilities::StateView</type>
@@ -421,7 +421,7 @@ Elements use it to tell the two meanings of a zero time increment apart: with st
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="186" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="186" bodyend="189"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="187" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="187" bodyend="190"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_transport_material_1a7cf1c7fa9e2459379e1ed93b20953330" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>int</type>
@@ -439,7 +439,7 @@ Elements use it to tell the two meanings of a zero time increment apart: with st
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="195" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="195" bodyend="195"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="196" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="196" bodyend="196"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_transport_material_1a06a63b26ee84f8aa3b1cc19c6a526e89" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -482,7 +482,7 @@ Elements use it to tell the two meanings of a zero time increment apart: with st
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="204" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="204" bodyend="208"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="205" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="205" bodyend="209"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -501,7 +501,7 @@ Elements use it to tell the two meanings of a zero time increment apart: with st
 3a+2$</formula> of the gradient and flux vectors.</para>
 <para>The interface has its own small structs instead of the state3D/timeInfo of the mechanical materials, because none of its quantities is a stress. The sizes are dynamic with a fixed maximum (maxNumberOfFields), so that they live on the stack. </para>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="62" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="62" bodyend="209"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" line="63" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotTransportCore/include/Marmot/MarmotTransportMaterial.h" bodystart="63" bodyend="210"/>
     <listofallmembers>
       <member refid="class_marmot_1_1_materials_1_1_transport_material_1a0b6810c8260eefc2dc548ae14bbac881" prot="public" virt="pure-virtual"><scope>Marmot::Materials::TransportMaterial</scope><name>computeTransport</name></member>
       <member refid="class_marmot_1_1_materials_1_1_transport_material_1a7d93988d00d4bb207faf122a6a8113cf" prot="public" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial</scope><name>FieldMatrix</name></member>
@@ -516,7 +516,7 @@ Elements use it to tell the two meanings of a zero time increment apart: with st
       <member refid="class_marmot_1_1_materials_1_1_transport_material_1a62aa7e593f828e24fda84f6b0b97864c" prot="public" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial</scope><name>initializeResponse</name></member>
       <member refid="class_marmot_1_1_materials_1_1_transport_material_1a06a63b26ee84f8aa3b1cc19c6a526e89" prot="public" virt="virtual"><scope>Marmot::Materials::TransportMaterial</scope><name>initializeYourself</name></member>
       <member refid="class_marmot_1_1_materials_1_1_transport_material_1adbe07c3a485726dc19c910de040e9cee" prot="public" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial</scope><name>materialNumber</name></member>
-      <member refid="class_marmot_1_1_materials_1_1_transport_material_1a6133eea8759a9dac75dc7270de4d596f" prot="protected" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial</scope><name>materialProperties</name></member>
+      <member refid="class_marmot_1_1_materials_1_1_transport_material_1a9916c61b777cc55a6ded187dba894d15" prot="protected" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial</scope><name>materialProperties</name></member>
       <member refid="class_marmot_1_1_materials_1_1_transport_material_1ae53b0405018e3de587a1c4c72e12d682" prot="public" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial</scope><name>maxNumberOfFields</name></member>
       <member refid="class_marmot_1_1_materials_1_1_transport_material_1a9f594fc2bc101d854f9d54a42b73adfe" prot="protected" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial</scope><name>nMaterialProperties</name></member>
       <member refid="class_marmot_1_1_materials_1_1_transport_material_1a0843bde0058b4b55f2eb21dbbc2e90c3" prot="public" virt="non-virtual"><scope>Marmot::Materials::TransportMaterial</scope><name>stateLayout</name></member>

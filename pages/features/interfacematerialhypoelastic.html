@@ -151,8 +151,10 @@ The bulk material returns the stress <span class="math notranslate nohighlight">
 <p>The interface returns the traction-like <strong>force</strong> and the <strong>surface stress</strong>,</p>
 <div class="math notranslate nohighlight">
 \[\mathbf{t} = \sig\, \mathbf{n}, \qquad \mathbf{s} = h\, \sig,\]</div>
-<p>where the surface stress is stored scaled by the thickness <span class="math notranslate nohighlight">\(h\)</span> and unscaled again when it is
-read back as the bulk stress at the start of the next increment.</p>
+<p>where the surface stress is scaled by the thickness <span class="math notranslate nohighlight">\(h\)</span>. Both are outputs: the material keeps the full stress
+<span class="math notranslate nohighlight">\(\sig\)</span> of the layer (six Voigt components) in its own state <code class="docutils literal notranslate"><span class="pre">stress</span></code>, from which the bulk material starts the
+next increment. A 2D element, which stores only the in-plane block of the surface stress, thus keeps the out-of-plane
+stress <span class="math notranslate nohighlight">\(\sigma_{33}\)</span> of the plane-strain layer.</p>
 </section>
 <section id="tangents">
 <h3>Tangents<a class="headerlink" href="#tangents" title="Link to this heading"></a></h3>
@@ -180,7 +182,7 @@ page.</p>
 before the array is passed to the bulk material. For example, the
 <a class="reference internal" href="linearviscoelasticwiechert.html#linearviscoelasticwiechert"><span class="std std-ref">Linear Viscoelastic Wiechert model</span></a> is used as
 <code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">nu,</span> <span class="pre">h,</span> <span class="pre">m,</span> <span class="pre">n,</span> <span class="pre">nMaxwell,</span> <span class="pre">minTau,</span> <span class="pre">timeToDays]</span></code>. The state variables of the bulk material are
-stored in the state-variable block <code class="docutils literal notranslate"><span class="pre">baseMaterialStateVars</span></code>.</p>
+stored in the state-variable block <code class="docutils literal notranslate"><span class="pre">baseMaterialStateVars</span></code>, followed by the stress of the layer, <code class="docutils literal notranslate"><span class="pre">stress</span></code>.</p>
 </section>
 <section id="implementation">
 <h2>Implementation<a class="headerlink" href="#implementation" title="Link to this heading"></a></h2>
@@ -257,7 +259,7 @@ stored in the state-variable block <code class="docutils literal notranslate"><s
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic13computeStressER5StateR8TangentsRK11DeformationRK13TimeIncrement">
 <span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic13computeStressER5StateR8TangentsRK11DeformationRK13TimeIncrement"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic13computeStressER5StateR8TangentsRK11DeformationRK13TimeIncrement"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::computeStress__StateR.TangentsR.DeformationCR.TimeIncrementCR"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1af028e3596d67b1c751c9f74535d3c130"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">computeStress</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic5StateE" title="Marmot::Materials::InterfaceMaterialHypoElastic::State"><span class="n"><span class="pre">State</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">state</span></span>, <a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic8TangentsE" title="Marmot::Materials::InterfaceMaterialHypoElastic::Tangents"><span class="n"><span class="pre">Tangents</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">tangents</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mechanicscore.html#_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic11DeformationE" title="Marmot::Materials::InterfaceMaterialHypoElastic::Deformation"><span class="n"><span class="pre">Deformation</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">deformation</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">TimeIncrement</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">timeIncrement</span></span><span class="sig-paren">)</span><br /></dt>
-<dd><p>For a given interface displacement jump increment and surface strain increment, compute the conjugate interface quantities and algorithmic tangent terms. </p>
+<dd><p>For a given interface displacement jump increment and surface strain increment, compute the conjugate interface quantities and algorithmic tangent terms. The base material starts from the stress of the layer kept in the state <code class="docutils literal notranslate"><span class="pre">stress</span></code>. </p>
 </dd></dl>
 
 <dl class="cpp function">
@@ -292,7 +294,7 @@ stored in the state-variable block <code class="docutils literal notranslate"><s
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic18initializeYourselfEPdi">
 <span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic18initializeYourselfEPdi"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic18initializeYourselfEPdi"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::initializeYourself__doubleP.i"></span><span class="target" id="classMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1aaeb3f957fa33986033e61881f01cdb23"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">initializeYourself</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">stateVars</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nStateVars</span></span><span class="sig-paren">)</span><br /></dt>
 <dd><p>Initialize the state variables at a material point. </p>
-<p>The default implementation initializes all state variables to zero. </p>
+<p>Initializes the state variables of the base material and sets the stress of the layer to zero. </p>
 </dd></dl>
 
 <dl class="cpp function">
@@ -319,25 +321,25 @@ stored in the state-variable block <code class="docutils literal notranslate"><s
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic5StateE">
 <span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic5StateE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic5StateE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::State"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1State"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">State</span></span></span><br /></dt>
-<dd><p>Interface response: holds the previous values on entry and the updated ones on exit. </p>
+<dd><p>Interface response. The force and the surface stress are outputs; the material keeps the stress of the layer in its own state variables (state <code class="docutils literal notranslate"><span class="pre">stress</span></code>), so that a host which stores only a part of the surface stress, as a 2D element does, cannot lose the out-of-plane components between increments. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic5State5forceE">
 <span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic5State5forceE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic5State5forceE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::State::force__Tensor3d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1State_1a91747d8ea48e78f32aebf1897de774ba"></span><span class="n"><span class="pre">Tensor3d</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">force</span></span></span><br /></dt>
-<dd><p>traction on the interface </p>
+<dd><p>output: traction on the interface </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic5State13surfaceStressE">
 <span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic5State13surfaceStressE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic5State13surfaceStressE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::State::surfaceStress__Tensor33d"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1State_1a9fb076a93490374dd0fe948853f0b5b4"></span><span class="n"><span class="pre">Tensor33d</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">surfaceStress</span></span></span><br /></dt>
-<dd><p>surface stress </p>
+<dd><p>output: surface stress </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials28InterfaceMaterialHypoElastic5State9stateVarsE">
 <span id="_CPPv3N6Marmot9Materials28InterfaceMaterialHypoElastic5State9stateVarsE"></span><span id="_CPPv2N6Marmot9Materials28InterfaceMaterialHypoElastic5State9stateVarsE"></span><span id="Marmot::Materials::InterfaceMaterialHypoElastic::State::stateVars__doubleP"></span><span class="target" id="structMarmot_1_1Materials_1_1InterfaceMaterialHypoElastic_1_1State_1a6dc7692fc302112d8248db7de62acd60"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">stateVars</span></span></span><br /></dt>
-<dd><p>pointer to the state variables </p>
+<dd><p>pointer to the state variables, updated </p>
 </dd></dl>
 
 </div>

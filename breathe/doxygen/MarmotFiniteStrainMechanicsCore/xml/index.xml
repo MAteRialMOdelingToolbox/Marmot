@@ -79,7 +79,6 @@
     <member refid="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1a0be4c193c6a09db7af1736f89fdae180" kind="typedef"><name>AlgorithmicModuli</name></member>
     <member refid="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1a313e8f15ef5879ccf11b49a8d6a9328b" kind="typedef"><name>Deformation</name></member>
     <member refid="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1ab1b4d04c367f59a6cf9604d70f4a0542" kind="typedef"><name>TimeIncrement</name></member>
-    <member refid="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1aef8719fab9320791ffb17dad62428f8d" kind="typedef"><name>NonlocalVector</name></member>
     <member refid="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1af71f45a566e816395fcaa7682a9c7d8f" kind="variable"><name>logarithmicStrainSlot</name></member>
     <member refid="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1ab8d0e886742a3b11eee55d9f144fa7d8" kind="variable"><name>rotatedStressSlot</name></member>
     <member refid="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1a12b14c9db1ca86760d34d0bf6a1ed557" kind="variable"><name>nonlocalFieldSlot</name></member>
@@ -194,7 +193,7 @@
     <member refid="struct_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_volumetric_1_1_liu_hofstetter_mang_1a0e8943e40059f459eb7121101a02f636" kind="function"><name>scalarDerivatives</name></member>
   </compound>
   <compound refid="class_marmot_1_1_materials_1_1_material_finite_strain" kind="class"><name>Marmot::Materials::MaterialFiniteStrain</name>
-    <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1a41f788bb3c393b08b579f708e4a6a187" kind="variable"><name>materialProperties</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1aaf06ba1cf3b777dacfe4b6712cef18ff" kind="variable"><name>materialProperties</name></member>
     <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1a8db69ec3edfc5f28c6cce88da5224eb7" kind="variable"><name>nMaterialProperties</name></member>
     <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1a635f47030436563d4f79acef59a6aeef" kind="variable"><name>materialNumber</name></member>
     <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1a9923b35e9bef5a429caadca4c3d3d74a" kind="variable"><name>stateLayout</name></member>
@@ -203,6 +202,7 @@
     <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1af123a7f01a7534862ec08e82fcc0a443" kind="function"><name>computeStress</name></member>
     <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1a6e355595e26df823bae850e03aeacd85" kind="function"><name>computeStressExplicit</name></member>
     <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1aa32851be167d4234e11182aeeb7a32e4" kind="function"><name>computeStress</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1aaeac89c96520f4ce6600e3b7ffc5eb4f" kind="function"><name>computeStressExplicit</name></member>
     <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1a99c3482792aa78a09d730eef27da2e6f" kind="function"><name>computePlaneStrain</name></member>
     <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1a3bf3cf62925f7d455ec4c90174a45bd8" kind="function"><name>computePlaneStrainExplicit</name></member>
     <member refid="class_marmot_1_1_materials_1_1_material_finite_strain_1a5a4e6bf35af6720e3f3b2c2b530f1ff5" kind="function"><name>computePlaneStrain</name></member>
@@ -246,7 +246,7 @@
   <compound refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain" kind="class"><name>Marmot::Materials::MaterialGradientEnhancedFiniteStrain</name>
     <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1aef8719fab9320791ffb17dad62428f8d" kind="typedef"><name>NonlocalVector</name></member>
     <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1a0e3cbf4fea7000530ab8777de32a323b" kind="typedef"><name>NonlocalMatrix</name></member>
-    <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1a54dca7bdbd14c35a638214683b351451" kind="variable"><name>materialProperties</name></member>
+    <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1af6506b6aeb1be15239cf112e31386350" kind="variable"><name>materialProperties</name></member>
     <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1a60300da441e8b673e97f66d262dc9ed6" kind="variable"><name>nMaterialProperties</name></member>
     <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1a67ba693dc7710c92339f4071f41072eb" kind="variable"><name>materialNumber</name></member>
     <member refid="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1a13520a6d51d73f717eb3999ea1e84ce0" kind="variable"><name>stateLayout</name></member>

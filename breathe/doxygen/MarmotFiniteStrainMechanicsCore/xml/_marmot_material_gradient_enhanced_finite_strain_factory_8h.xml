@@ -25,19 +25,21 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
       </node>
       <node id="1">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotFiniteStrainMechanicsCore/include/Marmot/MarmotMaterialGradientEnhancedFiniteStrainFactory.h</label>
         <link refid="_marmot_material_gradient_enhanced_finite_strain_factory_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
         <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
+        <childnode refid="13" relation="include">
         </childnode>
       </node>
       <node id="5">
@@ -55,10 +57,10 @@
       <node id="7">
         <label>array</label>
       </node>
-      <node id="10">
+      <node id="11">
         <label>cassert</label>
       </node>
-      <node id="11">
+      <node id="12">
         <label>functional</label>
       </node>
       <node id="8">
@@ -67,8 +69,11 @@
       <node id="9">
         <label>tuple</label>
       </node>
-      <node id="12">
+      <node id="13">
         <label>unordered_map</label>
+      </node>
+      <node id="10">
+        <label>vector</label>
       </node>
     </incdepgraph>
     <innerclass refid="class_marmot_1_1_registry_1_1_material_gradient_enhanced_finite_strain_factory" prot="public">Marmot::Registry::MaterialGradientEnhancedFiniteStrainFactory</innerclass>

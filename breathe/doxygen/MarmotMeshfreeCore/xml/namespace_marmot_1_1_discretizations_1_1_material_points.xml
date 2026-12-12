@@ -42,7 +42,7 @@
 <parametername direction="in">dTau_dF</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The 3D tangent <formula id="242">$ \partial \tau_{ij} / \partial F_{kL} $</formula> of the material. </para>
+<para>The 3D tangent <formula id="424">$ \partial \tau_{ij} / \partial F_{kL} $</formula> of the material. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -67,6 +67,6 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotOutOfPlaneTangents.h" line="29" column="1"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMaterialPoint.h" line="30" column="1"/>
   </compounddef>
 </doxygen>

@@ -6,20 +6,20 @@
     <innerclass refid="struct_marmot_1_1_materials_1_1_bond_slip_law_1_1_state" prot="public">Marmot::Materials::BondSlipLaw::State</innerclass>
     <innerclass refid="struct_marmot_1_1_materials_1_1_bond_slip_law_1_1_time_increment" prot="public">Marmot::Materials::BondSlipLaw::TimeIncrement</innerclass>
     <sectiondef kind="protected-attrib">
-      <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_bond_slip_law_1a0ea4374c1aa85a86206e5c61f3c7f2a1" prot="protected" static="no" mutable="no">
-        <type>const double *</type>
-        <definition>const double* Marmot::Materials::BondSlipLaw::materialProperties</definition>
+      <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_bond_slip_law_1acf0a935fd2d5631a67f8448248a6bdcd" prot="protected" static="no" mutable="no">
+        <type>const std::vector&lt; double &gt;</type>
+        <definition>const std::vector&lt; double &gt; Marmot::Materials::BondSlipLaw::materialProperties</definition>
         <argsstring></argsstring>
         <name>materialProperties</name>
         <qualifiedname>Marmot::Materials::BondSlipLaw::materialProperties</qualifiedname>
         <briefdescription>
-<para>Pointer to the array of material properties. </para>
+<para>The material properties, a copy owned by the material. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="52" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" bodystart="52" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="53" column="23" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" bodystart="53" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_bond_slip_law_1a76f452320867d7889d01e7909d111772" prot="protected" static="no" mutable="no">
         <type>const int</type>
@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="53" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" bodystart="53" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="54" column="33" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" bodystart="54" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -51,7 +51,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="56" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" bodystart="56" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="57" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" bodystart="57" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_bond_slip_law_1ade5068cde5920066e0541074284e9690" prot="public" static="no" mutable="no">
         <type>Marmot::Utilities::StateLayoutDynamic</type>
@@ -66,7 +66,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="75" column="43" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" bodystart="75" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="76" column="43" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" bodystart="76" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -121,7 +121,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="64" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" bodystart="64" bodyend="69"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="65" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" bodystart="65" bodyend="70"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_bond_slip_law_1aa019736c12fc11a51e1c51fd44752487" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type></type>
@@ -136,7 +136,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="72" column="13"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="73" column="13"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_bond_slip_law_1a4d4c8f757e7bb8d4b3daba83f7da9757" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -181,7 +181,7 @@
 <parametername direction="out">dBondStress_dSlip</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>algorithmic tangent  <formula id="59">$\frac{\partial \boldsymbol{\tau}}{\partial
+<para>algorithmic tangent  <formula id="69">$\frac{\partial \boldsymbol{\tau}}{\partial
 \boldsymbol{s}}$</formula> </para>
 </parameterdescription>
 </parameteritem>
@@ -214,7 +214,7 @@ The slip increment and the time increment are passed for rate-dependent laws; ra
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="104" column="18"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="105" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_bond_slip_law_1a6b4bb39d633ef74abd573050ae037d41" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Marmot::Utilities::StateView</type>
@@ -257,7 +257,7 @@ The slip increment and the time increment are passed for rate-dependent laws; ra
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="116" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" bodystart="116" bodyend="119"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="117" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" bodystart="117" bodyend="120"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_bond_slip_law_1a7513de08a3566fffa5fc2b167910a5a1" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>int</type>
@@ -275,7 +275,7 @@ The slip increment and the time increment are passed for rate-dependent laws; ra
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="125" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" bodystart="125" bodyend="125"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="126" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" bodystart="126" bodyend="126"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_bond_slip_law_1a741e07b417794f46dbe94c7dbd222c87" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -318,7 +318,7 @@ The slip increment and the time increment are passed for rate-dependent laws; ra
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="134" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" bodystart="134" bodyend="138"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="135" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" bodystart="135" bodyend="139"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -329,7 +329,7 @@ The slip increment and the time increment are passed for rate-dependent laws; ra
 <para>Bond-slip laws are pluggable: they live as modules in the materials category and register themselves in the <ref refid="class_marmot_1_1_registry_1_1_bond_slip_law_factory" kindref="compound">Marmot::Registry::BondSlipLawFactory</ref>, from which bond elements create them by name.</para>
 <para>The interface has its own small <ref refid="struct_marmot_1_1_materials_1_1_bond_slip_law_1_1_state" kindref="compound">State</ref> and <ref refid="struct_marmot_1_1_materials_1_1_bond_slip_law_1_1_time_increment" kindref="compound">TimeIncrement</ref> structs instead of the state3D/timeInfo of the continuum materials, because its stress measure is a traction vector per unit bar surface, not a stress tensor. </para>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="49" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" bodystart="49" bodyend="139"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" line="50" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotBondSlipLaw.h" bodystart="50" bodyend="140"/>
     <listofallmembers>
       <member refid="class_marmot_1_1_materials_1_1_bond_slip_law_1a5e3ca904e9a3ea5a76d2e186cb90cfe8" prot="public" virt="non-virtual"><scope>Marmot::Materials::BondSlipLaw</scope><name>BondSlipLaw</name></member>
       <member refid="class_marmot_1_1_materials_1_1_bond_slip_law_1a4d4c8f757e7bb8d4b3daba83f7da9757" prot="public" virt="pure-virtual"><scope>Marmot::Materials::BondSlipLaw</scope><name>computeBondStress</name></member>
@@ -337,7 +337,7 @@ The slip increment and the time increment are passed for rate-dependent laws; ra
       <member refid="class_marmot_1_1_materials_1_1_bond_slip_law_1a6b4bb39d633ef74abd573050ae037d41" prot="public" virt="non-virtual"><scope>Marmot::Materials::BondSlipLaw</scope><name>getStateView</name></member>
       <member refid="class_marmot_1_1_materials_1_1_bond_slip_law_1a741e07b417794f46dbe94c7dbd222c87" prot="public" virt="virtual"><scope>Marmot::Materials::BondSlipLaw</scope><name>initializeYourself</name></member>
       <member refid="class_marmot_1_1_materials_1_1_bond_slip_law_1aa53c317e7f069e19dd57aed5460eda59" prot="public" virt="non-virtual"><scope>Marmot::Materials::BondSlipLaw</scope><name>materialNumber</name></member>
-      <member refid="class_marmot_1_1_materials_1_1_bond_slip_law_1a0ea4374c1aa85a86206e5c61f3c7f2a1" prot="protected" virt="non-virtual"><scope>Marmot::Materials::BondSlipLaw</scope><name>materialProperties</name></member>
+      <member refid="class_marmot_1_1_materials_1_1_bond_slip_law_1acf0a935fd2d5631a67f8448248a6bdcd" prot="protected" virt="non-virtual"><scope>Marmot::Materials::BondSlipLaw</scope><name>materialProperties</name></member>
       <member refid="class_marmot_1_1_materials_1_1_bond_slip_law_1a76f452320867d7889d01e7909d111772" prot="protected" virt="non-virtual"><scope>Marmot::Materials::BondSlipLaw</scope><name>nMaterialProperties</name></member>
       <member refid="class_marmot_1_1_materials_1_1_bond_slip_law_1ade5068cde5920066e0541074284e9690" prot="public" virt="non-virtual"><scope>Marmot::Materials::BondSlipLaw</scope><name>stateLayout</name></member>
       <member refid="class_marmot_1_1_materials_1_1_bond_slip_law_1aa019736c12fc11a51e1c51fd44752487" prot="public" virt="virtual"><scope>Marmot::Materials::BondSlipLaw</scope><name>~BondSlipLaw</name></member>

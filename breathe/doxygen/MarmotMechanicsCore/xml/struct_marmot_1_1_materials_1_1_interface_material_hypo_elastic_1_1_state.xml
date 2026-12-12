@@ -11,13 +11,13 @@
         <name>force</name>
         <qualifiedname>Marmot::Materials::InterfaceMaterialHypoElastic::State::force</qualifiedname>
         <briefdescription>
-<para>traction on the interface </para>
+<para>output: traction on the interface </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHypoElastic.h" line="88" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHypoElastic.h" bodystart="88" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHypoElastic.h" line="92" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHypoElastic.h" bodystart="92" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_interface_material_hypo_elastic_1_1_state_1a9fb076a93490374dd0fe948853f0b5b4" prot="public" static="no" mutable="no">
         <type><ref refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a410b0b81580a10afa1c4b88a7e452580" kindref="member">Tensor33d</ref></type>
@@ -26,13 +26,13 @@
         <name>surfaceStress</name>
         <qualifiedname>Marmot::Materials::InterfaceMaterialHypoElastic::State::surfaceStress</qualifiedname>
         <briefdescription>
-<para>surface stress </para>
+<para>output: surface stress </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHypoElastic.h" line="89" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHypoElastic.h" bodystart="89" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHypoElastic.h" line="93" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHypoElastic.h" bodystart="93" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_interface_material_hypo_elastic_1_1_state_1a6dc7692fc302112d8248db7de62acd60" prot="public" static="no" mutable="no">
         <type>double *</type>
@@ -41,21 +41,21 @@
         <name>stateVars</name>
         <qualifiedname>Marmot::Materials::InterfaceMaterialHypoElastic::State::stateVars</qualifiedname>
         <briefdescription>
-<para>pointer to the state variables </para>
+<para>pointer to the state variables, updated </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHypoElastic.h" line="90" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHypoElastic.h" bodystart="90" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHypoElastic.h" line="94" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHypoElastic.h" bodystart="94" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Interface response: holds the previous values on entry and the updated ones on exit. </para>
+<para>Interface response. The force and the surface stress are outputs; the material keeps the stress of the layer in its own state variables (state <computeroutput>stress</computeroutput>), so that a host which stores only a part of the surface stress, as a 2D element does, cannot lose the out-of-plane components between increments. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHypoElastic.h" line="87" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHypoElastic.h" bodystart="87" bodyend="91"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHypoElastic.h" line="91" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceMaterialHypoElastic.h" bodystart="91" bodyend="95"/>
     <listofallmembers>
       <member refid="struct_marmot_1_1_materials_1_1_interface_material_hypo_elastic_1_1_state_1a91747d8ea48e78f32aebf1897de774ba" prot="public" virt="non-virtual"><scope>Marmot::Materials::InterfaceMaterialHypoElastic::State</scope><name>force</name></member>
       <member refid="struct_marmot_1_1_materials_1_1_interface_material_hypo_elastic_1_1_state_1a6dc7692fc302112d8248db7de62acd60" prot="public" virt="non-virtual"><scope>Marmot::Materials::InterfaceMaterialHypoElastic::State</scope><name>stateVars</name></member>

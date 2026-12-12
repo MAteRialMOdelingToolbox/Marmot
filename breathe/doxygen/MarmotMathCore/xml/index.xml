@@ -353,6 +353,8 @@
     <member refid="_marmot_typedefs_8h_1ac10c6e6fcb9f24a6e745411a0442e881" kind="typedef"><name>mVector6dualConst</name></member>
     <member refid="_marmot_typedefs_8h_1ae192ab789425faed28e987da5b0387d5" kind="typedef"><name>Vector6t</name></member>
     <member refid="_marmot_typedefs_8h_1a9668f248233504e273c6c369a01dd073" kind="typedef"><name>VectorXt</name></member>
+    <member refid="_marmot_eigen_systems_8h_1a6875b17c5951047ce4a1196823a15083" kind="function"><name>computeEigenSystemJacobi</name></member>
+    <member refid="_marmot_eigen_systems_8h_1abc9ef5f4db091f0ac8fd68222ab51b72" kind="function"><name>computeEigenSystemWithCardano</name></member>
     <member refid="_marmot_math_8h_1ad3a65166e9b849eb54ccef942368b6e6" kind="function"><name>isNaN</name></member>
     <member refid="_marmot_math_8h_1aa14a646adfd201e379c86f6bd85d942a" kind="function"><name>linearInterpolation</name></member>
     <member refid="_marmot_math_8h_1a20088570076b71e5f4f0bb08fa7ba44d" kind="function"><name>exp</name></member>
@@ -375,8 +377,6 @@
     <member refid="_marmot_math_8h_1a963f6ddfedacd4c9afb3a13bcd1e705b" kind="function"><name>orthonormalCoordinateSystem</name></member>
     <member refid="_marmot_math_8h_1adebc2432366832f97c34c377d24d4261" kind="function"><name>transformToLocalSystem</name></member>
     <member refid="_marmot_math_8h_1abbe32fe2bc90fcd454c73e7703756ef4" kind="function"><name>transformToGlobalSystem</name></member>
-    <member refid="_marmot_eigen_systems_8h_1a6875b17c5951047ce4a1196823a15083" kind="function"><name>computeEigenSystemJacobi</name></member>
-    <member refid="_marmot_eigen_systems_8h_1abc9ef5f4db091f0ac8fd68222ab51b72" kind="function"><name>computeEigenSystemWithCardano</name></member>
   </compound>
   <compound refid="namespace_marmot_1_1_math_1_1_constants" kind="namespace"><name>Marmot::Math::Constants</name>
     <member refid="_marmot_constants_8h_1a0c341b2a24f3821a0084c6f0613fcc7a" kind="variable"><name>Pi</name></member>
@@ -397,11 +397,8 @@
   <compound refid="namespace_marmot_1_1_math_1_1_differentiation" kind="namespace"><name>Marmot::Math::Differentiation</name>
   </compound>
   <compound refid="namespace_marmot_1_1_math_1_1_differentiation_1_1_automatic" kind="namespace"><name>Marmot::Math::Differentiation::Automatic</name>
-    <member refid="_marmot_automatic_differentiation_8h_1a245828095f0e5ee2429d48564dd8f705" kind="typedef"><name>scalar_to_scalar_function_type</name></member>
-    <member refid="_marmot_automatic_differentiation_8h_1a75be42631adeb3731094f799dde28866" kind="typedef"><name>scalar_to_scalar_function_type_2nd</name></member>
-    <member refid="_marmot_automatic_differentiation_8h_1a7a447d8635245248d44e3e24d80b7491" kind="typedef"><name>vector_to_vector_function_type_dual</name></member>
-    <member refid="_marmot_automatic_differentiation_8h_1a5a8bca9843361b59abba6ffc23432a1f" kind="typedef"><name>fixed_size_vector_to_vector_function_type</name></member>
-    <member refid="_marmot_automatic_differentiation_8h_1a4c15d8657165879acd21f35a5461cf39" kind="typedef"><name>vector_to_vector_function_type_dual2nd</name></member>
+    <member refid="_marmot_automatic_differentiation_for_fastor_8h_1a54e13262a586159d588f8839e984bf97" kind="typedef"><name>tensor_to_scalar_function_type</name></member>
+    <member refid="_marmot_automatic_differentiation_for_fastor_8h_1af49c5de3a1ac470dc9c7eb242d41d96f" kind="typedef"><name>tensor_to_scalar_function_type_arbitrary_dual_order</name></member>
     <member refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kind="typedef"><name>HyperDual</name></member>
     <member refid="_marmot_automatic_differentiation_types_8h_1a37ea4e88d613408c6747a75c74ac2a87" kind="typedef"><name>dual</name></member>
     <member refid="_marmot_automatic_differentiation_types_8h_1aef03392987e4b70229336525201020b7" kind="typedef"><name>dual2nd</name></member>
@@ -413,12 +410,30 @@
     <member refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kind="typedef"><name>JacobianDual</name></member>
     <member refid="_marmot_automatic_differentiation_types_8h_1aa8b4e6c72434e65090ade67ed1ff2616" kind="typedef"><name>HessianDual</name></member>
     <member refid="_marmot_automatic_differentiation_types_8h_1a6e5cad8a7b11fddc19bb8ad9301dc649" kind="typedef"><name>ThirdDerivativeDual</name></member>
-    <member refid="_marmot_automatic_differentiation_for_fastor_8h_1a54e13262a586159d588f8839e984bf97" kind="typedef"><name>tensor_to_scalar_function_type</name></member>
-    <member refid="_marmot_automatic_differentiation_for_fastor_8h_1af49c5de3a1ac470dc9c7eb242d41d96f" kind="typedef"><name>tensor_to_scalar_function_type_arbitrary_dual_order</name></member>
+    <member refid="_marmot_automatic_differentiation_8h_1a245828095f0e5ee2429d48564dd8f705" kind="typedef"><name>scalar_to_scalar_function_type</name></member>
+    <member refid="_marmot_automatic_differentiation_8h_1a75be42631adeb3731094f799dde28866" kind="typedef"><name>scalar_to_scalar_function_type_2nd</name></member>
+    <member refid="_marmot_automatic_differentiation_8h_1a7a447d8635245248d44e3e24d80b7491" kind="typedef"><name>vector_to_vector_function_type_dual</name></member>
+    <member refid="_marmot_automatic_differentiation_8h_1a5a8bca9843361b59abba6ffc23432a1f" kind="typedef"><name>fixed_size_vector_to_vector_function_type</name></member>
+    <member refid="_marmot_automatic_differentiation_8h_1a4c15d8657165879acd21f35a5461cf39" kind="typedef"><name>vector_to_vector_function_type_dual2nd</name></member>
     <member refid="_marmot_automatic_differentiation_types_8h_1a31f6537eac02c5087256c716aca242d5" kind="variable"><name>isHyperDual</name></member>
     <member refid="_marmot_automatic_differentiation_types_8h_1af377268d4eda9f24b41a30e1cf584a15" kind="variable"><name>isHessianDual</name></member>
     <member refid="_marmot_automatic_differentiation_types_8h_1a9ee987f80921c571631bdb2a8b7d0c10" kind="variable"><name>isThirdDerivativeDual</name></member>
     <member refid="_marmot_automatic_differentiation_types_8h_1a04a8303cd67259921a12069b3d996fea" kind="variable"><name>isVectorDual</name></member>
+    <member refid="_marmot_automatic_differentiation_for_fastor_8h_1ae7f309cc5d813ba23957506a8cda04dd" kind="function"><name>increaseDualOrderWithShift</name></member>
+    <member refid="_marmot_automatic_differentiation_for_fastor_8h_1a8b2fab431420b39ab14c7c49f73c454b" kind="function"><name>df_dT</name></member>
+    <member refid="_marmot_automatic_differentiation_for_fastor_8h_1a025a66f7df066813a5f0400eb5e371c7" kind="function"><name>df_dT</name></member>
+    <member refid="_marmot_automatic_differentiation_for_fastor_8h_1a19fb5ea9d5a57ec670359c225ddc8890" kind="function"><name>dF_dT</name></member>
+    <member refid="_marmot_automatic_differentiation_for_fastor_8h_1ac7ad697f9a8bcf10a3b4390b9565fd89" kind="function"><name>dF_dSymmetricT</name></member>
+    <member refid="_marmot_automatic_differentiation_types_8h_1a775b2a053283c968c1d8782c31296aad" kind="function"><name>seed</name></member>
+    <member refid="_marmot_automatic_differentiation_types_8h_1aafac0e00cb28121c38afbbe54595b138" kind="function"><name>derivative</name></member>
+    <member refid="_marmot_automatic_differentiation_types_8h_1ac54c0fd1517d36fbda416cdf441fc6ea" kind="function"><name>value</name></member>
+    <member refid="_marmot_automatic_differentiation_types_8h_1a5486499b876a71fea5e83fc7a3025796" kind="function"><name>seedDirection</name></member>
+    <member refid="_marmot_automatic_differentiation_types_8h_1a55bb4c695fc82b6d20e229ccdb88d256" kind="function"><name>partialDerivative</name></member>
+    <member refid="_marmot_automatic_differentiation_types_8h_1ac39acc1041b386cf2ed62a632df34240" kind="function"><name>secondPartialDerivative</name></member>
+    <member refid="_marmot_automatic_differentiation_types_8h_1acc0b4e1f899ed3c01fde0761468d632c" kind="function"><name>thirdPartialDerivative</name></member>
+    <member refid="_marmot_automatic_differentiation_types_8h_1a58d6ce0546c9924bfc7c5f2af54afa36" kind="function"><name>coefficients</name></member>
+    <member refid="_marmot_automatic_differentiation_types_8h_1a33c85223bb0f81323572db4da22e5cf5" kind="function"><name>coefficients</name></member>
+    <member refid="_marmot_automatic_differentiation_types_8h_1a9b190fa42f4dc3d8006094c9856b0206" kind="function"><name>taylorDerivatives</name></member>
     <member refid="_marmot_automatic_differentiation_8h_1a2afdde05e6788d8b8cca4803bb8706d6" kind="function"><name>shiftTo2ndOrderDual</name></member>
     <member refid="_marmot_automatic_differentiation_8h_1ab58699cec7336eaad3c324323f0e20f9" kind="function"><name>shiftTo2ndOrderDual</name></member>
     <member refid="_marmot_automatic_differentiation_8h_1a82293a6c46a97d187ed8ab82ad300b69" kind="function"><name>increaseDualOrderWithShift</name></member>
@@ -430,21 +445,6 @@
     <member refid="_marmot_automatic_differentiation_8h_1aab9997ae63673c16718dc35b28018d7f" kind="function"><name>dF_dX</name></member>
     <member refid="_marmot_automatic_differentiation_8h_1ac9755ea4e7cfa3bf269abd57a6784d60" kind="function"><name>dF_dX</name></member>
     <member refid="_marmot_automatic_differentiation_8h_1ad7e747ac5d288bb95b5340d86d9458e0" kind="function"><name>dF_dX_2nd</name></member>
-    <member refid="_marmot_automatic_differentiation_types_8h_1a775b2a053283c968c1d8782c31296aad" kind="function"><name>seed</name></member>
-    <member refid="_marmot_automatic_differentiation_types_8h_1aafac0e00cb28121c38afbbe54595b138" kind="function"><name>derivative</name></member>
-    <member refid="_marmot_automatic_differentiation_types_8h_1ac54c0fd1517d36fbda416cdf441fc6ea" kind="function"><name>value</name></member>
-    <member refid="_marmot_automatic_differentiation_types_8h_1a5486499b876a71fea5e83fc7a3025796" kind="function"><name>seedDirection</name></member>
-    <member refid="_marmot_automatic_differentiation_types_8h_1a55bb4c695fc82b6d20e229ccdb88d256" kind="function"><name>partialDerivative</name></member>
-    <member refid="_marmot_automatic_differentiation_types_8h_1ac39acc1041b386cf2ed62a632df34240" kind="function"><name>secondPartialDerivative</name></member>
-    <member refid="_marmot_automatic_differentiation_types_8h_1acc0b4e1f899ed3c01fde0761468d632c" kind="function"><name>thirdPartialDerivative</name></member>
-    <member refid="_marmot_automatic_differentiation_types_8h_1a58d6ce0546c9924bfc7c5f2af54afa36" kind="function"><name>coefficients</name></member>
-    <member refid="_marmot_automatic_differentiation_types_8h_1a33c85223bb0f81323572db4da22e5cf5" kind="function"><name>coefficients</name></member>
-    <member refid="_marmot_automatic_differentiation_types_8h_1a9b190fa42f4dc3d8006094c9856b0206" kind="function"><name>taylorDerivatives</name></member>
-    <member refid="_marmot_automatic_differentiation_for_fastor_8h_1ae7f309cc5d813ba23957506a8cda04dd" kind="function"><name>increaseDualOrderWithShift</name></member>
-    <member refid="_marmot_automatic_differentiation_for_fastor_8h_1a8b2fab431420b39ab14c7c49f73c454b" kind="function"><name>df_dT</name></member>
-    <member refid="_marmot_automatic_differentiation_for_fastor_8h_1a025a66f7df066813a5f0400eb5e371c7" kind="function"><name>df_dT</name></member>
-    <member refid="_marmot_automatic_differentiation_for_fastor_8h_1a19fb5ea9d5a57ec670359c225ddc8890" kind="function"><name>dF_dT</name></member>
-    <member refid="_marmot_automatic_differentiation_for_fastor_8h_1ac7ad697f9a8bcf10a3b4390b9565fd89" kind="function"><name>dF_dSymmetricT</name></member>
   </compound>
   <compound refid="namespace_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_scalar_mode" kind="namespace"><name>Marmot::Math::Differentiation::Automatic::ScalarMode</name>
     <member refid="_marmot_automatic_differentiation_scalar_mode_8h_1ada8aafc4bdd73e372276dcb99e730594" kind="typedef"><name>HyperDual</name></member>
@@ -570,63 +570,62 @@
   </compound>
   <compound refid="namespace_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode" kind="namespace"><name>Marmot::Math::Differentiation::Automatic::VectorMode</name>
     <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a23ecfd9081c6547128d6f35e4787a7f2" kind="typedef"><name>Operand</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a256d5511c773e822d2b0c0f0234ec91d" kind="variable"><name>isDual3rd</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a1bf4c1f323ec5d2a1a1fad388c769354" kind="variable"><name>isDual3rd&lt; Dual3rd&lt; nDirections_ &gt; &gt;</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_second_order_8h_1ad07827f6271cce6aec3e58feb8198a03" kind="variable"><name>isDual2nd</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_second_order_8h_1a6b30079c9ad3423645ea2e871de7e82a" kind="variable"><name>isDual2nd&lt; Dual2nd&lt; nDirections_ &gt; &gt;</name></member>
     <member refid="_marmot_automatic_differentiation_vector_mode_8h_1acf63c733897392ed6d8083e2123157f7" kind="variable"><name>isDual</name></member>
     <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a3bcfb2d62f29012cc2a672cc7f42acbc" kind="variable"><name>isDual&lt; Dual&lt; nDirections_ &gt; &gt;</name></member>
     <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a41d1f93636490b32311846e260105bc4" kind="variable"><name>directionsOf</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1aed1e02c4aad892be881e5ccd943a7fbb" kind="function"><name>chain</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ae4c207d39b2be6c48352f12ac95c61e6" kind="function"><name>operator*</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a48ce088360dcf0f2e21eb61557206ea1" kind="function"><name>reciprocal</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a6e0210cbcfbe08c2112c41c8807e67ed" kind="function"><name>operator/</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a670ae068b2a5613b9c44f259150d34d2" kind="function"><name>linearCombination</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a4446e57ab7ea23b5f7aad1bf306fb9fd" kind="function"><name>scaled</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ae1ba098893cb0b5b06502b1335dee294" kind="function"><name>operator+</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a09ee904244c4b762498b9b39a5a1706c" kind="function"><name>operator-</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a01e4a2afb70ef4565f0e56926abcbe05" kind="function"><name>operator+</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a9853c55020ddb768765744d4b6bb88d8" kind="function"><name>operator-</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a3fd83c56b6f05b1691891ff650179dc3" kind="function"><name>operator+</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ab6247e17f92f5453cde92961e5d903cc" kind="function"><name>operator+</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a8c7a40ece2d30ed6d5979dfd2a9850ea" kind="function"><name>operator-</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1abc2be1715dafe6b23921ab9966383cfe" kind="function"><name>operator-</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1af36d5787b607cea7b05b117a1e133696" kind="function"><name>operator*</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1abdc368b6896bc1fa57be9e9603f11528" kind="function"><name>operator*</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ad8fa0ac24a76505ec517c018cdd1fe2e" kind="function"><name>operator/</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a5678f75c611df2072836a366f16f8717" kind="function"><name>operator/</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ab9ce84770603a5f8934a2e4fcaceb9bc" kind="function"><name>operator==</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1af36a2f1f44e7cf7587d91838a44f907c" kind="function"><name>operator!=</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a38e49868084b3e5291cfa2077fac031d" kind="function"><name>operator&lt;</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1aadabb69cc874868c796d36292b0a9f9f" kind="function"><name>operator&lt;=</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a356388df76a48e8f783373c76be0859c" kind="function"><name>operator&gt;</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a03cf1aaeccc5bba3870933a37584ecd2" kind="function"><name>operator&gt;=</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1abc4b4241a49a404031e1abeabc2b4b7d" kind="function"><name>sqrt</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a9e6fa671599faa11c20d33f4c4f791aa" kind="function"><name>cbrt</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ad17ffbaf9fe4339dca268e6e8060960b" kind="function"><name>exp</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a3761e99f2e87def270bb491feb59a00e" kind="function"><name>log</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a2040d029bdcfab45ba1ccc9e5d4dc419" kind="function"><name>log10</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1aebaf484b0bc1c49a673f5e30af5a9eb1" kind="function"><name>pow</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a2a86915cabba06a924b428fd385f611f" kind="function"><name>pow</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a657b375f0f0589b9ddda0d96fc3f08b9" kind="function"><name>pow</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ab14ec63d748d8fff33f7f2ff57693a52" kind="function"><name>sin</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a1410b4b164c201ed3c08d6b03e1b76ab" kind="function"><name>cos</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1aa22131b023882a7036b60bfec85f8088" kind="function"><name>tan</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a1f4e9ecc9b10888884ee93efd89961f3" kind="function"><name>asin</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a4d9731b16ab29820a9ba5b316cfb25b9" kind="function"><name>acos</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ab80237ae53ea0cf9ef06c6e28cf97fcb" kind="function"><name>atan</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1afa92ea643fd15ea57b0cc931be1e0b65" kind="function"><name>atan2</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a35fb1787d7390de073ec79d31d31cdad" kind="function"><name>sinh</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1aae231ae89c74798f8bee71905e5472e7" kind="function"><name>cosh</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a3de111c871d8b7bd2ca8ae0bb5fec332" kind="function"><name>tanh</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a9834f5186c886cfdebcbaf96a4c3851b" kind="function"><name>abs</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ac0aa5b83d4cdccc5e5ddc1a39e843c6a" kind="function"><name>fabs</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1aa4549ab6d0f5b38bbaa5fcff48671587" kind="function"><name>max</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ab94e32e439d5f2dc0c13d66198aa22a9" kind="function"><name>min</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a7b73f3c8da7aa0106491e9a7163f6ccd" kind="function"><name>isnan</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a2ee1ba2a6a8ff6aaf8043a83548d3874" kind="function"><name>isinf</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a5836c9bb41de68ff64ba17c068809bfa" kind="function"><name>isfinite</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ac8da730c330e503ef9930d92944d9e43" kind="function"><name>operator&lt;&lt;</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_second_order_8h_1ad07827f6271cce6aec3e58feb8198a03" kind="variable"><name>isDual2nd</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_second_order_8h_1a6b30079c9ad3423645ea2e871de7e82a" kind="variable"><name>isDual2nd&lt; Dual2nd&lt; nDirections_ &gt; &gt;</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a256d5511c773e822d2b0c0f0234ec91d" kind="variable"><name>isDual3rd</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a1bf4c1f323ec5d2a1a1fad388c769354" kind="variable"><name>isDual3rd&lt; Dual3rd&lt; nDirections_ &gt; &gt;</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1ad56dd930f928359551eeefff9bfed5a3" kind="function"><name>unaryOperation</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1adc06242a07f8a5fc7b12c0cea8b3397f" kind="function"><name>binaryOperation</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a6a577075a4149f6c85747d68470c2836" kind="function"><name>operator+</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a7f9674b86bf9e8ace0bc2da2562def69" kind="function"><name>operator-</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1ac54c29035c85b5fc90a748952c70587f" kind="function"><name>operator+</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1adf30a35626cbff216987f7ca434439ca" kind="function"><name>operator+</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a373a99cb307fe2eaf8d5ac065873a5f3" kind="function"><name>operator+</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a3e0e2e37c6d1ba5b7589e5230da27018" kind="function"><name>operator-</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1ab822a293a55d88319415e4c22fddebdf" kind="function"><name>operator-</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a00eb319095f59d84b4c18be48a2d557b" kind="function"><name>operator-</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a4f10578fc9bd22f9a15ae6456667bf2e" kind="function"><name>operator*</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a562e6ce8700b8e660d2755979fb448f8" kind="function"><name>operator*</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1ace427cf62a421a0d9249d3c207396c17" kind="function"><name>operator*</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a72538415cf86d03865169e7394b4d6ef" kind="function"><name>operator/</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a72c4623481df3b3323f34a670ad03444" kind="function"><name>operator/</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a526668686efe114d742bac23d30318b8" kind="function"><name>operator/</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a094329b2e91127ebee78b8471e9d0934" kind="function"><name>valueOf</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a084a7e117d210e4c98dd57baf97acdf2" kind="function"><name>operator==</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1acdf138cda4f7948b029f243b441f084f" kind="function"><name>operator!=</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1af92f49c91a7622d3a6642afed66e8512" kind="function"><name>operator&lt;</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a179adc7fb1597267a4cdd1af87c60fe5" kind="function"><name>operator&lt;=</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1ac75de0224ab1a8b617424f7ddf0ed3c2" kind="function"><name>operator&gt;</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a236c3c9daa81c77b7c08486eebda6028" kind="function"><name>operator&gt;=</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a30d2dc53563ee8b7b75dae3903b869a2" kind="function"><name>sqrt</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1ae39ed19d794ec8e82bd9befc5c61237f" kind="function"><name>cbrt</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a687b25487774fe85155d7167464c0dd6" kind="function"><name>exp</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1aa6447f4c862fb9c128cc5b1c42e88ec2" kind="function"><name>log</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a8bc93ab1475c7c7a0a61293e94c1dc4f" kind="function"><name>log10</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1ae1cb9c9dfd5866470e99eb0ec5c023f0" kind="function"><name>pow</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a126cca66aa7899fb96d5d9e02923d27b" kind="function"><name>pow</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a56b1de770d7bdbd615b59b2b106722a1" kind="function"><name>pow</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a74bd42afa3d05d706f4a7b627858aecd" kind="function"><name>sin</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a7fab9a94093ac8cab68c9fbdef767b0d" kind="function"><name>cos</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a9bd9de97b377b55aa4ef7365d52da839" kind="function"><name>tan</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a742b537ecbc2ba2626b72dadcde8eb0d" kind="function"><name>asin</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a368e52e963a0dcd396dc4eec5d0ebfd1" kind="function"><name>acos</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a082a88454ddfdb6317675e5318e559ce" kind="function"><name>atan</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a1cd6505f0448a3142a94befa71ae1265" kind="function"><name>atan2</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a9d2d74c41f546a9ebedce1cef2c5ea73" kind="function"><name>sinh</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a74e606e53290842538accdaedab4485b" kind="function"><name>cosh</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1acd5df910374cf042b733c2a0a9fa85b0" kind="function"><name>tanh</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1afb71689d34ee7e4c5d5656ee5071f849" kind="function"><name>abs</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a36876d73f15653611df169bf34965b5f" kind="function"><name>fabs</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1ab8331e44e9cceeaa3d73edffc934c552" kind="function"><name>max</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a82139014f86bb1d2e91e425aace7438f" kind="function"><name>min</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a98a46662aaac8e4d066e215c7f66dfbb" kind="function"><name>isnan</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1aebb011efd2783e5147c842f63f4e19d2" kind="function"><name>isinf</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a99c6c949059bca7479aa2f2d2ea7cee0" kind="function"><name>isfinite</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a3f765eb418506df53a6593ad0b0a1780" kind="function"><name>operator&lt;&lt;</name></member>
     <member refid="_marmot_automatic_differentiation_vector_mode_second_order_8h_1aa8e0c545cdb02e5bec6ed0654aceaa3b" kind="function"><name>chain</name></member>
     <member refid="_marmot_automatic_differentiation_vector_mode_second_order_8h_1aac2ebeabcd5236023240a72779e16f34" kind="function"><name>operator*</name></member>
     <member refid="_marmot_automatic_differentiation_vector_mode_second_order_8h_1ac2aede4df28615f5bd559b0cb355a086" kind="function"><name>reciprocal</name></member>
@@ -677,55 +676,56 @@
     <member refid="_marmot_automatic_differentiation_vector_mode_second_order_8h_1a7156ff670a5c5da22bfd6690f903b822" kind="function"><name>isinf</name></member>
     <member refid="_marmot_automatic_differentiation_vector_mode_second_order_8h_1af2539d0f0196ce24e715d4a0fc404ea8" kind="function"><name>isfinite</name></member>
     <member refid="_marmot_automatic_differentiation_vector_mode_second_order_8h_1aa59a49a74de961696f51acc9db6d07e5" kind="function"><name>operator&lt;&lt;</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1ad56dd930f928359551eeefff9bfed5a3" kind="function"><name>unaryOperation</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1adc06242a07f8a5fc7b12c0cea8b3397f" kind="function"><name>binaryOperation</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a6a577075a4149f6c85747d68470c2836" kind="function"><name>operator+</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a7f9674b86bf9e8ace0bc2da2562def69" kind="function"><name>operator-</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1ac54c29035c85b5fc90a748952c70587f" kind="function"><name>operator+</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1adf30a35626cbff216987f7ca434439ca" kind="function"><name>operator+</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a373a99cb307fe2eaf8d5ac065873a5f3" kind="function"><name>operator+</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a3e0e2e37c6d1ba5b7589e5230da27018" kind="function"><name>operator-</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1ab822a293a55d88319415e4c22fddebdf" kind="function"><name>operator-</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a00eb319095f59d84b4c18be48a2d557b" kind="function"><name>operator-</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a4f10578fc9bd22f9a15ae6456667bf2e" kind="function"><name>operator*</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a562e6ce8700b8e660d2755979fb448f8" kind="function"><name>operator*</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1ace427cf62a421a0d9249d3c207396c17" kind="function"><name>operator*</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a72538415cf86d03865169e7394b4d6ef" kind="function"><name>operator/</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a72c4623481df3b3323f34a670ad03444" kind="function"><name>operator/</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a526668686efe114d742bac23d30318b8" kind="function"><name>operator/</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a094329b2e91127ebee78b8471e9d0934" kind="function"><name>valueOf</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a084a7e117d210e4c98dd57baf97acdf2" kind="function"><name>operator==</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1acdf138cda4f7948b029f243b441f084f" kind="function"><name>operator!=</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1af92f49c91a7622d3a6642afed66e8512" kind="function"><name>operator&lt;</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a179adc7fb1597267a4cdd1af87c60fe5" kind="function"><name>operator&lt;=</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1ac75de0224ab1a8b617424f7ddf0ed3c2" kind="function"><name>operator&gt;</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a236c3c9daa81c77b7c08486eebda6028" kind="function"><name>operator&gt;=</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a30d2dc53563ee8b7b75dae3903b869a2" kind="function"><name>sqrt</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1ae39ed19d794ec8e82bd9befc5c61237f" kind="function"><name>cbrt</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a687b25487774fe85155d7167464c0dd6" kind="function"><name>exp</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1aa6447f4c862fb9c128cc5b1c42e88ec2" kind="function"><name>log</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a8bc93ab1475c7c7a0a61293e94c1dc4f" kind="function"><name>log10</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1ae1cb9c9dfd5866470e99eb0ec5c023f0" kind="function"><name>pow</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a126cca66aa7899fb96d5d9e02923d27b" kind="function"><name>pow</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a56b1de770d7bdbd615b59b2b106722a1" kind="function"><name>pow</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a74bd42afa3d05d706f4a7b627858aecd" kind="function"><name>sin</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a7fab9a94093ac8cab68c9fbdef767b0d" kind="function"><name>cos</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a9bd9de97b377b55aa4ef7365d52da839" kind="function"><name>tan</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a742b537ecbc2ba2626b72dadcde8eb0d" kind="function"><name>asin</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a368e52e963a0dcd396dc4eec5d0ebfd1" kind="function"><name>acos</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a082a88454ddfdb6317675e5318e559ce" kind="function"><name>atan</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a1cd6505f0448a3142a94befa71ae1265" kind="function"><name>atan2</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a9d2d74c41f546a9ebedce1cef2c5ea73" kind="function"><name>sinh</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a74e606e53290842538accdaedab4485b" kind="function"><name>cosh</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1acd5df910374cf042b733c2a0a9fa85b0" kind="function"><name>tanh</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1afb71689d34ee7e4c5d5656ee5071f849" kind="function"><name>abs</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a36876d73f15653611df169bf34965b5f" kind="function"><name>fabs</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1ab8331e44e9cceeaa3d73edffc934c552" kind="function"><name>max</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a82139014f86bb1d2e91e425aace7438f" kind="function"><name>min</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a98a46662aaac8e4d066e215c7f66dfbb" kind="function"><name>isnan</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1aebb011efd2783e5147c842f63f4e19d2" kind="function"><name>isinf</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a99c6c949059bca7479aa2f2d2ea7cee0" kind="function"><name>isfinite</name></member>
-    <member refid="_marmot_automatic_differentiation_vector_mode_8h_1a3f765eb418506df53a6593ad0b0a1780" kind="function"><name>operator&lt;&lt;</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1aed1e02c4aad892be881e5ccd943a7fbb" kind="function"><name>chain</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ae4c207d39b2be6c48352f12ac95c61e6" kind="function"><name>operator*</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a48ce088360dcf0f2e21eb61557206ea1" kind="function"><name>reciprocal</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a6e0210cbcfbe08c2112c41c8807e67ed" kind="function"><name>operator/</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a670ae068b2a5613b9c44f259150d34d2" kind="function"><name>linearCombination</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a4446e57ab7ea23b5f7aad1bf306fb9fd" kind="function"><name>scaled</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ae1ba098893cb0b5b06502b1335dee294" kind="function"><name>operator+</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a09ee904244c4b762498b9b39a5a1706c" kind="function"><name>operator-</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a01e4a2afb70ef4565f0e56926abcbe05" kind="function"><name>operator+</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a9853c55020ddb768765744d4b6bb88d8" kind="function"><name>operator-</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a3fd83c56b6f05b1691891ff650179dc3" kind="function"><name>operator+</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ab6247e17f92f5453cde92961e5d903cc" kind="function"><name>operator+</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a8c7a40ece2d30ed6d5979dfd2a9850ea" kind="function"><name>operator-</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1abc2be1715dafe6b23921ab9966383cfe" kind="function"><name>operator-</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1af36d5787b607cea7b05b117a1e133696" kind="function"><name>operator*</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1abdc368b6896bc1fa57be9e9603f11528" kind="function"><name>operator*</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ad8fa0ac24a76505ec517c018cdd1fe2e" kind="function"><name>operator/</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a5678f75c611df2072836a366f16f8717" kind="function"><name>operator/</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ab9ce84770603a5f8934a2e4fcaceb9bc" kind="function"><name>operator==</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1af36a2f1f44e7cf7587d91838a44f907c" kind="function"><name>operator!=</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a38e49868084b3e5291cfa2077fac031d" kind="function"><name>operator&lt;</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1aadabb69cc874868c796d36292b0a9f9f" kind="function"><name>operator&lt;=</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a356388df76a48e8f783373c76be0859c" kind="function"><name>operator&gt;</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a03cf1aaeccc5bba3870933a37584ecd2" kind="function"><name>operator&gt;=</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1abc4b4241a49a404031e1abeabc2b4b7d" kind="function"><name>sqrt</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a9e6fa671599faa11c20d33f4c4f791aa" kind="function"><name>cbrt</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ad17ffbaf9fe4339dca268e6e8060960b" kind="function"><name>exp</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a3761e99f2e87def270bb491feb59a00e" kind="function"><name>log</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a2040d029bdcfab45ba1ccc9e5d4dc419" kind="function"><name>log10</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1aebaf484b0bc1c49a673f5e30af5a9eb1" kind="function"><name>pow</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a2a86915cabba06a924b428fd385f611f" kind="function"><name>pow</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a657b375f0f0589b9ddda0d96fc3f08b9" kind="function"><name>pow</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ab14ec63d748d8fff33f7f2ff57693a52" kind="function"><name>sin</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a1410b4b164c201ed3c08d6b03e1b76ab" kind="function"><name>cos</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1aa22131b023882a7036b60bfec85f8088" kind="function"><name>tan</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a1f4e9ecc9b10888884ee93efd89961f3" kind="function"><name>asin</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a4d9731b16ab29820a9ba5b316cfb25b9" kind="function"><name>acos</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ab80237ae53ea0cf9ef06c6e28cf97fcb" kind="function"><name>atan</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1afa92ea643fd15ea57b0cc931be1e0b65" kind="function"><name>atan2</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a35fb1787d7390de073ec79d31d31cdad" kind="function"><name>sinh</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1aae231ae89c74798f8bee71905e5472e7" kind="function"><name>cosh</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a3de111c871d8b7bd2ca8ae0bb5fec332" kind="function"><name>tanh</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a9834f5186c886cfdebcbaf96a4c3851b" kind="function"><name>abs</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ac0aa5b83d4cdccc5e5ddc1a39e843c6a" kind="function"><name>fabs</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1aa4549ab6d0f5b38bbaa5fcff48671587" kind="function"><name>max</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ab94e32e439d5f2dc0c13d66198aa22a9" kind="function"><name>min</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a7b73f3c8da7aa0106491e9a7163f6ccd" kind="function"><name>isnan</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a2ee1ba2a6a8ff6aaf8043a83548d3874" kind="function"><name>isinf</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1a5836c9bb41de68ff64ba17c068809bfa" kind="function"><name>isfinite</name></member>
+    <member refid="_marmot_automatic_differentiation_vector_mode_third_order_8h_1ac8da730c330e503ef9930d92944d9e43" kind="function"><name>operator&lt;&lt;</name></member>
   </compound>
   <compound refid="namespace_marmot_1_1_math_1_1_differentiation_1_1_numerical" kind="namespace"><name>Marmot::Math::Differentiation::Numerical</name>
     <member refid="_marmot_numerical_differentiation_8h_1a0580e9e3573e6bccff6ca6293d1e8ffd" kind="typedef"><name>scalar_to_scalar_function_type</name></member>
@@ -805,12 +805,6 @@
     <member refid="_marmot_tensor_8h_1a2df7561bac3e966ceb27a51dda465d49" kind="variable"><name>LeviCivita3D</name></member>
     <member refid="_marmot_tensor_8h_1a725e6f60df1b84a8a9c390feca6df233" kind="variable"><name>LeviCivita2D</name></member>
     <member refid="_marmot_tensor_8h_1add2f9db4d78b6dae8038a7b20efe786c" kind="variable"><name>I2</name></member>
-    <member refid="_marmot_math_8h_1afa2db36fbdc16a1a58380b4857428bc7" kind="function"><name>makeReal</name></member>
-    <member refid="_marmot_math_8h_1aef1b47c7411971ea7c0fa7c6cfbd47d8" kind="function"><name>makeReal</name></member>
-    <member refid="_marmot_math_8h_1abdce1c5528229e7f274d105f11a404ca" kind="function"><name>makeReal</name></member>
-    <member refid="_marmot_math_8h_1aa984c158b8e9e6bafa313e5444f170ac" kind="function"><name>makeReal</name></member>
-    <member refid="_marmot_math_8h_1a60ba0283b78d3cbfc4cdedb97e5bcf97" kind="function"><name>makeReal</name></member>
-    <member refid="_marmot_math_8h_1a3242077a65351ba12d46a33e30a44147" kind="function"><name>makeReal</name></member>
     <member refid="_marmot_tensor_8h_1ac02a8d7d36016510aa285200b45377e2" kind="function"><name>Initialize_I2xI2</name></member>
     <member refid="_marmot_tensor_8h_1a1c30cdd0117f0e2200e5efefd60c37ea" kind="function"><name>Initialize_Isym</name></member>
     <member refid="_marmot_tensor_8h_1a6f4037a7b4286b1ac0442213c89eaf6b" kind="function"><name>Initialize_Iskew</name></member>
@@ -856,6 +850,12 @@
     <member refid="_marmot_fastor_tensor_basics_8h_1ad481a326ac492a4923c090a871580cff" kind="function"><name>symmetric</name></member>
     <member refid="_marmot_fastor_tensor_basics_8h_1a0b055002ee2240568230db2522117125" kind="function"><name>deviatoric</name></member>
     <member refid="_marmot_fastor_tensor_basics_8h_1aa48706fff547530cdd813bf00af43821" kind="function"><name>invertMinorSymmetricFourthOrderTensor</name></member>
+    <member refid="_marmot_math_8h_1afa2db36fbdc16a1a58380b4857428bc7" kind="function"><name>makeReal</name></member>
+    <member refid="_marmot_math_8h_1aef1b47c7411971ea7c0fa7c6cfbd47d8" kind="function"><name>makeReal</name></member>
+    <member refid="_marmot_math_8h_1abdce1c5528229e7f274d105f11a404ca" kind="function"><name>makeReal</name></member>
+    <member refid="_marmot_math_8h_1aa984c158b8e9e6bafa313e5444f170ac" kind="function"><name>makeReal</name></member>
+    <member refid="_marmot_math_8h_1a60ba0283b78d3cbfc4cdedb97e5bcf97" kind="function"><name>makeReal</name></member>
+    <member refid="_marmot_math_8h_1a3242077a65351ba12d46a33e30a44147" kind="function"><name>makeReal</name></member>
   </compound>
   <compound refid="namespace_marmot_1_1_math_1_1_tensors_1_1_fastor_indices" kind="namespace"><name>Marmot::Math::Tensors::FastorIndices</name>
     <member refid="_marmot_fastor_tensor_basics_8h_1ab192e3927843dc5f0cd214e7c959c50a" kind="enum"><name>IndexTag</name></member>

@@ -521,27 +521,15 @@ point. The material point’s density is available from the start, since it is q
 </figure>
 <p>Collaboration diagram for Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-777eb1707ad6a5957812711f0957744d04e55e17.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-3fc772ee4d29baec02aa40b54f2e1a62d3ce103c.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
-    &quot;3&quot; [label=&quot;Marmot::Discretizations::MaterialPoints::GradientEnhancedFiniteStrainMaterialPoint&lt; nDim, nNonlocal &gt;&quot; tooltip=&quot;Marmot::Discretizations::MaterialPoints::GradientEnhancedFiniteStrainMaterialPoint&lt; nDim, nNonlocal &gt;&quot;]
-    &quot;6&quot; [label=&quot;Marmot::Discretizations::MaterialPoints::GradientEnhancedFiniteStrainMaterialPoint&lt; nDim, nNonlocal &gt;::Response&quot; tooltip=&quot;Marmot::Discretizations::MaterialPoints::GradientEnhancedFiniteStrainMaterialPoint&lt; nDim, nNonlocal &gt;::Response&quot;]
-    &quot;7&quot; [label=&quot;Marmot::Discretizations::MaterialPoints::GradientEnhancedFiniteStrainMaterialPoint&lt; nDim, nNonlocal &gt;::Tangents&quot; tooltip=&quot;Marmot::Discretizations::MaterialPoints::GradientEnhancedFiniteStrainMaterialPoint&lt; nDim, nNonlocal &gt;::Tangents&quot;]
-    &quot;4&quot; [label=&quot;Marmot::Discretizations::MaterialPoints::MaterialPoint&quot; tooltip=&quot;Marmot::Discretizations::MaterialPoints::MaterialPoint&quot;]
-    &quot;8&quot; [label=&quot;Marmot::Discretizations::MaterialPoints::OutOfPlaneTangents&quot; tooltip=&quot;Marmot::Discretizations::MaterialPoints::OutOfPlaneTangents&quot;]
-    &quot;9&quot; [label=&quot;Marmot::Discretizations::Meshfree::Approximation&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::Approximation&quot;]
+    &quot;3&quot; [label=&quot;Marmot::Discretizations::Meshfree::Approximation&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::Approximation&quot;]
     &quot;1&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot; fillcolor=&quot;#BFBFBF&quot;]
     &quot;2&quot; [label=&quot;Marmot::Discretizations::Meshfree::Particle&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::Particle&quot;]
-    &quot;5&quot; [label=&quot;Marmot::Utilities::StateView&quot; tooltip=&quot;Marmot::Utilities::StateView&quot;]
-    &quot;3&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;3&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;usage&quot;]
-    &quot;3&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;usage&quot;]
-    &quot;7&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;usage&quot;]
-    &quot;4&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;usage&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
     &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;usage&quot;]
-    &quot;1&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;usage&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -1342,15 +1330,9 @@ u_r \mathrel{+}= -T_A V_0 / \bar r\, \partial L_K/\partial\Delta F_{\theta\theta
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticle4__mpE">
-<span id="_CPPv3N6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticle4__mpE"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticle4__mpE"></span><span id="Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle::__mp__MaterialPointP"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1GradientEnhancedFiniteStrainParticle_1ac606bfb41e8a99b372cc75fdc7dbc191"></span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticle13MaterialPointE" title="Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle::MaterialPoint"><span class="n"><span class="pre">MaterialPoint</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">__mp</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticle4__mpE" title="Link to this definition"></a><br /></dt>
-<dd><p>the owned material point </p>
-</dd></dl>
-
-<dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticle3_mpE">
-<span id="_CPPv3N6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticle3_mpE"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticle3_mpE"></span><span id="Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle::_mp__MaterialPointR"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1GradientEnhancedFiniteStrainParticle_1a4c222721adc6c76935c0b413653f5d64"></span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticle13MaterialPointE" title="Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle::MaterialPoint"><span class="n"><span class="pre">MaterialPoint</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">_mp</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticle3_mpE" title="Link to this definition"></a><br /></dt>
-<dd><p>reference to the material point </p>
+<span id="_CPPv3N6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticle3_mpE"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticle3_mpE"></span><span id="Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle::_mp__std::unique_ptr:MaterialPoint:"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1GradientEnhancedFiniteStrainParticle_1a9a73e125361acbb38a87542051c42167"></span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">unique_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticle13MaterialPointE" title="Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle::MaterialPoint"><span class="n"><span class="pre">MaterialPoint</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_mp</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticle3_mpE" title="Link to this definition"></a><br /></dt>
+<dd><p>the material point at the particle center </p>
 </dd></dl>
 
 <dl class="cpp var">
@@ -1527,33 +1509,20 @@ u_r \mathrel{+}= -T_A V_0 / \bar r\, \partial L_K/\partial\Delta F_{\theta\theta
 </figure>
 <p>Collaboration diagram for Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-095544d59bfd64653df8001c5d94baae7c618286.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-d95804b87dbbc5828010aed60a0c4e77dc43a9a3.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
-    &quot;4&quot; [label=&quot;Marmot::Discretizations::MaterialPoints::GradientEnhancedFiniteStrainMaterialPoint&lt; nDim, nNonlocal &gt;&quot; tooltip=&quot;Marmot::Discretizations::MaterialPoints::GradientEnhancedFiniteStrainMaterialPoint&lt; nDim, nNonlocal &gt;&quot;]
-    &quot;7&quot; [label=&quot;Marmot::Discretizations::MaterialPoints::GradientEnhancedFiniteStrainMaterialPoint&lt; nDim, nNonlocal &gt;::Response&quot; tooltip=&quot;Marmot::Discretizations::MaterialPoints::GradientEnhancedFiniteStrainMaterialPoint&lt; nDim, nNonlocal &gt;::Response&quot;]
-    &quot;8&quot; [label=&quot;Marmot::Discretizations::MaterialPoints::GradientEnhancedFiniteStrainMaterialPoint&lt; nDim, nNonlocal &gt;::Tangents&quot; tooltip=&quot;Marmot::Discretizations::MaterialPoints::GradientEnhancedFiniteStrainMaterialPoint&lt; nDim, nNonlocal &gt;::Tangents&quot;]
-    &quot;5&quot; [label=&quot;Marmot::Discretizations::MaterialPoints::MaterialPoint&quot; tooltip=&quot;Marmot::Discretizations::MaterialPoints::MaterialPoint&quot;]
-    &quot;9&quot; [label=&quot;Marmot::Discretizations::MaterialPoints::OutOfPlaneTangents&quot; tooltip=&quot;Marmot::Discretizations::MaterialPoints::OutOfPlaneTangents&quot;]
-    &quot;10&quot; [label=&quot;Marmot::Discretizations::Meshfree::Approximation&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::Approximation&quot;]
-    &quot;11&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot;]
+    &quot;4&quot; [label=&quot;Marmot::Discretizations::Meshfree::Approximation&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::Approximation&quot;]
+    &quot;5&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot;]
     &quot;2&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, Section::Cartesian &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, Section::Cartesian &gt;&quot;]
     &quot;1&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot; fillcolor=&quot;#BFBFBF&quot;]
     &quot;3&quot; [label=&quot;Marmot::Discretizations::Meshfree::Particle&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::Particle&quot;]
-    &quot;6&quot; [label=&quot;Marmot::Utilities::StateView&quot; tooltip=&quot;Marmot::Utilities::StateView&quot;]
-    &quot;4&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;4&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;usage&quot;]
-    &quot;4&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;usage&quot;]
-    &quot;8&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;usage&quot;]
-    &quot;5&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;usage&quot;]
-    &quot;11&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;11&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;usage&quot;]
-    &quot;11&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;usage&quot;]
+    &quot;5&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
+    &quot;5&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;usage&quot;]
     &quot;2&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
     &quot;2&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;usage&quot;]
-    &quot;2&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;usage&quot;]
-    &quot;2&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;template-instance&quot;]
+    &quot;2&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;template-instance&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
 }" class="graphviz" /></div>
 </div>
@@ -2080,41 +2049,28 @@ The smoothing volume is computed as the volume of the element in an updated conf
 </figure>
 <p>Collaboration diagram for Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxNSNI:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-0b97b577b63948556bfcb0835330235205f58ce5.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-6c5f7c02b0fd9d0391ae600f1cb21d23a7a6c781.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
-    &quot;6&quot; [label=&quot;Marmot::Discretizations::MaterialPoints::GradientEnhancedFiniteStrainMaterialPoint&lt; nDim, nNonlocal &gt;&quot; tooltip=&quot;Marmot::Discretizations::MaterialPoints::GradientEnhancedFiniteStrainMaterialPoint&lt; nDim, nNonlocal &gt;&quot;]
-    &quot;9&quot; [label=&quot;Marmot::Discretizations::MaterialPoints::GradientEnhancedFiniteStrainMaterialPoint&lt; nDim, nNonlocal &gt;::Response&quot; tooltip=&quot;Marmot::Discretizations::MaterialPoints::GradientEnhancedFiniteStrainMaterialPoint&lt; nDim, nNonlocal &gt;::Response&quot;]
-    &quot;10&quot; [label=&quot;Marmot::Discretizations::MaterialPoints::GradientEnhancedFiniteStrainMaterialPoint&lt; nDim, nNonlocal &gt;::Tangents&quot; tooltip=&quot;Marmot::Discretizations::MaterialPoints::GradientEnhancedFiniteStrainMaterialPoint&lt; nDim, nNonlocal &gt;::Tangents&quot;]
-    &quot;7&quot; [label=&quot;Marmot::Discretizations::MaterialPoints::MaterialPoint&quot; tooltip=&quot;Marmot::Discretizations::MaterialPoints::MaterialPoint&quot;]
-    &quot;11&quot; [label=&quot;Marmot::Discretizations::MaterialPoints::OutOfPlaneTangents&quot; tooltip=&quot;Marmot::Discretizations::MaterialPoints::OutOfPlaneTangents&quot;]
-    &quot;12&quot; [label=&quot;Marmot::Discretizations::Meshfree::Approximation&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::Approximation&quot;]
+    &quot;6&quot; [label=&quot;Marmot::Discretizations::Meshfree::Approximation&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::Approximation&quot;]
     &quot;5&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot;]
-    &quot;14&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, Section::Cartesian &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, Section::Cartesian &gt;&quot;]
+    &quot;8&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, Section::Cartesian &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, Section::Cartesian &gt;&quot;]
     &quot;3&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot;]
-    &quot;13&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot;]
+    &quot;7&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot;]
     &quot;2&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;&quot;]
     &quot;1&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot; fillcolor=&quot;#BFBFBF&quot;]
     &quot;4&quot; [label=&quot;Marmot::Discretizations::Meshfree::Particle&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::Particle&quot;]
-    &quot;8&quot; [label=&quot;Marmot::Utilities::StateView&quot; tooltip=&quot;Marmot::Utilities::StateView&quot;]
-    &quot;6&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;6&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;usage&quot;]
-    &quot;6&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;usage&quot;]
-    &quot;10&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;usage&quot;]
-    &quot;7&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;usage&quot;]
     &quot;5&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
     &quot;5&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;usage&quot;]
-    &quot;5&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;usage&quot;]
-    &quot;14&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;14&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;usage&quot;]
-    &quot;14&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;usage&quot;]
-    &quot;14&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;template-instance&quot;]
+    &quot;8&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
+    &quot;8&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;usage&quot;]
+    &quot;8&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;template-instance&quot;]
     &quot;3&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
     &quot;3&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;template-instance&quot;]
-    &quot;13&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
+    &quot;7&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
     &quot;2&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;2&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;template-instance&quot;]
+    &quot;2&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;template-instance&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
 }" class="graphviz" /></div>
 </div>

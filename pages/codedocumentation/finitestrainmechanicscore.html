@@ -145,7 +145,6 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I_iEN6Marmot9Materials35GradientEnhancedCorotationalWrapper17AlgorithmicModuliE"><code class="docutils literal notranslate"><span class="pre">AlgorithmicModuli</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I_iEN6Marmot9Materials35GradientEnhancedCorotationalWrapper11DeformationE"><code class="docutils literal notranslate"><span class="pre">Deformation</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot9Materials35GradientEnhancedCorotationalWrapper13TimeIncrementE"><code class="docutils literal notranslate"><span class="pre">TimeIncrement</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot9Materials35GradientEnhancedCorotationalWrapper14NonlocalVectorE"><code class="docutils literal notranslate"><span class="pre">NonlocalVector</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot9Materials35GradientEnhancedCorotationalWrapper35GradientEnhancedCorotationalWrapperEPKdii"><code class="docutils literal notranslate"><span class="pre">GradientEnhancedCorotationalWrapper()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot9Materials35GradientEnhancedCorotationalWrapper18initializeYourselfEPdi"><code class="docutils literal notranslate"><span class="pre">initializeYourself()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK6Marmot9Materials35GradientEnhancedCorotationalWrapper13computeStressER20ConstitutiveResponseIXL3EEER17AlgorithmicModuliIXL3EEERK11DeformationIXL3EEERK13TimeIncrement"><code class="docutils literal notranslate"><span class="pre">computeStress()</span></code></a></li>
@@ -273,6 +272,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK6Marmot9Materials20MaterialFiniteStrain13computeStressER20ConstitutiveResponseIXL3EEER17AlgorithmicModuliIXL3EEERK11DeformationIXL3EEERK13TimeIncrement"><code class="docutils literal notranslate"><span class="pre">computeStress()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK6Marmot9Materials20MaterialFiniteStrain21computeStressExplicitER20ConstitutiveResponseIXL3EEERK11DeformationIXL3EEERK13TimeIncrement"><code class="docutils literal notranslate"><span class="pre">computeStressExplicit()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK6Marmot9Materials20MaterialFiniteStrain13computeStressER20ConstitutiveResponseIXL3EEER17AlgorithmicModuliIXL3EEERK11DeformationIXL3EEERK13TimeIncrementRKNSt5tupleIdddEE"><code class="docutils literal notranslate"><span class="pre">computeStress()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK6Marmot9Materials20MaterialFiniteStrain21computeStressExplicitER20ConstitutiveResponseIXL3EEERK11DeformationIXL3EEERK13TimeIncrementRKNSt5tupleIdddEE"><code class="docutils literal notranslate"><span class="pre">computeStressExplicit()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK6Marmot9Materials20MaterialFiniteStrain18computePlaneStrainER20ConstitutiveResponseIXL3EEER17AlgorithmicModuliIXL3EEERK11DeformationIXL3EEERK13TimeIncrement"><code class="docutils literal notranslate"><span class="pre">computePlaneStrain()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK6Marmot9Materials20MaterialFiniteStrain26computePlaneStrainExplicitER20ConstitutiveResponseIXL3EEERK11DeformationIXL3EEERK13TimeIncrement"><code class="docutils literal notranslate"><span class="pre">computePlaneStrainExplicit()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4NK6Marmot9Materials20MaterialFiniteStrain18computePlaneStrainER20ConstitutiveResponseIXL3EEER17AlgorithmicModuliIXL3EEERK11DeformationIXL3EEERK13TimeIncrementRKNSt5tupleIdddEE"><code class="docutils literal notranslate"><span class="pre">computePlaneStrain()</span></code></a></li>
@@ -1361,12 +1361,6 @@ The deformation gradient is decomposed into the polar rotation and the right str
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials35GradientEnhancedCorotationalWrapper13TimeIncrementE">
 <span id="_CPPv3N6Marmot9Materials35GradientEnhancedCorotationalWrapper13TimeIncrementE"></span><span id="_CPPv2N6Marmot9Materials35GradientEnhancedCorotationalWrapper13TimeIncrementE"></span><span class="target" id="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1ab1b4d04c367f59a6cf9604d70f4a0542"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TimeIncrement</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot9Materials35GradientEnhancedCorotationalWrapper7WrapperE" title="Marmot::Materials::GradientEnhancedCorotationalWrapper::Wrapper"><span class="n"><span class="pre">Wrapper</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Interface</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">TimeIncrement</span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials35GradientEnhancedCorotationalWrapper13TimeIncrementE" title="Link to this definition"></a><br /></dt>
 <dd><p>Time increment, see <a class="reference internal" href="#struct_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1_1_time_increment"><span class="std std-ref">Marmot::Materials::MaterialGradientEnhancedFiniteStrain::TimeIncrement</span></a>. </p>
-</dd></dl>
-
-<dl class="cpp type">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials35GradientEnhancedCorotationalWrapper14NonlocalVectorE">
-<span id="_CPPv3N6Marmot9Materials35GradientEnhancedCorotationalWrapper14NonlocalVectorE"></span><span id="_CPPv2N6Marmot9Materials35GradientEnhancedCorotationalWrapper14NonlocalVectorE"></span><span class="target" id="class_marmot_1_1_materials_1_1_gradient_enhanced_corotational_wrapper_1aef8719fab9320791ffb17dad62428f8d"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">NonlocalVector</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot9Materials35GradientEnhancedCorotationalWrapper9nNonlocalE" title="Marmot::Materials::GradientEnhancedCorotationalWrapper::nNonlocal"><span class="n"><span class="pre">nNonlocal</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials35GradientEnhancedCorotationalWrapper14NonlocalVectorE" title="Link to this definition"></a><br /></dt>
-<dd><p>a value per nonlocal variable </p>
 </dd></dl>
 
 </div>
@@ -2876,6 +2870,26 @@ Computes the Kirchhoff <span class="math notranslate nohighlight">\(\boldsymbol{
 </dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot9Materials20MaterialFiniteStrain21computeStressExplicitER20ConstitutiveResponseIXL3EEERK11DeformationIXL3EEERK13TimeIncrementRKNSt5tupleIdddEE">
+<span id="_CPPv3NK6Marmot9Materials20MaterialFiniteStrain21computeStressExplicitER20ConstitutiveResponseIXL3EEERK11DeformationIXL3EEERK13TimeIncrementRKNSt5tupleIdddEE"></span><span id="_CPPv2NK6Marmot9Materials20MaterialFiniteStrain21computeStressExplicitER20ConstitutiveResponseIX3EERK11DeformationIX3EERK13TimeIncrementRKNSt5tupleIdddEE"></span><span id="Marmot::Materials::MaterialFiniteStrain::computeStressExplicit__ConstitutiveResponse:3:R.Deformation:3:CR.TimeIncrementCR.std::tuple:double.double.double:CRC"></span><span class="target" id="class_marmot_1_1_materials_1_1_material_finite_strain_1aaeac89c96520f4ce6600e3b7ffc5eb4f"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">computeStressExplicit</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I_iEN6Marmot9Materials20MaterialFiniteStrain20ConstitutiveResponseE" title="Marmot::Materials::MaterialFiniteStrain::ConstitutiveResponse"><span class="n"><span class="pre">ConstitutiveResponse</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">response</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_iEN6Marmot9Materials20MaterialFiniteStrain11DeformationE" title="Marmot::Materials::MaterialFiniteStrain::Deformation"><span class="n"><span class="pre">Deformation</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">deformation</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot9Materials20MaterialFiniteStrain13TimeIncrementE" title="Marmot::Materials::MaterialFiniteStrain::TimeIncrement"><span class="n"><span class="pre">TimeIncrement</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">timeIncrement</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">tuple</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">eigenDeformation</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6Marmot9Materials20MaterialFiniteStrain21computeStressExplicitER20ConstitutiveResponseIXL3EEERK11DeformationIXL3EEERK13TimeIncrementRKNSt5tupleIdddEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Explicit version of computeStress with eigen deformation for use in explicit time integration schemes. </p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The default implementation applies the eigen deformation and calls computeStressExplicit. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>response</strong> – <strong>[inout]</strong> <a class="reference internal" href="#struct_marmot_1_1_materials_1_1_material_finite_strain_1_1_constitutive_response"><span class="std std-ref">ConstitutiveResponse</span></a> instance </p></li>
+<li><p><strong>deformation</strong> – <strong>[in]</strong> <a class="reference internal" href="#struct_marmot_1_1_materials_1_1_material_finite_strain_1_1_deformation"><span class="std std-ref">Deformation</span></a> instance </p></li>
+<li><p><strong>timeIncrement</strong> – <strong>[in]</strong> <a class="reference internal" href="#struct_marmot_1_1_materials_1_1_material_finite_strain_1_1_time_increment"><span class="std std-ref">TimeIncrement</span></a> instance </p></li>
+<li><p><strong>eigenDeformation</strong> – <strong>[in]</strong> Tuple representing eigen deformation in each spatial direction.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK6Marmot9Materials20MaterialFiniteStrain18computePlaneStrainER20ConstitutiveResponseIXL3EEER17AlgorithmicModuliIXL3EEERK11DeformationIXL3EEERK13TimeIncrement">
 <span id="_CPPv3NK6Marmot9Materials20MaterialFiniteStrain18computePlaneStrainER20ConstitutiveResponseIXL3EEER17AlgorithmicModuliIXL3EEERK11DeformationIXL3EEERK13TimeIncrement"></span><span id="_CPPv2NK6Marmot9Materials20MaterialFiniteStrain18computePlaneStrainER20ConstitutiveResponseIX3EER17AlgorithmicModuliIX3EERK11DeformationIX3EERK13TimeIncrement"></span><span id="Marmot::Materials::MaterialFiniteStrain::computePlaneStrain__ConstitutiveResponse:3:R.AlgorithmicModuli:3:R.Deformation:3:CR.TimeIncrementCRC"></span><span class="target" id="class_marmot_1_1_materials_1_1_material_finite_strain_1a99c3482792aa78a09d730eef27da2e6f"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">computePlaneStrain</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I_iEN6Marmot9Materials20MaterialFiniteStrain20ConstitutiveResponseE" title="Marmot::Materials::MaterialFiniteStrain::ConstitutiveResponse"><span class="n"><span class="pre">ConstitutiveResponse</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">response</span></span>, <a class="reference internal" href="#_CPPv4I_iEN6Marmot9Materials20MaterialFiniteStrain17AlgorithmicModuliE" title="Marmot::Materials::MaterialFiniteStrain::AlgorithmicModuli"><span class="n"><span class="pre">AlgorithmicModuli</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">algorithmicModuli</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_iEN6Marmot9Materials20MaterialFiniteStrain11DeformationE" title="Marmot::Materials::MaterialFiniteStrain::Deformation"><span class="n"><span class="pre">Deformation</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">deformation</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N6Marmot9Materials20MaterialFiniteStrain13TimeIncrementE" title="Marmot::Materials::MaterialFiniteStrain::TimeIncrement"><span class="n"><span class="pre">TimeIncrement</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">timeIncrement</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK6Marmot9Materials20MaterialFiniteStrain18computePlaneStrainER20ConstitutiveResponseIXL3EEER17AlgorithmicModuliIXL3EEERK11DeformationIXL3EEERK13TimeIncrement" title="Link to this definition"></a><br /></dt>
 <dd><p>Compute stress under plane strain conditions. </p>
@@ -3115,8 +3129,8 @@ The default implementation computes diagonal Voigt tangent entries by centered f
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-protected-attributes">Protected Attributes</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials20MaterialFiniteStrain18materialPropertiesE">
-<span id="_CPPv3N6Marmot9Materials20MaterialFiniteStrain18materialPropertiesE"></span><span id="_CPPv2N6Marmot9Materials20MaterialFiniteStrain18materialPropertiesE"></span><span id="Marmot::Materials::MaterialFiniteStrain::materialProperties__doubleCP"></span><span class="target" id="class_marmot_1_1_materials_1_1_material_finite_strain_1a41f788bb3c393b08b579f708e4a6a187"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">materialProperties</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials20MaterialFiniteStrain18materialPropertiesE" title="Link to this definition"></a><br /></dt>
-<dd><p>Pointer to the array of material property values. </p>
+<span id="_CPPv3N6Marmot9Materials20MaterialFiniteStrain18materialPropertiesE"></span><span id="_CPPv2N6Marmot9Materials20MaterialFiniteStrain18materialPropertiesE"></span><span id="Marmot::Materials::MaterialFiniteStrain::materialProperties__std::vector:double:C"></span><span class="target" id="class_marmot_1_1_materials_1_1_material_finite_strain_1aaf06ba1cf3b777dacfe4b6712cef18ff"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">materialProperties</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials20MaterialFiniteStrain18materialPropertiesE" title="Link to this definition"></a><br /></dt>
+<dd><p>The material properties, a copy owned by the material. </p>
 </dd></dl>
 
 <dl class="cpp var">
@@ -3819,8 +3833,8 @@ Used for geostatic stress initialization. The nonlocal fields are held at zero t
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-protected-attributes">Protected Attributes</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot9Materials36MaterialGradientEnhancedFiniteStrain18materialPropertiesE">
-<span id="_CPPv3N6Marmot9Materials36MaterialGradientEnhancedFiniteStrain18materialPropertiesE"></span><span id="_CPPv2N6Marmot9Materials36MaterialGradientEnhancedFiniteStrain18materialPropertiesE"></span><span id="Marmot::Materials::MaterialGradientEnhancedFiniteStrain::materialProperties__doubleCP"></span><span class="target" id="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1a54dca7bdbd14c35a638214683b351451"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">materialProperties</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials36MaterialGradientEnhancedFiniteStrain18materialPropertiesE" title="Link to this definition"></a><br /></dt>
-<dd><p>Pointer to the array of material property values. </p>
+<span id="_CPPv3N6Marmot9Materials36MaterialGradientEnhancedFiniteStrain18materialPropertiesE"></span><span id="_CPPv2N6Marmot9Materials36MaterialGradientEnhancedFiniteStrain18materialPropertiesE"></span><span id="Marmot::Materials::MaterialGradientEnhancedFiniteStrain::materialProperties__std::vector:double:C"></span><span class="target" id="class_marmot_1_1_materials_1_1_material_gradient_enhanced_finite_strain_1af6506b6aeb1be15239cf112e31386350"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="mathcore.html#_CPPv4St" title="std"><span class="n"><span class="pre">std</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">materialProperties</span></span></span><a class="headerlink" href="#_CPPv4N6Marmot9Materials36MaterialGradientEnhancedFiniteStrain18materialPropertiesE" title="Link to this definition"></a><br /></dt>
+<dd><p>The material properties, a copy owned by the material. </p>
 </dd></dl>
 
 <dl class="cpp var">
@@ -7648,7 +7662,7 @@ Called unevaluated, on a null pointer of the material type, to read the template
 <em>#include &lt;functional&gt;</em></div>
 <p>Include dependency graph for MarmotMaterialGradientEnhancedCorotational.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-fb7724a59a15afcefe63362e5f754ca38e12ee7a.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-89ca093833e8d41cbfffb13495efc0d4df74ca18.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -7667,11 +7681,11 @@ Called unevaluated, on a null pointer of the material type, to read the template
     &quot;10&quot; [label=&quot;array&quot; tooltip=&quot;array&quot;]
     &quot;19&quot; [label=&quot;cmath&quot; tooltip=&quot;cmath&quot;]
     &quot;20&quot; [label=&quot;functional&quot; tooltip=&quot;functional&quot;]
-    &quot;13&quot; [label=&quot;memory&quot; tooltip=&quot;memory&quot;]
+    &quot;14&quot; [label=&quot;memory&quot; tooltip=&quot;memory&quot;]
     &quot;11&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
     &quot;12&quot; [label=&quot;tuple&quot; tooltip=&quot;tuple&quot;]
-    &quot;14&quot; [label=&quot;type_traits&quot; tooltip=&quot;type_traits&quot;]
-    &quot;15&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
+    &quot;15&quot; [label=&quot;type_traits&quot; tooltip=&quot;type_traits&quot;]
+    &quot;13&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;include&quot;]
@@ -7686,13 +7700,14 @@ Called unevaluated, on a null pointer of the material type, to read the template
     &quot;5&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;5&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;5&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;5&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;3&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;3&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;3&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;3&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -7715,9 +7730,11 @@ Called unevaluated, on a null pointer of the material type, to read the template
 <em>#include &lt;string&gt;</em></div>
 <div class="docutils container">
 <em>#include &lt;tuple&gt;</em></div>
+<div class="docutils container">
+<em>#include &lt;vector&gt;</em></div>
 <p>Include dependency graph for MarmotMaterialGradientEnhancedFiniteStrain.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-9f3bd8ba39bd5cb1004f133a39a9ef46000a3d26.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-873e9a567ab2458ee026d01515976006d4e513e6.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -7729,6 +7746,7 @@ Called unevaluated, on a null pointer of the material type, to read the template
     &quot;6&quot; [label=&quot;array&quot; tooltip=&quot;array&quot;]
     &quot;7&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
     &quot;8&quot; [label=&quot;tuple&quot; tooltip=&quot;tuple&quot;]
+    &quot;9&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
@@ -7736,6 +7754,7 @@ Called unevaluated, on a null pointer of the material type, to read the template
     &quot;1&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -7774,7 +7793,7 @@ Called unevaluated, on a null pointer of the material type, to read the template
 <em>#include &lt;unordered_map&gt;</em></div>
 <p>Include dependency graph for MarmotMaterialGradientEnhancedFiniteStrainFactory.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-524d9fca43f77754e7fb615da337be63f676db09.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-8056c9b3b80682b4b30c0b0261e7cbe8bc5db066.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -7785,11 +7804,12 @@ Called unevaluated, on a null pointer of the material type, to read the template
     &quot;3&quot; [label=&quot;Marmot/MarmotStateHelpers.h&quot; tooltip=&quot;Marmot/MarmotStateHelpers.h&quot;]
     &quot;4&quot; [label=&quot;Marmot/MarmotUtils.h&quot; tooltip=&quot;Marmot/MarmotUtils.h&quot;]
     &quot;7&quot; [label=&quot;array&quot; tooltip=&quot;array&quot;]
-    &quot;10&quot; [label=&quot;cassert&quot; tooltip=&quot;cassert&quot;]
-    &quot;11&quot; [label=&quot;functional&quot; tooltip=&quot;functional&quot;]
+    &quot;11&quot; [label=&quot;cassert&quot; tooltip=&quot;cassert&quot;]
+    &quot;12&quot; [label=&quot;functional&quot; tooltip=&quot;functional&quot;]
     &quot;8&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
     &quot;9&quot; [label=&quot;tuple&quot; tooltip=&quot;tuple&quot;]
-    &quot;12&quot; [label=&quot;unordered_map&quot; tooltip=&quot;unordered_map&quot;]
+    &quot;13&quot; [label=&quot;unordered_map&quot; tooltip=&quot;unordered_map&quot;]
+    &quot;10&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
     &quot;2&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
@@ -7797,11 +7817,12 @@ Called unevaluated, on a null pointer of the material type, to read the template
     &quot;2&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;2&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;2&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -7836,7 +7857,7 @@ Called unevaluated, on a null pointer of the material type, to read the template
 <em>#include &lt;vector&gt;</em></div>
 <p>Include dependency graph for MarmotMaterialGradientEnhancedHughesWinget.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-6e809b0b55e7f40d0063df8a0c412a3a2b0cd0bb.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-67209acded69754b782294a1020e8a1816f83670.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -7860,17 +7881,17 @@ Called unevaluated, on a null pointer of the material type, to read the template
     &quot;19&quot; [label=&quot;cmath&quot; tooltip=&quot;cmath&quot;]
     &quot;24&quot; [label=&quot;cstring&quot; tooltip=&quot;cstring&quot;]
     &quot;20&quot; [label=&quot;limits&quot; tooltip=&quot;limits&quot;]
-    &quot;13&quot; [label=&quot;memory&quot; tooltip=&quot;memory&quot;]
+    &quot;14&quot; [label=&quot;memory&quot; tooltip=&quot;memory&quot;]
     &quot;11&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
     &quot;12&quot; [label=&quot;tuple&quot; tooltip=&quot;tuple&quot;]
-    &quot;14&quot; [label=&quot;type_traits&quot; tooltip=&quot;type_traits&quot;]
-    &quot;15&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
+    &quot;15&quot; [label=&quot;type_traits&quot; tooltip=&quot;type_traits&quot;]
+    &quot;13&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
     &quot;17&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;17&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;17&quot; -&gt; &quot;18&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;17&quot; -&gt; &quot;19&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;17&quot; -&gt; &quot;20&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;17&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;17&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;5&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;5&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;5&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;include&quot;]
@@ -7878,6 +7899,7 @@ Called unevaluated, on a null pointer of the material type, to read the template
     &quot;5&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;5&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;5&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;5&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;include&quot;]
@@ -7887,16 +7909,16 @@ Called unevaluated, on a null pointer of the material type, to read the template
     &quot;1&quot; -&gt; &quot;19&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;24&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;20&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;3&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;3&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;3&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;3&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;3&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;16&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;16&quot; -&gt; &quot;17&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;16&quot; -&gt; &quot;21&quot; [dir=forward tooltip=&quot;include&quot;]
@@ -7905,9 +7927,9 @@ Called unevaluated, on a null pointer of the material type, to read the template
     &quot;16&quot; -&gt; &quot;19&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;16&quot; -&gt; &quot;24&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;16&quot; -&gt; &quot;20&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;16&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;16&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;16&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;16&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -7932,7 +7954,7 @@ Called unevaluated, on a null pointer of the material type, to read the template
 <em>#include &lt;vector&gt;</em></div>
 <p>Include dependency graph for MarmotMaterialGradientEnhancedHypoElasticWrapper.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-e60dfd4ab2761352a39bde2e62d36647fd8486a1.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-2178eb2bbd072113cd8b39fe746cd0e47967a52d.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -7945,11 +7967,11 @@ Called unevaluated, on a null pointer of the material type, to read the template
     &quot;5&quot; [label=&quot;Marmot/MarmotStateHelpers.h&quot; tooltip=&quot;Marmot/MarmotStateHelpers.h&quot;]
     &quot;6&quot; [label=&quot;Marmot/MarmotUtils.h&quot; tooltip=&quot;Marmot/MarmotUtils.h&quot;]
     &quot;9&quot; [label=&quot;array&quot; tooltip=&quot;array&quot;]
-    &quot;12&quot; [label=&quot;memory&quot; tooltip=&quot;memory&quot;]
+    &quot;13&quot; [label=&quot;memory&quot; tooltip=&quot;memory&quot;]
     &quot;10&quot; [label=&quot;string&quot; tooltip=&quot;string&quot;]
     &quot;11&quot; [label=&quot;tuple&quot; tooltip=&quot;tuple&quot;]
-    &quot;13&quot; [label=&quot;type_traits&quot; tooltip=&quot;type_traits&quot;]
-    &quot;14&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
+    &quot;14&quot; [label=&quot;type_traits&quot; tooltip=&quot;type_traits&quot;]
+    &quot;12&quot; [label=&quot;vector&quot; tooltip=&quot;vector&quot;]
     &quot;4&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;4&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;4&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;include&quot;]
@@ -7957,13 +7979,14 @@ Called unevaluated, on a null pointer of the material type, to read the template
     &quot;4&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;4&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;4&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;4&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>

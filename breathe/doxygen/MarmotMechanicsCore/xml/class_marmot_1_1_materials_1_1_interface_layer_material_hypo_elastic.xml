@@ -147,20 +147,20 @@
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-attrib">
-      <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a4de1e65f14f2bf442cff71accb6d2212" prot="protected" static="no" mutable="no">
-        <type>const double *</type>
-        <definition>const double* Marmot::Materials::InterfaceLayerMaterialHypoElastic::materialProperties</definition>
+      <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a7980f5089552db6946fcc6aa8d83cccd" prot="protected" static="no" mutable="no">
+        <type>const std::vector&lt; double &gt;</type>
+        <definition>const std::vector&lt; double &gt; Marmot::Materials::InterfaceLayerMaterialHypoElastic::materialProperties</definition>
         <argsstring></argsstring>
         <name>materialProperties</name>
         <qualifiedname>Marmot::Materials::InterfaceLayerMaterialHypoElastic::materialProperties</qualifiedname>
         <briefdescription>
-<para>material properties [E, nu, h, properties of the base material...] </para>
         </briefdescription>
         <detaileddescription>
+<para>material properties [E, nu, h, properties of the base material...], a copy owned by the material </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" line="79" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" bodystart="79" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" line="79" column="23" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" bodystart="79" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1ae70f04170e531825e2fd27f75b5df336" prot="protected" static="no" mutable="no">
         <type>const int</type>
@@ -175,7 +175,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" line="80" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" bodystart="80" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" line="81" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" bodystart="81" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a96994f6cce5ee2741941ae426f2b4652" prot="protected" static="no" mutable="no">
         <type>const double</type>
@@ -190,7 +190,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" line="81" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" bodystart="81" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" line="82" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" bodystart="82" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a76ca5ea6c6207641fa389a3517edae80" prot="protected" static="no" mutable="no">
         <type>std::vector&lt; double &gt;</type>
@@ -205,7 +205,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" line="82" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" bodystart="82" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" line="83" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" bodystart="83" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -288,7 +288,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" line="93" column="5"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" line="94" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a3b19d37fde67ddd5e0c9ea43508b7570" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -303,7 +303,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" line="96" column="5"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" line="97" column="5"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -342,7 +342,7 @@
         </childnode>
       </node>
     </inheritancegraph>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" line="50" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" bodystart="50" bodyend="97"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" line="50" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotInterfaceLayerMaterialHypoElastic.h" bodystart="50" bodyend="98"/>
     <listofallmembers>
       <member refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a76ca5ea6c6207641fa389a3517edae80" prot="protected" virt="non-virtual"><scope>Marmot::Materials::InterfaceLayerMaterialHypoElastic</scope><name>baseMaterialProperties</name></member>
       <member refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a36087ac3c03d0482d5e83fe28de3a13d" prot="public" virt="non-virtual"><scope>Marmot::Materials::InterfaceLayerMaterialHypoElastic</scope><name>characteristicElementLength</name></member>
@@ -350,7 +350,7 @@
       <member refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a96994f6cce5ee2741941ae426f2b4652" prot="protected" virt="non-virtual"><scope>Marmot::Materials::InterfaceLayerMaterialHypoElastic</scope><name>h</name></member>
       <member refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1ab34ea638ac6117700d71bcbb89793506" prot="protected" virt="non-virtual"><scope>Marmot::Materials::InterfaceLayerMaterialHypoElastic</scope><name>InterfaceLayerMaterialHypoElastic</name></member>
       <member refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a574f6c090bbb565cc3574a0332da9703" prot="public" virt="non-virtual"><scope>Marmot::Materials::InterfaceLayerMaterialHypoElastic</scope><name>materialNumber</name></member>
-      <member refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a4de1e65f14f2bf442cff71accb6d2212" prot="protected" virt="non-virtual"><scope>Marmot::Materials::InterfaceLayerMaterialHypoElastic</scope><name>materialProperties</name></member>
+      <member refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a7980f5089552db6946fcc6aa8d83cccd" prot="protected" virt="non-virtual"><scope>Marmot::Materials::InterfaceLayerMaterialHypoElastic</scope><name>materialProperties</name></member>
       <member refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1ae70f04170e531825e2fd27f75b5df336" prot="protected" virt="non-virtual"><scope>Marmot::Materials::InterfaceLayerMaterialHypoElastic</scope><name>nMaterialProperties</name></member>
       <member refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a39928483405ed186f46ba04653e1454b" prot="public" virt="non-virtual"><scope>Marmot::Materials::InterfaceLayerMaterialHypoElastic</scope><name>stateLayout</name></member>
       <member refid="class_marmot_1_1_materials_1_1_interface_layer_material_hypo_elastic_1a7a2e1c63f7a02b3290db2c09b6e7805b" prot="public" virt="non-virtual"><scope>Marmot::Materials::InterfaceLayerMaterialHypoElastic</scope><name>Tensor18d</name></member>

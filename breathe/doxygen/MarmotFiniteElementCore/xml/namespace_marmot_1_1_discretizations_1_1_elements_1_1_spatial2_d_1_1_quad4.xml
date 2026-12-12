@@ -136,7 +136,7 @@
           <declname>xi</declname>
         </param>
         <briefdescription>
-<para>Evaluate the natural derivatives of the bubble function <formula id="104">$ b = (1 - \xi^2)(1 - \eta^2) $</formula> at <computeroutput>xi</computeroutput>. </para>
+<para>Evaluate the natural derivatives of the bubble function <formula id="126">$ b = (1 - \xi^2)(1 - \eta^2) $</formula> at <computeroutput>xi</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para>The bubble vanishes on the boundary of the element and enriches an interpolation with an element-internal mode, as in the MINI element.</para>
