@@ -494,6 +494,9 @@ All notable changes to Marmot are documented in this file. The format follows
   with `axisymmetric = true` and call `computeSurfaceNormalVectorialLoadVector()`.
 
 ### Removed
+- **Breaking:** `PlaneStress::compute_dStress_dDeformationGradient`, `PlaneStrain::reduce3D_dStress_dDeformationGradient`
+  and `PlaneStrain::dStrainDStrainPlaneStrain`, which nothing used. The plane-stress tangent discarded the projected
+  3D tangent and condensed F33 alone (its test certified that); `ReducedStress` is the static condensation.
 - **Breaking:** `ContinuumMechanics::Algorithms::HughesWinget` (`HughesWinget.h`), which nothing used: its tangent
   dropped the derivative of the mid-step inverse, and `HughesWingetWrapper` implements the same algorithm with the
   consistent tangent.
