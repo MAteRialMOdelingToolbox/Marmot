@@ -494,6 +494,9 @@ All notable changes to Marmot are documented in this file. The format follows
   with `axisymmetric = true` and call `computeSurfaceNormalVectorialLoadVector()`.
 
 ### Removed
+- **Breaking:** `ContinuumMechanics::Algorithms::HughesWinget` (`HughesWinget.h`), which nothing used: its tangent
+  dropped the derivative of the mid-step inverse, and `HughesWingetWrapper` implements the same algorithm with the
+  consistent tangent.
 - **Breaking:** `Approximation::computeShapeFunctionGradients()`, which both reproducing kernel approximations only
   threw from; and their protected `computeHVector`, `computeHVectorGradient`, `computeMMatrix`,
   `computeMMatrixAndGradient`, `H0Vector` and `findCoveringKernelFunctionIndices`, replaced by
