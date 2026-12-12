@@ -225,7 +225,7 @@
         </briefdescription>
         <detaileddescription>
 <para><formula id="210">\[  \frac{\mathrm{d}w}{\mathrm{d}r} = \frac{\operatorname{sign}(r)}{a} \begin{cases} -8 z + 12 z^2, &amp;
-  z \le \tfrac{1}{2}, \\ -4 + 8 z - 4 z^2, &amp; \tfrac{1}{2} &lt; z \le 1, \\ 0, &amp; z &gt; 1. \end{cases}
+  z \le \tfrac{1}{2}, \\ -4 (1 - z)^2, &amp; \tfrac{1}{2} &lt; z \le 1, \\ 0, &amp; z &gt; 1. \end{cases}
 \]</formula> <parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">coord_minus_center</parametername>
@@ -312,10 +312,10 @@
           <declname>coord</declname>
         </param>
         <briefdescription>
-<para>Check whether a point lies within the support, i.e., whether <formula id="212">$ \phi_A(\boldsymbol{x}) &gt; 0 $</formula>. </para>
+<para>Check whether a point lies within the support, the open box <formula id="199">$ |x_i - x_{A,i}| &lt; a $</formula>: strictly inside the bounding box of <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_kernel_function_b_spline3rd_order_boxed_1acf1020d1bcd2b2df2a5c231c3e9ce7cd" kindref="member">getBoundingBox()</ref>, compared with the same bounds. </para>
         </briefdescription>
         <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
+<para>The test is on the coordinates, not on the sign of the kernel: the kernel vanishes at the end of its support like <formula id="212">$ (1 - z)^p $</formula>, so its value just inside is far below the round-off of the coordinates, and the answer must not depend on it. A particle manager that assigns kernel functions by their bounding boxes thereby assigns exactly the kernel functions this test finds. <parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">coord</parametername>
 </parameternamelist>
@@ -324,13 +324,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>True if the kernel is positive at the point. </para>
+<simplesect kind="return"><para>True if the point is strictly inside the support box. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMeshfreeKernelFunctionBSpline3rdOrderBoxed.h" line="130" column="10"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMeshfreeKernelFunctionBSpline3rdOrderBoxed.h" line="136" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_kernel_function_b_spline3rd_order_boxed_1acf1020d1bcd2b2df2a5c231c3e9ce7cd" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -372,7 +372,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMeshfreeKernelFunctionBSpline3rdOrderBoxed.h" line="137" column="10"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMeshfreeKernelFunctionBSpline3rdOrderBoxed.h" line="143" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -414,7 +414,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMeshfreeKernelFunctionBSpline3rdOrderBoxed.h" line="61" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMeshfreeKernelFunctionBSpline3rdOrderBoxed.h" bodystart="61" bodyend="138"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMeshfreeKernelFunctionBSpline3rdOrderBoxed.h" line="61" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMeshfreeKernelFunctionBSpline3rdOrderBoxed.h" bodystart="61" bodyend="144"/>
     <listofallmembers>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_kernel_function_b_spline3rd_order_boxed_1ab76b18bb2d9bf956e7a04fd29d0e8596" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::KernelFunctionBSpline3rdOrderBoxed</scope><name>_centerCoord</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_kernel_function_b_spline3rd_order_boxed_1a04060b01eec913797906006ad93097f4" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::KernelFunctionBSpline3rdOrderBoxed</scope><name>_dim</name></member>

@@ -644,7 +644,7 @@ condition of the moment matrix (default: none)</p></td>
 <dd><p>Evaluate the one-dimensional B-spline <span class="math notranslate nohighlight">\( w(r) \)</span> and, if asked for, its derivative <span class="math notranslate nohighlight">\( \mathrm{d}w / \mathrm{d}r \)</span>, which shares <span class="math notranslate nohighlight">\( z \)</span> with it: </p>
 <p><div class="math notranslate nohighlight">
 \[\begin{split}  \frac{\mathrm{d}w}{\mathrm{d}r} = \frac{\operatorname{sign}(r)}{a} \begin{cases} -4 z, &amp; z \le \tfrac{1}{2},
-  \\ -4 + 4 z, &amp; \tfrac{1}{2} &lt; z \le 1, \\ 0, &amp; z &gt; 1. \end{cases}
+  \\ -4 (1 - z), &amp; \tfrac{1}{2} &lt; z \le 1, \\ 0, &amp; z &gt; 1. \end{cases}
 \end{split}\]</div>
  </p>
 <dl class="field-list simple">
@@ -685,13 +685,14 @@ condition of the moment matrix (default: none)</p></td>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK6Marmot15Discretizations8Meshfree34KernelFunctionBSpline2ndOrderBoxed11isInSupportEPKd">
 <span id="_CPPv3NK6Marmot15Discretizations8Meshfree34KernelFunctionBSpline2ndOrderBoxed11isInSupportEPKd"></span><span id="_CPPv2NK6Marmot15Discretizations8Meshfree34KernelFunctionBSpline2ndOrderBoxed11isInSupportEPKd"></span><span id="Marmot::Discretizations::Meshfree::KernelFunctionBSpline2ndOrderBoxed::isInSupport__doubleCPC"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1KernelFunctionBSpline2ndOrderBoxed_1a4294e2754f450e0ef2c1b2f75ac3c228"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isInSupport</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">coord</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><br /></dt>
-<dd><p>Check whether a point lies within the support, i.e., whether <span class="math notranslate nohighlight">\( \phi_A(\boldsymbol{x}) &gt; 0 \)</span>. </p>
+<dd><p>Check whether a point lies within the support, the open box <span class="math notranslate nohighlight">\( |x_i - x_{A,i}| &lt; a \)</span>: strictly inside the bounding box of <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1KernelFunctionBSpline2ndOrderBoxed_1aaeaa53f273a2e0ea1997e6d13d5361e2"><span class="std std-ref">getBoundingBox()</span></a>, compared with the same bounds. </p>
+<p>The test is on the coordinates, not on the sign of the kernel: the kernel vanishes at the end of its support like <span class="math notranslate nohighlight">\( (1 - z)^p \)</span>, so its value just inside is far below the round-off of the coordinates, and the answer must not depend on it. A particle manager that assigns kernel functions by their bounding boxes thereby assigns exactly the kernel functions this test finds. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>coord</strong> – <strong>[in]</strong> Coordinates of the point (length <span class="math notranslate nohighlight">\( d \)</span>). </p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True if the kernel is positive at the point. </p>
+<dd class="field-even"><p>True if the point is strictly inside the support box. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -840,7 +841,7 @@ condition of the moment matrix (default: none)</p></td>
 <dd><p>Evaluate the one-dimensional B-spline <span class="math notranslate nohighlight">\( w(r) \)</span> and, if asked for, its derivative <span class="math notranslate nohighlight">\( \mathrm{d}w / \mathrm{d}r \)</span>, which shares <span class="math notranslate nohighlight">\( z \)</span> with it: </p>
 <p><div class="math notranslate nohighlight">
 \[\begin{split}  \frac{\mathrm{d}w}{\mathrm{d}r} = \frac{\operatorname{sign}(r)}{a} \begin{cases} -8 z + 12 z^2, &amp;
-  z \le \tfrac{1}{2}, \\ -4 + 8 z - 4 z^2, &amp; \tfrac{1}{2} &lt; z \le 1, \\ 0, &amp; z &gt; 1. \end{cases}
+  z \le \tfrac{1}{2}, \\ -4 (1 - z)^2, &amp; \tfrac{1}{2} &lt; z \le 1, \\ 0, &amp; z &gt; 1. \end{cases}
 \end{split}\]</div>
  </p>
 <dl class="field-list simple">
@@ -881,13 +882,14 @@ condition of the moment matrix (default: none)</p></td>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK6Marmot15Discretizations8Meshfree34KernelFunctionBSpline3rdOrderBoxed11isInSupportEPKd">
 <span id="_CPPv3NK6Marmot15Discretizations8Meshfree34KernelFunctionBSpline3rdOrderBoxed11isInSupportEPKd"></span><span id="_CPPv2NK6Marmot15Discretizations8Meshfree34KernelFunctionBSpline3rdOrderBoxed11isInSupportEPKd"></span><span id="Marmot::Discretizations::Meshfree::KernelFunctionBSpline3rdOrderBoxed::isInSupport__doubleCPC"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1KernelFunctionBSpline3rdOrderBoxed_1a579e742a86fc79fb6452e26dc9d9a7c2"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isInSupport</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">coord</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><br /></dt>
-<dd><p>Check whether a point lies within the support, i.e., whether <span class="math notranslate nohighlight">\( \phi_A(\boldsymbol{x}) &gt; 0 \)</span>. </p>
+<dd><p>Check whether a point lies within the support, the open box <span class="math notranslate nohighlight">\( |x_i - x_{A,i}| &lt; a \)</span>: strictly inside the bounding box of <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1KernelFunctionBSpline3rdOrderBoxed_1acf1020d1bcd2b2df2a5c231c3e9ce7cd"><span class="std std-ref">getBoundingBox()</span></a>, compared with the same bounds. </p>
+<p>The test is on the coordinates, not on the sign of the kernel: the kernel vanishes at the end of its support like <span class="math notranslate nohighlight">\( (1 - z)^p \)</span>, so its value just inside is far below the round-off of the coordinates, and the answer must not depend on it. A particle manager that assigns kernel functions by their bounding boxes thereby assigns exactly the kernel functions this test finds. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>coord</strong> – <strong>[in]</strong> Coordinates of the point (length <span class="math notranslate nohighlight">\( d \)</span>). </p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True if the kernel is positive at the point. </p>
+<dd class="field-even"><p>True if the point is strictly inside the support box. </p>
 </dd>
 </dl>
 </dd></dl>
