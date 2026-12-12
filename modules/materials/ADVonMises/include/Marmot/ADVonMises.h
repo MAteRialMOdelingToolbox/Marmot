@@ -26,6 +26,7 @@
 #pragma once
 #include "Marmot/MarmotConstants.h"
 #include "Marmot/MarmotMaterialHypoElasticAD.h"
+#include "Marmot/MarmotMath.h"
 #include <Eigen/src/Core/Map.h>
 
 namespace Marmot::Materials {
@@ -71,7 +72,7 @@ namespace Marmot::Materials {
     void computeStressAD( state3DAD& state, const Vector6AD& dStrain, const timeInfo& timeInfo ) const override;
 
     /**
-     * @brief Hardening function.
+     * @brief Hardening function, with the yield stress floored at zero for softening laws.
      * @tparam T Scalar type (double or an automatic differentiation type).
      * @param[in] kappa_ Hardening variable.
      * @returns Current yield stress.
@@ -80,6 +81,8 @@ namespace Marmot::Materials {
     T fy( T kappa_ ) const
     {
       const T res = yieldStress + HLin * kappa_ + deltaYieldStress * ( 1. - exp( -delta * kappa_ ) );
+      if ( Math::Tensors::makeReal( res ) < 0. )
+        return T( 0. );
       return res;
     }
 

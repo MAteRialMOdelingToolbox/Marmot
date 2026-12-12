@@ -514,6 +514,11 @@ All notable changes to Marmot are documented in this file. The format follows
   only, isotropic). Plane stress is `ReducedStress::planeStressPrescribed` / `planeStressFree`.
 
 ### Fixed
+- **Results** `ADVonMises` reports the plastic work as dissipation and the elastic energy density
+  1/2 sigma : C^-1 : sigma, the closed forms of `VonMises`. The dissipation was the second-order dEp : dsigma, which
+  vanishes as the increments get smaller, and the elastic energy was wrong under plastic shear (tensor against
+  engineering shear). Like `VonMises`, the yield stress is floored at zero for softening laws, and a zero deviatoric
+  trial stress is elastic. Stress and tangent are unchanged otherwise.
 - `FiniteStrainIsotropicBiotViscoelasticity`, `FiniteStrainOrthotropicBiotViscoelasticity` and
   `CompressibleFiniteStrainLinearViscoelasticity` read the optional density after the Maxwell pairs and throw if it is
   not given; `getDensity()` returned the last relaxation time (or the number of Maxwell elements) instead. The Doxygen
