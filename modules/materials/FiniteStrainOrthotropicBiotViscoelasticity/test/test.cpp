@@ -1,7 +1,9 @@
+#include "Marmot/FiniteStrainOrthotropicBiotViscoelasticity.h"
 #include "Marmot/MarmotFastorTensorBasics.h"
 #include "Marmot/MarmotMaterialPointSolverFiniteStrain.h"
 #include "Marmot/MarmotMath.h"
 #include "Marmot/MarmotTesting.h"
+#include <stdexcept>
 #include <string>
 
 using namespace Marmot::Testing;
@@ -516,6 +518,36 @@ void testSubsteppedVariantConsistency()
                              std::string( __PRETTY_FUNCTION__ ) );
 }
 
+// The density is the optional property following the Maxwell pairs; without it, getDensity() throws rather than
+// return a Maxwell parameter.
+void testDensityFollowsMaxwellPairs()
+{
+  std::vector< double > withDensity = getIsotropicViscoelasticProperties();
+  withDensity.push_back( 2400. );
+  const FiniteStrainOrthotropicBiotViscoelasticity mat( withDensity.data(),
+                                                        static_cast< int >( withDensity.size() ),
+                                                        1 );
+  throwExceptionOnFailure( checkIfEqual( mat.getDensity( nullptr ), 2400., 1e-14 ),
+                           "density is not the property following the Maxwell pairs in " +
+                             std::string( __PRETTY_FUNCTION__ ) );
+
+  for ( const auto& withoutDensity :
+        std::vector< std::vector< double > >{ getIsotropicViscoelasticProperties(), getIsotropicProperties() } ) {
+    const FiniteStrainOrthotropicBiotViscoelasticity matWithoutDensity( withoutDensity.data(),
+                                                                        static_cast< int >( withoutDensity.size() ),
+                                                                        1 );
+    bool                                             threw = false;
+    try {
+      matWithoutDensity.getDensity( nullptr );
+    }
+    catch ( const std::runtime_error& ) {
+      threw = true;
+    }
+    throwExceptionOnFailure( threw,
+                             "getDensity() without density did not throw in " + std::string( __PRETTY_FUNCTION__ ) );
+  }
+}
+
 int main()
 {
   auto tests = std::vector< std::function< void() > >{
@@ -529,6 +561,7 @@ int main()
     testPureRotationResponse,           // I-8: Pure rotation gives zero stress
     testViscoelasticRelaxation,         // I-9: Viscoelastic stress relaxation
     testSubsteppedVariantConsistency,   // I-10: Substepped == regular
+    testDensityFollowsMaxwellPairs,     // I-11: optional density after the Maxwell pairs
   };
 
   executeTestsAndCollectExceptions( tests );

@@ -13,6 +13,7 @@
 #include <Fastor/tensor_algebra/einsum_explicit.h>
 #include <Fastor/tensor_algebra/indicial.h>
 #include <stdexcept>
+#include <string>
 #include <tuple>
 #include <utility>
 
@@ -25,14 +26,10 @@ namespace Marmot::Materials {
 
   double CompressibleFiniteStrainLinearViscoelasticity::getDensity( const double* stateVars ) const
   {
-
-    if ( nMaterialProperties <
-         ( 2 + nElasticPropertiesMap.at( hyperelasticBase ) + 1 + maxwellProperties.nMaxwell * 2 ) ) {
-      throw std::runtime_error(
-        "CompressibleFiniteStrainLinearViscoelasticity::getDensity: Not enough material properties provided." );
-    }
-    else
-      return materialProperties[nMaterialProperties - 1];
+    if ( nMaterialProperties <= indexDensity )
+      throw std::runtime_error( std::string( __PRETTY_FUNCTION__ ) + ": no density given, it is material property " +
+                                std::to_string( indexDensity + 1 ) + "." );
+    return materialProperties[indexDensity];
   }
 
   namespace {
@@ -196,7 +193,8 @@ namespace Marmot::Materials {
         ContinuumMechanics::Viscoelasticity::
           createMaxwellProperties( static_cast< int >(
                                      materialProperties[2 + nElasticPropertiesMap.at( hyperelasticBase )] ),
-                                   &materialProperties[3 + nElasticPropertiesMap.at( hyperelasticBase )] ) )
+                                   &materialProperties[3 + nElasticPropertiesMap.at( hyperelasticBase )] ) ),
+      indexDensity( 3 + nElasticPropertiesMap.at( hyperelasticBase ) + 2 * maxwellProperties.nMaxwell )
   {
 
     if ( hyperelasticBase == ArrudaBoyce && !( elasticProperties[1] > 1.0 ) )

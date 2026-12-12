@@ -514,6 +514,10 @@ All notable changes to Marmot are documented in this file. The format follows
   only, isotropic). Plane stress is `ReducedStress::planeStressPrescribed` / `planeStressFree`.
 
 ### Fixed
+- `FiniteStrainIsotropicBiotViscoelasticity`, `FiniteStrainOrthotropicBiotViscoelasticity` and
+  `CompressibleFiniteStrainLinearViscoelasticity` read the optional density after the Maxwell pairs and throw if it is
+  not given; `getDensity()` returned the last relaxation time (or the number of Maxwell elements) instead. The Doxygen
+  parameter lists give the (gamma, tau) order of the pairs.
 - **Results** The axisymmetric finite strain elements `CX8UL` and `CX8RUL` integrate their lumped and consistent mass
   and their body force over the ring, with the weight 2 pi r of their internal force, through one section factor
   (`DisplacementFiniteStrainULElement::sectionFactorAt`, the ring instead of the thickness). The mass and the body

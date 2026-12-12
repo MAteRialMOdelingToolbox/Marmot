@@ -42,8 +42,8 @@ namespace Marmot::Materials {
    *   stress in direction @f$x_i@f$; see namespace Marmot::ContinuumMechanics::Elasticity::Orthotropic
    * - @b G12, @b G13, @b G23 - shear moduli
    * - @b n_Maxwell - number of Maxwell elements
-   * - @b tau[i], beta[i] (i = 1..n_Maxwell) - Maxwell retardation times and relative weights
-   * - @b rho - density (optional; read from the last material property entry)
+   * - @b gamma[i], tau[i] (i = 1..n_Maxwell) - pairs of relative stiffness weight and relaxation time
+   * - @b rho - density (optional; only read by getDensity())
    *
    * @par State variables
    * - @c S0_old - Biot stress from the previous increment
@@ -77,7 +77,8 @@ namespace Marmot::Materials {
     /**
      * @brief Get the material density.
      * @param[in] stateVars Pointer to state variables (unused).
-     * @return Density from the last entry in @c materialProperties.
+     * @return Density, the material property following the Maxwell pairs.
+     * @throws std::runtime_error if the optional density is not given.
      */
     double getDensity( const double* stateVars ) const override;
 
@@ -105,6 +106,9 @@ namespace Marmot::Materials {
 
     /// @brief Generalized Maxwell model parameters.
     const ContinuumMechanics::Viscoelasticity::MaxwellProperties maxwellProperties;
+
+    /// @brief Index of the optional density in the material properties, following the Maxwell pairs.
+    const int indexDensity;
 
     /// @brief Constant derivative of Biot stress with respect to right stretch tensor.
     const Marmot::Math::Tensors::FastorTensors::Tensor3333t< ADScalar< 3 > > dBiotStress_dU;
