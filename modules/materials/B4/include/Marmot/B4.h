@@ -42,115 +42,115 @@ namespace Marmot::Materials {
   class B4 : public Marmot::Materials::MaterialHypoElastic {
 
     /// \brief Poisson's ratio
-    const double& nu;
+    const double nu;
     /**< #nu represents Poisson's ratio for isotropic linear elasticity.
-     * It is a reference variable to #materialProperties[0]. */
+     * It is #materialProperties[0]. */
 
     /// \brief asymptotic elastic compliance parameter
-    const double& q1;
+    const double q1;
     /**< #q1 represents the first compliance parameter for %Solidification Theory.
-     * It is a reference variable to #materialProperties[1]. */
+     * It is #materialProperties[1]. */
 
     /// \brief viscoelastic compliance parameter
-    const double& q2;
+    const double q2;
     /**< #q2 represents the second compliance parameter for %Solidification Theory.
-     * It is a reference variable to #materialProperties[2]. */
+     * It is #materialProperties[2]. */
 
     /// \brief viscoelastic compliance parameter
-    const double& q3;
+    const double q3;
     /**< #q3 represents the third compliance parameter for %Solidification Theory.
-     * It is a reference variable to #materialProperties[3]. */
+     * It is #materialProperties[3]. */
 
     /// \brief flow compliance parameter
-    const double& q4;
+    const double q4;
     /**< #q4 represents the fourth compliance parameter for %Solidification Theory.
-     * It is a reference variable to #materialProperties[4]. */
+     * It is #materialProperties[4]. */
 
     /// \brief log-power law exponent
-    const double& n;
+    const double n;
     /**< #n represents the exponent of the log-power law used in the compliance function of the hardened constituent.
-     * It is a reference variable to #materialProperties[5]. */
+     * It is #materialProperties[5]. */
 
     /// \brief solidified volume exponent
-    const double& m;
+    const double m;
     /**< #m represents the exponent in the function describing the solidification of the material.
-     * It is a reference variable to #materialProperties[6]. */
+     * It is #materialProperties[6]. */
 
     /// \brief number of Kelvin units to approximate the viscoelastic compliance
     const size_t nKelvinBasic;
     /**< #nKelvinBasic the number of Kelvin units used to approximate the viscoelastic compliance.
-     * It is a reference variable to #materialProperties[7]. */
+     * It is #materialProperties[7]. */
 
     /// \brief minimal retardation time used in the viscoelastic Kelvin chain
-    const double& minTauBasic;
+    const double minTauBasic;
     /**< #minTauBasic represents the minimal retardation time in days used in the Kelvin chain to approximate the
-     * viscoelastic compliance. It is a reference variable to #materialProperties[8]. */
+     * viscoelastic compliance. It is #materialProperties[8]. */
 
     /// \brief ultimate autogenous shrinkage strain
-    const double& ultimateAutogenousShrinkageStrain;
+    const double ultimateAutogenousShrinkageStrain;
     /**< #ultimateAutogenousShrinkageStrain represents the ultimate autogenous shrinkage strain.
-     * It is a reference variable to #materialProperties[9]. */
+     * It is #materialProperties[9]. */
 
     /// \brief autogenous shrinkage half time
-    const double& autogenousShrinkageHalfTime;
+    const double autogenousShrinkageHalfTime;
     /**< #autogenousShrinkageHalfTime represents the autogenous shrinkage half time.
-     * It is a reference variable to #materialProperties[10]. */
+     * It is #materialProperties[10]. */
 
     /// \brief autogenous shrinkage material parameter
-    const double& alpha;
+    const double alpha;
     /**< #alpha represents a cement type and concrete composition dependent material parameter for autogenous shrinkage.
-     * It is a reference variable to #materialProperties[11]. */
+     * It is #materialProperties[11]. */
 
     /// \brief autogenous shrinkage material parameter
-    const double& rt;
+    const double rt;
     /**< #rt represents a cement type dependent material parameter for autogenous shrinkage, whose value is #rt = -4.50
      * for all cements.
-     * It is a reference variable to #materialProperties[12]. */
+     * It is #materialProperties[12]. */
 
     /// \brief ultimate drying shrinkage strain
-    const double& ultimateDryingShrinkageStrain;
+    const double ultimateDryingShrinkageStrain;
     /**< #ultimateDryingShrinkageStrain represents the ultimate drying shrinkage strain at zero relative ambient
-     * humidity. It is a reference variable to #materialProperties[13]. */
+     * humidity. It is #materialProperties[13]. */
 
     /// \brief drying shrinkage half time
-    const double& dryingShrinkageHalfTime;
+    const double dryingShrinkageHalfTime;
     /**< #dryingShrinkageHalfTime represents the drying shrinkage half time.
-     * It is a reference variable to #materialProperties[14]. */
+     * It is #materialProperties[14]. */
 
     /// \brief drying start time
-    const double& dryingStart;
+    const double dryingStart;
     /**< #dryingStart represents start of drying in days.
-     * It is a reference variable to #materialProperties[15]. */
+     * It is #materialProperties[15]. */
 
     /// \brief relative ambient humidity
-    const double& hEnv;
+    const double hEnv;
     /**< #hEnv represents relative ambient humidity.
-     * It is a reference variable to #materialProperties[16]. */
+     * It is #materialProperties[16]. */
 
     /// \brief drying creep compliance parameter
-    const double& q5;
+    const double q5;
     /**< #q5 represents drying creep compliance parameter.
-     * It is a reference variable to #materialProperties[17]. */
+     * It is #materialProperties[17]. */
 
     /// \brief number of Kelvin units to approximate the drying creep compliance
     const size_t nKelvinDrying;
     /**< #q5 represents the number of Kelvin units to approximate the drying creep compliance function.
-     * It is a reference variable to #materialProperties[18]. */
+     * It is #materialProperties[18]. */
 
     /// \brief minimal retardation time used in the drying creep Kelvin chain
-    const double& minTauDrying;
+    const double minTauDrying;
     /**< #minTauDrying represents the minimal retardation time used in the Kelvin chain to approximate the drying creep
-     * compliance function. It is a reference variable to #materialProperties[19]. */
+     * compliance function. It is #materialProperties[19]. */
 
     /// \brief time to start hydration
-    const double& castTime;
+    const double castTime;
     /**< #castTime represents the time at which hydration starts with respect to simulation time.
-     * It is a reference variable to #materialProperties[20]. */
+     * It is #materialProperties[20]. */
 
     /// \brief ratio of simulation time to days
-    const double& timeToDays;
+    const double timeToDays;
     /**< #timeToDays represents the ratio of simulation time to days.
-     * It is a reference variable to #materialProperties[21]. */
+     * It is #materialProperties[21]. */
 
   public:
     using Marmot::Materials::MaterialHypoElastic::MaterialHypoElastic;

@@ -39,40 +39,40 @@ namespace Marmot::Materials {
   class LinearViscoelasticOrthotropicPowerLaw : public Marmot::Materials::MaterialHypoElastic {
 
     /// @brief Factor to scale elastic stiffness
-    const double& stiffnessScaleFactor;
+    const double stiffnessScaleFactor;
 
     /// @brief Young's modulus in x1 direction
-    const double& E1;
+    const double E1;
 
     /// @brief Young's modulus in x2 direction
-    const double& E2;
+    const double E2;
 
     /// @brief Young's modulus in x3 direction
-    const double& E3;
+    const double E3;
 
     /// @brief Poisson's ratio \f$\nu_{12} = -\varepsilon_2/\varepsilon_1\f$ for uniaxial stress in x1 direction
-    const double& nu12;
+    const double nu12;
 
     /// @brief Poisson's ratio \f$\nu_{23} = -\varepsilon_3/\varepsilon_2\f$ for uniaxial stress in x2 direction
-    const double& nu23;
+    const double nu23;
 
     /// @brief Poisson's ratio \f$\nu_{13} = -\varepsilon_3/\varepsilon_1\f$ for uniaxial stress in x1 direction
-    const double& nu13;
+    const double nu13;
 
     /// @brief Shear modulus in x1-x2 plane
-    const double& G12;
+    const double G12;
 
     /// @brief Shear modulus in x2-x3 plane
-    const double& G23;
+    const double G23;
 
     /// @brief Shear modulus in x1-x3 plane
-    const double& G13;
+    const double G13;
 
     /// @brief power law compliance parameter
-    const double& m;
+    const double m;
 
     /// @brief power law exponent
-    const double& n;
+    const double n;
 
     /// @brief approximation order for the retardation spectrum (must be 2, 3, 4, or 7)
     const int powerLawApproximationOrder;
@@ -81,13 +81,13 @@ namespace Marmot::Materials {
     const size_t nKelvin;
 
     /// @brief minimal retardation time used in the viscoelastic Kelvin chain
-    const double& minTau;
+    const double minTau;
 
     /// @brief log spacing between the retardation times of the Kelvin Chain
-    const double& spacing;
+    const double spacing;
 
     /// @brief ratio of simulation time to days
-    const double& timeToDays;
+    const double timeToDays;
 
     /// @brief direction x1 w.r.t the global coordinate system
     const Marmot::Math::Vector3d direction1;

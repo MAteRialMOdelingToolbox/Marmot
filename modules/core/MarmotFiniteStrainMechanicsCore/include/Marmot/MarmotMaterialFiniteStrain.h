@@ -42,8 +42,8 @@ namespace Marmot::Materials {
   class MaterialFiniteStrain {
 
   protected:
-    const double* materialProperties;  ///< Pointer to the array of material property values.
-    const int     nMaterialProperties; ///< Number of material property values.
+    const std::vector< double > materialProperties;  ///< The material properties, a copy owned by the material
+    const int                   nMaterialProperties; ///< Number of material property values.
 
   public:
     const int materialNumber; ///< Unique identifier for this material instance.
@@ -55,7 +55,7 @@ namespace Marmot::Materials {
      * @param[in] materialNumber_      Unique identifier for this material instance.
      */
     MaterialFiniteStrain( const double* matProperties_, int nMaterialProperties_, int materialNumber_ )
-      : materialProperties( matProperties_ ),
+      : materialProperties( matProperties_, matProperties_ + nMaterialProperties_ ),
         nMaterialProperties( nMaterialProperties_ ),
         materialNumber( materialNumber_ )
     {
@@ -201,6 +201,20 @@ namespace Marmot::Materials {
                                 const Deformation< 3 >&                     deformation,
                                 const TimeIncrement&                        timeIncrement,
                                 const std::tuple< double, double, double >& eigenDeformation ) const;
+
+    /**
+     * @brief Explicit version of computeStress with eigen deformation for use in explicit time integration schemes.
+     * @param[inout] response ConstitutiveResponse instance
+     * @param[in] deformation Deformation instance
+     * @param[in] timeIncrement TimeIncrement instance
+     * @param[in] eigenDeformation Tuple representing eigen deformation in each spatial direction.
+     *
+     * @note The default implementation applies the eigen deformation and calls computeStressExplicit.
+     */
+    virtual void computeStressExplicit( ConstitutiveResponse< 3 >&                  response,
+                                        const Deformation< 3 >&                     deformation,
+                                        const TimeIncrement&                        timeIncrement,
+                                        const std::tuple< double, double, double >& eigenDeformation ) const;
 
     /**
      * @brief Compute stress under plane strain conditions.

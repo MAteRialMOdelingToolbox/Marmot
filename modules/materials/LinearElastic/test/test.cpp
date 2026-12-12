@@ -4,6 +4,7 @@
 #include <Eigen/Dense>
 #include <algorithm>
 #include <array>
+#include <vector>
 
 // Use namespaces for brevity
 using namespace Marmot::Testing;
@@ -606,6 +607,39 @@ void testElasticEnergyDensityOfPlaneStressStrainPath()
                              std::string( __PRETTY_FUNCTION__ ) );
 }
 
+// The material keeps its own copy of the properties: changing or releasing the caller's array after the construction
+// changes nothing.
+void testMaterialOwnsItsProperties()
+{
+  std::vector< double >                  props = { 20000., 0.25, 10. };
+  const Marmot::Materials::LinearElastic mat( props.data(), static_cast< int >( props.size() ), 1 );
+  const std::vector< double >            referenceProps = props;
+  const Marmot::Materials::LinearElastic reference( referenceProps.data(),
+                                                    static_cast< int >( referenceProps.size() ),
+                                                    1 );
+  std::fill( props.begin(), props.end(), -1e30 );
+
+  Marmot::Math::Vector6d dStrain = Marmot::Math::Vector6d::Zero();
+  dStrain( 0 )                   = 1e-3;
+  dStrain( 3 )                   = 2e-4;
+  const Marmot::Materials::MaterialHypoElastic::timeInfo timeInfo{ 0., 1. };
+
+  Marmot::Materials::MaterialHypoElastic::state3D state, stateReference;
+  Marmot::Math::Matrix6d                          tangent, tangentReference;
+  static_cast< const Marmot::Materials::MaterialHypoElastic& >( mat ).computeStress( state,
+                                                                                     tangent,
+                                                                                     dStrain,
+                                                                                     timeInfo );
+  static_cast< const Marmot::Materials::MaterialHypoElastic& >( reference )
+    .computeStress( stateReference, tangentReference, dStrain, timeInfo );
+
+  throwExceptionOnFailure( checkIfEqual< double >( state.stress, stateReference.stress, 1e-12 ) &&
+                             checkIfEqual< double >( tangent, tangentReference, 1e-12 ) &&
+                             checkIfEqual( mat.getDensity( nullptr ), 10., 1e-14 ),
+                           "the material reads the caller's property array after its construction in " +
+                             std::string( __PRETTY_FUNCTION__ ) );
+}
+
 int main()
 {
 
@@ -629,6 +663,7 @@ int main()
     testSetCharacteristicElementLengthIsStored,
     testElasticEnergyDensityOfNonProportionalStrainPath,
     testElasticEnergyDensityOfPlaneStressStrainPath,
+    testMaterialOwnsItsProperties,
   };
 
   executeTestsAndCollectExceptions( tests );

@@ -8,6 +8,7 @@
 #include "Marmot/MarmotStressMeasures.h"
 #include "Marmot/MarmotTesting.h"
 #include <functional>
+#include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
@@ -673,6 +674,36 @@ void testEnergyDensityDerivativesMatchThirdOrderAutodiff()
   }
 }
 
+// The density is the optional property following the Maxwell pairs; without it, getDensity() throws rather than
+// return a Maxwell parameter.
+void testDensityFollowsMaxwellPairs()
+{
+  std::vector< double > withDensity = getViscoelasticNeoHookeProps();
+  withDensity.push_back( 2400. );
+  const CompressibleFiniteStrainLinearViscoelasticity mat( withDensity.data(),
+                                                           static_cast< int >( withDensity.size() ),
+                                                           1 );
+  throwExceptionOnFailure( checkIfEqual( mat.getDensity( nullptr ), 2400., 1e-14 ),
+                           "density is not the property following the Maxwell pairs in " +
+                             std::string( __PRETTY_FUNCTION__ ) );
+
+  for ( const auto& withoutDensity :
+        std::vector< std::vector< double > >{ getViscoelasticNeoHookeProps(), getElasticNeoHookeProps( 0. ) } ) {
+    const CompressibleFiniteStrainLinearViscoelasticity matWithoutDensity( withoutDensity.data(),
+                                                                           static_cast< int >( withoutDensity.size() ),
+                                                                           1 );
+    bool                                                threw = false;
+    try {
+      matWithoutDensity.getDensity( nullptr );
+    }
+    catch ( const std::runtime_error& ) {
+      threw = true;
+    }
+    throwExceptionOnFailure( threw,
+                             "getDensity() without density did not throw in " + std::string( __PRETTY_FUNCTION__ ) );
+  }
+}
+
 // runs a test for full creep (onlyShearCreep=0) and shear creep only (onlyShearCreep=1)
 static std::function< void() > forBothCreepModes( void ( *test )( double ) )
 {
@@ -701,6 +732,7 @@ int main()
     testAnalyticalInitialShearModulusMatchesInitialStiffness, // I-14: analytical G0 for every base
     forBothCreepModes( testYeohAndMooneyRivlinMatchSharedPotentials ), // I-15: Yeoh, MooneyRivlin stress
     testEnergyDensityDerivativesMatchThirdOrderAutodiff,               // I-16: derivatives vs third-order autodiff
+    testDensityFollowsMaxwellPairs,                                    // I-17: optional density after the Maxwell pairs
   };
 
   executeTestsAndCollectExceptions( tests );

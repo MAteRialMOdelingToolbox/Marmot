@@ -59,8 +59,8 @@ namespace Marmot::Materials {
   class MaterialGradientEnhancedHypoElastic {
 
   protected:
-    /// @brief Pointer to the array of material properties.
-    const double* materialProperties;
+    /// @brief The material properties, a copy owned by the material.
+    const std::vector< double > materialProperties;
     /// @brief Number of material properties.
     const int nMaterialProperties;
 
@@ -75,7 +75,7 @@ namespace Marmot::Materials {
      * @param materialNumber_ Material number (identifier for the material).
      */
     MaterialGradientEnhancedHypoElastic( const double* matProperties_, int nMaterialProperties_, int materialNumber_ )
-      : materialProperties( matProperties_ ),
+      : materialProperties( matProperties_, matProperties_ + nMaterialProperties_ ),
         nMaterialProperties( nMaterialProperties_ ),
         materialNumber( materialNumber_ )
     {

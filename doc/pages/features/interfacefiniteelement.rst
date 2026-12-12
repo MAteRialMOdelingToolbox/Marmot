@@ -94,7 +94,7 @@ the values at the faces that are handed to the materials hold the face :math:`+`
 :math:`[\mathbf{u}^{+}, \mathbf{u}^{-}]` and :math:`[\mathbf{A}^{+}, \mathbf{A}^{-}]`.
 
 The elements are templates in the spatial dimension and the number of nodes. A two-dimensional instantiation embeds
-its quadrature-point state in the three-dimensional material layout.
+its kinematics in the three-dimensional material layout and reduces the response.
 
 The elements are built from two parts. ``InterfaceFiniteElementBase`` holds what all interface elements have in
 common: the geometry of the interface and of its quadrature points, the nodes, degrees of freedom and state
@@ -134,7 +134,9 @@ State variables
 
 Per quadrature point the element stores, in this order: the force :math:`\mathbf{t}`, the surface stress
 :math:`\mathbf{s}`, the accumulated displacements :math:`[\mathbf{u}^{+}, \mathbf{u}^{-}]`, the accumulated
-surface strains, followed by the state variables of the interface material (padded for alignment).
+surface strains, followed by the state variables of the interface material (padded for alignment). Force and surface
+stress are outputs for postprocessing; the material keeps the full stress of the layer in its own state, so a 2D
+element, which stores only the in-plane block of :math:`\mathbf{s}`, does not lose :math:`\sigma_{33}`.
 
 Implementation
 --------------

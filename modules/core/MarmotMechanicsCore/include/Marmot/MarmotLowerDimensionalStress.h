@@ -367,44 +367,5 @@ namespace Marmot::ContinuumMechanics {
      * @return Plane strain stiffness matrix (\f$3\times3\f$) in Voigt notation.
      */
     Eigen::Matrix3d getPlaneStrainTangent( const Marmot::Math::Matrix6d& C );
-
-    /**
-     * @brief Extracts the plane strain derivative of the stress with respect to the deformation gradient.
-     *
-     * @details Reduces the derivative of the 3D stress tensor in Voigt notation
-     * with respect to the deformation gradient \f$F_{ij}\f$ to the plane strain setting.
-     *
-     * @param dStressdDeformationGradient3D Derivative of 3D stress with respect to the deformation gradient
-     *                                      (\f$6\times3\times3\f$ tensor).
-     * @return Reduced derivative of stress with respect to deformation gradient (\f$3\times2\times2\f$ tensor)
-     *         in the plane strain setting.
-     */
-    Marmot::Math::Tensors::Tensor322d reduce3D_dStress_dDeformationGradient(
-      const Marmot::Math::Tensors::Tensor633d& dStressdDeformationGradient3D );
-
-    /**
-     * @brief Computes the derivative of the 3D strain tensor with respect to the plane strain tensor.
-     *
-     * @return Matrix (\f$6\times3\f$) representing \f$\frac{\partial \varepsilon_{3D}}{\partial
-     * \varepsilon_{plane}}\f$.
-     */
-    Eigen::Matrix< double, 6, 3 > dStrainDStrainPlaneStrain();
   } // namespace PlaneStrain
-
-  namespace PlaneStress {
-
-    /**
-     * @brief Computes the plane stress derivative of the stress with respect to the deformation gradient.
-     *
-     * @details Reduces the 3D derivative of the stress tensor with respect to the deformation gradient
-     * \f$ F_{ij} \f$ to a plane stress setting.
-     *
-     * @param dStressdDeformationGradient3D Derivative of 3D stress w.r.t. deformation gradient
-     *                                      (\f$6 \times 3 \times 3\f$ tensor).
-     * @return Reduced derivative of stress w.r.t. deformation gradient (\f$3 \times 2 \times 2\f$ tensor)
-     *         for plane stress.
-     */
-    Marmot::Math::Tensors::Tensor322d compute_dStress_dDeformationGradient(
-      const Marmot::Math::Tensors::Tensor633d& dStressdDeformationGradient3D );
-  } // namespace PlaneStress
 } // namespace Marmot::ContinuumMechanics

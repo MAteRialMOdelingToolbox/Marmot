@@ -28,6 +28,11 @@ with the Kirchhoff stress :math:`\tau_{ij} = J\,t_{ij}`, the body force :math:`f
 
 where :math:`\delta_{ij}` is the Kronecker delta and :math:`\partial \tau_{ij}/\partial F_{kK}` the material tangent obtained from the respective material model.
 
+Every kernel, implicit and explicit, of every section updates the material in one way: with the 3D deformation
+gradient (a 2D element adds :math:`F_{33}`, 1 in plane strain and the hoop stretch in an axisymmetric element), and
+with the eigen deformation of a geostatic initial state (``GeostaticStress``), whenever there is one. The deformation
+gradient is stored in the state ``F`` of the quadrature point in every kernel.
+
 Axisymmetric elements
 ---------------------
 ``CX8UL`` and ``CX8RUL`` (:cpp:class:`Marmot::Discretizations::Elements::AxiSymmetricDisplacementFiniteStrainULElement`)

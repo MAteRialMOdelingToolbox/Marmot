@@ -76,10 +76,11 @@ namespace Marmot::Materials {
     double getInterfaceThickness() const { return h; }
 
   protected:
-    const double*         materialProperties;  ///< material properties [E, nu, h, properties of the base material...]
-    const int             nMaterialProperties; ///< number of material properties
-    const double          h;                   ///< thickness of the interface layer, the third material property
-    std::vector< double > baseMaterialProperties; ///< properties [E, nu, ...] handed to the base materials
+    const std::vector< double > materialProperties; ///< material properties [E, nu, h, properties of the base
+                                                    ///< material...], a copy owned by the material
+    const int             nMaterialProperties;      ///< number of material properties
+    const double          h;                        ///< thickness of the interface layer, the third material property
+    std::vector< double > baseMaterialProperties;   ///< properties [E, nu, ...] handed to the base materials
 
     /**
      * @brief Keep the material properties and split off the thickness.

@@ -365,19 +365,19 @@ namespace Marmot::Materials {
     }
 
   protected:
-    const double& K;                  ///< bulk modulus
-    const double& G;                  ///< shear modulus
-    const double& c0;                 ///< cohesion
-    const double& frictionAngle;      ///< friction angle in degrees
-    const double& dilatancyAngle;     ///< dilatancy angle in degrees
-    const double& H;                  ///< linear hardening modulus of the cohesion
-    const double& softeningModulus;   ///< softening modulus @f$ \varepsilon_f @f$ of the damage
-    const double& maxDamage;          ///< maximum damage
-    const double& nonLocalRadius;     ///< nonlocal radius @f$ l @f$
-    const double& weightingParameter; ///< weighting @f$ m @f$ of the nonlocal measure in the damage
-    const double  eta;                ///< friction parameter @f$ \eta @f$ of the yield function
-    const double  xi;                 ///< cohesion parameter @f$ \xi @f$ of the yield function
-    const double  etaBar;             ///< dilatancy parameter @f$ \bar\eta @f$ of the plastic potential
+    const double K;                  ///< bulk modulus
+    const double G;                  ///< shear modulus
+    const double c0;                 ///< cohesion
+    const double frictionAngle;      ///< friction angle in degrees
+    const double dilatancyAngle;     ///< dilatancy angle in degrees
+    const double H;                  ///< linear hardening modulus of the cohesion
+    const double softeningModulus;   ///< softening modulus @f$ \varepsilon_f @f$ of the damage
+    const double maxDamage;          ///< maximum damage
+    const double nonLocalRadius;     ///< nonlocal radius @f$ l @f$
+    const double weightingParameter; ///< weighting @f$ m @f$ of the nonlocal measure in the damage
+    const double eta;                ///< friction parameter @f$ \eta @f$ of the yield function
+    const double xi;                 ///< cohesion parameter @f$ \xi @f$ of the yield function
+    const double etaBar;             ///< dilatancy parameter @f$ \bar\eta @f$ of the plastic potential
 
     /**
      * @struct ReturnMapping

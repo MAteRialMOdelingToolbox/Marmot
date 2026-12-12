@@ -75,6 +75,25 @@ namespace {
   const bool testMaterialRegistered = Marmot::Registry::MaterialGradientEnhancedFiniteStrainFactory<
     1 >::registerMaterial< LocalFieldDependingOnTheNonlocalField >( testMaterialName );
 
+  // Counts its live instances: a particle that is destroyed must destroy the material of its material point.
+  class LifetimeCountingNeoHookeDamage : public Materials::GradientEnhancedCompressibleNeoHookeDamage {
+  public:
+    inline static int nAlive = 0;
+
+    LifetimeCountingNeoHookeDamage( const double* materialProperties, int nMaterialProperties, int materialNumber )
+      : GradientEnhancedCompressibleNeoHookeDamage( materialProperties, nMaterialProperties, materialNumber )
+    {
+      ++nAlive;
+    }
+
+    ~LifetimeCountingNeoHookeDamage() override { --nAlive; }
+  };
+
+  const std::string lifetimeCountingMaterialName = "TESTLIFETIMECOUNTINGNEOHOOKEDAMAGE";
+
+  const bool lifetimeCountingMaterialRegistered = Marmot::Registry::MaterialGradientEnhancedFiniteStrainFactory<
+    1 >::registerMaterial< LifetimeCountingNeoHookeDamage >( lifetimeCountingMaterialName );
+
   // A nonlocal field with a viscosity and a micro-inertia, for the explicit scheme; eta^2/4 = m would be the best m,
   // any positive pair will do here.
   class ViscousNonlocalField : public Materials::GradientEnhancedCompressibleNeoHookeDamage {
@@ -1163,6 +1182,46 @@ namespace {
 
 } // namespace
 
+void testParticlesDestroyTheirMaterialPoint()
+{
+  const std::vector< std::pair< std::string, std::string > > particles = {
+    { "GradientEnhancedFiniteStrain/PlaneStrain/Point", "Point" },
+    { "GradientEnhancedFiniteStrainSQCNI/PlaneStrain/Quad", "Quad" },
+    { "GradientEnhancedFiniteStrainSQCNIxNSNI/PlaneStrain/Quad", "Quad" },
+  };
+  for ( const auto& [name, shape] : particles ) {
+    {
+      Setup< 2 > s( name, vertices( shape ), volume( shape ), lifetimeCountingMaterialName );
+      throwExceptionOnFailure( LifetimeCountingNeoHookeDamage::nAlive == 1,
+                               name + ": the particle must hold exactly one material" );
+    }
+    throwExceptionOnFailure( LifetimeCountingNeoHookeDamage::nAlive == 0,
+                             name + ": a destroyed particle must destroy its material point and its material" );
+  }
+}
+
+void testWrongNumberOfCenterCoordinatesIsRejected()
+{
+  Marmot::Discretizations::Meshfree::ReproducingKernelApproximation approximation( 2, 1 );
+  const std::vector< double >                                       center = { 0.5, 0.5, 0.5 };
+  throwExceptionOnFailure( throws( [&]() {
+                             std::unique_ptr< Marmot::Discretizations::Meshfree::Particle > p(
+                               Marmot::Registry::ParticleFactory::createParticle( "GradientEnhancedFiniteStrain/"
+                                                                                  "PlaneStrain/Point",
+                                                                                  1,
+                                                                                  center.data(),
+                                                                                  static_cast< int >( center.size() ),
+                                                                                  0.36,
+                                                                                  lifetimeCountingMaterialName,
+                                                                                  matProps.data(),
+                                                                                  static_cast< int >( matProps.size() ),
+                                                                                  approximation ) );
+                           } ),
+                           "a 2D particle with three center coordinates must throw" );
+  throwExceptionOnFailure( LifetimeCountingNeoHookeDamage::nAlive == 0,
+                           "a particle refused in its constructor must not leave a material behind" );
+}
+
 void testUnknownParticleIsRejected()
 {
   Marmot::Discretizations::Meshfree::ReproducingKernelApproximation approximation( 2, 1 );
@@ -1235,6 +1294,8 @@ int main()
   for ( const auto& [name, shape] : solid )
     testFunctions.push_back( [name = name, shape = shape]() { checkUpdateShapeFunctions< 3 >( name, shape ); } );
   testFunctions.push_back( testSQCNIxNSNIFirstIncrementIsDeterministic );
+  testFunctions.push_back( testParticlesDestroyTheirMaterialPoint );
+  testFunctions.push_back( testWrongNumberOfCenterCoordinatesIsRejected );
 
   // the explicit scheme, with one nonlocal variable ...
   testFunctions.push_back( []() {

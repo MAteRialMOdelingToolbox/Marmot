@@ -135,7 +135,7 @@ namespace Marmot::Discretizations::Meshfree {
       return NSNI::momentWeightedSecondGradient< nDim >( dY_dx,
                                                          NSNI::secondGradientOfNode< nDim >( _d2N_dYdY, A ),
                                                          _momentsOfInertia_IntermediateReference,
-                                                         Fastor::determinant( this->_mp.dY_dX() ) );
+                                                         Fastor::determinant( this->_mp->dY_dX() ) );
     }
 
     /**
@@ -216,7 +216,7 @@ namespace Marmot::Discretizations::Meshfree {
     void updateShapeFunctions() override
     {
       Eigen::Matrix< double, nDim, 1 > coords;
-      ParentPointParticle::_mp.getCoordinatesAtCenter( coords.data() );
+      ParentPointParticle::_mp->getCoordinatesAtCenter( coords.data() );
 
       ParentPointParticle::_N = Eigen::MatrixXd::Zero( 1, ParentPointParticle::_nNodes );
 
@@ -286,7 +286,7 @@ namespace Marmot::Discretizations::Meshfree {
     {
       ParentSQCNIParticle::acceptStateAndPosition();
 
-      const auto   F    = this->_mp.dY_dX();
+      const auto   F    = this->_mp->dY_dX();
       const double detJ = det( F );
 
       // I2_ij = FiI * I2_IJ * F_jJ^T * detJ
@@ -368,10 +368,10 @@ namespace Marmot::Discretizations::Meshfree {
 
     this->evaluateMaterialPoint( du, du_dY, dn, dn_dY, timeNew, dT );
 
-    const double density0 = _mp.getDensityUndeformed();
+    const double density0 = _mp->getDensityUndeformed();
 
-    auto v = _mp.getVelocity();
-    auto a = _mp.getAcceleration();
+    auto v = _mp->getVelocity();
+    auto a = _mp->getAcceleration();
 
     Tensor< double, nDim, nDim > da_ddu( 0.0 );
     Marmot::ContinuumMechanics::TimeIntegration::newmarkBetaIntegration< nDim >( du.data(),
@@ -381,15 +381,15 @@ namespace Marmot::Discretizations::Meshfree {
                                                                                  this->_newmark_beta,
                                                                                  this->_newmark_gamma,
                                                                                  da_ddu.data() );
-    _mp.setVelocity( v );
-    _mp.setAcceleration( a );
+    _mp->setVelocity( v );
+    _mp->setAcceleration( a );
 
     TensorD r_U( 0.0 );
     double  r_N( 0.0 );
 
-    const auto& S           = _mp.response.S;
-    const auto& dLocalField = _mp.response.dL;
-    const auto& R           = _mp.response.nonLocalRadius;
+    const auto& S           = _mp->response.S;
+    const auto& dLocalField = _mp->response.dL;
+    const auto& R           = _mp->response.nonLocalRadius;
 
     NonlocalVector c;
     for ( int kNl = 0; kNl < nNonlocal; kNl++ )
@@ -397,12 +397,12 @@ namespace Marmot::Discretizations::Meshfree {
 
     const double V0 = this->getVolumeUndeformed();
 
-    const auto& t = _mp.tangents;
+    const auto& t = _mp->tangents;
 
     Eigen::Map< Eigen::VectorXd > P( fInt, _nNodes * nodeBlockSize );
     Eigen::Map< Eigen::MatrixXd > K( dFInt_ddQ, _nNodes * nodeBlockSize, _nNodes * nodeBlockSize );
 
-    const auto dY_dx = evaluate( inv( _mp.dx_dY() ) );
+    const auto dY_dx = evaluate( inv( _mp->dx_dY() ) );
 
     // Gradient of the Kirchhoff stress along Y, which is what the NSNI stabilization charges.
     // Only the deformation-gradient term survives here: the micropolar reference also carried
@@ -421,7 +421,7 @@ namespace Marmot::Discretizations::Meshfree {
       const double  T_A     = _T( A );
       const auto    dT_A_dY = TensorMap< const double, nDim >( _dT_dY.col( A ).data() );
       const TensorD dT_A_dx = einsum< ji, j >( dY_dx, dT_A_dY );
-      const TensorD dT_A_dX = einsum< ji, j >( _mp.dY_dX(), dT_A_dY );
+      const TensorD dT_A_dX = einsum< ji, j >( _mp->dY_dX(), dT_A_dY );
 
       const int idxA_u = nodeBlockSize * A;
       const int idxA_n = nodeBlockSize * A + nDim;
@@ -430,9 +430,9 @@ namespace Marmot::Discretizations::Meshfree {
 
       if constexpr ( ParentPointParticle::isAxisymmetric )
         r_U( 0 ) += Hoop::force( T_A,
-                                 Hoop::radiusOfCenter( _mp ),
-                                 _mp.outOfPlaneStretchIncrement(),
-                                 _mp.response.tau33,
+                                 Hoop::radiusOfCenter( *_mp ),
+                                 _mp->outOfPlaneStretchIncrement(),
+                                 _mp->response.tau33,
                                  V0 );
 
       // add inertia
@@ -447,7 +447,7 @@ namespace Marmot::Discretizations::Meshfree {
       P.template segment< nDim >( idxA_u ) += Eigen::Map< Eigen::Matrix< double, nDim, 1 > >( r_U.data() );
 
       for ( int kNl = 0; kNl < nNonlocal; kNl++ ) {
-        const TensorD dn_dX = einsum< ji, j >( _mp.dY_dX(), dn_dY[kNl] );
+        const TensorD dn_dX = einsum< ji, j >( _mp->dY_dX(), dn_dY[kNl] );
 
         r_N = evaluate( ( T_A * dn( kNl ) + c( kNl ) * einsum< i, i >( dT_A_dX, dn_dX ) - T_A * dLocalField( kNl ) ) *
                         V0 )
@@ -480,7 +480,7 @@ namespace Marmot::Discretizations::Meshfree {
   {
     ParentPointParticle::addStiffnessOfNode( A, dY_dx, ofNode );
     NSNI::addSecondGradientRows< nDim >( momentWeightedSecondGradientOfTestFunction( A, dY_dx ),
-                                         this->_mp.tangents.dS_dDeltaF,
+                                         this->_mp->tangents.dS_dDeltaF,
                                          ofNode );
   }
 
@@ -518,7 +518,7 @@ namespace Marmot::Discretizations::Meshfree {
 
     TensorDD I;
     I.eye();
-    _dv_dY = ( this->_mp.dx_dY() - I ) / dT;
+    _dv_dY = ( this->_mp->dx_dY() - I ) / dT;
   }
 
   template < int nDim, int nVertices, int nNonlocal, Section section >
@@ -535,8 +535,8 @@ namespace Marmot::Discretizations::Meshfree {
 
     constexpr int nodeBlockSize = nDim + nNonlocal;
 
-    const auto     dS_dY = evaluate( einsum< ijmM, mMK >( this->_mp.tangents.dS_dDeltaF, _d2x_dYdY ) );
-    const TensorDD dY_dx = inv( this->_mp.dx_dY() );
+    const auto     dS_dY = evaluate( einsum< ijmM, mMK >( this->_mp->tangents.dS_dDeltaF, _d2x_dYdY ) );
+    const TensorDD dY_dx = inv( this->_mp->dx_dY() );
 
     Eigen::Map< Eigen::VectorXd > P( fInt, this->_nNodes * nodeBlockSize );
 
@@ -560,8 +560,8 @@ namespace Marmot::Discretizations::Meshfree {
 
     constexpr int nodeBlockSize = nDim + nNonlocal;
 
-    const double   density0         = this->_mp.getDensityUndeformed();
-    const double   detJIntermediate = determinant( this->_mp.dY_dX() );
+    const double   density0         = this->_mp->getDensityUndeformed();
+    const double   detJIntermediate = determinant( this->_mp->dY_dX() );
     const TensorDD dv_dY_x_Y2       = einsum< ij, jk >( _dv_dY, _momentsOfInertia_IntermediateReference );
 
     for ( int A = 0; A < this->_nNodes; A++ ) {
