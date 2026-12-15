@@ -283,7 +283,10 @@ All notable changes to Marmot are documented in this file. The format follows
   of a singular moment matrix of order ≥ 1. Such a point lies on one side of nearly coplanar covering kernels, e.g. a
   face of a torn particle reaching into a void, where the linear shape functions grow without bound. Without a limit
   nothing changes; with one, every point below it is evaluated bit for bit as without one. Both approximations choose
-  the order of a point in one place (`chooseCompletenessOrderAndAssembleMomentMatrix()`).
+  the order of a point in one place (`chooseCompletenessOrderAndAssembleMomentMatrix()`). With a limit, a point that
+  no kernel covers takes the candidate kernel nearest to it in units of the kernels' supports alone (shape function 1,
+  zero gradients; `evaluateAtAnUncoveredPoint()`): the Shepard function of the kernel it left last, continued beyond
+  its support. Without a limit it throws, as does a point with a coordinate that is not finite.
 - `ReproducingKernelApproximationImplicit` returns the Shepard gradients (the derivatives of its values) at a point of
   order 0, as the explicit approximation does, instead of implicit gradients of order 0, which vanish identically. This
   also applies, without a limit, to a point covered by fewer kernels than the linear basis has entries.

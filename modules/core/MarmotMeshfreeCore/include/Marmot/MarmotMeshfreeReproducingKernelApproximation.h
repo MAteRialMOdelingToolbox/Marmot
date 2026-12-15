@@ -103,10 +103,14 @@ namespace Marmot::Discretizations::Meshfree {
    * @f$ D_{kk} = M_{kk}^{-1/2} @f$ (conditionOfMomentMatrix()): the scaling makes it independent of the unit of length
    * and of a constant factor of the kernels. Without a limit (the default, @f$ \kappa_\mathrm{max} = \infty @f$) the
    * condition is not computed; with a limit, a point below it is evaluated exactly as without one, and a moment
-   * matrix of order @f$ n \ge 1 @f$ that is singular is evaluated with a lower order as well (only a point that no
-   * kernel covers still throws). The lower order costs the point its polynomial completeness: the shape functions
-   * jump where the condition crosses the limit, in space and in time, and a particle integrated with such a point no
-   * longer passes the patch test of that order.
+   * matrix of order @f$ n \ge 1 @f$ that is singular is evaluated with a lower order as well. The lower order costs
+   * the point its polynomial completeness: the shape functions jump where the condition crosses the limit, in space and
+   * in time, and a particle integrated with such a point no longer passes the patch test of that order.
+   *
+   * **A point that no kernel covers.** Its moment matrix is zero (the empty sum over covering kernels). Without a
+   * limit, it throws (factorizeMomentMatrix()); with a limit, it takes the candidate kernel nearest to it in units of
+   * the kernels' supports alone (evaluateAtAnUncoveredPoint()): the Shepard function of that single kernel, continued
+   * beyond its support.
    *
    * See ReproducingKernelApproximationImplicit for the variant with implicit gradients.
    */
@@ -134,9 +138,14 @@ namespace Marmot::Discretizations::Meshfree {
   protected:
     int _dim;                      ///< spatial dimension @f$ d @f$
     int _desiredCompletenessOrder; ///< requested completeness order @f$ n @f$ (may be reduced per point)
-    /// The limit @f$ \kappa_\mathrm{max} @f$ on the condition of the scaled moment matrix, above which a point is
-    /// evaluated with the completeness order 0; infinite for no limit.
+    /// The limit @f$ \kappa_\mathrm{max} @f$ on the condition of the scaled moment matrix, above which the order of a
+    /// point is lowered, down to 0; infinite for no limit. With a limit, a point that no kernel covers takes the
+    /// nearest kernel alone instead of throwing (evaluateAtAnUncoveredPoint()).
     double _momentMatrixConditionLimit;
+
+    /// @brief Whether a limit on the condition of the moment matrix is set (_momentMatrixConditionLimit is finite).
+    /// @return True if a limit is set.
+    bool hasConditionLimit() const { return !std::isinf( _momentMatrixConditionLimit ); }
     /// The monomial basis of every order up to the desired one, entry @f$ n @f$ (an order may be reduced per point).
     std::vector< Math::MonomialBasis > _basisOfOrder;
 
@@ -155,6 +164,38 @@ namespace Marmot::Discretizations::Meshfree {
                                  const std::vector< const KernelFunction* >& kernelFunctions,
                                  double*                                     phi,
                                  double*                                     dPhi_dx ) const;
+
+    /**
+     * @brief The shape functions of a point that no candidate kernel covers, with a limit on the condition of the
+     * moment matrix: the candidate kernel nearest to the point in units of its support alone, @f$ \Psi_A = 1 @f$, all
+     * others @f$ 0 @f$, and zero gradients.
+     *
+     * Such a point has a zero moment matrix (the empty sum over covering kernels). The order 0, the last resort of the
+     * limit, is the Shepard functions @f$ \phi_A / \sum_B \phi_B @f$, and the Shepard function of a single covering
+     * kernel is @f$ 1 @f$ wherever that kernel covers the point. The nearest kernel is the one with the smallest
+     * distance in units of its support, @f$ s_A = \max_i |x_i - x_{A,i}| / a_{A,i} @f$, with @f$ a_{A,i} @f$ the
+     * extent of its support from its centre along the axis @f$ i @f$ towards the point (getBoundingBox()): @f$ s_A < 1
+     * @f$ inside the support, @f$ 1 @f$ on its edge. A point that leaves the support of its last covering kernel @f$ A
+     * @f$ has @f$ s_A = 1 @f$ there and @f$ s_B \ge 1 @f$ for every other kernel, so it keeps @f$ A @f$: this continues
+     * the Shepard function of @f$ A @f$, without a jump. Ties go to the smaller Euclidean distance between the point
+     * and the centre, then to the first candidate. Farther out, the nearest kernel changes where two kernels are
+     * equally far in units of their supports, and there the point jumps from one node to the other. It happens to a
+     * face point of a particle stretched beyond the supports of all kernels (a fragment thrown off a body); such a
+     * point reproduces nothing but a translation, and its zero gradient carries no strain.
+     * @param[in]  coord           Evaluation point @f$ \boldsymbol{x} @f$.
+     * @param[in]  kernelFunctions The @f$ n_\mathrm{c} @f$ candidate kernel functions.
+     * @param[in]  nCovering       The number of kernels that cover the point, from evaluateKernelFunctions().
+     * @param[out] Psi             The shape functions, length @f$ n_\mathrm{c} @f$; written only if the point is
+     *                             handled here.
+     * @param[out] dPsi_dx         Their gradients, column-major @f$ d \times n_\mathrm{c} @f$; nullptr if not needed.
+     * @return Whether the point was handled here: no kernel covers it, a limit is set, and there is a candidate.
+     * @throws std::runtime_error if the point has a coordinate that is not finite (e.g. of a diverged particle).
+     */
+    bool evaluateAtAnUncoveredPoint( const double*                               coord,
+                                     const std::vector< const KernelFunction* >& kernelFunctions,
+                                     int                                         nCovering,
+                                     double*                                     Psi,
+                                     double*                                     dPsi_dx ) const;
 
     /**
      * @brief The monomial basis @f$ \boldsymbol{H}(\boldsymbol{x} - \boldsymbol{x}_A) @f$ of every covering kernel at
@@ -304,7 +345,9 @@ namespace Marmot::Discretizations::Meshfree {
      *                                       polynomials).
      * @param[in] momentMatrixConditionLimit The limit @f$ \kappa_\mathrm{max} \ge 1 @f$ on the condition of the
      *                                       scaled moment matrix, above which the completeness order of a point
-     *                                       is lowered; infinite (the default) for no limit.
+     *                                       is lowered; infinite (the default) for no limit. With a limit, a point
+     *                                       that no kernel covers takes the nearest kernel alone instead of throwing
+     *                                       (evaluateAtAnUncoveredPoint()).
      * @throws std::invalid_argument if the order is negative, the dimension or the basis exceeds maxDim or
      * maxSizeOfBasis, or the limit is below 1 or not a number.
      */
@@ -321,8 +364,10 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in]  coord               Evaluation point @f$ \boldsymbol{x} @f$ (length @f$ d @f$).
      * @param[in]  kernelFunctions     The @f$ n_\mathrm{c} @f$ candidate kernel functions.
      * @param[out] shapeFunctionValues Shape function values (length @f$ n_\mathrm{c} @f$); zero for candidates that
-     *                                 do not cover @f$ \boldsymbol{x} @f$.
-     * @throws std::runtime_error if the moment matrix is singular (see factorizeMomentMatrix()).
+     *                                 do not cover @f$ \boldsymbol{x} @f$, except at a point that no kernel covers
+     *                                 (with a limit, the nearest kernel has 1, see evaluateAtAnUncoveredPoint()).
+     * @throws std::runtime_error if the moment matrix is singular (see factorizeMomentMatrix()); with a limit, only a
+     * point with a coordinate that is not finite.
      */
     virtual void computeShapeFunctions( const double*                               coord,
                                         const std::vector< const KernelFunction* >& kernelFunctions,
@@ -333,10 +378,12 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in]  coord               Evaluation point @f$ \boldsymbol{x} @f$ (length @f$ d @f$).
      * @param[in]  kernelFunctions     The @f$ n_\mathrm{c} @f$ candidate kernel functions.
      * @param[out] shapeFunctionValues Shape function values (length @f$ n_\mathrm{c} @f$); zero for candidates that
-     *                                 do not cover @f$ \boldsymbol{x} @f$.
+     *                                 do not cover @f$ \boldsymbol{x} @f$, except at a point that no kernel covers
+     *                                 (with a limit, the nearest kernel has 1, see evaluateAtAnUncoveredPoint()).
      * @param[out] shapeFunctionValueGradients_ColMajor Gradients, column-major @f$ d \times n_\mathrm{c} @f$
      *                                 (entry @f$ i + d A @f$ is @f$ \Psi_{A,i} @f$); zero for non-covering candidates.
-     * @throws std::runtime_error if the moment matrix is singular (see factorizeMomentMatrix()).
+     * @throws std::runtime_error if the moment matrix is singular (see factorizeMomentMatrix()); with a limit, only a
+     * point with a coordinate that is not finite.
      */
     virtual void computeShapeFunctionsAndGradients( const double*                               coord,
                                                     const std::vector< const KernelFunction* >& kernelFunctions,

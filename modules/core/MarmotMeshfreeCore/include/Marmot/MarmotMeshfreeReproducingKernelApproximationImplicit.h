@@ -76,8 +76,9 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in] completenessOrder          Desired completeness order @f$ n \ge 0 @f$.
      * @param[in] momentMatrixConditionLimit The limit @f$ \kappa_\mathrm{max} \ge 1 @f$ on the condition of the
      *                                       scaled moment matrix, above which the completeness order of a point
-     *                                       is lowered; infinite (the default) for no limit (see
-     *                                       ReproducingKernelApproximation).
+     *                                       is lowered; infinite (the default) for no limit. With a limit, a point
+     *                                       that no kernel covers takes the nearest kernel alone instead of throwing
+     *                                       (see ReproducingKernelApproximation::evaluateAtAnUncoveredPoint()).
      * @throws std::invalid_argument if the order is negative, the dimension or the basis exceeds maxDim or
      * maxSizeOfBasis, or the limit is below 1 or not a number (see ReproducingKernelApproximation).
      */
@@ -94,12 +95,14 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in]  coord               Evaluation point @f$ \boldsymbol{x} @f$ (length @f$ d @f$).
      * @param[in]  kernelFunctions     The @f$ n_\mathrm{c} @f$ candidate kernel functions.
      * @param[out] shapeFunctionValues Shape function values (length @f$ n_\mathrm{c} @f$); zero for candidates that
-     *                                 do not cover @f$ \boldsymbol{x} @f$.
+     *                                 do not cover @f$ \boldsymbol{x} @f$, except at a point that no kernel covers
+     *                                 (with a limit, the nearest kernel has 1, see evaluateAtAnUncoveredPoint()).
      * @param[out] shapeFunctionValueGradients_ColMajor Implicit gradients, column-major
      *                                 @f$ d \times n_\mathrm{c} @f$ (entry @f$ i + d A @f$ is
      *                                 @f$ \Psi^{(i)}_A @f$; the Shepard gradients at a point of order 0); zero for
      *                                 non-covering candidates.
-     * @throws std::runtime_error if the moment matrix is singular (see factorizeMomentMatrix()).
+     * @throws std::runtime_error if the moment matrix is singular (see factorizeMomentMatrix()); with a limit, only a
+     * point with a coordinate that is not finite.
      */
     virtual void computeShapeFunctionsAndGradients( const double*                               coord,
                                                     const std::vector< const KernelFunction* >& kernelFunctions,

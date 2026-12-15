@@ -673,6 +673,144 @@ void testConditionLimitOfTheMomentMatrix()
   for ( double limit : { 0.5, -1.0, std::numeric_limits< double >::quiet_NaN() } )
     throwExceptionOnFailure( throws( [limit] { RK( 3, 1, limit ); } ) && throws( [limit] { IRK( 3, 1, limit ); } ),
                              Marmot::Utilities::MakeString() << "the condition limit " << limit << " must be refused" );
+
+  // a point that no kernel covers (beyond the supports of the 5 x 5 kernels, nearest to the kernel at (4, 4, 0)):
+  // without a limit it throws; with one, both approximations give the nearest kernel alone, N = 1 there, zero
+  // gradients
+  const Eigen::Vector3d outside( 6.0, 5.5, 0.3 );
+  int                   nearest = -1;
+  for ( int A = 0; A < n; A++ )
+    if ( ( oneSided.centers[A] - Eigen::Vector3d( 4.0, 4.0, oneSided.centers[A][2] ) ).norm() == 0.0 )
+      nearest = A;
+  throwExceptionOnFailure( nearest >= 0, "the kernel at (4, 4) must exist" );
+  for ( int A = 0; A < n; A++ )
+    throwExceptionOnFailure( oneSided.pointers[A]->computeKernelFunction( outside.data() ) == 0.0,
+                             "the outside point must be covered by no kernel" );
+  throwExceptionOnFailure( throws( [&] {
+                             RK( 3, 1 ).computeShapeFunctions( outside.data(), oneSided.pointers, N.data() );
+                           } ) &&
+                             throws( [&] {
+                               IRK( 3, 1 ).computeShapeFunctionsAndGradients( outside.data(),
+                                                                              oneSided.pointers,
+                                                                              N.data(),
+                                                                              dN.data() );
+                             } ),
+                           "an uncovered point must throw without a limit" );
+  for ( bool implicit : { false, true } ) {
+    std::unique_ptr< RK > limited   = implicit ? std::make_unique< IRK >( 3, 1, 1e4 )
+                                               : std::make_unique< RK >( 3, 1, 1e4 );
+    Eigen::VectorXd       NOutside  = Eigen::VectorXd::Constant( n, 7.0 );
+    Eigen::MatrixXd       dNOutside = Eigen::MatrixXd::Constant( 3, n, 7.0 );
+    limited->computeShapeFunctionsAndGradients( outside.data(), oneSided.pointers, NOutside.data(), dNOutside.data() );
+    Eigen::VectorXd expected = Eigen::VectorXd::Zero( n );
+    expected( nearest )      = 1.0;
+    throwExceptionOnFailure( NOutside == expected && dNOutside.isZero( 0.0 ),
+                             "with a limit, an uncovered point takes the nearest kernel alone, with zero gradients" );
+    NOutside.setConstant( 7.0 );
+    limited->computeShapeFunctions( outside.data(), oneSided.pointers, NOutside.data() );
+    throwExceptionOnFailure( NOutside == expected, "the values alone must be the same" );
+  }
+}
+
+// A point that no kernel covers, with a limit on the condition of the moment matrix: it takes the kernel nearest to it
+// in units of the kernels' supports alone (ReproducingKernelApproximation::evaluateAtAnUncoveredPoint()). Stepped
+// across the edge of the support of its last covering kernel, it keeps that kernel, where the nearest centre would not:
+// with unequal support radii (1D) and through a corner (2D). Ties go to the smaller distance to the centre, then to the
+// first candidate; a point with a coordinate that is not finite is refused.
+void testUncoveredPoint()
+{
+  using K   = Marmot::Discretizations::Meshfree::KernelFunctionBSpline2ndOrderBoxed;
+  using RK  = Marmot::Discretizations::Meshfree::ReproducingKernelApproximation;
+  using IRK = Marmot::Discretizations::Meshfree::ReproducingKernelApproximationImplicit;
+
+  struct Kernels {
+    std::vector< Eigen::VectorXd >                                          centers;
+    std::vector< std::unique_ptr< K > >                                     kernels;
+    std::vector< const Marmot::Discretizations::Meshfree::KernelFunction* > pointers;
+    Kernels( const std::vector< std::pair< Eigen::VectorXd, double > >& centersAndRadii )
+    {
+      centers.reserve( centersAndRadii.size() ); // the kernels keep pointers to their centres
+      for ( const auto& [center, radius] : centersAndRadii ) {
+        centers.push_back( center );
+        kernels.emplace_back(
+          std::make_unique< K >( centers.back().data(), static_cast< int >( center.size() ), radius ) );
+        pointers.push_back( kernels.back().get() );
+      }
+    }
+  };
+
+  // the shape functions of the point with each approximation (values alone, and with explicit and implicit gradients),
+  // all with a limit; each must be the kernel `expected` alone, and the gradients of an uncovered point must be zero
+  const auto checkTakesKernelAlone =
+    [&]( const Kernels& kernels, const Eigen::VectorXd& x, int expected, bool uncovered, const std::string& what ) {
+      const int       dim = static_cast< int >( x.size() ), nC = static_cast< int >( kernels.pointers.size() );
+      Eigen::VectorXd expectedN = Eigen::VectorXd::Zero( nC );
+      expectedN( expected )     = 1.0;
+      for ( bool implicit : { false, true } ) {
+        std::unique_ptr< RK > rk = implicit ? std::make_unique< IRK >( dim, 1, 1e4 )
+                                            : std::make_unique< RK >( dim, 1, 1e4 );
+        Eigen::VectorXd       N  = Eigen::VectorXd::Constant( nC, 7.0 );
+        Eigen::MatrixXd       dN = Eigen::MatrixXd::Constant( dim, nC, 7.0 );
+        rk->computeShapeFunctionsAndGradients( x.data(), kernels.pointers, N.data(), dN.data() );
+        throwExceptionOnFailure( ( N - expectedN ).cwiseAbs().maxCoeff() < 1e-14 && ( !uncovered || dN.isZero( 0.0 ) ),
+                                 Marmot::Utilities::MakeString()
+                                   << what << ": at " << x.transpose() << " the shape functions are " << N.transpose()
+                                   << ", not those of kernel " << expected << " alone" );
+        N.setConstant( 7.0 );
+        rk->computeShapeFunctions( x.data(), kernels.pointers, N.data() );
+        throwExceptionOnFailure( ( N - expectedN ).cwiseAbs().maxCoeff() < 1e-14,
+                                 what + ": the values alone must be the same" );
+      }
+    };
+
+  // 1D, unequal radii: A at -2 (radius 3.5) covers up to 1.5, C at 0 (radius 1) up to 1. Beyond 1.5 the point is
+  // nearer to the centre of C, but in units of the supports it is nearer to A (3.51 / 3.5 against 1.51 / 1)
+  {
+    const Kernels kernels(
+      { { Eigen::VectorXd::Constant( 1, -2.0 ), 3.5 }, { Eigen::VectorXd::Constant( 1, 0.0 ), 1.0 } } );
+    checkTakesKernelAlone( kernels, Eigen::VectorXd::Constant( 1, 1.49 ), 0, false, "1D, just inside" );
+    checkTakesKernelAlone( kernels, Eigen::VectorXd::Constant( 1, 1.51 ), 0, true, "1D, just outside" );
+  }
+
+  // 2D, a corner exit, equal radii 1.6: A at (0, 0) alone covers (1.59, 1.59); just beyond its corner, at
+  // (1.61, 1.61), the centre of C at (1.6, -0.2) is nearer, but the point is nearer to A in units of the supports
+  {
+    const Kernels kernels( { { Eigen::Vector2d( 0.0, 0.0 ), 1.6 }, { Eigen::Vector2d( 1.6, -0.2 ), 1.6 } } );
+    checkTakesKernelAlone( kernels, Eigen::Vector2d( 1.59, 1.59 ), 0, false, "2D corner, just inside" );
+    checkTakesKernelAlone( kernels, Eigen::Vector2d( 1.61, 1.61 ), 0, true, "2D corner, just outside" );
+  }
+
+  // ties: equally far in units of the supports (2 / 1 = 1 / 0.5), the smaller distance to the centre wins, in either
+  // order of the candidates; equally far in both, the first candidate
+  {
+    const Eigen::VectorXd origin = Eigen::VectorXd::Zero( 1 );
+    const Kernels         farFirst(
+      { { Eigen::VectorXd::Constant( 1, -2.0 ), 1.0 }, { Eigen::VectorXd::Constant( 1, 1.0 ), 0.5 } } );
+    const Kernels nearFirst(
+      { { Eigen::VectorXd::Constant( 1, 1.0 ), 0.5 }, { Eigen::VectorXd::Constant( 1, -2.0 ), 1.0 } } );
+    checkTakesKernelAlone( farFirst, origin, 1, true, "a tie in units of the supports, the nearer centre second" );
+    checkTakesKernelAlone( nearFirst, origin, 0, true, "a tie in units of the supports, the nearer centre first" );
+    const Kernels symmetric(
+      { { Eigen::VectorXd::Constant( 1, 1.0 ), 0.5 }, { Eigen::VectorXd::Constant( 1, -1.0 ), 0.5 } } );
+    checkTakesKernelAlone( symmetric, origin, 0, true, "a tie in both, the first candidate" );
+  }
+
+  // a point with a coordinate that is not finite (a diverged one) is refused, with a limit and without
+  {
+    const Kernels         kernels( { { Eigen::Vector2d( 0.0, 0.0 ), 1.6 }, { Eigen::Vector2d( 1.0, 0.0 ), 1.6 } } );
+    const Eigen::Vector2d notFinite( std::numeric_limits< double >::quiet_NaN(), 0.5 );
+    double                N[2], dN[4];
+    for ( double limit : { 1e4, std::numeric_limits< double >::infinity() } )
+      throwExceptionOnFailure( throws( [&] {
+                                 RK( 2, 1, limit ).computeShapeFunctions( notFinite.data(), kernels.pointers, N );
+                               } ) &&
+                                 throws( [&] {
+                                   IRK( 2, 1, limit )
+                                     .computeShapeFunctionsAndGradients( notFinite.data(), kernels.pointers, N, dN );
+                                 } ),
+                               Marmot::Utilities::MakeString()
+                                 << "a point that is not finite must be refused (limit " << limit << ")" );
+  }
 }
 
 // The condition of the scaled moment matrix of the linear basis on a regular lattice of kernels (spacing 1): inside,
@@ -870,6 +1008,7 @@ int main()
                                                                testUnsupportedBasisIsRefused,
                                                                testSingularMomentMatrixThrows,
                                                                testConditionLimitOfTheMomentMatrix,
+                                                               testUncoveredPoint,
                                                                testConditionOfTheMomentMatrixOnALattice,
                                                                testOrderIsLoweredOneAtATime,
                                                                testLagrangianCellInverseMap,

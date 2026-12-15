@@ -47,6 +47,8 @@ namespace Marmot::Discretizations::Meshfree {
     // need no kernel gradients
     double*   phi       = shapeFunctionValues_;
     const int nCovering = evaluateKernelFunctions( coord, kernelFunctions, phi, nullptr );
+    if ( evaluateAtAnUncoveredPoint( coord, kernelFunctions, nCovering, phi, shapeFunctionValueGradients_ ) )
+      return;
 
     Eigen::MatrixXd H;
     MomentMatrix    M;
