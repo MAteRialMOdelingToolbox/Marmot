@@ -34,6 +34,7 @@
 #include "Marmot/MarmotTensor.h"
 #include "Marmot/MarmotUtils.h"
 #include "Marmot/NewmarkBetaIntegrator.h"
+#include <algorithm>
 #include <array>
 #include <memory>
 #include <vector>
@@ -279,7 +280,7 @@ namespace Marmot::Discretizations::Meshfree {
      */
     int getNumberOfRequiredStateVars() const override
     {
-      return numberOfStateVarsWithTheDeactivation( _mp->getNumberOfRequiredStateVars() );
+      return numberOfStateVarsWithDeactivation( _mp->getNumberOfRequiredStateVars() );
     };
 
     /**
@@ -290,7 +291,7 @@ namespace Marmot::Discretizations::Meshfree {
      */
     void assignStateVars( double* stateVars, int nStateVars ) override
     {
-      _mp->assignStateVars( stateVars, assignTheStateOfTheDeactivation( stateVars, nStateVars ) );
+      _mp->assignStateVars( stateVars, assignDeactivationStateVar( stateVars, nStateVars ) );
     }
 
     /**
@@ -822,7 +823,8 @@ namespace Marmot::Discretizations::Meshfree {
      * @brief Evaluate the material point for an interpolated increment: reset it to the accepted state, add the
      * increment (and, for an axisymmetric particle, the hoop stretch increment @f$ \Delta u_r / \bar r @f$ of the
      * center, Hoop::addStretchIncrement()), and compute its response and tangents. The material point of a deactivated
-     * particle (Particle::deactivate()) is only moved: neither the hoop stretch increment nor the material.
+     * particle (Particle::deactivate()) is only moved: neither the hoop stretch increment nor the material, and its
+     * state "stress" is zero.
      * @param[in] du    @f$ \Delta\boldsymbol{u} @f$ at the center.
      * @param[in] du_dY @f$ \partial\Delta\boldsymbol{u}/\partial\boldsymbol{Y} @f$.
      * @param[in] dn    @f$ \Delta\bar{N}_K @f$.
@@ -908,8 +910,8 @@ namespace Marmot::Discretizations::Meshfree {
     if ( stateName == "vertex displacements" )
       // the point particle's single vertex is the material point itself
       return _mp->getStateView( "displacement" );
-    if ( stateName == stateNameOfTheDeactivation )
-      return stateViewOfTheDeactivation();
+    if ( stateName == deactivationStateName )
+      return deactivationStateView();
     return _mp->getStateView( stateName );
   }
 
@@ -1185,10 +1187,6 @@ namespace Marmot::Discretizations::Meshfree {
     dn.setZero();
     dn_dY.fill( Tensor< double, nDim >( 0.0 ) );
 
-    // a deactivated particle translates with its center: the gradient of the increment is discarded (Delta F = I), and
-    // so are the nonlocal increments
-    const bool translatesOnly = isDeactivated();
-
     for ( int B = 0; B < _nNodes; B++ ) {
 
       const int idxB_u = nodeBlockSize * B;
@@ -1200,7 +1198,9 @@ namespace Marmot::Discretizations::Meshfree {
       const auto dQU = Tensor< double, nDim >( dQ + idxB_u );
 
       du += N_B * dQU;
-      if ( translatesOnly )
+      // a deactivated particle translates with its center: the gradient of the increment is discarded (Delta F = I),
+      // and so are the nonlocal increments
+      if ( isDeactivated() )
         continue;
       du_dY += einsum< i, j >( dQU, dN_B_dY );
 
@@ -1224,9 +1224,12 @@ namespace Marmot::Discretizations::Meshfree {
     _mp->prepareYourself( timeNew, dT );
     _mp->incrementDeformation( du, du_dY, dn, dn_dY );
     // a deactivated particle translates: its material is not called, and its hoop stretch, a part of F, stays as it
-    // was although the particle moves radially
-    if ( isDeactivated() )
+    // was although the particle moves radially; it has no stress
+    if ( isDeactivated() ) {
+      const auto stress = _mp->getStateView( "stress" );
+      std::fill_n( stress.stateLocation, stress.stateSize, 0.0 );
       return;
+    }
     if constexpr ( isAxisymmetric )
       Hoop::addStretchIncrement( *_mp, du( 0 ) );
     _mp->computeYourself( timeNew, dT );

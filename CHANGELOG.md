@@ -13,12 +13,13 @@ All notable changes to Marmot are documented in this file. The format follows
   size of the argument.
 - Deactivation of particles in an explicit analysis (`Particle::deactivate()`, `Particle::isDeactivated()`): a
   deactivated particle keeps its mass and translates with its center (its deformation gradient, hoop stretch and
-  nonlocal fields stay as they were), calls its material no more, adds no internal force and no CWF correction,
-  describes no stiffness (so the critical time step does not see it), moves its own points with its center
-  (`getInterpolationVectorLinearizedAboutCenter()` is the shape functions at the center), and refuses an implicit
-  increment. Supported by the particles with the explicit path, the gradient-enhanced particles and the displacement
-  NSNI particles; the other displacement particles refuse it. Documentation: the page "Deactivated Particles"
-  (Features); tests: `Marmot::Testing::checkDeactivatedParticle()`.
+  nonlocal fields stay as they were), calls its material no more (its state `stress` is zero), adds no internal force
+  and no CWF correction, describes no stiffness (so the critical time step does not see it), moves its own points with
+  its center (`getInterpolationVectorLinearizedAboutCenter()` is the shape functions at the center), and refuses an
+  implicit increment. A host commits the state variables once more after `deactivate()`. Supported by the particles
+  with the explicit path, the gradient-enhanced particles and the displacement NSNI particles; the other displacement
+  particles refuse it. Documentation: the page "Deactivated Particles" (Features); tests:
+  `Marmot::Testing::checkDeactivatedParticle()`.
   **Breaking**: the state variables of these particles gain one entry, `deactivated`, read through
   `getStateView("deactivated", 0)`, so a host's checkpoint of such particles written before cannot be restored.
   **Breaking**: `Particle` gains a data member, so its layout changes: rebuild a host against this version of

@@ -113,6 +113,8 @@ namespace Marmot::Testing {
    * accepted, so that its deformation gradient is not the identity, and deactivated. Then it is advanced by
    * @p increment over @p dT, with the shape functions it has, and accepted. The checks:
    * - its state `deactivated` is 0 before the deactivation and 1 after it;
+   * - its material is not called: its state `deformation gradient` stays as it was, and its state `stress`, not zero
+   *   before the deactivation, is zero;
    * - its own points (its vertices) move with the shape functions at its center, @f$ G_B = N_B @f$;
    * - it adds no internal force, and no CWF correction on a face (`CWFCORRECTION`, if it supports one), whereas the
    *   correction of the deformed active particle is not zero;
@@ -156,6 +158,10 @@ namespace Marmot::Testing {
     Eigen::VectorXd cwfForce;
     Eigen::MatrixXd cwfTangent;
     const auto      deactivatedState = [&]() { return particle.getStateView( "deactivated", 0 ).stateLocation[0]; };
+    const auto      stateOf          = [&]( const std::string& stateName ) {
+      const auto view = particle.getStateView( stateName, 0 );
+      return Eigen::VectorXd( Eigen::Map< const Eigen::VectorXd >( view.stateLocation, view.stateSize ) );
+    };
 
     // deform the active particle; it has a stress then, so that the check of the CWF correction below engages
     particle.updatePhysicsExplicit( deformingIncrement.data(), dT, dT );
@@ -165,6 +171,8 @@ namespace Marmot::Testing {
                                name + ": the CWF correction of a deformed active particle is zero" );
     }
     particle.acceptStateAndPosition();
+    throwExceptionOnFailure( stateOf( "stress" ).cwiseAbs().maxCoeff() > 0.0,
+                             name + ": the stress of a deformed active particle is zero" );
 
     // deactivate it
     throwExceptionOnFailure( !particle.isDeactivated() && deactivatedState() == 0,
@@ -173,9 +181,10 @@ namespace Marmot::Testing {
     throwExceptionOnFailure( particle.isDeactivated() && deactivatedState() == 1,
                              name + ": the state of a deactivated particle says so" );
 
-    // what it is before its increment: its mass and damping, its center and vertices, and the increment Delta u at its
-    // center, interpolated with the shape functions there
-    Eigen::VectorXd massBefore = Eigen::VectorXd::Zero( nDof ), dampingBefore = massBefore;
+    // what it is before its increment: its deformation gradient, its mass and damping, its center and vertices, and the
+    // increment Delta u at its center, interpolated with the shape functions there
+    const Eigen::VectorXd FBefore    = stateOf( "deformation gradient" );
+    Eigen::VectorXd       massBefore = Eigen::VectorXd::Zero( nDof ), dampingBefore = massBefore;
     particle.computeLumpedInertia( massBefore.data() );
     particle.computeLumpedDamping( dampingBefore.data() );
     Eigen::VectorXd centerBefore( nDim ), N( nNodes );
@@ -195,8 +204,11 @@ namespace Marmot::Testing {
                                name + ": a vertex of a deactivated particle does not move with its center" );
     }
 
-    // its increment: no force, no CWF correction, its mass and damping, the momentum of the translation
+    // its increment: no stress (its material is not called), no force, no CWF correction, its mass and damping, the
+    // momentum of the translation
     particle.updatePhysicsExplicit( increment.data(), dT, dT );
+    throwExceptionOnFailure( stateOf( "stress" ).cwiseAbs().maxCoeff() == 0.0,
+                             name + ": a deactivated particle has a stress" );
 
     Eigen::VectorXd force = Eigen::VectorXd::Zero( nDof ), mass = force, damping = force, momentum = force;
     particle.computePhysicsKernelsExplicit( force.data() );
@@ -228,8 +240,10 @@ namespace Marmot::Testing {
     Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes( particle, W.data(), 1, bound.data(), dT, dT );
     throwExceptionOnFailure( bound.cwiseAbs().maxCoeff() == 0.0, name + ": a deactivated particle has a stiffness" );
 
-    // accepted, it has translated by Delta u: its center and its vertices
+    // accepted, it has translated by Delta u, its center and its vertices, and kept its deformation gradient
     particle.acceptStateAndPosition();
+    throwExceptionOnFailure( stateOf( "deformation gradient" ) == FBefore,
+                             name + ": the deformation gradient of a deactivated particle changes" );
     Eigen::VectorXd centerAfter( nDim );
     particle.getCenterCoordinates( centerAfter.data() );
     Eigen::MatrixXd verticesAfter( nDim, nVertices );

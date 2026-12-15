@@ -686,6 +686,15 @@ namespace {
                              type.name + ": the deformation gradient of a deactivated particle changes" );
   }
 
+  /// An axisymmetric particle without the explicit path refuses the deactivation (Particle::deactivate()).
+  void testDeactivationIsRefused( const ParticleType& type )
+  {
+    Patch     patch( type, 1.0, 0.0, 0.25, 4, 4 );
+    Particle& particle = *patch.particles[5];
+    throwExceptionOnFailure( throwsLogicError( [&]() { particle.deactivate(); } ) && !particle.isDeactivated(),
+                             type.name + ": a particle without the explicit path is deactivated" );
+  }
+
   // Lame's thick-walled cylinder in plane strain (u_z = 0), inner radius a, outer b, inner pressure p:
   // u_r = (1 + nu) p a^2 / (E (b^2 - a^2)) ((1 - 2 nu) r + b^2 / r).
   double lame( double r, double a, double b, double p )
@@ -952,6 +961,7 @@ int main()
   testFunctions.push_back( []() { testStiffnessBound( gradientEnhanced, true ); } );
   testFunctions.push_back( testThickWalledCylinder );
   testFunctions.push_back( []() { testDeactivation( gradientEnhanced ); } );
+  testFunctions.push_back( []() { testDeactivationIsRefused( displacement ); } );
 
   executeTestsAndCollectExceptions( testFunctions );
   return 0;

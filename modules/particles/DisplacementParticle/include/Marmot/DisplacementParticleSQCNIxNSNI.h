@@ -156,6 +156,24 @@ namespace Marmot::Discretizations::Meshfree {
       return NSNI::secondGradientsOfNodes< nDim >( _d2N_dYdY, this->_nNodes );
     }
 
+    /**
+     * @brief The second gradient of the displacement increment, @f$ \partial^2\Delta u_i/\partial Y_j\partial Y_k =
+     * \Delta q_{Bi}\,\partial^2 N_B/\partial Y_j\partial Y_k @f$, with the smoothed second gradients of the shape
+     * functions; the part of the interpolation that DisplacementParticle::interpolateIncrement() does not form. Only
+     * the stabilization reads it, which a deactivated particle (Particle::deactivate()) does not add.
+     * @param[in] dQ Increment of the nodal dofs, node by node.
+     * @return @f$ \partial^2\Delta\boldsymbol{u}/\partial\boldsymbol{Y}\partial\boldsymbol{Y} @f$.
+     */
+    TensorDDD interpolateSecondGradientOfIncrement( const double* dQ ) const
+    {
+      using namespace Marmot::Math::Tensors::FastorIndices;
+      TensorDDD d2x_dYdY( 0.0 );
+      for ( int B = 0; B < this->_nNodes; B++ )
+        d2x_dYdY += Fastor::einsum< i, jk >( TensorD( dQ + nDim * B ),
+                                             NSNI::secondGradientOfNode< nDim >( _d2N_dYdY, B ) );
+      return d2x_dYdY;
+    }
+
   public:
     /**
      * @brief Constructor for DisplacementParticleSQCNIxNSNI.
@@ -279,7 +297,7 @@ namespace Marmot::Discretizations::Meshfree {
      */
     int getNumberOfRequiredStateVars() const override
     {
-      return this->numberOfStateVarsWithTheDeactivation( ParentSQCNIParticle::getNumberOfRequiredStateVars() );
+      return this->numberOfStateVarsWithDeactivation( ParentSQCNIParticle::getNumberOfRequiredStateVars() );
     }
 
     /**
@@ -290,7 +308,7 @@ namespace Marmot::Discretizations::Meshfree {
      */
     void assignStateVars( double* stateVars, int nStateVars ) override
     {
-      ParentSQCNIParticle::assignStateVars( stateVars, this->assignTheStateOfTheDeactivation( stateVars, nStateVars ) );
+      ParentSQCNIParticle::assignStateVars( stateVars, this->assignDeactivationStateVar( stateVars, nStateVars ) );
     }
 
     /**
@@ -302,8 +320,8 @@ namespace Marmot::Discretizations::Meshfree {
      */
     Marmot::Utilities::StateView getStateView( const std::string& stateName, int qp ) const override
     {
-      if ( stateName == this->stateNameOfTheDeactivation )
-        return this->stateViewOfTheDeactivation();
+      if ( stateName == this->deactivationStateName )
+        return this->deactivationStateView();
       return ParentSQCNIParticle::getStateView( stateName, qp );
     }
   };
@@ -361,30 +379,11 @@ namespace Marmot::Discretizations::Meshfree {
 
     constexpr int nodeBlockSize = nDim;
 
-    TensorD   du( 0.0 );
-    TensorDD  du_dY( 0.0 );
-    TensorDDD d2x_dYdY( 0.0 );
-
-    for ( int B = 0; B < _nNodes; B++ ) {
-
-      const int idxB_u = nodeBlockSize * B;
-
-      const double N_B        = _N( B );
-      const auto   dN_B_dY    = TensorD( _dN_dY.col( B ).data() ); // works because ColumnMajor of Eigen
-      const auto   d2N_B_dYdY = NSNI::secondGradientOfNode< nDim >( _d2N_dYdY, B );
-
-      const auto dQU_B = TensorD( dQ + idxB_u );
-
-      du += N_B * dQU_B;
-
-      du_dY += einsum< i, j >( dQU_B, dN_B_dY );
-
-      d2x_dYdY += einsum< i, jk >( dQU_B, d2N_B_dYdY );
-    }
-
-    _mp->prepareYourself( timeNew, dT );
-    _mp->incrementDeformation( du, du_dY );
-    _mp->computeYourself( timeNew, dT );
+    TensorD  du;
+    TensorDD du_dY;
+    this->interpolateIncrement( dQ, du, du_dY );
+    const TensorDDD d2x_dYdY = interpolateSecondGradientOfIncrement( dQ );
+    this->evaluateMaterialPoint( du, du_dY, timeNew, dT );
 
     const double density0 = _mp->getDensityUndeformed();
 
@@ -530,46 +529,14 @@ namespace Marmot::Discretizations::Meshfree {
                                                                                  double        timeNew,
                                                                                  double        dT )
   {
-    using namespace Marmot::Math::Tensors::FastorIndices;
     using namespace Fastor;
 
-    const auto& _nNodes = this->_nNodes;
-    const auto& _N      = this->_N;
-    const auto& _dN_dY  = this->_dN_dY;
-    auto&       _mp     = this->_mp;
+    auto& _mp = this->_mp;
 
-    const static TensorDD I(
-      ( Eigen::Matrix< double, nDim, nDim >() << Eigen::Matrix< double, nDim, nDim >::Identity() ).finished().data() );
-
-    constexpr int nodeBlockSize = nDim;
-
-    TensorD  du( 0.0 );
-    TensorDD du_dY( 0.0 );
-
-    // a deactivated particle translates with its center: the gradients of the increment are discarded (Delta F = I)
-    const bool translatesOnly = this->isDeactivated();
-
-    _d2x_dYdY.zeros();
-    for ( int B = 0; B < _nNodes; B++ ) {
-
-      const int idxB_u = nodeBlockSize * B;
-
-      const double N_B        = _N( B );
-      const auto   dN_B_dY    = TensorD( _dN_dY.col( B ).data() ); // works because ColumnMajor of Eigen
-      const auto   d2N_B_dYdY = NSNI::secondGradientOfNode< nDim >( _d2N_dYdY, B );
-
-      const auto dQU_B = TensorD( dQ + idxB_u );
-
-      du += N_B * dQU_B;
-      if ( translatesOnly )
-        continue;
-
-      du_dY += einsum< i, j >( dQU_B, dN_B_dY );
-
-      // the second gradient of x = Y + du is that of du: Y is the coordinate itself
-      _d2x_dYdY += einsum< i, jk >( dQU_B, d2N_B_dYdY );
-    }
-
+    TensorD  du;
+    TensorDD du_dY;
+    this->interpolateIncrement( dQ, du, du_dY );
+    _d2x_dYdY = interpolateSecondGradientOfIncrement( dQ );
     this->evaluateMaterialPoint( du, du_dY, timeNew, dT );
     // a zero-length increment (the start of a step) leaves the rates as they are
     if ( dT <= 0.0 )

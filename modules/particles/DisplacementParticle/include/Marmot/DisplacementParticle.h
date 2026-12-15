@@ -34,6 +34,7 @@
 #include "Marmot/MarmotParticleStiffness.h"
 #include "Marmot/MarmotUtils.h"
 #include "Marmot/NewmarkBetaIntegrator.h"
+#include <algorithm>
 #include <vector>
 
 namespace Marmot::Discretizations::Meshfree {
@@ -166,10 +167,21 @@ namespace Marmot::Discretizations::Meshfree {
     virtual Eigen::MatrixXd secondGradientsOfTrialFunctions() const { return Eigen::MatrixXd(); }
 
     /**
+     * @brief Interpolate the increment of the current step from the nodal increments. A deactivated particle
+     * (Particle::deactivate()) translates with its center: of its increment, only @f$ \Delta\boldsymbol{u} @f$ is
+     * interpolated, the gradient is zero (@f$ \Delta\boldsymbol{F} = \boldsymbol{I} @f$).
+     * @param[in]  dQ    Increment of the nodal dofs, node by node.
+     * @param[out] du    @f$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}_B @f$.
+     * @param[out] du_dY @f$ \partial\Delta u_i/\partial Y_j = \Delta q_{Bi}\,\partial N_B/\partial Y_j @f$.
+     */
+    void interpolateIncrement( const double* dQ, TensorD& du, TensorDD& du_dY ) const;
+
+    /**
      * @brief Evaluate the material point for an interpolated increment: reset it to the accepted state, add the
      * increment (and, for an axisymmetric particle, the hoop stretch increment @f$ \Delta u_r / \bar r @f$ of the
      * center, Hoop::addStretchIncrement()), and compute its response and tangents. The material point of a deactivated
-     * particle (Particle::deactivate()) is only moved: neither the hoop stretch increment nor the material.
+     * particle (Particle::deactivate()) is only moved: neither the hoop stretch increment nor the material, and its
+     * state "stress" is zero.
      * @param[in] du @f$ \Delta\boldsymbol{u} @f$ at the center.
      * @param[in] du_dY @f$ \partial\Delta\boldsymbol{u}/\partial\boldsymbol{Y} @f$.
      * @param[in] timeNew Time at the end of the increment.
@@ -180,9 +192,12 @@ namespace Marmot::Discretizations::Meshfree {
       _mp->prepareYourself( timeNew, dT );
       _mp->incrementDeformation( du, du_dY );
       // a deactivated particle translates: its material is not called, and its hoop stretch, a part of F, stays as it
-      // was although the particle moves radially
-      if ( this->isDeactivated() )
+      // was although the particle moves radially; it has no stress
+      if ( this->isDeactivated() ) {
+        const auto stress = _mp->getStateView( "stress" );
+        std::fill_n( stress.stateLocation, stress.stateSize, 0.0 );
         return;
+      }
       if constexpr ( isAxisymmetric )
         Hoop::addStretchIncrement( *_mp, du( 0 ) );
       _mp->computeYourself( timeNew, dT );
@@ -566,6 +581,26 @@ namespace Marmot::Discretizations::Meshfree {
   }
 
   template < int nDim, Section section >
+  void DisplacementParticle< nDim, section >::interpolateIncrement( const double* dQ,
+                                                                    TensorD&      du,
+                                                                    TensorDD&     du_dY ) const
+  {
+    using namespace Marmot::Math::Tensors::FastorIndices;
+    using namespace Fastor;
+
+    du.zeros();
+    du_dY.zeros();
+    for ( int B = 0; B < this->_nNodes; B++ ) {
+      const auto dQU = TensorD( dQ + nDim * B );
+      du += this->_N( B ) * dQU;
+      // a deactivated particle translates with its center: the gradient of the increment is discarded (Delta F = I)
+      if ( this->isDeactivated() )
+        continue;
+      du_dY += einsum< i, j >( dQU, TensorD( this->_dN_dY.col( B ).data() ) );
+    }
+  }
+
+  template < int nDim, Section section >
   void DisplacementParticle< nDim, section >::computePhysicsKernels( const double* dQ,
                                                                      double*       fInt,
                                                                      double*       dFInt_ddQ,
@@ -578,24 +613,9 @@ namespace Marmot::Discretizations::Meshfree {
 
     constexpr int nodeBlockSize = nDim;
 
-    Tensor< double, nDim > du( 0.0 );
-
-    Tensor< double, nDim, nDim > du_dY( 0.0 );
-
-    for ( int B = 0; B < this->_nNodes; B++ ) { // Use base class _nNodes
-
-      const int idxB_u = nodeBlockSize * B;
-
-      const double N_B     = this->_N( B );                                          // Use base class _N
-      const auto   dN_B_dY = Tensor< double, nDim >( this->_dN_dY.col( B ).data() ); // Use base class _dN_dY
-
-      const auto dQU = Tensor< double, nDim >( dQ + idxB_u );
-
-      du += N_B * dQU;
-
-      du_dY += einsum< i, j >( dQU, dN_B_dY );
-    }
-
+    TensorD  du;
+    TensorDD du_dY;
+    interpolateIncrement( dQ, du, du_dY );
     evaluateMaterialPoint( du, du_dY, timeNew, dT );
 
     const double density0 = _mp->getDensityUndeformed();

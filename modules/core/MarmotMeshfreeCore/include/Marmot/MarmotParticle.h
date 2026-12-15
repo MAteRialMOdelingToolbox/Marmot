@@ -133,9 +133,9 @@ namespace Marmot::Discretizations::Meshfree {
    * Methods added to this interface are appended at the end of the class, so that the vtable slots of the existing
    * ones do not move: a library and a host built against different versions then fail on the one new call instead of
    * silently calling the wrong method. This is why methods that belong together by subject may stand apart. It holds
-   * for the virtual methods only: a data member of this class (the entry of the deactivation) or an inline method
-   * changes the layout a host compiles against, so a host and a library of different versions must not be mixed then;
-   * rebuild the host with the library.
+   * for the virtual methods only: a data member of this class (the entry of the deactivation) changes its layout,
+   * which a host compiles against, so a host and a library of different versions must not be mixed; rebuild the host
+   * with the library.
    */
 
   class Particle {
@@ -594,8 +594,10 @@ namespace Marmot::Discretizations::Meshfree {
      * material is fully damaged.
      * @details What a deactivated particle does in each call (no stress, no stiffness, its mass kept, the translation,
      * no implicit increment) is written down once, on the page "Deactivated Particles" of the documentation. The
-     * deactivation is the entry `deactivated` of the state variables (getStateView()), so a host commits, restores and
-     * checkpoints it with them.
+     * deactivation is the entry `deactivated` of the state variables (getStateView()), and it is written into the
+     * working copy the host has assigned. A host deactivates at an accepted state, after its commit, and restores the
+     * working copy from the committed state before the next increment, so it commits the state variables once more
+     * after deactivate(); from then on it restores and checkpoints the deactivation with them.
      * @throws std::logic_error if the particle cannot be deactivated: it has no entry `deactivated` in its state.
      */
     void deactivate()
@@ -614,7 +616,7 @@ namespace Marmot::Discretizations::Meshfree {
 
   protected:
     /// @brief The name of the state of the deactivation (see deactivate()), for getStateView().
-    static constexpr const char* stateNameOfTheDeactivation = "deactivated";
+    static constexpr const char* deactivationStateName = "deactivated";
 
     /**
      * @brief The number of state variables of a particle that can be deactivated (see deactivate()): those of the rest
@@ -623,16 +625,17 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in] nStateVarsOfTheRest The number of state variables of the rest of the particle.
      * @return The number of state variables.
      */
-    static int numberOfStateVarsWithTheDeactivation( int nStateVarsOfTheRest ) { return nStateVarsOfTheRest + 1; }
+    static int numberOfStateVarsWithDeactivation( int nStateVarsOfTheRest ) { return nStateVarsOfTheRest + 1; }
 
     /**
-     * @brief Assign the entry of the deactivation (see deactivate()): the last entry of the state variables. A particle
-     * that can be deactivated calls it first in its assignStateVars() and assigns the rest to the rest of the particle.
+     * @brief Assign the entry of the deactivation (see deactivate()): the last of the state variables it is given. A
+     * particle that can be deactivated calls it in its assignStateVars() and assigns those it leaves to the rest of the
+     * particle; a derived particle may append state variables of its own behind them.
      * @param[in,out] stateVars The state variables, owned by the host.
      * @param[in] nStateVars Their number.
      * @return The number of state variables left for the rest of the particle, which start at @p stateVars.
      */
-    int assignTheStateOfTheDeactivation( double* stateVars, int nStateVars )
+    int assignDeactivationStateVar( double* stateVars, int nStateVars )
     {
       _deactivated = stateVars + nStateVars - 1;
       return nStateVars - 1;
@@ -640,10 +643,10 @@ namespace Marmot::Discretizations::Meshfree {
 
     /**
      * @brief The view on the entry of the deactivation (see deactivate()), for getStateView() of the state named
-     * stateNameOfTheDeactivation: 1 for a deactivated particle, 0 for an active one.
+     * deactivationStateName: 1 for a deactivated particle, 0 for an active one.
      * @return The view, of size 1.
      */
-    Marmot::Utilities::StateView stateViewOfTheDeactivation() const { return { _deactivated, 1 }; }
+    Marmot::Utilities::StateView deactivationStateView() const { return { _deactivated, 1 }; }
 
     /**
      * @brief Refuse an implicit increment of a deactivated particle (see deactivate()).
@@ -679,10 +682,9 @@ namespace Marmot::Discretizations::Meshfree {
                                                    int           nDim,
                                                    int           nNodes ) const
     {
-      const bool translatesOnly = isDeactivated();
       for ( int B = 0; B < nNodes; B++ ) {
         vec[B] = N[B];
-        if ( translatesOnly )
+        if ( isDeactivated() )
           continue;
         for ( int i = 0; i < nDim; i++ )
           vec[B] += dN_dY[B * nDim + i] * ( coordinates[i] - centerCoordinates[i] );

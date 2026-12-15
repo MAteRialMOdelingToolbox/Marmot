@@ -171,7 +171,7 @@ namespace Marmot::Discretizations::Meshfree {
      * @brief The second gradient of the displacement increment, @f$ \partial^2\Delta u_i/\partial Y_j\partial Y_k =
      * \Delta q^U_{Bi}\,\partial^2 N_B/\partial Y_j\partial Y_k @f$, with the smoothed second gradients of the shape
      * functions; the part of the interpolation that GradientEnhancedFiniteStrainParticle::interpolateIncrement() does
-     * not form. Zero for a deactivated particle (Particle::deactivate()), which translates with its center.
+     * not form. Only the stabilization reads it, which a deactivated particle (Particle::deactivate()) does not add.
      * @param[in] dQ Increment of the nodal dofs, node by node.
      * @return @f$ \partial^2\Delta\boldsymbol{u}/\partial\boldsymbol{Y}\partial\boldsymbol{Y} @f$.
      */
@@ -501,9 +501,6 @@ namespace Marmot::Discretizations::Meshfree {
     constexpr int nodeBlockSize = nDim + nNonlocal;
 
     TensorDDD d2x_dYdY( 0.0 );
-    // a deactivated particle translates with its center: the gradients of the increment are discarded
-    if ( this->isDeactivated() )
-      return d2x_dYdY;
     for ( int B = 0; B < this->_nNodes; B++ )
       d2x_dYdY += einsum< i, jk >( TensorD( dQ + nodeBlockSize * B ),
                                    NSNI::secondGradientOfNode< nDim >( _d2N_dYdY, B ) );
