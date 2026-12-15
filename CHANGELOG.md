@@ -7,10 +7,6 @@ All notable changes to Marmot are documented in this file. The format follows
 ## [Unreleased]
 
 ### Added
-- With a limit on the condition of the moment matrix (`momentMatrixConditionLimit`), a point that no kernel covers no
-  longer throws: it takes the nearest candidate kernel alone (shape function 1, zero gradients), the Shepard function
-  of a single kernel continued beyond its support (`ReproducingKernelApproximation::evaluateAtAnUncoveredPoint`).
-  **Results** only where it acts; without a limit such a point still throws.
 - Jacobians of functions whose value has a different size than their argument (m × n): `dF_dX< m, n >` for
   fixed sizes, ordered like `Eigen::Matrix< double, m, n >` (n is deduced from the argument, so `dF_dX< n >` of a
   square function is unchanged), and `dF_dX` and `dF_dX_2nd` for dynamic sizes, which so far assumed a value of the
@@ -274,7 +270,10 @@ All notable changes to Marmot are documented in this file. The format follows
   of a singular moment matrix of order ≥ 1. Such a point lies on one side of nearly coplanar covering kernels, e.g. a
   face of a torn particle reaching into a void, where the linear shape functions grow without bound. Without a limit
   nothing changes; with one, every point below it is evaluated bit for bit as without one. Both approximations choose
-  the order of a point in one place (`chooseCompletenessOrderAndAssembleMomentMatrix()`).
+  the order of a point in one place (`chooseCompletenessOrderAndAssembleMomentMatrix()`). With a limit, a point that
+  no kernel covers takes the candidate kernel nearest to it in units of the kernels' supports alone (shape function 1,
+  zero gradients; `evaluateAtAnUncoveredPoint()`): the Shepard function of the kernel it left last, continued beyond
+  its support. Without a limit it throws, as does a point with a coordinate that is not finite.
 - `ReproducingKernelApproximationImplicit` returns the Shepard gradients (the derivatives of its values) at a point of
   order 0, as the explicit approximation does, instead of implicit gradients of order 0, which vanish identically. This
   also applies, without a limit, to a point covered by fewer kernels than the linear basis has entries.

@@ -28,6 +28,7 @@
 #include "Marmot/MarmotMonomialBasisFunctions.h"
 #include <Eigen/Core>
 #include <Eigen/Dense>
+#include <algorithm>
 #include <cmath>
 #include <limits>
 #include <stdexcept>
@@ -89,19 +90,38 @@ namespace Marmot::Discretizations::Meshfree {
     double*                                     Psi,
     double*                                     dPsi_dx ) const
   {
-    if ( nCovering > 0 || std::isinf( _momentMatrixConditionLimit ) || kernelFunctions.empty() )
+    if ( nCovering > 0 || !hasConditionLimit() || kernelFunctions.empty() )
       return false;
 
-    size_t nearest         = 0;
-    double nearestDistance = std::numeric_limits< double >::infinity();
+    // a point that is not finite is covered by no kernel either; it is a diverged point, not one to be carried along
+    for ( int i = 0; i < _dim; i++ )
+      if ( !std::isfinite( coord[i] ) )
+        throw std::runtime_error( Marmot::Utilities::MakeString()
+                                  << __PRETTY_FUNCTION__ << ": the point "
+                                  << Eigen::Map< const Eigen::VectorXd >( coord, _dim ).transpose()
+                                  << " has a coordinate that is not finite" );
+
+    // the nearest kernel in units of its support, s_A = max_i |x_i - x_A,i| / a_A,i (1 on the edge of the support);
+    // ties go to the smaller Euclidean distance, then to the first candidate
+    size_t nearest                = 0;
+    double nearestSupportDistance = std::numeric_limits< double >::infinity();
+    double nearestSquaredDistance = std::numeric_limits< double >::infinity();
     for ( size_t A = 0; A < kernelFunctions.size(); A++ ) {
-      const double* xA       = kernelFunctions[A]->getCenterCoordinates();
-      double        distance = 0.0;
-      for ( int i = 0; i < _dim; i++ )
-        distance += ( coord[i] - xA[i] ) * ( coord[i] - xA[i] );
-      if ( distance < nearestDistance ) {
-        nearestDistance = distance;
-        nearest         = A;
+      const double* xA = kernelFunctions[A]->getCenterCoordinates();
+      double        lower[KernelFunction::maxDim], upper[KernelFunction::maxDim];
+      kernelFunctions[A]->getBoundingBox( lower, upper );
+      double supportDistance = 0.0, squaredDistance = 0.0;
+      for ( int i = 0; i < _dim; i++ ) {
+        const double offset = coord[i] - xA[i];
+        const double extent = offset >= 0.0 ? upper[i] - xA[i] : xA[i] - lower[i];
+        supportDistance     = std::max( supportDistance, std::abs( offset ) / extent );
+        squaredDistance += offset * offset;
+      }
+      if ( supportDistance < nearestSupportDistance ||
+           ( supportDistance == nearestSupportDistance && squaredDistance < nearestSquaredDistance ) ) {
+        nearestSupportDistance = supportDistance;
+        nearestSquaredDistance = squaredDistance;
+        nearest                = A;
       }
     }
     for ( size_t A = 0; A < kernelFunctions.size(); A++ )
@@ -190,14 +210,15 @@ namespace Marmot::Discretizations::Meshfree {
     Eigen::ColPivHouseholderQR< MomentMatrix > MQr( M );
     if ( MQr.rank() < M.rows() )
       throw std::
-        runtime_error( Marmot::Utilities::MakeString()
-                       << __PRETTY_FUNCTION__ << ": singular moment matrix (rank " << MQr.rank() << " < " << M.rows()
-                       << ") at " << Eigen::Map< const Eigen::VectorXd >( coord, _dim ).transpose() << ", covered by "
-                       << nCoveringKernels
-                       << " kernels: no kernel covers the point, or the kernel centres are degenerate for the "
-                          "completeness order (e.g. all coplanar in 3D, as for a single layer of particles through the "
-                          "thickness). Use at least two layers of kernels in every direction, larger supports, or a "
-                          "lower completeness order" );
+        runtime_error(
+          Marmot::Utilities::MakeString()
+          << __PRETTY_FUNCTION__ << ": singular moment matrix (rank " << MQr.rank() << " < " << M.rows() << ") at "
+          << Eigen::Map< const Eigen::VectorXd >( coord, _dim ).transpose() << ", covered by " << nCoveringKernels
+          << " kernels: no kernel covers the point, or the kernel centres are degenerate for the "
+             "completeness order (e.g. all coplanar in 3D, as for a single layer of particles through the "
+             "thickness). Use at least two layers of kernels in every direction, larger supports, or a "
+             "lower completeness order, or set the limit momentMatrixConditionLimit, which lowers the "
+             "order of such a point and lets a point that no kernel covers take the nearest kernel alone" );
     return MQr;
   }
 
@@ -215,7 +236,7 @@ namespace Marmot::Discretizations::Meshfree {
     int completenessOrder = getCorrectedCompletenessOrder( nCovering );
     evaluateBasisOfKernels( coord, kernelFunctions, phi, completenessOrder, H, dH_dx );
     assembleMomentMatrix( H, dH_dx, phi, dPhi_dx, M, dM_dx );
-    if ( std::isinf( _momentMatrixConditionLimit ) )
+    if ( !hasConditionLimit() )
       return completenessOrder;
 
     // nearly singular: one order lower, down to the Shepard functions of the covering kernels (order 0)
