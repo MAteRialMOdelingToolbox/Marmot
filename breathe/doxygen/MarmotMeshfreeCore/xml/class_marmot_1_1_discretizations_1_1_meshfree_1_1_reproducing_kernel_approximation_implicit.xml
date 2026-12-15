@@ -49,7 +49,7 @@
 <parametername direction="in">momentMatrixConditionLimit</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The limit <formula id="238">$ \kappa_\mathrm{max} \ge 1 $</formula> on the condition of the scaled moment matrix, above which the completeness order of a point is lowered; infinite (the default) for no limit (see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation" kindref="compound">ReproducingKernelApproximation</ref>). </para>
+<para>The limit <formula id="238">$ \kappa_\mathrm{max} \ge 1 $</formula> on the condition of the scaled moment matrix, above which the completeness order of a point is lowered; infinite (the default) for no limit. With a limit, a point that no kernel covers takes the nearest kernel alone instead of throwing (see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1acf39f6b47683aa887e5ce20b7c46d115" kindref="member">ReproducingKernelApproximation::evaluateAtAnUncoveredPoint()</ref>). </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -66,7 +66,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMeshfreeReproducingKernelApproximationImplicit.h" line="84" column="5"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMeshfreeReproducingKernelApproximationImplicit.h" line="85" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_implicit_1aecad4467de4cd011c56d746620c0208e" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type></type>
@@ -81,7 +81,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMeshfreeReproducingKernelApproximationImplicit.h" line="90" column="13"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMeshfreeReproducingKernelApproximationImplicit.h" line="91" column="13"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_implicit_1ac284e440e26218f9a9f89c2385148662" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -131,7 +131,7 @@
 <parametername direction="out">shapeFunctionValues</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Shape function values (length <formula id="240">$ n_\mathrm{c} $</formula>); zero for candidates that do not cover <formula id="46">$ \boldsymbol{x} $</formula>. </para>
+<para>Shape function values (length <formula id="240">$ n_\mathrm{c} $</formula>); zero for candidates that do not cover <formula id="46">$ \boldsymbol{x} $</formula>, except at a point that no kernel covers (with a limit, the nearest kernel has 1, see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1acf39f6b47683aa887e5ce20b7c46d115" kindref="member">evaluateAtAnUncoveredPoint()</ref>). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -148,7 +148,7 @@
 <parametername>std::runtime_error</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>if the moment matrix is singular (see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1a564c60aa588a887421873e1317ddcb7f" kindref="member">factorizeMomentMatrix()</ref>). </para>
+<para>if the moment matrix is singular (see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1a564c60aa588a887421873e1317ddcb7f" kindref="member">factorizeMomentMatrix()</ref>); with a limit, only a point with a coordinate that is not finite. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -156,7 +156,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMeshfreeReproducingKernelApproximationImplicit.h" line="104" column="18"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMeshfreeReproducingKernelApproximationImplicit.h" line="107" column="18"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -208,7 +208,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMeshfreeReproducingKernelApproximationImplicit.h" line="70" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMeshfreeReproducingKernelApproximationImplicit.h" bodystart="70" bodyend="108"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMeshfreeReproducingKernelApproximationImplicit.h" line="70" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMeshfreeReproducingKernelApproximationImplicit.h" bodystart="70" bodyend="111"/>
     <listofallmembers>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1a9dbdf5dde856cddf5c0f89965acb7fbc" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ReproducingKernelApproximationImplicit</scope><name>_basisOfOrder</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1af683fb5ef82e8ed68d85c77be72bf92b" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ReproducingKernelApproximationImplicit</scope><name>_desiredCompletenessOrder</name></member>
@@ -224,10 +224,12 @@
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_implicit_1ac284e440e26218f9a9f89c2385148662" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::ReproducingKernelApproximationImplicit</scope><name>computeShapeFunctionsAndGradients</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1ad564b9cd4ca478ee425ad6e33a632f54" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ReproducingKernelApproximationImplicit</scope><name>conditionOfMomentMatrix</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1abb2c116b1fb0abf538e3ef98b65e85ea" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ReproducingKernelApproximationImplicit</scope><name>Coordinates</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1acf39f6b47683aa887e5ce20b7c46d115" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ReproducingKernelApproximationImplicit</scope><name>evaluateAtAnUncoveredPoint</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1abd3e5c7067429b4c2e82d9c7350010d7" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ReproducingKernelApproximationImplicit</scope><name>evaluateBasisOfKernels</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1a5918355b6e3eaabdce691cb643b6c216" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ReproducingKernelApproximationImplicit</scope><name>evaluateKernelFunctions</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1a564c60aa588a887421873e1317ddcb7f" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ReproducingKernelApproximationImplicit</scope><name>factorizeMomentMatrix</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1a44468b35c200ffd35e24f0f0e5c34329" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ReproducingKernelApproximationImplicit</scope><name>getCorrectedCompletenessOrder</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1aee0aa45bf8fd5dc80fe55c881f65839e" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ReproducingKernelApproximationImplicit</scope><name>hasConditionLimit</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1a5137f128efc4618ff4422f1a20420274" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ReproducingKernelApproximationImplicit</scope><name>maxDim</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1a64dfbf91d03d7ca6586b9d30006ce413" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ReproducingKernelApproximationImplicit</scope><name>maxSizeOfBasis</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1a581d30b0273e6ebcd8f1932cecad7832" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ReproducingKernelApproximationImplicit</scope><name>MomentMatrix</name></member>

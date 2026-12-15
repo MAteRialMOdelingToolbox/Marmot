@@ -552,7 +552,9 @@
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1af683fb5ef82e8ed68d85c77be72bf92b" kind="variable"><name>_desiredCompletenessOrder</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1a3d8886475829576f35633c92d1dc4263" kind="variable"><name>_momentMatrixConditionLimit</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1a9dbdf5dde856cddf5c0f89965acb7fbc" kind="variable"><name>_basisOfOrder</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1aee0aa45bf8fd5dc80fe55c881f65839e" kind="function"><name>hasConditionLimit</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1a5918355b6e3eaabdce691cb643b6c216" kind="function"><name>evaluateKernelFunctions</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1acf39f6b47683aa887e5ce20b7c46d115" kind="function"><name>evaluateAtAnUncoveredPoint</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1abd3e5c7067429b4c2e82d9c7350010d7" kind="function"><name>evaluateBasisOfKernels</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1ad0fb0722591b010057f4d57075f77900" kind="function"><name>assembleMomentMatrix</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_reproducing_kernel_approximation_1a564c60aa588a887421873e1317ddcb7f" kind="function"><name>factorizeMomentMatrix</name></member>

@@ -110,7 +110,25 @@ factor as well. :math:`\kappa` is estimated from an :math:`\boldsymbol{L}\boldsy
 the scaled matrix, in the way of LAPACK's reciprocal condition estimate; for the small moment matrices this costs less
 than the QR factorization of the evaluation itself. A pivot of the scaled matrix at the rounding level marks it as
 singular. A singular :math:`\boldsymbol{M}` of order :math:`n \ge 1` counts as infinitely ill-conditioned and is
-evaluated with a lower order as well; only a point that no kernel covers still throws.
+evaluated with a lower order as well.
+
+A point that no kernel covers has a zero moment matrix (the empty sum over covering kernels). With a limit, it takes
+the candidate kernel nearest to it in units of the kernels' supports alone, :math:`\Psi_A = 1` and zero gradients: the
+Shepard function of a single kernel (1 wherever that kernel covers the point), continued beyond its support, so that
+the point translates with that kernel's node. The distance in units of the support is
+
+.. math::
+
+   s_A = \max_i \frac{|x_i - x_{A,i}|}{a_{A,i}} ,
+
+with :math:`a_{A,i}` the extent of the support of kernel :math:`A` from its centre along the axis :math:`i`, towards
+the point: :math:`s_A < 1` inside the support, :math:`s_A = 1` on its edge. A point that leaves the support of its last
+covering kernel :math:`A` has :math:`s_A = 1` there and :math:`s_B \ge 1` for every other kernel, so it keeps
+:math:`A`, and its shape functions do not jump at the edge. Ties go to the smaller Euclidean distance to the centre,
+then to the first candidate. This is the face point of a particle stretched beyond the supports of all kernels, a
+fragment thrown off a body (an ogive nose pushing the concrete at the crater lip outward, for instance); it reproduces
+nothing but a translation. Without a limit, such a point throws, and so does a point with a coordinate that is not
+finite (a diverged one), with a limit or without.
 
 The default is no limit (:math:`\kappa_\mathrm{max} = \infty`): then :math:`\kappa` is not computed. With a limit, a
 point below it is evaluated bit for bit as without one, so the limit changes the results only where it acts.
@@ -126,6 +144,9 @@ point below it is evaluated bit for bit as without one, so the limit changes the
 * *Implicit gradients.* At order 0, the implicit gradients (see below) would reproduce only the derivative of a constant
   and vanish identically, so the point would carry no strain. The implicit approximation therefore returns the Shepard
   gradients, the derivatives of the Shepard functions, at every point of order 0, as the explicit one does.
+* *A point that no kernel covers.* Its gradients are zero (those of a single kernel's Shepard function), so it carries
+  no strain, and it reproduces only a translation. Farther from the supports, where two kernels are equally far in
+  units of their supports, the nearest kernel changes, and the point jumps from one node to the other.
 
 **Choosing the limit.** The limit must lie well above the condition of the points of an intact body, and well below that
 of the points it is meant for. On a regular lattice of cubic B-spline kernels (spacing :math:`h`) with the linear basis,
