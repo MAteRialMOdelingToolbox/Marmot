@@ -564,9 +564,13 @@ namespace Marmot::Discretizations::Meshfree {
      * @details Meant for an explicit analysis, where a host deactivates a particle at an accepted state, e.g. once
      * its material is fully damaged (EdelweissMeshfree decides it with a criterion on a state variable). A deactivated
      * particle
-     * - keeps its mass: computeLumpedInertia() and computeLumpedDamping() are those of an active particle;
+     * - keeps its mass: computeLumpedInertia() and computeLumpedDamping() are those of an active particle, on the rows
+     *   of a nonlocal field as well, which therefore comes to rest where the particle is (see the page "Deactivated
+     *   Particles");
      * - computes no stress and calls its material no more: computePhysicsKernelsExplicit() adds nothing, and
-     *   describeStiffness() describes nothing, so that it does not take part in the critical time step;
+     *   describeStiffness() describes nothing, so that it does not take part in the critical time step; a load of its
+     *   own stress on a face (the CWF correction of computeDistributedLoad()) adds nothing either, while a pressure
+     *   still acts;
      * - moves rigidly with its center: updatePhysicsExplicit() takes the increment its shape functions interpolate at
      *   the center, @f$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}_B @f$, and nothing of its gradient, so that
      *   its deformation gradient (in an axisymmetric particle the hoop stretch as well) and every other field it

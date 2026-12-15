@@ -40,11 +40,27 @@ life cycle of a particle") with the same calls, and these do the following.
 
 ``computeLumpedInertia(m)``, ``computeLumpedDamping(c)``
    As for an active particle: the particle keeps its mass :math:`\rho_0 V_0`, lumped to the nodes with its test
-   functions, and the coefficients of the nonlocal fields.
+   functions, and the coefficients of the nonlocal fields, the micro-inertia :math:`m_K` and the viscosity
+   :math:`\eta_K`. Since it adds no nonlocal reaction, the nonlocal field is at rest where the particle is,
+
+   .. math::
+
+      m_K\,\ddot{\bar{N}}_K + \eta_K\,\dot{\bar{N}}_K = 0 .
+
+   At a node that the particle shares with active particles, the nonlocal field at rest is therefore that of the active
+   particles alone; only its relaxation towards it is slower, by the share of the deactivated particles in the
+   coefficients of the node. The coefficients are kept on purpose: a node that only deactivated particles reach would
+   otherwise have no coefficient on its nonlocal rows, and the explicit update divides by them.
 
 ``computeLumpedMomentum(p)``
    As for an active particle, of its rates: :math:`\rho_0 T_A V_0 \boldsymbol{v}` on the displacement rows, zero on the
    rows of a nonlocal field, and no stabilization term (the velocity gradient is zero).
+
+``computeDistributedLoad(type, face, ...)``
+   A pressure on a face acts as on an active particle, on the face the particle has. The CWF correction
+   (``CWFCORRECTION``, the traction of the particle's own stress on a face) adds nothing, neither force nor tangent: the
+   particle has no stress, and its material point keeps the response of the last increment before the deactivation,
+   which would otherwise act as a constant force.
 
 ``describeStiffness(visitor, timeNew, dT)``
    Describes nothing: a deactivated particle has no stiffness, so the bound of the critical time step of the explicit
@@ -99,9 +115,11 @@ Tests
 
 ``Marmot::Testing::checkDeactivatedParticle()`` (``MarmotParticleTesting.h``) deforms a particle in an explicit
 increment, deactivates it, advances it by an increment with a gradient and checks the state ``deactivated``, the zero
-force, the zero bound of the stiffness, the unchanged lumped inertia, the rigid motion of the center and the vertices
-with :math:`\Delta\boldsymbol{u} = N_B \Delta\boldsymbol{q}_B`, the momentum, the motion of the own points with the
-center and the refusal of an implicit increment. It runs for every gradient-enhanced particle in the plane and in 3D
+force, the zero bound of the stiffness, the zero CWF correction (of a particle that supports it, whose correction is
+not zero before the deactivation), the unchanged lumped inertia and damping, the rigid motion of the center and the
+vertices with :math:`\Delta\boldsymbol{u} = N_B \Delta\boldsymbol{q}_B`, the momentum, the motion of the own points
+with the center and the refusal of an implicit increment. It runs for every gradient-enhanced particle in the plane and
+in 3D
 (``TestGradientEnhancedFiniteStrainParticle``), for the displacement NSNI particles (``TestDisplacementParticle``, which
 also checks that an SDI particle refuses the deactivation) and for the axisymmetric gradient-enhanced particle, whose
 deformation gradient with the hoop stretch must stay as it was while it moves outward (``TestAxisymmetricParticles``).

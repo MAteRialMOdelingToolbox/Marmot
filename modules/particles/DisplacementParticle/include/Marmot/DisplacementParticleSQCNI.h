@@ -380,7 +380,8 @@ namespace Marmot::Discretizations::Meshfree {
      *   @f$ \boldsymbol{\sigma}\,\boldsymbol{n}\,da @f$ of the particle's own stress on the face; its tangent
      *   contains the material part (from @f$ \partial\boldsymbol{\tau}/\partial\Delta\boldsymbol{F} @f$) and the
      *   geometric part (from @f$ \Delta\boldsymbol{F}^{-\mathsf T} @f$). load[0] (or no load) selects the
-     *   corrected components as a bit mask: 1 = x, 2 = y, 4 = z, 0 = all.
+     *   corrected components as a bit mask: 1 = x, 2 = y, 4 = z, 0 = all. A deactivated particle
+     *   (Particle::deactivate()) has no stress, so its correction adds nothing.
      *
      * @param[in] type The type of distributed load (e.g., DisplacementParticle::Pressure).
      * @param[in] surfaceID The ID of the boundary face where the load is applied.
@@ -491,6 +492,11 @@ namespace Marmot::Discretizations::Meshfree {
       break;
     }
     case DisplacementParticle< nDim, section >::CWFCorrection: {
+      // the traction of the particle's own stress: a deactivated particle has none, its material point keeps the
+      // response of the last increment before the deactivation
+      if ( this->isDeactivated() )
+        break;
+
       const auto&   _mp           = this->_mp;
       const auto&   _nNodes       = this->_nNodes;
       constexpr int nodeBlockSize = nDim;

@@ -554,7 +554,8 @@ namespace Marmot::Discretizations::Meshfree {
     /**
      * @brief Lumped inertia, the coefficients of the second time derivatives: @f$ \rho_0\,T_A\,V_0 @f$ on the
      * displacement rows and @f$ m_K\,T_A\,V_0 @f$ on the nonlocal rows, with the micro-inertia @f$ m_K @f$ of the
-     * material (zero for a nonlocal field that is first order in time).
+     * material (zero for a nonlocal field that is first order in time). A deactivated particle
+     * (Particle::deactivate()) keeps it, on the nonlocal rows too, see computeLumpedDamping().
      * @param[in,out] mLumped Lumped inertia vector, node by node; the contribution is added.
      */
     void computeLumpedInertia( double* mLumped ) const override;
@@ -562,6 +563,13 @@ namespace Marmot::Discretizations::Meshfree {
     /**
      * @brief Lumped damping, the coefficients of the first time derivatives: @f$ \eta_K\,T_A\,V_0 @f$ on the nonlocal
      * rows, with the nonlocal viscosity @f$ \eta_K @f$ of the material; the displacement rows are left untouched.
+     *
+     * A deactivated particle (Particle::deactivate()) keeps its damping and its inertia on the nonlocal rows, but adds
+     * no nonlocal reaction (computePhysicsKernelsExplicit()): where it is, the nonlocal field is at rest,
+     * @f$ m_K\ddot{\bar{N}}_K + \eta_K\dot{\bar{N}}_K = 0 @f$. At a node it shares with active particles, the
+     * nonlocal field at rest is therefore that of the active particles alone; only its relaxation is slower. Without
+     * these coefficients, a node that only deactivated particles reach would have none on its nonlocal rows, and the
+     * explicit update divides by them.
      * @param[in,out] cLumped Lumped damping vector, node by node; the contribution is added.
      */
     void computeLumpedDamping( double* cLumped ) const override;

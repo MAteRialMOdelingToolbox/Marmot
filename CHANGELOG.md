@@ -13,8 +13,8 @@ All notable changes to Marmot are documented in this file. The format follows
   size of the argument.
 - Deactivation of particles in an explicit analysis (`Particle::deactivate()`, `Particle::isDeactivated()`): a
   deactivated particle keeps its mass and moves rigidly with its center (its deformation gradient, hoop stretch and
-  nonlocal fields stay as they were), calls its material no more, adds no internal force, describes no stiffness (so
-  the critical time step does not see it), moves its own points with its center
+  nonlocal fields stay as they were), calls its material no more, adds no internal force and no CWF correction,
+  describes no stiffness (so the critical time step does not see it), moves its own points with its center
   (`getInterpolationVectorLinearizedAboutCenter()` is the shape functions at the center), and refuses an implicit
   increment. Supported by the gradient-enhanced particles and the displacement NSNI particles; an SDI particle refuses
   it. Documentation: the page "Deactivated Particles" (Features); tests: `Marmot::Testing::checkDeactivatedParticle()`.

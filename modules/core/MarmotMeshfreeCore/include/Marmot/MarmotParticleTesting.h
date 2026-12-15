@@ -93,7 +93,9 @@ namespace Marmot::Testing {
    * with kernel functions assigned, is advanced by @p deformingIncrement and accepted, so that its deformation is not
    * the identity, and deactivated; then it is advanced by @p increment over @p dT and accepted, with the shape
    * functions it has. Its state says `deactivated`; it adds no internal force and describes no stiffness (the bound of
-   * its absolute stiffness is zero); it keeps its lumped inertia; it moves rigidly with its center, by
+   * its absolute stiffness is zero); a CWF correction on its face (`CWFCORRECTION`, if it supports one), the traction
+   * of its own stress, adds nothing, while that of the deformed active particle does; it keeps its lumped inertia and
+   * its lumped damping; it moves rigidly with its center, by
    * @f$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}_B @f$ with the shape functions at the center, its vertices
    * as its center (so its shape is kept); its lumped momentum is its lumped inertia times @f$ \Delta\boldsymbol{u} /
    * \Delta t @f$ on the rows of the first @f$ n_\mathrm{dim} @f$ dofs of a node, and zero on the rows of every other
@@ -118,7 +120,25 @@ namespace Marmot::Testing {
     const auto nNodes      = nDof / nDofPerNode;
     const int  nVertices   = particle.getNumberOfVertices();
 
+    // the CWF correction of a face, the traction of the particle's own stress, with its tangent
+    const auto& faceLoads   = particle.getSupportedDistributedLoadTypes();
+    const auto  cwf         = faceLoads.find( "CWFCORRECTION" );
+    const bool  supportsCWF = cwf != faceLoads.end();
+    const auto  cwfOfAFace  = [&]( Eigen::VectorXd& fExt, Eigen::MatrixXd& dExt_dQ ) {
+      fExt    = Eigen::VectorXd::Zero( nDof );
+      dExt_dQ = Eigen::MatrixXd::Zero( nDof, nDof );
+      particle.computeDistributedLoad( cwf->second, 1, nullptr, fExt.data(), dExt_dQ.data(), dT, dT );
+    };
+    Eigen::VectorXd cwfForce;
+    Eigen::MatrixXd cwfTangent;
+
     particle.updatePhysicsExplicit( deformingIncrement.data(), dT, dT );
+    // the deformed active particle has a stress, so that the check of the deactivated particle below engages
+    if ( supportsCWF ) {
+      cwfOfAFace( cwfForce, cwfTangent );
+      throwExceptionOnFailure( cwfForce.cwiseAbs().maxCoeff() > 0.0,
+                               name + ": the CWF correction of a deformed active particle is zero" );
+    }
     particle.acceptStateAndPosition();
     throwExceptionOnFailure( !particle.isDeactivated() &&
                                particle.getStateView( "deactivated", 0 ).stateLocation[0] == 0,
@@ -128,8 +148,9 @@ namespace Marmot::Testing {
                                particle.getStateView( "deactivated", 0 ).stateLocation[0] == 1,
                              name + ": the state of a deactivated particle says so" );
 
-    Eigen::VectorXd massBefore = Eigen::VectorXd::Zero( nDof );
+    Eigen::VectorXd massBefore = Eigen::VectorXd::Zero( nDof ), dampingBefore = massBefore;
     particle.computeLumpedInertia( massBefore.data() );
+    particle.computeLumpedDamping( dampingBefore.data() );
     Eigen::VectorXd centerBefore( nDim ), N( nNodes );
     particle.getCenterCoordinates( centerBefore.data() );
     particle.getInterpolationVectorLinearizedAboutCenter( N.data(), centerBefore.data() );
@@ -151,12 +172,19 @@ namespace Marmot::Testing {
 
     particle.updatePhysicsExplicit( increment.data(), dT, dT );
 
-    Eigen::VectorXd force = Eigen::VectorXd::Zero( nDof ), mass = force, momentum = force;
+    Eigen::VectorXd force = Eigen::VectorXd::Zero( nDof ), mass = force, damping = force, momentum = force;
     particle.computePhysicsKernelsExplicit( force.data() );
     particle.computeLumpedInertia( mass.data() );
+    particle.computeLumpedDamping( damping.data() );
     particle.computeLumpedMomentum( momentum.data() );
     throwExceptionOnFailure( force.cwiseAbs().maxCoeff() == 0.0, name + ": a deactivated particle has a force" );
     throwExceptionOnFailure( mass == massBefore, name + ": a deactivated particle does not keep its mass" );
+    throwExceptionOnFailure( damping == dampingBefore, name + ": a deactivated particle does not keep its damping" );
+    if ( supportsCWF ) {
+      cwfOfAFace( cwfForce, cwfTangent );
+      throwExceptionOnFailure( cwfForce.cwiseAbs().maxCoeff() == 0.0 && cwfTangent.cwiseAbs().maxCoeff() == 0.0,
+                               name + ": the CWF correction of a deactivated particle is not zero" );
+    }
     const double scaleOfTheMomentum = massBefore.cwiseAbs().maxCoeff() * du.cwiseAbs().maxCoeff() / dT;
     for ( int B = 0; B < nNodes; B++ )
       for ( int k = 0; k < nDofPerNode; k++ ) {
