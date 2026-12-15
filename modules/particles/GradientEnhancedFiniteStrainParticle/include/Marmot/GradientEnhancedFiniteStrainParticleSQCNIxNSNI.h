@@ -171,7 +171,7 @@ namespace Marmot::Discretizations::Meshfree {
      * @brief The second gradient of the displacement increment, @f$ \partial^2\Delta u_i/\partial Y_j\partial Y_k =
      * \Delta q^U_{Bi}\,\partial^2 N_B/\partial Y_j\partial Y_k @f$, with the smoothed second gradients of the shape
      * functions; the part of the interpolation that GradientEnhancedFiniteStrainParticle::interpolateIncrement() does
-     * not form.
+     * not form. Only the stabilization reads it, which a deactivated particle (Particle::deactivate()) does not add.
      * @param[in] dQ Increment of the nodal dofs, node by node.
      * @return @f$ \partial^2\Delta\boldsymbol{u}/\partial\boldsymbol{Y}\partial\boldsymbol{Y} @f$.
      */
@@ -247,6 +247,7 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in,out] dFInt_ddQ Tangent, column-major.
      * @param[in]     timeNew   Time at the end of the increment.
      * @param[in]     dT        Time increment.
+     * @throws std::logic_error for a deactivated particle (Particle::deactivate()).
      */
     void computePhysicsKernels( const double* dQ, double* fInt, double* dFInt_ddQ, double timeNew, double dT ) override;
 
@@ -263,7 +264,8 @@ namespace Marmot::Discretizations::Meshfree {
     /**
      * @brief Explicit scheme: the internal force of GradientEnhancedFiniteStrainParticle::computePhysicsKernelsExplicit
      * plus the NSNI stabilization of the displacement rows, @f$ \partial^2 T_A/\partial x_i\partial Y_J\,
-     * M^Y_{JK}/J_Y\;\partial\tau_{ij}/\partial Y_K @f$, with the stress gradient of the last increment.
+     * M^Y_{JK}/J_Y\;\partial\tau_{ij}/\partial Y_K @f$, with the stress gradient of the last increment. A deactivated
+     * particle (Particle::deactivate()) adds nothing.
      * @param[in,out] fInt Internal force vector, node by node; the contribution is added.
      */
     void computePhysicsKernelsExplicit( double* fInt ) override;
@@ -344,6 +346,8 @@ namespace Marmot::Discretizations::Meshfree {
     using ijmM = Index< i_, j_, m_, M_ >;
     using mMK  = Index< m_, M_, K_ >;
     using ijK  = Fastor::Index< i_, j_, K_ >;
+
+    this->refuseIfDeactivated( __PRETTY_FUNCTION__ );
 
     const auto& _nNodes = this->_nNodes;
     const auto& _N      = this->_N;
@@ -530,6 +534,9 @@ namespace Marmot::Discretizations::Meshfree {
     using ijmM = Index< i_, j_, m_, M_ >;
     using mMK  = Index< m_, M_, K_ >;
     using ijK  = Fastor::Index< i_, j_, K_ >;
+
+    if ( this->isDeactivated() )
+      return;
 
     ParentPointParticle::computePhysicsKernelsExplicit( fInt );
 

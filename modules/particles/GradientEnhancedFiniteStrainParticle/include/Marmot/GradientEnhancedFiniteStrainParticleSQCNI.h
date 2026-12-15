@@ -365,7 +365,8 @@ namespace Marmot::Discretizations::Meshfree {
      * tangent contains the geometric part from @f$ \Delta\boldsymbol{F}^{-\mathsf{T}} @f$, the material part from
      *   @f$ \partial\boldsymbol{\tau}/\partial\Delta\boldsymbol{F} @f$ and the coupling
      *   @f$ \partial\boldsymbol{\tau}/\partial\bar{N} @f$ to the nonlocal dofs. `load[0]` (or no load) selects
-     *   the corrected components as a bit mask: 1 = x, 2 = y, 4 = z, 0 = all.
+     *   the corrected components as a bit mask: 1 = x, 2 = y, 4 = z, 0 = all. A deactivated particle
+     *   (Particle::deactivate()) has no stress, so its correction adds nothing.
      *
      * Neither load contributes to the nonlocal residual. Both read the state of the last computePhysicsKernels().
      *
@@ -555,6 +556,11 @@ namespace Marmot::Discretizations::Meshfree {
       break;
     }
     case GradientEnhancedFiniteStrainParticle< nDim, nNonlocal, section >::CWFCorrection: {
+      // the traction of the particle's own stress: a deactivated particle has none, its material point keeps the
+      // response of the last increment before the deactivation
+      if ( this->isDeactivated() )
+        break;
+
       const auto&   _mp           = GradientEnhancedFiniteStrainParticle< nDim, nNonlocal, section >::_mp;
       const auto&   _nNodes       = GradientEnhancedFiniteStrainParticle< nDim, nNonlocal, section >::_nNodes;
       constexpr int nodeBlockSize = nDim + nNonlocal;

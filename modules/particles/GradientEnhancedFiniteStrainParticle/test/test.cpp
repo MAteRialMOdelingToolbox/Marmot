@@ -1180,6 +1180,26 @@ namespace {
                                << ( firstMoment - expectedFirstMoment ).norm() << " of " << scale );
   }
 
+  // A deactivated particle (Particle::deactivate()), as the page "Deactivated Particles" says
+  // (Marmot::Testing::checkDeactivatedParticle()); with nonlocal fields that have a micro-inertia, so that their
+  // momentum rows are checked as well. The increment taken while it is deactivated is reversed, so that it is not a
+  // multiple of the deforming one: another deformation, which the particle discards.
+  template < int nDim, int nNonlocal >
+  void testDeactivation( const std::string&           name,
+                         const std::string&           shape,
+                         const std::string&           materialName,
+                         const std::vector< double >& properties,
+                         double                       scaleU )
+  {
+    Setup< nDim, nNonlocal > s( name, vertices( shape ), volume( shape ), materialName, properties );
+    Marmot::Testing::checkDeactivatedParticle( name,
+                                               *s.particle,
+                                               increment< nDim, nNonlocal >( s.nNodes(), scaleU, 5e-3 * scaleU ),
+                                               increment< nDim, nNonlocal >( s.nNodes(), -0.5 * scaleU, 1e-2 * scaleU )
+                                                 .reverse(),
+                                               1e-3 );
+  }
+
 } // namespace
 
 void testParticlesDestroyTheirMaterialPoint()
@@ -1373,6 +1393,23 @@ int main()
     testFunctions.push_back( [name = name, shape = shape]() {
       checkBoundOfAbsoluteStiffness< 3, 6 >( name, shape, "GM7/COROTATIONAL", gm7Props, 2e-4, 1.5 );
     } );
+
+  // the deactivated particles, with one nonlocal field and with six
+  for ( const auto& [name, shape] : planeStrain )
+    testFunctions.push_back( [name = name, shape = shape]() {
+      testDeactivation< 2, 1 >( name, shape, viscousMaterialName, matProps, 0.02 );
+    } );
+  for ( const auto& [name, shape] : solid )
+    testFunctions.push_back( [name = name, shape = shape]() {
+      testDeactivation< 3, 1 >( name, shape, viscousMaterialName, matProps, 0.02 );
+    } );
+  for ( const auto& [name, shape] :
+        std::vector< std::pair< std::string, std::string > >{ { "GradientEnhanced6FiniteStrain/3D/Point", "Point3D" },
+                                                              { "GradientEnhanced6FiniteStrainSQCNI/3D/Hexa", "Hexa" },
+                                                              { "GradientEnhanced6FiniteStrainSQCNIxNSNI/3D/Hexa",
+                                                                "Hexa" } } )
+    testFunctions.push_back(
+      [name = name, shape = shape]() { testDeactivation< 3, 6 >( name, shape, "GM7/COROTATIONAL", gm7Props, 2e-4 ); } );
 
   testFunctions.push_back( testUnknownParticleIsRejected );
 

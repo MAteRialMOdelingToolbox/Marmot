@@ -124,9 +124,18 @@ namespace Marmot::Discretizations::Meshfree {
    * Hillman and Rüter (2013), see the vci_... methods. The global assembly and solution of the VCI correction is
    * done by the host framework.
    *
+   * **Deactivation.** In an explicit analysis, a host may deactivate a particle (deactivate()), e.g. once its material
+   * is fully damaged: the particle keeps its mass and translates with its center, but it computes no stress any more.
+   * What a deactivated particle does in each call is written down once, on the page "Deactivated Particles" of the
+   * documentation. Whether a particle is deactivated is part of its state (the entry `deactivated` of its state
+   * variables), so it is restored, committed and checkpointed with them.
+   *
    * Methods added to this interface are appended at the end of the class, so that the vtable slots of the existing
    * ones do not move: a library and a host built against different versions then fail on the one new call instead of
-   * silently calling the wrong method. This is why methods that belong together by subject may stand apart.
+   * silently calling the wrong method. This is why methods that belong together by subject may stand apart. It holds
+   * for the virtual methods only: a data member of this class (the entry of the deactivation) changes its layout,
+   * which a host compiles against, so a host and a library of different versions must not be mixed; rebuild the host
+   * with the library.
    */
 
   class Particle {
@@ -255,6 +264,7 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in,out] dFInt_ddQ Stiffness matrix, column-major, square of the same size.
      * @param[in] timeNew Time at the end of the increment.
      * @param[in] dT Time increment.
+     * @throws std::logic_error for a deactivated particle (deactivate()): it takes explicit increments only.
      */
     virtual void computePhysicsKernels( const double* dQ,
                                         double*       fInt,
@@ -318,7 +328,7 @@ namespace Marmot::Discretizations::Meshfree {
      * @brief Explicit dynamics: compute the internal force vector for the state set by updatePhysicsExplicit().
      * @details Call 5 of an explicit increment, on the kernel functions of the new configuration. The call order of an
      * explicit increment and its contracts: the page "Meshfree Particles", section "The explicit life cycle of a
-     * particle".
+     * particle". A deactivated particle (deactivate()) adds nothing.
      * @param[in,out] fInt Internal force vector (node-wise).
      * @throws std::runtime_error in the default implementation: a particle without it would be integrated with its
      * mass and without its force, silently.
@@ -514,7 +524,8 @@ namespace Marmot::Discretizations::Meshfree {
      * neither). Wherever it is called, the particle is left as it was found (state variables, and the response and the
      * tangents the material point keeps). The default throws: a particle that does not describe its stiffness refuses
      * a host that needs it, e.g. for the bound of the critical time step of an explicit scheme
-     * (addBoundOfAbsoluteStiffnessTimes() in MarmotParticleStiffnessVisitors.h).
+     * (addBoundOfAbsoluteStiffnessTimes() in MarmotParticleStiffnessVisitors.h). A deactivated particle (deactivate())
+     * has no stiffness and describes nothing.
      * @param[in,out] visitor The visitor.
      * @param[in] timeNew The time of the zero increment the material point is evaluated with.
      * @param[in] dT The time increment of the zero increment.
@@ -548,7 +559,9 @@ namespace Marmot::Discretizations::Meshfree {
      * distributes its force with the same vector, @f$ \boldsymbol{f}_B = G_B\,\boldsymbol{f} @f$, has a symmetric
      * stiffness and is conservative (the work of the force on the nodes is the work on the point). The vector sums to
      * one (a rigid translation moves the point as the nodes). It has no default, unlike the methods next to it: the
-     * only candidate, the shape functions at the point, is not the particle's own interpolation.
+     * only candidate, the shape functions at the point, is not the particle's own interpolation. A deactivated particle
+     * (deactivate()) translates with its center, without a gradient: for it @f$ G_B = N_B(\boldsymbol{Y}_c) @f$ at
+     * every point.
      * @param[out] vec Array of @f$ n_{\text{nodes}} @f$ values.
      * @param[in] coordinates The point in the reference intermediate configuration (getDimension() values).
      */
@@ -575,11 +588,84 @@ namespace Marmot::Discretizations::Meshfree {
      */
     virtual Section getSection() const { return Section::Cartesian; }
 
+    /**
+     * @brief Deactivate the particle, for good: from now on it is a mass that translates with its center, without a
+     * stress. Meant for an explicit analysis, where a host deactivates a particle at an accepted state, e.g. once its
+     * material is fully damaged.
+     * @details What a deactivated particle does in each call (no stress, no stiffness, its mass kept, the translation,
+     * no implicit increment) is written down once, on the page "Deactivated Particles" of the documentation. The
+     * deactivation is the entry `deactivated` of the state variables (getStateView()), and it is written into the
+     * working copy the host has assigned. A host deactivates at an accepted state, after its commit, and restores the
+     * working copy from the committed state before the next increment, so it commits the state variables once more
+     * after deactivate(); from then on it restores and checkpoints the deactivation with them.
+     * @throws std::logic_error if the particle cannot be deactivated: it has no entry `deactivated` in its state.
+     */
+    void deactivate()
+    {
+      if ( _deactivated == nullptr )
+        throw std::logic_error( "Particle::deactivate: this particle cannot be deactivated." );
+      *_deactivated = 1.0;
+    }
+
+    /**
+     * @brief Whether the particle is deactivated (see deactivate()).
+     * @return True if the entry `deactivated` of its state variables is set; false for a particle that cannot be
+     * deactivated.
+     */
+    bool isDeactivated() const { return _deactivated != nullptr && *_deactivated != 0.0; }
+
   protected:
+    /// @brief The name of the state of the deactivation (see deactivate()), for getStateView().
+    static constexpr const char* deactivationStateName = "deactivated";
+
+    /**
+     * @brief The number of state variables of a particle that can be deactivated (see deactivate()): those of the rest
+     * of the particle and the entry of the deactivation. Such a particle returns it from
+     * getNumberOfRequiredStateVars().
+     * @param[in] nStateVarsOfTheRest The number of state variables of the rest of the particle.
+     * @return The number of state variables.
+     */
+    static int numberOfStateVarsWithDeactivation( int nStateVarsOfTheRest ) { return nStateVarsOfTheRest + 1; }
+
+    /**
+     * @brief Assign the entry of the deactivation (see deactivate()): the last of the state variables it is given. A
+     * particle that can be deactivated calls it in its assignStateVars() and assigns those it leaves to the rest of the
+     * particle; a derived particle may append state variables of its own behind them.
+     * @param[in,out] stateVars The state variables, owned by the host.
+     * @param[in] nStateVars Their number.
+     * @return The number of state variables left for the rest of the particle, which start at @p stateVars.
+     */
+    int assignDeactivationStateVar( double* stateVars, int nStateVars )
+    {
+      _deactivated = stateVars + nStateVars - 1;
+      return nStateVars - 1;
+    }
+
+    /**
+     * @brief The view on the entry of the deactivation (see deactivate()), for getStateView() of the state named
+     * deactivationStateName: 1 for a deactivated particle, 0 for an active one.
+     * @return The view, of size 1.
+     */
+    Marmot::Utilities::StateView deactivationStateView() const { return { _deactivated, 1 }; }
+
+    /**
+     * @brief Refuse an implicit increment of a deactivated particle (see deactivate()).
+     * @param[in] method The name of the method that refuses, for the message.
+     * @throws std::logic_error if the particle is deactivated.
+     */
+    void refuseIfDeactivated( const char* method ) const
+    {
+      if ( isDeactivated() )
+        throw std::logic_error(
+          std::string( method ) +
+          ": the particle is deactivated; a deactivated particle takes explicit increments only." );
+    }
+
     /**
      * @brief The shape functions linearized about the center (see getInterpolationVectorLinearizedAboutCenter()),
      * @f$ G_B = N_B + \partial N_B / \partial \boldsymbol{Y} \cdot (\boldsymbol{Y} - \boldsymbol{Y}_c) @f$, from the
-     * shape functions and gradients that drive the particle's kinematics.
+     * shape functions and gradients that drive the particle's kinematics; for a deactivated particle, which translates
+     * with its center (see deactivate()), @f$ G_B = N_B @f$.
      * @param[out] vec Array of @p nNodes values.
      * @param[in] N Shape functions at the center, @p nNodes values.
      * @param[in] dN_dY Their gradients, column-major @p nDim x @p nNodes.
@@ -588,20 +674,27 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in] nDim The number of dimensions.
      * @param[in] nNodes The number of nodes.
      */
-    static void interpolationVectorLinearizedAboutCenter( double*       vec,
-                                                          const double* N,
-                                                          const double* dN_dY,
-                                                          const double* centerCoordinates,
-                                                          const double* coordinates,
-                                                          int           nDim,
-                                                          int           nNodes )
+    void interpolationVectorLinearizedAboutCenter( double*       vec,
+                                                   const double* N,
+                                                   const double* dN_dY,
+                                                   const double* centerCoordinates,
+                                                   const double* coordinates,
+                                                   int           nDim,
+                                                   int           nNodes ) const
     {
       for ( int B = 0; B < nNodes; B++ ) {
         vec[B] = N[B];
+        if ( isDeactivated() )
+          continue;
         for ( int i = 0; i < nDim; i++ )
           vec[B] += dN_dY[B * nDim + i] * ( coordinates[i] - centerCoordinates[i] );
       }
     }
+
+  private:
+    /// The entry of the state variables that holds the deactivation (see deactivate()); null for a particle that cannot
+    /// be deactivated.
+    double* _deactivated = nullptr;
   };
 
 } // namespace Marmot::Discretizations::Meshfree
