@@ -17,17 +17,17 @@
 <para>Extracts the plane strain stiffness matrix from a 3D stiffness matrix. </para>
         </briefdescription>
         <detaileddescription>
-<para>Reduces the full 3D stiffness matrix <formula id="24">$\mathbb{C}$</formula> to the plane strain stiffness matrix corresponding to the in-plane components.</para>
+<para>Reduces the full 3D stiffness matrix <formula id="123">$\mathbb{C}$</formula> to the plane strain stiffness matrix corresponding to the in-plane components.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>C</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>3D stiffness matrix ( <formula id="324">$6\times6$</formula>) in Voigt notation. </para>
+<para>3D stiffness matrix ( <formula id="124">$6\times6$</formula>) in Voigt notation. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Plane strain stiffness matrix ( <formula id="325">$3\times3$</formula>) in Voigt notation. </para>
+<simplesect kind="return"><para>Plane strain stiffness matrix ( <formula id="125">$3\times3$</formula>) in Voigt notation. </para>
 </simplesect>
 </para>
         </detaileddescription>

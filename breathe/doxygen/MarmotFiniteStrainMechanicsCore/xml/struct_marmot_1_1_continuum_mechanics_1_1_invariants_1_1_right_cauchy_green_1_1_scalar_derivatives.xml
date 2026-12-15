@@ -38,7 +38,7 @@
         <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::ScalarDerivatives::df</qualifiedname>
         <initializer>{}</initializer>
         <briefdescription>
-<para>Gradient <formula id="300">$\partial f/\partial x_a$</formula> (<computeroutput>Order</computeroutput> &gt;= 1). </para>
+<para>Gradient <formula id="33">$\partial f/\partial x_a$</formula> (<computeroutput>Order</computeroutput> &gt;= 1). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -54,7 +54,7 @@
         <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::ScalarDerivatives::d2f</qualifiedname>
         <initializer>{}</initializer>
         <briefdescription>
-<para>Hessian <formula id="301">$\partial^2 f/\partial x_a\partial x_b$</formula> (<computeroutput>Order</computeroutput> &gt;= 2). </para>
+<para>Hessian <formula id="34">$\partial^2 f/\partial x_a\partial x_b$</formula> (<computeroutput>Order</computeroutput> &gt;= 2). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -64,7 +64,7 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Value and scalar derivatives of a function <formula id="281">$f(x_1, x_2, x_3)$</formula> of three invariants. </para>
+<para>Value and scalar derivatives of a function <formula id="13">$f(x_1, x_2, x_3)$</formula> of three invariants. </para>
     </briefdescription>
     <detaileddescription>
 <para><computeroutput>f</computeroutput> is available for every order, <computeroutput>df</computeroutput> for <computeroutput>Order</computeroutput> &gt;= 1 and <computeroutput>d2f</computeroutput> for <computeroutput>Order</computeroutput> &gt;= 2. Entries that are not set are zero.</para>

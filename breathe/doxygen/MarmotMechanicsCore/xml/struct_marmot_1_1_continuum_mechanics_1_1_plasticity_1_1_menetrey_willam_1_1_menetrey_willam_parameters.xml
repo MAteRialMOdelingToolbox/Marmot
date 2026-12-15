@@ -13,7 +13,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>additional parameter to capture the influence of the deviatoric stress invariant <formula id="71">$\rho$</formula> </para>
+<para>additional parameter to capture the influence of the deviatoric stress invariant <formula id="61">$\rho$</formula> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -28,7 +28,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>addditional parameter to capture the influence of the deviatoric stress invariant <formula id="71">$\rho$</formula> and the lode angle </para>
+<para>addditional parameter to capture the influence of the deviatoric stress invariant <formula id="61">$\rho$</formula> and the lode angle </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -43,7 +43,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>addditional parameter to capture the influence of the hydrostatic stress invariant <formula id="70">$\xi$</formula> </para>
+<para>addditional parameter to capture the influence of the hydrostatic stress invariant <formula id="60">$\xi$</formula> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -58,7 +58,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>Friction parameter <formula id="285">$m$</formula> </para>
+<para>Friction parameter <formula id="501">$m$</formula> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -73,7 +73,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>Eccentricity parameter <formula id="278">$e$</formula>; to obtain a smooth and convex surface $e$ has to be in the range of  <formula id="286">$0.5\leq e
+<para>Eccentricity parameter <formula id="495">$e$</formula>; to obtain a smooth and convex surface $e$ has to be in the range of  <formula id="502">$0.5\leq e
 \leq 1$</formula> </para>
         </detaileddescription>
         <inbodydescription>

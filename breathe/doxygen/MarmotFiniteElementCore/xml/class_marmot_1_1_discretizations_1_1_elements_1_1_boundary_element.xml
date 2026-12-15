@@ -210,7 +210,7 @@
 <parametername direction="in">axisymmetric</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Face of an axisymmetric element (nDim = 2, r = x_1): the load vectors are integrated over the ring, <formula id="127">$\mathrm{d}\Gamma = 2\pi r\, \mathrm{d}s$</formula>. </para>
+<para>Face of an axisymmetric element (nDim = 2, r = x_1): the load vectors are integrated over the ring, <formula id="105">$\mathrm{d}\Gamma = 2\pi r\, \mathrm{d}s$</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -261,7 +261,7 @@
 <para>Integrate a scalar surface load density which depends on a scalar field on the face, e.g. a convective (film) or a radiative heat flux. </para>
         </briefdescription>
         <detaileddescription>
-<para>With the field <formula id="128">$u = \mathbf{N}\,\mathbf{u}_b$</formula> interpolated from its values <formula id="129">$\mathbf{u}_b$</formula> at the boundary nodes and the load density <formula id="130">$f(u)$</formula> per unit area:     <formula id="131">\[  \mathbf{P} = \int_{\Gamma} \mathbf{N}^\mathsf{T} f(u)\,\mathrm{d}\Gamma,\qquad
+<para>With the field <formula id="106">$u = \mathbf{N}\,\mathbf{u}_b$</formula> interpolated from its values <formula id="107">$\mathbf{u}_b$</formula> at the boundary nodes and the load density <formula id="108">$f(u)$</formula> per unit area:     <formula id="109">\[  \mathbf{P} = \int_{\Gamma} \mathbf{N}^\mathsf{T} f(u)\,\mathrm{d}\Gamma,\qquad
   \frac{\partial\mathbf{P}}{\partial\mathbf{u}_b}
     = \int_{\Gamma} \mathbf{N}^\mathsf{T} f&apos;(u)\,\mathbf{N}\,\mathrm{d}\Gamma,
 \]</formula> integrated over the ring for an axisymmetric boundary element. Both results are boundary-element-sized. <parameterlist kind="param"><parameteritem>
@@ -269,7 +269,7 @@
 <parametername direction="in">boundaryField</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The nodal values <formula id="129">$\mathbf{u}_b$</formula> at the boundary nodes, in boundary node order. </para>
+<para>The nodal values <formula id="107">$\mathbf{u}_b$</formula> at the boundary nodes, in boundary node order. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -277,7 +277,7 @@
 <parametername direction="in">loadDensity</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Evaluates <formula id="130">$f(u)$</formula> and <formula id="132">$f&apos;(u)$</formula>: called as loadDensity( u, f, dF_du ). </para>
+<para>Evaluates <formula id="108">$f(u)$</formula> and <formula id="110">$f&apos;(u)$</formula>: called as loadDensity( u, f, dF_du ). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -293,7 +293,7 @@
 <parametername direction="out">dP_dField</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Its derivative with respect to <formula id="129">$\mathbf{u}_b$</formula>. </para>
+<para>Its derivative with respect to <formula id="107">$\mathbf{u}_b$</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -375,7 +375,7 @@
         <name>computeDSurfaceNormalVectorialLoadVector_dCoordinates</name>
         <qualifiedname>Marmot::Discretizations::Elements::BoundaryElement::computeDSurfaceNormalVectorialLoadVector_dCoordinates</qualifiedname>
         <briefdescription>
-<para>Compute the derivative of the surface-normal load vector with respect to nodal coordinates; for an axisymmetric boundary element including the derivative of the ring <formula id="133">$2\pi r$</formula> with respect to the radius. </para>
+<para>Compute the derivative of the surface-normal load vector with respect to nodal coordinates; for an axisymmetric boundary element including the derivative of the ring <formula id="111">$2\pi r$</formula> with respect to the radius. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

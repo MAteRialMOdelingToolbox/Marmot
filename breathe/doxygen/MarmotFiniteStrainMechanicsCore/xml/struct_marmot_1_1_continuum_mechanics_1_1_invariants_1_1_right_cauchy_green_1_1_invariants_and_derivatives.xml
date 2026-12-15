@@ -21,7 +21,7 @@
         <name>x</name>
         <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::InvariantsAndDerivatives::x</qualifiedname>
         <briefdescription>
-<para>The invariants, <formula id="78">$(I_1, I_2, J)$</formula> or <formula id="75">$(\bar I_1, \bar I_2, J)$</formula>. </para>
+<para>The invariants, <formula id="4">$(I_1, I_2, J)$</formula> or <formula id="5">$(\bar I_1, \bar I_2, J)$</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -36,7 +36,7 @@
         <name>dx_dC</name>
         <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::InvariantsAndDerivatives::dx_dC</qualifiedname>
         <briefdescription>
-<para>First derivatives <formula id="304">$\partial x_a/\partial\boldsymbol C$</formula> (<computeroutput>Order</computeroutput> &gt;= 1). </para>
+<para>First derivatives <formula id="37">$\partial x_a/\partial\boldsymbol C$</formula> (<computeroutput>Order</computeroutput> &gt;= 1). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -51,7 +51,7 @@
         <name>CInvT</name>
         <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::InvariantsAndDerivatives::CInvT</qualifiedname>
         <briefdescription>
-<para><formula id="305">$\boldsymbol C^{-T}$</formula> (<computeroutput>Order</computeroutput> &gt;= 2). </para>
+<para><formula id="38">$\boldsymbol C^{-T}$</formula> (<computeroutput>Order</computeroutput> &gt;= 2). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -66,7 +66,7 @@
         <name>d2x_dCdC</name>
         <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::InvariantsAndDerivatives::d2x_dCdC</qualifiedname>
         <briefdescription>
-<para>Second derivatives <formula id="292">$\partial^2 x_a/\partial\boldsymbol C\partial\boldsymbol C$</formula> in compact form (<computeroutput>Order</computeroutput> &gt;= 2), see <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a1550286fcb6cea5a09ed54020ba029d7" kindref="member">secondDerivative</ref> for the full tensor. </para>
+<para>Second derivatives <formula id="25">$\partial^2 x_a/\partial\boldsymbol C\partial\boldsymbol C$</formula> in compact form (<computeroutput>Order</computeroutput> &gt;= 2), see <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a1550286fcb6cea5a09ed54020ba029d7" kindref="member">secondDerivative</ref> for the full tensor. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -76,7 +76,7 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Three invariants <formula id="276">$\boldsymbol x$</formula> of <formula id="79">$\boldsymbol C$</formula> and their derivatives w.r.t. <formula id="79">$\boldsymbol C$</formula> up to <computeroutput>Order</computeroutput>. </para>
+<para>Three invariants <formula id="3">$\boldsymbol x$</formula> of <formula id="0">$\boldsymbol C$</formula> and their derivatives w.r.t. <formula id="0">$\boldsymbol C$</formula> up to <computeroutput>Order</computeroutput>. </para>
     </briefdescription>
     <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>

@@ -422,6 +422,8 @@
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a8d50e229b42e2c88d072fad3fd9296d9" kind="function"><name>vci_compute_Test_PGradient_Integral</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ad08bba752f036670caa1b9d23e28c15a" kind="function"><name>vci_compute_MMatrix</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ad3dd12ee8f542b0a0130dd9a243c8d31" kind="function"><name>vci_assignTestFunctionCorrectionTerms</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a8c2a3ea986cd5e987854c3aab6da97a0" kind="variable"><name>deactivationStateName</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a01e0eb8c39ed7a0690fd2ca3a30086b7" kind="variable"><name>_deactivated</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a3e0a311f869ebad9df640e91a74c88a8" kind="function"><name>Particle</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aca1f817c1a3d7ac8e66afe6f0310e8dc" kind="function"><name>~Particle</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a054d08b1ecbb992b83a65d0cb0fa1986" kind="function"><name>setProperties</name></member>
@@ -463,7 +465,13 @@
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a82f97f4f249f05b54cdf68abc63f8069" kind="function"><name>getInterpolationVectorLinearizedAboutCenter</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aa251cced6fef8cf7f8bca3ba8855b4aa" kind="function"><name>updateShapeFunctions</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ab571efd7aa10c0db5a065fd089f1b38c" kind="function"><name>getSection</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a2446c83aae573d561a9b358641c9c605" kind="function"><name>interpolationVectorLinearizedAboutCenter</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aaa1dc5574ae24eb310e22b78458822c0" kind="function"><name>deactivate</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a530d8f71283085ede245ef4626a223a1" kind="function"><name>isDeactivated</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a35c14cf5ce1997606ed6f31a52860496" kind="function"><name>numberOfStateVarsWithDeactivation</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ace2766e3a4c664f81c72d85e53efef58" kind="function"><name>assignDeactivationStateVar</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1acb34f5944589f8177c460e3fc6d4ad58" kind="function"><name>deactivationStateView</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ae0a2d430f8d5488e27be2773cb06e09e" kind="function"><name>refuseIfDeactivated</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ac83ebfa2c567451faedaddd9eb1ca4d7" kind="function"><name>interpolationVectorLinearizedAboutCenter</name></member>
   </compound>
   <compound refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_domain" kind="class"><name>Marmot::Discretizations::Meshfree::ParticleDomain</name>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_domain_1a542a309d64c861cffa884da18214b9a7" kind="enum"><name>SmoothingDomainUpdateType</name></member>
@@ -629,12 +637,12 @@
     <member refid="_marmot_meshfree_quad_hex_cell_8h_1af0f8e5e34e7d54b22012c2a7bdcecade" kind="typedef"><name>Quad4</name></member>
     <member refid="_marmot_meshfree_quad_hex_cell_8h_1ad371d933cee1560674f5c014f424e590" kind="typedef"><name>Hex8</name></member>
     <member refid="_marmot_particle_stiffness_visitors_8h_1a882210e8d6ace186579151d9004cbe51" kind="variable"><name>maxDofsPerNode</name></member>
-    <member refid="_marmot_particle_stiffness_visitors_8h_1a3d65119bd6c2ee382e8727acb4941ebe" kind="function"><name>addBoundOfAbsoluteStiffnessTimes</name></member>
-    <member refid="_marmot_particle_stiffness_visitors_8h_1ad37467af1b4bb17a958c394b9b7652e5" kind="function"><name>assembleStiffness</name></member>
     <member refid="_marmot_particle_section_integrals_8h_1aba49883bedf19f11012564b2b16f434a" kind="function"><name>checkVCIIsAvailable</name></member>
+    <member refid="_marmot_particle_8h_1a23928a46ae93dd4bc0d4f6806c790a04" kind="function"><name>checkedCenterCoordinates</name></member>
     <member refid="_marmot_particle_stiffness_8h_1a837f4a950e82657c633fe12de814885c" kind="function"><name>addRowsOfNode</name></member>
     <member refid="_marmot_particle_stiffness_8h_1ae4af54c9858a1b24e669c154a96c4ff7" kind="function"><name>describeStiffnessNodeByNode</name></member>
-    <member refid="_marmot_particle_8h_1a23928a46ae93dd4bc0d4f6806c790a04" kind="function"><name>checkedCenterCoordinates</name></member>
+    <member refid="_marmot_particle_stiffness_visitors_8h_1a3d65119bd6c2ee382e8727acb4941ebe" kind="function"><name>addBoundOfAbsoluteStiffnessTimes</name></member>
+    <member refid="_marmot_particle_stiffness_visitors_8h_1ad37467af1b4bb17a958c394b9b7652e5" kind="function"><name>assembleStiffness</name></member>
   </compound>
   <compound refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_hoop" kind="namespace"><name>Marmot::Discretizations::Meshfree::Hoop</name>
     <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_hoop_1ac255103c5e4065e492ceee386ca172d2" kind="function"><name>radiusOfCenter</name></member>
@@ -665,6 +673,8 @@
   </compound>
   <compound refid="namespace_marmot_1_1_testing" kind="namespace"><name>Marmot::Testing</name>
     <member refid="namespace_marmot_1_1_testing_1aada80ec024a9dbc01b7b9f2984799b1a" kind="function"><name>checkAbsoluteStiffnessBoundAgainstStiffness</name></member>
+    <member refid="namespace_marmot_1_1_testing_1a57ec44fe06d2e3ca4d4a06414d39d78b" kind="function"><name>throwsLogicError</name></member>
+    <member refid="namespace_marmot_1_1_testing_1a65992faf240035084ada1fe908d3118f" kind="function"><name>checkDeactivatedParticle</name></member>
     <member refid="namespace_marmot_1_1_testing_1ab53dc9b566332842d48381549aa8090a" kind="function"><name>checkDescribingTheStiffnessLeavesTheParticleUnchanged</name></member>
     <member refid="namespace_marmot_1_1_testing_1a0b08cdac780fdfcc7b2673706116c8cd" kind="function"><name>checkUpdatingTheShapeFunctionsEqualsAssigningTheKernelFunctionsAgain</name></member>
   </compound>

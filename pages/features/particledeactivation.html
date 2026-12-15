@@ -1,0 +1,302 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deactivated Particles &mdash; Marmot  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=6bdb3f50" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script>window.MathJax = {"loader": {"load": ["[tex]/configmacros"]}, "tex": {"packages": {"[+]": ["configmacros"]}, "macros": {"sig": "\\boldsymbol{\\sigma}", "sigRate": "\\dot{\\sig}", "eps": "\\boldsymbol{\\varepsilon}", "epsE": "\\eps^{\\mathrm{el}}", "epsERate": "\\dot{\\eps}^{\\mathrm{el}}", "epsVE": "\\eps^{\\mathrm{ve}}", "epsVERate": "\\dot{\\eps}^{\\mathrm{ve}}", "epsF": "\\eps^{\\mathrm{f}}", "epsFRate": "\\dot{\\eps}^{\\mathrm{f}}", "epsDC": "\\eps^{\\mathrm{dc}}", "epsDCRate": "\\dot{\\eps}^{\\mathrm{dc}}", "epsSHR": "\\eps^{\\mathrm{shr}}", "epsRate": "\\dot{\\eps}", "Cel": "\\mathbb{C}", "CelInv": "\\mathbb{C}^{-1}", "DelNu": "\\mathbb{D}_\\nu", "PhiRate": "\\dot{\\Phi}", "JRate": "\\dot{J}", "kl": "\\kappa", "knl": "\\bar{\\kl}", "Nk": "\\mathbf{N}^{\\mathrm{\\knl}}", "fuint": "f^{\\mathrm{u}}_\\mathrm{int,e}", "fext": "f_\\mathrm{ext,e}", "fextb": "f_\\mathrm{ext,e}^\\mathrm{b}", "fextp": "f_\\mathrm{ext,e}^\\mathrm{p}", "fk": "f^{\\mathrm{\\knl}}_\\mathrm{e}", "qu": "q^{\\mathrm{u}}", "qk": "q^{\\mathrm{\\knl}}", "ru": "r^{\\mathrm{u}}", "rk": "r^{\\mathrm{\\knl}}"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Code documentation" href="../documentation.html" />
+    <link rel="prev" title="Axisymmetric Particles" href="axisymmetricparticles.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Marmot
+              <img src="../../_static/marmot_transparent.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../interfaces.html">Interfaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python_bindings.html">Python Bindings</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../features.html">Features</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="voigtnotation.html">Voigt Notation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="automaticdifferentiation.html">Automatic Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="materials.html">Material models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="elements.html">Finite elements</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="meshfree.html">Meshfree methods</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="meshfree.html#architecture">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="meshfree.html#registration-and-naming">Registration and naming</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="meshfree.html#usage-with-edelweissmeshfree">Usage with EdelweissMeshfree</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="meshfreeapproximation.html">Meshfree Approximation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="meshfreecells.html">MPM Cells and Material Points</a></li>
+<li class="toctree-l4"><a class="reference internal" href="meshfreeparticles.html">Meshfree Particles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="displacementmaterialpoint.html">Displacement Material Point</a></li>
+<li class="toctree-l4"><a class="reference internal" href="displacementcell.html">Displacement Cell</a></li>
+<li class="toctree-l4"><a class="reference internal" href="displacementparticle.html">Displacement Particle</a></li>
+<li class="toctree-l4"><a class="reference internal" href="gradientenhancedfinitestrainmaterialpoint.html">Gradient-Enhanced Finite-Strain Material Point</a></li>
+<li class="toctree-l4"><a class="reference internal" href="gradientenhancedfinitestraincell.html">Gradient-Enhanced Finite-Strain Cell</a></li>
+<li class="toctree-l4"><a class="reference internal" href="gradientenhancedfinitestrainparticle.html">Gradient-Enhanced Finite-Strain Particles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="axisymmetricparticles.html">Axisymmetric Particles</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Deactivated Particles</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Code documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../publications.html">Publications</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Marmot</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../features.html">Features</a></li>
+          <li class="breadcrumb-item"><a href="meshfree.html">Meshfree methods</a></li>
+      <li class="breadcrumb-item active">Deactivated Particles</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/features/particledeactivation.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="deactivated-particles">
+<h1>Deactivated Particles<a class="headerlink" href="#deactivated-particles" title="Link to this heading"></a></h1>
+<p>In an explicit analysis of a fracture or a perforation, a particle whose material is fully damaged carries no stress
+any more, but it keeps its mass, which still resists what pushes it by inertia. Its material, evaluated in every
+increment, adds nothing to the solution but cost, and its deformation is no longer resisted by anything: a crushed or
+stretched particle may then turn inside out, or collapse the critical time step of the whole analysis. A host may
+therefore <strong>deactivate</strong> such a particle: <code class="docutils literal notranslate"><span class="pre">Marmot::Discretizations::Meshfree::Particle::deactivate()</span></code>. From then on,
+the particle is a mass that translates with its center, without a stress. The decision when to deactivate a particle is
+the host’s (EdelweissMeshfree takes it with a criterion on a state variable, e.g. the damage of the material); the
+particle knows only that it is deactivated.</p>
+<p>This page is the one place where what a deactivated particle does is written down; the documentation of the methods
+points here.</p>
+<section id="what-a-deactivated-particle-does">
+<h2>What a deactivated particle does<a class="headerlink" href="#what-a-deactivated-particle-does" title="Link to this heading"></a></h2>
+<p>A deactivated particle takes part in the explicit life cycle of a particle (<a class="reference internal" href="meshfreeparticles.html"><span class="doc">Meshfree Particles</span></a>, “The explicit
+life cycle of a particle”) with the same calls, and these do the following.</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">updatePhysicsExplicit(dQ,</span> <span class="pre">timeNew,</span> <span class="pre">dT)</span></code></dt><dd><p>The particle takes the increment its shape functions interpolate at its center,</p>
+<div class="math notranslate nohighlight">
+\[\Delta\boldsymbol{u} = N_B(\boldsymbol{Y}_c)\,\Delta\boldsymbol{q}_B ,\]</div>
+<p>and the gradient of the increment is discarded: <span class="math notranslate nohighlight">\(\Delta\boldsymbol{F} = \boldsymbol{I}\)</span>. Its deformation
+gradient <span class="math notranslate nohighlight">\(\boldsymbol{F}_n\)</span> therefore stays as it was at the deactivation, and with it the orientation of the
+particle: it translates, it does not rotate. In an axisymmetric particle the hoop stretch, a part of
+<span class="math notranslate nohighlight">\(\boldsymbol{F}\)</span>, stays as well, although the particle moves radially (<a class="reference internal" href="axisymmetricparticles.html"><span class="doc">Axisymmetric Particles</span></a>). The
+increments of the nonlocal fields of a gradient-enhanced particle are discarded too, so the values the particle
+carries stay as they were. The material is not called: its state stays as it was at the deactivation, and the state
+<code class="docutils literal notranslate"><span class="pre">stress</span></code> of the particle is zero (it carries none, e.g. in an output field). The velocity and the acceleration
+follow from <span class="math notranslate nohighlight">\(\Delta\boldsymbol{u}\)</span> as for an active particle,
+<span class="math notranslate nohighlight">\(\boldsymbol{v}_{n+1} = \Delta\boldsymbol{u}/\Delta t\)</span>; the rate of a nonlocal field is zero.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">acceptStateAndPosition()</span></code></dt><dd><p>The particle translates: its center by <span class="math notranslate nohighlight">\(\Delta\boldsymbol{u}\)</span>, its vertices by the same, since they are the
+undeformed vertices mapped with the unchanged <span class="math notranslate nohighlight">\(\boldsymbol{F}_n\)</span> about the moved center. Its shape is kept, so
+it cannot turn inside out.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">computePhysicsKernelsExplicit(fInt)</span></code></dt><dd><p>Adds nothing: no stress, no internal force, and for an NSNI particle no stabilization.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">computeBodyLoad(...)</span></code></dt><dd><p>As for an active particle: a body force acts on its mass, lumped to the nodes with <span class="math notranslate nohighlight">\(T_A V_0\)</span>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">computeDistributedLoad(type,</span> <span class="pre">face,</span> <span class="pre">...)</span></code></dt><dd><p>A pressure on a face acts as on an active particle, on the face the particle has. The CWF correction
+(<code class="docutils literal notranslate"><span class="pre">CWFCORRECTION</span></code>, the traction of the particle’s own stress on a face) adds nothing, neither force nor tangent: the
+particle has no stress, and its material point keeps the response of the last increment before the deactivation,
+which would otherwise act as a constant force.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">computeLumpedInertia(m)</span></code>, <code class="docutils literal notranslate"><span class="pre">computeLumpedDamping(c)</span></code></dt><dd><p>As for an active particle: the particle keeps its mass <span class="math notranslate nohighlight">\(\rho_0 V_0\)</span>, lumped to the nodes with its test
+functions <span class="math notranslate nohighlight">\(T_A\)</span>, and the coefficients of the nonlocal fields, the micro-inertia <span class="math notranslate nohighlight">\(m_K\)</span> and the viscosity
+<span class="math notranslate nohighlight">\(\eta_K\)</span>. It adds no nonlocal reaction, though. At a node <span class="math notranslate nohighlight">\(A\)</span> that only deactivated particles reach, the
+nonlocal unknown <span class="math notranslate nohighlight">\(q^N_{AK}\)</span> therefore obeys</p>
+<div class="math notranslate nohighlight">
+\[M^N_{AK}\,\ddot{q}^N_{AK} + C^N_{AK}\,\dot{q}^N_{AK} = 0 , \qquad
+M^N_{AK} = \sum_p m_K\,T_A\,V_0 , \quad C^N_{AK} = \sum_p \eta_K\,T_A\,V_0 ,\]</div>
+<p>the sums over the deactivated particles that reach the node: its rate decays to zero, and the field comes to rest. At
+a node that deactivated particles share with active ones, the field at rest is that of the active particles alone,
+since only they add a reaction; only its relaxation towards it is slower, by the share of the deactivated particles
+in <span class="math notranslate nohighlight">\(M^N_{AK}\)</span> and <span class="math notranslate nohighlight">\(C^N_{AK}\)</span>. The coefficients are kept on purpose: a node that only deactivated
+particles reach would otherwise have none on its nonlocal rows, and the explicit update divides by them.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">computeLumpedMomentum(p)</span></code></dt><dd><p>As for an active particle, of its rates: <span class="math notranslate nohighlight">\(\rho_0 T_A V_0 \boldsymbol{v}\)</span> on the displacement rows, zero on the
+rows of a nonlocal field, and no stabilization term (the velocity gradient is zero). This holds from the first
+increment the particle takes while deactivated: in the increment in which the host deactivates it, after its
+update, the momentum still has the rates of that increment, which the particle took while active.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">describeStiffness(visitor,</span> <span class="pre">timeNew,</span> <span class="pre">dT)</span></code></dt><dd><p>Describes nothing: a deactivated particle has no stiffness, so the bound of the critical time step of the explicit
+scheme does not see it (<code class="docutils literal notranslate"><span class="pre">addBoundOfAbsoluteStiffnessTimes()</span></code>). A node that only deactivated particles reach has a
+mass and no stiffness of its own, so it does not limit the time step, whatever the shape the particle had when it
+was deactivated.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">getInterpolationVectorLinearizedAboutCenter(vec,</span> <span class="pre">x)</span></code></dt><dd><p>The shape functions at the center, <span class="math notranslate nohighlight">\(G_B = N_B(\boldsymbol{Y}_c)\)</span>, at every one of the particle’s own points
+(its center, its vertices, its face centers): they translate with the center, as the particle does. A constraint on
+a vertex or on a face of the particle (a support, a contact on its faces) therefore still acts on it, and
+conservatively, since the motion it measures and the forces it distributes with <span class="math notranslate nohighlight">\(G\)</span> are those of the particle;
+a point on a face stays on it.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">computePhysicsKernels(...)</span></code></dt><dd><p>Throws <code class="docutils literal notranslate"><span class="pre">std::logic_error</span></code>: an implicit increment of a deactivated particle is refused. A stress-free particle would
+leave the nodes that only it reaches without a stiffness, so that the system of equations of the increment is
+singular; deactivation is for explicit analyses.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vci_...</span></code></dt><dd><p>As for an active particle: the particle takes part in the variationally consistent integration with its geometry,
+which it keeps.</p>
+</dd>
+</dl>
+</section>
+<section id="the-state-of-the-deactivation">
+<h2>The state of the deactivation<a class="headerlink" href="#the-state-of-the-deactivation" title="Link to this heading"></a></h2>
+<p>Whether a particle is deactivated is part of its state: the entry <code class="docutils literal notranslate"><span class="pre">deactivated</span></code> of its state variables, 1 for a
+deactivated particle and 0 for an active one, which a host reads through <code class="docutils literal notranslate"><span class="pre">getStateView(&quot;deactivated&quot;,</span> <span class="pre">0)</span></code> (e.g. for an
+output field). <code class="docutils literal notranslate"><span class="pre">isDeactivated()</span></code> reads it. <code class="docutils literal notranslate"><span class="pre">deactivate()</span></code> writes it into the working copy of the state variables the
+host has assigned. A host deactivates a particle at an accepted state, after its commit, and restores the working copy
+from the committed state before the next increment (<a class="reference internal" href="meshfreeparticles.html"><span class="doc">Meshfree Particles</span></a>, the state contract); it therefore commits
+the state variables of the particle once more after <code class="docutils literal notranslate"><span class="pre">deactivate()</span></code>. From then on, a restored state (a cutback) or a
+checkpoint restores the deactivation with them: it needs no record of its own in the host. A host finds the entry by
+its name; its position in the state variables is the particle’s.</p>
+<p>Only the particles with the explicit path hold the entry, and can be deactivated:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Particles</p></th>
+<th class="head"><p>Deactivation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrain...</span></code> and <code class="docutils literal notranslate"><span class="pre">GradientEnhanced6FiniteStrain...</span></code>: point, SQCNI and SQCNIxNSNI in
+plane strain and 3D, SQCNIxNSNI axisymmetric (<a class="reference internal" href="gradientenhancedfinitestrainparticle.html"><span class="doc">Gradient-Enhanced Finite-Strain Particles</span></a>)</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Displacement...xNSNI</span></code> (<a class="reference internal" href="displacementparticle.html"><span class="doc">Displacement Particle</span></a>)</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Displacement/.../Point</span></code>, <code class="docutils literal notranslate"><span class="pre">DisplacementSQCNI...</span></code>, <code class="docutils literal notranslate"><span class="pre">Displacement...xSDI</span></code></p></td>
+<td><p>no: they have no explicit path, and <code class="docutils literal notranslate"><span class="pre">deactivate()</span></code> throws <code class="docutils literal notranslate"><span class="pre">std::logic_error</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="what-is-shared-and-what-a-particle-family-does">
+<h2>What is shared, and what a particle family does<a class="headerlink" href="#what-is-shared-and-what-a-particle-family-does" title="Link to this heading"></a></h2>
+<p>The particle interface, <code class="docutils literal notranslate"><span class="pre">MarmotParticle.h</span></code>, holds what all particles share: <code class="docutils literal notranslate"><span class="pre">deactivate()</span></code> and <code class="docutils literal notranslate"><span class="pre">isDeactivated()</span></code>,
+the entry of the state (<code class="docutils literal notranslate"><span class="pre">numberOfStateVarsWithDeactivation()</span></code>, <code class="docutils literal notranslate"><span class="pre">assignDeactivationStateVar()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">deactivationStateView()</span></code>, <code class="docutils literal notranslate"><span class="pre">deactivationStateName</span></code>), the refusal of an implicit increment
+(<code class="docutils literal notranslate"><span class="pre">refuseIfDeactivated()</span></code>) and the motion of the particle’s own points with its center
+(<code class="docutils literal notranslate"><span class="pre">interpolationVectorLinearizedAboutCenter()</span></code>). The rest belongs to the kinematics of each family, which is its own.
+To let a new particle family be deactivated:</p>
+<ol class="arabic simple">
+<li><p>reserve the entry: return <code class="docutils literal notranslate"><span class="pre">numberOfStateVarsWithDeactivation()</span></code> from <code class="docutils literal notranslate"><span class="pre">getNumberOfRequiredStateVars()</span></code>, call
+<code class="docutils literal notranslate"><span class="pre">assignDeactivationStateVar()</span></code> in <code class="docutils literal notranslate"><span class="pre">assignStateVars()</span></code> and assign the state variables it leaves to the rest
+of the particle, and answer <code class="docutils literal notranslate"><span class="pre">getStateView()</span></code> for <code class="docutils literal notranslate"><span class="pre">deactivationStateName</span></code>;</p></li>
+<li><p>interpolate the increment at the center only: the interpolation of a deactivated particle keeps
+<span class="math notranslate nohighlight">\(\Delta\boldsymbol{u}\)</span> and discards its gradient (<span class="math notranslate nohighlight">\(\Delta\boldsymbol{F} = \boldsymbol{I}\)</span>) and every
+other field (the second gradient of an NSNI particle may stay, since only the stabilization reads it, which step 4
+removes);</p></li>
+<li><p>move the material point without calling the material (nor, in an axisymmetric particle, adding the hoop stretch
+increment), and zero its state <code class="docutils literal notranslate"><span class="pre">stress</span></code>;</p></li>
+<li><p>return without adding anything from <code class="docutils literal notranslate"><span class="pre">computePhysicsKernelsExplicit()</span></code>, <code class="docutils literal notranslate"><span class="pre">describeStiffness()</span></code> and a load of the
+particle’s own stress (the CWF correction);</p></li>
+<li><p>call <code class="docutils literal notranslate"><span class="pre">refuseIfDeactivated()</span></code> in <code class="docutils literal notranslate"><span class="pre">computePhysicsKernels()</span></code>;</p></li>
+<li><p>test it with <code class="docutils literal notranslate"><span class="pre">Marmot::Testing::checkDeactivatedParticle()</span></code>.</p></li>
+</ol>
+<p>Both families do steps 2 and 3 in methods of the same names, <code class="docutils literal notranslate"><span class="pre">interpolateIncrement()</span></code> and <code class="docutils literal notranslate"><span class="pre">evaluateMaterialPoint()</span></code>
+of <code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticle</span></code> and of <code class="docutils literal notranslate"><span class="pre">DisplacementParticle</span></code>.</p>
+</section>
+<section id="tests">
+<h2>Tests<a class="headerlink" href="#tests" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Marmot::Testing::checkDeactivatedParticle()</span></code> (<code class="docutils literal notranslate"><span class="pre">MarmotParticleTesting.h</span></code>) deforms a particle in an explicit
+increment, deactivates it, advances it by another increment and checks, step by step, what this page says: the state
+<code class="docutils literal notranslate"><span class="pre">deactivated</span></code>, the motion of the particle’s own points with its center, the zero stress (not zero before the
+deactivation, so that a material called again would fail the check), the zero force, the zero CWF correction (of a
+particle that supports it, whose correction is not zero before the deactivation), the unchanged lumped inertia and
+damping, the momentum, the zero bound of the stiffness, the translation of the center and the vertices by
+<span class="math notranslate nohighlight">\(\Delta\boldsymbol{u} = N_B \Delta\boldsymbol{q}_B\)</span> with the unchanged deformation gradient, and the refusal of an
+implicit increment. It runs for every gradient-enhanced particle in the plane and in 3D, with one nonlocal field and
+with six (<code class="docutils literal notranslate"><span class="pre">TestGradientEnhancedFiniteStrainParticle</span></code>), for the displacement NSNI particles
+(<code class="docutils literal notranslate"><span class="pre">TestDisplacementParticle</span></code>, which also checks that the other displacement particles refuse the deactivation) and for
+the axisymmetric gradient-enhanced particle, whose deformation gradient with the hoop stretch must stay as it was while
+it moves outward (<code class="docutils literal notranslate"><span class="pre">TestAxisymmetricParticles</span></code>, which also checks that the axisymmetric displacement particle refuses
+it). A new particle family is covered once its tests run the check.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="axisymmetricparticles.html" class="btn btn-neutral float-left" title="Axisymmetric Particles" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../documentation.html" class="btn btn-neutral float-right" title="Code documentation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, University of Innsbruck, BOKU Vienna and other authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

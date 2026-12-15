@@ -75,7 +75,7 @@
           <declname>xBar</declname>
         </param>
         <briefdescription>
-<para>Value and derivatives up to <computeroutput>Order</computeroutput> w.r.t. <formula id="75">$(\bar I_1, \bar I_2, J)$</formula>. </para>
+<para>Value and derivatives up to <computeroutput>Order</computeroutput> w.r.t. <formula id="5">$(\bar I_1, \bar I_2, J)$</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -83,7 +83,7 @@
 <parametername>xBar</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kindref="compound">Isochoric</ref> invariants <formula id="75">$(\bar I_1, \bar I_2, J)$</formula>. </para>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kindref="compound">Isochoric</ref> invariants <formula id="5">$(\bar I_1, \bar I_2, J)$</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>

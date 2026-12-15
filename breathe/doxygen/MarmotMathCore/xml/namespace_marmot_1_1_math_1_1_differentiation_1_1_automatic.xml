@@ -7,76 +7,89 @@
     <innernamespace refid="namespace_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_third_order">Marmot::Math::Differentiation::Automatic::ThirdOrder</innernamespace>
     <innernamespace refid="namespace_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector_mode">Marmot::Math::Differentiation::Automatic::VectorMode</innernamespace>
     <sectiondef kind="typedef">
-      <memberdef kind="typedef" id="_marmot_automatic_differentiation_for_fastor_8h_1a54e13262a586159d588f8839e984bf97" prot="public" static="no">
-        <templateparamlist>
-          <param>
-            <type>size_t...</type>
-            <declname>Rest</declname>
-            <defname>Rest</defname>
-          </param>
-        </templateparamlist>
-        <type>std::function&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref>&lt;(Rest *...) &gt;( const Fastor::Tensor&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref>&lt;(Rest *...) &gt;, Rest... &gt; &amp;T) &gt;</type>
-        <definition>using Marmot::Math::Differentiation::Automatic::tensor_to_scalar_function_type = std::function&lt; JacobianDual&lt; ( Rest * ... ) &gt;(
-   const Fastor::Tensor&lt; JacobianDual&lt; ( Rest * ... ) &gt;, Rest... &gt;&amp; T ) &gt;</definition>
+      <memberdef kind="typedef" id="_marmot_automatic_differentiation_8h_1a245828095f0e5ee2429d48564dd8f705" prot="public" static="no">
+        <type>std::function&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a37ea4e88d613408c6747a75c74ac2a87" kindref="member">dual</ref>(const <ref refid="_marmot_automatic_differentiation_types_8h_1a37ea4e88d613408c6747a75c74ac2a87" kindref="member">dual</ref> &amp;) &gt;</type>
+        <definition>using Marmot::Math::Differentiation::Automatic::scalar_to_scalar_function_type = std::function&lt; dual( const dual&amp; ) &gt;</definition>
         <argsstring></argsstring>
-        <name>tensor_to_scalar_function_type</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::tensor_to_scalar_function_type</qualifiedname>
+        <name>scalar_to_scalar_function_type</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::scalar_to_scalar_function_type</qualifiedname>
         <briefdescription>
-<para>Alias for a function mapping a tensor to a scalar with <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref> numbers, one direction per tensor component. </para>
+<para>A type alias for a scalar-to-scalar function that takes and returns dual numbers. </para>
         </briefdescription>
         <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>Rest</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>dimensions of the tensor </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="74" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="74" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="150" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="150" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="_marmot_automatic_differentiation_for_fastor_8h_1af49c5de3a1ac470dc9c7eb242d41d96f" prot="public" static="no">
+      <memberdef kind="typedef" id="_marmot_automatic_differentiation_8h_1a75be42631adeb3731094f799dde28866" prot="public" static="no">
+        <type>std::function&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1aef03392987e4b70229336525201020b7" kindref="member">dual2nd</ref>(const <ref refid="_marmot_automatic_differentiation_types_8h_1aef03392987e4b70229336525201020b7" kindref="member">dual2nd</ref> &amp;) &gt;</type>
+        <definition>using Marmot::Math::Differentiation::Automatic::scalar_to_scalar_function_type_2nd = std::function&lt; dual2nd( const dual2nd&amp; ) &gt;</definition>
+        <argsstring></argsstring>
+        <name>scalar_to_scalar_function_type_2nd</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::scalar_to_scalar_function_type_2nd</qualifiedname>
+        <briefdescription>
+<para>A type alias for a scalar-to-scalar function that takes and returns second order dual numbers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="165" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="165" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_marmot_automatic_differentiation_8h_1a7a447d8635245248d44e3e24d80b7491" prot="public" static="no">
+        <type>std::function&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a2c92d8528e81203e9912d57146069baa" kindref="member">VectorXdual</ref>(const <ref refid="_marmot_automatic_differentiation_types_8h_1a2c92d8528e81203e9912d57146069baa" kindref="member">VectorXdual</ref> &amp;X) &gt;</type>
+        <definition>using Marmot::Math::Differentiation::Automatic::vector_to_vector_function_type_dual = std::function&lt; VectorXdual( const VectorXdual&amp; X ) &gt;</definition>
+        <argsstring></argsstring>
+        <name>vector_to_vector_function_type_dual</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::vector_to_vector_function_type_dual</qualifiedname>
+        <briefdescription>
+<para>A type alias for a vector-to-vector function that takes and returns dual-valued vectors. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="182" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="182" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_marmot_automatic_differentiation_8h_1a5a8bca9843361b59abba6ffc23432a1f" prot="public" static="no">
         <templateparamlist>
           <param>
-            <type>size_t</type>
-            <declname>order</declname>
-            <defname>order</defname>
+            <type>int</type>
+            <declname>m</declname>
+            <defname>m</defname>
           </param>
           <param>
-            <type>size_t...</type>
-            <declname>Rest</declname>
-            <defname>Rest</defname>
+            <type>int</type>
+            <declname>n</declname>
+            <defname>n</defname>
+            <defval>m</defval>
           </param>
         </templateparamlist>
-        <type>std::function&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt;( const Fastor::Tensor&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt;, Rest... &gt; &amp;T) &gt;</type>
-        <definition>using Marmot::Math::Differentiation::Automatic::tensor_to_scalar_function_type_arbitrary_dual_order = std::function&lt; HyperDual&lt; order &gt;(
-   const Fastor::Tensor&lt; HyperDual&lt; order &gt;, Rest... &gt;&amp; T ) &gt;</definition>
+        <type>std::function&lt; Eigen::Vector&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref>&lt; n &gt;, m &gt;( const Eigen::Vector&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref>&lt; n &gt;, n &gt; &amp;X) &gt;</type>
+        <definition>using Marmot::Math::Differentiation::Automatic::fixed_size_vector_to_vector_function_type = std::function&lt; Eigen::Vector&lt; JacobianDual&lt; n &gt;, m &gt;(
+   const Eigen::Vector&lt; JacobianDual&lt; n &gt;, n &gt;&amp; X ) &gt;</definition>
         <argsstring></argsstring>
-        <name>tensor_to_scalar_function_type_arbitrary_dual_order</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::tensor_to_scalar_function_type_arbitrary_dual_order</qualifiedname>
+        <name>fixed_size_vector_to_vector_function_type</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::fixed_size_vector_to_vector_function_type</qualifiedname>
         <briefdescription>
-<para>A type alias for a function mapping a tensor to a scalar with dual numbers of arbitrary order. </para>
+<para>A type alias for a function mapping a fixed-size vector to a fixed-size vector, with <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref> numbers (one direction per component of the argument). </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
-<parametername>order</parametername>
+<parametername>m</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>current order of the dual numbers in the tensor </para>
+<para>size of the value </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>Rest</parametername>
+<parametername>n</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>dimensions of the tensor </para>
+<para>size of the argument </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -84,7 +97,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="117" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="117" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="201" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="201" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_marmot_automatic_differentiation_8h_1a4c15d8657165879acd21f35a5461cf39" prot="public" static="no">
+        <type>std::function&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a0b5abae2485655ca91be94b8dc1619af" kindref="member">VectorXdual2nd</ref>(const <ref refid="_marmot_automatic_differentiation_types_8h_1a0b5abae2485655ca91be94b8dc1619af" kindref="member">VectorXdual2nd</ref> &amp;X) &gt;</type>
+        <definition>using Marmot::Math::Differentiation::Automatic::vector_to_vector_function_type_dual2nd = std::function&lt; VectorXdual2nd( const VectorXdual2nd&amp; X ) &gt;</definition>
+        <argsstring></argsstring>
+        <name>vector_to_vector_function_type_dual2nd</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::vector_to_vector_function_type_dual2nd</qualifiedname>
+        <briefdescription>
+<para>A type alias for a vector-to-vector function that takes and returns second order dual-valued vectors. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="244" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="244" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" prot="public" static="no">
         <templateparamlist>
@@ -336,89 +364,30 @@ A <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector
         </inbodydescription>
         <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="181" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="181" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="_marmot_automatic_differentiation_8h_1a245828095f0e5ee2429d48564dd8f705" prot="public" static="no">
-        <type>std::function&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a37ea4e88d613408c6747a75c74ac2a87" kindref="member">dual</ref>(const <ref refid="_marmot_automatic_differentiation_types_8h_1a37ea4e88d613408c6747a75c74ac2a87" kindref="member">dual</ref> &amp;) &gt;</type>
-        <definition>using Marmot::Math::Differentiation::Automatic::scalar_to_scalar_function_type = std::function&lt; dual( const dual&amp; ) &gt;</definition>
-        <argsstring></argsstring>
-        <name>scalar_to_scalar_function_type</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::scalar_to_scalar_function_type</qualifiedname>
-        <briefdescription>
-<para>A type alias for a scalar-to-scalar function that takes and returns dual numbers. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="150" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="150" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="_marmot_automatic_differentiation_8h_1a75be42631adeb3731094f799dde28866" prot="public" static="no">
-        <type>std::function&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1aef03392987e4b70229336525201020b7" kindref="member">dual2nd</ref>(const <ref refid="_marmot_automatic_differentiation_types_8h_1aef03392987e4b70229336525201020b7" kindref="member">dual2nd</ref> &amp;) &gt;</type>
-        <definition>using Marmot::Math::Differentiation::Automatic::scalar_to_scalar_function_type_2nd = std::function&lt; dual2nd( const dual2nd&amp; ) &gt;</definition>
-        <argsstring></argsstring>
-        <name>scalar_to_scalar_function_type_2nd</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::scalar_to_scalar_function_type_2nd</qualifiedname>
-        <briefdescription>
-<para>A type alias for a scalar-to-scalar function that takes and returns second order dual numbers. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="165" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="165" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="_marmot_automatic_differentiation_8h_1a7a447d8635245248d44e3e24d80b7491" prot="public" static="no">
-        <type>std::function&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a2c92d8528e81203e9912d57146069baa" kindref="member">VectorXdual</ref>(const <ref refid="_marmot_automatic_differentiation_types_8h_1a2c92d8528e81203e9912d57146069baa" kindref="member">VectorXdual</ref> &amp;X) &gt;</type>
-        <definition>using Marmot::Math::Differentiation::Automatic::vector_to_vector_function_type_dual = std::function&lt; VectorXdual( const VectorXdual&amp; X ) &gt;</definition>
-        <argsstring></argsstring>
-        <name>vector_to_vector_function_type_dual</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::vector_to_vector_function_type_dual</qualifiedname>
-        <briefdescription>
-<para>A type alias for a vector-to-vector function that takes and returns dual-valued vectors. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="182" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="182" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="_marmot_automatic_differentiation_8h_1a5a8bca9843361b59abba6ffc23432a1f" prot="public" static="no">
+      <memberdef kind="typedef" id="_marmot_automatic_differentiation_for_fastor_8h_1a54e13262a586159d588f8839e984bf97" prot="public" static="no">
         <templateparamlist>
           <param>
-            <type>int</type>
-            <declname>m</declname>
-            <defname>m</defname>
-          </param>
-          <param>
-            <type>int</type>
-            <declname>n</declname>
-            <defname>n</defname>
-            <defval>m</defval>
+            <type>size_t...</type>
+            <declname>Rest</declname>
+            <defname>Rest</defname>
           </param>
         </templateparamlist>
-        <type>std::function&lt; Eigen::Vector&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref>&lt; n &gt;, m &gt;( const Eigen::Vector&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref>&lt; n &gt;, n &gt; &amp;X) &gt;</type>
-        <definition>using Marmot::Math::Differentiation::Automatic::fixed_size_vector_to_vector_function_type = std::function&lt; Eigen::Vector&lt; JacobianDual&lt; n &gt;, m &gt;(
-   const Eigen::Vector&lt; JacobianDual&lt; n &gt;, n &gt;&amp; X ) &gt;</definition>
+        <type>std::function&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref>&lt;(Rest *...) &gt;( const Fastor::Tensor&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref>&lt;(Rest *...) &gt;, Rest... &gt; &amp;T) &gt;</type>
+        <definition>using Marmot::Math::Differentiation::Automatic::tensor_to_scalar_function_type = std::function&lt; JacobianDual&lt; ( Rest * ... ) &gt;(
+   const Fastor::Tensor&lt; JacobianDual&lt; ( Rest * ... ) &gt;, Rest... &gt;&amp; T ) &gt;</definition>
         <argsstring></argsstring>
-        <name>fixed_size_vector_to_vector_function_type</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::fixed_size_vector_to_vector_function_type</qualifiedname>
+        <name>tensor_to_scalar_function_type</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::tensor_to_scalar_function_type</qualifiedname>
         <briefdescription>
-<para>A type alias for a function mapping a fixed-size vector to a fixed-size vector, with <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref> numbers (one direction per component of the argument). </para>
+<para>Alias for a function mapping a tensor to a scalar with <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual</ref> numbers, one direction per tensor component. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
-<parametername>m</parametername>
+<parametername>Rest</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>size of the value </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>n</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>size of the argument </para>
+<para>dimensions of the tensor </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -426,22 +395,53 @@ A <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="201" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="201" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="74" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="74" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="_marmot_automatic_differentiation_8h_1a4c15d8657165879acd21f35a5461cf39" prot="public" static="no">
-        <type>std::function&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a0b5abae2485655ca91be94b8dc1619af" kindref="member">VectorXdual2nd</ref>(const <ref refid="_marmot_automatic_differentiation_types_8h_1a0b5abae2485655ca91be94b8dc1619af" kindref="member">VectorXdual2nd</ref> &amp;X) &gt;</type>
-        <definition>using Marmot::Math::Differentiation::Automatic::vector_to_vector_function_type_dual2nd = std::function&lt; VectorXdual2nd( const VectorXdual2nd&amp; X ) &gt;</definition>
+      <memberdef kind="typedef" id="_marmot_automatic_differentiation_for_fastor_8h_1af49c5de3a1ac470dc9c7eb242d41d96f" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>size_t</type>
+            <declname>order</declname>
+            <defname>order</defname>
+          </param>
+          <param>
+            <type>size_t...</type>
+            <declname>Rest</declname>
+            <defname>Rest</defname>
+          </param>
+        </templateparamlist>
+        <type>std::function&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt;( const Fastor::Tensor&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt;, Rest... &gt; &amp;T) &gt;</type>
+        <definition>using Marmot::Math::Differentiation::Automatic::tensor_to_scalar_function_type_arbitrary_dual_order = std::function&lt; HyperDual&lt; order &gt;(
+   const Fastor::Tensor&lt; HyperDual&lt; order &gt;, Rest... &gt;&amp; T ) &gt;</definition>
         <argsstring></argsstring>
-        <name>vector_to_vector_function_type_dual2nd</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::vector_to_vector_function_type_dual2nd</qualifiedname>
+        <name>tensor_to_scalar_function_type_arbitrary_dual_order</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::tensor_to_scalar_function_type_arbitrary_dual_order</qualifiedname>
         <briefdescription>
-<para>A type alias for a vector-to-vector function that takes and returns second order dual-valued vectors. </para>
+<para>A type alias for a function mapping a tensor to a scalar with dual numbers of arbitrary order. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>order</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>current order of the dual numbers in the tensor </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Rest</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>dimensions of the tensor </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="244" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="244" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="117" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="117" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="var">
@@ -571,30 +571,87 @@ A <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
-      <memberdef kind="function" id="_marmot_automatic_differentiation_for_fastor_8h_1ae7f309cc5d813ba23957506a8cda04dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1a2afdde05e6788d8b8cca4803bb8706d6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="_marmot_automatic_differentiation_types_8h_1aef03392987e4b70229336525201020b7" kindref="member">dual2nd</ref></type>
+        <definition>dual2nd Marmot::Math::Differentiation::Automatic::shiftTo2ndOrderDual</definition>
+        <argsstring>(const dual &amp;x)</argsstring>
+        <name>shiftTo2ndOrderDual</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::shiftTo2ndOrderDual</qualifiedname>
+        <param>
+          <type>const <ref refid="_marmot_automatic_differentiation_types_8h_1a37ea4e88d613408c6747a75c74ac2a87" kindref="member">dual</ref> &amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Creates a 2nd order hyper-dual number from a dual number. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input dual number </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>2nd order hyper-dual number</para>
+</simplesect>
+This function takes a dual number as input and returns a 2nd order hyper-dual number. This is done by keeping the real part and shifting the first derivative part to the second derivative part. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="41" column="11" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="41" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1ab58699cec7336eaad3c324323f0e20f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="_marmot_automatic_differentiation_types_8h_1a0b5abae2485655ca91be94b8dc1619af" kindref="member">VectorXdual2nd</ref></type>
+        <definition>VectorXdual2nd Marmot::Math::Differentiation::Automatic::shiftTo2ndOrderDual</definition>
+        <argsstring>(const VectorXdual &amp;X)</argsstring>
+        <name>shiftTo2ndOrderDual</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::shiftTo2ndOrderDual</qualifiedname>
+        <param>
+          <type>const <ref refid="_marmot_automatic_differentiation_types_8h_1a2c92d8528e81203e9912d57146069baa" kindref="member">VectorXdual</ref> &amp;</type>
+          <declname>X</declname>
+        </param>
+        <briefdescription>
+<para>Creates a vector of 2nd order hyper-dual numbers from a vector of dual numbers. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>X</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input vector of dual numbers </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Vector of 2nd order hyper-dual numbers</para>
+</simplesect>
+This function takes a vector of dual numbers as input and returns a vector of 2nd order hyper-dual numbers. This is done by keeping the real part and shifting the first derivative part to the second derivative part for each element in the vector. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="51" column="18" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="51" declcolumn="18"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1a82293a6c46a97d187ed8ab82ad300b69" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>size_t</type>
             <declname>order</declname>
             <defname>order</defname>
           </param>
-          <param>
-            <type>size_t...</type>
-            <declname>Rest</declname>
-            <defname>Rest</defname>
-          </param>
         </templateparamlist>
-        <type>Fastor::Tensor&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order+1 &gt;, Rest... &gt;</type>
-        <definition>Fastor::Tensor&lt; HyperDual&lt; order+1 &gt;, Rest... &gt; Marmot::Math::Differentiation::Automatic::increaseDualOrderWithShift</definition>
-        <argsstring>(const Fastor::Tensor&lt; HyperDual&lt; order &gt;, Rest... &gt; &amp;in)</argsstring>
+        <type><ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order+1 &gt;</type>
+        <definition>HyperDual&lt; order+1 &gt; Marmot::Math::Differentiation::Automatic::increaseDualOrderWithShift</definition>
+        <argsstring>(const HyperDual&lt; order &gt; &amp;in)</argsstring>
         <name>increaseDualOrderWithShift</name>
         <qualifiedname>Marmot::Math::Differentiation::Automatic::increaseDualOrderWithShift</qualifiedname>
         <param>
-          <type>const Fastor::Tensor&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt;, Rest... &gt; &amp;</type>
+          <type>const <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt; &amp;</type>
           <declname>in</declname>
         </param>
         <briefdescription>
-<para>Increase the order of an arbitray order dual-valued Fastor tensor by one and shift the derivatives. </para>
+<para>Increases the order of a hyper-dual number by 1. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -602,15 +659,7 @@ A <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector
 <parametername>order</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>current order of the dual numers in the tensor </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>Rest</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>dimensions of the tensor </para>
+<para>The current order of the dual number </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -619,123 +668,37 @@ A <ref refid="class_marmot_1_1_math_1_1_differentiation_1_1_automatic_1_1_vector
 <parametername>in</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>input tensor </para>
+<para>The input dual number </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>output tensor with increased order dual numbers </para>
+<simplesect kind="return"><para>A new dual number with order increased by 1</para>
 </simplesect>
-</para>
+This function takes a dual number of a given order and creates a new dual number with the order increased by 1. The derivative parts are elevated (shifted) one order. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="52" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="52" bodyend="66"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="62" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="62" bodyend="73"/>
       </memberdef>
-      <memberdef kind="function" id="_marmot_automatic_differentiation_for_fastor_8h_1a8b2fab431420b39ab14c7c49f73c454b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>size_t...</type>
-            <declname>Rest</declname>
-            <defname>Rest</defname>
-          </param>
-        </templateparamlist>
-        <type>Fastor::Tensor&lt; double, Rest... &gt;</type>
-        <definition>Fastor::Tensor&lt; double, Rest... &gt; Marmot::Math::Differentiation::Automatic::df_dT</definition>
-        <argsstring>(const std::type_identity_t&lt; tensor_to_scalar_function_type&lt; Rest... &gt; &gt; &amp;f, const Fastor::Tensor&lt; double, Rest... &gt; &amp;T, bool isSymmetric=false)</argsstring>
-        <name>df_dT</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::df_dT</qualifiedname>
-        <param>
-          <type>const std::type_identity_t&lt; tensor_to_scalar_function_type&lt; Rest... &gt; &gt; &amp;</type>
-          <declname>f</declname>
-        </param>
-        <param>
-          <type>const Fastor::Tensor&lt; double, Rest... &gt; &amp;</type>
-          <declname>T</declname>
-        </param>
-        <param>
-          <type>bool</type>
-          <declname>isSymmetric</declname>
-          <defval>false</defval>
-        </param>
-        <briefdescription>
-<para>Compute the gradient of a tensor-to-scalar function. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>Rest</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>dimensions of the tensor </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>f</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>function mapping a tensor to a scalar </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>T</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>input tensor at which the gradient is evaluated </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>isSymmetric</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>has no effect: all partial derivatives are computed in one evaluation of f; kept for source compatibility </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>gradient of f with respect to T, same shape as T</para>
-</simplesect>
-The dimensions are deduced from T only: f is a non-deduced parameter, since MSVC 19.44 crashes (C1001) when it deduces Rest through the fold expression in the number type of f. </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="89" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="89" bodyend="109"/>
-      </memberdef>
-      <memberdef kind="function" id="_marmot_automatic_differentiation_for_fastor_8h_1a025a66f7df066813a5f0400eb5e371c7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1a5647267270c765fff3a712ec22e8d8d1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>size_t</type>
             <declname>order</declname>
             <defname>order</defname>
           </param>
-          <param>
-            <type>size_t...</type>
-            <declname>Rest</declname>
-            <defname>Rest</defname>
-          </param>
         </templateparamlist>
-        <type>std::pair&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt;, Fastor::Tensor&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt;, Rest... &gt; &gt;</type>
-        <definition>std::pair&lt; HyperDual&lt; order &gt;, Fastor::Tensor&lt; HyperDual&lt; order &gt;, Rest... &gt; &gt; Marmot::Math::Differentiation::Automatic::df_dT</definition>
-        <argsstring>(const tensor_to_scalar_function_type_arbitrary_dual_order&lt; order+1, Rest... &gt; &amp;f, const Fastor::Tensor&lt; HyperDual&lt; order &gt;, Rest... &gt; &amp;T, bool isSymmetric=false)</argsstring>
-        <name>df_dT</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::df_dT</qualifiedname>
+        <type><ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order - 1 &gt;</type>
+        <definition>HyperDual&lt; order - 1 &gt; Marmot::Math::Differentiation::Automatic::decreaseDualOrder</definition>
+        <argsstring>(HyperDual&lt; order &gt; &amp;in)</argsstring>
+        <name>decreaseDualOrder</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::decreaseDualOrder</qualifiedname>
         <param>
-          <type>const tensor_to_scalar_function_type_arbitrary_dual_order&lt; order+1, Rest... &gt; &amp;</type>
-          <declname>f</declname>
-        </param>
-        <param>
-          <type>const Fastor::Tensor&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt;, Rest... &gt; &amp;</type>
-          <declname>T</declname>
-        </param>
-        <param>
-          <type>bool</type>
-          <declname>isSymmetric</declname>
-          <defval>false</defval>
+          <type><ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt; &amp;</type>
+          <declname>in</declname>
         </param>
         <briefdescription>
-<para>Compute the gradient of a tensor-to-scalar function where the with dual numbers of arbitrary order. </para>
+<para>Decreases the order of a hyper-dual number by 1. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -743,103 +706,296 @@ The dimensions are deduced from T only: f is a non-deduced parameter, since MSVC
 <parametername>order</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>current order of the dual numers in the tensor </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>Rest</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>dimensions of the tensor </para>
+<para>The current order of the dual number </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
 <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>in</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The input dual number </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A new dual number with order decreased by 1</para>
+</simplesect>
+This function takes a dual number of a given order and creates a new dual number with the order decreased by 1. The derivative parts are copied to the lower order dual number. The highest derivative part of the input dual number is discarded. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="85" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="85" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1a42cdf83ed2e8bfc5d58f60a9c9c208db" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>size_t</type>
+            <declname>order</declname>
+            <defname>order</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order - 1 &gt;</type>
+        <definition>HyperDual&lt; order - 1 &gt; Marmot::Math::Differentiation::Automatic::decreaseDualOrderWithShift</definition>
+        <argsstring>(HyperDual&lt; order &gt; &amp;in)</argsstring>
+        <name>decreaseDualOrderWithShift</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::decreaseDualOrderWithShift</qualifiedname>
+        <param>
+          <type><ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt; &amp;</type>
+          <declname>in</declname>
+        </param>
+        <briefdescription>
+<para>Decreases the order of a hyper-dual number by 1 with a shift. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>order</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The current order of the dual number </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>in</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The input dual number </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A new dual number with order decreased by 1</para>
+</simplesect>
+This function takes a dual number of a given order and creates a new dual number with the order decreased by 1. The derivative parts are shifted down by one order. The first derivative part of the input dual number is discarded. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="108" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="108" bodyend="120"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1aac6cd1f061767b2d3f374d817d836520" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>size_t</type>
+            <declname>order</declname>
+            <defname>order</defname>
+          </param>
+        </templateparamlist>
+        <type>Eigen::Vector&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order+1 &gt;, -1 &gt;</type>
+        <definition>Eigen::Vector&lt; HyperDual&lt; order+1 &gt;, -1 &gt; Marmot::Math::Differentiation::Automatic::increaseDualOrderWithShift</definition>
+        <argsstring>(const Eigen::Vector&lt; HyperDual&lt; order &gt;, -1 &gt; &amp;in)</argsstring>
+        <name>increaseDualOrderWithShift</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::increaseDualOrderWithShift</qualifiedname>
+        <param>
+          <type>const Eigen::Vector&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt;, -1 &gt; &amp;</type>
+          <declname>in</declname>
+        </param>
+        <briefdescription>
+<para>Increases the order of a vector of hyper-dual numbers by 1. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>order</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The current order of the dual numbers in the vector </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>in</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The input vector of dual numbers </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A new vector of dual numbers with order increased by 1</para>
+</simplesect>
+This function takes a vector of dual numbers of a given order and creates a new vector of dual numbers with the order increased by 1. The derivative parts are elevated (shifted) one order for each element in the vector. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="131" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="131" bodyend="145"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1ad7b4e93605af562c16573101c580fcc1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double Marmot::Math::Differentiation::Automatic::df_dx</definition>
+        <argsstring>(const scalar_to_scalar_function_type &amp;f, const double &amp;x)</argsstring>
+        <name>df_dx</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::df_dx</qualifiedname>
+        <param>
+          <type>const scalar_to_scalar_function_type &amp;</type>
+          <declname>f</declname>
+        </param>
+        <param>
+          <type>const double &amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Computes the derivative of a scalar-to-scalar function at a given point using automatic differentiation. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>f</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>function mapping a tensor to a scalar </para>
+<para>The scalar-to-scalar function to differentiate </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>T</parametername>
+<parametername>x</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>input tensor at which the gradient is evaluated </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>isSymmetric</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>if true and T is a square rank-2 tensor, T (and thus the resulting gradient) is assumed to be symmetric, e.g. the right Cauchy-Green tensor. Only the dim*(dim+1)/2 upper-triangle entries of T are seeded, and the result is mirrored to the lower triangle, instead of all dim^2 entries <ndash/> a ~1.5x reduction in function evaluations for dim=3; the fraction of evaluations needed, (dim+1)/(2*dim), approaches but never reaches 1/2 as dim grows, so this never fully halves the evaluation count. Ignored for tensors that are not square rank-2. </para>
+<para>The point at which to evaluate the derivative </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>pair of function value and gradient of f with respect to T, same shape as T </para>
+<simplesect kind="return"><para>The derivative of the function at the given point</para>
 </simplesect>
-</para>
+This function takes a scalar-to-scalar function and a point as input, and returns the derivative of the function at that point. It uses automatic differentiation to compute the derivative accurately. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="134" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="134" bodyend="183"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="160" column="10" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="160" declcolumn="10"/>
       </memberdef>
-      <memberdef kind="function" id="_marmot_automatic_differentiation_for_fastor_8h_1a19fb5ea9d5a57ec670359c225ddc8890" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>typename scalar</type>
-          </param>
-          <param>
-            <type>size_t...</type>
-            <declname>RestF</declname>
-            <defname>RestF</defname>
-          </param>
-          <param>
-            <type>size_t...</type>
-            <declname>RestT</declname>
-            <defname>RestT</defname>
-          </param>
-        </templateparamlist>
-        <type>std::pair&lt; Fastor::Tensor&lt; double, RestF... &gt;, Fastor::Tensor&lt; double, RestF..., RestT... &gt; &gt;</type>
-        <definition>std::pair&lt; Fastor::Tensor&lt; double, RestF... &gt;, Fastor::Tensor&lt; double, RestF..., RestT... &gt; &gt; Marmot::Math::Differentiation::Automatic::dF_dT</definition>
-        <argsstring>(std::function&lt; Fastor::Tensor&lt; scalar, RestF... &gt;(const Fastor::Tensor&lt; scalar, RestT... &gt; &amp;) &gt; &amp;F, const Fastor::Tensor&lt; double, RestT... &gt; &amp;T, bool isSymmetric=false)</argsstring>
-        <name>dF_dT</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::dF_dT</qualifiedname>
+      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1a629ecc6fc9564cc5c84dee59f52c0dca" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="_marmot_automatic_differentiation_types_8h_1a37ea4e88d613408c6747a75c74ac2a87" kindref="member">dual</ref></type>
+        <definition>dual Marmot::Math::Differentiation::Automatic::df_dx</definition>
+        <argsstring>(const scalar_to_scalar_function_type_2nd &amp;f, const dual &amp;x)</argsstring>
+        <name>df_dx</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::df_dx</qualifiedname>
         <param>
-          <type>std::function&lt; Fastor::Tensor&lt; scalar, RestF... &gt;(const Fastor::Tensor&lt; scalar, RestT... &gt; &amp;) &gt; &amp;</type>
+          <type>const scalar_to_scalar_function_type_2nd &amp;</type>
+          <declname>f</declname>
+        </param>
+        <param>
+          <type>const <ref refid="_marmot_automatic_differentiation_types_8h_1a37ea4e88d613408c6747a75c74ac2a87" kindref="member">dual</ref> &amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Computes the derivative of a dual-valued scalar-to-scalar function at a given point using automatic differentiation. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>f</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar-to-scalar function to differentiate </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The point at which to evaluate the derivative </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The derivative of the function at the given point</para>
+</simplesect>
+This function takes a 2nd order dual-valued scalar-to-scalar function and a point as input, and returns the derivative of the function at that point. Note that the function is 2nd order dual-valued, but the input is only 1st order dual-valued. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="177" column="8" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="177" declcolumn="8"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1aab9997ae63673c16718dc35b28018d7f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::pair&lt; Eigen::VectorXd, Eigen::MatrixXd &gt;</type>
+        <definition>std::pair&lt; Eigen::VectorXd, Eigen::MatrixXd &gt; Marmot::Math::Differentiation::Automatic::dF_dX</definition>
+        <argsstring>(const vector_to_vector_function_type_dual &amp;F, const Eigen::VectorXd &amp;X)</argsstring>
+        <name>dF_dX</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::dF_dX</qualifiedname>
+        <param>
+          <type>const vector_to_vector_function_type_dual &amp;</type>
           <declname>F</declname>
         </param>
         <param>
-          <type>const Fastor::Tensor&lt; double, RestT... &gt; &amp;</type>
-          <declname>T</declname>
-        </param>
-        <param>
-          <type>bool</type>
-          <declname>isSymmetric</declname>
-          <defval>false</defval>
+          <type>const Eigen::VectorXd &amp;</type>
+          <declname>X</declname>
         </param>
         <briefdescription>
-<para>Compute the gradient of a tensor-to-tensor function. </para>
+<para>Computes the Jacobian of a vector-to-vector function at a given point using automatic differentiation. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>F</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vector-to-vector function to differentiate; its value may have a different size than X </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>X</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The point at which to evaluate the Jacobian </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pair containing the function value F and the Jacobian matrix J_ij = dF_i/dX_j (F.size() x X.size())</para>
+</simplesect>
+F is evaluated once per entry of X. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="191" column="13" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="191" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1ac9755ea4e7cfa3bf269abd57a6784d60" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>m</declname>
+            <defname>m</defname>
+          </param>
+          <param>
+            <type>int</type>
+            <declname>n</declname>
+            <defname>n</defname>
+            <defval>m</defval>
+          </param>
+        </templateparamlist>
+        <type>std::pair&lt; Eigen::Vector&lt; double, m &gt;, Eigen::Matrix&lt; double, m, n &gt; &gt;</type>
+        <definition>std::pair&lt; Eigen::Vector&lt; double, m &gt;, Eigen::Matrix&lt; double, m, n &gt; &gt; Marmot::Math::Differentiation::Automatic::dF_dX</definition>
+        <argsstring>(const std::type_identity_t&lt; fixed_size_vector_to_vector_function_type&lt; m, n &gt; &gt; &amp;F, const Eigen::Vector&lt; double, n &gt; &amp;X)</argsstring>
+        <name>dF_dX</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::dF_dX</qualifiedname>
+        <param>
+          <type>const std::type_identity_t&lt; fixed_size_vector_to_vector_function_type&lt; m, n &gt; &gt; &amp;</type>
+          <declname>F</declname>
+        </param>
+        <param>
+          <type>const Eigen::Vector&lt; double, n &gt; &amp;</type>
+          <declname>X</declname>
+        </param>
+    <requiresclause>( m &gt; 0 &amp;&amp; n &gt; 0 )    </requiresclause>
+        <briefdescription>
+<para>Computes the Jacobian of a fixed-size vector-to-vector function using automatic differentiation. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
-<parametername>RestF</parametername>
+<parametername>m</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>dimensions of the output tensor </para>
+<para>size of the value F, i.e., the number of rows of the Jacobian; not deduced from a lambda, so it must be given explicitly, e.g. dF_dX&lt; 6 &gt;( ... ) </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>RestT</parametername>
+<parametername>n</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>dimensions of the input tensor </para>
+<para>size of the argument X, i.e., the number of columns of the Jacobian; deduced from X, by default m. The template arguments are ordered like those of Eigen::Matrix&lt; double, m, n &gt;: dF_dX&lt; 2, 4 &gt;( ... ) differentiates a function with 2 components of 4 variables and returns a 2 x 4 Jacobian </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -848,106 +1004,68 @@ The dimensions are deduced from T only: f is a non-deduced parameter, since MSVC
 <parametername>F</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>function mapping a tensor to a tensor </para>
+<para>The vector-to-vector function to differentiate (type_identity_t: m is not deduced from a lambda) </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>T</parametername>
+<parametername>X</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>input tensor at which the gradient is evaluated </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>isSymmetric</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>has no effect: all partial derivatives are computed in one evaluation of F; kept for source compatibility </para>
+<para>The point at which to evaluate the Jacobian </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>pair of function value and gradient of F with respect to T, gradient has shape (RestF..., RestT...)</para>
+<simplesect kind="return"><para>A pair containing the function value F and the m x n Jacobian matrix J_ij = dF_i/dX_j</para>
 </simplesect>
-The number type is a template parameter of its own, scalar, which must be <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual&lt; ( RestT * ... ) &gt;</ref>: MSVC 19.44 crashes (C1001) when it deduces RestT through that fold expression in the type of F. </para>
+F is evaluated once. For vectors of dynamic size (n = Eigen::Dynamic) the non-template dF_dX is used. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="198" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="198" bodyend="228"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="218" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="218" bodyend="239"/>
       </memberdef>
-      <memberdef kind="function" id="_marmot_automatic_differentiation_for_fastor_8h_1ac7ad697f9a8bcf10a3b4390b9565fd89" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>typename Function</type>
-          </param>
-          <param>
-            <type>size_t</type>
-            <declname>dim</declname>
-            <defname>dim</defname>
-          </param>
-        </templateparamlist>
-        <type>auto</type>
-        <definition>auto Marmot::Math::Differentiation::Automatic::dF_dSymmetricT</definition>
-        <argsstring>(const Function &amp;F, const Fastor::Tensor&lt; double, dim, dim &gt; &amp;T)</argsstring>
-        <name>dF_dSymmetricT</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::dF_dSymmetricT</qualifiedname>
+      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1ad7e747ac5d288bb95b5340d86d9458e0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::pair&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a2c92d8528e81203e9912d57146069baa" kindref="member">VectorXdual</ref>, <ref refid="_marmot_automatic_differentiation_types_8h_1a53f5b1edc3b819538eb6eefa7885f312" kindref="member">MatrixXdual</ref> &gt;</type>
+        <definition>std::pair&lt; VectorXdual, MatrixXdual &gt; Marmot::Math::Differentiation::Automatic::dF_dX_2nd</definition>
+        <argsstring>(const vector_to_vector_function_type_dual2nd &amp;F, const VectorXdual &amp;X)</argsstring>
+        <name>dF_dX_2nd</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::dF_dX_2nd</qualifiedname>
         <param>
-          <type>const Function &amp;</type>
+          <type>const vector_to_vector_function_type_dual2nd &amp;</type>
           <declname>F</declname>
         </param>
         <param>
-          <type>const Fastor::Tensor&lt; double, dim, dim &gt; &amp;</type>
-          <declname>T</declname>
+          <type>const <ref refid="_marmot_automatic_differentiation_types_8h_1a2c92d8528e81203e9912d57146069baa" kindref="member">VectorXdual</ref> &amp;</type>
+          <declname>X</declname>
         </param>
         <briefdescription>
-<para>Compute the gradient of a tensor-to-tensor function with respect to a symmetric (dim x dim) tensor. </para>
+<para>Computes the Jacobian of a dual-valued vector-to-vector function at a given point using automatic differentiation. </para>
         </briefdescription>
         <detaileddescription>
-<para>The function is differentiated along the dim*(dim+1)/2 symmetric directions <formula id="44">$ \mathrm{sym}(\boldsymbol e_k \otimes \boldsymbol e_l) $</formula>, so the result is the gradient of <formula id="45">$ F \circ \mathrm{sym} $</formula>,    <formula id="46">\[  \frac{\partial F_{\dots}}{\partial T_{kl}}\bigg|_{\rm sym} = \frac12 \left( \frac{\partial F_{\dots}}{\partial
-  T_{kl}} + \frac{\partial F_{\dots}}{\partial T_{lk}} \right),
-\]</formula> which is symmetric in its last index pair and is the part of the gradient that acts on symmetric increments of T. In contrast to the symmetric mode of #dF_dT, the output of F may have any shape and F does not have to be transpose-equivariant; e.g. F may be the closed-form second derivative of a hyperelastic potential w.r.t. the right Cauchy-Green tensor, which yields its third derivative with dim*(dim+1)/2 evaluations.</para>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>Function</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>callable mapping a (dim x dim) tensor of dual numbers to a tensor of dual numbers </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>dim</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>dimension of the input tensor (dim x dim) </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
+<para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>F</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>function mapping a tensor to a tensor </para>
+<para>The vector-to-vector function to differentiate; its value may have a different size than X </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>T</parametername>
+<parametername>X</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>symmetric input tensor at which the gradient is evaluated </para>
+<para>The point at which to evaluate the Jacobian </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>pair of function value and gradient of F with respect to T, gradient has shape (shape of F..., dim, dim) </para>
+<simplesect kind="return"><para>A pair containing the function value F and the Jacobian matrix J_ij = dF_i/dX_j (F.size() x X.size())</para>
 </simplesect>
-</para>
+This function takes a 2nd order dual-valued vector-to-vector function and a point as input, and returns a dual-valued pair containing the function value and the Jacobian matrix at that point. Note that the function is 2nd order dual-valued, but the input is only 1st order dual-valued: its derivative is that with respect to an outer variable t, and the returned F and dF/dX carry their derivatives with respect to t. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="266" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="266" bodyend="304"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="257" column="13" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="257" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_automatic_differentiation_types_8h_1a775b2a053283c968c1d8782c31296aad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1557,87 +1675,30 @@ The coefficients are stored level by level: the first half holds the hyper-dual 
         </inbodydescription>
         <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" line="295" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationTypes.h" bodystart="295" bodyend="308"/>
       </memberdef>
-      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1a2afdde05e6788d8b8cca4803bb8706d6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="_marmot_automatic_differentiation_types_8h_1aef03392987e4b70229336525201020b7" kindref="member">dual2nd</ref></type>
-        <definition>dual2nd Marmot::Math::Differentiation::Automatic::shiftTo2ndOrderDual</definition>
-        <argsstring>(const dual &amp;x)</argsstring>
-        <name>shiftTo2ndOrderDual</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::shiftTo2ndOrderDual</qualifiedname>
-        <param>
-          <type>const <ref refid="_marmot_automatic_differentiation_types_8h_1a37ea4e88d613408c6747a75c74ac2a87" kindref="member">dual</ref> &amp;</type>
-          <declname>x</declname>
-        </param>
-        <briefdescription>
-<para>Creates a 2nd order hyper-dual number from a dual number. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>x</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Input dual number </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>2nd order hyper-dual number</para>
-</simplesect>
-This function takes a dual number as input and returns a 2nd order hyper-dual number. This is done by keeping the real part and shifting the first derivative part to the second derivative part. </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="41" column="11" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="41" declcolumn="11"/>
-      </memberdef>
-      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1ab58699cec7336eaad3c324323f0e20f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="_marmot_automatic_differentiation_types_8h_1a0b5abae2485655ca91be94b8dc1619af" kindref="member">VectorXdual2nd</ref></type>
-        <definition>VectorXdual2nd Marmot::Math::Differentiation::Automatic::shiftTo2ndOrderDual</definition>
-        <argsstring>(const VectorXdual &amp;X)</argsstring>
-        <name>shiftTo2ndOrderDual</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::shiftTo2ndOrderDual</qualifiedname>
-        <param>
-          <type>const <ref refid="_marmot_automatic_differentiation_types_8h_1a2c92d8528e81203e9912d57146069baa" kindref="member">VectorXdual</ref> &amp;</type>
-          <declname>X</declname>
-        </param>
-        <briefdescription>
-<para>Creates a vector of 2nd order hyper-dual numbers from a vector of dual numbers. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>X</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Input vector of dual numbers </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>Vector of 2nd order hyper-dual numbers</para>
-</simplesect>
-This function takes a vector of dual numbers as input and returns a vector of 2nd order hyper-dual numbers. This is done by keeping the real part and shifting the first derivative part to the second derivative part for each element in the vector. </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="51" column="18" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="51" declcolumn="18"/>
-      </memberdef>
-      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1a82293a6c46a97d187ed8ab82ad300b69" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="_marmot_automatic_differentiation_for_fastor_8h_1ae7f309cc5d813ba23957506a8cda04dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>size_t</type>
             <declname>order</declname>
             <defname>order</defname>
           </param>
+          <param>
+            <type>size_t...</type>
+            <declname>Rest</declname>
+            <defname>Rest</defname>
+          </param>
         </templateparamlist>
-        <type><ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order+1 &gt;</type>
-        <definition>HyperDual&lt; order+1 &gt; Marmot::Math::Differentiation::Automatic::increaseDualOrderWithShift</definition>
-        <argsstring>(const HyperDual&lt; order &gt; &amp;in)</argsstring>
+        <type>Fastor::Tensor&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order+1 &gt;, Rest... &gt;</type>
+        <definition>Fastor::Tensor&lt; HyperDual&lt; order+1 &gt;, Rest... &gt; Marmot::Math::Differentiation::Automatic::increaseDualOrderWithShift</definition>
+        <argsstring>(const Fastor::Tensor&lt; HyperDual&lt; order &gt;, Rest... &gt; &amp;in)</argsstring>
         <name>increaseDualOrderWithShift</name>
         <qualifiedname>Marmot::Math::Differentiation::Automatic::increaseDualOrderWithShift</qualifiedname>
         <param>
-          <type>const <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt; &amp;</type>
+          <type>const Fastor::Tensor&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt;, Rest... &gt; &amp;</type>
           <declname>in</declname>
         </param>
         <briefdescription>
-<para>Increases the order of a hyper-dual number by 1. </para>
+<para>Increase the order of an arbitray order dual-valued Fastor tensor by one and shift the derivatives. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -1645,7 +1706,15 @@ This function takes a vector of dual numbers as input and returns a vector of 2n
 <parametername>order</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The current order of the dual number </para>
+<para>current order of the dual numers in the tensor </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Rest</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>dimensions of the tensor </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1654,334 +1723,227 @@ This function takes a vector of dual numbers as input and returns a vector of 2n
 <parametername>in</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The input dual number </para>
+<para>input tensor </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>A new dual number with order increased by 1</para>
+<simplesect kind="return"><para>output tensor with increased order dual numbers </para>
 </simplesect>
-This function takes a dual number of a given order and creates a new dual number with the order increased by 1. The derivative parts are elevated (shifted) one order. </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="62" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="62" bodyend="73"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="52" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="52" bodyend="66"/>
       </memberdef>
-      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1a5647267270c765fff3a712ec22e8d8d1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="_marmot_automatic_differentiation_for_fastor_8h_1a8b2fab431420b39ab14c7c49f73c454b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
-            <type>size_t</type>
-            <declname>order</declname>
-            <defname>order</defname>
+            <type>size_t...</type>
+            <declname>Rest</declname>
+            <defname>Rest</defname>
           </param>
         </templateparamlist>
-        <type><ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order - 1 &gt;</type>
-        <definition>HyperDual&lt; order - 1 &gt; Marmot::Math::Differentiation::Automatic::decreaseDualOrder</definition>
-        <argsstring>(HyperDual&lt; order &gt; &amp;in)</argsstring>
-        <name>decreaseDualOrder</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::decreaseDualOrder</qualifiedname>
+        <type>Fastor::Tensor&lt; double, Rest... &gt;</type>
+        <definition>Fastor::Tensor&lt; double, Rest... &gt; Marmot::Math::Differentiation::Automatic::df_dT</definition>
+        <argsstring>(const std::type_identity_t&lt; tensor_to_scalar_function_type&lt; Rest... &gt; &gt; &amp;f, const Fastor::Tensor&lt; double, Rest... &gt; &amp;T, bool isSymmetric=false)</argsstring>
+        <name>df_dT</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::df_dT</qualifiedname>
         <param>
-          <type><ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt; &amp;</type>
-          <declname>in</declname>
-        </param>
-        <briefdescription>
-<para>Decreases the order of a hyper-dual number by 1. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>order</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current order of the dual number </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>in</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The input dual number </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>A new dual number with order decreased by 1</para>
-</simplesect>
-This function takes a dual number of a given order and creates a new dual number with the order decreased by 1. The derivative parts are copied to the lower order dual number. The highest derivative part of the input dual number is discarded. </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="85" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="85" bodyend="96"/>
-      </memberdef>
-      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1a42cdf83ed2e8bfc5d58f60a9c9c208db" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>size_t</type>
-            <declname>order</declname>
-            <defname>order</defname>
-          </param>
-        </templateparamlist>
-        <type><ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order - 1 &gt;</type>
-        <definition>HyperDual&lt; order - 1 &gt; Marmot::Math::Differentiation::Automatic::decreaseDualOrderWithShift</definition>
-        <argsstring>(HyperDual&lt; order &gt; &amp;in)</argsstring>
-        <name>decreaseDualOrderWithShift</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::decreaseDualOrderWithShift</qualifiedname>
-        <param>
-          <type><ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt; &amp;</type>
-          <declname>in</declname>
-        </param>
-        <briefdescription>
-<para>Decreases the order of a hyper-dual number by 1 with a shift. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>order</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current order of the dual number </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>in</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The input dual number </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>A new dual number with order decreased by 1</para>
-</simplesect>
-This function takes a dual number of a given order and creates a new dual number with the order decreased by 1. The derivative parts are shifted down by one order. The first derivative part of the input dual number is discarded. </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="108" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="108" bodyend="120"/>
-      </memberdef>
-      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1aac6cd1f061767b2d3f374d817d836520" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>size_t</type>
-            <declname>order</declname>
-            <defname>order</defname>
-          </param>
-        </templateparamlist>
-        <type>Eigen::Vector&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order+1 &gt;, -1 &gt;</type>
-        <definition>Eigen::Vector&lt; HyperDual&lt; order+1 &gt;, -1 &gt; Marmot::Math::Differentiation::Automatic::increaseDualOrderWithShift</definition>
-        <argsstring>(const Eigen::Vector&lt; HyperDual&lt; order &gt;, -1 &gt; &amp;in)</argsstring>
-        <name>increaseDualOrderWithShift</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::increaseDualOrderWithShift</qualifiedname>
-        <param>
-          <type>const Eigen::Vector&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt;, -1 &gt; &amp;</type>
-          <declname>in</declname>
-        </param>
-        <briefdescription>
-<para>Increases the order of a vector of hyper-dual numbers by 1. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>order</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The current order of the dual numbers in the vector </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>in</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The input vector of dual numbers </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>A new vector of dual numbers with order increased by 1</para>
-</simplesect>
-This function takes a vector of dual numbers of a given order and creates a new vector of dual numbers with the order increased by 1. The derivative parts are elevated (shifted) one order for each element in the vector. </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="131" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="131" bodyend="145"/>
-      </memberdef>
-      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1ad7b4e93605af562c16573101c580fcc1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>double</type>
-        <definition>double Marmot::Math::Differentiation::Automatic::df_dx</definition>
-        <argsstring>(const scalar_to_scalar_function_type &amp;f, const double &amp;x)</argsstring>
-        <name>df_dx</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::df_dx</qualifiedname>
-        <param>
-          <type>const scalar_to_scalar_function_type &amp;</type>
+          <type>const std::type_identity_t&lt; tensor_to_scalar_function_type&lt; Rest... &gt; &gt; &amp;</type>
           <declname>f</declname>
         </param>
         <param>
-          <type>const double &amp;</type>
-          <declname>x</declname>
+          <type>const Fastor::Tensor&lt; double, Rest... &gt; &amp;</type>
+          <declname>T</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isSymmetric</declname>
+          <defval>false</defval>
         </param>
         <briefdescription>
-<para>Computes the derivative of a scalar-to-scalar function at a given point using automatic differentiation. </para>
+<para>Compute the gradient of a tensor-to-scalar function. </para>
         </briefdescription>
         <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Rest</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>dimensions of the tensor </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>f</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The scalar-to-scalar function to differentiate </para>
+<para>function mapping a tensor to a scalar </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>x</parametername>
+<parametername>T</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The point at which to evaluate the derivative </para>
+<para>input tensor at which the gradient is evaluated </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isSymmetric</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>has no effect: all partial derivatives are computed in one evaluation of f; kept for source compatibility </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The derivative of the function at the given point</para>
+<simplesect kind="return"><para>gradient of f with respect to T, same shape as T</para>
 </simplesect>
-This function takes a scalar-to-scalar function and a point as input, and returns the derivative of the function at that point. It uses automatic differentiation to compute the derivative accurately. </para>
+The dimensions are deduced from T only: f is a non-deduced parameter, since MSVC 19.44 crashes (C1001) when it deduces Rest through the fold expression in the number type of f. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="160" column="10" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="160" declcolumn="10"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="89" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="89" bodyend="109"/>
       </memberdef>
-      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1a629ecc6fc9564cc5c84dee59f52c0dca" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="_marmot_automatic_differentiation_types_8h_1a37ea4e88d613408c6747a75c74ac2a87" kindref="member">dual</ref></type>
-        <definition>dual Marmot::Math::Differentiation::Automatic::df_dx</definition>
-        <argsstring>(const scalar_to_scalar_function_type_2nd &amp;f, const dual &amp;x)</argsstring>
-        <name>df_dx</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::df_dx</qualifiedname>
+      <memberdef kind="function" id="_marmot_automatic_differentiation_for_fastor_8h_1a025a66f7df066813a5f0400eb5e371c7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>size_t</type>
+            <declname>order</declname>
+            <defname>order</defname>
+          </param>
+          <param>
+            <type>size_t...</type>
+            <declname>Rest</declname>
+            <defname>Rest</defname>
+          </param>
+        </templateparamlist>
+        <type>std::pair&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt;, Fastor::Tensor&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt;, Rest... &gt; &gt;</type>
+        <definition>std::pair&lt; HyperDual&lt; order &gt;, Fastor::Tensor&lt; HyperDual&lt; order &gt;, Rest... &gt; &gt; Marmot::Math::Differentiation::Automatic::df_dT</definition>
+        <argsstring>(const tensor_to_scalar_function_type_arbitrary_dual_order&lt; order+1, Rest... &gt; &amp;f, const Fastor::Tensor&lt; HyperDual&lt; order &gt;, Rest... &gt; &amp;T, bool isSymmetric=false)</argsstring>
+        <name>df_dT</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::df_dT</qualifiedname>
         <param>
-          <type>const scalar_to_scalar_function_type_2nd &amp;</type>
+          <type>const tensor_to_scalar_function_type_arbitrary_dual_order&lt; order+1, Rest... &gt; &amp;</type>
           <declname>f</declname>
         </param>
         <param>
-          <type>const <ref refid="_marmot_automatic_differentiation_types_8h_1a37ea4e88d613408c6747a75c74ac2a87" kindref="member">dual</ref> &amp;</type>
-          <declname>x</declname>
+          <type>const Fastor::Tensor&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a552c578729e90e5fbe101dbd0b13c175" kindref="member">HyperDual</ref>&lt; order &gt;, Rest... &gt; &amp;</type>
+          <declname>T</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isSymmetric</declname>
+          <defval>false</defval>
         </param>
         <briefdescription>
-<para>Computes the derivative of a dual-valued scalar-to-scalar function at a given point using automatic differentiation. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>f</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The scalar-to-scalar function to differentiate </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>x</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The point at which to evaluate the derivative </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>The derivative of the function at the given point</para>
-</simplesect>
-This function takes a 2nd order dual-valued scalar-to-scalar function and a point as input, and returns the derivative of the function at that point. Note that the function is 2nd order dual-valued, but the input is only 1st order dual-valued. </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="177" column="8" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="177" declcolumn="8"/>
-      </memberdef>
-      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1aab9997ae63673c16718dc35b28018d7f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::pair&lt; Eigen::VectorXd, Eigen::MatrixXd &gt;</type>
-        <definition>std::pair&lt; Eigen::VectorXd, Eigen::MatrixXd &gt; Marmot::Math::Differentiation::Automatic::dF_dX</definition>
-        <argsstring>(const vector_to_vector_function_type_dual &amp;F, const Eigen::VectorXd &amp;X)</argsstring>
-        <name>dF_dX</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::dF_dX</qualifiedname>
-        <param>
-          <type>const vector_to_vector_function_type_dual &amp;</type>
-          <declname>F</declname>
-        </param>
-        <param>
-          <type>const Eigen::VectorXd &amp;</type>
-          <declname>X</declname>
-        </param>
-        <briefdescription>
-<para>Computes the Jacobian of a vector-to-vector function at a given point using automatic differentiation. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>F</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The vector-to-vector function to differentiate; its value may have a different size than X </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>X</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The point at which to evaluate the Jacobian </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>A pair containing the function value F and the Jacobian matrix J_ij = dF_i/dX_j (F.size() x X.size())</para>
-</simplesect>
-F is evaluated once per entry of X. </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="191" column="13" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="191" declcolumn="13"/>
-      </memberdef>
-      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1ac9755ea4e7cfa3bf269abd57a6784d60" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>int</type>
-            <declname>m</declname>
-            <defname>m</defname>
-          </param>
-          <param>
-            <type>int</type>
-            <declname>n</declname>
-            <defname>n</defname>
-            <defval>m</defval>
-          </param>
-        </templateparamlist>
-        <type>std::pair&lt; Eigen::Vector&lt; double, m &gt;, Eigen::Matrix&lt; double, m, n &gt; &gt;</type>
-        <definition>std::pair&lt; Eigen::Vector&lt; double, m &gt;, Eigen::Matrix&lt; double, m, n &gt; &gt; Marmot::Math::Differentiation::Automatic::dF_dX</definition>
-        <argsstring>(const std::type_identity_t&lt; fixed_size_vector_to_vector_function_type&lt; m, n &gt; &gt; &amp;F, const Eigen::Vector&lt; double, n &gt; &amp;X)</argsstring>
-        <name>dF_dX</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::dF_dX</qualifiedname>
-        <param>
-          <type>const std::type_identity_t&lt; fixed_size_vector_to_vector_function_type&lt; m, n &gt; &gt; &amp;</type>
-          <declname>F</declname>
-        </param>
-        <param>
-          <type>const Eigen::Vector&lt; double, n &gt; &amp;</type>
-          <declname>X</declname>
-        </param>
-    <requiresclause>( m &gt; 0 &amp;&amp; n &gt; 0 )    </requiresclause>
-        <briefdescription>
-<para>Computes the Jacobian of a fixed-size vector-to-vector function using automatic differentiation. </para>
+<para>Compute the gradient of a tensor-to-scalar function where the with dual numbers of arbitrary order. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
-<parametername>m</parametername>
+<parametername>order</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>size of the value F, i.e., the number of rows of the Jacobian; not deduced from a lambda, so it must be given explicitly, e.g. dF_dX&lt; 6 &gt;( ... ) </para>
+<para>current order of the dual numers in the tensor </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>n</parametername>
+<parametername>Rest</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>size of the argument X, i.e., the number of columns of the Jacobian; deduced from X, by default m. The template arguments are ordered like those of Eigen::Matrix&lt; double, m, n &gt;: dF_dX&lt; 2, 4 &gt;( ... ) differentiates a function with 2 components of 4 variables and returns a 2 x 4 Jacobian </para>
+<para>dimensions of the tensor </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>f</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>function mapping a tensor to a scalar </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>input tensor at which the gradient is evaluated </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isSymmetric</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if true and T is a square rank-2 tensor, T (and thus the resulting gradient) is assumed to be symmetric, e.g. the right Cauchy-Green tensor. Only the dim*(dim+1)/2 upper-triangle entries of T are seeded, and the result is mirrored to the lower triangle, instead of all dim^2 entries <ndash/> a ~1.5x reduction in function evaluations for dim=3; the fraction of evaluations needed, (dim+1)/(2*dim), approaches but never reaches 1/2 as dim grows, so this never fully halves the evaluation count. Ignored for tensors that are not square rank-2. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>pair of function value and gradient of f with respect to T, same shape as T </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="134" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="134" bodyend="183"/>
+      </memberdef>
+      <memberdef kind="function" id="_marmot_automatic_differentiation_for_fastor_8h_1a19fb5ea9d5a57ec670359c225ddc8890" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename scalar</type>
+          </param>
+          <param>
+            <type>size_t...</type>
+            <declname>RestF</declname>
+            <defname>RestF</defname>
+          </param>
+          <param>
+            <type>size_t...</type>
+            <declname>RestT</declname>
+            <defname>RestT</defname>
+          </param>
+        </templateparamlist>
+        <type>std::pair&lt; Fastor::Tensor&lt; double, RestF... &gt;, Fastor::Tensor&lt; double, RestF..., RestT... &gt; &gt;</type>
+        <definition>std::pair&lt; Fastor::Tensor&lt; double, RestF... &gt;, Fastor::Tensor&lt; double, RestF..., RestT... &gt; &gt; Marmot::Math::Differentiation::Automatic::dF_dT</definition>
+        <argsstring>(std::function&lt; Fastor::Tensor&lt; scalar, RestF... &gt;(const Fastor::Tensor&lt; scalar, RestT... &gt; &amp;) &gt; &amp;F, const Fastor::Tensor&lt; double, RestT... &gt; &amp;T, bool isSymmetric=false)</argsstring>
+        <name>dF_dT</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::dF_dT</qualifiedname>
+        <param>
+          <type>std::function&lt; Fastor::Tensor&lt; scalar, RestF... &gt;(const Fastor::Tensor&lt; scalar, RestT... &gt; &amp;) &gt; &amp;</type>
+          <declname>F</declname>
+        </param>
+        <param>
+          <type>const Fastor::Tensor&lt; double, RestT... &gt; &amp;</type>
+          <declname>T</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isSymmetric</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+<para>Compute the gradient of a tensor-to-tensor function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>RestF</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>dimensions of the output tensor </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>RestT</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>dimensions of the input tensor </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1990,74 +1952,112 @@ F is evaluated once per entry of X. </para>
 <parametername>F</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The vector-to-vector function to differentiate (type_identity_t: m is not deduced from a lambda) </para>
+<para>function mapping a tensor to a tensor </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>X</parametername>
+<parametername>T</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The point at which to evaluate the Jacobian </para>
+<para>input tensor at which the gradient is evaluated </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>isSymmetric</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>has no effect: all partial derivatives are computed in one evaluation of F; kept for source compatibility </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>A pair containing the function value F and the m x n Jacobian matrix J_ij = dF_i/dX_j</para>
+<simplesect kind="return"><para>pair of function value and gradient of F with respect to T, gradient has shape (RestF..., RestT...)</para>
 </simplesect>
-F is evaluated once. For vectors of dynamic size (n = Eigen::Dynamic) the non-template dF_dX is used. </para>
+The number type is a template parameter of its own, scalar, which must be <ref refid="_marmot_automatic_differentiation_types_8h_1a872d31826e4e16322d1445046cb3b2d4" kindref="member">JacobianDual&lt; ( RestT * ... ) &gt;</ref>: MSVC 19.44 crashes (C1001) when it deduces RestT through that fold expression in the type of F. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="218" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" bodystart="218" bodyend="239"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="198" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="198" bodyend="228"/>
       </memberdef>
-      <memberdef kind="function" id="_marmot_automatic_differentiation_8h_1ad7e747ac5d288bb95b5340d86d9458e0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::pair&lt; <ref refid="_marmot_automatic_differentiation_types_8h_1a2c92d8528e81203e9912d57146069baa" kindref="member">VectorXdual</ref>, <ref refid="_marmot_automatic_differentiation_types_8h_1a53f5b1edc3b819538eb6eefa7885f312" kindref="member">MatrixXdual</ref> &gt;</type>
-        <definition>std::pair&lt; VectorXdual, MatrixXdual &gt; Marmot::Math::Differentiation::Automatic::dF_dX_2nd</definition>
-        <argsstring>(const vector_to_vector_function_type_dual2nd &amp;F, const VectorXdual &amp;X)</argsstring>
-        <name>dF_dX_2nd</name>
-        <qualifiedname>Marmot::Math::Differentiation::Automatic::dF_dX_2nd</qualifiedname>
+      <memberdef kind="function" id="_marmot_automatic_differentiation_for_fastor_8h_1ac7ad697f9a8bcf10a3b4390b9565fd89" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Function</type>
+          </param>
+          <param>
+            <type>size_t</type>
+            <declname>dim</declname>
+            <defname>dim</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto Marmot::Math::Differentiation::Automatic::dF_dSymmetricT</definition>
+        <argsstring>(const Function &amp;F, const Fastor::Tensor&lt; double, dim, dim &gt; &amp;T)</argsstring>
+        <name>dF_dSymmetricT</name>
+        <qualifiedname>Marmot::Math::Differentiation::Automatic::dF_dSymmetricT</qualifiedname>
         <param>
-          <type>const vector_to_vector_function_type_dual2nd &amp;</type>
+          <type>const Function &amp;</type>
           <declname>F</declname>
         </param>
         <param>
-          <type>const <ref refid="_marmot_automatic_differentiation_types_8h_1a2c92d8528e81203e9912d57146069baa" kindref="member">VectorXdual</ref> &amp;</type>
-          <declname>X</declname>
+          <type>const Fastor::Tensor&lt; double, dim, dim &gt; &amp;</type>
+          <declname>T</declname>
         </param>
         <briefdescription>
-<para>Computes the Jacobian of a dual-valued vector-to-vector function at a given point using automatic differentiation. </para>
+<para>Compute the gradient of a tensor-to-tensor function with respect to a symmetric (dim x dim) tensor. </para>
         </briefdescription>
         <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
+<para>The function is differentiated along the dim*(dim+1)/2 symmetric directions <formula id="85">$ \mathrm{sym}(\boldsymbol e_k \otimes \boldsymbol e_l) $</formula>, so the result is the gradient of <formula id="86">$ F \circ \mathrm{sym} $</formula>,    <formula id="87">\[  \frac{\partial F_{\dots}}{\partial T_{kl}}\bigg|_{\rm sym} = \frac12 \left( \frac{\partial F_{\dots}}{\partial
+  T_{kl}} + \frac{\partial F_{\dots}}{\partial T_{lk}} \right),
+\]</formula> which is symmetric in its last index pair and is the part of the gradient that acts on symmetric increments of T. In contrast to the symmetric mode of #dF_dT, the output of F may have any shape and F does not have to be transpose-equivariant; e.g. F may be the closed-form second derivative of a hyperelastic potential w.r.t. the right Cauchy-Green tensor, which yields its third derivative with dim*(dim+1)/2 evaluations.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Function</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>callable mapping a (dim x dim) tensor of dual numbers to a tensor of dual numbers </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>dim</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>dimension of the input tensor (dim x dim) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>F</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The vector-to-vector function to differentiate; its value may have a different size than X </para>
+<para>function mapping a tensor to a tensor </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>X</parametername>
+<parametername>T</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The point at which to evaluate the Jacobian </para>
+<para>symmetric input tensor at which the gradient is evaluated </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>A pair containing the function value F and the Jacobian matrix J_ij = dF_i/dX_j (F.size() x X.size())</para>
+<simplesect kind="return"><para>pair of function value and gradient of F with respect to T, gradient has shape (shape of F..., dim, dim) </para>
 </simplesect>
-This function takes a 2nd order dual-valued vector-to-vector function and a point as input, and returns a dual-valued pair containing the function value and the Jacobian matrix at that point. Note that the function is 2nd order dual-valued, but the input is only 1st order dual-valued: its derivative is that with respect to an outer variable t, and the returned F and dF/dX carry their derivatives with respect to t. </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" line="257" column="13" declfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiation.h" declline="257" declcolumn="13"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" line="266" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationForFastor.h" bodystart="266" bodyend="304"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationScalarMode.h" line="55" column="1"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotAutomaticDifferentiationVectorModeThirdOrder.h" line="61" column="1"/>
   </compounddef>
 </doxygen>

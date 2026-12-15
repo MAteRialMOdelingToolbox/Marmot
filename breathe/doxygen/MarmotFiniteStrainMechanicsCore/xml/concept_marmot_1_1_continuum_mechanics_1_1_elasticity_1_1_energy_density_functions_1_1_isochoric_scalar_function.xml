@@ -32,7 +32,7 @@ concept <ref refid="concept_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_en
 </codepart>
     </conceptparts>
     <briefdescription>
-<para>Scalar function of the isochoric invariants <formula id="75">$(\bar I_1, \bar I_2, J)$</formula> with its scalar derivatives, e.g. Isochoric::Yeoh: the isochoric part of the single-pass <computeroutput>DecoupledPotential</computeroutput>. A user-defined type qualifies with a static member <computeroutput>usesIbar2</computeroutput> and a member template <computeroutput>scalarDerivatives&lt;Order&gt;( xBar )</computeroutput> returning Invariants::RightCauchyGreen::ScalarDerivatives. </para>
+<para>Scalar function of the isochoric invariants <formula id="5">$(\bar I_1, \bar I_2, J)$</formula> with its scalar derivatives, e.g. Isochoric::Yeoh: the isochoric part of the single-pass <computeroutput>DecoupledPotential</computeroutput>. A user-defined type qualifies with a static member <computeroutput>usesIbar2</computeroutput> and a member template <computeroutput>scalarDerivatives&lt;Order&gt;( xBar )</computeroutput> returning Invariants::RightCauchyGreen::ScalarDerivatives. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>

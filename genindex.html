@@ -5190,6 +5190,8 @@
 </li>
       <li><a href="pages/features/displacementparticle.html#_CPPv4N6Marmot15Discretizations8Meshfree20DisplacementParticle18initializeYourselfEv">Marmot::Discretizations::Meshfree::DisplacementParticle::initializeYourself (C++ function)</a>
 </li>
+      <li><a href="pages/features/displacementparticle.html#_CPPv4NK6Marmot15Discretizations8Meshfree20DisplacementParticle20interpolateIncrementEPKdR7TensorDR8TensorDD">Marmot::Discretizations::Meshfree::DisplacementParticle::interpolateIncrement (C++ function)</a>
+</li>
       <li><a href="pages/features/displacementparticle.html#_CPPv4N6Marmot15Discretizations8Meshfree20DisplacementParticle14isAxisymmetricE">Marmot::Discretizations::Meshfree::DisplacementParticle::isAxisymmetric (C++ member)</a>
 </li>
       <li><a href="pages/features/displacementparticle.html#_CPPv4N6Marmot15Discretizations8Meshfree20DisplacementParticle8MaterialE">Marmot::Discretizations::Meshfree::DisplacementParticle::Material (C++ type)</a>
@@ -5286,6 +5288,8 @@
 </li>
       <li><a href="pages/features/displacementparticle.html#_CPPv4NK6Marmot15Discretizations8Meshfree30DisplacementParticleSQCNIxNSNI18addStiffnessOfNodeEiRKN6Fastor6TensorId4nDim4nDimEER15StiffnessOfNodeI4nDim4nDimE">Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxNSNI::addStiffnessOfNode (C++ function)</a>
 </li>
+      <li><a href="pages/features/displacementparticle.html#_CPPv4N6Marmot15Discretizations8Meshfree30DisplacementParticleSQCNIxNSNI15assignStateVarsEPdi">Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxNSNI::assignStateVars (C++ function)</a>
+</li>
       <li><a href="pages/features/displacementparticle.html#_CPPv4NK6Marmot15Discretizations8Meshfree30DisplacementParticleSQCNIxNSNI21computeLumpedMomentumEPd">Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxNSNI::computeLumpedMomentum (C++ function)</a>
 </li>
       <li><a href="pages/features/displacementparticle.html#_CPPv4N6Marmot15Discretizations8Meshfree30DisplacementParticleSQCNIxNSNI21computePhysicsKernelsEPKdPdPddd">Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxNSNI::computePhysicsKernels (C++ function)</a>
@@ -5293,6 +5297,12 @@
       <li><a href="pages/features/displacementparticle.html#_CPPv4N6Marmot15Discretizations8Meshfree30DisplacementParticleSQCNIxNSNI29computePhysicsKernelsExplicitEPd">Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxNSNI::computePhysicsKernelsExplicit (C++ function)</a>
 </li>
       <li><a href="pages/features/displacementparticle.html#_CPPv4N6Marmot15Discretizations8Meshfree30DisplacementParticleSQCNIxNSNI30DisplacementParticleSQCNIxNSNIEiPKdidRKNSt6stringEPKdiRKN6Marmot15Discretizations8Meshfree13ApproximationEN19ParentSQCNIParticle25SmoothingDomainUpdateTypeE">Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxNSNI::DisplacementParticleSQCNIxNSNI (C++ function)</a>
+</li>
+      <li><a href="pages/features/displacementparticle.html#_CPPv4NK6Marmot15Discretizations8Meshfree30DisplacementParticleSQCNIxNSNI28getNumberOfRequiredStateVarsEv">Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxNSNI::getNumberOfRequiredStateVars (C++ function)</a>
+</li>
+      <li><a href="pages/features/displacementparticle.html#_CPPv4NK6Marmot15Discretizations8Meshfree30DisplacementParticleSQCNIxNSNI12getStateViewERKNSt6stringEi">Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxNSNI::getStateView (C++ function)</a>
+</li>
+      <li><a href="pages/features/displacementparticle.html#_CPPv4NK6Marmot15Discretizations8Meshfree30DisplacementParticleSQCNIxNSNI36interpolateSecondGradientOfIncrementEPKd">Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxNSNI::interpolateSecondGradientOfIncrement (C++ function)</a>
 </li>
       <li><a href="pages/features/displacementparticle.html#_CPPv4NK6Marmot15Discretizations8Meshfree30DisplacementParticleSQCNIxNSNI42momentWeightedSecondGradientOfTestFunctionEiRK8TensorDD">Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxNSNI::momentWeightedSecondGradientOfTestFunction (C++ function)</a>
 </li>
@@ -5440,14 +5450,14 @@
 </li>
       <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree15GenericParticle25_volReferenceIntermediateE">Marmot::Discretizations::Meshfree::GenericParticle::_volReferenceIntermediate (C++ member)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4N6Marmot15Discretizations8Meshfree15GenericParticle25_volReferenceIntermediateE">[1]</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree15GenericParticle29assignMeshfreeKernelFunctionsERKNSt6vectorIPK14KernelFunctionEE">Marmot::Discretizations::Meshfree::GenericParticle::assignMeshfreeKernelFunctions (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4N6Marmot15Discretizations8Meshfree15GenericParticle29assignMeshfreeKernelFunctionsERKNSt6vectorIPK14KernelFunctionEE">[1]</a>
 </li>
       <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree15GenericParticle15GenericParticleEiPKdidRK13Approximation">Marmot::Discretizations::Meshfree::GenericParticle::GenericParticle (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4N6Marmot15Discretizations8Meshfree15GenericParticle15GenericParticleEiPKdidRK13Approximation">[1]</a>
 </li>
       <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4NK6Marmot15Discretizations8Meshfree15GenericParticle20getCenterCoordinatesEPd">Marmot::Discretizations::Meshfree::GenericParticle::getCenterCoordinates (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4NK6Marmot15Discretizations8Meshfree15GenericParticle20getCenterCoordinatesEPd">[1]</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4NK6Marmot15Discretizations8Meshfree15GenericParticle12getDimensionEv">Marmot::Discretizations::Meshfree::GenericParticle::getDimension (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4NK6Marmot15Discretizations8Meshfree15GenericParticle12getDimensionEv">[1]</a>
 </li>
       <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4NK6Marmot15Discretizations8Meshfree15GenericParticle24getEvaluationCoordinatesEPd">Marmot::Discretizations::Meshfree::GenericParticle::getEvaluationCoordinates (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4NK6Marmot15Discretizations8Meshfree15GenericParticle24getEvaluationCoordinatesEPd">[1]</a>
@@ -6106,7 +6116,11 @@
 </li>
       <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8ParticleE">Marmot::Discretizations::Meshfree::Particle (C++ class)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4N6Marmot15Discretizations8Meshfree8ParticleE">[1]</a>
 </li>
+      <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle12_deactivatedE">Marmot::Discretizations::Meshfree::Particle::_deactivated (C++ member)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle12_deactivatedE">[1]</a>
+</li>
       <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle22acceptStateAndPositionEv">Marmot::Discretizations::Meshfree::Particle::acceptStateAndPosition (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle22acceptStateAndPositionEv">[1]</a>
+</li>
+      <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle26assignDeactivationStateVarEPdi">Marmot::Discretizations::Meshfree::Particle::assignDeactivationStateVar (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle26assignDeactivationStateVarEPdi">[1]</a>
 </li>
       <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle29assignMeshfreeKernelFunctionsERKNSt6vectorIPK14KernelFunctionEE">Marmot::Discretizations::Meshfree::Particle::assignMeshfreeKernelFunctions (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle29assignMeshfreeKernelFunctionsERKNSt6vectorIPK14KernelFunctionEE">[1]</a>
 </li>
@@ -6129,6 +6143,12 @@
       <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle21computePhysicsKernelsEPKdPdPddd">Marmot::Discretizations::Meshfree::Particle::computePhysicsKernels (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle21computePhysicsKernelsEPKdPdPddd">[1]</a>
 </li>
       <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle29computePhysicsKernelsExplicitEPd">Marmot::Discretizations::Meshfree::Particle::computePhysicsKernelsExplicit (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle29computePhysicsKernelsExplicitEPd">[1]</a>
+</li>
+      <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle10deactivateEv">Marmot::Discretizations::Meshfree::Particle::deactivate (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle10deactivateEv">[1]</a>
+</li>
+      <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle21deactivationStateNameE">Marmot::Discretizations::Meshfree::Particle::deactivationStateName (C++ member)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle21deactivationStateNameE">[1]</a>
+</li>
+      <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4NK6Marmot15Discretizations8Meshfree8Particle21deactivationStateViewEv">Marmot::Discretizations::Meshfree::Particle::deactivationStateView (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4NK6Marmot15Discretizations8Meshfree8Particle21deactivationStateViewEv">[1]</a>
 </li>
       <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle17describeStiffnessER16StiffnessVisitordd">Marmot::Discretizations::Meshfree::Particle::describeStiffness (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle17describeStiffnessER16StiffnessVisitordd">[1]</a>
 </li>
@@ -6174,9 +6194,15 @@
 </li>
       <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle18initializeYourselfEv">Marmot::Discretizations::Meshfree::Particle::initializeYourself (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle18initializeYourselfEv">[1]</a>
 </li>
-      <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle40interpolationVectorLinearizedAboutCenterEPdPKdPKdPKdPKdii">Marmot::Discretizations::Meshfree::Particle::interpolationVectorLinearizedAboutCenter (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle40interpolationVectorLinearizedAboutCenterEPdPKdPKdPKdPKdii">[1]</a>
+      <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4NK6Marmot15Discretizations8Meshfree8Particle40interpolationVectorLinearizedAboutCenterEPdPKdPKdPKdPKdii">Marmot::Discretizations::Meshfree::Particle::interpolationVectorLinearizedAboutCenter (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4NK6Marmot15Discretizations8Meshfree8Particle40interpolationVectorLinearizedAboutCenterEPdPKdPKdPKdPKdii">[1]</a>
+</li>
+      <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4NK6Marmot15Discretizations8Meshfree8Particle13isDeactivatedEv">Marmot::Discretizations::Meshfree::Particle::isDeactivated (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4NK6Marmot15Discretizations8Meshfree8Particle13isDeactivatedEv">[1]</a>
+</li>
+      <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle33numberOfStateVarsWithDeactivationEi">Marmot::Discretizations::Meshfree::Particle::numberOfStateVarsWithDeactivation (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle33numberOfStateVarsWithDeactivationEi">[1]</a>
 </li>
       <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle8ParticleEv">Marmot::Discretizations::Meshfree::Particle::Particle (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle8ParticleEv">[1]</a>
+</li>
+      <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4NK6Marmot15Discretizations8Meshfree8Particle19refuseIfDeactivatedEPKc">Marmot::Discretizations::Meshfree::Particle::refuseIfDeactivated (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4NK6Marmot15Discretizations8Meshfree8Particle19refuseIfDeactivatedEPKc">[1]</a>
 </li>
       <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle19setInitialConditionERKNSt6stringEPKd">Marmot::Discretizations::Meshfree::Particle::setInitialCondition (C++ function)</a>, <a href="pages/features/meshfreeparticles.html#_CPPv4N6Marmot15Discretizations8Meshfree8Particle19setInitialConditionERKNSt6stringEPKd">[1]</a>
 </li>
@@ -6967,6 +6993,8 @@
       <li><a href="pages/codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot9Materials35GradientEnhancedCorotationalWrapper9nNonlocalE">Marmot::Materials::GradientEnhancedCorotationalWrapper::nNonlocal (C++ member)</a>, <a href="pages/features/gradientenhancedcorotational.html#_CPPv4N6Marmot9Materials35GradientEnhancedCorotationalWrapper9nNonlocalE">[1]</a>
 </li>
       <li><a href="pages/codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot9Materials35GradientEnhancedCorotationalWrapper17nonlocalFieldSlotE">Marmot::Materials::GradientEnhancedCorotationalWrapper::nonlocalFieldSlot (C++ member)</a>, <a href="pages/features/gradientenhancedcorotational.html#_CPPv4N6Marmot9Materials35GradientEnhancedCorotationalWrapper17nonlocalFieldSlotE">[1]</a>
+</li>
+      <li><a href="pages/codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot9Materials35GradientEnhancedCorotationalWrapper14NonlocalVectorE">Marmot::Materials::GradientEnhancedCorotationalWrapper::NonlocalVector (C++ type)</a>
 </li>
       <li><a href="pages/codedocumentation/finitestrainmechanicscore.html#_CPPv4N6Marmot9Materials35GradientEnhancedCorotationalWrapper17rotatedStressSlotE">Marmot::Materials::GradientEnhancedCorotationalWrapper::rotatedStressSlot (C++ member)</a>, <a href="pages/features/gradientenhancedcorotational.html#_CPPv4N6Marmot9Materials35GradientEnhancedCorotationalWrapper17rotatedStressSlotE">[1]</a>
 </li>
@@ -10474,6 +10502,8 @@
 </li>
       <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot7Testing43checkAbsoluteStiffnessBoundAgainstStiffnessERKNSt6stringERN6Marmot15Discretizations8Meshfree8ParticleERKN5Eigen8MatrixXdERKN5Eigen8MatrixXdEd">Marmot::Testing::checkAbsoluteStiffnessBoundAgainstStiffness (C++ function)</a>
 </li>
+      <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot7Testing24checkDeactivatedParticleERKNSt6stringERN6Marmot15Discretizations8Meshfree8ParticleERKN5Eigen8VectorXdERKN5Eigen8VectorXdEd">Marmot::Testing::checkDeactivatedParticle (C++ function)</a>
+</li>
       <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4N6Marmot7Testing53checkDescribingTheStiffnessLeavesTheParticleUnchangedERKNSt6stringERN6Marmot15Discretizations8Meshfree8ParticleERKNSt6vectorIdEERKN5Eigen8VectorXdEb">Marmot::Testing::checkDescribingTheStiffnessLeavesTheParticleUnchanged (C++ function)</a>
 </li>
       <li><a href="pages/codedocumentation/mechanicscore.html#_CPPv4I0EN6Marmot7Testing12checkIfEqualEbRKN5Eigen6MatrixI1TXngL1EEXngL1EEEERKN5Eigen6MatrixI1TXngL1EEXngL1EEEEKd">Marmot::Testing::checkIfEqual (C++ function)</a>, <a href="pages/codedocumentation/mechanicscore.html#_CPPv4I0_Dp6size_tEN6Marmot7Testing12checkIfEqualEbRKN6Fastor6TensorI1TDp4RestEERKN6Fastor6TensorI1TDp4RestEEKd">[1]</a>, <a href="pages/codedocumentation/mechanicscore.html#_CPPv4I0_DplEN6Marmot7Testing12checkIfEqualEbRKN5Eigen15TensorFixedSizeI1TN5Eigen5SizesIDp4RestEEEERKN5Eigen15TensorFixedSizeI1TN5Eigen5SizesIDp4RestEEEEKd">[2]</a>, <a href="pages/codedocumentation/mechanicscore.html#_CPPv4N6Marmot7Testing12checkIfEqualEKN6Marmot4Math15Differentiation9Automatic4dualEKN6Marmot4Math15Differentiation9Automatic4dualEKd">[3]</a>, <a href="pages/codedocumentation/mechanicscore.html#_CPPv4N6Marmot7Testing12checkIfEqualEKNSt7complexIdEEKNSt7complexIdEEKd">[4]</a>, <a href="pages/codedocumentation/mechanicscore.html#_CPPv4N6Marmot7Testing12checkIfEqualEKdKdKd">[5]</a>
@@ -10507,6 +10537,8 @@
       <li><a href="pages/codedocumentation/mechanicscore.html#_CPPv4N6Marmot7Testing16spinTurbokreiselERN6Marmot9Materials30MaterialPointSolverHypoElasticEdd">Marmot::Testing::spinTurbokreisel (C++ function)</a>
 </li>
       <li><a href="pages/codedocumentation/mechanicscore.html#_CPPv4N6Marmot7Testing23throwExceptionOnFailureEKbRKNSt6stringE">Marmot::Testing::throwExceptionOnFailure (C++ function)</a>
+</li>
+      <li><a href="pages/codedocumentation/meshfreecore.html#_CPPv4I0EN6Marmot7Testing16throwsLogicErrorEbRR4Call">Marmot::Testing::throwsLogicError (C++ function)</a>
 </li>
       <li><a href="pages/codedocumentation/finiteelementcore.html#_CPPv4N6Marmot7Testing22unitElementCoordinatesEiid">Marmot::Testing::unitElementCoordinates (C++ function)</a>
 </li>

@@ -15,7 +15,7 @@
         <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::indexI1</qualifiedname>
         <initializer>= 0</initializer>
         <briefdescription>
-<para>Position of <formula id="115">$I_1$</formula> or <formula id="116">$\bar I_1$</formula> in the invariant arrays. </para>
+<para>Position of <formula id="8">$I_1$</formula> or <formula id="9">$\bar I_1$</formula> in the invariant arrays. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -31,7 +31,7 @@
         <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::indexI2</qualifiedname>
         <initializer>= 1</initializer>
         <briefdescription>
-<para>Position of <formula id="279">$I_2$</formula> or <formula id="280">$\bar I_2$</formula> in the invariant arrays. </para>
+<para>Position of <formula id="10">$I_2$</formula> or <formula id="11">$\bar I_2$</formula> in the invariant arrays. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -47,7 +47,7 @@
         <qualifiedname>Marmot::ContinuumMechanics::Invariants::RightCauchyGreen::indexJ</qualifiedname>
         <initializer>= 2</initializer>
         <briefdescription>
-<para>Position of <formula id="77">$J$</formula> in the invariant arrays. </para>
+<para>Position of <formula id="12">$J$</formula> in the invariant arrays. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -73,7 +73,7 @@
           <declname>C</declname>
         </param>
         <briefdescription>
-<para>Second principal invariant <formula id="287">$I_2 = \tfrac{1}{2}\left(I_1^2 - \mathrm{tr}\,\boldsymbol C^2\right)$</formula>, evaluated as the sum of the principal 2x2 minors of <formula id="79">$\boldsymbol C$</formula>. </para>
+<para>Second principal invariant <formula id="19">$I_2 = \tfrac{1}{2}\left(I_1^2 - \mathrm{tr}\,\boldsymbol C^2\right)$</formula>, evaluated as the sum of the principal 2x2 minors of <formula id="0">$\boldsymbol C$</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -94,7 +94,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><formula id="279">$I_2$</formula>. </para>
+<simplesect kind="return"><para><formula id="10">$I_2$</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -128,13 +128,13 @@
           <defval>true</defval>
         </param>
         <briefdescription>
-<para>Compute the principal invariants <formula id="78">$(I_1, I_2, J)$</formula> of <formula id="79">$\boldsymbol C$</formula> and their derivatives w.r.t. <formula id="79">$\boldsymbol C$</formula> up to <computeroutput>Order</computeroutput>,. </para>
+<para>Compute the principal invariants <formula id="4">$(I_1, I_2, J)$</formula> of <formula id="0">$\boldsymbol C$</formula> and their derivatives w.r.t. <formula id="0">$\boldsymbol C$</formula> up to <computeroutput>Order</computeroutput>,. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="288">\[  \frac{\partial I_1}{\partial\boldsymbol C} = \boldsymbol I, \qquad
+<para><formula id="20">\[  \frac{\partial I_1}{\partial\boldsymbol C} = \boldsymbol I, \qquad
   \frac{\partial I_2}{\partial\boldsymbol C} = I_1\boldsymbol I - \boldsymbol C^T, \qquad
   \frac{\partial J}{\partial\boldsymbol C} = \frac{J}{2}\boldsymbol C^{-T},
-\]</formula>      <formula id="289">\[  \frac{\partial^2 I_2}{\partial C_{ij}\partial C_{kl}} = \delta_{ij}\delta_{kl} - \delta_{il}\delta_{jk},
+\]</formula>      <formula id="21">\[  \frac{\partial^2 I_2}{\partial C_{ij}\partial C_{kl}} = \delta_{ij}\delta_{kl} - \delta_{il}\delta_{jk},
   \qquad
   \frac{\partial^2 J}{\partial C_{ij}\partial C_{kl}} = \frac{J}{4}C^{-1}_{ji}C^{-1}_{lk} -
   \frac{J}{2}C^{-1}_{jk}C^{-1}_{li}.
@@ -169,7 +169,7 @@
 <parametername>withI2</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Pass <computeroutput>false</computeroutput> for a function that does not depend on <formula id="279">$I_2$</formula>, to skip its evaluation; <formula id="279">$I_2$</formula> and its first derivative are then zero and its second derivative is not meaningful. </para>
+<para>Pass <computeroutput>false</computeroutput> for a function that does not depend on <formula id="10">$I_2$</formula>, to skip its evaluation; <formula id="10">$I_2$</formula> and its first derivative are then zero and its second derivative is not meaningful. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -207,14 +207,14 @@
           <defval>true</defval>
         </param>
         <briefdescription>
-<para>Compute the isochoric invariants <formula id="75">$(\bar I_1, \bar I_2, J)$</formula> of <formula id="79">$\boldsymbol C$</formula>, i.e. the invariants of <formula id="81">$\bar{\boldsymbol C} = J^{-2/3}\boldsymbol C$</formula> together with <formula id="77">$J$</formula>, and their derivatives w.r.t. <formula id="79">$\boldsymbol C$</formula> up to <computeroutput>Order</computeroutput>,. </para>
+<para>Compute the isochoric invariants <formula id="5">$(\bar I_1, \bar I_2, J)$</formula> of <formula id="0">$\boldsymbol C$</formula>, i.e. the invariants of <formula id="22">$\bar{\boldsymbol C} = J^{-2/3}\boldsymbol C$</formula> together with <formula id="12">$J$</formula>, and their derivatives w.r.t. <formula id="0">$\boldsymbol C$</formula> up to <computeroutput>Order</computeroutput>,. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="290">\[  \frac{\partial\bar I_1}{\partial\boldsymbol C} = J^{-2/3}\left(\boldsymbol I -
+<para><formula id="23">\[  \frac{\partial\bar I_1}{\partial\boldsymbol C} = J^{-2/3}\left(\boldsymbol I -
   \frac{I_1}{3}\boldsymbol C^{-T}\right), \qquad
   \frac{\partial\bar I_2}{\partial\boldsymbol C} = J^{-4/3}\left(I_1\boldsymbol I - \boldsymbol C^T -
   \frac{2 I_2}{3}\boldsymbol C^{-T}\right).
-\]</formula> The derivatives of <formula id="116">$\bar I_1$</formula> and <formula id="280">$\bar I_2$</formula> are evaluated in this form, in which they vanish exactly at <formula id="291">$\boldsymbol C = \lambda\boldsymbol I$</formula>; assembling them from the derivatives of <formula id="78">$(I_1, I_2, J)$</formula> would leave the round-off of two large cancelling terms.</para>
+\]</formula> The derivatives of <formula id="9">$\bar I_1$</formula> and <formula id="11">$\bar I_2$</formula> are evaluated in this form, in which they vanish exactly at <formula id="24">$\boldsymbol C = \lambda\boldsymbol I$</formula>; assembling them from the derivatives of <formula id="4">$(I_1, I_2, J)$</formula> would leave the round-off of two large cancelling terms.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>Order</parametername>
@@ -245,7 +245,7 @@
 <parametername>withI2</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Pass <computeroutput>false</computeroutput> for a function that does not depend on <formula id="280">$\bar I_2$</formula>, to skip its evaluation; <formula id="280">$\bar I_2$</formula> and its first derivative are then zero and its second derivative is not meaningful. </para>
+<para>Pass <computeroutput>false</computeroutput> for a function that does not depend on <formula id="11">$\bar I_2$</formula>, to skip its evaluation; <formula id="11">$\bar I_2$</formula> and its first derivative are then zero and its second derivative is not meaningful. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -277,7 +277,7 @@
           <declname>a</declname>
         </param>
         <briefdescription>
-<para>Full second derivative <formula id="292">$\partial^2 x_a/\partial\boldsymbol C\partial\boldsymbol C$</formula> of one invariant, from the compact form in <computeroutput>inv</computeroutput>. </para>
+<para>Full second derivative <formula id="25">$\partial^2 x_a/\partial\boldsymbol C\partial\boldsymbol C$</formula> of one invariant, from the compact form in <computeroutput>inv</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -294,7 +294,7 @@
 <parametername>inv</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Invariants of <formula id="79">$\boldsymbol C$</formula> and their derivatives, from <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a346b0e003e52811d671b212d616b6ffc" kindref="member">computeInvariants</ref> or <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1afc6525696afeceb86c26ca8a61afce7f" kindref="member">computeIsochoricInvariants</ref>. </para>
+<para>Invariants of <formula id="0">$\boldsymbol C$</formula> and their derivatives, from <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a346b0e003e52811d671b212d616b6ffc" kindref="member">computeInvariants</ref> or <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1afc6525696afeceb86c26ca8a61afce7f" kindref="member">computeIsochoricInvariants</ref>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -306,7 +306,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><formula id="292">$\partial^2 x_a/\partial\boldsymbol C\partial\boldsymbol C$</formula>. </para>
+<simplesect kind="return"><para><formula id="25">$\partial^2 x_a/\partial\boldsymbol C\partial\boldsymbol C$</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -339,10 +339,10 @@
           <declname>inv</declname>
         </param>
         <briefdescription>
-<para>Chain rule from the scalar derivatives of <formula id="293">$f(\boldsymbol x)$</formula> to the derivatives of <formula id="294">$\Psi(\boldsymbol C) = f(\boldsymbol x(\boldsymbol C))$</formula> w.r.t. <formula id="79">$\boldsymbol C$</formula>,. </para>
+<para>Chain rule from the scalar derivatives of <formula id="26">$f(\boldsymbol x)$</formula> to the derivatives of <formula id="27">$\Psi(\boldsymbol C) = f(\boldsymbol x(\boldsymbol C))$</formula> w.r.t. <formula id="0">$\boldsymbol C$</formula>,. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="295">\[  \frac{\partial\Psi}{\partial\boldsymbol C} = \sum_a \frac{\partial f}{\partial x_a}
+<para><formula id="28">\[  \frac{\partial\Psi}{\partial\boldsymbol C} = \sum_a \frac{\partial f}{\partial x_a}
   \frac{\partial x_a}{\partial\boldsymbol C}, \qquad
   \frac{\partial^2\Psi}{\partial\boldsymbol C\partial\boldsymbol C} = \sum_{a,b}
   \frac{\partial^2 f}{\partial x_a\partial x_b}
@@ -371,7 +371,7 @@
 <parametername>f</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><formula id="296">$f$</formula> and its derivatives w.r.t. the invariants in <computeroutput>inv</computeroutput>. </para>
+<para><formula id="29">$f$</formula> and its derivatives w.r.t. the invariants in <computeroutput>inv</computeroutput>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -379,11 +379,11 @@
 <parametername>inv</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Invariants of <formula id="79">$\boldsymbol C$</formula> and their derivatives, from <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a346b0e003e52811d671b212d616b6ffc" kindref="member">computeInvariants</ref> or <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1afc6525696afeceb86c26ca8a61afce7f" kindref="member">computeIsochoricInvariants</ref>. </para>
+<para>Invariants of <formula id="0">$\boldsymbol C$</formula> and their derivatives, from <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a346b0e003e52811d671b212d616b6ffc" kindref="member">computeInvariants</ref> or <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1afc6525696afeceb86c26ca8a61afce7f" kindref="member">computeIsochoricInvariants</ref>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><formula id="297">$\Psi$</formula> for <computeroutput>Order</computeroutput> 0, the tuple <formula id="298">$(\Psi, \partial\Psi/\partial\boldsymbol C)$</formula> for <computeroutput>Order</computeroutput> 1 and the tuple  <formula id="299">$(\Psi, \partial\Psi/\partial\boldsymbol C, \partial^2\Psi/\partial\boldsymbol
+<simplesect kind="return"><para><formula id="30">$\Psi$</formula> for <computeroutput>Order</computeroutput> 0, the tuple <formula id="31">$(\Psi, \partial\Psi/\partial\boldsymbol C)$</formula> for <computeroutput>Order</computeroutput> 1 and the tuple  <formula id="32">$(\Psi, \partial\Psi/\partial\boldsymbol C, \partial^2\Psi/\partial\boldsymbol
 C\partial\boldsymbol C)$</formula> for <computeroutput>Order</computeroutput> 2. </para>
 </simplesect>
 </para>
@@ -394,14 +394,14 @@ C\partial\boldsymbol C)$</formula> for <computeroutput>Order</computeroutput> 2.
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Invariants of the right Cauchy-Green tensor <formula id="79">$\boldsymbol C$</formula> and their derivatives w.r.t. <formula id="79">$\boldsymbol C$</formula>, and the chain rule that turns the scalar derivatives of an isotropic function of these invariants into <formula id="274">$\partial\Psi/\partial\boldsymbol C$</formula> and <formula id="275">$\partial^2\Psi/\partial\boldsymbol C\partial\boldsymbol C$</formula>. </para>
+<para>Invariants of the right Cauchy-Green tensor <formula id="0">$\boldsymbol C$</formula> and their derivatives w.r.t. <formula id="0">$\boldsymbol C$</formula>, and the chain rule that turns the scalar derivatives of an isotropic function of these invariants into <formula id="1">$\partial\Psi/\partial\boldsymbol C$</formula> and <formula id="2">$\partial^2\Psi/\partial\boldsymbol C\partial\boldsymbol C$</formula>. </para>
     </briefdescription>
     <detaileddescription>
-<para>Two sets of three invariants <formula id="276">$\boldsymbol x$</formula> are available, the principal invariants <formula id="78">$(I_1, I_2, J)$</formula> (<ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a346b0e003e52811d671b212d616b6ffc" kindref="member">computeInvariants</ref>) and the isochoric invariants <formula id="75">$(\bar I_1, \bar I_2, J)$</formula> (<ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1afc6525696afeceb86c26ca8a61afce7f" kindref="member">computeIsochoricInvariants</ref>), with      <formula id="277">\[  I_1 = \mathrm{tr}\,\boldsymbol C, \qquad
+<para>Two sets of three invariants <formula id="3">$\boldsymbol x$</formula> are available, the principal invariants <formula id="4">$(I_1, I_2, J)$</formula> (<ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a346b0e003e52811d671b212d616b6ffc" kindref="member">computeInvariants</ref>) and the isochoric invariants <formula id="5">$(\bar I_1, \bar I_2, J)$</formula> (<ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1afc6525696afeceb86c26ca8a61afce7f" kindref="member">computeIsochoricInvariants</ref>), with      <formula id="6">\[  I_1 = \mathrm{tr}\,\boldsymbol C, \qquad
   I_2 = \tfrac{1}{2}\left(I_1^2 - \mathrm{tr}\,\boldsymbol C^2\right), \qquad
   J = \sqrt{\det\boldsymbol C}, \qquad
   \bar I_1 = J^{-2/3} I_1, \qquad \bar I_2 = J^{-4/3} I_2.
-\]</formula> All derivatives treat <formula id="79">$\boldsymbol C$</formula> as a general (not necessarily symmetric) tensor, i.e. they are the derivatives w.r.t. the nine independent components <formula id="278">$C_{ij}$</formula>, as obtained from automatic or complex-step differentiation.</para>
+\]</formula> All derivatives treat <formula id="0">$\boldsymbol C$</formula> as a general (not necessarily symmetric) tensor, i.e. they are the derivatives w.r.t. the nine independent components <formula id="7">$C_{ij}$</formula>, as obtained from automatic or complex-step differentiation.</para>
 <para>A model only provides a scalar function with its scalar derivatives (<ref refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_scalar_derivatives" kindref="compound">ScalarDerivatives</ref>); the tensor algebra is written once, in the two functions computing the invariants and in <ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1a8ef6cd4ea877b33a66232e915dd0b051" kindref="member">composeWithInvariants</ref>: <programlisting><codeline><highlight class="keyword">using<sp/>namespace<sp/></highlight><highlight class="normal"><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green" kindref="compound">Marmot::ContinuumMechanics::Invariants::RightCauchyGreen</ref>;</highlight></codeline>
 <codeline><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>inv<sp/>=<sp/><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1afc6525696afeceb86c26ca8a61afce7f" kindref="member">computeIsochoricInvariants&lt; 2 &gt;</ref>(<sp/>C<sp/>);</highlight></codeline>
 <codeline><highlight class="normal"><ref refid="struct_marmot_1_1_continuum_mechanics_1_1_invariants_1_1_right_cauchy_green_1_1_scalar_derivatives" kindref="compound">ScalarDerivatives&lt; double, 2 &gt;</ref><sp/>f;<sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>f(<sp/>Ibar1,<sp/>Ibar2,<sp/>J<sp/>),<sp/>its<sp/>gradient<sp/>and<sp/>Hessian</highlight><highlight class="normal"></highlight></codeline>

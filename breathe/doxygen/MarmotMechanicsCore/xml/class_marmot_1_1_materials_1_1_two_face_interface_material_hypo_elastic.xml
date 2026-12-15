@@ -666,7 +666,7 @@
 <para>Solve the traction equilibrium of the faces for the increment z of the normal-gradient jump. </para>
         </briefdescription>
         <detaileddescription>
-<para>See the local solve in the description of the class. The traction of a face is <formula id="66">$(P : \sigma) n$</formula>, where the projection <formula id="67">$P$</formula> selects the part of the stress that has to be in equilibrium.</para>
+<para>See the local solve in the description of the class. The traction of a face is <formula id="20">$(P : \sigma) n$</formula>, where the projection <formula id="21">$P$</formula> selects the part of the stress that has to be in equilibrium.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">layer</parametername>
@@ -727,7 +727,7 @@
           <declname>tractionProjection</declname>
         </param>
         <briefdescription>
-<para>Tangent over x after the static condensation of z, <formula id="65">$K = p_x - p_z \langle Q \rangle^{-1} r_x$</formula>, for the tangents <formula id="68">$P : C^\pm$</formula> of the faces. </para>
+<para>Tangent over x after the static condensation of z, <formula id="19">$K = p_x - p_z \langle Q \rangle^{-1} r_x$</formula>, for the tangents <formula id="22">$P : C^\pm$</formula> of the faces. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -835,7 +835,7 @@
           <declname>C</declname>
         </param>
         <briefdescription>
-<para>Acoustic tensor <formula id="62">$ Q_{ik} = n_j C_{ijkl} n_l $</formula> of a face. </para>
+<para>Acoustic tensor <formula id="16">$ Q_{ik} = n_j C_{ijkl} n_l $</formula> of a face. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -878,7 +878,7 @@
           <declname>C</declname>
         </param>
         <briefdescription>
-<para>Tangent <formula id="63">$P : C$</formula> of the projected stress of a face. </para>
+<para>Tangent <formula id="17">$P : C$</formula> of the projected stress of a face. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -925,7 +925,7 @@
           <declname>tractionProjection</declname>
         </param>
         <briefdescription>
-<para>Averaged acoustic tensor <formula id="64">$\langle Q \rangle = \tfrac{1}{2}(n (P : C^+) n + n (P : C^-) n)$</formula>, the Jacobian of the traction mismatch with respect to z. </para>
+<para>Averaged acoustic tensor <formula id="18">$\langle Q \rangle = \tfrac{1}{2}(n (P : C^+) n + n (P : C^-) n)$</formula>, the Jacobian of the traction mismatch with respect to z. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -1072,16 +1072,16 @@
 <para>Common base of the hypoelastic interface materials whose two faces carry their own state. </para>
     </briefdescription>
     <detaileddescription>
-<para>The interface layer of thickness <formula id="46">$h$</formula> is represented by its two faces, the face <formula id="47">$+$</formula> (the top face of the element) and the face <formula id="48">$-$</formula> (the bottom face). Their surface gradients <formula id="49">$A^+$</formula> and <formula id="50">$A^-$</formula> drive two embedded bulk materials, one per face, created from the same registered hypoelastic material. Each face carries its own state variables and its own committed Cauchy stress.</para>
-<para>The displacement gradient of a face is    <formula id="51">\[  G^\pm = A^\pm + g^\pm \otimes n , \qquad g^\pm = \bar{g} \pm \tfrac{1}{2} z ,
+<para>The interface layer of thickness <formula id="0">$h$</formula> is represented by its two faces, the face <formula id="1">$+$</formula> (the top face of the element) and the face <formula id="2">$-$</formula> (the bottom face). Their surface gradients <formula id="3">$A^+$</formula> and <formula id="4">$A^-$</formula> drive two embedded bulk materials, one per face, created from the same registered hypoelastic material. Each face carries its own state variables and its own committed Cauchy stress.</para>
+<para>The displacement gradient of a face is    <formula id="5">\[  G^\pm = A^\pm + g^\pm \otimes n , \qquad g^\pm = \bar{g} \pm \tfrac{1}{2} z ,
   \qquad \bar{g} = \frac{1}{\ell} \left( w - \bar{A} \, d_\tau \right) ,
-\]</formula> with the displacement jump <formula id="52">$w = u^+ - u^-$</formula>, the average surface gradient <formula id="53">$\bar{A} = (A^+ + A^-)/2$</formula>, the normal separation <formula id="54">$\ell$</formula> and the tangential separation <formula id="55">$d_\tau$</formula> of the connector from the face <formula id="48">$-$</formula> to the face <formula id="47">$+$</formula>, and the jump <formula id="56">$z$</formula> of the normal gradient between the faces. All of them are increments of the current increment. The derived materials determine <formula id="56">$z$</formula> from the equilibrium of the tractions of the two faces and condense it.</para>
-<para>The class provides what the derived materials have in common: the two face materials, the layout of the state variables, the kinematics of the layer, the trial evaluation of the faces, the local solve for <formula id="56">$z$</formula>, the commit of their state, the generalized stress and the static condensation of <formula id="56">$z$</formula>. It is not used on its own. The derived materials differ in the part of the stress that has to be in equilibrium: the whole stress, or its deviator if the pressure is an independent field.</para>
-<para><simplesect kind="par"><title>Local solve</title><para>The increment <formula id="56">$z$</formula> is determined from the traction equilibrium <formula id="57">$r(z) = t^+(z) - t^-(z) = 0$</formula> of the faces, by a Newton iteration with the averaged acoustic tensor <formula id="58">$\langle Q \rangle = \tfrac{1}{2}(n C^+ n + n C^- n)$</formula> as Jacobian. <formula id="59">$\langle Q \rangle$</formula> stays invertible where the acoustic tensor of one face degenerates, for instance at yield. The policy is the same for all derived materials:<itemizedlist>
-<listitem><para>The iteration starts from <formula id="60">$z = 0$</formula> in every increment. <formula id="56">$z$</formula> is an increment, like <formula id="61">$\bar g$</formula>; the <formula id="56">$z$</formula> of the last increment has the wrong sign at a load reversal, and applied to a zero increment it would move faces that should not move.</para>
+\]</formula> with the displacement jump <formula id="6">$w = u^+ - u^-$</formula>, the average surface gradient <formula id="7">$\bar{A} = (A^+ + A^-)/2$</formula>, the normal separation <formula id="8">$\ell$</formula> and the tangential separation <formula id="9">$d_\tau$</formula> of the connector from the face <formula id="2">$-$</formula> to the face <formula id="1">$+$</formula>, and the jump <formula id="10">$z$</formula> of the normal gradient between the faces. All of them are increments of the current increment. The derived materials determine <formula id="10">$z$</formula> from the equilibrium of the tractions of the two faces and condense it.</para>
+<para>The class provides what the derived materials have in common: the two face materials, the layout of the state variables, the kinematics of the layer, the trial evaluation of the faces, the local solve for <formula id="10">$z$</formula>, the commit of their state, the generalized stress and the static condensation of <formula id="10">$z$</formula>. It is not used on its own. The derived materials differ in the part of the stress that has to be in equilibrium: the whole stress, or its deviator if the pressure is an independent field.</para>
+<para><simplesect kind="par"><title>Local solve</title><para>The increment <formula id="10">$z$</formula> is determined from the traction equilibrium <formula id="11">$r(z) = t^+(z) - t^-(z) = 0$</formula> of the faces, by a Newton iteration with the averaged acoustic tensor <formula id="12">$\langle Q \rangle = \tfrac{1}{2}(n C^+ n + n C^- n)$</formula> as Jacobian. <formula id="13">$\langle Q \rangle$</formula> stays invertible where the acoustic tensor of one face degenerates, for instance at yield. The policy is the same for all derived materials:<itemizedlist>
+<listitem><para>The iteration starts from <formula id="14">$z = 0$</formula> in every increment. <formula id="10">$z$</formula> is an increment, like <formula id="15">$\bar g$</formula>; the <formula id="10">$z$</formula> of the last increment has the wrong sign at a load reversal, and applied to a zero increment it would move faces that should not move.</para>
 </listitem><listitem><para>Each step is shortened by a backtracking line search, because a full step can cross a kink of the yield surface and increase the residual. Past such a kink the residual need not decrease along the Newton direction, although the iteration converges, so if no trial step reduces it the smallest trial step is taken.</para>
 </listitem><listitem><para>Once the residual is below the tolerance, one more Newton step takes it to round-off. Since every evaluation starts from zero, the solution would otherwise vary within the tolerance between evaluations at nearly the same deformation, and the global Newton iteration would see this variation as noise.</para>
-</listitem><listitem><para>If the residual has not reached the tolerance, the best iterate is accepted. Near perfect plasticity both faces sit on the yield surface, their deviatoric tractions stop responding to <formula id="56">$z$</formula>, and the nonlinear condition may have no solution. The condensed tangent still imposes the linearized condition, and the global Newton iteration carries the remaining imbalance.</para>
+</listitem><listitem><para>If the residual has not reached the tolerance, the best iterate is accepted. Near perfect plasticity both faces sit on the yield surface, their deviatoric tractions stop responding to <formula id="10">$z$</formula>, and the nonlinear condition may have no solution. The condensed tangent still imposes the linearized condition, and the global Newton iteration carries the remaining imbalance.</para>
 </listitem></itemizedlist>
 </para>
 </simplesect>

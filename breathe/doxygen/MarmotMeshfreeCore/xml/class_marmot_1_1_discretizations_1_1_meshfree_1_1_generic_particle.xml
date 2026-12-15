@@ -34,7 +34,7 @@
         <name>_centerReferenceIntermediate</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::GenericParticle::_centerReferenceIntermediate</qualifiedname>
         <briefdescription>
-<para>Center coordinates <formula id="241">$ \boldsymbol{Y}_c $</formula> in the reference intermediate configuration. </para>
+<para>Center coordinates <formula id="152">$ \boldsymbol{Y}_c $</formula> in the reference intermediate configuration. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -49,7 +49,7 @@
         <name>_volReferenceIntermediate</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::GenericParticle::_volReferenceIntermediate</qualifiedname>
         <briefdescription>
-<para>Volume <formula id="346">$ V_Y $</formula> in the reference intermediate configuration (the integration weight of the VCI integrals). </para>
+<para>Volume <formula id="380">$ V_Y $</formula> in the reference intermediate configuration (the integration weight of the VCI integrals). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -109,7 +109,7 @@
         <name>_vciOrder</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::GenericParticle::_vciOrder</qualifiedname>
         <briefdescription>
-<para>Order <formula id="31">$ k $</formula> of the VCI polynomial basis. </para>
+<para>Order <formula id="183">$ k $</formula> of the VCI polynomial basis. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -124,7 +124,7 @@
         <name>_nVCIConstraints</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::GenericParticle::_nVCIConstraints</qualifiedname>
         <briefdescription>
-<para>Number of VCI constraints <formula id="223">$ n_C $</formula> (size of the basis). </para>
+<para>Number of VCI constraints <formula id="131">$ n_C $</formula> (size of the basis). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -139,7 +139,7 @@
         <name>_P</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::GenericParticle::_P</qualifiedname>
         <briefdescription>
-<para>VCI basis <formula id="350">$ P_C $</formula> at the particle center, size <formula id="223">$ n_C $</formula>. </para>
+<para>VCI basis <formula id="384">$ P_C $</formula> at the particle center, size <formula id="131">$ n_C $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -156,7 +156,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>Gradient <formula id="351">$ \partial P_C / \partial Y_i $</formula> at the particle center, <formula id="352">$ n_C \times n_{\text{dim}} $</formula>. </para>
+<para>Gradient <formula id="385">$ \partial P_C / \partial Y_i $</formula> at the particle center, <formula id="386">$ n_C \times n_{\text{dim}} $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -169,7 +169,7 @@
         <name>_N</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::GenericParticle::_N</qualifiedname>
         <briefdescription>
-<para>The vector of trial shape functions <formula id="205">$ N_A $</formula> ( <formula id="353">$ 1 \times n_{\text{nodes}} $</formula>). </para>
+<para>The vector of trial shape functions <formula id="113">$ N_A $</formula> ( <formula id="387">$ 1 \times n_{\text{nodes}} $</formula>). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -186,7 +186,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>The matrix of trial shape functions gradients <formula id="237">$ \partial N_A / \partial Y_i $</formula> ( <formula id="354">$ n_{\text{dim}} \times n_{\text{nodes}} $</formula>) </para>
+<para>The matrix of trial shape functions gradients <formula id="147">$ \partial N_A / \partial Y_i $</formula> ( <formula id="388">$ n_{\text{dim}} \times n_{\text{nodes}} $</formula>) </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -199,7 +199,7 @@
         <name>_T</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::GenericParticle::_T</qualifiedname>
         <briefdescription>
-<para>The vector of test shape functions <formula id="90">$ T_A $</formula> ( <formula id="353">$ 1 \times n_{\text{nodes}} $</formula>). </para>
+<para>The vector of test shape functions <formula id="35">$ T_A $</formula> ( <formula id="387">$ 1 \times n_{\text{nodes}} $</formula>). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -216,7 +216,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>The matrix of test shape functions gradients <formula id="341">$ \partial T_A / \partial Y_i $</formula> ( <formula id="354">$ n_{\text{dim}} \times n_{\text{nodes}} $</formula>), including the VCI correction </para>
+<para>The matrix of test shape functions gradients <formula id="375">$ \partial T_A / \partial Y_i $</formula> ( <formula id="388">$ n_{\text{dim}} \times n_{\text{nodes}} $</formula>), including the VCI correction </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -258,12 +258,12 @@
 <para>Set the VCI order, resize the VCI basis and evaluate it at the current particle center. </para>
         </briefdescription>
         <detaileddescription>
-<para>The number of constraints is the number of monomials of degree <formula id="333">$ \le $</formula> <computeroutput>order</computeroutput> in nDim variables (Math::computeSizeOfMonomialBasisVector()). The basis is evaluated right away, since VCI may run before the first accepted increment updates it. <parameterlist kind="param"><parameteritem>
+<para>The number of constraints is the number of monomials of degree <formula id="191">$ \le $</formula> <computeroutput>order</computeroutput> in nDim variables (Math::computeSizeOfMonomialBasisVector()). The basis is evaluated right away, since VCI may run before the first accepted increment updates it. <parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">order</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The VCI order <formula id="31">$ k $</formula>. </para>
+<para>The VCI order <formula id="183">$ k $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -359,7 +359,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="146" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="421" bodyend="435"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="146" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="422" bodyend="436"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a373cd53965f7ccdce967e07094732867" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -520,7 +520,7 @@
         <qualifiedname>Marmot::Discretizations::Meshfree::GenericParticle::updateShapeFunctions</qualifiedname>
         <reimplements refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aa251cced6fef8cf7f8bca3ba8855b4aa">updateShapeFunctions</reimplements>
         <briefdescription>
-<para>Evaluate <formula id="205">$ N_A $</formula> and <formula id="237">$ \partial N_A / \partial Y_i $</formula> at the particle center (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1abd48d31d107de4ea2bddfc21f40b83f9" kindref="member">getCenterCoordinates()</ref>) with the assigned kernel functions; the test functions are set equal to the trial functions, which resets any previous VCI correction. </para>
+<para>Evaluate <formula id="113">$ N_A $</formula> and <formula id="147">$ \partial N_A / \partial Y_i $</formula> at the particle center (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1abd48d31d107de4ea2bddfc21f40b83f9" kindref="member">getCenterCoordinates()</ref>) with the assigned kernel functions; the test functions are set equal to the trial functions, which resets any previous VCI correction. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -750,7 +750,7 @@
 <parametername direction="out">vec</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Array of <formula id="212">$ n_{\text{nodes}} $</formula> values. </para>
+<para>Array of <formula id="120">$ n_{\text{nodes}} $</formula> values. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -784,7 +784,7 @@
           <declname>coordinates</declname>
         </param>
         <briefdescription>
-<para>The shape functions linearized about the center, from the trial functions <formula id="205">$ N_A $</formula> and gradients <formula id="237">$ \partial N_A / \partial Y_i $</formula> at the center (see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a82f97f4f249f05b54cdf68abc63f8069" kindref="member">Particle::getInterpolationVectorLinearizedAboutCenter()</ref>). </para>
+<para>The shape functions linearized about the center, from the trial functions <formula id="113">$ N_A $</formula> and gradients <formula id="147">$ \partial N_A / \partial Y_i $</formula> at the center (see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a82f97f4f249f05b54cdf68abc63f8069" kindref="member">Particle::getInterpolationVectorLinearizedAboutCenter()</ref>); <formula id="113">$ N_A $</formula> alone for a deactivated particle, which translates with its center. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -792,7 +792,7 @@
 <parametername direction="out">vec</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Array of <formula id="212">$ n_{\text{nodes}} $</formula> values. </para>
+<para>Array of <formula id="120">$ n_{\text{nodes}} $</formula> values. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -808,7 +808,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="290" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="290" bodyend="301"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="291" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="291" bodyend="302"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a1b6a63e40fcbbec2b64deb7d5f0eda92" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -838,7 +838,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="305" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="305" bodyend="305"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="306" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="306" bodyend="306"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a2fcab76d899065e56dacdf579636457b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>int</type>
@@ -857,7 +857,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="309" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="309" bodyend="312"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="310" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="310" bodyend="313"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a3f917f365fd52aae1e84384d91fb9774" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>int</type>
@@ -870,13 +870,13 @@
 <para>Get the number of VCI constraints. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para><formula id="223">$ n_C $</formula>. </para>
+<para><simplesect kind="return"><para><formula id="131">$ n_C $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="317" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="317" bodyend="317"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="318" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="318" bodyend="318"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a4849737164c12f16c82d3351aaf12d12" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -898,7 +898,7 @@
           <declname>boundaryFaceID</declname>
         </param>
         <briefdescription>
-<para>Not available: the boundary integral needs the physics-specific kinematics ( <formula id="355">$ dY/dX $</formula>). </para>
+<para>Not available: the boundary integral needs the physics-specific kinematics ( <formula id="389">$ dY/dX $</formula>). </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -939,7 +939,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="326" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="326" bodyend="334"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="327" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="327" bodyend="335"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a8150f44feb4d2160f1d87ac4600710b6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -953,7 +953,7 @@
           <declname>R_AiC_RowMajor</declname>
         </param>
         <briefdescription>
-<para>Accumulate <formula id="356">$ R_{AiC} \mathrel{+}= \partial_i T_A\, P_C\, V_Y $</formula>. </para>
+<para>Accumulate <formula id="390">$ R_{AiC} \mathrel{+}= \partial_i T_A\, P_C\, V_Y $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -961,7 +961,7 @@
 <parametername direction="inout">R_AiC_RowMajor</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Row-major array <formula id="217">$ n_{\text{nodes}} \times n_{\text{dim}} \times n_C $</formula>. </para>
+<para>Row-major array <formula id="125">$ n_{\text{nodes}} \times n_{\text{dim}} \times n_C $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -969,7 +969,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="340" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="340" bodyend="349"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="341" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="341" bodyend="350"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1ac791911a6e9d21b9d30dcc40baef21c2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -983,7 +983,7 @@
           <declname>R_AiC_RowMajor</declname>
         </param>
         <briefdescription>
-<para>Accumulate <formula id="357">$ R_{AiC} \mathrel{+}= T_A\, \partial_i P_C\, V_Y $</formula>. </para>
+<para>Accumulate <formula id="391">$ R_{AiC} \mathrel{+}= T_A\, \partial_i P_C\, V_Y $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -991,7 +991,7 @@
 <parametername direction="inout">R_AiC_RowMajor</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Row-major array <formula id="217">$ n_{\text{nodes}} \times n_{\text{dim}} \times n_C $</formula>. </para>
+<para>Row-major array <formula id="125">$ n_{\text{nodes}} \times n_{\text{dim}} \times n_C $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -999,7 +999,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="355" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="355" bodyend="364"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="356" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="356" bodyend="365"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1ab3589dd2ec5a93ebe4f73bde53b4963d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -1013,7 +1013,7 @@
           <declname>mMatrix_ACD_RowMajor</declname>
         </param>
         <briefdescription>
-<para>Accumulate <formula id="358">$ M_{ACD} \mathrel{+}= \chi_A P_C P_D V_Y $</formula>, with <formula id="359">$ \chi_A = 1 $</formula> if the particle center is in the support of kernel function <formula id="17">$ A $</formula>, else 0. </para>
+<para>Accumulate <formula id="392">$ M_{ACD} \mathrel{+}= \chi_A P_C P_D V_Y $</formula>, with <formula id="393">$ \chi_A = 1 $</formula> if the particle center is in the support of kernel function <formula id="33">$ A $</formula>, else 0. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -1021,7 +1021,7 @@
 <parametername direction="inout">mMatrix_ACD_RowMajor</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Row-major array <formula id="219">$ n_{\text{nodes}} \times n_C \times n_C $</formula>. </para>
+<para>Row-major array <formula id="127">$ n_{\text{nodes}} \times n_C \times n_C $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1029,7 +1029,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="371" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="371" bodyend="383"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="372" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="372" bodyend="384"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1ad83d3ce1b30df998ca5561f638d7604b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -1043,7 +1043,7 @@
           <declname>eta_AiC_RowMajor</declname>
         </param>
         <briefdescription>
-<para>Add the VCI correction to the test function gradients, <formula id="349">$ \partial_i T_A \mathrel{+}= \chi_A \sum_C \eta_{AiC} P_C $</formula>. </para>
+<para>Add the VCI correction to the test function gradients, <formula id="383">$ \partial_i T_A \mathrel{+}= \chi_A \sum_C \eta_{AiC} P_C $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para>The correction is added to the current test function gradients, so it is meant to be applied once after <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a39e8d27ba2d021c46dbc91a2edfa963f" kindref="member">updateShapeFunctions()</ref> (which resets them). <parameterlist kind="param"><parameteritem>
@@ -1051,7 +1051,7 @@
 <parametername direction="in">eta_AiC_RowMajor</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Row-major array <formula id="217">$ n_{\text{nodes}} \times n_{\text{dim}} \times n_C $</formula>. </para>
+<para>Row-major array <formula id="125">$ n_{\text{nodes}} \times n_{\text{dim}} \times n_C $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1059,7 +1059,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="392" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="392" bodyend="404"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="393" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="393" bodyend="405"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1ab411ab07b9238c4e6b672f03d4d05fa9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>Marmot::Utilities::StateView</type>
@@ -1112,7 +1112,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="413" column="42" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="413" bodyend="417"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="414" column="42" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="414" bodyend="418"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1120,15 +1120,15 @@
     </briefdescription>
     <detaileddescription>
 <para><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle" kindref="compound">GenericParticle</ref> implements the parts of the <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle" kindref="compound">Particle</ref> interface that do not depend on the physics:<itemizedlist>
-<listitem><para>the geometry of a point particle: a single vertex at the center <formula id="241">$ \boldsymbol{Y}_c $</formula> in the reference intermediate configuration (the last accepted configuration), shape &quot;point&quot;;</para>
-</listitem><listitem><para>the shape functions: <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a39e8d27ba2d021c46dbc91a2edfa963f" kindref="member">updateShapeFunctions()</ref> evaluates the trial functions <formula id="205">$ N_A $</formula> and their gradients <formula id="237">$ \partial N_A / \partial Y_i $</formula> at the center (direct nodal integration); the test functions <formula id="90">$ T_A $</formula>, <formula id="341">$ \partial T_A / \partial Y_i $</formula> start as copies of them (Bubnov-Galerkin) and are changed only by the VCI correction (Petrov-Galerkin). Derived classes (e.g., the SQCNI particles) may replace the gradients by smoothed ones;</para>
+<listitem><para>the geometry of a point particle: a single vertex at the center <formula id="152">$ \boldsymbol{Y}_c $</formula> in the reference intermediate configuration (the last accepted configuration), shape &quot;point&quot;;</para>
+</listitem><listitem><para>the shape functions: <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a39e8d27ba2d021c46dbc91a2edfa963f" kindref="member">updateShapeFunctions()</ref> evaluates the trial functions <formula id="113">$ N_A $</formula> and their gradients <formula id="147">$ \partial N_A / \partial Y_i $</formula> at the center (direct nodal integration); the test functions <formula id="35">$ T_A $</formula>, <formula id="375">$ \partial T_A / \partial Y_i $</formula> start as copies of them (Bubnov-Galerkin) and are changed only by the VCI correction (Petrov-Galerkin). Derived classes (e.g., the SQCNI particles) may replace the gradients by smoothed ones;</para>
 </listitem><listitem><para>the property &quot;VCI order&quot; and the particle contributions to the variationally consistent integration (VCI) of Chen, Hillman and Rüter (2013).</para>
 </listitem></itemizedlist>
 </para>
-<para><bold>VCI.</bold> For the VCI order <formula id="31">$ k $</formula>, the basis <formula id="342">$ \boldsymbol{P}(\boldsymbol{Y}) $</formula> is the complete monomial basis of degree <formula id="343">$ \le k $</formula> in <formula id="344">$ n_{\text{dim}} $</formula> variables (Math::computeMonomialBasis()), with <formula id="345">$ n_C = \binom{k + n_{\text{dim}}}{n_{\text{dim}}} $</formula> entries, evaluated at the particle center. With the particle volume <formula id="346">$ V_Y $</formula> in the reference intermediate configuration as the integration weight, the particle contributes     <formula id="347">\[  \int \partial_i T_A\, P_C \,dV \approx \partial_i T_A\, P_C\, V_Y, \qquad
+<para><bold>VCI.</bold> For the VCI order <formula id="183">$ k $</formula>, the basis <formula id="376">$ \boldsymbol{P}(\boldsymbol{Y}) $</formula> is the complete monomial basis of degree <formula id="377">$ \le k $</formula> in <formula id="378">$ n_{\text{dim}} $</formula> variables (Math::computeMonomialBasis()), with <formula id="379">$ n_C = \binom{k + n_{\text{dim}}}{n_{\text{dim}}} $</formula> entries, evaluated at the particle center. With the particle volume <formula id="380">$ V_Y $</formula> in the reference intermediate configuration as the integration weight, the particle contributes     <formula id="381">\[  \int \partial_i T_A\, P_C \,dV \approx \partial_i T_A\, P_C\, V_Y, \qquad
   \int T_A\, \partial_i P_C \,dV \approx T_A\, \partial_i P_C\, V_Y, \qquad
   M_{ACD} \approx \chi_A\, P_C\, P_D\, V_Y,
-\]</formula> where <formula id="348">$ \chi_A \in \{0, 1\} $</formula> indicates whether the particle center is in the support of kernel function <formula id="17">$ A $</formula>. The correction assigned by <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1ad83d3ce1b30df998ca5561f638d7604b" kindref="member">vci_assignTestFunctionCorrectionTerms()</ref> is <formula id="349">$ \partial_i T_A \mathrel{+}= \chi_A \sum_C \eta_{AiC} P_C $</formula>. The boundary integral depends on the kinematics of the physics and is left to the derived classes.</para>
+\]</formula> where <formula id="382">$ \chi_A \in \{0, 1\} $</formula> indicates whether the particle center is in the support of kernel function <formula id="33">$ A $</formula>. The correction assigned by <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1ad83d3ce1b30df998ca5561f638d7604b" kindref="member">vci_assignTestFunctionCorrectionTerms()</ref> is <formula id="383">$ \partial_i T_A \mathrel{+}= \chi_A \sum_C \eta_{AiC} P_C $</formula>. The boundary integral depends on the kinematics of the physics and is left to the derived classes.</para>
 <para>Derived classes must keep <computeroutput>_centerReferenceIntermediate</computeroutput>, <computeroutput>_volReferenceIntermediate</computeroutput>, <computeroutput>_P</computeroutput> and <computeroutput>_P_Gradient</computeroutput> up to date in <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a7a9a889fbae0e7b252333e5b9736243d" kindref="member">acceptStateAndPosition()</ref>.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
@@ -1172,7 +1172,7 @@
         <link refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle"/>
       </node>
     </collaborationgraph>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="76" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="76" bodyend="418"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" line="76" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h" bodystart="76" bodyend="419"/>
     <listofallmembers>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a18b8a188152ce8ee494103dfcddb6356" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>_assignedKernelFunctions</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1ab6bb4066457261748480e7d7262cc13d" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>_centerCoordinatesUndeformed</name></member>
@@ -1190,6 +1190,7 @@
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1ab65b92846f1be0f4eed8be3cd8ff1bf9" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>_vciOrder</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a82ada1080de6d746c688896732f72539" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>_volReferenceIntermediate</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a7a9a889fbae0e7b252333e5b9736243d" prot="public" virt="pure-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>acceptStateAndPosition</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ace2766e3a4c664f81c72d85e53efef58" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>assignDeactivationStateVar</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1ad946002e3ffb0f2e6c6a885195bf45d0" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>assignMeshfreeKernelFunctions</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a695b0ec37ec3e51e766bb9b12dd38813" prot="public" virt="pure-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>assignStateVars</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1abf6cf34751b3791f91a25d592ee9cc95" prot="public" virt="pure-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>computeBodyLoad</name></member>
@@ -1201,6 +1202,9 @@
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a40998dc96a9fdb8d7a722d9359cedab5" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>computeLumpedMomentum</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a153da1e94e222703cfe32025067e320b" prot="public" virt="pure-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>computePhysicsKernels</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a6a23907b325ea1016f0190d158e00ec8" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>computePhysicsKernelsExplicit</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aaa1dc5574ae24eb310e22b78458822c0" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>deactivate</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a8c2a3ea986cd5e987854c3aab6da97a0" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>deactivationStateName</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1acb34f5944589f8177c460e3fc6d4ad58" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>deactivationStateView</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aab0d22df342729365537585c8b3a6517" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>describeStiffness</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1afe621812138785a00d89d5477d973196" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>GenericParticle</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1abd48d31d107de4ea2bddfc21f40b83f9" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>getCenterCoordinates</name></member>
@@ -1224,8 +1228,11 @@
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a1778204a3ee3ea3512506ddfcbdd043e" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>getVisualizationVertexCoordinates</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a079069bee25014d8ffbc1a533c563bab" prot="public" virt="pure-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>getVolumeUndeformed</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a13850f7f8c70e4bf1472164a059c6732" prot="public" virt="pure-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>initializeYourself</name></member>
-      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a2446c83aae573d561a9b358641c9c605" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>interpolationVectorLinearizedAboutCenter</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ac83ebfa2c567451faedaddd9eb1ca4d7" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>interpolationVectorLinearizedAboutCenter</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a530d8f71283085ede245ef4626a223a1" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>isDeactivated</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a35c14cf5ce1997606ed6f31a52860496" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>numberOfStateVarsWithDeactivation</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a3e0a311f869ebad9df640e91a74c88a8" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>Particle</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ae0a2d430f8d5488e27be2773cb06e09e" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>refuseIfDeactivated</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a2f273397ca5e3019269f9dae06dd95d8" prot="public" virt="pure-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>setInitialCondition</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a373cd53965f7ccdce967e07094732867" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>setProperties</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a834578ad98e8767909b63be9a2ef323f" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>setProperty</name></member>

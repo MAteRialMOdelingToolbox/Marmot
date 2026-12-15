@@ -11,7 +11,7 @@
         <name>C10</name>
         <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh::C10</qualifiedname>
         <briefdescription>
-<para>Parameter <formula id="104">$C_{10}$</formula>. </para>
+<para>Parameter <formula id="193">$C_{10}$</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -26,7 +26,7 @@
         <name>C20</name>
         <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh::C20</qualifiedname>
         <briefdescription>
-<para>Parameter <formula id="105">$C_{20}$</formula>. </para>
+<para>Parameter <formula id="194">$C_{20}$</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -41,7 +41,7 @@
         <name>C30</name>
         <qualifiedname>Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions::Isochoric::Yeoh::C30</qualifiedname>
         <briefdescription>
-<para>Parameter <formula id="106">$C_{30}$</formula>. </para>
+<para>Parameter <formula id="195">$C_{30}$</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -90,7 +90,7 @@
           <declname>xBar</declname>
         </param>
         <briefdescription>
-<para>Value and derivatives up to <computeroutput>Order</computeroutput> w.r.t. <formula id="75">$(\bar I_1, \bar I_2, J)$</formula>. </para>
+<para>Value and derivatives up to <computeroutput>Order</computeroutput> w.r.t. <formula id="5">$(\bar I_1, \bar I_2, J)$</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -98,7 +98,7 @@
 <parametername>xBar</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kindref="compound">Isochoric</ref> invariants <formula id="75">$(\bar I_1, \bar I_2, J)$</formula>. </para>
+<para><ref refid="namespace_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_energy_density_functions_1_1_isochoric" kindref="compound">Isochoric</ref> invariants <formula id="5">$(\bar I_1, \bar I_2, J)$</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>

@@ -11,7 +11,7 @@
         <name>points</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::ParticleSectionIntegrals::FaceQuadrature::points</qualifiedname>
         <briefdescription>
-<para>the points <formula id="74">$ \boldsymbol{Y}_g $</formula>, nDim x nPointsPerFace </para>
+<para>the points <formula id="18">$ \boldsymbol{Y}_g $</formula>, nDim x nPointsPerFace </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -26,7 +26,7 @@
         <name>n_dA</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::ParticleSectionIntegrals::FaceQuadrature::n_dA</qualifiedname>
         <briefdescription>
-<para>the share of each point, <formula id="60">$ n_{f,i}\,dA_f $</formula> / nPointsPerFace (without the weight) </para>
+<para>the share of each point, <formula id="4">$ n_{f,i}\,dA_f $</formula> / nPointsPerFace (without the weight) </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -39,8 +39,8 @@
 <para>The quadrature of one face: its points and the share of each point in the area vector of the face. </para>
     </briefdescription>
     <detaileddescription>
-<para>A face integral <formula id="92">$ \int_f g\, w\, n_i\, dA $</formula> is  <formula id="93">$ \sum_g g(\boldsymbol{Y}_g)\,
-w(\boldsymbol{Y}_g)\, $</formula> <computeroutput><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_section_integrals_1_1_face_quadrature_1a044fc6eaf1146160f54a2d707a41fcdb" kindref="member">n_dA( i )</ref></computeroutput>, with the weight <formula id="94">$ w $</formula> of the section (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_section_integrals_1ae01fa8e68af02c472f50df0ff2ba99af" kindref="member">weight()</ref>). </para>
+<para>A face integral <formula id="37">$ \int_f g\, w\, n_i\, dA $</formula> is  <formula id="38">$ \sum_g g(\boldsymbol{Y}_g)\,
+w(\boldsymbol{Y}_g)\, $</formula> <computeroutput><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_section_integrals_1_1_face_quadrature_1a044fc6eaf1146160f54a2d707a41fcdb" kindref="member">n_dA( i )</ref></computeroutput>, with the weight <formula id="39">$ w $</formula> of the section (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_section_integrals_1ae01fa8e68af02c472f50df0ff2ba99af" kindref="member">weight()</ref>). </para>
     </detaileddescription>
     <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSectionIntegrals.h" line="151" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSectionIntegrals.h" bodystart="151" bodyend="154"/>
     <listofallmembers>

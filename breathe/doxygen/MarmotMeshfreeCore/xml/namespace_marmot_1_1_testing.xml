@@ -30,8 +30,8 @@
           <declname>maxOverestimate</declname>
         </param>
         <briefdescription>
-<para>Check the bound of <formula id="23">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula> of a particle (<ref refid="_marmot_particle_stiffness_visitors_8h_1a3d65119bd6c2ee382e8727acb4941ebe" kindref="member">Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes()</ref>) against its stiffness  <formula id="24">$ \boldsymbol{K}
-$</formula>: the bound never lies below <formula id="23">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula>, and the largest entry of each column (what the Collatz-Wielandt bound takes) is at most <computeroutput>maxOverestimate</computeroutput> times the exact one. The stiffness the particle describes, assembled (<ref refid="_marmot_particle_stiffness_visitors_8h_1ad37467af1b4bb17a958c394b9b7652e5" kindref="member">Marmot::Discretizations::Meshfree::assembleStiffness()</ref>), is <computeroutput>K</computeroutput>. </para>
+<para>Check the bound of <formula id="153">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula> of a particle (<ref refid="_marmot_particle_stiffness_visitors_8h_1a3d65119bd6c2ee382e8727acb4941ebe" kindref="member">Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes()</ref>) against its stiffness  <formula id="154">$ \boldsymbol{K}
+$</formula>: the bound never lies below <formula id="153">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula>, and the largest entry of each column (what the Collatz-Wielandt bound takes) is at most <computeroutput>maxOverestimate</computeroutput> times the exact one. The stiffness the particle describes, assembled (<ref refid="_marmot_particle_stiffness_visitors_8h_1ad37467af1b4bb17a958c394b9b7652e5" kindref="member">Marmot::Discretizations::Meshfree::assembleStiffness()</ref>), is <computeroutput>K</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -88,7 +88,151 @@ $</formula>: the bound never lies below <formula id="23">$ |\boldsymbol{K}|\, \b
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="56" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="56" bodyend="88"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="57" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="57" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_testing_1a57ec44fe06d2e3ca4d4a06414d39d78b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Call</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool Marmot::Testing::throwsLogicError</definition>
+        <argsstring>(Call &amp;&amp;call)</argsstring>
+        <name>throwsLogicError</name>
+        <qualifiedname>Marmot::Testing::throwsLogicError</qualifiedname>
+        <param>
+          <type>Call &amp;&amp;</type>
+          <declname>call</declname>
+        </param>
+        <briefdescription>
+<para>Whether a call throws std::logic_error, e.g. a particle that refuses a call it does not take. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Call</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A callable without arguments. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">call</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The call. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the call throws std::logic_error, false if it returns. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="98" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="98" bodyend="107"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_testing_1a65992faf240035084ada1fe908d3118f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Marmot::Testing::checkDeactivatedParticle</definition>
+        <argsstring>(const std::string &amp;name, Marmot::Discretizations::Meshfree::Particle &amp;particle, const Eigen::VectorXd &amp;deformingIncrement, const Eigen::VectorXd &amp;increment, double dT)</argsstring>
+        <name>checkDeactivatedParticle</name>
+        <qualifiedname>Marmot::Testing::checkDeactivatedParticle</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle" kindref="compound">Marmot::Discretizations::Meshfree::Particle</ref> &amp;</type>
+          <declname>particle</declname>
+        </param>
+        <param>
+          <type>const Eigen::VectorXd &amp;</type>
+          <declname>deformingIncrement</declname>
+        </param>
+        <param>
+          <type>const Eigen::VectorXd &amp;</type>
+          <declname>increment</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>dT</declname>
+        </param>
+        <briefdescription>
+<para>Check a deactivated particle (Particle::deactivate()) in an explicit increment, against the page &quot;Deactivated Particles&quot; of the documentation. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The particle, active and with kernel functions assigned, is advanced by <computeroutput>deformingIncrement</computeroutput> and accepted, so that its deformation gradient is not the identity, and deactivated. Then it is advanced by <computeroutput>increment</computeroutput> over <computeroutput>dT</computeroutput>, with the shape functions it has, and accepted. The checks:<itemizedlist>
+<listitem><para>its state <computeroutput>deactivated</computeroutput> is 0 before the deactivation and 1 after it;</para>
+</listitem><listitem><para>its material is not called: its state <computeroutput>deformation gradient</computeroutput> stays as it was, and its state <computeroutput>stress</computeroutput>, not zero before the deactivation, is zero;</para>
+</listitem><listitem><para>its own points (its vertices) move with the shape functions at its center, <formula id="151">$ G_B = N_B $</formula>;</para>
+</listitem><listitem><para>it adds no internal force, and no CWF correction on a face (<computeroutput>CWFCORRECTION</computeroutput>, if it supports one), whereas the correction of the deformed active particle is not zero;</para>
+</listitem><listitem><para>it keeps its lumped inertia and its lumped damping;</para>
+</listitem><listitem><para>its lumped momentum is its lumped inertia times <formula id="155">$ \Delta\boldsymbol{u}/\Delta t $</formula> on the displacement rows (the first <formula id="156">$ n_\mathrm{dim} $</formula> dofs of a node) and zero on the rows of every other field;</para>
+</listitem><listitem><para>it describes no stiffness: the bound of its absolute stiffness is zero;</para>
+</listitem><listitem><para>it translates with its center: its center and its vertices move by <formula id="157">$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}_B $</formula>, with the shape functions at the center;</para>
+</listitem><listitem><para>it refuses an implicit increment. <simplesect kind="post"><para>The particle is deactivated, at the accepted state of <computeroutput>increment</computeroutput>. </para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The name of the particle, for the messages. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="inout">particle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The particle. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">deformingIncrement</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An increment of its nodes, node-wise, that deforms it. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">increment</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An increment of its nodes, node-wise, taken while it is deactivated. It should vary from node to node, so that it has a gradient, which the deactivated particle discards. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">dT</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The time increment of each of the two increments. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::runtime_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>(throwExceptionOnFailure()) if the particle fails a check. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+</listitem></itemizedlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="137" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="137" bodyend="265"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_testing_1ab53dc9b566332842d48381549aa8090a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -174,7 +318,7 @@ $</formula>: the bound never lies below <formula id="23">$ |\boldsymbol{K}|\, \b
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="105" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="105" bodyend="169"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="282" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="282" bodyend="346"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_testing_1a0b08cdac780fdfcc7b2673706116c8cd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -260,7 +404,7 @@ $</formula>: the bound never lies below <formula id="23">$ |\boldsymbol{K}|\, \b
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="187" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="187" bodyend="222"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="364" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="364" bodyend="399"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -268,6 +412,6 @@ $</formula>: the bound never lies below <formula id="23">$ |\boldsymbol{K}|\, \b
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="41" column="1"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="42" column="1"/>
   </compounddef>
 </doxygen>

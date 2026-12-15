@@ -26,9 +26,9 @@
 <para>Computes the Kirchhoff stress from the 2nd Piola-Kirchhoff stress and the deformation gradient and the respective partial derivatives. </para>
         </briefdescription>
         <detaileddescription>
-<para>The Kirchoff stress is computed as   <formula id="220">\[  \boldsymbol{\tau} = \boldsymbol{F}  \boldsymbol{S}  \boldsymbol{F}^T
-\]</formula> or in index notation   <formula id="221">\[\tau_{ij} = F_{iI} S_{IJ} F_{jJ}.
-\]</formula> Additionally, the derivatives with respect to <formula id="222">$ \boldsymbol{S} $</formula> and <formula id="25">$ \boldsymbol{F} $</formula> are computed in index notation as <formula id="223">\[ \frac{\partial \tau_{ij}}{\partial S_{IJ}} = F_{iI} F_{jJ} \]</formula> and  <formula id="224">\[ \frac{\partial
+<para>The Kirchoff stress is computed as   <formula id="140">\[  \boldsymbol{\tau} = \boldsymbol{F}  \boldsymbol{S}  \boldsymbol{F}^T
+\]</formula> or in index notation   <formula id="141">\[\tau_{ij} = F_{iI} S_{IJ} F_{jJ}.
+\]</formula> Additionally, the derivatives with respect to <formula id="142">$ \boldsymbol{S} $</formula> and <formula id="64">$ \boldsymbol{F} $</formula> are computed in index notation as <formula id="143">\[ \frac{\partial \tau_{ij}}{\partial S_{IJ}} = F_{iI} F_{jJ} \]</formula> and  <formula id="144">\[ \frac{\partial
 \tau_{ij}}{\partial F_{kL}} = \delta_{ik} S_{LJ} F_{jJ} + F_{iI} S_{IL} \delta_{jk} \]</formula></para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
@@ -56,7 +56,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>A tuple containing Kirchhoff stress and its derivatives w.r.t <formula id="225">$\boldsymbol{S}$</formula> and <formula id="0">$\boldsymbol{F}$</formula> </para>
+<simplesect kind="return"><para>A tuple containing Kirchhoff stress and its derivatives w.r.t <formula id="145">$\boldsymbol{S}$</formula> and <formula id="72">$\boldsymbol{F}$</formula> </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -88,17 +88,17 @@
           <declname>F</declname>
         </param>
         <briefdescription>
-<para>Computes the Kirchhoff stress from the 2nd Piola-Kirchhoff stress and its total derivative with respect to the deformation gradient, for a 2nd Piola-Kirchhoff stress that depends on <formula id="0">$\boldsymbol{F}$</formula> through the right Cauchy-Green tensor <formula id="226">$\boldsymbol{C} = \boldsymbol{F}^T\boldsymbol{F}$</formula>. </para>
+<para>Computes the Kirchhoff stress from the 2nd Piola-Kirchhoff stress and its total derivative with respect to the deformation gradient, for a 2nd Piola-Kirchhoff stress that depends on <formula id="72">$\boldsymbol{F}$</formula> through the right Cauchy-Green tensor <formula id="146">$\boldsymbol{C} = \boldsymbol{F}^T\boldsymbol{F}$</formula>. </para>
         </briefdescription>
         <detaileddescription>
-<para>With <formula id="227">$\tau_{ij} = F_{iI} S_{IJ} F_{jJ}$</formula> and <formula id="228">$\boldsymbol{S} = \boldsymbol{S}(\boldsymbol{C})$</formula>,     <formula id="229">\[  \frac{d \tau_{ij}}{d F_{kM}} = \delta_{ik} S_{MJ} F_{jJ} + F_{iI} S_{IM} \delta_{jk}
+<para>With <formula id="147">$\tau_{ij} = F_{iI} S_{IJ} F_{jJ}$</formula> and <formula id="148">$\boldsymbol{S} = \boldsymbol{S}(\boldsymbol{C})$</formula>,     <formula id="149">\[  \frac{d \tau_{ij}}{d F_{kM}} = \delta_{ik} S_{MJ} F_{jJ} + F_{iI} S_{IM} \delta_{jk}
   + F_{iI} F_{jJ} \left( \frac{\partial S_{IJ}}{\partial C_{ML}} + \frac{\partial S_{IJ}}{\partial C_{LM}}
   \right) F_{kL}.
-\]</formula> This is the tangent  <formula id="230">$\partial\boldsymbol\tau/\partial\boldsymbol S : \partial\boldsymbol S/\partial\boldsymbol C :
-\partial\boldsymbol C/\partial\boldsymbol F + \partial\boldsymbol\tau/\partial\boldsymbol F$</formula> assembled from #KirchhoffStressFromPK2 and DeformationMeasures::FirstOrder::rightCauchyGreen, but evaluated without the fourth-order tensors <formula id="231">$\partial\boldsymbol\tau/\partial\boldsymbol S$</formula> and <formula id="232">$\partial\boldsymbol C/\partial\boldsymbol F$</formula> and their two double contractions: the deformation gradient is applied index by index. Neither <formula id="233">$\boldsymbol S$</formula> nor <formula id="234">$\partial\boldsymbol S/\partial\boldsymbol C$</formula> needs to be symmetric.</para>
-<para>For a hyperelastic potential <formula id="235">$\Psi(\boldsymbol C)$</formula>, pass  <formula id="236">$\boldsymbol S = 2\,\partial\Psi/\partial
-\boldsymbol C$</formula> and  <formula id="237">$\partial\boldsymbol S/\partial\boldsymbol C = 2\,\partial^2\Psi/\partial\boldsymbol
-C\partial\boldsymbol C$</formula>; for a derivative w.r.t. the Green-Lagrange strain,  <formula id="238">$\partial\boldsymbol
+\]</formula> This is the tangent  <formula id="150">$\partial\boldsymbol\tau/\partial\boldsymbol S : \partial\boldsymbol S/\partial\boldsymbol C :
+\partial\boldsymbol C/\partial\boldsymbol F + \partial\boldsymbol\tau/\partial\boldsymbol F$</formula> assembled from #KirchhoffStressFromPK2 and DeformationMeasures::FirstOrder::rightCauchyGreen, but evaluated without the fourth-order tensors <formula id="151">$\partial\boldsymbol\tau/\partial\boldsymbol S$</formula> and <formula id="152">$\partial\boldsymbol C/\partial\boldsymbol F$</formula> and their two double contractions: the deformation gradient is applied index by index. Neither <formula id="153">$\boldsymbol S$</formula> nor <formula id="154">$\partial\boldsymbol S/\partial\boldsymbol C$</formula> needs to be symmetric.</para>
+<para>For a hyperelastic potential <formula id="155">$\Psi(\boldsymbol C)$</formula>, pass  <formula id="156">$\boldsymbol S = 2\,\partial\Psi/\partial
+\boldsymbol C$</formula> and  <formula id="157">$\partial\boldsymbol S/\partial\boldsymbol C = 2\,\partial^2\Psi/\partial\boldsymbol
+C\partial\boldsymbol C$</formula>; for a derivative w.r.t. the Green-Lagrange strain,  <formula id="158">$\partial\boldsymbol
 S/\partial\boldsymbol C = \tfrac{1}{2}\,\partial\boldsymbol S/\partial\boldsymbol E$</formula>.</para>
 <para><simplesect kind="note"><para>The contractions are written as plain loops on purpose, although Fastor&apos;s einsum would read better: this function is called in every stress update, and the same contractions with einsum took about twice as long in a benchmark. The loops add the two Kronecker-delta terms to 18 entries only, where einsum forms full outer products with the identity, and they write the result in its final index order, where einsum permutes a temporary; these are the likely causes. Memory alignment (FASTOR_DONT_ALIGN) and -march=native do not change the ratio.</para>
 </simplesect>
@@ -136,7 +136,7 @@ S/\partial\boldsymbol C = \tfrac{1}{2}\,\partial\boldsymbol S/\partial\boldsymbo
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>A pair containing the Kirchhoff stress and its total derivative w.r.t. <formula id="0">$\boldsymbol{F}$</formula> </para>
+<simplesect kind="return"><para>A pair containing the Kirchhoff stress and its total derivative w.r.t. <formula id="72">$\boldsymbol{F}$</formula> </para>
 </simplesect>
 </para>
         </detaileddescription>

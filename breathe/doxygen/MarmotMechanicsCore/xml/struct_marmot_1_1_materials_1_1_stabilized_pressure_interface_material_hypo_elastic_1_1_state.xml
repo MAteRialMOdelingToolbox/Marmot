@@ -82,7 +82,7 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Result of a stress update: the generalized stress, computed from <formula id="87">$\tilde\sigma$</formula>, and the volumetric residual. </para>
+<para>Result of a stress update: the generalized stress, computed from <formula id="48">$\tilde\sigma$</formula>, and the volumetric residual. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>

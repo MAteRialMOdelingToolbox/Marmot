@@ -32,7 +32,7 @@ concept <ref refid="concept_marmot_1_1_continuum_mechanics_1_1_elasticity_1_1_en
 </codepart>
     </conceptparts>
     <briefdescription>
-<para>Scalar function of the principal invariants <formula id="78">$(I_1, I_2, J)$</formula> with its scalar derivatives, e.g. Coupled::StandardNeoHooke: a potential that is not the sum of an isochoric and a volumetric part, for <computeroutput>CoupledPotential</computeroutput>. A user-defined type qualifies with a static member <computeroutput>usesI2</computeroutput> and a member template <computeroutput>scalarDerivatives&lt;Order&gt;( x )</computeroutput> returning Invariants::RightCauchyGreen::ScalarDerivatives. </para>
+<para>Scalar function of the principal invariants <formula id="4">$(I_1, I_2, J)$</formula> with its scalar derivatives, e.g. Coupled::StandardNeoHooke: a potential that is not the sum of an isochoric and a volumetric part, for <computeroutput>CoupledPotential</computeroutput>. A user-defined type qualifies with a static member <computeroutput>usesI2</computeroutput> and a member template <computeroutput>scalarDerivatives&lt;Order&gt;( x )</computeroutput> returning Invariants::RightCauchyGreen::ScalarDerivatives. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>

@@ -115,7 +115,7 @@
 <para>Tangent after the static condensation of z, over the generalized strain x = (w, A+, A-) and the pressure. </para>
     </briefdescription>
     <detaileddescription>
-<para>The blocks over x are those of <ref refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_tangents" kindref="compound">TwoFaceInterfaceMaterialHypoElastic::Tangents</ref>, built from  <formula id="95">$P_\mathrm{dev}
+<para>The blocks over x are those of <ref refid="struct_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic_1_1_tangents" kindref="compound">TwoFaceInterfaceMaterialHypoElastic::Tangents</ref>, built from  <formula id="56">$P_\mathrm{dev}
 C$</formula>. The blocks of the pressure are purely geometric. </para>
     </detaileddescription>
     <inheritancegraph>

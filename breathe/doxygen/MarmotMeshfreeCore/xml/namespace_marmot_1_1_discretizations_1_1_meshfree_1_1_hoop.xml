@@ -40,7 +40,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><formula id="109">$ \bar r = \bar Y_1 $</formula>. </para>
+<simplesect kind="return"><para><formula id="55">$ \bar r = \bar Y_1 $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -75,7 +75,7 @@
 <parametername direction="in">deltaF33</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The increment of the hoop stretch,  <formula id="110">$ \Delta F_{\theta\theta} = 1 + \Delta u_r / \bar r
+<para>The increment of the hoop stretch,  <formula id="56">$ \Delta F_{\theta\theta} = 1 + \Delta u_r / \bar r
 $</formula>. </para>
 </parameterdescription>
 </parameteritem>
@@ -84,7 +84,7 @@ $</formula>. </para>
 <parametername direction="in">r</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The radius <formula id="71">$ \bar r $</formula> of the center in the intermediate configuration. </para>
+<para>The radius <formula id="15">$ \bar r $</formula> of the center in the intermediate configuration. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -131,7 +131,7 @@ $</formula>. </para>
           <declname>du_r</declname>
         </param>
         <briefdescription>
-<para>Add the hoop stretch increment of the center, <formula id="111">$ \Delta u_r / \bar r $</formula>, to the out-of-plane stretch increment <formula id="112">$ \Delta F_{33} $</formula> of the material point (1 after its prepareYourself()), as the axisymmetric elements do, and refuse it if it pulls the ring through the axis (<ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_hoop_1af20b0c13c95457f292bcb44483384b75" kindref="member">checkStretchIncrement()</ref>). </para>
+<para>Add the hoop stretch increment of the center, <formula id="57">$ \Delta u_r / \bar r $</formula>, to the out-of-plane stretch increment <formula id="58">$ \Delta F_{33} $</formula> of the material point (1 after its prepareYourself()), as the axisymmetric elements do, and refuse it if it pulls the ring through the axis (<ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_hoop_1af20b0c13c95457f292bcb44483384b75" kindref="member">checkStretchIncrement()</ref>). </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -156,7 +156,7 @@ $</formula>. </para>
 <parametername direction="in">du_r</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The radial displacement increment <formula id="113">$ \Delta u_r $</formula> at the center. </para>
+<para>The radial displacement increment <formula id="59">$ \Delta u_r $</formula> at the center. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -202,7 +202,7 @@ $</formula>. </para>
           <declname>V0</declname>
         </param>
         <briefdescription>
-<para>The hoop part of the radial residual of node <formula id="17">$ A $</formula>,  <formula id="114">$ T_A\, \tau_{\theta\theta} / (\bar r\, \Delta
+<para>The hoop part of the radial residual of node <formula id="33">$ A $</formula>,  <formula id="60">$ T_A\, \tau_{\theta\theta} / (\bar r\, \Delta
 F_{\theta\theta})\, V_0 $</formula>. </para>
         </briefdescription>
         <detaileddescription>
@@ -219,7 +219,7 @@ F_{\theta\theta})\, V_0 $</formula>. </para>
 <parametername direction="in">r</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The radius <formula id="71">$ \bar r $</formula> of the center. </para>
+<para>The radius <formula id="15">$ \bar r $</formula> of the center. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -309,17 +309,17 @@ F_{\theta\theta})\, V_0 $</formula>. </para>
           <declname>ofNode</declname>
         </param>
         <briefdescription>
-<para>Add the hoop terms of the displacement rows to the stiffness of node <formula id="17">$ A $</formula> (see <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node" kindref="compound">StiffnessOfNode</ref>; the displacement comes first among the dofs of a node): the hoop row through the in-plane gradient and through the radial displacement increment, and every displacement row through the hoop stretch in the stress,. </para>
+<para>Add the hoop terms of the displacement rows to the stiffness of node <formula id="33">$ A $</formula> (see <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node" kindref="compound">StiffnessOfNode</ref>; the displacement comes first among the dofs of a node): the hoop row through the in-plane gradient and through the radial displacement increment, and every displacement row through the hoop stretch in the stress,. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="115">\[  \frac{\partial r^U_{Ar}}{\partial (\partial \Delta u_k / \partial Y_l)} \mathrel{+}= c\,
+<para><formula id="61">\[  \frac{\partial r^U_{Ar}}{\partial (\partial \Delta u_k / \partial Y_l)} \mathrel{+}= c\,
   \frac{\partial \tau_{\theta\theta}}{\partial \Delta F_{kl}}, \qquad
   \frac{\partial r^U_{Ar}}{\partial \Delta u_r} \mathrel{+}= \frac{c}{\bar r} \Big( \frac{\partial
   \tau_{\theta\theta}}{\partial \Delta F_{\theta\theta}} - \frac{\tau_{\theta\theta}}{\Delta F_{\theta\theta}}
   \Big), \qquad
   \frac{\partial r^U_{Aj}}{\partial \Delta u_r} \mathrel{+}= \frac{V_0}{\bar r} \frac{\partial T_A}{\partial
   x_i} \frac{\partial \tau_{ij}}{\partial \Delta F_{\theta\theta}},
-\]</formula> with <formula id="116">$ c = T_A V_0 / (\bar r\, \Delta F_{\theta\theta}) $</formula>. <parameterlist kind="templateparam"><parameteritem>
+\]</formula> with <formula id="62">$ c = T_A V_0 / (\bar r\, \Delta F_{\theta\theta}) $</formula>. <parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>nDofPerNode</parametername>
 </parameternamelist>
@@ -349,7 +349,7 @@ F_{\theta\theta})\, V_0 $</formula>. </para>
 <parametername direction="in">r</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The radius <formula id="71">$ \bar r $</formula> of the center. </para>
+<para>The radius <formula id="15">$ \bar r $</formula> of the center. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -381,7 +381,7 @@ F_{\theta\theta})\, V_0 $</formula>. </para>
 <parametername direction="in">dTau_dDeltaF33</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><formula id="117">$ \partial \tau_{ij} / \partial \Delta F_{\theta\theta} $</formula>, in-plane <formula id="118">$ ij $</formula>. </para>
+<para><formula id="63">$ \partial \tau_{ij} / \partial \Delta F_{\theta\theta} $</formula>, in-plane <formula id="64">$ ij $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -389,7 +389,7 @@ F_{\theta\theta})\, V_0 $</formula>. </para>
 <parametername direction="in">dTau33_dDeltaF</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><formula id="119">$ \partial \tau_{\theta\theta} / \partial \Delta F_{kl} $</formula>, in-plane <formula id="120">$ kl $</formula>. </para>
+<para><formula id="65">$ \partial \tau_{\theta\theta} / \partial \Delta F_{kl} $</formula>, in-plane <formula id="66">$ kl $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -397,7 +397,7 @@ F_{\theta\theta})\, V_0 $</formula>. </para>
 <parametername direction="in">dTau33_dDeltaF33</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><formula id="121">$ \partial \tau_{\theta\theta} / \partial \Delta F_{\theta\theta} $</formula>. </para>
+<para><formula id="67">$ \partial \tau_{\theta\theta} / \partial \Delta F_{\theta\theta} $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -438,13 +438,13 @@ F_{\theta\theta})\, V_0 $</formula>. </para>
           <declname>deltaF</declname>
         </param>
         <briefdescription>
-<para>The ring of a point of a face of the particle after the increment, <formula id="122">$ 2\pi x_r(\boldsymbol{Y}) $</formula>. </para>
+<para>The ring of a point of a face of the particle after the increment, <formula id="68">$ 2\pi x_r(\boldsymbol{Y}) $</formula>. </para>
         </briefdescription>
         <detaileddescription>
-<para>The face moves with the motion of the particle,   <formula id="123">$ \boldsymbol{x}(\boldsymbol{Y}) =
+<para>The face moves with the motion of the particle,   <formula id="69">$ \boldsymbol{x}(\boldsymbol{Y}) =
 \bar{\boldsymbol{x}}
-+ \Delta\boldsymbol{F}\,(\boldsymbol{Y} - \bar{\boldsymbol{Y}}) $</formula>, the motion Nanson&apos;s formula of the face assumes, with the center at <formula id="124">$ \bar x_r = \bar r\,\Delta F_{\theta\theta} $</formula>. The ring <formula id="125">$ 2\pi x_r $</formula> is the ring weight <formula id="68">$ 2\pi r $</formula> of the point times its hoop stretch increment <formula id="126">$ x_r / r $</formula>, by which the area of the face grows beyond that of the half plane. For a linear increment it is exact; at the center it is  <formula id="127">$ 2\pi
-\bar r\,\Delta F_{\theta\theta} $</formula>. It needs no division by <formula id="67">$ r $</formula>. A point on the axis has the ring 0 for an increment that keeps the axis in place; the axis is no boundary and carries no load. <parameterlist kind="param"><parameteritem>
++ \Delta\boldsymbol{F}\,(\boldsymbol{Y} - \bar{\boldsymbol{Y}}) $</formula>, the motion Nanson&apos;s formula of the face assumes, with the center at <formula id="70">$ \bar x_r = \bar r\,\Delta F_{\theta\theta} $</formula>. The ring <formula id="71">$ 2\pi x_r $</formula> is the ring weight <formula id="12">$ 2\pi r $</formula> of the point times its hoop stretch increment <formula id="72">$ x_r / r $</formula>, by which the area of the face grows beyond that of the half plane. For a linear increment it is exact; at the center it is  <formula id="73">$ 2\pi
+\bar r\,\Delta F_{\theta\theta} $</formula>. It needs no division by <formula id="11">$ r $</formula>. A point on the axis has the ring 0 for an increment that keeps the axis in place; the axis is no boundary and carries no load. <parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">Y</parametername>
 </parameternamelist>
@@ -457,7 +457,7 @@ F_{\theta\theta})\, V_0 $</formula>. </para>
 <parametername direction="in">center</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The particle center <formula id="72">$ \bar{\boldsymbol{Y}} $</formula>. </para>
+<para>The particle center <formula id="16">$ \bar{\boldsymbol{Y}} $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -465,7 +465,7 @@ F_{\theta\theta})\, V_0 $</formula>. </para>
 <parametername direction="in">deltaF33</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><formula id="108">$ \Delta F_{\theta\theta} $</formula> of the particle. </para>
+<para><formula id="54">$ \Delta F_{\theta\theta} $</formula> of the particle. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -473,11 +473,11 @@ F_{\theta\theta})\, V_0 $</formula>. </para>
 <parametername direction="in">deltaF</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><formula id="104">$ \Delta\boldsymbol{F} $</formula> of the particle, in the half plane. </para>
+<para><formula id="50">$ \Delta\boldsymbol{F} $</formula> of the particle, in the half plane. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><formula id="122">$ 2\pi x_r(\boldsymbol{Y}) $</formula>. </para>
+<simplesect kind="return"><para><formula id="68">$ 2\pi x_r(\boldsymbol{Y}) $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -508,7 +508,7 @@ F_{\theta\theta})\, V_0 $</formula>. </para>
           <declname>dN_B_dY</declname>
         </param>
         <briefdescription>
-<para>The derivative of <ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_hoop_1a2c3bba2015b259961062d36733b18c00" kindref="member">ringOfFacePoint()</ref> with respect to the radial dof of node <formula id="30">$ B $</formula>, <formula id="128">$ 2\pi \bigl(N_B(\bar{\boldsymbol{Y}}) + \tilde N_{B,j}\,(Y_j - \bar Y_j)\bigr) $</formula>: through the center <formula id="129">$ \bar x_r = \bar r + N_B\,\Delta q_{Br} $</formula> and through  <formula id="130">$ \Delta F_{rj} = \delta_{rj} + \Delta q_{Br}\,
+<para>The derivative of <ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_hoop_1a2c3bba2015b259961062d36733b18c00" kindref="member">ringOfFacePoint()</ref> with respect to the radial dof of node <formula id="74">$ B $</formula>, <formula id="75">$ 2\pi \bigl(N_B(\bar{\boldsymbol{Y}}) + \tilde N_{B,j}\,(Y_j - \bar Y_j)\bigr) $</formula>: through the center <formula id="76">$ \bar x_r = \bar r + N_B\,\Delta q_{Br} $</formula> and through  <formula id="77">$ \Delta F_{rj} = \delta_{rj} + \Delta q_{Br}\,
 \tilde N_{B,j} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
@@ -525,7 +525,7 @@ F_{\theta\theta})\, V_0 $</formula>. </para>
 <parametername direction="in">center</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The particle center <formula id="72">$ \bar{\boldsymbol{Y}} $</formula>. </para>
+<para>The particle center <formula id="16">$ \bar{\boldsymbol{Y}} $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -533,7 +533,7 @@ F_{\theta\theta})\, V_0 $</formula>. </para>
 <parametername direction="in">N_B</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The trial function of node <formula id="30">$ B $</formula> at the center. </para>
+<para>The trial function of node <formula id="74">$ B $</formula> at the center. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -541,11 +541,11 @@ F_{\theta\theta})\, V_0 $</formula>. </para>
 <parametername direction="in">dN_B_dY</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Its smoothed gradient <formula id="131">$ \tilde N_{B,j} $</formula> (2 values). </para>
+<para>Its smoothed gradient <formula id="78">$ \tilde N_{B,j} $</formula> (2 values). </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><formula id="132">$ \partial (2\pi x_r) / \partial \Delta q_{Br} $</formula>. </para>
+<simplesect kind="return"><para><formula id="79">$ \partial (2\pi x_r) / \partial \Delta q_{Br} $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -558,8 +558,8 @@ F_{\theta\theta})\, V_0 $</formula>. </para>
 <para>The hoop terms of the weak form of an axisymmetric particle, shared by its formulations. </para>
     </briefdescription>
     <detaileddescription>
-<para>The increment of the hoop stretch is <formula id="85">$ \Delta F_{\theta\theta} = x_r / r = 1 + \Delta u_r / \bar r $</formula> at the particle center, with the radial displacement increment <formula id="86">$ \Delta u_r = N_B\, \Delta q_{Br} $</formula> there and its radius <formula id="71">$ \bar r $</formula> in the intermediate configuration. The virtual hoop strain is  <formula id="87">$ \delta d_{\theta\theta}
-= \delta x_r / x_r = \delta u_r / (\bar r\, \Delta F_{\theta\theta}) $</formula>, so that the virtual work of the hoop stress over the undeformed ring, <formula id="88">$ \tau_{\theta\theta}\, \delta d_{\theta\theta}\, V_0 $</formula>, adds to the radial residual of node <formula id="17">$ A $</formula> the term <formula id="89">$ T_A\, \tau_{\theta\theta} / (\bar r\, \Delta F_{\theta\theta})\, V_0 $</formula>, with the test function <formula id="90">$ T_A $</formula> of the node at the center: the term <formula id="91">$ T_A / \bar r $</formula> is the hoop operator <formula id="76">$ \tilde H_A = N_A(\bar{\boldsymbol{Y}}) / \bar r $</formula> of <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_section_integrals" kindref="compound">ParticleSectionIntegrals</ref> with the test function (see there for why it is the point value). The faces of a particle carry the ring of their points (<ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_hoop_1a2c3bba2015b259961062d36733b18c00" kindref="member">ringOfFacePoint()</ref>). The derivation is on the page &quot;Axisymmetric Particles&quot; of the documentation. </para>
+<para>The increment of the hoop stretch is <formula id="29">$ \Delta F_{\theta\theta} = x_r / r = 1 + \Delta u_r / \bar r $</formula> at the particle center, with the radial displacement increment <formula id="30">$ \Delta u_r = N_B\, \Delta q_{Br} $</formula> there and its radius <formula id="15">$ \bar r $</formula> in the intermediate configuration. The virtual hoop strain is  <formula id="31">$ \delta d_{\theta\theta}
+= \delta x_r / x_r = \delta u_r / (\bar r\, \Delta F_{\theta\theta}) $</formula>, so that the virtual work of the hoop stress over the undeformed ring, <formula id="32">$ \tau_{\theta\theta}\, \delta d_{\theta\theta}\, V_0 $</formula>, adds to the radial residual of node <formula id="33">$ A $</formula> the term <formula id="34">$ T_A\, \tau_{\theta\theta} / (\bar r\, \Delta F_{\theta\theta})\, V_0 $</formula>, with the test function <formula id="35">$ T_A $</formula> of the node at the center: the term <formula id="36">$ T_A / \bar r $</formula> is the hoop operator <formula id="20">$ \tilde H_A = N_A(\bar{\boldsymbol{Y}}) / \bar r $</formula> of <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_section_integrals" kindref="compound">ParticleSectionIntegrals</ref> with the test function (see there for why it is the point value). The faces of a particle carry the ring of their points (<ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_hoop_1a2c3bba2015b259961062d36733b18c00" kindref="member">ringOfFacePoint()</ref>). The derivation is on the page &quot;Axisymmetric Particles&quot; of the documentation. </para>
     </detaileddescription>
     <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSectionIntegrals.h" line="495" column="3"/>
   </compounddef>
