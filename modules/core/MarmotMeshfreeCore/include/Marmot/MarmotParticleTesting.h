@@ -89,23 +89,47 @@ namespace Marmot::Testing {
   }
 
   /**
-   * @brief Check a deactivated particle (Particle::deactivate()) in an explicit increment. The particle, active and
-   * with kernel functions assigned, is advanced by @p deformingIncrement and accepted, so that its deformation is not
-   * the identity, and deactivated; then it is advanced by @p increment over @p dT and accepted, with the shape
-   * functions it has. Its state says `deactivated`; it adds no internal force and describes no stiffness (the bound of
-   * its absolute stiffness is zero); a CWF correction on its face (`CWFCORRECTION`, if it supports one), the traction
-   * of its own stress, adds nothing, while that of the deformed active particle does; it keeps its lumped inertia and
-   * its lumped damping; it moves rigidly with its center, by
-   * @f$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}_B @f$ with the shape functions at the center, its vertices
-   * as its center (so its shape is kept); its lumped momentum is its lumped inertia times @f$ \Delta\boldsymbol{u} /
-   * \Delta t @f$ on the rows of the first @f$ n_\mathrm{dim} @f$ dofs of a node, and zero on the rows of every other
-   * field, which it carries unchanged; its own points move with the shape functions at its center
-   * (getInterpolationVectorLinearizedAboutCenter()); and it refuses an implicit increment.
-   * @param name The name of the particle, for the messages.
-   * @param particle The particle.
-   * @param deformingIncrement An increment of its nodes, node-wise, that deforms it.
-   * @param increment An increment of its nodes, node-wise, with a gradient, taken while it is deactivated.
-   * @param dT The time increment of @p increment.
+   * @brief Whether a call throws std::logic_error, e.g. a particle that refuses a call it does not take.
+   * @tparam Call A callable without arguments.
+   * @param[in] call The call.
+   * @return True if the call throws std::logic_error, false if it returns.
+   */
+  template < typename Call >
+  bool throwsLogicError( Call&& call )
+  {
+    try {
+      call();
+    }
+    catch ( const std::logic_error& ) {
+      return true;
+    }
+    return false;
+  }
+
+  /**
+   * @brief Check a deactivated particle (Particle::deactivate()) in an explicit increment, against the page
+   * "Deactivated Particles" of the documentation.
+   * @details The particle, active and with kernel functions assigned, is advanced by @p deformingIncrement and
+   * accepted, so that its deformation gradient is not the identity, and deactivated. Then it is advanced by
+   * @p increment over @p dT, with the shape functions it has, and accepted. The checks:
+   * - its state `deactivated` is 0 before the deactivation and 1 after it;
+   * - its own points (its vertices) move with the shape functions at its center, @f$ G_B = N_B @f$;
+   * - it adds no internal force, and no CWF correction on a face (`CWFCORRECTION`, if it supports one), whereas the
+   *   correction of the deformed active particle is not zero;
+   * - it keeps its lumped inertia and its lumped damping;
+   * - its lumped momentum is its lumped inertia times @f$ \Delta\boldsymbol{u}/\Delta t @f$ on the displacement rows
+   *   (the first @f$ n_\mathrm{dim} @f$ dofs of a node) and zero on the rows of every other field;
+   * - it describes no stiffness: the bound of its absolute stiffness is zero;
+   * - it translates with its center: its center and its vertices move by
+   *   @f$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}_B @f$, with the shape functions at the center;
+   * - it refuses an implicit increment.
+   * @post The particle is deactivated, at the accepted state of @p increment.
+   * @param[in] name The name of the particle, for the messages.
+   * @param[in,out] particle The particle.
+   * @param[in] deformingIncrement An increment of its nodes, node-wise, that deforms it.
+   * @param[in] increment An increment of its nodes, node-wise, taken while it is deactivated. It should vary from node
+   * to node, so that it has a gradient, which the deactivated particle discards.
+   * @param[in] dT The time increment of each of the two increments.
    * @throws std::runtime_error (throwExceptionOnFailure()) if the particle fails a check.
    */
   inline void checkDeactivatedParticle( const std::string&                           name,
@@ -120,7 +144,7 @@ namespace Marmot::Testing {
     const auto nNodes      = nDof / nDofPerNode;
     const int  nVertices   = particle.getNumberOfVertices();
 
-    // the CWF correction of a face, the traction of the particle's own stress, with its tangent
+    // the CWF correction of face 1, the traction of the particle's own stress, with its tangent
     const auto& faceLoads   = particle.getSupportedDistributedLoadTypes();
     const auto  cwf         = faceLoads.find( "CWFCORRECTION" );
     const bool  supportsCWF = cwf != faceLoads.end();
@@ -131,23 +155,26 @@ namespace Marmot::Testing {
     };
     Eigen::VectorXd cwfForce;
     Eigen::MatrixXd cwfTangent;
+    const auto      deactivatedState = [&]() { return particle.getStateView( "deactivated", 0 ).stateLocation[0]; };
 
+    // deform the active particle; it has a stress then, so that the check of the CWF correction below engages
     particle.updatePhysicsExplicit( deformingIncrement.data(), dT, dT );
-    // the deformed active particle has a stress, so that the check of the deactivated particle below engages
     if ( supportsCWF ) {
       cwfOfAFace( cwfForce, cwfTangent );
       throwExceptionOnFailure( cwfForce.cwiseAbs().maxCoeff() > 0.0,
                                name + ": the CWF correction of a deformed active particle is zero" );
     }
     particle.acceptStateAndPosition();
-    throwExceptionOnFailure( !particle.isDeactivated() &&
-                               particle.getStateView( "deactivated", 0 ).stateLocation[0] == 0,
+
+    // deactivate it
+    throwExceptionOnFailure( !particle.isDeactivated() && deactivatedState() == 0,
                              name + ": a particle starts active" );
     particle.deactivate();
-    throwExceptionOnFailure( particle.isDeactivated() &&
-                               particle.getStateView( "deactivated", 0 ).stateLocation[0] == 1,
+    throwExceptionOnFailure( particle.isDeactivated() && deactivatedState() == 1,
                              name + ": the state of a deactivated particle says so" );
 
+    // what it is before its increment: its mass and damping, its center and vertices, and the increment Delta u at its
+    // center, interpolated with the shape functions there
     Eigen::VectorXd massBefore = Eigen::VectorXd::Zero( nDof ), dampingBefore = massBefore;
     particle.computeLumpedInertia( massBefore.data() );
     particle.computeLumpedDamping( dampingBefore.data() );
@@ -156,8 +183,6 @@ namespace Marmot::Testing {
     particle.getInterpolationVectorLinearizedAboutCenter( N.data(), centerBefore.data() );
     Eigen::MatrixXd verticesBefore( nDim, nVertices );
     particle.getVertexCoordinates( verticesBefore.data() );
-
-    // the increment interpolated at the center
     Eigen::VectorXd du = Eigen::VectorXd::Zero( nDim );
     for ( int B = 0; B < nNodes; B++ )
       du += N( B ) * increment.segment( B * nDofPerNode, nDim );
@@ -170,6 +195,7 @@ namespace Marmot::Testing {
                                name + ": a vertex of a deactivated particle does not move with its center" );
     }
 
+    // its increment: no force, no CWF correction, its mass and damping, the momentum of the translation
     particle.updatePhysicsExplicit( increment.data(), dT, dT );
 
     Eigen::VectorXd force = Eigen::VectorXd::Zero( nDof ), mass = force, damping = force, momentum = force;
@@ -178,13 +204,13 @@ namespace Marmot::Testing {
     particle.computeLumpedDamping( damping.data() );
     particle.computeLumpedMomentum( momentum.data() );
     throwExceptionOnFailure( force.cwiseAbs().maxCoeff() == 0.0, name + ": a deactivated particle has a force" );
-    throwExceptionOnFailure( mass == massBefore, name + ": a deactivated particle does not keep its mass" );
-    throwExceptionOnFailure( damping == dampingBefore, name + ": a deactivated particle does not keep its damping" );
     if ( supportsCWF ) {
       cwfOfAFace( cwfForce, cwfTangent );
       throwExceptionOnFailure( cwfForce.cwiseAbs().maxCoeff() == 0.0 && cwfTangent.cwiseAbs().maxCoeff() == 0.0,
                                name + ": the CWF correction of a deactivated particle is not zero" );
     }
+    throwExceptionOnFailure( mass == massBefore, name + ": a deactivated particle does not keep its mass" );
+    throwExceptionOnFailure( damping == dampingBefore, name + ": a deactivated particle does not keep its damping" );
     const double scaleOfTheMomentum = massBefore.cwiseAbs().maxCoeff() * du.cwiseAbs().maxCoeff() / dT;
     for ( int B = 0; B < nNodes; B++ )
       for ( int k = 0; k < nDofPerNode; k++ ) {
@@ -196,11 +222,13 @@ namespace Marmot::Testing {
                                    << momentum( row ) << ", not " << expected );
       }
 
+    // no stiffness
     const Eigen::VectorXd W     = Eigen::VectorXd::Ones( nDof );
     Eigen::VectorXd       bound = Eigen::VectorXd::Zero( nDof );
     Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes( particle, W.data(), 1, bound.data(), dT, dT );
     throwExceptionOnFailure( bound.cwiseAbs().maxCoeff() == 0.0, name + ": a deactivated particle has a stiffness" );
 
+    // accepted, it has translated by Delta u: its center and its vertices
     particle.acceptStateAndPosition();
     Eigen::VectorXd centerAfter( nDim );
     particle.getCenterCoordinates( centerAfter.data() );
@@ -208,21 +236,18 @@ namespace Marmot::Testing {
     particle.getVertexCoordinates( verticesAfter.data() );
     const double size = ( verticesBefore.colwise() - centerBefore ).cwiseAbs().maxCoeff() + du.cwiseAbs().maxCoeff();
     throwExceptionOnFailure( ( centerAfter - centerBefore - du ).cwiseAbs().maxCoeff() <= 1e-13 * ( 1.0 + size ),
-                             name + ": a deactivated particle does not move with the increment at its center" );
+                             name + ": a deactivated particle does not translate with the increment at its center" );
     throwExceptionOnFailure( ( ( verticesAfter - verticesBefore ).colwise() - du ).cwiseAbs().maxCoeff() <=
                                1e-13 * ( 1.0 + size ),
                              name + ": a deactivated particle does not keep its shape" );
 
-    bool refused = false;
-    try {
-      Eigen::VectorXd fInt    = Eigen::VectorXd::Zero( nDof );
-      Eigen::MatrixXd tangent = Eigen::MatrixXd::Zero( nDof, nDof );
-      particle.computePhysicsKernels( increment.data(), fInt.data(), tangent.data(), dT, dT );
-    }
-    catch ( const std::logic_error& ) {
-      refused = true;
-    }
-    throwExceptionOnFailure( refused, name + ": a deactivated particle takes an implicit increment" );
+    // no implicit increment
+    throwExceptionOnFailure( throwsLogicError( [&]() {
+                               Eigen::VectorXd fInt    = Eigen::VectorXd::Zero( nDof );
+                               Eigen::MatrixXd tangent = Eigen::MatrixXd::Zero( nDof, nDof );
+                               particle.computePhysicsKernels( increment.data(), fInt.data(), tangent.data(), dT, dT );
+                             } ),
+                             name + ": a deactivated particle takes an implicit increment" );
   }
 
   /**

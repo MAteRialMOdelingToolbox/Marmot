@@ -1180,11 +1180,12 @@ namespace {
                                << ( firstMoment - expectedFirstMoment ).norm() << " of " << scale );
   }
 
-  // A deactivated particle (Particle::deactivate()): no force, no stiffness, its mass, a rigid motion with its center,
-  // no rate of the nonlocal field, its own points move with the center, and no implicit increment; with a nonlocal
-  // field that has a micro-inertia, so that its momentum rows are checked as well.
+  // A deactivated particle (Particle::deactivate()), as the page "Deactivated Particles" says
+  // (Marmot::Testing::checkDeactivatedParticle()); with a nonlocal field that has a micro-inertia, so that its momentum
+  // rows are checked as well. The increment taken while it is deactivated is reversed, so that it is not a multiple of
+  // the deforming one: another deformation, which the particle discards.
   template < int nDim >
-  void checkDeactivatedParticle( const std::string& name, const std::string& shape )
+  void testDeactivation( const std::string& name, const std::string& shape )
   {
     Setup< nDim > s( name, vertices( shape ), volume( shape ), viscousMaterialName, matProps );
     Marmot::Testing::checkDeactivatedParticle( name,
@@ -1390,9 +1391,9 @@ int main()
 
   // the deactivated particles
   for ( const auto& [name, shape] : planeStrain )
-    testFunctions.push_back( [name = name, shape = shape]() { checkDeactivatedParticle< 2 >( name, shape ); } );
+    testFunctions.push_back( [name = name, shape = shape]() { testDeactivation< 2 >( name, shape ); } );
   for ( const auto& [name, shape] : solid )
-    testFunctions.push_back( [name = name, shape = shape]() { checkDeactivatedParticle< 3 >( name, shape ); } );
+    testFunctions.push_back( [name = name, shape = shape]() { testDeactivation< 3 >( name, shape ); } );
 
   testFunctions.push_back( testUnknownParticleIsRejected );
 

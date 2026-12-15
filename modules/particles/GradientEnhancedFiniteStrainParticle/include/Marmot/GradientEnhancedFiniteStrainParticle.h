@@ -279,19 +279,18 @@ namespace Marmot::Discretizations::Meshfree {
      */
     int getNumberOfRequiredStateVars() const override
     {
-      return _mp->getNumberOfRequiredStateVars() + nStateVarsOfTheDeactivation;
+      return numberOfStateVarsWithTheDeactivation( _mp->getNumberOfRequiredStateVars() );
     };
 
     /**
-     * @brief Assign the state variable vector: to the material point, and its last entry to the deactivation
-     * (Particle::deactivate()).
+     * @brief Assign the state variable vector: the entry of the deactivation (Particle::deactivate()), and the rest to
+     * the material point.
      * @param[in,out] stateVars  State variable vector.
      * @param[in]     nStateVars Its size.
      */
     void assignStateVars( double* stateVars, int nStateVars ) override
     {
-      _mp->assignStateVars( stateVars, nStateVars - nStateVarsOfTheDeactivation );
-      assignTheStateOfTheDeactivation( stateVars + nStateVars - nStateVarsOfTheDeactivation );
+      _mp->assignStateVars( stateVars, assignTheStateOfTheDeactivation( stateVars, nStateVars ) );
     }
 
     /**
@@ -523,9 +522,10 @@ namespace Marmot::Discretizations::Meshfree {
      * increment). The forces follow from computePhysicsKernelsExplicit(), after the host has accepted the state and
      * assigned the kernel functions of the new position.
      *
-     * A deactivated particle (Particle::deactivate()) takes @f$ \Delta\boldsymbol{u} @f$ alone: the material point is
-     * moved, not evaluated, so that @f$ \boldsymbol{F} @f$, the hoop stretch of an axisymmetric particle and the
-     * nonlocal fields stay as they were (@f$ \dot{\bar{N}}_K = 0 @f$).
+     * A deactivated particle (Particle::deactivate()) translates with its center: interpolateIncrement() keeps
+     * @f$ \Delta\boldsymbol{u} @f$ alone, and evaluateMaterialPoint() moves the material point without calling its
+     * material, so that @f$ \boldsymbol{F} @f$, the hoop stretch of an axisymmetric particle and the nonlocal fields
+     * stay as they were (@f$ \dot{\bar{N}}_K = 0 @f$).
      *
      * @param[in] dQ      Increment of the nodal dofs, node by node.
      * @param[in] timeNew Time at the end of the increment.
@@ -555,21 +555,15 @@ namespace Marmot::Discretizations::Meshfree {
      * @brief Lumped inertia, the coefficients of the second time derivatives: @f$ \rho_0\,T_A\,V_0 @f$ on the
      * displacement rows and @f$ m_K\,T_A\,V_0 @f$ on the nonlocal rows, with the micro-inertia @f$ m_K @f$ of the
      * material (zero for a nonlocal field that is first order in time). A deactivated particle
-     * (Particle::deactivate()) keeps it, on the nonlocal rows too, see computeLumpedDamping().
+     * (Particle::deactivate()) keeps it, on the nonlocal rows too (the page "Deactivated Particles" says why).
      * @param[in,out] mLumped Lumped inertia vector, node by node; the contribution is added.
      */
     void computeLumpedInertia( double* mLumped ) const override;
 
     /**
      * @brief Lumped damping, the coefficients of the first time derivatives: @f$ \eta_K\,T_A\,V_0 @f$ on the nonlocal
-     * rows, with the nonlocal viscosity @f$ \eta_K @f$ of the material; the displacement rows are left untouched.
-     *
-     * A deactivated particle (Particle::deactivate()) keeps its damping and its inertia on the nonlocal rows, but adds
-     * no nonlocal reaction (computePhysicsKernelsExplicit()): where it is, the nonlocal field is at rest,
-     * @f$ m_K\ddot{\bar{N}}_K + \eta_K\dot{\bar{N}}_K = 0 @f$. At a node it shares with active particles, the
-     * nonlocal field at rest is therefore that of the active particles alone; only its relaxation is slower. Without
-     * these coefficients, a node that only deactivated particles reach would have none on its nonlocal rows, and the
-     * explicit update divides by them.
+     * rows, with the nonlocal viscosity @f$ \eta_K @f$ of the material; the displacement rows are left untouched. A
+     * deactivated particle (Particle::deactivate()) keeps it (the page "Deactivated Particles" says why).
      * @param[in,out] cLumped Lumped damping vector, node by node; the contribution is added.
      */
     void computeLumpedDamping( double* cLumped ) const override;
@@ -809,7 +803,9 @@ namespace Marmot::Discretizations::Meshfree {
     virtual Eigen::MatrixXd secondGradientsOfTrialFunctions() const { return Eigen::MatrixXd(); }
 
     /**
-     * @brief Interpolate the increment of the current step from the nodal increments.
+     * @brief Interpolate the increment of the current step from the nodal increments. A deactivated particle
+     * (Particle::deactivate()) translates with its center: of its increment, only @f$ \Delta\boldsymbol{u} @f$ is
+     * interpolated, the gradient and the nonlocal increments are zero (@f$ \Delta\boldsymbol{F} = \boldsymbol{I} @f$).
      * @param[in]  dQ    Increment of the nodal dofs, node by node.
      * @param[out] du    @f$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}^U_B @f$.
      * @param[out] du_dY @f$ \partial\Delta u_i/\partial Y_j = \Delta q^U_{Bi}\,\partial N_B/\partial Y_j @f$.
@@ -825,7 +821,8 @@ namespace Marmot::Discretizations::Meshfree {
     /**
      * @brief Evaluate the material point for an interpolated increment: reset it to the accepted state, add the
      * increment (and, for an axisymmetric particle, the hoop stretch increment @f$ \Delta u_r / \bar r @f$ of the
-     * center, Hoop::addStretchIncrement()), and compute its response and tangents.
+     * center, Hoop::addStretchIncrement()), and compute its response and tangents. The material point of a deactivated
+     * particle (Particle::deactivate()) is only moved: neither the hoop stretch increment nor the material.
      * @param[in] du    @f$ \Delta\boldsymbol{u} @f$ at the center.
      * @param[in] du_dY @f$ \partial\Delta\boldsymbol{u}/\partial\boldsymbol{Y} @f$.
      * @param[in] dn    @f$ \Delta\bar{N}_K @f$.
@@ -911,7 +908,7 @@ namespace Marmot::Discretizations::Meshfree {
     if ( stateName == "vertex displacements" )
       // the point particle's single vertex is the material point itself
       return _mp->getStateView( "displacement" );
-    if ( stateName == "deactivated" )
+    if ( stateName == stateNameOfTheDeactivation )
       return stateViewOfTheDeactivation();
     return _mp->getStateView( stateName );
   }
@@ -1188,6 +1185,10 @@ namespace Marmot::Discretizations::Meshfree {
     dn.setZero();
     dn_dY.fill( Tensor< double, nDim >( 0.0 ) );
 
+    // a deactivated particle translates with its center: the gradient of the increment is discarded (Delta F = I), and
+    // so are the nonlocal increments
+    const bool translatesOnly = isDeactivated();
+
     for ( int B = 0; B < _nNodes; B++ ) {
 
       const int idxB_u = nodeBlockSize * B;
@@ -1199,6 +1200,8 @@ namespace Marmot::Discretizations::Meshfree {
       const auto dQU = Tensor< double, nDim >( dQ + idxB_u );
 
       du += N_B * dQU;
+      if ( translatesOnly )
+        continue;
       du_dY += einsum< i, j >( dQU, dN_B_dY );
 
       for ( int kNl = 0; kNl < nNonlocal; kNl++ ) {
@@ -1220,6 +1223,10 @@ namespace Marmot::Discretizations::Meshfree {
   {
     _mp->prepareYourself( timeNew, dT );
     _mp->incrementDeformation( du, du_dY, dn, dn_dY );
+    // a deactivated particle translates: its material is not called, and its hoop stretch, a part of F, stays as it
+    // was although the particle moves radially
+    if ( isDeactivated() )
+      return;
     if constexpr ( isAxisymmetric )
       Hoop::addStretchIncrement( *_mp, du( 0 ) );
     _mp->computeYourself( timeNew, dT );
@@ -1235,16 +1242,7 @@ namespace Marmot::Discretizations::Meshfree {
     NonlocalVector                                          dn;
     std::array< Fastor::Tensor< double, nDim >, nNonlocal > dn_dY;
     interpolateIncrement( dQ, du, du_dY, dn, dn_dY );
-    if ( isDeactivated() ) {
-      // the particle moves rigidly with its center: nothing of the gradient, no other field, no material
-      du_dY.zeros();
-      dn.setZero();
-      dn_dY.fill( Fastor::Tensor< double, nDim >( 0.0 ) );
-      _mp->prepareYourself( timeNew, dT );
-      _mp->incrementDeformation( du, du_dY, dn, dn_dY );
-    }
-    else
-      evaluateMaterialPoint( du, du_dY, dn, dn_dY, timeNew, dT );
+    evaluateMaterialPoint( du, du_dY, dn, dn_dY, timeNew, dT );
 
     // a zero-length increment (the start of a step) leaves the rates as they are
     if ( dT <= 0.0 )

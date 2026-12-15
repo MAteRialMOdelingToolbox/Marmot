@@ -168,7 +168,8 @@ namespace Marmot::Discretizations::Meshfree {
     /**
      * @brief Evaluate the material point for an interpolated increment: reset it to the accepted state, add the
      * increment (and, for an axisymmetric particle, the hoop stretch increment @f$ \Delta u_r / \bar r @f$ of the
-     * center, Hoop::addStretchIncrement()), and compute its response and tangents.
+     * center, Hoop::addStretchIncrement()), and compute its response and tangents. The material point of a deactivated
+     * particle (Particle::deactivate()) is only moved: neither the hoop stretch increment nor the material.
      * @param[in] du @f$ \Delta\boldsymbol{u} @f$ at the center.
      * @param[in] du_dY @f$ \partial\Delta\boldsymbol{u}/\partial\boldsymbol{Y} @f$.
      * @param[in] timeNew Time at the end of the increment.
@@ -178,6 +179,10 @@ namespace Marmot::Discretizations::Meshfree {
     {
       _mp->prepareYourself( timeNew, dT );
       _mp->incrementDeformation( du, du_dY );
+      // a deactivated particle translates: its material is not called, and its hoop stretch, a part of F, stays as it
+      // was although the particle moves radially
+      if ( this->isDeactivated() )
+        return;
       if constexpr ( isAxisymmetric )
         Hoop::addStretchIncrement( *_mp, du( 0 ) );
       _mp->computeYourself( timeNew, dT );
@@ -286,25 +291,19 @@ namespace Marmot::Discretizations::Meshfree {
     };
 
     /**
-     * @brief Number of state variables: those of the material point, including the material state, then the entry
-     * `deactivated` (Particle::deactivate()).
+     * @brief Number of state variables: those of the material point, including the material state.
      * @return The number of state variables.
      */
-    int getNumberOfRequiredStateVars() const override
-    {
-      return _mp->getNumberOfRequiredStateVars() + this->nStateVarsOfTheDeactivation;
-    };
+    int getNumberOfRequiredStateVars() const override { return _mp->getNumberOfRequiredStateVars(); };
 
     /**
-     * @brief Assigns the state vector: to the material point, and its last entry to the deactivation
-     * (Particle::deactivate()).
+     * @brief Assigns the state vector to the material point.
      * @param[in] stateVars State vector, owned by the host.
      * @param[in] nStateVars Its length.
      */
     void assignStateVars( double* stateVars, int nStateVars ) override
     {
-      _mp->assignStateVars( stateVars, nStateVars - this->nStateVarsOfTheDeactivation );
-      this->assignTheStateOfTheDeactivation( stateVars + nStateVars - this->nStateVarsOfTheDeactivation );
+      _mp->assignStateVars( stateVars, nStateVars );
     }
 
     /**
@@ -380,7 +379,6 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in,out] dFInt_ddQ Tangent @f$ \partial r/\partial\Delta q @f$, the contribution is added.
      * @param[in] timeNew Time at the end of the increment.
      * @param[in] dT Time increment.
-     * @throws std::logic_error for a deactivated particle (Particle::deactivate()).
      */
     void computePhysicsKernels( const double* dQ, double* fInt, double* dFInt_ddQ, double timeNew, double dT ) override;
 
@@ -443,8 +441,7 @@ namespace Marmot::Discretizations::Meshfree {
     void describeStiffness( StiffnessVisitor& visitor, double timeNew, double dT ) override;
 
     /**
-     * @brief State of the material point (see DisplacementMaterialPoint::getStateView()), and `deactivated`, 1 for a
-     * deactivated particle and 0 for an active one (Particle::deactivate()).
+     * @brief State of the material point (see DisplacementMaterialPoint::getStateView()).
      * @param[in] stateName Name of the state.
      * @param[in] qp Evaluation point (not used; the particle has a single material point).
      * @return The view on the state.
@@ -536,8 +533,6 @@ namespace Marmot::Discretizations::Meshfree {
   Marmot::Utilities::StateView DisplacementParticle< nDim, section >::getStateView( const std::string& stateName,
                                                                                     int                qp ) const
   {
-    if ( stateName == "deactivated" )
-      return this->stateViewOfTheDeactivation();
     return _mp->getStateView( stateName );
   }
 
@@ -580,8 +575,6 @@ namespace Marmot::Discretizations::Meshfree {
 
     using namespace Marmot::Math::Tensors::FastorIndices;
     using namespace Fastor;
-
-    this->refuseIfDeactivated( __PRETTY_FUNCTION__ );
 
     constexpr int nodeBlockSize = nDim;
 

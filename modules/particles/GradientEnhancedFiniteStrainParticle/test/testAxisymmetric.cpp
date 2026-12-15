@@ -678,6 +678,7 @@ namespace {
     Particle& particle = *patch.particles[p];
     checkDeactivatedParticle( type.name, particle, deforming, outward, dT );
 
+    // the particle is left deactivated and accepted: one more increment outward keeps F, the hoop stretch included
     const Eigen::Matrix3d F = patch.stateTensor( p, "deformation gradient" );
     particle.updatePhysicsExplicit( outward.data(), dT, dT );
     particle.acceptStateAndPosition();

@@ -284,7 +284,8 @@ namespace Marmot::Discretizations::Meshfree {
     };
 
     /// @brief The shape functions linearized about the center, from the trial functions @f$ N_A @f$ and gradients
-    /// @f$ \partial N_A / \partial Y_i @f$ at the center (see Particle::getInterpolationVectorLinearizedAboutCenter()).
+    /// @f$ \partial N_A / \partial Y_i @f$ at the center (see Particle::getInterpolationVectorLinearizedAboutCenter());
+    /// @f$ N_A @f$ alone for a deactivated particle, which translates with its center.
     /// @param[out] vec Array of @f$ n_{\text{nodes}} @f$ values.
     /// @param[in] coordinates A point of the particle (nDim values).
     virtual void getInterpolationVectorLinearizedAboutCenter( double* vec, const double* coordinates ) const override

@@ -234,8 +234,9 @@ namespace Marmot::Discretizations::Meshfree {
      * @brief Explicit scheme: updates the material point with the increment dQ, stores the second gradient of the
      * increment, and sets @f$ \boldsymbol{v}_{n+1} = \Delta\boldsymbol{u}/\Delta t @f$,
      * @f$ \boldsymbol{a} = (\boldsymbol{v}_{n+1} - \boldsymbol{v}_n)/\Delta t @f$ and the velocity gradient
-     * (skipped for @f$ \Delta t \le 10^{-16} @f$). A deactivated particle (Particle::deactivate()) takes
-     * @f$ \Delta\boldsymbol{u} @f$ alone: the material point is moved, not evaluated, so that @f$ \boldsymbol{F} @f$
+     * (skipped for @f$ \Delta t \le 10^{-16} @f$). A deactivated particle (Particle::deactivate()) translates with its
+     * center: of its increment, only @f$ \Delta\boldsymbol{u} @f$ is interpolated (the gradients are zero), and
+     * evaluateMaterialPoint() moves the material point without calling its material, so that @f$ \boldsymbol{F} @f$
      * stays as it was.
      * @param[in] dQ Pointer to the incremental nodal displacement vector.
      * @param[in] timeNew Current simulation time.
@@ -270,6 +271,41 @@ namespace Marmot::Discretizations::Meshfree {
       ParentSQCNIParticle::acceptStateAndPosition();
       _momentsOfInertia_IntermediateReference = TensorDD( this->_particleDomain.getGeometrySecondMoments().data() );
     };
+
+    /**
+     * @brief Number of state variables: those of DisplacementParticleSQCNI and the entry of the deactivation
+     * (Particle::deactivate()), which a particle with the explicit path can take.
+     * @return The number of state variables.
+     */
+    int getNumberOfRequiredStateVars() const override
+    {
+      return this->numberOfStateVarsWithTheDeactivation( ParentSQCNIParticle::getNumberOfRequiredStateVars() );
+    }
+
+    /**
+     * @brief Assign the state vector: the entry of the deactivation (Particle::deactivate()), and the rest as
+     * DisplacementParticleSQCNI does.
+     * @param[in,out] stateVars State vector, owned by the host.
+     * @param[in] nStateVars Its length.
+     */
+    void assignStateVars( double* stateVars, int nStateVars ) override
+    {
+      ParentSQCNIParticle::assignStateVars( stateVars, this->assignTheStateOfTheDeactivation( stateVars, nStateVars ) );
+    }
+
+    /**
+     * @brief States: `deactivated`, 1 for a deactivated particle and 0 for an active one (Particle::deactivate()),
+     * otherwise those of DisplacementParticleSQCNI::getStateView().
+     * @param[in] stateName Name of the state.
+     * @param[in] qp Evaluation point (not used).
+     * @return The view on the state.
+     */
+    Marmot::Utilities::StateView getStateView( const std::string& stateName, int qp ) const override
+    {
+      if ( stateName == this->stateNameOfTheDeactivation )
+        return this->stateViewOfTheDeactivation();
+      return ParentSQCNIParticle::getStateView( stateName, qp );
+    }
   };
 
   template < int nDim, int nVertices >
@@ -510,6 +546,9 @@ namespace Marmot::Discretizations::Meshfree {
     TensorD  du( 0.0 );
     TensorDD du_dY( 0.0 );
 
+    // a deactivated particle translates with its center: the gradients of the increment are discarded (Delta F = I)
+    const bool translatesOnly = this->isDeactivated();
+
     _d2x_dYdY.zeros();
     for ( int B = 0; B < _nNodes; B++ ) {
 
@@ -522,6 +561,8 @@ namespace Marmot::Discretizations::Meshfree {
       const auto dQU_B = TensorD( dQ + idxB_u );
 
       du += N_B * dQU_B;
+      if ( translatesOnly )
+        continue;
 
       du_dY += einsum< i, j >( dQU_B, dN_B_dY );
 
@@ -529,17 +570,7 @@ namespace Marmot::Discretizations::Meshfree {
       _d2x_dYdY += einsum< i, jk >( dQU_B, d2N_B_dYdY );
     }
 
-    _mp->prepareYourself( timeNew, dT );
-    if ( this->isDeactivated() ) {
-      // the particle moves rigidly with its center: nothing of the gradient, no material
-      du_dY.zeros();
-      _d2x_dYdY.zeros();
-      _mp->incrementDeformation( du, du_dY );
-    }
-    else {
-      _mp->incrementDeformation( du, du_dY );
-      _mp->computeYourself( timeNew, dT );
-    }
+    this->evaluateMaterialPoint( du, du_dY, timeNew, dT );
     // a zero-length increment (the start of a step) leaves the rates as they are
     if ( dT <= 0.0 )
       return;
