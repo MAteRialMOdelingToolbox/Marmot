@@ -36,7 +36,7 @@ namespace Marmot::Materials {
                                                                         int           nMaterialProperties_,
                                                                         int           materialNumber_ )
     : materialNumber( materialNumber_ ),
-      materialProperties( matProperties_ ),
+      materialProperties( matProperties_, matProperties_ + nMaterialProperties_ ),
       nMaterialProperties( nMaterialProperties_ ),
       h( Marmot::Utilities::checkedMaterialProperty( matProperties_, nMaterialProperties_, 2 ) ),
       baseMaterialProperties(

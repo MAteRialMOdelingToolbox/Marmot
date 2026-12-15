@@ -208,10 +208,9 @@ namespace Marmot::Discretizations::Elements {
     /// The quadrature points along the axis
     std::vector< QuadraturePoint > qps;
 
-    /// The material section, kept to create the fiber materials once the fibers exist
-    std::string   materialName;
-    const double* materialProperties  = nullptr;
-    int           nMaterialProperties = 0;
+    /// The material section, a copy kept to create the fiber materials once the fibers exist
+    std::string           materialName;
+    std::vector< double > materialProperties;
 
     /// Degree of exactness of the Gauss rule along the axis (3 points for 2 nodes, 4 points for 3 nodes)
     static constexpr int quadratureDegree = nNodes == 2 ? 5 : 7;
@@ -354,9 +353,8 @@ namespace Marmot::Discretizations::Elements {
 
     void assignProperty( const Marmot::Discretizations::MaterialSection& section ) override
     {
-      materialName        = section.materialName;
-      materialProperties  = section.materialProperties;
-      nMaterialProperties = section.nMaterialProperties;
+      materialName = section.materialName;
+      materialProperties.assign( section.materialProperties, section.materialProperties + section.nMaterialProperties );
       createMaterials();
     }
 
@@ -366,7 +364,10 @@ namespace Marmot::Discretizations::Elements {
       if ( materialName.empty() || qps[0].section.fibers.empty() )
         return;
       for ( auto& qp : qps )
-        qp.section.createMaterials( materialName, materialProperties, nMaterialProperties, elLabel );
+        qp.section.createMaterials( materialName,
+                                    materialProperties.data(),
+                                    static_cast< int >( materialProperties.size() ),
+                                    elLabel );
       setCharacteristicLength();
     }
 

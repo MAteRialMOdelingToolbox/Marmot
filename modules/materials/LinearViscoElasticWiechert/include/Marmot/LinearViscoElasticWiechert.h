@@ -42,13 +42,13 @@ namespace Marmot::Materials {
    */
   class LinearViscoElasticWiechert : public Marmot::Materials::MaterialHypoElastic {
 
-    const double& E;
-    const double& nu;
-    const double& m;
-    const double& n;
-    const size_t  nMaxwell;
-    const double& minTau;
-    const double& timeToDays;
+    const double E;
+    const double nu;
+    const double m;
+    const double n;
+    const size_t nMaxwell;
+    const double minTau;
+    const double timeToDays;
 
   public:
     /**

@@ -44,9 +44,9 @@ namespace Marmot::Materials {
   class LinearElasticBondSlip : public Marmot::Materials::BondSlipLaw {
   public:
     /// tangential bond stiffness
-    const double& Kt;
+    const double Kt;
     /// normal bond stiffness
-    const double& Kn;
+    const double Kn;
 
     /**
      * @brief Construct the law.

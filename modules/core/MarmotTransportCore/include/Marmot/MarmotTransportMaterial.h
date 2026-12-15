@@ -27,6 +27,7 @@
 #include "Marmot/MarmotUtils.h"
 #include <Eigen/Core>
 #include <string>
+#include <vector>
 
 namespace Marmot::Materials {
 
@@ -62,8 +63,8 @@ namespace Marmot::Materials {
   class TransportMaterial {
 
   protected:
-    const double* materialProperties;  ///< Pointer to the array of material properties
-    const int     nMaterialProperties; ///< Number of material properties
+    const std::vector< double > materialProperties;  ///< The material properties, a copy owned by the material
+    const int                   nMaterialProperties; ///< Number of material properties
 
   public:
     const int materialNumber; ///< Integer identifier for this material instance
@@ -92,7 +93,7 @@ namespace Marmot::Materials {
      * @param[in] materialNumber_      Integer identifying this material instance.
      */
     TransportMaterial( const double* materialProperties_, int nMaterialProperties_, int materialNumber_ )
-      : materialProperties( materialProperties_ ),
+      : materialProperties( materialProperties_, materialProperties_ + nMaterialProperties_ ),
         nMaterialProperties( nMaterialProperties_ ),
         materialNumber( materialNumber_ )
     {

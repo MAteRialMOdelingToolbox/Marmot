@@ -1117,10 +1117,15 @@ void checkStateViews( ElementType& element, int nDim )
                              sdv.stateSize == static_cast< int >( materialStateVars.size() ),
                            "The deprecated 'sdv' alias must expose all material state variables." );
 
-  // names the element does not know are forwarded to the interface material
-  const auto baseState = element.getStateView( "baseMaterialStateVars", 0 );
+  // names the element does not know are forwarded to the interface material: the state of its base material,
+  // followed by the stress of the layer
+  const auto baseState   = element.getStateView( "baseMaterialStateVars", 0 );
+  const auto layerStress = element.getStateView( "stress", 0 );
   throwExceptionOnFailure( baseState.stateLocation == materialStateVars.data() &&
-                             baseState.stateSize == static_cast< int >( materialStateVars.size() ),
+                             layerStress.stateLocation == materialStateVars.data() + baseState.stateSize &&
+                             layerStress.stateSize == 6 &&
+                             baseState.stateSize + layerStress.stateSize ==
+                               static_cast< int >( materialStateVars.size() ),
                            "Unknown state names must be forwarded to the interface material." );
 }
 

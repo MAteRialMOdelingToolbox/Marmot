@@ -25,6 +25,7 @@ Marmot::Materials::InterfaceMaterialHypoElastic::InterfaceMaterialHypoElastic( c
       InterfaceMaterialHelperFunctions::createBaseMaterial( materialName, baseMaterialProperties, materialNumber_ ) )
 {
   stateLayout.add( "baseMaterialStateVars", baseMaterial->getNumberOfRequiredStateVars() );
+  stateLayout.add( "stress", 6 );
   stateLayout.finalize();
 }
 
@@ -67,9 +68,7 @@ void Marmot::Materials::InterfaceMaterialHypoElastic::computeStress( State&     
   const Marmot::Math::Vector6d strainIncrementVoigt = ContinuumMechanics::Voigt::strainToVoigt(
     Marmot::Math::Tensors::mapEigenToFastor( strainIncrement ) );
 
-  const auto                   scaledStressCurrent = Marmot::Math::Tensors::mapEigenToFastor( state.surfaceStress );
-  const Eigen::Matrix3d        scaledStressSym     = 0.5 * ( scaledStressCurrent + scaledStressCurrent.transpose() );
-  const Marmot::Math::Vector6d stressVoigt = ( 1. / h ) * ContinuumMechanics::Voigt::stressToVoigt( scaledStressSym );
+  Marmot::Math::mVector6d stressVoigt( stateLayout.getPtr( state.stateVars, "stress" ) );
 
   Marmot::Math::Matrix6d tangent               = Marmot::Math::Matrix6d::Zero();
   double*                baseMaterialStateVars = stateLayout.getPtr( state.stateVars, "baseMaterialStateVars" );
@@ -85,6 +84,7 @@ void Marmot::Materials::InterfaceMaterialHypoElastic::computeStress( State&     
   H_ijk             = H;
   Y_ijkl            = h * Y;
 
+  stressVoigt                                              = baseState.stress;
   Marmot::Math::Tensors::mapEigenToFastor( surfaceStress ) = h * ContinuumMechanics::Voigt::voigtToStress(
                                                                    baseState.stress );
   force = ( 1. / h ) * Fastor::einsum< ij, j, to_i >( surfaceStress, normal );
@@ -92,6 +92,7 @@ void Marmot::Materials::InterfaceMaterialHypoElastic::computeStress( State&     
 
 void Marmot::Materials::InterfaceMaterialHypoElastic::initializeYourself( double* stateVars, int )
 {
+  Marmot::Math::mVector6d( stateLayout.getPtr( stateVars, "stress" ) ).setZero();
   baseMaterial->initializeYourself( stateLayout.getPtr( stateVars, "baseMaterialStateVars" ),
                                     baseMaterial->getNumberOfRequiredStateVars() );
 }

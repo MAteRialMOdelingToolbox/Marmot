@@ -220,16 +220,14 @@ namespace Marmot::Discretizations::Elements {
       const auto& Bavg     = qp.BmatAverage;
       auto&       material = element.material;
 
-      ForceSized         force          = qp.managedStateVars->force;
-      SurfaceStressSized surface_stress = qp.managedStateVars->surfaceStress;
-
       // Marmot::Materials::InterfaceMaterialHypoElastic is fixed to 3D Fastor tensor types, so a 2D element embeds its
-      // quadrature-point state into the 3D layout and reduces the response.
+      // kinematics into the 3D layout and reduces the response. The force and the surface stress are outputs of the
+      // material, which keeps the full stress of the layer in its own state.
       const Marmot::Math::Vector6d         dU3d             = expandSidesTo3D< nDim, 1 >( dU_GPs );
       const Eigen::Matrix< double, 18, 1 > dSurfaceStrain3d = expandSidesTo3D< nDim, 2 >( dSurface_strain_GPs );
 
-      Material::State         materialState{ embedVectorIn3D< nDim >( force.data() ),
-                                     embedTensorIn3D< nDim >( surface_stress.data() ),
+      Material::State         materialState{ Material::Tensor3d( 0.0 ),
+                                     Material::Tensor33d( 0.0 ),
                                      qp.managedStateVars->materialStateVars.data() };
       Material::Tangents      materialTangents{ Material::Tensor33d( 0.0 ),
                                            Material::Tensor3333d( 0.0 ),
@@ -242,8 +240,8 @@ namespace Marmot::Discretizations::Elements {
 
       material->computeStress( materialState, materialTangents, materialDeformation, materialTimeIncrement );
 
-      force          = mapEigenToFastor( reduceFrom3D< nDim >( materialState.force ) );
-      surface_stress = Eigen::Map< const SurfaceStressSized >(
+      const ForceSized         force          = mapEigenToFastor( reduceFrom3D< nDim >( materialState.force ) );
+      const SurfaceStressSized surface_stress = Eigen::Map< const SurfaceStressSized >(
         reduceFrom3D< nDim >( materialState.surfaceStress ).data() );
       const QMatrixSized Q_ij   = mapEigenToFastor( reduceFrom3D< nDim >( materialTangents.Q_ij ) );
       const HMatrixSized H_ijk  = mapEigenToFastor( reduceFrom3D< nDim >( materialTangents.H_ijk ) );

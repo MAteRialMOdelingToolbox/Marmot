@@ -319,6 +319,15 @@ All notable changes to Marmot are documented in this file. The format follows
   `createBaseMaterial`, shared by all interface materials to set up their bulk material.
 
 ### Changed
+- **Breaking:** The materials own a copy of their properties: the bases `MaterialHypoElastic`, `MaterialFiniteStrain`,
+  `MaterialGradientEnhancedFiniteStrain`, `MaterialGradientEnhancedHypoElastic`, `InterfaceLayerMaterialHypoElastic`,
+  `BondSlipLaw` and `TransportMaterial` copy them into `std::vector< double > materialProperties` (was a pointer into
+  the caller's array), the materials keep their parameters by value instead of `const double&` into that array, and
+  `BeamElement` copies the material section it keeps until the fibers are known. A host may release or change its
+  property array once the material or element is created. Marmot's Python solvers read freed memory if the property
+  array was a temporary or had to be converted (e.g. `float32`); they no longer do. Materials outside Marmot that keep
+  references or pointers to the constructor's property array must copy them, and code that took the member as a
+  pointer uses `materialProperties.data()`.
 - `StressMeasures::FirstOrder::KirchhoffStressAndTangentFromPK2( PK2, dPK2_dC, F )`: the Kirchhoff stress and its
   total derivative dτ/dF for a 2nd Piola-Kirchhoff stress that depends on F through C, evaluated without the
   fourth-order tensors dτ/dS and dC/dF and their two double contractions. `CompressibleHyperelasticity`,
@@ -504,6 +513,12 @@ All notable changes to Marmot are documented in this file. The format follows
   with `axisymmetric = true` and call `computeSurfaceNormalVectorialLoadVector()`.
 
 ### Removed
+- **Breaking:** `PlaneStress::compute_dStress_dDeformationGradient`, `PlaneStrain::reduce3D_dStress_dDeformationGradient`
+  and `PlaneStrain::dStrainDStrainPlaneStrain`, which nothing used. The plane-stress tangent discarded the projected
+  3D tangent and condensed F33 alone (its test certified that); `ReducedStress` is the static condensation.
+- **Breaking:** `ContinuumMechanics::Algorithms::HughesWinget` (`HughesWinget.h`), which nothing used: its tangent
+  dropped the derivative of the mid-step inverse, and `HughesWingetWrapper` implements the same algorithm with the
+  consistent tangent.
 - **Breaking:** `Approximation::computeShapeFunctionGradients()`, which both reproducing kernel approximations only
   threw from; and their protected `computeHVector`, `computeHVectorGradient`, `computeMMatrix`,
   `computeMMatrixAndGradient`, `H0Vector` and `findCoveringKernelFunctionIndices`, replaced by
@@ -524,6 +539,27 @@ All notable changes to Marmot are documented in this file. The format follows
   only, isotropic). Plane stress is `ReducedStress::planeStressPrescribed` / `planeStressFree`.
 
 ### Fixed
+- The gradient-enhanced finite strain particles (`GradientEnhancedFiniteStrain`, `...SQCNI`, `...SQCNIxNSNI`) own
+  their material point (`std::unique_ptr`) and destroy it with its material; every particle leaked both. They and the
+  `GenericParticle` particles check the number of center coordinates before they read them.
+- **Results** `InterfaceMaterialHypoElastic` keeps the full stress of the layer in its own state variables (state
+  `stress`, six more state variables) and starts its base material from it; force and surface stress are outputs.
+  A 2D interface element (`ILINE2`) stores only the in-plane block of the surface stress, so an inelastic layer lost
+  its out-of-plane stress in every increment and its result depended on the number of increments.
+- **Results** `DisplacementFiniteStrainULElement` applies a geostatic initial state (`GeostaticStress`) in 3D
+  (`C3D8UL`, `C3D20UL`, `C3D20RUL`) and in the axisymmetric elements `CX8UL` and `CX8RUL`, implicit and explicit;
+  it was ignored there. Every kernel stores the deformation gradient in the state `F`, the explicit and the
+  axisymmetric kernels included. The explicit kernel of a 2D element in plane stress throws, as the implicit one does.
+  `MaterialFiniteStrain::computeStressExplicit` gains the overload with eigen deformation.
+- **Results** `ADVonMises` reports the plastic work as dissipation and the elastic energy density
+  1/2 sigma : C^-1 : sigma, the closed forms of `VonMises`. The dissipation was the second-order dEp : dsigma, which
+  vanishes as the increments get smaller, and the elastic energy was wrong under plastic shear (tensor against
+  engineering shear). Like `VonMises`, the yield stress is floored at zero for softening laws, and a zero deviatoric
+  trial stress is elastic. Stress and tangent are unchanged otherwise.
+- `FiniteStrainIsotropicBiotViscoelasticity`, `FiniteStrainOrthotropicBiotViscoelasticity` and
+  `CompressibleFiniteStrainLinearViscoelasticity` read the optional density after the Maxwell pairs and throw if it is
+  not given; `getDensity()` returned the last relaxation time (or the number of Maxwell elements) instead. The Doxygen
+  parameter lists give the (gamma, tau) order of the pairs.
 - **Results** The axisymmetric finite strain elements `CX8UL` and `CX8RUL` integrate their lumped and consistent mass
   and their body force over the ring, with the weight 2 pi r of their internal force, through one section factor
   (`DisplacementFiniteStrainULElement::sectionFactorAt`, the ring instead of the thickness). The mass and the body
@@ -664,6 +700,15 @@ All notable changes to Marmot are documented in this file. The format follows
   `quadratureRules()`. This changes the last digits (about 1e-15 relative) of all elements and faces that use the
   3-point, 3x3 or 3x3x3 rule: the full-integration Quad8 and Hexa20 elements, pressure on Quad8 and Hexa20 faces, and
   the consistent mass of Quad8 and Hexa20.
+- **Results:** the boxed B-spline kernel functions (`KernelFunctionBSpline2ndOrderBoxed`,
+  `KernelFunctionBSpline3rdOrderBoxed`) end exactly at their support radius. `isInSupport` tested the sign of the
+  kernel, whose outer piece, evaluated as the expanded polynomial, lost its value to cancellation within a relative
+  distance of about 1e-8 (quadratic) and 5e-6 (cubic) of the end of the support: there the round-off of the
+  coordinates decided the answer. The VCI correction of the particles asks `isInSupport` for every particle center, so
+  where particle centers lie on support boundaries (a support radius that is a multiple of the particle spacing), the
+  result depended on the order of floating-point operations, e.g. on the number of threads. `isInSupport` is now the
+  strict interior of the bounding box, compared with the bounds of `getBoundingBox`, as a particle manager assigns
+  the kernel functions; the outer pieces are evaluated in factored form, accurate up to the end of the support.
 
 ## [v26.11] - 2026-11-02
 

@@ -47,8 +47,13 @@ namespace Marmot::Materials {
     Eigen::Map< Vector6AD >       S( state.stress.data() );
     Eigen::Map< const Vector6AD > dE( dStrain.data() );
 
-    // compute elastic stiffness
-    const Marmot::Math::Matrix6d Cel = ContinuumMechanics::Elasticity::Isotropic::stiffnessTensor( E, nu );
+    // compute elastic stiffness and compliance
+    const Marmot::Math::Matrix6d Cel    = ContinuumMechanics::Elasticity::Isotropic::stiffnessTensor( E, nu );
+    const Marmot::Math::Matrix6d CelInv = ContinuumMechanics::Elasticity::Isotropic::complianceTensor( E, nu );
+
+    // elastic energy density of the old stress
+    const Marmot::Math::Vector6d stressOld = Math::Tensors::makeReal( state.stress );
+    const double                 psiOld    = 0.5 * stressOld.dot( CelInv * stressOld );
 
     // get current hardening variable
     double& kappa = stateLayout.getAs< double& >( state.stateVars, "kappa" );
@@ -59,7 +64,7 @@ namespace Marmot::Materials {
     using namespace ContinuumMechanics::Voigt;
     const ADScalar rhoTrial = sqrt( 2. * ContinuumMechanics::Invariants::J2( trialStress ) );
 
-    if ( Math::Tensors::makeReal( f( rhoTrial, kappa ) ) >= 0.0 ) {
+    if ( Math::Tensors::makeReal( f( rhoTrial, kappa ) ) >= 0.0 && Math::Tensors::makeReal( rhoTrial ) > 0.0 ) {
 
       // variables for return mapping
       size_t   counter = 0;
@@ -92,21 +97,19 @@ namespace Marmot::Materials {
       const Vector6AD n = ContinuumMechanics::Voigt::IDev * trialStress / rhoTrial;
 
       // update stress and hardening variable
-      S          = trialStress - 2. * G * dLambda * n;
-      auto dEpsP = dLambda * n;
-      auto dEpsE = dE - dEpsP;
-      auto dS    = Cel * dEpsE;
+      S = trialStress - 2. * G * dLambda * n;
       kappa += value( dKappa );
-      auto stressAvg = S - 0.5 * Cel * dEpsE;
-      state.elasticEnergyDensity += Math::Tensors::makeReal( dEpsE.dot( stressAvg ) );
-      state.dissipation += Math::Tensors::makeReal( dEpsP.dot( dS ) );
+
+      // plastic work sigma^{n+1} : dEpsP = f_y( kappa^{n+1} ) dKappa
+      state.dissipation += fy( kappa ) * value( dKappa );
     }
     else {
       // elastic step
-      S              = trialStress;
-      auto stressAvg = S - 0.5 * Cel * dE;
-      state.elasticEnergyDensity += Math::Tensors::makeReal( stressAvg.dot( dE ) );
-      state.dissipation += 0.0;
+      S = trialStress;
     }
+
+    // elastic energy density psi = 1/2 sigma : Cel^-1 : sigma
+    const Marmot::Math::Vector6d stressNew = Math::Tensors::makeReal( state.stress );
+    state.elasticEnergyDensity += 0.5 * stressNew.dot( CelInv * stressNew ) - psiOld;
   }
 } // namespace Marmot::Materials

@@ -114,11 +114,11 @@ namespace Marmot::Materials {
     std::pair< double, double > damage( double kappa ) const;
 
   private:
-    const double& K;              ///< bulk modulus
-    const double& G;              ///< shear modulus
-    const double& kappa0;         ///< damage threshold
-    const double& kappaF;         ///< softening parameter
-    const double& nonLocalRadius; ///< nonlocal radius @f$ l @f$
+    const double K;              ///< bulk modulus
+    const double G;              ///< shear modulus
+    const double kappa0;         ///< damage threshold
+    const double kappaF;         ///< softening parameter
+    const double nonLocalRadius; ///< nonlocal radius @f$ l @f$
   };
 
 } // namespace Marmot::Materials

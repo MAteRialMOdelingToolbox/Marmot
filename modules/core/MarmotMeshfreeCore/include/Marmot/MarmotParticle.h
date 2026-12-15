@@ -25,8 +25,10 @@
 
 #pragma once
 
+#include "Marmot/MarmotJournal.h"
 #include "Marmot/MarmotMeshfreeKernelFunction.h"
 #include "Marmot/MarmotUtils.h"
+#include <Eigen/Core>
 #include <stdexcept>
 #include <string>
 #include <unordered_map>
@@ -45,6 +47,25 @@ namespace Marmot::Discretizations::Meshfree {
     Axisymmetric, ///< the ring the domain sweeps about the axis, @f$ dV = 2\pi r\,dA @f$ in the meridian half plane
                   ///< @f$ (r, z) = (Y_1, Y_2) @f$
   };
+
+  /**
+   * @brief The center of a particle in the undeformed configuration, read only after its size has been checked.
+   * @details For the member initializer lists of the particles, which must not read a short array.
+   * @tparam nDim Spatial dimension of the particle.
+   * @param[in] centerCoordinates0 Coordinates of the center.
+   * @param[in] nCenterCoordinates0 Number of coordinates of the center.
+   * @return The center.
+   * @throws std::invalid_argument if @p nCenterCoordinates0 is not @p nDim.
+   */
+  template < int nDim >
+  Eigen::Matrix< double, nDim, 1 > checkedCenterCoordinates( const double* centerCoordinates0, int nCenterCoordinates0 )
+  {
+    if ( nCenterCoordinates0 != nDim )
+      throw std::invalid_argument( Marmot::Utilities::MakeString()
+                                   << __PRETTY_FUNCTION__ << ": size of center coordinates must be " << nDim
+                                   << ", but got " << nCenterCoordinates0 );
+    return Eigen::Map< const Eigen::Matrix< double, nDim, 1 > >( centerCoordinates0 );
+  }
 
   /**
    * @class Marmot::Discretizations::Meshfree::Particle

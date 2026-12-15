@@ -423,7 +423,7 @@ namespace Marmot::Discretizations::Meshfree {
                                             int                                                     nCenterCoordinates0,
                                             double                                                  volume,
                                             const Marmot::Discretizations::Meshfree::Approximation& approximation )
-    : _centerCoordinatesUndeformed( Eigen::Map< const Eigen::Matrix< double, nDim, 1 > >( centerCoordinates0 ) ),
+    : _centerCoordinatesUndeformed( checkedCenterCoordinates< nDim >( centerCoordinates0, nCenterCoordinates0 ) ),
       _centerReferenceIntermediate( _centerCoordinatesUndeformed ),
       _volReferenceIntermediate( volume ), // Initial volume is undeformed volume
       _meshfreeApproximation( approximation ),
@@ -431,11 +431,6 @@ namespace Marmot::Discretizations::Meshfree {
       _vciOrder( 0 ), // Default VCI order
       _nVCIConstraints( 0 )
   {
-    if ( nCenterCoordinates0 != nDim ) {
-      throw std::invalid_argument( Marmot::Utilities::MakeString()
-                                   << __PRETTY_FUNCTION__ << ": size of center coordinates must be " << nDim
-                                   << ", but got " << nCenterCoordinates0 );
-    }
     this->setVCIOrder( _vciOrder ); // Initialize VCI members
   }
 

@@ -40,39 +40,39 @@ namespace Marmot::Materials {
   class LinearViscoelasticPowerLaw : public Marmot::Materials::MaterialHypoElastic {
 
     /// @brief Young's modulus
-    const double& E;
+    const double E;
     /**< #E represents the Young's modulus for isotropic linear elasticity.
-     * It is a reference variable to #materialProperties[0]. */
+     * It is #materialProperties[0]. */
 
     /// @brief Poisson's ratio
-    const double& nu;
+    const double nu;
     /**< #nu represents Poisson's ratio for isotropic linear elasticity.
-     * It is a reference variable to #materialProperties[1]. */
+     * It is #materialProperties[1]. */
 
     /// @brief power law compliance parameter
-    const double& m;
+    const double m;
     /**< #m represents the power law compliance parameter.
-     * It is a reference variable to #materialProperties[2]. */
+     * It is #materialProperties[2]. */
 
     /// @brief power law exponent
-    const double& n;
+    const double n;
     /**< #n represents the power law exponent.
-     * It is a reference variable to #materialProperties[3]. */
+     * It is #materialProperties[3]. */
 
     /// @brief number of Kelvin units to approximate the viscoelastic compliance
     const size_t nKelvin;
     /**< #nKelvin represents the number of Kelvin units to approximate the power law function.
-     * It is a reference variable to #materialProperties[4]. */
+     * It is #materialProperties[4]. */
 
     /// @brief minimal retardation time used in the viscoelastic Kelvin chain
-    const double& minTau;
+    const double minTau;
     /**< #minTau represents the minimal retardation time used in the Kelvin chain.
-     * It is a reference variable to #materialProperties[5]. */
+     * It is #materialProperties[5]. */
 
     /// @brief ratio of simulation time to days
-    const double& timeToDays;
+    const double timeToDays;
     /**< #timeToDays represents the ratio of simulation time to days.
-     * It is a reference variable to #materialProperties[6]. */
+     * It is #materialProperties[6]. */
 
   public:
     using Marmot::Materials::MaterialHypoElastic::MaterialHypoElastic;

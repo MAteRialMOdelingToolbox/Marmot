@@ -49,8 +49,8 @@ namespace Marmot::Materials {
    *   (ArrudaBoyce8ChainPotential). Yeoh, MooneyRivlin and ArrudaBoyce share the volumetric term
    *   \f$\frac{1}{D_1}\left(\frac{J^2-1}{2}-\ln J\right)\f$, i.e. a bulk modulus \f$2/D_1\f$.
    * - @b n_Maxwell - number of Maxwell elements
-   * - @b tau[i], beta[i] (i = 1..n_Maxwell) - Maxwell retardation times and relative weights
-   * - @b rho - density (optional; read from the last material property entry)
+   * - @b gamma[i], tau[i] (i = 1..n_Maxwell) - pairs of relative stiffness weight and relaxation time
+   * - @b rho - density (optional; only read by getDensity())
    *
    * @par State variables
    * - @c S0_old - previous step stress-like internal variable used in viscoelastic update
@@ -95,7 +95,8 @@ namespace Marmot::Materials {
     /**
      * @brief Get the material density.
      * @param[in] stateVars Pointer to state variables (unused).
-     * @return Density from the last entry in @c materialProperties.
+     * @return Density, the material property following the Maxwell pairs.
+     * @throws std::runtime_error if the optional density is not given.
      */
     double getDensity( const double* stateVars ) const override;
 
@@ -119,10 +120,13 @@ namespace Marmot::Materials {
     const double onlyShearCreep;
 
     /// @brief Elastic coefficients of the selected hyperelastic base model.
-    const Eigen::Map< const Eigen::VectorXd > elasticProperties;
+    const Eigen::VectorXd elasticProperties;
 
     /// @brief Generalized Maxwell model parameters.
     const ContinuumMechanics::Viscoelasticity::MaxwellProperties maxwellProperties;
+
+    /// @brief Index of the optional density in the material properties, following the Maxwell pairs.
+    const int indexDensity;
 
     /// @brief Initial compliance tensor used for viscoelastic stress update.
     Marmot::Math::Tensors::FastorTensors::Tensor3333d initialCompliance;

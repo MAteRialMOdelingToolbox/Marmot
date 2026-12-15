@@ -12,6 +12,8 @@
 #include <Fastor/tensor/Tensor.h>
 #include <Fastor/tensor_algebra/einsum_explicit.h>
 #include <Fastor/tensor_algebra/indicial.h>
+#include <stdexcept>
+#include <string>
 
 namespace Marmot::Materials {
 
@@ -22,10 +24,10 @@ namespace Marmot::Materials {
 
   double FiniteStrainOrthotropicBiotViscoelasticity::getDensity( const double* stateVars ) const
   {
-    if ( nMaterialProperties < ( 9 + 1 + maxwellProperties.nMaxwell * 2 ) ) {
-      throw std::runtime_error( "Not enough material properties provided to compute density." );
-    }
-    return materialProperties[nMaterialProperties - 1];
+    if ( nMaterialProperties <= indexDensity )
+      throw std::runtime_error( std::string( __PRETTY_FUNCTION__ ) + ": no density given, it is material property " +
+                                std::to_string( indexDensity + 1 ) + "." );
+    return materialProperties[indexDensity];
   }
 
   FiniteStrainOrthotropicBiotViscoelasticity::FiniteStrainOrthotropicBiotViscoelasticity(
@@ -45,6 +47,7 @@ namespace Marmot::Materials {
       maxwellProperties(
         ContinuumMechanics::Viscoelasticity::createMaxwellProperties( static_cast< int >( materialProperties[9] ),
                                                                       &materialProperties[10] ) ),
+      indexDensity( 10 + 2 * maxwellProperties.nMaxwell ),
       dBiotStress_dU(
         Marmot::Math::Tensors::makeOtherScalarType< ADScalar< 3 > >( ContinuumMechanics::Voigt::voigtToStiffness(
           ContinuumMechanics::Elasticity::Orthotropic::

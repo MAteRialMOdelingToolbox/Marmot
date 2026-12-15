@@ -46,6 +46,8 @@ auto material = std::unique_ptr<Marmot::Materials::MaterialHypoElastic>(
         Marmot::Registry::MaterialHypoElasticFactory::createMaterial(
             "LINEARELASTIC", materialProperties, nMaterialProperties, anArbitraryIdentificationCode ));
 
+// the material keeps its own copy of the properties: the array may be released or reused afterwards
+
 // assign a characteristic length parameter (specific to hypoelastic materials)
 material->setCharacteristicElementLength( theCharacteristicElementLength );
 

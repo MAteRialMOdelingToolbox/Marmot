@@ -251,7 +251,10 @@ namespace Marmot::Discretizations::Meshfree {
      * @brief Center coordinates: the material point position of the last accepted state.
      * @param[out] coordinates Coordinates (nDim values).
      */
-    void getCenterCoordinates( double* coordinates ) const override { this->_mp.getCoordinatesAtCenter( coordinates ); }
+    void getCenterCoordinates( double* coordinates ) const override
+    {
+      this->_mp->getCoordinatesAtCenter( coordinates );
+    }
 
     /**
      * @brief Centroid of a cell spanned by given vertices.
@@ -294,7 +297,7 @@ namespace Marmot::Discretizations::Meshfree {
       if constexpr ( SectionIntegrals::isAxisymmetric )
         return SectionIntegrals::volume( geometryDeformed() );
       else
-        return this->getVolumeUndeformed() * Fastor::determinant( this->_mp.dY_dX() );
+        return this->getVolumeUndeformed() * Fastor::determinant( this->_mp->dY_dX() );
     }
 
     /**
@@ -543,7 +546,7 @@ namespace Marmot::Discretizations::Meshfree {
     case GradientEnhancedFiniteStrainParticle< nDim, nNonlocal, section >::Pressure: {
       SectionIntegrals::template addPressure< nDim + nNonlocal >( faceQuadratureIntermediate( boundaryFaceID ),
                                                                   load_[0],
-                                                                  ParentPointParticle::_mp,
+                                                                  *ParentPointParticle::_mp,
                                                                   ParentPointParticle::_N,
                                                                   ParentPointParticle::_dN_dY,
                                                                   ParentPointParticle::_meshfreeApproximation,
@@ -572,14 +575,14 @@ namespace Marmot::Discretizations::Meshfree {
       const CoordinatesSized Y_N  = face.points.col( 0 );
       const TensorD          N_dAY( face.n_dA.data() );
 
-      const auto& S = _mp.response.S;
-      const auto& t = _mp.tangents;
+      const auto& S = _mp->response.S;
+      const auto& t = _mp->tangents;
 
       // the internal force integrates tau over the undeformed volume V0 = V_Y / J_Y, so the boundary term of the same
       // weak form is tau * deltaF^-T * N dA_Y / J_Y, with J_Y the Jacobian of the intermediate configuration
-      const auto                         deltaF    = _mp.dx_dY();
+      const auto                         deltaF    = _mp->dx_dY();
       const Tensor< double, nDim, nDim > deltaFInv = inverse( deltaF );
-      const double                       JY        = determinant( _mp.dY_dX() );
+      const double                       JY        = determinant( _mp->dY_dX() );
 
       const TensorD v        = transpose( deltaFInv ) % N_dAY / JY;
       TensorD       traction = S % v;
@@ -677,13 +680,13 @@ namespace Marmot::Discretizations::Meshfree {
         const Eigen::Matrix< double, nDim, 1 > N_dA0_eigen    = cellUndeformed.boundarySurfaceVector( boundaryFaceID );
         const Eigen::Matrix< double, nDim, 1 > Y0 = cellUndeformed.getFaceCenterCoordinates( boundaryFaceID );
 
-        const auto FY = this->_mp.dY_dX();
+        const auto FY = this->_mp->dY_dX();
 
         using namespace Fastor;
         const TensorD N_dAY = determinant( FY ) * transpose( inverse( FY ) ) % TensorD( N_dA0_eigen.data() );
 
         TensorD Y;
-        this->_mp.getCenterDisplacement( Y.data() );
+        this->_mp->getCenterDisplacement( Y.data() );
         Y += TensorD( Y0.data() );
 
         return { CoordinatesSized( Y.data() ), CoordinatesSized( N_dAY.data() ) };
@@ -719,7 +722,7 @@ namespace Marmot::Discretizations::Meshfree {
     case SmoothingDomainUpdateType::DeformationGradient: {
 
       Fastor::Tensor< double, nDim, nDim > F_ = GradientEnhancedFiniteStrainParticle< nDim, nNonlocal, section >::_mp
-                                                  .dY_dX();
+                                                  ->dY_dX();
       F = Eigen::Map< Eigen::Matrix< double, nDim, nDim, Eigen::RowMajor > >( F_.data() );
       break;
     }
@@ -727,7 +730,7 @@ namespace Marmot::Discretizations::Meshfree {
     case SmoothingDomainUpdateType::RotationOnly: {
 
       Fastor::Tensor< double, nDim, nDim > F_ = GradientEnhancedFiniteStrainParticle< nDim, nNonlocal, section >::_mp
-                                                  .dY_dX();
+                                                  ->dY_dX();
       F = Eigen::Map< Eigen::Matrix< double, nDim, nDim, Eigen::RowMajor > >( F_.data() );
 
       const Eigen::JacobiSVD< Eigen::MatrixXd, Eigen::ComputeFullU | Eigen::ComputeFullV > svd( F );
@@ -740,7 +743,7 @@ namespace Marmot::Discretizations::Meshfree {
 
     case SmoothingDomainUpdateType::RotationAndPrincipalStretch: {
       Fastor::Tensor< double, nDim, nDim > F_ = GradientEnhancedFiniteStrainParticle< nDim, nNonlocal, section >::_mp
-                                                  .dY_dX();
+                                                  ->dY_dX();
       F = Eigen::Map< Eigen::Matrix< double, nDim, nDim, Eigen::RowMajor > >( F_.data() );
 
       const Eigen::JacobiSVD< Eigen::MatrixXd, Eigen::ComputeFullU | Eigen::ComputeFullV > svd( F );
@@ -760,7 +763,7 @@ namespace Marmot::Discretizations::Meshfree {
     vertexDisplacements = _vertexCoordinatesDeformedWith( F ) - _vertexCoordinates_Undeformed;
 
     const Fastor::Tensor< double, nDim, nDim >
-      F_n = GradientEnhancedFiniteStrainParticle< nDim, nNonlocal, section >::_mp.dY_dX();
+      F_n = GradientEnhancedFiniteStrainParticle< nDim, nNonlocal, section >::_mp->dY_dX();
     Eigen::Map< Eigen::Matrix< double, nDim, nVertices > > vertexDisplacementsGeometry( _vertexDisplacements_Geometry );
     vertexDisplacementsGeometry = _vertexCoordinatesDeformedWith(
                                     Eigen::Map< const Eigen::Matrix< double, nDim, nDim, Eigen::RowMajor > >(
@@ -783,7 +786,7 @@ namespace Marmot::Discretizations::Meshfree {
     Eigen::Matrix< double, nDim, nVertices > vertexCoordinatesDeformed = A * coordinatesRelToCenter0;
 
     Eigen::Matrix< double, nDim, 1 > _mp_displacement;
-    GradientEnhancedFiniteStrainParticle< nDim, nNonlocal, section >::_mp.getCenterDisplacement(
+    GradientEnhancedFiniteStrainParticle< nDim, nNonlocal, section >::_mp->getCenterDisplacement(
       _mp_displacement.data() );
 
     for ( int i = 0; i < nDim; i++ ) {
@@ -806,7 +809,7 @@ namespace Marmot::Discretizations::Meshfree {
   void GradientEnhancedFiniteStrainParticleSQCNI< nDim, nVertices, nNonlocal, section >::updateShapeFunctions()
   {
     Eigen::Matrix< double, nDim, 1 > coords;
-    ParentPointParticle::_mp.getCoordinatesAtCenter( coords.data() );
+    ParentPointParticle::_mp->getCoordinatesAtCenter( coords.data() );
 
     ParentPointParticle::_N = Eigen::MatrixXd::Zero( 1, ParentPointParticle::_nNodes );
 

@@ -30,6 +30,7 @@
 #include <array>
 #include <string>
 #include <tuple>
+#include <vector>
 
 namespace Marmot::Materials {
 
@@ -69,8 +70,8 @@ namespace Marmot::Materials {
   class MaterialGradientEnhancedFiniteStrain {
 
   protected:
-    const double* materialProperties;  ///< Pointer to the array of material property values.
-    const int     nMaterialProperties; ///< Number of material property values.
+    const std::vector< double > materialProperties;  ///< The material properties, a copy owned by the material
+    const int                   nMaterialProperties; ///< Number of material property values.
 
   public:
     const int materialNumber; ///< Unique identifier for this material instance.
@@ -88,7 +89,7 @@ namespace Marmot::Materials {
      * @param[in] materialNumber_      Unique identifier for this material instance.
      */
     MaterialGradientEnhancedFiniteStrain( const double* matProperties_, int nMaterialProperties_, int materialNumber_ )
-      : materialProperties( matProperties_ ),
+      : materialProperties( matProperties_, matProperties_ + nMaterialProperties_ ),
         nMaterialProperties( nMaterialProperties_ ),
         materialNumber( materialNumber_ )
     {

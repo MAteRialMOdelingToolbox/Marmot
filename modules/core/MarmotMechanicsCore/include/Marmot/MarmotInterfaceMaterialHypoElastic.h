@@ -83,11 +83,15 @@ namespace Marmot::Materials {
      */
     void setCharacteristicElementLength( double length );
 
-    /// Interface response: holds the previous values on entry and the updated ones on exit.
+    /**
+     * @brief Interface response. The force and the surface stress are outputs; the material keeps the stress of the
+     * layer in its own state variables (state `stress`), so that a host which stores only a part of the surface
+     * stress, as a 2D element does, cannot lose the out-of-plane components between increments.
+     */
     struct State {
-      Tensor3d  force;         ///< traction on the interface
-      Tensor33d surfaceStress; ///< surface stress
-      double*   stateVars;     ///< pointer to the state variables
+      Tensor3d  force;         ///< output: traction on the interface
+      Tensor33d surfaceStress; ///< output: surface stress
+      double*   stateVars;     ///< pointer to the state variables, updated
     };
 
     /// Algorithmic tangent terms, set by computeStress().
@@ -108,7 +112,7 @@ namespace Marmot::Materials {
     /**
      * For a given interface displacement jump increment and surface strain
      * increment, compute the conjugate interface quantities and algorithmic
-     * tangent terms.
+     * tangent terms. The base material starts from the stress of the layer kept in the state `stress`.
      */
     virtual void computeStress( State&               state,
                                 Tangents&            tangents,
@@ -137,7 +141,7 @@ namespace Marmot::Materials {
     /**
      * @brief Initialize the state variables at a material point.
      *
-     * The default implementation initializes all state variables to zero.
+     * Initializes the state variables of the base material and sets the stress of the layer to zero.
      */
     virtual void initializeYourself( double* stateVars, int nStateVars );
 

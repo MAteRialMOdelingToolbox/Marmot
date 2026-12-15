@@ -200,24 +200,7 @@ namespace Marmot::Discretizations::Elements {
   }
 
   /**
-   * @brief Embed a second-order tensor of the element in 3D.
-   *
-   * @tparam nDim spatial dimension of the element
-   * @param[in] data the nDim x nDim entries of the tensor, row by row
-   * @return the tensor in 3D
-   */
-  template < int nDim >
-  Fastor::Tensor< double, 3, 3 > embedTensorIn3D( const double* data )
-  {
-    if constexpr ( nDim == 3 )
-      return Fastor::Tensor< double, 3, 3 >( data );
-    else
-      return Marmot::Math::Tensors::expandTo3D( Fastor::Tensor< double, nDim, nDim >( data ) );
-  }
-
-  /**
-   * @brief Reduce a tensor of a material to the dimension of the element, the inverse of embedVectorIn3D() and
-   * embedTensorIn3D().
+   * @brief Reduce a tensor of a material to the dimension of the element, the inverse of embedVectorIn3D().
    *
    * @tparam nDim spatial dimension of the element
    * @tparam dims3D the dimensions of the tensor, all 3
