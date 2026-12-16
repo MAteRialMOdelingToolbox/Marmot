@@ -2563,6 +2563,83 @@ namespace {
     MaterialGradientEnhancedHypoElasticFactory< 1 >::registerMaterial< VariableGradientCoefficientMaterial >(
       "VARIABLEGRADIENTCOEFFICIENTMATERIAL" );
 
+  /* A material whose gradient coefficient depends on the strain, as that of a damage-dependent interaction whose
+   * damage depends on a local driving variable: c = c0 (1 + 10 K + 10 w_c . dEps), with all tangents nonzero. The
+   * stress (1 - K / 2) C dEps depends on the non-local field, and w_c has an out-of-plane component, so that the
+   * plane stress condensation acts on dc/dStrain and dc/dK as well; the local driving variable is w . dEps.
+   */
+  class StrainDependentGradientCoefficientMaterial
+    : public Marmot::Materials::MaterialGradientEnhancedHypoElastic< 1 > {
+  public:
+    /**
+     * @brief Construct from E, nu, the density, the non-local viscosity and c0.
+     * @param materialProperties The five properties, in that order.
+     * @param nMaterialProperties Their number.
+     * @param materialNumber The material's label.
+     */
+    StrainDependentGradientCoefficientMaterial( const double* materialProperties,
+                                                int           nMaterialProperties,
+                                                int           materialNumber )
+      : Marmot::Materials::MaterialGradientEnhancedHypoElastic< 1 >( materialProperties,
+                                                                     nMaterialProperties,
+                                                                     materialNumber )
+    {
+      stateLayout.add( "unused", 1 );
+      stateLayout.finalize();
+    }
+
+    /**
+     * @brief The stress update with the strain dependent gradient coefficient.
+     * @param[in,out] res The response.
+     * @param[out] tan The tangents.
+     * @param[in] inc The increment.
+     */
+    void computeStress( response& res, tangents& tan, const increment& inc ) const override
+    {
+      using Marmot::Math::Vector6d;
+      const Vector6d w  = ( Vector6d() << 1.0, 0.5, 0.3, 0.2, 0.1, 0.1 ).finished();
+      const Vector6d wc = ( Vector6d() << 0.4, -0.3, 0.8, 0.5, 0.2, -0.1 ).finished();
+      const double   c0 = this->materialProperties[4];
+
+      const Marmot::Math::Matrix6d
+                   C     = ContinuumMechanics::Elasticity::Isotropic::stiffnessTensor( this->materialProperties[0],
+                                                                        this->materialProperties[1] );
+      const double scale = 1.0 - 0.5 * inc.K[0];
+
+      res.stress += scale * C * inc.dStrain;
+      tan.dStressddStrain = scale * C;
+      tan.dStressddK      = -0.5 * C * inc.dStrain;
+
+      res.KLocal( 0 )              = w.dot( inc.dStrain );
+      tan.dKLocalddStrain.row( 0 ) = w.transpose();
+
+      res.c( 0 )              = c0 * ( 1.0 + 10.0 * inc.K[0] + 10.0 * wc.dot( inc.dStrain ) );
+      tan.dcddK( 0, 0 )       = 10.0 * c0;
+      tan.dcddStrain.row( 0 ) = 10.0 * c0 * wc.transpose();
+    }
+
+    /**
+     * @brief The density.
+     * @param stateVars Unused.
+     * @return The third property.
+     */
+    double getDensity( const double* stateVars ) const override { return this->materialProperties[2]; }
+
+    /**
+     * @brief The non-local viscosity.
+     * @param stateVars Unused.
+     * @return The fourth property.
+     */
+    std::vector< double > getNonlocalViscosity( const double* stateVars ) const override
+    {
+      return { this->materialProperties[3] };
+    }
+  };
+
+  [[maybe_unused]] const bool strainDependentGradientCoefficientMaterialRegistered = Marmot::Registry::
+    MaterialGradientEnhancedHypoElasticFactory< 1 >::registerMaterial< StrainDependentGradientCoefficientMaterial >(
+      "STRAINDEPENDENTGRADIENTCOEFFICIENTMATERIAL" );
+
 } // namespace
 
 template < int nDim, int nNodes, int nNonLocalNodes >
@@ -2732,6 +2809,43 @@ void testFieldDependentGradientCoefficientQuad4PlaneStrain()
                                         "VARIABLEGRADIENTCOEFFICIENTMATERIAL",
                                         variableCoefficientProperties,
                                         "Quad4 variable gradient coefficient" );
+}
+
+/* A gradient coefficient that depends on the strain: the coupling block K_Ku carries its derivative, in plane strain,
+ * in 3D, for mixed-order interpolation and, condensed with the free strains, in plane stress.
+ */
+void testStrainDependentGradientCoefficient()
+{
+  const std::vector< double > square = { 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0 };
+  const std::vector< double > cube   = { 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0,
+                                         0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0 };
+  const std::string           name   = "STRAINDEPENDENTGRADIENTCOEFFICIENTMATERIAL";
+
+  using Quad4 = GeneralGradientEnhancedDisplacementFiniteElement< 2, 4, 1, 4 >;
+  for ( const auto section : { Quad4::SectionType::PlaneStrain, Quad4::SectionType::PlaneStress } )
+    checkKernelsAreConsistent< 2, 4, 4 >( distortedElementCoordinates( 2, square, {} ),
+                                          section,
+                                          name,
+                                          variableCoefficientProperties,
+                                          section == Quad4::SectionType::PlaneStress
+                                            ? "Quad4 plane stress strain dependent gradient coefficient"
+                                            : "Quad4 plane strain strain dependent gradient coefficient" );
+
+  using Quad8Quad4 = GeneralGradientEnhancedDisplacementFiniteElement< 2, 8, 1, 4 >;
+  checkKernelsAreConsistent< 2, 8, 4 >( distortedElementCoordinates( 2,
+                                                                     square,
+                                                                     { { 0, 1 }, { 1, 2 }, { 2, 3 }, { 3, 0 } } ),
+                                        Quad8Quad4::SectionType::PlaneStress,
+                                        name,
+                                        variableCoefficientProperties,
+                                        "Quad8/Quad4 plane stress strain dependent gradient coefficient" );
+
+  using Hexa8 = GeneralGradientEnhancedDisplacementFiniteElement< 3, 8, 1, 8 >;
+  checkKernelsAreConsistent< 3, 8, 8 >( distortedElementCoordinates( 3, cube, {} ),
+                                        Hexa8::SectionType::Solid,
+                                        name,
+                                        variableCoefficientProperties,
+                                        "Hexa8 strain dependent gradient coefficient" );
 }
 
 /* Plane stress with a material whose out-of-plane stress depends on the non-local field and whose local driving
@@ -4118,6 +4232,7 @@ int main()
     testFieldDependentGradientCoefficientHexa8,
     testFieldDependentGradientCoefficientHexa20Hexa8,
     testFieldDependentGradientCoefficientQuad4PlaneStrain,
+    testStrainDependentGradientCoefficient,
     testPlaneStressCouplingTangentsMatchNumericalDifferentiation,
     testSetInitialConditionsGeostaticStressAssignsInterpolatedStress,
     testSetInitialConditionsMaterialInitializationDoesNotThrow,

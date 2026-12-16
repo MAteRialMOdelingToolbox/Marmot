@@ -748,10 +748,10 @@ namespace Marmot::Discretizations::Elements {
      * from \f$\Delta\sigma_f = 0\f$, \f$f = \{33, 13, 23\}\f$, \f$\Delta\varepsilon_f = \frac{\partial
      * \varepsilon_f}{\partial \varepsilon_p} \Delta\varepsilon_p + \frac{\partial \varepsilon_f}{\partial \knl}
      * \Delta\knl\f$ with the in-plane components \f$p = \{11, 22, 12\}\f$.
-     * @details Afterwards the derivatives with respect to the strain (stress, local driving variables and, if
-     * requested, energy densities) are the total derivatives with respect to the in-plane strain, stored at the
-     * in-plane components with zeros elsewhere; the derivatives with respect to the non-local fields include the
-     * free strains.
+     * @details Afterwards the derivatives with respect to the strain (stress, local driving variables, interaction
+     * parameters and, if requested, energy densities) are the total derivatives with respect to the in-plane strain,
+     * stored at the in-plane components with zeros elsewhere; the derivatives with respect to the non-local fields
+     * include the free strains.
      * @param tan The material tangents after the plane stress update.
      * @param energyTan The energy tangents after the plane stress update.
      * @param energyGradients Whether the energy tangents are condensed too.
@@ -1302,17 +1302,20 @@ namespace Marmot::Discretizations::Elements {
         const Eigen::Index  idx        = static_cast< Eigen::Index >( n ) * nNonLocalNodes;
         const SectionVector dS_dK      = reduce3DVoigt< nComponents >( tan.dStressddK.col( n ) );
         const SectionVector dKLocal_dE = reduce3DVoigt< nComponents >( tan.dKLocalddStrain.row( n ).transpose() );
+        const SectionVector dc_dE      = reduce3DVoigt< nComponents >( tan.dcddStrain.row( n ).transpose() );
+        const Eigen::Matrix< double, nDim, 1 > dK_dX = nonLocalFieldGradientAt( qp, n, qK );
 
         kUK.block( 0, idx, sizeDoFU, nNonLocalNodes ) += B->transpose() * dS_dK * N_K * qp.J0xW;
-        kKU.block( idx, 0, nNonLocalNodes, sizeDoFU ) += N_K.transpose() * -dKLocal_dE.transpose() * *B * qp.J0xW;
-        kKK.block( idx,
-                   idx,
-                   nNonLocalNodes,
-                   nNonLocalNodes ) += ( N_K.transpose() * N_K + res.c( n ) * dNdX_K.transpose() * dNdX_K +
-                                         dNdX_K.transpose() *
-                                           ( tan.dcddK( n ) * nonLocalFieldGradientAt( qp, n, qK ) ) * N_K -
-                                         N_K.transpose() * tan.dKLocalddK( n, n ) * N_K ) *
-                                       qp.J0xW;
+        // the local driving variable and, for an interaction parameter that depends on the strain, the gradient term
+        kKU.block( idx, 0, nNonLocalNodes, sizeDoFU ) += ( N_K.transpose() * -dKLocal_dE.transpose() +
+                                                           dNdX_K.transpose() * dK_dX * dc_dE.transpose() ) *
+                                                         *B * qp.J0xW;
+        kKK.block( idx, idx, nNonLocalNodes, nNonLocalNodes ) += ( N_K.transpose() * N_K +
+                                                                   res.c( n ) * dNdX_K.transpose() * dNdX_K +
+                                                                   dNdX_K.transpose() * ( tan.dcddK( n ) * dK_dX ) *
+                                                                     N_K -
+                                                                   N_K.transpose() * tan.dKLocalddK( n, n ) * N_K ) *
+                                                                 qp.J0xW;
       }
 
       if ( energyGradients ) {
@@ -1370,13 +1373,17 @@ namespace Marmot::Discretizations::Elements {
     // the derivatives wrt the nonlocal variables include the free strains
     tan.dStressddK += tan.dStressddStrain * dStrain_dK;
     tan.dKLocalddK += tan.dKLocalddStrain * dStrain_dK;
+    tan.dcddK += tan.dcddStrain * dStrain_dK;
 
     // the derivatives wrt the strain become those wrt the in-plane strain, stored at the in-plane components
     const Eigen::Matrix< double, nNonlocalVariables, 3 > dKLocal_dStrainP = tan.dKLocalddStrain * dStrain_dStrainP;
+    const Eigen::Matrix< double, nNonlocalVariables, 3 > dc_dStrainP      = tan.dcddStrain * dStrain_dStrainP;
     tan.dKLocalddStrain.setZero();
+    tan.dcddStrain.setZero();
     tan.dStressddStrain.setZero();
     for ( int j = 0; j < 3; j++ ) {
       tan.dKLocalddStrain.col( planeStressPrescribed[j] ) = dKLocal_dStrainP.col( j );
+      tan.dcddStrain.col( planeStressPrescribed[j] )      = dc_dStrainP.col( j );
       for ( int i = 0; i < 3; i++ )
         tan.dStressddStrain( planeStressPrescribed[i], planeStressPrescribed[j] ) = condensation.dStressP_dStrainP( i,
                                                                                                                     j );

@@ -7,6 +7,13 @@ All notable changes to Marmot are documented in this file. The format follows
 ## [Unreleased]
 
 ### Added
+- Interaction parameters that depend on the strain in gradient-enhanced materials: the derivative
+  `tangents::dcddStrain` of `MaterialGradientEnhancedHypoElastic` (zero by default) and its term
+  `∇Nᵀ (∇K̄) (∂c/∂ε) B` in the coupling block K_Ku of `GeneralGradientEnhancedDisplacementFiniteElement`, condensed
+  in plane stress like the other strain derivatives (which also adds `∂c/∂ε ∂ε_free/∂K̄` to `∂c/∂K̄` there). For a
+  damage-dependent interaction whose damage depends on a local driving variable, e.g., over-nonlocal formulations
+  with a decreasing interaction, the tangent of the element is then consistent. Results are unchanged for materials
+  that do not set it.
 - Jacobians of functions whose value has a different size than their argument (m × n): `dF_dX< m, n >` for
   fixed sizes, ordered like `Eigen::Matrix< double, m, n >` (n is deduced from the argument, so `dF_dX< n >` of a
   square function is unchanged), and `dF_dX` and `dF_dX_2nd` for dynamic sizes, which so far assumed a value of the
