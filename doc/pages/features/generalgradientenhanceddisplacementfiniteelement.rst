@@ -97,13 +97,21 @@ evaluated using the following expressions:
    \begin{aligned}
    & \mathbf{K}_{uu} = \sum_{qp} \mathbf{B}^\mathsf{T} \frac{\partial \mathbf{\sig}}{\partial \mathbf{\eps}} \mathbf{B}\, J_0\, w_{qp}, \\
    & \mathbf{K}_{u\knl} = \sum_{qp} \mathbf{B}^\mathsf{T} \frac{\partial \mathbf{\sig}}{\partial \knl} \mathbf{\Nk}\, J_0\, w_{qp}, \\
-   & \mathbf{K}_{\knl u} = -\sum_{qp} \mathbf{\Nk}^\mathsf{T} \frac{\partial \kl}{\partial \mathbf{\eps}} \mathbf{B}\, J_0\, w_{qp}, \\
+   & \mathbf{K}_{\knl u} = \sum_{qp} \left( -\mathbf{\Nk}^\mathsf{T} \frac{\partial \kl}{\partial \mathbf{\eps}}
+   + \partial_\mathbf{x} \mathbf{\Nk}^\mathsf{T} \, \partial_\mathbf{x} \mathbf{\Nk}\, \qk \, \frac{\partial c}{\partial \mathbf{\eps}}
+   \right) \mathbf{B}\, J_0\, w_{qp}, \\
    & \mathbf{K}_{\knl\knl} = \sum_{qp} \left( \mathbf{\Nk}^\mathsf{T}\, \mathbf{\Nk} + c \, \partial_\mathbf{x} \mathbf{\Nk}^\mathsf{T} \,
    \partial_\mathbf{x} \mathbf{\Nk} + \frac{\partial c}{\partial \knl} \, \partial_\mathbf{x} \mathbf{\Nk}^\mathsf{T} \, \partial_\mathbf{x}
    \mathbf{\Nk}\, \qk \, \mathbf{\Nk} - \mathbf{\Nk}^\mathsf{T}\, \frac{\partial \kl}{\partial \knl} \right) J_0\, w_{qp}\, .
    \end{aligned}
 
-The derivative :math:`\partial c / \partial \knl` is only non-zero if a variable length scale is used, and the derivative
+The derivatives :math:`\partial c / \partial \knl` and :math:`\partial c / \partial \eps` are only non-zero if a
+variable length scale is used; the latter if it depends on the local state, e.g., on a damage variable that depends on
+the strain through a local driving variable, which the material returns in ``tangents::dcddStrain``. With several
+nonlocal fields, :math:`\partial c / \partial \knl` and :math:`\partial \kl / \partial \knl` are matrices; their
+off-diagonal entries, e.g., from the free strains in plane stress, give the blocks of :math:`\mathbf{K}_{\knl\knl}`
+that couple the fields, while the first two terms of :math:`\mathbf{K}_{\knl\knl}` act on the diagonal blocks only.
+The derivative
 :math:`\partial \kl / \partial \knl` is only required in phase field formulations where it represents the derivative of the
 source function with respect to the crack phase field :math:`\frac{\partial s(d, \mathcal{Y})}{\partial d}`.
 
@@ -181,9 +189,9 @@ homogeneous Neumann condition on the boundary and on the axis.
 
 The material is called through the 3D interface with the strain increment
 :math:`(\Delta\varepsilon_{rr}, \Delta\varepsilon_{zz}, \Delta\varepsilon_{\theta\theta}, \Delta\gamma_{rz}, 0, 0)`.
-The stress, the coupling tangents :math:`\partial \sig / \partial \knl` and :math:`\partial \kl / \partial \eps`, and the
-energy tangents are taken in the components (rr, zz, :math:`\theta\theta`, rz); the tangent of the element is the upper
-left :math:`4 \times 4` block of the 3D tangent, which is exact for any material, since :math:`\gamma_{r\theta} =
+The stress, the coupling tangents :math:`\partial \sig / \partial \knl`, :math:`\partial \kl / \partial \eps` and
+:math:`\partial c / \partial \eps`, and the energy tangents are taken in the components (rr, zz,
+:math:`\theta\theta`, rz); the tangent of the element is the upper left :math:`4 \times 4` block of the 3D tangent, which is exact for any material, since :math:`\gamma_{r\theta} =
 \gamma_{z\theta} = 0` is kinematic.
 
 .. list-table::
