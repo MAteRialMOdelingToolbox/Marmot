@@ -535,10 +535,9 @@ namespace Marmot::Discretizations::Meshfree {
     using mMK  = Index< m_, M_, K_ >;
     using ijK  = Fastor::Index< i_, j_, K_ >;
 
+    ParentPointParticle::computePhysicsKernelsExplicit( fInt );
     if ( this->isDeactivated() )
       return;
-
-    ParentPointParticle::computePhysicsKernelsExplicit( fInt );
 
     constexpr int nodeBlockSize = nDim + nNonlocal;
 

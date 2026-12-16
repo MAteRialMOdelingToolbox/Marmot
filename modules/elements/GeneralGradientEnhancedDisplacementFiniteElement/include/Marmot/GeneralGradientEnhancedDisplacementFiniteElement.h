@@ -1425,13 +1425,17 @@ namespace Marmot::Discretizations::Elements {
                        double                  volumetricStrainIncrement,
                        double                  dT )
   {
-    /* The reference is the speed at a ZERO non-local field -- what the default argument asks
-     * for -- not "the speed the first time this was called". The two queries then differ in
-     * the field alone, so their ratio measures damage and nothing else, on a restart and after
-     * a refinement alike.
+    /* The reference is the speed of the virgin material -- its initial state, and the default argument, a zero
+     * non-local field -- not "the speed the first time this was called". The ratio of the two queries then
+     * measures damage, on a restart and after a refinement alike, also the damage a material keeps in its state.
      */
-    if ( !qp.referenceWaveSpeed )
-      qp.referenceWaveSpeed = qp.material->getMaximumWaveSpeed( res );
+    if ( !qp.referenceWaveSpeed ) {
+      std::vector< double > initialState( qp.managedStateVars->materialStateVars.size(), 0.0 );
+      qp.material->initializeYourself( initialState.data(), static_cast< int >( initialState.size() ) );
+      MaterialResponse virgin = res;
+      virgin.stateVars        = initialState.data();
+      qp.referenceWaveSpeed   = qp.material->getMaximumWaveSpeed( virgin );
+    }
     const double referenceWaveSpeed = *qp.referenceWaveSpeed;
 
     /* Evaluated here rather than inside the viscous stress because it is the only part that

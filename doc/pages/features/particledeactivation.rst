@@ -6,7 +6,8 @@ any more, but it keeps its mass, which still resists what pushes it by inertia. 
 increment, adds nothing to the solution but cost, and its deformation is no longer resisted by anything: a crushed or
 stretched particle may then turn inside out, or collapse the critical time step of the whole analysis. A host may
 therefore **deactivate** such a particle: ``Marmot::Discretizations::Meshfree::Particle::deactivate()``. From then on,
-the particle is a mass that translates with its center, without a stress. The decision when to deactivate a particle is
+the particle is a mass that translates with its center, without a stress; a gradient-enhanced particle stays in the
+averaging of its nonlocal fields. The decision when to deactivate a particle is
 the host's (EdelweissMeshfree takes it with a criterion on a state variable, e.g. the damage of the material); the
 particle knows only that it is deactivated.
 
@@ -30,11 +31,11 @@ life cycle of a particle") with the same calls, and these do the following.
    gradient :math:`\boldsymbol{F}_n` therefore stays as it was at the deactivation, and with it the orientation of the
    particle: it translates, it does not rotate. In an axisymmetric particle the hoop stretch, a part of
    :math:`\boldsymbol{F}`, stays as well, although the particle moves radially (:doc:`axisymmetricparticles`). The
-   increments of the nonlocal fields of a gradient-enhanced particle are discarded too, so the values the particle
-   carries stay as they were. The material is not called: its state stays as it was at the deactivation, and the state
-   ``stress`` of the particle is zero (it carries none, e.g. in an output field). The velocity and the acceleration
-   follow from :math:`\Delta\boldsymbol{u}` as for an active particle,
-   :math:`\boldsymbol{v}_{n+1} = \Delta\boldsymbol{u}/\Delta t`; the rate of a nonlocal field is zero.
+   nonlocal fields of a gradient-enhanced particle and their gradients follow the nodes as those of an active
+   particle. The material is not called: its state stays as it was at the deactivation, with it the local field
+   :math:`L_K`, the source of the nonlocal field, and the state ``stress`` of the particle is zero (it carries none,
+   e.g. in an output field). The velocity, the acceleration and the rate of a nonlocal field follow from the increment
+   as for an active particle, :math:`\boldsymbol{v}_{n+1} = \Delta\boldsymbol{u}/\Delta t`.
 
 ``acceptStateAndPosition()``
    The particle translates: its center by :math:`\Delta\boldsymbol{u}`, its vertices by the same, since they are the
@@ -42,7 +43,17 @@ life cycle of a particle") with the same calls, and these do the following.
    it cannot turn inside out.
 
 ``computePhysicsKernelsExplicit(fInt)``
-   Adds nothing: no stress, no internal force, and for an NSNI particle no stabilization.
+   Adds nothing on the displacement rows: no stress, no internal force, and for an NSNI particle no stabilization. On
+   the rows of a nonlocal field it adds what an active particle adds, with the local field it had at the deactivation,
+
+   .. math::
+
+      f^N_{AK} = \left( T_A\,(\bar{N}_K - L_K) + c_K\,\nabla_X T_A \cdot \nabla_X \bar{N}_K \right) V_0 .
+
+   The particle thus **stays in the nonlocal averaging**. If it left it, the average over the neighborhood would lose its
+   largest source in the increment of the deactivation: the nonlocal field, and with it the damage of a model without a
+   history of its own, would fall in the particles around it, which would heal. The nonlocal radius is a part of the
+   state (``nonlocal radius``), so that the term is the same after a restart.
 
 ``computeBodyLoad(...)``
    As for an active particle: a body force acts on its mass, lumped to the nodes with :math:`T_A V_0`.
@@ -56,31 +67,20 @@ life cycle of a particle") with the same calls, and these do the following.
 ``computeLumpedInertia(m)``, ``computeLumpedDamping(c)``
    As for an active particle: the particle keeps its mass :math:`\rho_0 V_0`, lumped to the nodes with its test
    functions :math:`T_A`, and the coefficients of the nonlocal fields, the micro-inertia :math:`m_K` and the viscosity
-   :math:`\eta_K`. It adds no nonlocal reaction, though. At a node :math:`A` that only deactivated particles reach, the
-   nonlocal unknown :math:`q^N_{AK}` therefore obeys
-
-   .. math::
-
-      M^N_{AK}\,\ddot{q}^N_{AK} + C^N_{AK}\,\dot{q}^N_{AK} = 0 , \qquad
-      M^N_{AK} = \sum_p m_K\,T_A\,V_0 , \quad C^N_{AK} = \sum_p \eta_K\,T_A\,V_0 ,
-
-   the sums over the deactivated particles that reach the node: its rate decays to zero, and the field comes to rest. At
-   a node that deactivated particles share with active ones, the field at rest is that of the active particles alone,
-   since only they add a reaction; only its relaxation towards it is slower, by the share of the deactivated particles
-   in :math:`M^N_{AK}` and :math:`C^N_{AK}`. The coefficients are kept on purpose: a node that only deactivated
-   particles reach would otherwise have none on its nonlocal rows, and the explicit update divides by them.
+   :math:`\eta_K`, which belong to its part of the nonlocal averaging.
 
 ``computeLumpedMomentum(p)``
-   As for an active particle, of its rates: :math:`\rho_0 T_A V_0 \boldsymbol{v}` on the displacement rows, zero on the
-   rows of a nonlocal field, and no stabilization term (the velocity gradient is zero). This holds from the first
-   increment the particle takes while deactivated: in the increment in which the host deactivates it, after its
-   update, the momentum still has the rates of that increment, which the particle took while active.
+   As for an active particle, of its rates, without a stabilization term (the velocity gradient is zero). This holds
+   from the first increment the particle takes while deactivated: in the increment in which the host deactivates it,
+   after its update, the momentum still has the rates of that increment, which the particle took while active.
 
 ``describeStiffness(visitor, timeNew, dT)``
-   Describes nothing: a deactivated particle has no stiffness, so the bound of the critical time step of the explicit
-   scheme does not see it (``addBoundOfAbsoluteStiffnessTimes()``). A node that only deactivated particles reach has a
-   mass and no stiffness of its own, so it does not limit the time step, whatever the shape the particle had when it
-   was deactivated.
+   Describes no stiffness on the displacement rows, so the bound of the critical time step of the explicit scheme
+   (``addBoundOfAbsoluteStiffnessTimes()``) does not see a stiffness of its motion. On the rows of a nonlocal field it
+   describes the stiffness of the averaging, :math:`T_A N_B + c_K\,\nabla_X T_A \cdot \nabla_X N_B`. The gradients with
+   respect to the undeformed configuration grow with the stretch the particle had at its deactivation, so a strongly
+   stretched particle can limit the time step of a nonlocal field that is first order in time. A particle whose
+   smoothing domain follows the rotation only (``SQCNI_R``) is less sensitive to it.
 
 ``getInterpolationVectorLinearizedAboutCenter(vec, x)``
    The shape functions at the center, :math:`G_B = N_B(\boldsymbol{Y}_c)`, at every one of the particle's own points
@@ -139,14 +139,14 @@ To let a new particle family be deactivated:
 #. reserve the entry: return ``numberOfStateVarsWithDeactivation()`` from ``getNumberOfRequiredStateVars()``, call
    ``assignDeactivationStateVar()`` in ``assignStateVars()`` and assign the state variables it leaves to the rest
    of the particle, and answer ``getStateView()`` for ``deactivationStateName``;
-#. interpolate the increment at the center only: the interpolation of a deactivated particle keeps
-   :math:`\Delta\boldsymbol{u}` and discards its gradient (:math:`\Delta\boldsymbol{F} = \boldsymbol{I}`) and every
-   other field (the second gradient of an NSNI particle may stay, since only the stabilization reads it, which step 4
+#. interpolate the displacement increment at the center only: the interpolation of a deactivated particle keeps
+   :math:`\Delta\boldsymbol{u}` and discards its gradient (:math:`\Delta\boldsymbol{F} = \boldsymbol{I}`); the nonlocal
+   fields and their gradients it follows as an active particle (the second gradient of the displacement of an NSNI particle may stay, since only the stabilization reads it, which step 4
    removes);
 #. move the material point without calling the material (nor, in an axisymmetric particle, adding the hoop stretch
    increment), and zero its state ``stress``;
-#. return without adding anything from ``computePhysicsKernelsExplicit()``, ``describeStiffness()`` and a load of the
-   particle's own stress (the CWF correction);
+#. add nothing on the displacement rows in ``computePhysicsKernelsExplicit()``, ``describeStiffness()`` and a load of the
+   particle's own stress (the CWF correction), and on the rows of a nonlocal field the averaging alone;
 #. call ``refuseIfDeactivated()`` in ``computePhysicsKernels()``;
 #. test it with ``Marmot::Testing::checkDeactivatedParticle()``.
 
@@ -161,11 +161,13 @@ increment, deactivates it, advances it by another increment and checks, step by 
 ``deactivated``, the motion of the particle's own points with its center, the zero stress (not zero before the
 deactivation, so that a material called again would fail the check), the zero force, the zero CWF correction (of a
 particle that supports it, whose correction is not zero before the deactivation), the unchanged lumped inertia and
-damping, the momentum, the zero bound of the stiffness, the translation of the center and the vertices by
+damping, the momentum, the bound of the stiffness (zero on the displacement rows, not on those of a nonlocal field), the
+translation of the center and the vertices by
 :math:`\Delta\boldsymbol{u} = N_B \Delta\boldsymbol{q}_B` with the unchanged deformation gradient, and the refusal of an
 implicit increment. It runs for every gradient-enhanced particle in the plane and in 3D, with one nonlocal field and
 with six (``TestGradientEnhancedFiniteStrainParticle``), for the displacement NSNI particles
 (``TestDisplacementParticle``, which also checks that the other displacement particles refuse the deactivation) and for
 the axisymmetric gradient-enhanced particle, whose deformation gradient with the hoop stretch must stay as it was while
 it moves outward (``TestAxisymmetricParticles``, which also checks that the axisymmetric displacement particle refuses
-it). A new particle family is covered once its tests run the check.
+it). A new particle family is covered once its tests run the check. That a gradient-enhanced particle stays in the averaging, with the same
+residual as before its deactivation and after a restart, is checked in ``TestGradientEnhancedFiniteStrainParticle``.
