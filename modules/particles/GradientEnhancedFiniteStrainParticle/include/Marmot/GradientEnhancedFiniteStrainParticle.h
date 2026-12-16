@@ -523,10 +523,10 @@ namespace Marmot::Discretizations::Meshfree {
      * increment). The forces follow from computePhysicsKernelsExplicit(), after the host has accepted the state and
      * assigned the kernel functions of the new position.
      *
-     * A deactivated particle (Particle::deactivate()) translates with its center: interpolateIncrement() keeps
-     * @f$ \Delta\boldsymbol{u} @f$ alone, and evaluateMaterialPoint() moves the material point without calling its
-     * material, so that @f$ \boldsymbol{F} @f$, the hoop stretch of an axisymmetric particle and the nonlocal fields
-     * stay as they were (@f$ \dot{\bar{N}}_K = 0 @f$).
+     * A deactivated particle (Particle::deactivate()) translates with its center and follows the nonlocal fields:
+     * interpolateIncrement() discards @f$ \partial\Delta\boldsymbol{u}/\partial\boldsymbol{Y} @f$, and
+     * evaluateMaterialPoint() moves the material point without calling its material, so that @f$ \boldsymbol{F} @f$,
+     * the hoop stretch of an axisymmetric particle and the local fields stay as they were.
      *
      * @param[in] dQ      Increment of the nodal dofs, node by node.
      * @param[in] timeNew Time at the end of the increment.
@@ -546,7 +546,7 @@ namespace Marmot::Discretizations::Meshfree {
      * with the totals the material point keeps: an explicit increment does not start from a balanced state, so the
      * increment form of computePhysicsKernels() would drop the residual of the last one. Its time derivatives,
      * @f$ m_K\ddot{\bar{N}}_K + \eta_K\dot{\bar{N}}_K @f$, are the solver's, from computeLumpedInertia() and
-     * computeLumpedDamping(). A deactivated particle (Particle::deactivate()) adds nothing.
+     * computeLumpedDamping(). A deactivated particle (Particle::deactivate()) adds the nonlocal rows only.
      *
      * @param[in,out] fInt Internal force vector, node by node; the contribution is added.
      */
@@ -806,8 +806,8 @@ namespace Marmot::Discretizations::Meshfree {
 
     /**
      * @brief Interpolate the increment of the current step from the nodal increments. A deactivated particle
-     * (Particle::deactivate()) translates with its center: of its increment, only @f$ \Delta\boldsymbol{u} @f$ is
-     * interpolated, the gradient and the nonlocal increments are zero (@f$ \Delta\boldsymbol{F} = \boldsymbol{I} @f$).
+     * (Particle::deactivate()) translates with its center: the gradient of its displacement increment is zero
+     * (@f$ \Delta\boldsymbol{F} = \boldsymbol{I} @f$), the nonlocal increments are interpolated.
      * @param[in]  dQ    Increment of the nodal dofs, node by node.
      * @param[out] du    @f$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}^U_B @f$.
      * @param[out] du_dY @f$ \partial\Delta u_i/\partial Y_j = \Delta q^U_{Bi}\,\partial N_B/\partial Y_j @f$.

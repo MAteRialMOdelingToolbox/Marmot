@@ -324,7 +324,7 @@ namespace Marmot::Materials {
      *
      * @note The field is passed in because it is an INPUT to the constitutive law, not a state the
      *       response carries. Leaving it at zero therefore means "zero", not "whatever it currently
-     *       is" -- and where damage is driven by that field alone (`m = 1` in GCDP) that is the
+     *       is" -- and where damage is driven by that field alone that is the
      *       virgin tangent however damaged the point is, unless the material keeps the damage it reached in
      *       its state, since damage does not heal. Pass the current field for the current wave speed;
      *       for an undamaged reference, pass the initial state (initializeYourself()) and take the default

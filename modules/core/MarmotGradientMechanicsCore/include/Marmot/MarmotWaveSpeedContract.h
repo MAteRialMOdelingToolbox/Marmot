@@ -39,8 +39,8 @@ namespace Marmot::Testing {
    * @brief Check that an override of getMaximumWaveSpeed() keeps the contract of the base class' default.
    * @details A material overrides getMaximumWaveSpeed() with a closed form to avoid the default's full constitutive
    * evaluation. The artificial bulk viscosity's damage degradation divides the wave speed at the current non-local
-   * field by the one at a zero field, so an override that ignores the field returns the same speed for both: the
-   * ratio is 1 and the degradation silently does nothing. This function compares the override to the default
+   * field by the one of the initial state at a zero field, so an override that ignores the field misses the damage
+   * that follows from it, and the degradation with it. This function compares the override to the default
    * (called non-virtually on the same object) at every given field, and checks that neither touches the state.
    * @tparam nNonlocalVariables Number of non-local variables of the material.
    * @param[in] material The material whose override is checked.

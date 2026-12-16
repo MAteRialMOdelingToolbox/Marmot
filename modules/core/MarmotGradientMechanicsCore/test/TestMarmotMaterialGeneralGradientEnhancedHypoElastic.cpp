@@ -66,8 +66,8 @@ namespace {
   }
 
   /* A material degraded by the NON-LOCAL FIELD alone, which is how gradient-enhanced damage
-   * models are built -- `omega` is a function of the variable handed to computeStress(), not a
-   * state the material carries, and GCDP is exactly this at its default m = 1. The field being an
+   * models can be built -- `omega` is a function of the variable handed to computeStress(), not a
+   * state the material carries. The field being an
    * INPUT is what makes the query worth a test: without it, the answer is the virgin one however
    * damaged the point is.
    */

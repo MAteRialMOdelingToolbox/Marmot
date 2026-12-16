@@ -12,9 +12,9 @@ All notable changes to Marmot are documented in this file. The format follows
   square function is unchanged), and `dF_dX` and `dF_dX_2nd` for dynamic sizes, which so far assumed a value of the
   size of the argument.
 - Deactivation of particles in an explicit analysis (`Particle::deactivate()`, `Particle::isDeactivated()`): a
-  deactivated particle keeps its mass and translates with its center (its deformation gradient, hoop stretch and
-  nonlocal fields stay as they were), calls its material no more (its state `stress` is zero), adds no internal force
-  and no CWF correction, describes no stiffness (so the critical time step does not see it), moves its own points with
+  deactivated particle keeps its mass and translates with its center (its deformation gradient and hoop stretch stay as
+  they were), calls its material no more (its state `stress` is zero), adds no internal force and no CWF correction,
+  describes no stiffness of its motion, stays in the averaging of its nonlocal fields, moves its own points with
   its center (`getInterpolationVectorLinearizedAboutCenter()` is the shape functions at the center), and refuses an
   implicit increment. A host commits the state variables once more after `deactivate()`. Supported by the particles
   with the explicit path, the gradient-enhanced particles and the displacement NSNI particles; the other displacement
@@ -545,6 +545,16 @@ All notable changes to Marmot are documented in this file. The format follows
   only, isotropic). Plane stress is `ReducedStress::planeStressPrescribed` / `planeStressFree`.
 
 ### Fixed
+- A deactivated gradient-enhanced particle stays in the nonlocal averaging, with the local field it had at the
+  deactivation. It left the averaging before, so the nonlocal field, and a damage that follows it, fell in the particles
+  around it. It takes part in the critical time step with the averaging.
+  **Results**: explicit analyses that deactivate gradient-enhanced particles.
+  **Breaking**: the state variables of the gradient-enhanced finite-strain material points, and of the particles and
+  cells with them, gain the entry `nonlocal radius`, so a checkpoint written before cannot be restored.
+- The gradient-enhanced elements take the undamaged reference of the artificial bulk viscosity from the initial state of
+  the material, also for a material that keeps its damage in its state, and their critical time step is not larger than
+  the one of the initial state.
+  **Results**: explicit analyses with materials that keep their damage in their state.
 - The gradient-enhanced finite strain particles (`GradientEnhancedFiniteStrain`, `...SQCNI`, `...SQCNIxNSNI`) own
   their material point (`std::unique_ptr`) and destroy it with its material; every particle leaked both. They and the
   `GenericParticle` particles check the number of center coordinates before they read them.

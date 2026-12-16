@@ -328,7 +328,7 @@ namespace Marmot::Discretizations::Meshfree {
      * @brief Explicit dynamics: compute the internal force vector for the state set by updatePhysicsExplicit().
      * @details Call 5 of an explicit increment, on the kernel functions of the new configuration. The call order of an
      * explicit increment and its contracts: the page "Meshfree Particles", section "The explicit life cycle of a
-     * particle". A deactivated particle (deactivate()) adds nothing.
+     * particle". A deactivated particle (deactivate()) adds its part of the averaging of its nonlocal fields only.
      * @param[in,out] fInt Internal force vector (node-wise).
      * @throws std::runtime_error in the default implementation: a particle without it would be integrated with its
      * mass and without its force, silently.
@@ -525,7 +525,7 @@ namespace Marmot::Discretizations::Meshfree {
      * tangents the material point keeps). The default throws: a particle that does not describe its stiffness refuses
      * a host that needs it, e.g. for the bound of the critical time step of an explicit scheme
      * (addBoundOfAbsoluteStiffnessTimes() in MarmotParticleStiffnessVisitors.h). A deactivated particle (deactivate())
-     * has no stiffness and describes nothing.
+     * describes the stiffness of the averaging of its nonlocal fields only.
      * @param[in,out] visitor The visitor.
      * @param[in] timeNew The time of the zero increment the material point is evaluated with.
      * @param[in] dT The time increment of the zero increment.
@@ -592,9 +592,9 @@ namespace Marmot::Discretizations::Meshfree {
      * @brief Deactivate the particle, for good: from now on it is a mass that translates with its center, without a
      * stress. Meant for an explicit analysis, where a host deactivates a particle at an accepted state, e.g. once its
      * material is fully damaged.
-     * @details What a deactivated particle does in each call (no stress, no stiffness, its mass kept, the translation,
-     * no implicit increment) is written down once, on the page "Deactivated Particles" of the documentation. The
-     * deactivation is the entry `deactivated` of the state variables (getStateView()), and it is written into the
+     * @details What a deactivated particle does in each call (no stress, its mass kept, the translation, the nonlocal
+     * averaging, no implicit increment) is written down once, on the page "Deactivated Particles" of the documentation.
+     * The deactivation is the entry `deactivated` of the state variables (getStateView()), and it is written into the
      * working copy the host has assigned. A host deactivates at an accepted state, after its commit, and restores the
      * working copy from the committed state before the next increment, so it commits the state variables once more
      * after deactivate(); from then on it restores and checkpoints the deactivation with them.

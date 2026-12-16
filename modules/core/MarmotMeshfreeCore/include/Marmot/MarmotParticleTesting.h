@@ -124,6 +124,7 @@ namespace Marmot::Testing {
    *   follows;
    * - it describes no stiffness on the displacement rows, and one on those of every other field: the bound of its
    *   absolute stiffness is zero and not zero there;
+   * - its internal force changes over the increment by the stiffness it describes times the increment;
    * - it translates with its center: its center and its vertices move by
    *   @f$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}_B @f$, with the shape functions at the center;
    * - it refuses an implicit increment.
@@ -207,6 +208,9 @@ namespace Marmot::Testing {
                                name + ": a vertex of a deactivated particle does not move with its center" );
     }
 
+    Eigen::VectorXd forceBefore = Eigen::VectorXd::Zero( nDof );
+    particle.computePhysicsKernelsExplicit( forceBefore.data() );
+
     // its increment: no stress (its material is not called), no force, no CWF correction, its mass and damping, the
     // momentum of the translation
     particle.updatePhysicsExplicit( increment.data(), dT, dT );
@@ -215,6 +219,16 @@ namespace Marmot::Testing {
 
     Eigen::VectorXd force = Eigen::VectorXd::Zero( nDof ), mass = force, damping = force, momentum = force;
     particle.computePhysicsKernelsExplicit( force.data() );
+
+    // its residual has changed by its stiffness times the increment: it follows the other fields and their gradients,
+    // its source stays, and it describes the stiffness it has
+    Eigen::MatrixXd stiffness = Eigen::MatrixXd::Zero( nDof, nDof );
+    Marmot::Discretizations::Meshfree::assembleStiffness( particle, stiffness.data(), dT, dT );
+    const Eigen::VectorXd expectedForce = forceBefore + stiffness * increment;
+    throwExceptionOnFailure( ( force - expectedForce ).cwiseAbs().maxCoeff() <=
+                               1e-10 *
+                                 ( forceBefore.cwiseAbs() + stiffness.cwiseAbs() * increment.cwiseAbs() ).maxCoeff(),
+                             name + ": the residual of a deactivated particle does not follow its stiffness" );
     particle.computeLumpedInertia( mass.data() );
     particle.computeLumpedDamping( damping.data() );
     particle.computeLumpedMomentum( momentum.data() );

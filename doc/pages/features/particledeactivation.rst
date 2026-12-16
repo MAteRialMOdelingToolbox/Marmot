@@ -52,7 +52,8 @@ life cycle of a particle") with the same calls, and these do the following.
 
    The particle thus **stays in the nonlocal averaging**. If it left it, the average over the neighborhood would lose its
    largest source in the increment of the deactivation: the nonlocal field, and with it the damage of a model without a
-   history of its own, would fall in the particles around it, which would heal. The nonlocal radius is a part of the
+   history of its own, would fall in the particles around it, which would heal. The source moves with the particle: one
+   that flies past intact material raises the field there, as an active damaged particle does. The nonlocal radius is a part of the
    state (``nonlocal radius``), so that the term is the same after a restart.
 
 ``computeBodyLoad(...)``
@@ -77,10 +78,15 @@ life cycle of a particle") with the same calls, and these do the following.
 ``describeStiffness(visitor, timeNew, dT)``
    Describes no stiffness on the displacement rows, so the bound of the critical time step of the explicit scheme
    (``addBoundOfAbsoluteStiffnessTimes()``) does not see a stiffness of its motion. On the rows of a nonlocal field it
-   describes the stiffness of the averaging, :math:`T_A N_B + c_K\,\nabla_X T_A \cdot \nabla_X N_B`. The gradients with
-   respect to the undeformed configuration grow with the stretch the particle had at its deactivation, so a strongly
-   stretched particle can limit the time step of a nonlocal field that is first order in time. A particle whose
-   smoothing domain follows the rotation only (``SQCNI_R``) is less sensitive to it.
+   describes the stiffness of the averaging,
+   :math:`\left( T_A N_B + c_K\,\nabla_X T_A \cdot \nabla_X N_B \right) V_0`.
+
+   With it, a deactivated particle **can limit the time step** of its nonlocal fields, and there is no lower limit. The
+   inertia and the damping of a nonlocal field are lumped with :math:`T_A` at the center of the particle, the gradients
+   are smoothed over its faces. A strongly stretched particle reaches nodes with its faces at which :math:`T_A` at its
+   center almost vanishes; if hardly any other particle covers such a node, it has a stiffness but almost no inertia
+   and damping. The same holds for an active particle (:doc:`gradientenhancedfinitestrainparticle`), but a deactivated
+   one keeps its shape for good.
 
 ``getInterpolationVectorLinearizedAboutCenter(vec, x)``
    The shape functions at the center, :math:`G_B = N_B(\boldsymbol{Y}_c)`, at every one of the particle's own points
@@ -100,6 +106,9 @@ life cycle of a particle") with the same calls, and these do the following.
 
 The state of the deactivation
 -----------------------------
+
+A particle is deactivated after at least one increment: before its first increment it has neither a local field nor a
+nonlocal radius, and would pull the nonlocal fields around it to zero.
 
 Whether a particle is deactivated is part of its state: the entry ``deactivated`` of its state variables, 1 for a
 deactivated particle and 0 for an active one, which a host reads through ``getStateView("deactivated", 0)`` (e.g. for an
