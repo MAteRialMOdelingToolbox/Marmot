@@ -107,7 +107,11 @@ evaluated using the following expressions:
 
 The derivatives :math:`\partial c / \partial \knl` and :math:`\partial c / \partial \eps` are only non-zero if a
 variable length scale is used; the latter if it depends on the local state, e.g., on a damage variable that depends on
-the strain through a local driving variable, which the material returns in ``tangents::dcddStrain``. The derivative
+the strain through a local driving variable, which the material returns in ``tangents::dcddStrain``. With several
+nonlocal fields, :math:`\partial c / \partial \knl` and :math:`\partial \kl / \partial \knl` are matrices; their
+off-diagonal entries, e.g., from the free strains in plane stress, give the blocks of :math:`\mathbf{K}_{\knl\knl}`
+that couple the fields, while the first two terms of :math:`\mathbf{K}_{\knl\knl}` act on the diagonal blocks only.
+The derivative
 :math:`\partial \kl / \partial \knl` is only required in phase field formulations where it represents the derivative of the
 source function with respect to the crack phase field :math:`\frac{\partial s(d, \mathcal{Y})}{\partial d}`.
 

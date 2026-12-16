@@ -1311,11 +1311,17 @@ namespace Marmot::Discretizations::Elements {
                                                            dNdX_K.transpose() * dK_dX * dc_dE.transpose() ) *
                                                          *B * qp.J0xW;
         kKK.block( idx, idx, nNonLocalNodes, nNonLocalNodes ) += ( N_K.transpose() * N_K +
-                                                                   res.c( n ) * dNdX_K.transpose() * dNdX_K +
-                                                                   dNdX_K.transpose() * ( tan.dcddK( n ) * dK_dX ) *
-                                                                     N_K -
-                                                                   N_K.transpose() * tan.dKLocalddK( n, n ) * N_K ) *
+                                                                   res.c( n ) * dNdX_K.transpose() * dNdX_K ) *
                                                                  qp.J0xW;
+        // the local driving variable and the interaction parameter of field n may depend on every field m, e.g.,
+        // through the free strains in plane stress
+        for ( int m = 0; m < nNonlocalVariables; m++ ) {
+          const Eigen::Index idxM = static_cast< Eigen::Index >( m ) * nNonLocalNodes;
+          kKK.block( idx, idxM, nNonLocalNodes, nNonLocalNodes ) += ( dNdX_K.transpose() *
+                                                                        ( tan.dcddK( n, m ) * dK_dX ) * N_K -
+                                                                      N_K.transpose() * tan.dKLocalddK( n, m ) * N_K ) *
+                                                                    qp.J0xW;
+        }
       }
 
       if ( energyGradients ) {

@@ -2563,14 +2563,21 @@ namespace {
     MaterialGradientEnhancedHypoElasticFactory< 1 >::registerMaterial< VariableGradientCoefficientMaterial >(
       "VARIABLEGRADIENTCOEFFICIENTMATERIAL" );
 
-  /* A material whose gradient coefficient depends on the strain, as that of a damage-dependent interaction whose
-   * damage depends on a local driving variable: c = c0 (1 + 10 K + 10 w_c . dEps), with all tangents nonzero. The
-   * stress (1 - K / 2) C dEps depends on the non-local field, and w_c has an out-of-plane component, so that the
-   * plane stress condensation acts on dc/dStrain and dc/dK as well; the local driving variable is w . dEps.
+  /* A material whose gradient coefficients depend on the strain, as that of a damage-dependent interaction whose
+   * damage depends on a local driving variable, and on every non-local field:
+   *   c_n = c0 (1 + sum_m b_nm K_m + 10 wc_n . dEps),  KLocal_n = w_n . dEps + sum_m a_nm K_m,
+   *   stress = (1 - K_0 / 2) C dEps + sum_m K_m s_m,
+   * with all tangents nonzero. The vectors wc_n and s_m have out-of-plane components, so that in plane stress the
+   * free strains depend on the non-local fields and the condensation acts on dc/dStrain, dc/dK and dKLocal/dK, with
+   * entries that couple the fields.
    */
+  template < int nK >
   class StrainDependentGradientCoefficientMaterial
-    : public Marmot::Materials::MaterialGradientEnhancedHypoElastic< 1 > {
+    : public Marmot::Materials::MaterialGradientEnhancedHypoElastic< nK > {
   public:
+    /// @brief The base class.
+    using Base = Marmot::Materials::MaterialGradientEnhancedHypoElastic< nK >;
+
     /**
      * @brief Construct from E, nu, the density, the non-local viscosity and c0.
      * @param materialProperties The five properties, in that order.
@@ -2580,42 +2587,58 @@ namespace {
     StrainDependentGradientCoefficientMaterial( const double* materialProperties,
                                                 int           nMaterialProperties,
                                                 int           materialNumber )
-      : Marmot::Materials::MaterialGradientEnhancedHypoElastic< 1 >( materialProperties,
-                                                                     nMaterialProperties,
-                                                                     materialNumber )
+      : Base( materialProperties, nMaterialProperties, materialNumber )
     {
-      stateLayout.add( "unused", 1 );
-      stateLayout.finalize();
+      this->stateLayout.add( "unused", 1 );
+      this->stateLayout.finalize();
     }
 
     /**
-     * @brief The stress update with the strain dependent gradient coefficient.
+     * @brief The stress update with the strain dependent gradient coefficients.
      * @param[in,out] res The response.
      * @param[out] tan The tangents.
      * @param[in] inc The increment.
      */
-    void computeStress( response& res, tangents& tan, const increment& inc ) const override
+    void computeStress( typename Base::response&        res,
+                        typename Base::tangents&        tan,
+                        const typename Base::increment& inc ) const override
     {
       using Marmot::Math::Vector6d;
-      const Vector6d w  = ( Vector6d() << 1.0, 0.5, 0.3, 0.2, 0.1, 0.1 ).finished();
-      const Vector6d wc = ( Vector6d() << 0.4, -0.3, 0.8, 0.5, 0.2, -0.1 ).finished();
-      const double   c0 = this->materialProperties[4];
+      const double c0 = this->materialProperties[4];
 
       const Marmot::Math::Matrix6d
-                   C     = ContinuumMechanics::Elasticity::Isotropic::stiffnessTensor( this->materialProperties[0],
+        C = ContinuumMechanics::Elasticity::Isotropic::stiffnessTensor( this->materialProperties[0],
                                                                         this->materialProperties[1] );
-      const double scale = 1.0 - 0.5 * inc.K[0];
 
-      res.stress += scale * C * inc.dStrain;
-      tan.dStressddStrain = scale * C;
-      tan.dStressddK      = -0.5 * C * inc.dStrain;
+      res.stress += ( 1.0 - 0.5 * inc.K[0] ) * C * inc.dStrain;
+      tan.dStressddStrain = ( 1.0 - 0.5 * inc.K[0] ) * C;
+      tan.dStressddK.setZero();
+      tan.dStressddK.col( 0 ) = -0.5 * C * inc.dStrain;
 
-      res.KLocal( 0 )              = w.dot( inc.dStrain );
-      tan.dKLocalddStrain.row( 0 ) = w.transpose();
+      for ( int m = 0; m < nK; m++ ) {
+        const Vector6d s = ( Vector6d() << 20.0, -10.0, 300.0 * ( m + 1 ), 5.0, 80.0, -60.0 * ( m + 1 ) ).finished();
+        res.stress += inc.K[m] * s;
+        tan.dStressddK.col( m ) += s;
+      }
 
-      res.c( 0 )              = c0 * ( 1.0 + 10.0 * inc.K[0] + 10.0 * wc.dot( inc.dStrain ) );
-      tan.dcddK( 0, 0 )       = 10.0 * c0;
-      tan.dcddStrain.row( 0 ) = 10.0 * c0 * wc.transpose();
+      for ( int n = 0; n < nK; n++ ) {
+        const Vector6d w  = ( Vector6d() << 1.0, 0.5 - 0.2 * n, 0.3, 0.2, 0.1 * ( n + 1 ), 0.1 ).finished();
+        const Vector6d wc = ( Vector6d() << 0.4, -0.3, 0.8 - 0.5 * n, 0.5, 0.2, -0.1 * ( n + 1 ) ).finished();
+
+        res.KLocal( n )              = w.dot( inc.dStrain );
+        tan.dKLocalddStrain.row( n ) = w.transpose();
+        res.c( n )                   = c0 * ( 1.0 + 10.0 * wc.dot( inc.dStrain ) );
+        tan.dcddStrain.row( n )      = 10.0 * c0 * wc.transpose();
+
+        for ( int m = 0; m < nK; m++ ) {
+          const double a = n == m ? 0.3 : 0.2 + 0.1 * n;
+          const double b = n == m ? 10.0 : 4.0 + 2.0 * n;
+          res.KLocal( n ) += a * inc.K[m];
+          tan.dKLocalddK( n, m ) = a;
+          res.c( n ) += c0 * b * inc.K[m];
+          tan.dcddK( n, m ) = c0 * b;
+        }
+      }
     }
 
     /**
@@ -2626,31 +2649,35 @@ namespace {
     double getDensity( const double* stateVars ) const override { return this->materialProperties[2]; }
 
     /**
-     * @brief The non-local viscosity.
+     * @brief The non-local viscosity, the same for every field.
      * @param stateVars Unused.
-     * @return The fourth property.
+     * @return The fourth property, for every field.
      */
     std::vector< double > getNonlocalViscosity( const double* stateVars ) const override
     {
-      return { this->materialProperties[3] };
+      return std::vector< double >( nK, this->materialProperties[3] );
     }
   };
 
   [[maybe_unused]] const bool strainDependentGradientCoefficientMaterialRegistered = Marmot::Registry::
-    MaterialGradientEnhancedHypoElasticFactory< 1 >::registerMaterial< StrainDependentGradientCoefficientMaterial >(
-      "STRAINDEPENDENTGRADIENTCOEFFICIENTMATERIAL" );
+    MaterialGradientEnhancedHypoElasticFactory< 1 >::registerMaterial<
+      StrainDependentGradientCoefficientMaterial< 1 > >( "STRAINDEPENDENTGRADIENTCOEFFICIENTMATERIAL" );
+  [[maybe_unused]] const bool strainDependentGradientCoefficientMaterialTwoFieldsRegistered = Marmot::Registry::
+    MaterialGradientEnhancedHypoElasticFactory< 2 >::registerMaterial<
+      StrainDependentGradientCoefficientMaterial< 2 > >( "STRAINDEPENDENTGRADIENTCOEFFICIENTMATERIAL" );
 
 } // namespace
 
-template < int nDim, int nNodes, int nNonLocalNodes >
+template < int nDim, int nNodes, int nNonLocalNodes, int nNonlocalVariables = 1 >
 void checkKernelsAreConsistent(
   const std::vector< double >& nodeCoordsVec,
-  typename GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, 1, nNonLocalNodes >::SectionType secType,
+  typename GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
+    SectionType                secType,
   const std::string&           materialName,
   const std::vector< double >& matProps,
   const std::string&           label )
 {
-  using ElemType = GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, 1, nNonLocalNodes >;
+  using ElemType = GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >;
 
   const auto intType = Discretizations::Elements::Quadrature::gaussExactToDegree(
     2 * Discretizations::Elements::getInterpolationOrder(
@@ -2684,8 +2711,8 @@ void checkKernelsAreConsistent(
   Fixture explicitFixture = makeElement();
 
   const int nDof = implicitFixture.element->getNDofPerElement();
-  throwExceptionOnFailure( nDof == nNodes * nDim + nNonLocalNodes,
-                           label + ": the mixed-order element does not have nNonLocalNodes non-local DOFs." );
+  throwExceptionOnFailure( nDof == nNodes * nDim + nNonlocalVariables * nNonLocalNodes,
+                           label + ": the element does not have nNonLocalNodes non-local DOFs per field." );
 
   Eigen::VectorXd Q( nDof );
   for ( int i = 0; i < nDof; i++ )
@@ -2695,7 +2722,7 @@ void checkKernelsAreConsistent(
   Eigen::VectorXd PImplicit = Eigen::VectorXd::Zero( nDof );
   Eigen::MatrixXd K         = Eigen::MatrixXd::Zero( nDof, nDof );
   implicitFixture.element->computeKernels( Q.data(), Q.data(), PImplicit.data(), K.data(), 0.0, 1.0 );
-  throwExceptionOnFailure( PImplicit.tail( nNonLocalNodes ).norm() > 0.0,
+  throwExceptionOnFailure( PImplicit.tail( nNonlocalVariables * nNonLocalNodes ).norm() > 0.0,
                            label + ": the non-local part of the residual is zero." );
 
   Eigen::VectorXd PExplicit = Eigen::VectorXd::Zero( nDof );
@@ -2812,7 +2839,8 @@ void testFieldDependentGradientCoefficientQuad4PlaneStrain()
 }
 
 /* A gradient coefficient that depends on the strain: the coupling block K_Ku carries its derivative, in plane strain,
- * in 3D, for mixed-order interpolation and, condensed with the free strains, in plane stress.
+ * in 3D, for mixed-order interpolation and, condensed with the free strains, in plane stress; with two fields, the
+ * blocks of K_KK that couple them carry dc/dK and dKLocal/dK, including their parts from the free strains.
  */
 void testStrainDependentGradientCoefficient()
 {
@@ -2846,6 +2874,23 @@ void testStrainDependentGradientCoefficient()
                                         name,
                                         variableCoefficientProperties,
                                         "Hexa8 strain dependent gradient coefficient" );
+
+  using Quad4TwoFields = GeneralGradientEnhancedDisplacementFiniteElement< 2, 4, 2, 4 >;
+  for ( const auto section : { Quad4TwoFields::SectionType::PlaneStrain, Quad4TwoFields::SectionType::PlaneStress } )
+    checkKernelsAreConsistent< 2, 4, 4, 2 >( distortedElementCoordinates( 2, square, {} ),
+                                             section,
+                                             name,
+                                             variableCoefficientProperties,
+                                             section == Quad4TwoFields::SectionType::PlaneStress
+                                               ? "Quad4 plane stress two coupled fields"
+                                               : "Quad4 plane strain two coupled fields" );
+
+  using Hexa8TwoFields = GeneralGradientEnhancedDisplacementFiniteElement< 3, 8, 2, 8 >;
+  checkKernelsAreConsistent< 3, 8, 8, 2 >( distortedElementCoordinates( 3, cube, {} ),
+                                           Hexa8TwoFields::SectionType::Solid,
+                                           name,
+                                           variableCoefficientProperties,
+                                           "Hexa8 two coupled fields" );
 }
 
 /* Plane stress with a material whose out-of-plane stress depends on the non-local field and whose local driving

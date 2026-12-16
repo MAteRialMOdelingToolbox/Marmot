@@ -552,6 +552,12 @@ All notable changes to Marmot are documented in this file. The format follows
   only, isotropic). Plane stress is `ReducedStress::planeStressPrescribed` / `planeStressFree`.
 
 ### Fixed
+- `GeneralGradientEnhancedDisplacementFiniteElement` with several nonlocal fields: the tangent block K_KK coupling
+  field n to field m now carries `dKLocalddK( n, m )` and `dcddK( n, m )`; before, only the diagonal blocks were
+  assembled, with `dcddK( n )` read by linear index, so `dcddK( 1 )` of two fields was the entry (1, 0). The tangent
+  was inconsistent for materials whose local driving variable or interaction parameter of one field depends on
+  another, which in plane stress includes any coupling through the free strains. **Results** (convergence only) for
+  such materials; unchanged for a single field.
 - The gradient-enhanced finite strain particles (`GradientEnhancedFiniteStrain`, `...SQCNI`, `...SQCNIxNSNI`) own
   their material point (`std::unique_ptr`) and destroy it with its material; every particle leaked both. They and the
   `GenericParticle` particles check the number of center coordinates before they read them.
