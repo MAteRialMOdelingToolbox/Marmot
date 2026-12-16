@@ -116,12 +116,15 @@ namespace Marmot::Testing {
    * - its material is not called: its state `deformation gradient` stays as it was, and its state `stress`, not zero
    *   before the deactivation, is zero;
    * - its own points (its vertices) move with the shape functions at its center, @f$ G_B = N_B @f$;
-   * - it adds no internal force, and no CWF correction on a face (`CWFCORRECTION`, if it supports one), whereas the
-   *   correction of the deformed active particle is not zero;
+   * - it adds no internal force on the displacement rows, and no CWF correction on a face (`CWFCORRECTION`, if it
+   * supports one), whereas the correction of the deformed active particle is not zero;
    * - it keeps its lumped inertia and its lumped damping;
-   * - its lumped momentum is its lumped inertia times @f$ \Delta\boldsymbol{u}/\Delta t @f$ on the displacement rows
-   *   (the first @f$ n_\mathrm{dim} @f$ dofs of a node) and zero on the rows of every other field;
-   * - it describes no stiffness: the bound of its absolute stiffness is zero;
+   * - its lumped momentum is its lumped inertia times the increment at its center over @f$ \Delta t @f$, on the
+   *   displacement rows (the first @f$ n_\mathrm{dim} @f$ dofs of a node) and on those of every other field, which it
+   *   follows;
+   * - it describes no stiffness on the displacement rows, and one on those of every other field: the bound of its
+   *   absolute stiffness is zero and not zero there;
+   * - its internal force changes over the increment by the stiffness it describes times the increment;
    * - it translates with its center: its center and its vertices move by
    *   @f$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}_B @f$, with the shape functions at the center;
    * - it refuses an implicit increment.
@@ -192,9 +195,10 @@ namespace Marmot::Testing {
     particle.getInterpolationVectorLinearizedAboutCenter( N.data(), centerBefore.data() );
     Eigen::MatrixXd verticesBefore( nDim, nVertices );
     particle.getVertexCoordinates( verticesBefore.data() );
-    Eigen::VectorXd du = Eigen::VectorXd::Zero( nDim );
+    Eigen::VectorXd dqAtTheCenter = Eigen::VectorXd::Zero( nDofPerNode );
     for ( int B = 0; B < nNodes; B++ )
-      du += N( B ) * increment.segment( B * nDofPerNode, nDim );
+      dqAtTheCenter += N( B ) * increment.segment( B * nDofPerNode, nDofPerNode );
+    const Eigen::VectorXd du = dqAtTheCenter.head( nDim );
 
     // its own points move with the shape functions at its center
     for ( int v = 0; v < nVertices; v++ ) {
@@ -204,6 +208,9 @@ namespace Marmot::Testing {
                                name + ": a vertex of a deactivated particle does not move with its center" );
     }
 
+    Eigen::VectorXd forceBefore = Eigen::VectorXd::Zero( nDof );
+    particle.computePhysicsKernelsExplicit( forceBefore.data() );
+
     // its increment: no stress (its material is not called), no force, no CWF correction, its mass and damping, the
     // momentum of the translation
     particle.updatePhysicsExplicit( increment.data(), dT, dT );
@@ -212,10 +219,27 @@ namespace Marmot::Testing {
 
     Eigen::VectorXd force = Eigen::VectorXd::Zero( nDof ), mass = force, damping = force, momentum = force;
     particle.computePhysicsKernelsExplicit( force.data() );
+
+    // its residual has changed by its stiffness times the increment: it follows the other fields and their gradients,
+    // its source stays, and it describes the stiffness it has
+    Eigen::MatrixXd stiffness = Eigen::MatrixXd::Zero( nDof, nDof );
+    Marmot::Discretizations::Meshfree::assembleStiffness( particle, stiffness.data(), dT, dT );
+    const Eigen::VectorXd expectedForce = forceBefore + stiffness * increment;
+    throwExceptionOnFailure( ( force - expectedForce ).cwiseAbs().maxCoeff() <=
+                               1e-10 *
+                                 ( forceBefore.cwiseAbs() + stiffness.cwiseAbs() * increment.cwiseAbs() ).maxCoeff(),
+                             name + ": the residual of a deactivated particle does not follow its stiffness" );
     particle.computeLumpedInertia( mass.data() );
     particle.computeLumpedDamping( damping.data() );
     particle.computeLumpedMomentum( momentum.data() );
-    throwExceptionOnFailure( force.cwiseAbs().maxCoeff() == 0.0, name + ": a deactivated particle has a force" );
+    const auto largestOnTheDisplacementRows = [&]( const Eigen::VectorXd& v ) {
+      double largest = 0.0;
+      for ( int B = 0; B < nNodes; B++ )
+        largest = std::max( largest, v.segment( B * nDofPerNode, nDim ).cwiseAbs().maxCoeff() );
+      return largest;
+    };
+    throwExceptionOnFailure( largestOnTheDisplacementRows( force ) == 0.0,
+                             name + ": a deactivated particle has a force" );
     if ( supportsCWF ) {
       cwfOfAFace( cwfForce, cwfTangent );
       throwExceptionOnFailure( cwfForce.cwiseAbs().maxCoeff() == 0.0 && cwfTangent.cwiseAbs().maxCoeff() == 0.0,
@@ -223,22 +247,25 @@ namespace Marmot::Testing {
     }
     throwExceptionOnFailure( mass == massBefore, name + ": a deactivated particle does not keep its mass" );
     throwExceptionOnFailure( damping == dampingBefore, name + ": a deactivated particle does not keep its damping" );
-    const double scaleOfTheMomentum = massBefore.cwiseAbs().maxCoeff() * du.cwiseAbs().maxCoeff() / dT;
+    const double scaleOfTheMomentum = massBefore.cwiseAbs().maxCoeff() * dqAtTheCenter.cwiseAbs().maxCoeff() / dT;
     for ( int B = 0; B < nNodes; B++ )
       for ( int k = 0; k < nDofPerNode; k++ ) {
         const int    row      = B * nDofPerNode + k;
-        const double expected = k < nDim ? mass( row ) * du( k ) / dT : 0.0;
+        const double expected = mass( row ) * dqAtTheCenter( k ) / dT;
         throwExceptionOnFailure( std::abs( momentum( row ) - expected ) <= 1e-12 * scaleOfTheMomentum,
                                  Marmot::Utilities::MakeString()
                                    << name << ": the momentum of a deactivated particle in row " << row << " is "
                                    << momentum( row ) << ", not " << expected );
       }
 
-    // no stiffness
+    // no stiffness but that of the averaging of the other fields
     const Eigen::VectorXd W     = Eigen::VectorXd::Ones( nDof );
     Eigen::VectorXd       bound = Eigen::VectorXd::Zero( nDof );
     Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes( particle, W.data(), 1, bound.data(), dT, dT );
-    throwExceptionOnFailure( bound.cwiseAbs().maxCoeff() == 0.0, name + ": a deactivated particle has a stiffness" );
+    throwExceptionOnFailure( largestOnTheDisplacementRows( bound ) == 0.0,
+                             name + ": a deactivated particle has a stiffness" );
+    throwExceptionOnFailure( nDofPerNode == nDim || bound.cwiseAbs().maxCoeff() > 0.0,
+                             name + ": a deactivated particle leaves the averaging of the nonlocal fields" );
 
     // accepted, it has translated by Delta u, its center and its vertices, and kept its deformation gradient
     particle.acceptStateAndPosition();

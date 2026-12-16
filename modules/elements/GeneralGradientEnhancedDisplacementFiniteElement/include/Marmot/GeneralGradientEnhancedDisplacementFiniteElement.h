@@ -786,6 +786,13 @@ namespace Marmot::Discretizations::Elements {
                               double                  dT );
 
     /**
+     * @brief The wave speed of the material in its initial state, stress-free and at a zero nonlocal field.
+     * @param qp The quadrature point.
+     * @return The undamaged wave speed, whatever the state of the point is.
+     */
+    double waveSpeedOfTheInitialState( const QuadraturePoint& qp ) const;
+
+    /**
      * @brief Radius \f$r = x_1\f$ of a point of the element.
      * @param xi Parametric coordinates.
      * @return The radius.
@@ -1419,19 +1426,35 @@ namespace Marmot::Discretizations::Elements {
 
   template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
   double GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
+    waveSpeedOfTheInitialState( const QuadraturePoint& qp ) const
+  {
+    std::vector< double > initialState( qp.managedStateVars->materialStateVars.size(), 0.0 );
+    qp.material->initializeYourself( initialState.data(), static_cast< int >( initialState.size() ) );
+
+    MaterialResponse initial;
+    initial.stress.setZero();
+    initial.KLocal.setZero();
+    initial.c.setZero();
+    initial.stateVars            = initialState.data();
+    initial.elasticEnergyDensity = 0.0;
+    initial.dissipation          = 0.0;
+    return qp.material->getMaximumWaveSpeed( initial );
+  }
+
+  template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
+  double GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
     bulkViscousStress( QuadraturePoint&        qp,
                        const MaterialResponse& res,
                        const NonlocalValues&   K,
                        double                  volumetricStrainIncrement,
                        double                  dT )
   {
-    /* The reference is the speed at a ZERO non-local field -- what the default argument asks
-     * for -- not "the speed the first time this was called". The two queries then differ in
-     * the field alone, so their ratio measures damage and nothing else, on a restart and after
-     * a refinement alike.
+    /* The reference is the speed of the virgin material -- its initial state, and the default argument, a zero
+     * non-local field -- not "the speed the first time this was called". The ratio of the two queries then
+     * measures damage, on a restart and after a refinement alike, also the damage a material keeps in its state.
      */
     if ( !qp.referenceWaveSpeed )
-      qp.referenceWaveSpeed = qp.material->getMaximumWaveSpeed( res );
+      qp.referenceWaveSpeed = waveSpeedOfTheInitialState( qp );
     const double referenceWaveSpeed = *qp.referenceWaveSpeed;
 
     /* Evaluated here rather than inside the viscous stress because it is the only part that
@@ -1669,7 +1692,10 @@ namespace Marmot::Discretizations::Elements {
       waveSpeedResponse.elasticEnergyDensity = qp.managedStateVars->elasticStrainEnergy / qp.J0xW;
       waveSpeedResponse.dissipation          = qp.managedStateVars->dissipation / qp.J0xW;
 
-      const double c   = qp.material->getMaximumWaveSpeed( waveSpeedResponse );
+      // also the speed of the initial state: the bulk viscosity is formed with it, and is stiffer against the degraded
+      // stiffness of a damaged material than against the initial one
+      const double c   = std::max( qp.material->getMaximumWaveSpeed( waveSpeedResponse ),
+                                 waveSpeedOfTheInitialState( qp ) );
       const double rho = qp.material->getDensity( qp.managedStateVars->materialStateVars.data() );
       pWaveModulus = std::max( pWaveModulus, CriticalTimeStep::pWaveModulusOfQuadraturePoint( rho, c, elLabel, i ) );
     }
