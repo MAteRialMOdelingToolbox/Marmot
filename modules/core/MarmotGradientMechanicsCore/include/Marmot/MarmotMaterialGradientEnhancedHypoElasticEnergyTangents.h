@@ -101,8 +101,34 @@ namespace Marmot::Materials {
                                         StressUpdateWithEnergyTangents{ *this, energyTan } );
     }
 
+    /**
+     * @brief MaterialGradientEnhancedHypoElastic::computeUniaxialStress, which also yields the energy tangents of the
+     * converged 3D update.
+     * @param[in,out] res Response, as for MaterialGradientEnhancedHypoElastic::computeUniaxialStress.
+     * @param[in,out] tan Algorithmic tangents of the converged 3D update.
+     * @param[in] inc Increment of the axial strain and the nonlocal variables.
+     * @param[out] energyTan Derivatives of the updated elastic energy density and dissipation wrt the 3D strain
+     * increment and the nonlocal variables; the condensation of the free strains (all but \f$\varepsilon_{11}\f$) is
+     * left to the element.
+     * @details As computePlaneStressWithEnergyTangents(), with the uniaxial stress iteration
+     * (MaterialGradientEnhancedHypoElastic::iterateUniaxialStress); a material that overrides
+     * MaterialGradientEnhancedHypoElastic::computeUniaxialStress overrides this method consistently.
+     */
+    virtual void computeUniaxialStressWithEnergyTangents( typename MaterialBase::response&        res,
+                                                          typename MaterialBase::tangents&        tan,
+                                                          const typename MaterialBase::increment& inc,
+                                                          energyTangents&                         energyTan ) const
+    {
+      const auto& material = dynamic_cast< const MaterialBase& >( *this );
+      MaterialBase::iterateUniaxialStress( material.getNumberOfRequiredStateVars(),
+                                           res,
+                                           tan,
+                                           inc,
+                                           StressUpdateWithEnergyTangents{ *this, energyTan } );
+    }
+
   private:
-    /// @brief computeStressWithEnergyTangents() as the 3D stress update of MaterialBase::iteratePlaneStress.
+    /// @brief computeStressWithEnergyTangents() as the 3D stress update of MaterialBase::iterateReducedStress.
     struct StressUpdateWithEnergyTangents {
       /// @brief The material.
       const GradientEnhancedHypoElasticEnergyTangentProvider& provider;

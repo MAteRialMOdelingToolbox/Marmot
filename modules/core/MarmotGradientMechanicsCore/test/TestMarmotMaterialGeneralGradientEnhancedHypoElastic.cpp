@@ -1,3 +1,4 @@
+#include "Marmot/MarmotElasticity.h"
 #include "Marmot/MarmotExceptions.h"
 #include "Marmot/MarmotJournal.h"
 #include "Marmot/MarmotMaterialGeneralGradientEnhancedHypoElastic.h"
@@ -281,7 +282,142 @@ namespace {
                                << __PRETTY_FUNCTION__ << ": a non-finite micro-inertia was accepted" );
   }
 
+  /* Isotropic linear elasticity with a local driving variable that weights the strain increment components
+   * differently, KLocal = w . dStrain, and stores the last strain increment it saw: in uniaxial stress the free
+   * strains enter KLocal, so KLocal tells which 3D strain the last evaluation saw.
+   */
+  class WeightedStrainElasticMaterial : public Mat1 {
+  public:
+    static constexpr double E  = 30000.0;
+    static constexpr double nu = 0.2;
+    // weights of eps_11, eps_22, eps_33, gamma_12, gamma_13, gamma_23 in the local driving variable
+    inline static const Marmot::Math::Vector6d weights = ( Marmot::Math::Vector6d() << 1.0, 0.5, 0.25, 0.3, 0.2, 0.1 )
+                                                           .finished();
+
+    using Mat1::Mat1;
+
+    void initializeStateLayout()
+    {
+      stateLayout.add( "last strain increment", 6 );
+      stateLayout.finalize();
+    }
+
+    void computeStress( response& res, tangents& tan, const increment& inc ) const override
+    {
+      tan.dStressddStrain = Marmot::ContinuumMechanics::Elasticity::Isotropic::stiffnessTensor( E, nu );
+      res.stress += tan.dStressddStrain * inc.dStrain;
+      res.KLocal( 0 )                                       = weights.dot( inc.dStrain );
+      res.c( 0 )                                            = 1.0;
+      tan.dKLocalddStrain.row( 0 )                          = weights.transpose();
+      Eigen::Map< Marmot::Math::Vector6d >( res.stateVars ) = inc.dStrain;
+    }
+
+    double getDensity( const double* ) const override { return 0.0; }
+
+    std::vector< double > getNonlocalViscosity( const double* ) const override { return { 0.0 }; }
+  };
+
+  Mat1::increment axialStrainIncrement( double dStrain11 )
+  {
+    Mat1::increment inc;
+    inc.dStrain      = Marmot::Math::Vector6d::Zero();
+    inc.dStrain( 0 ) = dStrain11;
+    inc.K( 0 )       = 0.0;
+    inc.dK( 0 )      = 0.0;
+    inc.time         = 0.0;
+    inc.dT           = 1.0;
+    return inc;
+  }
+
 } // namespace
+
+// ---------------------------------------------------------------------------------------------
+// computeUniaxialStress(): for isotropic elasticity, sigma_11 = E deps_11, all other stresses vanish, and the converged
+// 3D strain increment has the lateral strains -nu deps_11 and no shear; the explicit variant gives the same response.
+// ---------------------------------------------------------------------------------------------
+void testComputeUniaxialStressOfAnIsotropicElasticMaterial()
+{
+  using Material = WeightedStrainElasticMaterial;
+  Material mat( nullptr, 0, 1 );
+  mat.initializeStateLayout();
+
+  const double          dStrain11 = 1e-3;
+  const Mat1::increment inc       = axialStrainIncrement( dStrain11 );
+
+  // from a prestressed state: the iteration starts from the stress of the start of the increment
+  const Marmot::Math::Vector6d stressOld = ( Marmot::Math::Vector6d() << 2.0, 0., 0., 0., 0., 0. ).finished();
+
+  auto update = [&]( bool withTangents ) {
+    std::vector< double > stateVars( mat.getNumberOfRequiredStateVars(), 0.0 );
+    Mat1::response        res{ stressOld, {}, {}, stateVars.data(), 0., 0. };
+    Mat1::tangents        tan;
+    if ( withTangents )
+      mat.computeUniaxialStress( res, tan, inc );
+    else
+      mat.computeUniaxialStressExplicit( res, inc );
+    return std::make_tuple( res.stress, res.KLocal( 0 ), Marmot::Math::Vector6d( stateVars.data() ), tan );
+  };
+
+  const auto [stress, KLocal, dStrain, tan] = update( true );
+
+  Marmot::Math::Vector6d expectedStress = stressOld;
+  expectedStress( 0 ) += Material::E * dStrain11;
+  Marmot::Math::Vector6d expectedStrain = Marmot::Math::Vector6d::Zero();
+  expectedStrain << dStrain11, -Material::nu * dStrain11, -Material::nu * dStrain11, 0., 0., 0.;
+
+  throwExceptionOnFailure( ( stress - expectedStress ).cwiseAbs().maxCoeff() <= 1e-12 * expectedStress( 0 ),
+                           Marmot::Utilities::MakeString()
+                             << __PRETTY_FUNCTION__ << ": the stress is not uniaxial, E deps_11" );
+  throwExceptionOnFailure( ( dStrain - expectedStrain ).cwiseAbs().maxCoeff() <= 1e-14,
+                           Marmot::Utilities::MakeString() << __PRETTY_FUNCTION__
+                                                           << ": the last 3D strain increment is not that of "
+                                                              "uniaxial stress" );
+  throwExceptionOnFailure( checkIfEqual( KLocal, Material::weights.dot( expectedStrain ), 1e-14 ),
+                           Marmot::Utilities::MakeString() << __PRETTY_FUNCTION__
+                                                           << ": the local driving variable is not that of the "
+                                                              "converged 3D strain" );
+  throwExceptionOnFailure( tan.dStressddStrain ==
+                             Marmot::ContinuumMechanics::Elasticity::Isotropic::stiffnessTensor( Material::E,
+                                                                                                 Material::nu ),
+                           Marmot::Utilities::MakeString()
+                             << __PRETTY_FUNCTION__ << ": the tangents are not those of the 3D state" );
+
+  const auto [stressExplicit, KLocalExplicit, dStrainExplicit, tanUnused] = update( false );
+  throwExceptionOnFailure( stressExplicit == stress && KLocalExplicit == KLocal,
+                           Marmot::Utilities::MakeString()
+                             << __PRETTY_FUNCTION__ << ": computeUniaxialStressExplicit() differs" );
+}
+
+// ---------------------------------------------------------------------------------------------
+// computeUniaxialStress(): throws Marmot::Utilities::StressUpdateFailed if sigma_33 cannot be driven to zero, and
+// leaves the response and the state variables at the start of the increment.
+// ---------------------------------------------------------------------------------------------
+void testComputeUniaxialStressThrowsWhenItCannotConverge()
+{
+  auto [mat, stateVars] = makeNeverConvergingMaterial();
+  stateVars[0]          = 7.0;
+
+  const Marmot::Math::Vector6d stressOld = Marmot::Math::Vector6d::Constant( 0.5 );
+  Mat1::response               res{ stressOld, {}, {}, stateVars.data(), 0.25, 0.125 };
+  Mat1::tangents               tan;
+
+  bool threw = false;
+  try {
+    mat.computeUniaxialStress( res, tan, axialStrainIncrement( 1e-3 ) );
+  }
+  catch ( const Marmot::Utilities::StressUpdateFailed& ) {
+    threw = true;
+  }
+  throwExceptionOnFailure( threw,
+                           Marmot::Utilities::MakeString() << __PRETTY_FUNCTION__
+                                                           << ": computeUniaxialStress() must throw "
+                                                              "StressUpdateFailed when it cannot converge" );
+  throwExceptionOnFailure( res.stress == stressOld && res.elasticEnergyDensity == 0.25 && res.dissipation == 0.125 &&
+                             stateVars[0] == 7.0,
+                           Marmot::Utilities::MakeString()
+                             << __PRETTY_FUNCTION__
+                             << ": the response or the state variables were not reset after the failure" );
+}
 
 // ---------------------------------------------------------------------------------------------
 // computePlaneStress(): must throw Marmot::Utilities::StressUpdateFailed after exhausting its cutback attempts when
@@ -369,6 +505,8 @@ int main()
 {
   const std::vector< std::function< void() > > tests = {
     testComputePlaneStressThrowsWhenItCannotConverge,
+    testComputeUniaxialStressOfAnIsotropicElasticMaterial,
+    testComputeUniaxialStressThrowsWhenItCannotConverge,
     testGetMaximumWaveSpeedReturnsZeroForZeroDensity,
     testGetMaximumWaveSpeedToleratesNullStateVars,
     testDefaultQueryIsTheUndamagedWaveSpeed,

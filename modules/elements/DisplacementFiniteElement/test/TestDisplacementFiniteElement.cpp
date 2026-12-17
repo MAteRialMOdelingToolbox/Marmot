@@ -1929,6 +1929,9 @@ void testEnergyGradients()
                                 { 1.0, 0.0, 2.0, 0.0, 2.0, 1.0, 1.0, 1.0 } );
   checkEnergyGradients< 2, 8 >( DisplacementFiniteElement< 2, 8 >::SectionType::Axisymmetric,
                                 { 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.5, 0.0, 1.0, 0.5, 0.5, 1.0, 0.0, 0.5 } );
+  checkEnergyGradients< 1, 2 >( DisplacementFiniteElement< 1, 2 >::SectionType::UniaxialStress, { 0.0, 1.0 } );
+  // the midside node off the center: a nonuniform Jacobian
+  checkEnergyGradients< 1, 3 >( DisplacementFiniteElement< 1, 3 >::SectionType::UniaxialStress, { 0.0, 1.0, 0.4 } );
 }
 
 // true if assignEnergyGradientOutput() throws std::invalid_argument
@@ -2030,6 +2033,154 @@ void testEnergyGradientOutputIsRejectedWithoutSupport()
   Element& asElement = planeStress;
   throwExceptionOnFailure( dynamic_cast< EnergyGradientProvider* >( &asElement ) != nullptr,
                            "DisplacementFiniteElement is not an EnergyGradientProvider." );
+}
+
+// C1D2, C1D3 and C1D3R: bars of the uniaxial stress section with full and reduced integration; the EnSight shape and
+// the consistent and lumped masses of a bar of length 3, cross section 2 and density 5
+void testOneDimensionalElementsAreRegistered()
+{
+  const auto sectionOf = []( Marmot::Discretizations::Elements::Element* element ) {
+    if ( const auto* bar2 = dynamic_cast< DisplacementFiniteElement< 1, 2 >* >( element ) )
+      return static_cast< int >( bar2->sectionType );
+    if ( const auto* bar3 = dynamic_cast< DisplacementFiniteElement< 1, 3 >* >( element ) )
+      return static_cast< int >( bar3->sectionType );
+    return -1;
+  };
+
+  const double                length = 3.0, crossSection = 2.0, density = 5.0, mass = length * crossSection * density;
+  const std::vector< double > elProps  = { crossSection };
+  const std::vector< double > matProps = { 10000.0, 0.2, density };
+
+  for ( const auto& [name, nNodes, nQuadraturePoints, shape] : { std::make_tuple( "C1D2", 2, 2, "bar2" ),
+                                                                 std::make_tuple( "C1D3", 3, 3, "bar3" ),
+                                                                 std::make_tuple( "C1D3R", 3, 2, "bar3" ) } ) {
+    const std::string                                             elementName( name );
+    std::unique_ptr< Marmot::Discretizations::Elements::Element > element(
+      Marmot::Registry::ElementFactory::createElement( elementName, 1 ) );
+    throwExceptionOnFailure( element->getElementShape() == shape, elementName + ": EnSight shape." );
+    throwExceptionOnFailure( element->getNSpatialDimensions() == 1, elementName + ": number of dimensions." );
+    throwExceptionOnFailure( element->getNNodes() == nNodes, elementName + ": number of nodes." );
+    throwExceptionOnFailure( element->getNumberOfQuadraturePoints() == nQuadraturePoints,
+                             elementName + ": number of quadrature points." );
+    throwExceptionOnFailure( sectionOf( element.get() ) ==
+                               DisplacementFiniteElement< 1, 2 >::SectionType::UniaxialStress,
+                             elementName + ": the section must be uniaxial stress." );
+
+    // corner nodes first, then the midside node
+    const std::vector< double > coordinates = nNodes == 2 ? std::vector< double >{ 0.0, length }
+                                                          : std::vector< double >{ 0.0, length, 0.4 * length };
+    element->assignNodeCoordinates( coordinates.data() );
+    element->assignProperty(
+      Marmot::Discretizations::ElementProperties( elProps.data(), static_cast< int >( elProps.size() ) ) );
+    element->assignProperty( Marmot::Discretizations::MaterialSection( "LINEARELASTIC",
+                                                                       matProps.data(),
+                                                                       static_cast< int >( matProps.size() ) ) );
+    std::vector< double > stateVars( element->getNumberOfRequiredStateVars(), 0.0 );
+    element->assignStateVars( stateVars.data(), static_cast< int >( stateVars.size() ) );
+    element->initializeYourself();
+
+    Eigen::MatrixXd M( nNodes, nNodes );
+    Eigen::VectorXd lumped( nNodes );
+    element->computeConsistentInertia( M.data() );
+    element->computeLumpedInertia( lumped.data() );
+    throwExceptionOnFailure( std::abs( M.sum() - mass ) < 1e-12 * mass,
+                             elementName + ": the consistent mass is not rho A L." );
+    throwExceptionOnFailure( std::abs( lumped.sum() - mass ) < 1e-12 * mass && ( lumped.array() > 0 ).all(),
+                             elementName + ": the lumped mass is not positive or not rho A L." );
+  }
+}
+
+// true if f throws std::invalid_argument
+template < typename F >
+bool throwsInvalidArgument( F&& f )
+{
+  try {
+    f();
+  }
+  catch ( const std::invalid_argument& ) {
+    return true;
+  }
+  return false;
+}
+
+// the uniaxial stress section is the section of 1D elements only, and a 1D element needs a positive cross section
+void testOneDimensionalSectionAndCrossSectionAreChecked()
+{
+  const auto rule = Quadrature::gaussExactToDegree( 2 );
+  throwExceptionOnFailure( throwsInvalidArgument( [&] {
+                             DisplacementFiniteElement< 1, 2 >( 1, rule, DisplacementFiniteElement< 1, 2 >::Solid );
+                           } ),
+                           "a 1D element must reject a section other than uniaxial stress." );
+  throwExceptionOnFailure( throwsInvalidArgument( [&] {
+                             DisplacementFiniteElement< 2, 4 >( 1,
+                                                                rule,
+                                                                DisplacementFiniteElement< 2, 4 >::UniaxialStress );
+                           } ),
+                           "a 2D element must reject the uniaxial stress section." );
+  throwExceptionOnFailure( throwsInvalidArgument( [&] {
+                             DisplacementFiniteElement< 3, 8 >( 1,
+                                                                rule,
+                                                                DisplacementFiniteElement< 3, 8 >::UniaxialStress );
+                           } ),
+                           "a 3D element must reject the uniaxial stress section." );
+
+  const std::vector< double > coordinates    = { 0.0, 1.0 };
+  auto                        initializeWith = [&]( const std::vector< double >* crossSection ) {
+    DisplacementFiniteElement< 1, 2 > bar( 1, rule, DisplacementFiniteElement< 1, 2 >::UniaxialStress );
+    bar.assignNodeCoordinates( coordinates.data() );
+    if ( crossSection )
+      bar.assignProperty( Marmot::Discretizations::ElementProperties( crossSection->data(),
+                                                                      static_cast< int >( crossSection->size() ) ) );
+    bar.initializeYourself();
+  };
+  const std::vector< double > zero = { 0.0 }, negative = { -1.0 }, nan = { std::numeric_limits< double >::quiet_NaN() },
+                              valid = { 2.0 };
+  throwExceptionOnFailure( throwsInvalidArgument( [&] { initializeWith( nullptr ); } ),
+                           "a 1D element without a cross section must throw." );
+  for ( const auto* invalid : { &zero, &negative, &nan } )
+    throwExceptionOnFailure( throwsInvalidArgument( [&] { initializeWith( invalid ); } ),
+                             "a 1D element must reject a cross section that is not positive." );
+  throwExceptionOnFailure( !throwsInvalidArgument( [&] { initializeWith( &valid ); } ),
+                           "a 1D element must accept a positive cross section." );
+}
+
+// C1D3 with the midside node off the center under the homogeneous strain u = eps x: uniaxial stress, so the nodal
+// forces are -+ E A eps at the ends and zero at the midside node, independent of Poisson's ratio
+void testC1D3HomogeneousStrainIsUniaxialStress()
+{
+  const double E = 10000.0, nu = 0.3, A = 2.5, eps = 1e-3;
+
+  std::unique_ptr< Marmot::Discretizations::Elements::Element > element(
+    Marmot::Registry::ElementFactory::createElement( "C1D3", 1 ) );
+  const std::vector< double > coordinates = { 1.0, 4.0, 2.0 };
+  element->assignNodeCoordinates( coordinates.data() );
+  const std::vector< double > crossSection = { A };
+  element->assignProperty(
+    Marmot::Discretizations::ElementProperties( crossSection.data(), static_cast< int >( crossSection.size() ) ) );
+  const std::vector< double > matProps = { E, nu, 1.0 };
+  element->assignProperty( Marmot::Discretizations::MaterialSection( "LINEARELASTIC",
+                                                                     matProps.data(),
+                                                                     static_cast< int >( matProps.size() ) ) );
+  std::vector< double > stateVars( element->getNumberOfRequiredStateVars(), 0.0 );
+  element->assignStateVars( stateVars.data(), static_cast< int >( stateVars.size() ) );
+  element->initializeYourself();
+
+  Eigen::Vector3d U;
+  for ( int i = 0; i < 3; i++ )
+    U( i ) = eps * coordinates[i];
+  Eigen::Vector3d P = Eigen::Vector3d::Zero();
+  Eigen::Matrix3d K = Eigen::Matrix3d::Zero();
+  element->computeKernels( U.data(), U.data(), P.data(), K.data(), 0.0, 1.0 );
+
+  const Eigen::Vector3d expected( -E * A * eps, E * A * eps, 0.0 );
+  throwExceptionOnFailure( ( P - expected ).cwiseAbs().maxCoeff() < 1e-12 * E * A * eps,
+                           "C1D3: the nodal forces of a homogeneous strain are not those of uniaxial stress." );
+  for ( int qp = 0; qp < element->getNumberOfQuadraturePoints(); qp++ ) {
+    const Eigen::Map< const Marmot::Math::Vector6d > stress( element->getStateView( "stress", qp ).stateLocation );
+    throwExceptionOnFailure( std::abs( stress( 0 ) - E * eps ) < 1e-12 * E * eps &&
+                               stress.tail< 5 >().cwiseAbs().maxCoeff() == 0.0,
+                             "C1D3: the stress at a quadrature point is not E eps e_1 e_1." );
+  }
 }
 
 void testGetStateViewVariants()
@@ -3293,6 +3444,9 @@ int main()
     testGetStateViewRefusesAQuadraturePointOutsideTheElement,
     testGetCoordinatesAtQuadraturePoints,
     testGetNodeFieldsAndDofIndicesPermutationPattern,
+    testOneDimensionalElementsAreRegistered,
+    testOneDimensionalSectionAndCrossSectionAreChecked,
+    testC1D3HomogeneousStrainIsUniaxialStress,
   };
 
   executeTestsAndCollectExceptions( tests );

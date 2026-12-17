@@ -17,6 +17,13 @@ Marmot::Discretizations::Elements::GeometryElement< 1, 2 >::NSized Marmot::Discr
 {
   return Marmot::Discretizations::Elements::Spatial1D::Bar2::N( xi( 0 ) );
 }
+// Bar3
+template <>
+Marmot::Discretizations::Elements::GeometryElement< 1, 3 >::NSized Marmot::Discretizations::Elements::
+  GeometryElement< 1, 3 >::N( const XiSized& xi ) const
+{
+  return Marmot::Discretizations::Elements::Spatial1D::Bar3::N( xi( 0 ) );
+}
 // Tri3
 template <>
 Marmot::Discretizations::Elements::GeometryElement< 2, 3 >::NSized Marmot::Discretizations::Elements::
@@ -75,6 +82,13 @@ Marmot::Discretizations::Elements::GeometryElement< 1, 2 >::dNdXiSized Marmot::D
   GeometryElement< 1, 2 >::dNdXi( const XiSized& xi ) const
 {
   return Marmot::Discretizations::Elements::Spatial1D::Bar2::dNdXi( xi( 0 ) );
+}
+// Bar3
+template <>
+Marmot::Discretizations::Elements::GeometryElement< 1, 3 >::dNdXiSized Marmot::Discretizations::Elements::
+  GeometryElement< 1, 3 >::dNdXi( const XiSized& xi ) const
+{
+  return Marmot::Discretizations::Elements::Spatial1D::Bar3::dNdXi( xi( 0 ) );
 }
 // Tri3
 template <>
@@ -141,6 +155,13 @@ Marmot::Discretizations::Elements::GeometryElement< 3, 20 >::dNdXiSized Marmot::
 template <>
 typename Marmot::Discretizations::Elements::GeometryElement< 1, 2 >::BSized Marmot::Discretizations::Elements::
   GeometryElement< 1, 2 >::B( const dNdXiSized& dNdX ) const
+{
+  return dNdX;
+}
+// Bar3
+template <>
+typename Marmot::Discretizations::Elements::GeometryElement< 1, 3 >::BSized Marmot::Discretizations::Elements::
+  GeometryElement< 1, 3 >::B( const dNdXiSized& dNdX ) const
 {
   return dNdX;
 }

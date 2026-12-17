@@ -53,6 +53,23 @@ All notable changes to Marmot are documented in this file. The format follows
   for a 3x3 tensor): the Yeoh energy's third derivative takes 5.7 us instead of 55 us. Results are unchanged.
 - Documentation: the page "Automatic Differentiation" (Features) on the number types, the functions for derivatives
   with respect to scalars, Eigen vectors and Fastor tensors, the AD material base classes and the pitfalls.
+- `elements/DisplacementFiniteElement`: 1D elements of the uniaxial stress section, `C1D2`, `C1D3` and `C1D3R` (2
+  or 3 nodes, Gauss rules of 2, 3 and 2 points; property: the cross section), with any hypoelastic material through
+  `MaterialHypoElastic::computeUniaxialStress()`, and with energy gradients for dissipation based arc-length control.
+  1D elements reject a missing or non-positive cross section.
+- `HypoElasticEnergyTangentProvider::computeUniaxialStressWithEnergyTangents()` (virtual): the uniaxial stress
+  iteration around `computeStressWithEnergyTangents()`, with the energy tangents condensed to dε11;
+  `ReducedStress::condenseGradient()`, the total derivative of a function of the 3D strain wrt the prescribed strains
+  of a reduced stress state. `GeometryElement<1, 3>` (`Bar3`) and its EnSight shape `bar3`.
+- `elements/GeneralGradientEnhancedDisplacementFiniteElement`: 1D elements of the uniaxial stress section, `GC1D2`,
+  `GC1D3` and `GC1D3R` (the rules of `C1D2`, `C1D3` and `C1D3R`; property: the cross section), so that a
+  gradient-enhanced material such as a damage-plasticity model can be analyzed in true uniaxial stress; implicit and
+  explicit, with energy gradients. 1D elements reject a missing or non-positive cross section, a section other than
+  uniaxial stress, and a geostatic stress; 2D and 3D elements reject the uniaxial stress section.
+- `MaterialGradientEnhancedHypoElastic::computeUniaxialStress()` and `computeUniaxialStressExplicit()` (virtual), the
+  uniaxial stress iteration around `computeStress()`, and
+  `GradientEnhancedHypoElasticEnergyTangentProvider::computeUniaxialStressWithEnergyTangents()`; the plane stress and
+  the uniaxial stress iteration share `MaterialGradientEnhancedHypoElastic::iterateReducedStress()`.
 - `elements/TrussElement`: truss (bar) elements `T2D2`, `T2D3`, `T3D2`, `T3D3` (geometrically linear, hypoelastic
   materials in uniaxial stress) and `T2D2CR`, `T2D3CR`, `T3D2CR`, `T3D3CR` (total Lagrangian, finite strain
   materials evaluated in the frame co-rotated with the bar's tangent: rigid rotations are stress free, consistent
@@ -395,6 +412,8 @@ All notable changes to Marmot are documented in this file. The format follows
 - **Breaking:** `Element::getStateView` is no longer virtual: it checks the quadrature point index and calls the
   protected `Element::getStateViewAtQuadraturePoint`, which an element implements instead (rename the override).
   Callers are unchanged.
+- **Breaking:** `DisplacementFiniteElement` rejects the uniaxial stress section for 2D and 3D elements, and 1D elements
+  reject any other section; such an element computed silently with the plane strain or solid kinematics before.
 - **Breaking:** Marmot requires Eigen 5; Eigen 3.4 is no longer supported (CMake rejects Eigen < 5.0, the conda package
   requires `eigen >=5`). CI builds and tests with Eigen 5.0.1.
 - **Breaking:** `T2D2` is now the 2D 2-node element of the `TrussElement` module instead of the spatial wrapper of

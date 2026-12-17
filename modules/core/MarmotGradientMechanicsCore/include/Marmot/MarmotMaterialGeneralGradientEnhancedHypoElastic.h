@@ -31,9 +31,11 @@
 #include "Marmot/MarmotStateHelpers.h"
 #include "Marmot/MarmotTypedefs.h"
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <functional>
 #include <stdexcept>
+#include <utility>
 #include <vector>
 
 namespace Marmot::Materials {
@@ -207,12 +209,7 @@ namespace Marmot::Materials {
      * \Delta\varepsilon_{22}, \Delta\gamma_{12}\f$ are prescribed, its \f$\Delta\gamma_{13}, \Delta\gamma_{23}\f$ are
      * the initial guess (zero from the elements), and \f$\Delta\varepsilon_{33}\f$ starts from the isochoric guess.
      * @param computeStress3D The 3D stress update, e.g., a variant of computeStress() with additional outputs.
-     * @details Marmot::ContinuumMechanics::ReducedStress::computeReducedStress() with the free components
-     * \f$\sigma_{33} = \sigma_{13} = \sigma_{23} = 0\f$; every call of @p computeStress3D starts from the response and
-     * the state variables of the start of the increment. The last call of @p computeStress3D is the one at the
-     * converged strain, so additional outputs of the callable refer to the converged 3D state. Throws
-     * Marmot::Utilities::StressUpdateFailed if the iteration fails; @p res and the state variables are then those of
-     * the start of the increment.
+     * @details iterateReducedStress() with the free components \f$\sigma_{33} = \sigma_{13} = \sigma_{23} = 0\f$.
      */
     template < typename ComputeStress3D >
     static void iteratePlaneStress( int               nStateVars,
@@ -220,6 +217,104 @@ namespace Marmot::Materials {
                                     tangents&         tan,
                                     const increment&  inc,
                                     ComputeStress3D&& computeStress3D )
+    {
+      using namespace Marmot::ContinuumMechanics;
+
+      // initial guess: isochoric
+      increment initialGuess    = inc;
+      initialGuess.dStrain( 2 ) = -inc.dStrain( 0 ) - inc.dStrain( 1 );
+
+      iterateReducedStress( nStateVars,
+                            res,
+                            tan,
+                            initialGuess,
+                            ReducedStress::planeStressPrescribed,
+                            ReducedStress::planeStressFree,
+                            std::forward< ComputeStress3D >( computeStress3D ) );
+    }
+
+    /**
+     * @brief Compute the uniaxial stress response of the material model.
+     * @param[in,out] res Reference to the response struct to be filled with the computed stress and other response
+     * variables.
+     * @param[in,out] tan Reference to the tangents struct to be filled with the algorithmic tangents of the converged
+     * 3D state; the condensation to uniaxial stress is left to the caller
+     * (Marmot::ContinuumMechanics::ReducedStress::condense()).
+     * @param[in] inc Reference to the increment struct containing the strain increment, nonlocal variable increments,
+     * and time information.
+     *
+     * The default implementation is iterateUniaxialStress() around computeStress(): all stresses but
+     * \f$\sigma_{11}\f$ vanish for the prescribed strain increment \f$\Delta\varepsilon_{11}\f$. Derived classes can
+     * override this method if a different approach for uniaxial stress computation is desired.
+     */
+    virtual void computeUniaxialStress( response& res, tangents& tan, const increment& inc ) const
+    {
+      using namespace std::placeholders;
+      iterateUniaxialStress( stateLayout.totalSize(),
+                             res,
+                             tan,
+                             inc,
+                             std::bind( &MaterialGradientEnhancedHypoElastic::computeStress, this, _1, _2, _3 ) );
+    }
+
+    /**
+     * @brief The uniaxial stress iteration of computeUniaxialStress() around a given 3D stress update.
+     * @tparam ComputeStress3D Callable with the signature of computeStress().
+     * @param nStateVars Number of state variables of the material.
+     * @param[in,out] res Response, as for computeUniaxialStress().
+     * @param[in,out] tan Tangents of the last call of @p computeStress3D, i.e., of the converged 3D state.
+     * @param[in] inc Increment, as for computeUniaxialStress(): its component \f$\Delta\varepsilon_{11}\f$ is
+     * prescribed, the other components are the initial guess (zero from the elements, as in
+     * Marmot::Materials::MaterialHypoElastic::computeUniaxialStress).
+     * @param computeStress3D The 3D stress update, e.g., a variant of computeStress() with additional outputs.
+     * @details iterateReducedStress() with the free components \f$\sigma_{22} = \sigma_{33} = \sigma_{12} =
+     * \sigma_{13} = \sigma_{23} = 0\f$.
+     */
+    template < typename ComputeStress3D >
+    static void iterateUniaxialStress( int               nStateVars,
+                                       response&         res,
+                                       tangents&         tan,
+                                       const increment&  inc,
+                                       ComputeStress3D&& computeStress3D )
+    {
+      using namespace Marmot::ContinuumMechanics;
+
+      iterateReducedStress( nStateVars,
+                            res,
+                            tan,
+                            inc,
+                            ReducedStress::uniaxialStressPrescribed,
+                            ReducedStress::uniaxialStressFree,
+                            std::forward< ComputeStress3D >( computeStress3D ) );
+    }
+
+    /**
+     * @brief A reduced stress state (plane or uniaxial stress) of a given 3D stress update, shared by
+     * iteratePlaneStress() and iterateUniaxialStress().
+     * @tparam nP Number of prescribed components.
+     * @tparam nF Number of stress-free components.
+     * @tparam ComputeStress3D Callable with the signature of computeStress().
+     * @param nStateVars Number of state variables of the material.
+     * @param[in,out] res Response of the start of the increment; on return, that of the converged 3D state.
+     * @param[in,out] tan Tangents of the last call of @p computeStress3D, i.e., of the converged 3D state.
+     * @param[in] inc Increment: its strain components at @p p are prescribed, those at @p f are the initial guess.
+     * @param p The prescribed components.
+     * @param f The stress-free components.
+     * @param computeStress3D The 3D stress update.
+     * @details Marmot::ContinuumMechanics::ReducedStress::computeReducedStress() with \f$\sigma_f = 0\f$; every call of
+     * @p computeStress3D starts from the response and the state variables of the start of the increment. The last
+     * call of @p computeStress3D is the one at the converged strain, so additional outputs of the callable refer to
+     * the converged 3D state. Throws Marmot::Utilities::StressUpdateFailed if the iteration fails; @p res and the
+     * state variables are then those of the start of the increment.
+     */
+    template < std::size_t nP, std::size_t nF, typename ComputeStress3D >
+    static void iterateReducedStress( int                          nStateVars,
+                                      response&                    res,
+                                      tangents&                    tan,
+                                      const increment&             inc,
+                                      const std::array< int, nP >& p,
+                                      const std::array< int, nF >& f,
+                                      ComputeStress3D&&            computeStress3D )
     {
       using namespace Marmot::ContinuumMechanics;
 
@@ -239,15 +334,9 @@ namespace Marmot::Materials {
         dStress_dStrain = tan.dStressddStrain;
       };
 
-      // initial guess: isochoric
       Marmot::Math::Vector6d dStrain = inc.dStrain;
-      dStrain( 2 )                   = -inc.dStrain( 0 ) - inc.dStrain( 1 );
-
       try {
-        ReducedStress::computeReducedStress( stressUpdate3D,
-                                             dStrain,
-                                             ReducedStress::planeStressPrescribed,
-                                             ReducedStress::planeStressFree );
+        ReducedStress::computeReducedStress( stressUpdate3D, dStrain, p, f );
       }
       catch ( const Marmot::Utilities::StressUpdateFailed& ) {
         res       = resOld;
@@ -271,6 +360,22 @@ namespace Marmot::Materials {
     {
       tangents tan;
       computePlaneStress( res, tan, inc );
+    }
+
+    /**
+     * @brief Compute the uniaxial stress response of the material model without computing tangents.
+     * @param[in,out] res Reference to the response struct to be filled with the computed uniaxial stress and other
+     * response variables.
+     * @param[in] inc Reference to the increment struct containing the strain increment, nonlocal variable increments,
+     * and time information.
+     *
+     * The default implementation calls computeUniaxialStress() ignoring the tangents; derived classes may override it,
+     * as computePlaneStressExplicit().
+     */
+    virtual void computeUniaxialStressExplicit( response& res, const increment& inc ) const
+    {
+      tangents tan;
+      computeUniaxialStress( res, tan, inc );
     }
 
     /**
