@@ -39,6 +39,15 @@ All notable changes to Marmot are documented in this file. The format follows
   iteration around `computeStressWithEnergyTangents()`, with the energy tangents condensed to dε11;
   `ReducedStress::condenseGradient()`, the total derivative of a function of the 3D strain wrt the prescribed strains
   of a reduced stress state. `GeometryElement<1, 3>` (`Bar3`) and its EnSight shape `bar3`.
+- `elements/GeneralGradientEnhancedDisplacementFiniteElement`: 1D elements of the uniaxial stress section, `GC1D2`,
+  `GC1D3` and `GC1D3R` (the rules of `C1D2`, `C1D3` and `C1D3R`; property: the cross section), so that a
+  gradient-enhanced material such as a damage-plasticity model can be analyzed in true uniaxial stress; implicit and
+  explicit, with energy gradients. 1D elements reject a missing or non-positive cross section, a section other than
+  uniaxial stress, and a geostatic stress; 2D and 3D elements reject the uniaxial stress section.
+- `MaterialGradientEnhancedHypoElastic::computeUniaxialStress()` and `computeUniaxialStressExplicit()` (virtual), the
+  uniaxial stress iteration around `computeStress()`, and
+  `GradientEnhancedHypoElasticEnergyTangentProvider::computeUniaxialStressWithEnergyTangents()`; the plane stress and
+  the uniaxial stress iteration share `MaterialGradientEnhancedHypoElastic::iterateReducedStress()`.
 - `elements/TrussElement`: truss (bar) elements `T2D2`, `T2D3`, `T3D2`, `T3D3` (geometrically linear, hypoelastic
   materials in uniaxial stress) and `T2D2CR`, `T2D3CR`, `T3D2CR`, `T3D3CR` (total Lagrangian, finite strain
   materials evaluated in the frame co-rotated with the bar's tangent: rigid rotations are stress free, consistent

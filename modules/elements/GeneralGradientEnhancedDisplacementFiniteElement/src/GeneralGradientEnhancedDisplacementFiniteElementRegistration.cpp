@@ -15,6 +15,28 @@ namespace {
     };
   }
 
+  // bars of the uniaxial stress section: rules as for C1D2, C1D3 and C1D3R
+  const static bool GC1D2_isRegistered = Marmot::Registry::ElementFactory::
+    registerElement( "GC1D2",
+                     makeFactoryFunction<
+                       GeneralGradientEnhancedDisplacementFiniteElement< 1, 2 >,
+                       Quadrature::gaussExactToDegree( 2 ),
+                       GeneralGradientEnhancedDisplacementFiniteElement< 1, 2 >::UniaxialStress >() );
+
+  const static bool GC1D3_isRegistered = Marmot::Registry::ElementFactory::
+    registerElement( "GC1D3",
+                     makeFactoryFunction<
+                       GeneralGradientEnhancedDisplacementFiniteElement< 1, 3 >,
+                       Quadrature::gaussExactToDegree( 4 ),
+                       GeneralGradientEnhancedDisplacementFiniteElement< 1, 3 >::UniaxialStress >() );
+
+  const static bool GC1D3R_isRegistered = Marmot::Registry::ElementFactory::
+    registerElement( "GC1D3R",
+                     makeFactoryFunction<
+                       GeneralGradientEnhancedDisplacementFiniteElement< 1, 3 >,
+                       Quadrature::gaussExactToDegree( 3 ),
+                       GeneralGradientEnhancedDisplacementFiniteElement< 1, 3 >::UniaxialStress >() );
+
   const static bool GCPS4_isRegistered = Marmot::Registry::ElementFactory::
     registerElement( "GCPS4",
                      makeFactoryFunction< GeneralGradientEnhancedDisplacementFiniteElement< 2, 4 >,

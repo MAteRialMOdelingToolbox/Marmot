@@ -107,7 +107,7 @@ Supported elements and materials
      - solid, plane strain, axisymmetric, uniaxial stress (1D)
      - ``HypoElasticEnergyTangentProvider``
    * - ``GeneralGradientEnhancedDisplacementFiniteElement``
-     - solid, plane strain, plane stress, axisymmetric
+     - solid, plane strain, plane stress, axisymmetric, uniaxial stress (1D)
      - ``GradientEnhancedHypoElasticEnergyTangentProvider``
 
 Materials with energy tangents: :ref:`vonMisesModel`, Rankine softening plasticity and Rankine damage-plasticity
@@ -121,7 +121,10 @@ stress. For plane stress, ``GradientEnhancedHypoElasticEnergyTangentProvider::co
 runs the plane stress iteration of ``MaterialGradientEnhancedHypoElastic::computePlaneStress()`` around the variant; a
 material that overrides ``computePlaneStress()`` overrides it consistently. Likewise for uniaxial stress,
 ``HypoElasticEnergyTangentProvider::computeUniaxialStressWithEnergyTangents()`` runs the iteration of
-``MaterialHypoElastic::computeUniaxialStress()`` around the variant and returns the condensed energy tangents.
+``MaterialHypoElastic::computeUniaxialStress()`` around the variant and returns the condensed energy tangents;
+``GradientEnhancedHypoElasticEnergyTangentProvider::computeUniaxialStressWithEnergyTangents()`` runs the iteration of
+``MaterialGradientEnhancedHypoElastic::computeUniaxialStress()`` and leaves the condensation to the element, as in
+plane stress.
 
 Implementation
 --------------

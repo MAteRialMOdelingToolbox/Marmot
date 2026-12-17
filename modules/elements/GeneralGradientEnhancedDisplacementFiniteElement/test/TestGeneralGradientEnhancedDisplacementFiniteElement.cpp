@@ -3525,11 +3525,11 @@ namespace {
   }
 
   // residual of an increment Q from the virgin state
-  template < int nNodes >
-  Eigen::VectorXd residualFromTheVirginState( AxisymmetricQuad< nNodes >& element,
-                                              std::vector< double >&      stateVars,
-                                              const Eigen::VectorXd&      Q,
-                                              Eigen::MatrixXd*            K = nullptr )
+  template < typename ElementType >
+  Eigen::VectorXd residualFromTheVirginState( ElementType&           element,
+                                              std::vector< double >& stateVars,
+                                              const Eigen::VectorXd& Q,
+                                              Eigen::MatrixXd*       K = nullptr )
   {
     std::fill( stateVars.begin(), stateVars.end(), 0.0 );
     const int       nDof = element.getNDofPerElement();
@@ -3541,9 +3541,54 @@ namespace {
     return P;
   }
 
-  /* Rankine gradient softening plasticity from a plastic state: the stiffness, including the coupling blocks with
-   * the non-local field, against central differences of the residual.
+  /* An element with Rankine gradient softening plasticity, in a plastic state after an increment Q from the virgin
+   * state (by default 3e-4 sin( 1.1 ( i + 1 ) )): the stiffness, including the coupling blocks with the non-local
+   * field, against central differences of the residual.
    */
+  template < typename ElementType >
+  void checkTangentInAPlasticState( ElementType&           element,
+                                    std::vector< double >& stateVars,
+                                    const std::string&     name,
+                                    Eigen::VectorXd        Q = Eigen::VectorXd() )
+  {
+    const int nDof = element.getNDofPerElement();
+    if ( Q.size() == 0 ) {
+      Q.resize( nDof );
+      for ( int i = 0; i < nDof; i++ )
+        Q[i] = 3e-4 * std::sin( 1.1 * ( i + 1 ) );
+    }
+
+    Eigen::MatrixXd       K;
+    const Eigen::VectorXd P = residualFromTheVirginState( element, stateVars, Q, &K );
+
+    double dissipation = 0.0;
+    for ( const auto& qp : element.qps )
+      dissipation += qp.managedStateVars->dissipation;
+    throwExceptionOnFailure( dissipation > 0.0, name + ": the tangent test must start from a plastic state." );
+
+    const int sizeDoFU = ElementType::sizeDoFU, sizeDoFK = ElementType::sizeDoFK;
+    throwExceptionOnFailure( K.topRightCorner( sizeDoFU, sizeDoFK ).norm() > 1e-3 * K.norm() &&
+                               K.bottomLeftCorner( sizeDoFK, sizeDoFU ).norm() > 0.0,
+                             name + ": the coupling blocks vanish, so the test would not check them." );
+
+    Eigen::MatrixXd KNumerical( nDof, nDof );
+    const double    h = 1e-9;
+    for ( int j = 0; j < nDof; j++ ) {
+      Eigen::VectorXd plus = Q, minus = Q;
+      plus[j] += h;
+      minus[j] -= h;
+      KNumerical.col( j ) = ( residualFromTheVirginState( element, stateVars, plus ) -
+                              residualFromTheVirginState( element, stateVars, minus ) ) /
+                            ( 2. * h );
+    }
+
+    const double relativeError = ( K - KNumerical ).cwiseAbs().maxCoeff() / K.cwiseAbs().maxCoeff();
+    throwExceptionOnFailure( relativeError < 1e-6,
+                             Marmot::Utilities::MakeString()
+                               << name << ": stiffness does not match central differences, relative error "
+                               << relativeError );
+  }
+
   template < int nNodes >
   void checkAxisymmetricTangent( Quadrature::QuadratureRule quadratureRule, const std::string& name )
   {
@@ -3553,41 +3598,7 @@ namespace {
                                                    ringAwayFromTheAxis,
                                                    "RANKINEGRADIENTSOFTENINGPLASTICITY",
                                                    rankineGradientSofteningProperties );
-
-    const int       nDof = element->getNDofPerElement();
-    Eigen::VectorXd Q( nDof );
-    for ( int i = 0; i < nDof; i++ )
-      Q[i] = 3e-4 * std::sin( 1.1 * ( i + 1 ) );
-
-    Eigen::MatrixXd       K;
-    const Eigen::VectorXd P = residualFromTheVirginState( *element, stateVars, Q, &K );
-
-    double dissipation = 0.0;
-    for ( const auto& qp : element->qps )
-      dissipation += qp.managedStateVars->dissipation;
-    throwExceptionOnFailure( dissipation > 0.0, name + ": the tangent test must start from a plastic state." );
-
-    const int sizeDoFU = 2 * nNodes;
-    throwExceptionOnFailure( K.topRightCorner( sizeDoFU, nNodes ).norm() > 1e-3 * K.norm() &&
-                               K.bottomLeftCorner( nNodes, sizeDoFU ).norm() > 0.0,
-                             name + ": the coupling blocks vanish, so the test would not check them." );
-
-    Eigen::MatrixXd KNumerical( nDof, nDof );
-    const double    h = 1e-9;
-    for ( int j = 0; j < nDof; j++ ) {
-      Eigen::VectorXd plus = Q, minus = Q;
-      plus[j] += h;
-      minus[j] -= h;
-      KNumerical.col( j ) = ( residualFromTheVirginState( *element, stateVars, plus ) -
-                              residualFromTheVirginState( *element, stateVars, minus ) ) /
-                            ( 2. * h );
-    }
-
-    const double relativeError = ( K - KNumerical ).cwiseAbs().maxCoeff() / K.cwiseAbs().maxCoeff();
-    throwExceptionOnFailure( relativeError < 1e-6,
-                             Marmot::Utilities::MakeString()
-                               << name << ": stiffness does not match central differences, relative error "
-                               << relativeError );
+    checkTangentInAPlasticState( *element, stateVars, name );
   }
 
   // u_r = a r, u_z = b z: rr = tt = a, zz = b, rz = 0 everywhere, also at the axis
@@ -4073,6 +4084,576 @@ void testAxisymmetricBulkViscosityDissipatesVolumetricWork()
   }
 }
 
+namespace {
+  // the Gauss rules of the registered 1D elements
+  constexpr Quadrature::QuadratureRule ruleOfGC1D2  = Quadrature::gaussExactToDegree( 2 );
+  constexpr Quadrature::QuadratureRule ruleOfGC1D3  = Quadrature::gaussExactToDegree( 4 );
+  constexpr Quadrature::QuadratureRule ruleOfGC1D3R = Quadrature::gaussExactToDegree( 3 );
+
+  template < int nNodes >
+  using Bar = GeneralGradientEnhancedDisplacementFiniteElement< 1, nNodes >;
+
+  // bars on x in [1, 3]: straight (midside node at the center) and with the midside node off the center; the elements
+  // keep a view on the coordinates
+  const std::vector< double > bar2Coordinates          = { 1.0, 3.0 };
+  const std::vector< double > bar3Coordinates          = { 1.0, 3.0, 2.0 };
+  const std::vector< double > distortedBar3Coordinates = { 1.0, 3.0, 2.3 };
+  constexpr double            barLength                = 2.0;
+  constexpr double            barCrossSection          = 2.5;
+
+  template < int nNodes >
+  const std::vector< double >& straightBarCoordinates()
+  {
+    return nNodes == 2 ? bar2Coordinates : bar3Coordinates;
+  }
+
+  template < int nNodes >
+  const std::vector< double >& distortedBarCoordinates()
+  {
+    return nNodes == 2 ? bar2Coordinates : distortedBar3Coordinates;
+  }
+
+  // gradient-enhanced bar, by default with the damage material of the axisymmetric tests (linear elastic as long as
+  // the non-local field is zero)
+  template < int nNodes >
+  std::unique_ptr< Bar< nNodes > > makeBar(
+    std::vector< double >&       stateVars,
+    Quadrature::QuadratureRule   quadratureRule,
+    const std::vector< double >& coordinates,
+    const std::string&           materialName       = "ENERGYTANGENTDAMAGEMATERIAL",
+    const std::vector< double >& materialProperties = axisymmetricDamageProperties )
+  {
+    auto element = std::make_unique< Bar< nNodes > >( 1, quadratureRule, Bar< nNodes >::SectionType::UniaxialStress );
+    element->assignNodeCoordinates( coordinates.data() );
+
+    static const std::vector< double > crossSection = { barCrossSection };
+    element->assignProperty( Marmot::Discretizations::ElementProperties( crossSection.data(), 1 ) );
+    element->assignProperty(
+      Marmot::Discretizations::MaterialSection( materialName,
+                                                materialProperties.data(),
+                                                static_cast< int >( materialProperties.size() ) ) );
+
+    stateVars.assign( element->getNumberOfRequiredStateVars(), 0.0 );
+    element->assignStateVars( stateVars.data(), static_cast< int >( stateVars.size() ) );
+    element->initializeYourself();
+    return element;
+  }
+
+  // true if constructing the element, or its initializeYourself() with the cross section, throws std::invalid_argument
+  template < int nDim, int nNodes >
+  bool rejects( typename GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes >::SectionType sectionType,
+                const std::vector< double >& crossSection = { 1.0 } )
+  {
+    try {
+      GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes > element( 1, ruleOfGC1D2, sectionType );
+      if constexpr ( nDim == 1 ) {
+        element.assignNodeCoordinates( bar2Coordinates.data() );
+        element.assignProperty(
+          Marmot::Discretizations::ElementProperties( crossSection.data(),
+                                                      static_cast< int >( crossSection.size() ) ) );
+        element.initializeYourself();
+      }
+    }
+    catch ( const std::invalid_argument& ) {
+      return true;
+    }
+    return false;
+  }
+
+  // u = a x and a zero non-local field: sigma_11 = E a in every quadrature point and the end forces -+ E a A, whatever
+  // Poisson's ratio
+  template < int nNodes >
+  void checkUniaxialStressOfAHomogeneousStrain( Quadrature::QuadratureRule   quadratureRule,
+                                                const std::vector< double >& coordinates,
+                                                const std::string&           name )
+  {
+    const double a = 1e-3;
+    for ( const double nu : { 0.2, 0.45 } ) {
+      std::vector< double > properties = axisymmetricDamageProperties;
+      properties[1]                    = nu;
+      std::vector< double > stateVars;
+      auto                  element = makeBar< nNodes >( stateVars,
+                                        quadratureRule,
+                                        coordinates,
+                                        "ENERGYTANGENTDAMAGEMATERIAL",
+                                        properties );
+
+      Eigen::VectorXd Q = Eigen::VectorXd::Zero( 2 * nNodes );
+      for ( int i = 0; i < nNodes; i++ )
+        Q[i] = a * coordinates[i];
+      const Eigen::VectorXd P = residualFromTheVirginState( *element, stateVars, Q );
+
+      const double                 E              = axisymmetricYoungsModulus;
+      const Marmot::Math::Vector6d expectedStress = ( Marmot::Math::Vector6d() << E * a, 0., 0., 0., 0., 0. )
+                                                      .finished();
+      for ( int i = 0; i < element->getNumberOfQuadraturePoints(); i++ ) {
+        const Eigen::Map< const Marmot::Math::Vector6d > stress( element->getStateView( "stress", i ).stateLocation );
+        throwExceptionOnFailure( ( stress - expectedStress ).cwiseAbs().maxCoeff() < 1e-9 * E * a,
+                                 name + ": the stress of a homogeneous strain is not uniaxial, E a." );
+      }
+
+      Eigen::VectorXd expectedForce = Eigen::VectorXd::Zero( nNodes );
+      expectedForce[0]              = -E * a * barCrossSection;
+      expectedForce[1]              = E * a * barCrossSection;
+      throwExceptionOnFailure( ( P.head( nNodes ) - expectedForce ).cwiseAbs().maxCoeff() <
+                                 1e-9 * E * a * barCrossSection,
+                               name + ": the nodal forces are not those of the uniaxial stress E a." );
+
+      double internalEnergy = 0.0;
+      element->computeInternalEnergy( internalEnergy );
+      throwExceptionOnFailure( checkIfEqual( internalEnergy, 0.5 * E * a * a * barCrossSection * barLength, 1e-12 ),
+                               name + ": the internal energy is not 1/2 E a^2 A L." );
+    }
+  }
+
+  /* The Helmholtz equation of the non-local field is integrated over the cross section. For a field K = alpha + beta x
+   * without displacement (so that the local driving variable is zero), the shape functions sum to one and reproduce x,
+   * so sum_i fK_i = A int K dx and sum_i x_i fK_i = A int ( x K + c beta ) dx.
+   */
+  template < int nNodes >
+  void checkUniaxialStressNonlocalResidual( Quadrature::QuadratureRule quadratureRule, const std::string& name )
+  {
+    const double                 alpha = 0.7, beta = -0.4, c = axisymmetricGradientCoeff;
+    const std::vector< double >& x = straightBarCoordinates< nNodes >();
+    std::vector< double >        stateVars;
+    auto                         element = makeBar< nNodes >( stateVars, quadratureRule, x );
+
+    Eigen::VectorXd Q = Eigen::VectorXd::Zero( 2 * nNodes );
+    for ( int i = 0; i < nNodes; i++ )
+      Q[nNodes + i] = alpha + beta * x[i];
+    const Eigen::VectorXd fK = residualFromTheVirginState( *element, stateVars, Q ).tail( nNodes );
+
+    double firstMoment = 0.0;
+    for ( int i = 0; i < nNodes; i++ )
+      firstMoment += x[i] * fK[i];
+
+    // int x^n dx over [1, 3]
+    const auto moment = []( int n ) { return ( std::pow( 3.0, n + 1 ) - 1.0 ) / ( n + 1 ); };
+    throwExceptionOnFailure( checkIfEqual( fK.sum(),
+                                           barCrossSection * ( alpha * moment( 0 ) + beta * moment( 1 ) ),
+                                           1e-12 ),
+                             name + ": the reaction term of the non-local residual is not that of the cross section." );
+    throwExceptionOnFailure( checkIfEqual( firstMoment,
+                                           barCrossSection *
+                                             ( alpha * moment( 1 ) + beta * moment( 2 ) + c * beta * moment( 0 ) ),
+                                           1e-12 ),
+                             name + ": the gradient term of the non-local residual is not that of the cross section." );
+  }
+
+  // consistent and lumped mass rho A L, and the body force f A L
+  template < int nNodes >
+  void checkUniaxialStressMassAndBodyForce( Quadrature::QuadratureRule quadratureRule, const std::string& name )
+  {
+    std::vector< double > stateVars;
+    auto                  element = makeBar< nNodes >( stateVars, quadratureRule, distortedBarCoordinates< nNodes >() );
+    const int             nDof    = element->getNDofPerElement();
+    const double          mass    = axisymmetricDensity * barCrossSection * barLength;
+
+    Eigen::MatrixXd M = Eigen::MatrixXd::Zero( nDof, nDof );
+    element->computeConsistentInertia( M.data() );
+    throwExceptionOnFailure( checkIfEqual( M.topLeftCorner( nNodes, nNodes ).sum(), mass, 1e-10 ),
+                             name + ": the consistent mass is not rho A L." );
+
+    Eigen::VectorXd lumped = Eigen::VectorXd::Zero( nDof );
+    element->computeLumpedInertia( lumped.data() );
+    throwExceptionOnFailure( checkIfEqual( lumped.head( nNodes ).sum(), mass, 1e-10 ) &&
+                               ( lumped.head( nNodes ).array() > 0.0 ).all(),
+                             name + ": the lumped mass is not positive or not rho A L." );
+
+    const double    f = -9.81;
+    Eigen::VectorXd P = Eigen::VectorXd::Zero( nDof ), QTotal = Eigen::VectorXd::Zero( nDof );
+    element->computeBodyForce( P.data(), M.data(), &f, QTotal.data(), 0.0, 1.0 );
+    throwExceptionOnFailure( checkIfEqual( P.head( nNodes ).sum(), f * barCrossSection * barLength, 1e-10 ) &&
+                               P.tail( nNodes ).isZero( 0.0 ),
+                             name + ": the body force resultant is not f A L." );
+  }
+
+  // an axial strain of about 3e-4, beyond the yield strain 1e-4 of the Rankine material, and a non-local field of about
+  // 1e-4, both slightly perturbed
+  Eigen::VectorXd tensileIncrementOfABar( const std::vector< double >& coordinates )
+  {
+    const int       nNodes = static_cast< int >( coordinates.size() );
+    Eigen::VectorXd Q( 2 * nNodes );
+    for ( int i = 0; i < nNodes; i++ ) {
+      Q[i]          = 3e-4 * coordinates[i] + 2e-5 * std::sin( 1.1 * ( i + 1 ) );
+      Q[nNodes + i] = 1e-4 * ( 1.0 + 0.3 * std::sin( 1.7 * ( i + 1 ) ) );
+    }
+    return Q;
+  }
+
+  // number of zero eigenvalues of the undamaged displacement block
+  template < int nNodes >
+  int numberOfZeroEnergyModesOfABar( Quadrature::QuadratureRule quadratureRule )
+  {
+    std::vector< double > stateVars;
+    auto                  element = makeBar< nNodes >( stateVars, quadratureRule, straightBarCoordinates< nNodes >() );
+
+    Eigen::MatrixXd K;
+    residualFromTheVirginState( *element, stateVars, Eigen::VectorXd::Zero( element->getNDofPerElement() ), &K );
+    const Eigen::VectorXd
+      eigenvalues = Eigen::SelfAdjointEigenSolver< Eigen::MatrixXd >( K.topLeftCorner( nNodes, nNodes ) ).eigenvalues();
+    return static_cast< int >( ( eigenvalues.array().abs() < 1e-10 * eigenvalues.cwiseAbs().maxCoeff() ).count() );
+  }
+} // namespace
+
+void testUniaxialStressElementsAreRegistered()
+{
+  for ( const auto& [name, nNodes, nQuadraturePoints, shape] : { std::make_tuple( "GC1D2", 2, 2, "bar2" ),
+                                                                 std::make_tuple( "GC1D3", 3, 3, "bar3" ),
+                                                                 std::make_tuple( "GC1D3R", 3, 2, "bar3" ) } ) {
+    const std::string          elementName( name );
+    std::unique_ptr< Element > element( Marmot::Registry::ElementFactory::createElement( elementName, 1 ) );
+    throwExceptionOnFailure( element->getNNodes() == nNodes && element->getNSpatialDimensions() == 1,
+                             elementName + ": number of nodes or dimensions." );
+    throwExceptionOnFailure( element->getNDofPerElement() == 2 * nNodes,
+                             elementName + ": one displacement and one non-local field per node." );
+    throwExceptionOnFailure( element->getNumberOfQuadraturePoints() == nQuadraturePoints,
+                             elementName + ": number of quadrature points." );
+    throwExceptionOnFailure( element->getElementShape() == shape, elementName + ": element shape." );
+    throwExceptionOnFailure( element->getNodeFields()[0] ==
+                               std::vector< std::string >{ "displacement", "nonlocal damage" },
+                             elementName + ": node fields." );
+
+    int section = -1;
+    if ( const auto* bar2 = dynamic_cast< Bar< 2 >* >( element.get() ) )
+      section = bar2->sectionType;
+    else if ( const auto* bar3 = dynamic_cast< Bar< 3 >* >( element.get() ) )
+      section = bar3->sectionType;
+    throwExceptionOnFailure( section == Bar< 2 >::SectionType::UniaxialStress,
+                             elementName + ": the section must be uniaxial stress." );
+  }
+}
+
+// 1D elements and the uniaxial stress section go together; a 1D element needs a positive cross section
+void testUniaxialStressSectionIsChecked()
+{
+  throwExceptionOnFailure( !rejects< 1, 2 >( Bar< 2 >::UniaxialStress ),
+                           "a bar must accept the uniaxial stress section." );
+  throwExceptionOnFailure( rejects< 1, 2 >( Bar< 2 >::PlaneStrain ), "a bar must reject the plane strain section." );
+  throwExceptionOnFailure( rejects< 1, 2 >( Bar< 2 >::Solid ), "a bar must reject the solid section." );
+  throwExceptionOnFailure( rejects< 2, 4 >( GeneralGradientEnhancedDisplacementFiniteElement< 2, 4 >::UniaxialStress ),
+                           "a 2D element must reject the uniaxial stress section." );
+  throwExceptionOnFailure( rejects< 3, 8 >( GeneralGradientEnhancedDisplacementFiniteElement< 3, 8 >::UniaxialStress ),
+                           "a 3D element must reject the uniaxial stress section." );
+
+  throwExceptionOnFailure( rejects< 1, 2 >( Bar< 2 >::UniaxialStress, {} ),
+                           "a bar must reject a missing cross section." );
+  throwExceptionOnFailure( rejects< 1, 2 >( Bar< 2 >::UniaxialStress, { 0.0 } ),
+                           "a bar must reject a zero cross section." );
+  throwExceptionOnFailure( rejects< 1, 2 >( Bar< 2 >::UniaxialStress, { -1.0 } ),
+                           "a bar must reject a negative cross section." );
+  throwExceptionOnFailure( rejects< 1, 2 >( Bar< 2 >::UniaxialStress, { std::numeric_limits< double >::quiet_NaN() } ),
+                           "a bar must reject a cross section that is not a number." );
+}
+
+void testUniaxialStressReproducesAHomogeneousStrain()
+{
+  checkUniaxialStressOfAHomogeneousStrain< 2 >( ruleOfGC1D2, bar2Coordinates, "GC1D2" );
+  checkUniaxialStressOfAHomogeneousStrain< 3 >( ruleOfGC1D3, distortedBar3Coordinates, "GC1D3" );
+  checkUniaxialStressOfAHomogeneousStrain< 3 >( ruleOfGC1D3R, distortedBar3Coordinates, "GC1D3R" );
+}
+
+void testUniaxialStressNonlocalResidualIsIntegratedOverTheCrossSection()
+{
+  checkUniaxialStressNonlocalResidual< 2 >( ruleOfGC1D2, "GC1D2" );
+  checkUniaxialStressNonlocalResidual< 3 >( ruleOfGC1D3, "GC1D3" );
+  checkUniaxialStressNonlocalResidual< 3 >( ruleOfGC1D3R, "GC1D3R" );
+}
+
+/* Rankine gradient softening plasticity in a plastic uniaxial stress state: the lateral stresses depend on the
+ * non-local field and the local driving variable on the lateral strains, so the coupling blocks need the condensation
+ * of the free strains.
+ */
+void testUniaxialStressTangentMatchesNumericalDifferentiation()
+{
+  using GradientEnhancedMaterial = Marmot::Materials::MaterialGradientEnhancedHypoElastic< 1 >;
+  using namespace ContinuumMechanics::ReducedStress;
+
+  const std::unique_ptr< GradientEnhancedMaterial > material(
+    Marmot::Registry::MaterialGradientEnhancedHypoElasticFactory<
+      1 >::createMaterial( "RANKINEGRADIENTSOFTENINGPLASTICITY",
+                           rankineGradientSofteningProperties.data(),
+                           static_cast< int >( rankineGradientSofteningProperties.size() ),
+                           1 ) );
+  std::vector< double >                     stateVars( material->getNumberOfRequiredStateVars(), 0.0 );
+  GradientEnhancedMaterial::response        res{ Marmot::Math::Vector6d::Zero(), {}, {}, stateVars.data(), 0., 0. };
+  GradientEnhancedMaterial::tangents        tan;
+  const GradientEnhancedMaterial::increment inc{ ( Marmot::Math::Vector6d() << 3e-4, 0., 0., 0., 0., 0. ).finished(),
+                                                 Eigen::Vector< double, 1 >::Constant( 1e-4 ),
+                                                 Eigen::Vector< double, 1 >::Constant( 1e-4 ),
+                                                 0.,
+                                                 1. };
+  material->computeUniaxialStress( res, tan, inc );
+  throwExceptionOnFailure( res.dissipation > 0. &&
+                             std::abs( tan.dStressddK( 1, 0 ) ) > 1e-2 * tan.dStressddK.cwiseAbs().maxCoeff() &&
+                             std::abs( tan.dKLocalddStrain( 0, 1 ) ) > 1e-2 * tan.dKLocalddStrain.cwiseAbs().maxCoeff(),
+                           "the uniaxial stress coupling terms vanish, so the test would not see the condensation" );
+  throwExceptionOnFailure( res.stress.tail( 5 ).cwiseAbs().maxCoeff() <= 1e-12 * std::abs( res.stress( 0 ) ),
+                           "the Rankine material is not in uniaxial stress" );
+
+  std::vector< double > elementStateVars;
+  auto                  bar2 = makeBar< 2 >( elementStateVars,
+                            ruleOfGC1D2,
+                            bar2Coordinates,
+                            "RANKINEGRADIENTSOFTENINGPLASTICITY",
+                            rankineGradientSofteningProperties );
+  checkTangentInAPlasticState( *bar2, elementStateVars, "GC1D2", tensileIncrementOfABar( bar2Coordinates ) );
+  auto bar3 = makeBar< 3 >( elementStateVars,
+                            ruleOfGC1D3,
+                            distortedBar3Coordinates,
+                            "RANKINEGRADIENTSOFTENINGPLASTICITY",
+                            rankineGradientSofteningProperties );
+  checkTangentInAPlasticState( *bar3, elementStateVars, "GC1D3", tensileIncrementOfABar( distortedBar3Coordinates ) );
+  auto bar3R = makeBar< 3 >( elementStateVars,
+                             ruleOfGC1D3R,
+                             distortedBar3Coordinates,
+                             "RANKINEGRADIENTSOFTENINGPLASTICITY",
+                             rankineGradientSofteningProperties );
+  checkTangentInAPlasticState( *bar3R, elementStateVars, "GC1D3R", tensileIncrementOfABar( distortedBar3Coordinates ) );
+}
+
+// explicit and implicit residual and the stiffness, for equal and mixed order, with a field dependent coefficient and
+// with normal - shear coupling, where all five free strains follow the axial strain and the non-local field
+void testUniaxialStressKernelsAreConsistent()
+{
+  const std::vector< double > bar3 = distortedElementCoordinates( 1, bar2Coordinates, { { 0, 1 } } );
+
+  checkKernelsAreConsistent< 1, 2, 2 >( distortedElementCoordinates( 1, bar2Coordinates, {} ),
+                                        Bar< 2 >::SectionType::UniaxialStress,
+                                        "VARIABLEGRADIENTCOEFFICIENTMATERIAL",
+                                        variableCoefficientProperties,
+                                        "Bar2 UniaxialStress" );
+  checkKernelsAreConsistent< 1, 3, 3 >( bar3,
+                                        Bar< 3 >::SectionType::UniaxialStress,
+                                        "AT2PHASEFIELD",
+                                        at2Properties,
+                                        "Bar3 UniaxialStress" );
+  checkKernelsAreConsistent< 1, 3, 2 >( bar3,
+                                        GeneralGradientEnhancedDisplacementFiniteElement< 1, 3, 1, 2 >::SectionType::
+                                          UniaxialStress,
+                                        "AT2PHASEFIELD",
+                                        at2Properties,
+                                        "Bar3/Bar2 UniaxialStress" );
+  checkKernelsAreConsistent< 1, 3, 3 >( bar3,
+                                        Bar< 3 >::SectionType::UniaxialStress,
+                                        "COUPLEDENERGYTANGENTDAMAGEMATERIAL",
+                                        energyTangentDamageProperties,
+                                        "Bar3 UniaxialStress normal - shear coupling" );
+}
+
+void testUniaxialStressEnergyGradients()
+{
+  const std::vector< double >                    bar3 = distortedElementCoordinates( 1, bar2Coordinates, { { 0, 1 } } );
+  const Marmot::Discretizations::MaterialSection damageSection( "ENERGYTANGENTDAMAGEMATERIAL",
+                                                                energyTangentDamageProperties.data(),
+                                                                static_cast< int >(
+                                                                  energyTangentDamageProperties.size() ) );
+  const Marmot::Discretizations::MaterialSection coupledDamageSection( "COUPLEDENERGYTANGENTDAMAGEMATERIAL",
+                                                                       energyTangentDamageProperties.data(),
+                                                                       static_cast< int >(
+                                                                         energyTangentDamageProperties.size() ) );
+  const Marmot::Discretizations::MaterialSection rankineSection( "RANKINEGRADIENTSOFTENINGPLASTICITY",
+                                                                 rankineGradientSofteningProperties.data(),
+                                                                 static_cast< int >(
+                                                                   rankineGradientSofteningProperties.size() ) );
+
+  checkEnergyGradients< 1, 2 >( distortedElementCoordinates( 1, bar2Coordinates, {} ),
+                                Bar< 2 >::SectionType::UniaxialStress,
+                                damageSection,
+                                2e-3,
+                                1e-3,
+                                0.,
+                                "Bar2 UniaxialStress" );
+  checkEnergyGradients< 1, 3 >( bar3,
+                                Bar< 3 >::SectionType::UniaxialStress,
+                                coupledDamageSection,
+                                2e-3,
+                                1e-3,
+                                0.,
+                                "Bar3 UniaxialStress normal - shear coupling" );
+  checkEnergyGradients< 1, 3 >( bar3,
+                                Bar< 3 >::SectionType::UniaxialStress,
+                                rankineSection,
+                                3e-4,
+                                3e-5,
+                                0.5,
+                                "Bar3 UniaxialStress Rankine" );
+}
+
+/* The lateral derivatives of the energies, which the element condenses in uniaxial stress, do not vanish for Rankine
+ * gradient softening plasticity in a plastic uniaxial stress state, and the variant with energy tangents gives the
+ * update of computeUniaxialStress().
+ */
+void testUniaxialStressEnergyTangentsHaveLateralComponents()
+{
+  using GradientEnhancedMaterial = Marmot::Materials::MaterialGradientEnhancedHypoElastic< 1 >;
+  using Provider                 = Marmot::Materials::GradientEnhancedHypoElasticEnergyTangentProvider< 1 >;
+
+  const std::unique_ptr< GradientEnhancedMaterial > material(
+    Marmot::Registry::MaterialGradientEnhancedHypoElasticFactory<
+      1 >::createMaterial( "RANKINEGRADIENTSOFTENINGPLASTICITY",
+                           rankineGradientSofteningProperties.data(),
+                           static_cast< int >( rankineGradientSofteningProperties.size() ),
+                           1 ) );
+  const auto* provider = dynamic_cast< const Provider* >( material.get() );
+
+  const GradientEnhancedMaterial::increment inc{ ( Marmot::Math::Vector6d() << 3e-4, 0., 0., 0., 0., 0. ).finished(),
+                                                 Eigen::Vector< double, 1 >::Constant( 1e-4 ),
+                                                 Eigen::Vector< double, 1 >::Constant( 1e-4 ),
+                                                 0.,
+                                                 1. };
+
+  std::vector< double >              stateVarsPlain( material->getNumberOfRequiredStateVars(), 0.0 );
+  std::vector< double >              stateVarsWith = stateVarsPlain;
+  GradientEnhancedMaterial::response plain{ Marmot::Math::Vector6d::Zero(), {}, {}, stateVarsPlain.data(), 0., 0. };
+  GradientEnhancedMaterial::response with{ Marmot::Math::Vector6d::Zero(), {}, {}, stateVarsWith.data(), 0., 0. };
+  GradientEnhancedMaterial::tangents tanPlain, tanWith;
+  Provider::energyTangents           energyTan;
+  material->computeUniaxialStress( plain, tanPlain, inc );
+  provider->computeUniaxialStressWithEnergyTangents( with, tanWith, inc, energyTan );
+
+  throwExceptionOnFailure( with.stress == plain.stress && with.KLocal == plain.KLocal &&
+                             with.dissipation == plain.dissipation && stateVarsWith == stateVarsPlain &&
+                             tanWith.dStressddStrain == tanPlain.dStressddStrain,
+                           "the uniaxial stress update depends on the energy tangents" );
+  throwExceptionOnFailure( with.dissipation > 0. &&
+                             std::abs( energyTan.dDissipation_dStrain( 1 ) ) >
+                               1e-2 * energyTan.dDissipation_dStrain.cwiseAbs().maxCoeff() &&
+                             std::abs( energyTan.dElasticEnergyDensity_dStrain( 1 ) ) >
+                               1e-2 * energyTan.dElasticEnergyDensity_dStrain.cwiseAbs().maxCoeff(),
+                           "the lateral energy tangents vanish, so the uniaxial stress energy gradient test would not "
+                           "see their condensation" );
+}
+
+void testUniaxialStressMassAndBodyForce()
+{
+  checkUniaxialStressMassAndBodyForce< 2 >( ruleOfGC1D2, "GC1D2" );
+  checkUniaxialStressMassAndBodyForce< 3 >( ruleOfGC1D3, "GC1D3" );
+  checkUniaxialStressMassAndBodyForce< 3 >( ruleOfGC1D3R, "GC1D3R" );
+}
+
+// the only zero energy mode of a bar is the axial translation, also with the reduced rule of GC1D3R
+void testUniaxialStressZeroEnergyModes()
+{
+  throwExceptionOnFailure( numberOfZeroEnergyModesOfABar< 2 >( ruleOfGC1D2 ) == 1,
+                           "GC1D2: one zero energy mode expected." );
+  throwExceptionOnFailure( numberOfZeroEnergyModesOfABar< 3 >( ruleOfGC1D3 ) == 1,
+                           "GC1D3: one zero energy mode expected." );
+  throwExceptionOnFailure( numberOfZeroEnergyModesOfABar< 3 >( ruleOfGC1D3R ) == 1,
+                           "GC1D3R: one zero energy mode expected." );
+}
+
+// the material is initialized in 1D as well; a geostatic stress, which needs the vertical coordinate x_2, is rejected
+void testUniaxialStressInitialConditions()
+{
+  std::vector< double > stateVars;
+  auto                  element = makeBar< 2 >( stateVars, ruleOfGC1D2, bar2Coordinates );
+
+  auto& materialStateVars = element->qps[0].managedStateVars->materialStateVars;
+  materialStateVars( 0 )  = 1.0;
+  element->setInitialConditions( Element::MarmotMaterialInitialization, nullptr );
+  throwExceptionOnFailure( materialStateVars.isZero( 0.0 ), "GC1D2: the material was not initialized." );
+
+  const std::vector< double > geostatic = { -1.0, 0.0, -2.0, 1.0, 0.5, 0.5 };
+  bool                        threw     = false;
+  try {
+    element->setInitialConditions( Element::GeostaticStress, geostatic.data() );
+  }
+  catch ( const std::invalid_argument& ) {
+    threw = true;
+  }
+  throwExceptionOnFailure( threw, "GC1D2: a geostatic stress must be rejected." );
+}
+
+/* The critical time step of a linear elastic GC1D2 is that of the bar, L / c with the lumped mass, but with the P-wave
+ * speed sqrt( M / rho ) of the 3D tangent rather than the bar speed sqrt( E / rho ), which is on the safe side.
+ */
+void testUniaxialStressCriticalTimeStep()
+{
+  std::vector< double > stateVars;
+  auto                  element = makeBar< 2 >( stateVars, ruleOfGC1D2, bar2Coordinates );
+
+  const double E = axisymmetricYoungsModulus, nu = axisymmetricPoissonsRatio;
+  const double pWaveModulus = E * ( 1 - nu ) / ( ( 1 + nu ) * ( 1 - 2 * nu ) );
+
+  double                criticalTimeStep = 0.0;
+  const Eigen::VectorXd QTotal           = Eigen::VectorXd::Zero( element->getNDofPerElement() );
+  element->computeCriticalTimeStepForExplicitDynamics( criticalTimeStep, QTotal.data() );
+  throwExceptionOnFailure( checkIfEqual( criticalTimeStep,
+                                         barLength * std::sqrt( axisymmetricDensity / pWaveModulus ),
+                                         1e-12 ),
+                           "GC1D2: the critical time step is not L / sqrt( M / rho )." );
+}
+
+/* The bulk viscosity acts on the axial strain: the viscous work is the viscous stress times the axial strain times the
+ * volume A L.
+ */
+void testUniaxialStressBulkViscosityDissipatesAxialWork()
+{
+  const double                timeIncrement = 1.0e-3;
+  const std::vector< double > coefficients  = { 0.06, 0.0 };
+
+  for ( const double strain : { -1.0e-4, 1.0e-4 } ) {
+    Eigen::VectorXd dQ = Eigen::VectorXd::Zero( 4 );
+    dQ[0]              = strain * bar2Coordinates[0];
+    dQ[1]              = strain * bar2Coordinates[1];
+
+    const auto internalForce = [&]( bool withBulkViscosity, double& referenceWaveSpeed, double& length ) {
+      std::vector< double > stateVars;
+      auto                  element = makeBar< 2 >( stateVars, ruleOfGC1D2, bar2Coordinates );
+      if ( withBulkViscosity )
+        element->assignProperty( "bulk viscosity", coefficients.data(), 2 );
+
+      const Eigen::VectorXd U = Eigen::VectorXd::Zero( dQ.size() );
+      Eigen::VectorXd       P = Eigen::VectorXd::Zero( dQ.size() );
+      element->computeKernelsExplicit( U.data(), dQ.data(), P.data(), 0.0, timeIncrement );
+
+      const auto& qp     = element->qps[0];
+      referenceWaveSpeed = qp.referenceWaveSpeed.value_or( 0.0 );
+      length             = qp.smallestElementExtent;
+      return P;
+    };
+
+    double                waveSpeed = 0.0, length = 0.0, unused = 0.0;
+    const Eigen::VectorXd withViscosity    = internalForce( true, waveSpeed, length );
+    const Eigen::VectorXd withoutViscosity = internalForce( false, unused, unused );
+    throwExceptionOnFailure( waveSpeed > 0.0, "GC1D2: the bulk viscosity was not evaluated." );
+
+    BulkViscosity::Coefficients bulkViscosity;
+    bulkViscosity.linear             = coefficients[0];
+    const double expectedViscousWork = BulkViscosity::viscousStressFromIncrement( strain,
+                                                                                  timeIncrement,
+                                                                                  axisymmetricDensity,
+                                                                                  waveSpeed,
+                                                                                  length,
+                                                                                  bulkViscosity ) *
+                                       strain * barCrossSection * barLength;
+    const double viscousWork = ( withViscosity - withoutViscosity ).dot( dQ );
+
+    throwExceptionOnFailure( checkIfEqual( viscousWork, expectedViscousWork, 1e-12 * std::abs( expectedViscousWork ) ),
+                             "GC1D2: the viscous internal force does not match the bulk viscosity work of the bar." );
+  }
+}
+
+// a bar has no faces with a normal for a pressure: apply nodal forces instead
+void testUniaxialStressRejectsDistributedLoads()
+{
+  std::vector< double > stateVars;
+  auto                  element = makeBar< 2 >( stateVars, ruleOfGC1D2, bar2Coordinates );
+
+  const double    p = 1.0;
+  Eigen::VectorXd P = Eigen::VectorXd::Zero( 4 ), QTotal = P;
+  Eigen::MatrixXd K     = Eigen::MatrixXd::Zero( 4, 4 );
+  bool            threw = false;
+  try {
+    element->computeDistributedLoad( Element::Pressure, P.data(), K.data(), 1, &p, QTotal.data(), 0.0, 1.0 );
+  }
+  catch ( const std::invalid_argument& ) {
+    threw = true;
+  }
+  throwExceptionOnFailure( threw, "GC1D2: a pressure must be rejected." );
+}
+
 int main()
 {
   auto tests = std::vector< std::function< void() > >{
@@ -4146,6 +4727,20 @@ int main()
     testAxisymmetricElementsRejectNegativeRadii,
     testAxisymmetricElementsIgnoreTheThickness,
     testAxisymmetricBulkViscosityDissipatesVolumetricWork,
+    testUniaxialStressElementsAreRegistered,
+    testUniaxialStressSectionIsChecked,
+    testUniaxialStressReproducesAHomogeneousStrain,
+    testUniaxialStressNonlocalResidualIsIntegratedOverTheCrossSection,
+    testUniaxialStressTangentMatchesNumericalDifferentiation,
+    testUniaxialStressKernelsAreConsistent,
+    testUniaxialStressEnergyGradients,
+    testUniaxialStressEnergyTangentsHaveLateralComponents,
+    testUniaxialStressMassAndBodyForce,
+    testUniaxialStressZeroEnergyModes,
+    testUniaxialStressInitialConditions,
+    testUniaxialStressCriticalTimeStep,
+    testUniaxialStressBulkViscosityDissipatesAxialWork,
+    testUniaxialStressRejectsDistributedLoads,
   };
 
   executeTestsAndCollectExceptions( tests );

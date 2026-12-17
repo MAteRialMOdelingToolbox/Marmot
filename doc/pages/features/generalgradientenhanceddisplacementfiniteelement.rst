@@ -125,10 +125,11 @@ of the displacement field, :math:`p` the pressure magnitude, and :math:`\mathbf{
 The minus sign for pressure follows an outward-normal convention.
 
 For plane stress and plane strain, the integration measure :math:`J_0 w` is scaled by the thickness :math:`t`,
-:math:`J_0 w \leftarrow J_0 w\, t`; axisymmetric elements integrate over the ring, see below.
+:math:`J_0 w \leftarrow J_0 w\, t`, and for uniaxial stress by the cross section :math:`A`; axisymmetric elements
+integrate over the ring, see below.
 
 Constitutive updates are carried out per quadrature point using a Marmot material model, through its 3D interface
-(solid, plane strain and axisymmetric) or its plane stress iteration, for the sections
+(solid, plane strain and axisymmetric) or its plane stress or uniaxial stress iteration, for the sections
 
 - 3D solid
 
@@ -137,6 +138,8 @@ Constitutive updates are carried out per quadrature point using a Marmot materia
 - Plane strain
 
 - Axisymmetric
+
+- Uniaxial stress (1D)
 
 Each quadrature point stores stress, strain and a material state vector; the element
 accumulates the history incrementally and may suggest a reduced time step if required
@@ -225,6 +228,65 @@ Notes:
 - The energy gradients (:doc:`energygradients`) are available with a material that provides energy tangents.
 - Distributed loads: pressure, integrated over the ring.
 
+One-dimensional elements
+------------------------
+
+``GC1D2`` (2 nodes), ``GC1D3`` and ``GC1D3R`` (3 nodes, corner nodes first, then the midside node) are
+``GeneralGradientEnhancedDisplacementFiniteElement<1, nNodes>`` with the section ``UniaxialStress``, the only section
+of 1D elements, and the gradient-enhanced counterparts of ``C1D2``, ``C1D3`` and ``C1D3R``
+(:doc:`displacementfiniteelement`): a bar along :math:`x_1` with the displacement :math:`u_1` and the nonlocal fields at
+the nodes, in which all stresses but :math:`\sigma_{11}` vanish. A tension bar with a homogeneous state over its cross
+section, e.g. for the calibration of a gradient-enhanced damage model, thus becomes a 1D analysis without the
+constraint of a 2D or 3D mesh on the lateral strains.
+
+The material is called through ``MaterialGradientEnhancedHypoElastic::computeUniaxialStress()``, the iteration of
+``computePlaneStress()`` with other components (both are ``iterateReducedStress()``, i.e.,
+``ReducedStress::computeReducedStress()`` around ``computeStress()``): the prescribed :math:`\Delta\varepsilon_{11}`,
+the nonlocal fields at the quadrature point, and the free components :math:`\sigma_{22} = \sigma_{33} = \sigma_{12} = \sigma_{13} = \sigma_{23} = 0`. It
+returns the tangents of the converged 3D state, which the element condenses as in plane stress: from
+:math:`\Delta\sigma_f = 0`,
+
+.. math::
+
+   \Delta\varepsilon_f = \frac{\partial \varepsilon_f}{\partial \varepsilon_{11}} \Delta\varepsilon_{11} +
+   \frac{\partial \varepsilon_f}{\partial \knl} \Delta\knl\, ,
+
+so that :math:`\mathrm{d}\sigma_{11} / \mathrm{d}\varepsilon_{11}`, :math:`\mathrm{d}\sigma_{11} / \mathrm{d}\knl`,
+:math:`\mathrm{d}\kl / \mathrm{d}\varepsilon_{11}` and :math:`\mathrm{d}\kl / \mathrm{d}\knl` include the lateral
+strains. The balance equations of the nonlocal fields are integrated over the cross section as well,
+:math:`J_0 w = w \det\mathbf{J}\, A`.
+
+.. list-table::
+   :header-rows: 1
+   :align: left
+
+   * - **Element**
+     - **Nodes**
+     - **Quadrature**
+   * - ``GC1D2``
+     - 2
+     - Gauss 2 points (``gaussExactToDegree( 2 )``)
+   * - ``GC1D3``
+     - 3
+     - Gauss 3 points (``gaussExactToDegree( 4 )``)
+   * - ``GC1D3R``
+     - 3
+     - Gauss 2 points (``gaussExactToDegree( 3 )``)
+
+Notes:
+
+- The first element property is the cross section :math:`A`; ``initializeYourself()`` throws if it is missing or not
+  positive. 1D elements reject any other section, and 2D and 3D elements the uniaxial stress section.
+- The stored strain is :math:`(\varepsilon_{11}, 0, 0, 0, 0, 0)`; the lateral strains are not stored, as the
+  out-of-plane strain in plane stress.
+- Mixed-order elements, e.g. ``GeneralGradientEnhancedDisplacementFiniteElement<1, 3, 1, 2>`` with a linear nonlocal
+  field, can be instantiated; they are not registered.
+- The explicit update and the artificial bulk viscosity are available; the latter acts on
+  :math:`\Delta\varepsilon_{11}` only, so it is approximate as in plane stress. The critical time step uses the P-wave
+  modulus of the 3D tangent, which is larger than the bar modulus :math:`E` and thus on the safe side.
+- The energy gradients (:doc:`energygradients`) are available with a material that provides energy tangents.
+- Distributed loads and geostatic stresses are not available; apply nodal forces.
+
 Evaluation at the quadrature points
 -----------------------------------
 
@@ -233,7 +295,7 @@ the explicit one skips the tangent blocks and the energy gradients and adds the 
 
 The element stores the shape functions :math:`\mathbf{N}` and their gradients :math:`\partial_{\mathbf{x}} \mathbf{N}` per
 quadrature point, but not the strain-displacement matrix :math:`\mathbf{B}`, which is mostly zeros. The implicit kernel forms
-:math:`\mathbf{B}` on the fly, because the tangent blocks need it. In the plane and solid sections, neither kernel needs it
+:math:`\mathbf{B}` on the fly, because the tangent blocks need it. In the uniaxial, plane and solid sections, neither kernel needs it
 for the strain increment and the internal force (the axisymmetric section forms its operator, which carries the hoop row):
 they are computed as the symmetric part of the displacement gradient and from the stress directly
 (``Marmot::Discretizations::Elements::SmallStrain::strainIncrement`` and ``addInternalForce``),
