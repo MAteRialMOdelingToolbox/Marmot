@@ -26,6 +26,7 @@
 #include "Eigen/Core"
 #include "Marmot/MarmotBSpline.h"
 #include "Marmot/MarmotFiniteElement.h"
+#include <array>
 #include <iostream>
 #include <map>
 
@@ -75,8 +76,10 @@ namespace Marmot::Discretizations::Elements {
     using CoordinateVector      = Eigen::Matrix< double, nDim * nNodes, 1 >; ///< Flat control point coordinates.
     using JacobianSized         = Eigen::Matrix< double, nDim, nDim >;       ///< Jacobian matrix.
 
-    using dNdXSized = Eigen::Matrix< double, nDim, nNodes >;       ///< Shape function derivatives (nDim x nNodes).
-    using XiSized   = Eigen::Matrix< double, nDim, 1 >;            ///< Parametric point.
+    using dNdXSized = Eigen::Matrix< double, nDim, nNodes >; ///< Shape function derivatives (nDim x nNodes).
+    using XiSized   = Eigen::Matrix< double, nDim, 1 >;      ///< Parametric point.
+    /// Second derivatives of the shape functions (nDim * nDim x nNodes).
+    using d2NdX2Sized = Eigen::Matrix< double, nDim * nDim, nNodes >;
 
     const Eigen::Map< const CoordinateVector > _mapCoordinates;    ///< Map to the externally owned control point
                                                                    ///< coordinates (point by point).
@@ -231,6 +234,47 @@ namespace Marmot::Discretizations::Elements {
             }
 
       return dN_dXi_;
+    }
+
+    /**
+     * @brief Second derivatives of the shape functions w.r.t. the parametric coordinates, for @f$ C^1 @f$-continuous
+     * solution spaces (@p order @f$ \ge 2 @f$) of weak forms with second gradients (e.g. strain gradient elasticity):
+     * the tensor product of the univariate B-splines with the factors of the directions @f$ l @f$ and @f$ m @f$
+     * differentiated (Math::dB_dU(), Math::d2B_dU2()).
+     * @param[in] xi Parametric coordinates (knot values), inside the knot span.
+     * @return @f$ \partial^2 N_a/\partial \xi_l \partial \xi_m @f$ (row @f$ l\, n_\mathrm{dim} + m @f$, column
+     *         @f$ a @f$).
+     */
+    d2NdX2Sized d2NdXi2( const XiSized& xi ) const
+    {
+      constexpr int nN = order + 1;
+
+      // the univariate B-splines of every direction and their first and second derivatives
+      std::array< std::array< std::array< double, nN >, 3 >, nDim > B;
+      for ( int d = 0; d < nDim; d++ ) {
+        const double* knots = this->_knotVectorsNormalized.col( d ).data();
+        for ( int p = 0; p < nN; p++ ) {
+          B[d][0][p] = Marmot::Math::B< order >( xi( d ), knots, p );
+          B[d][1][p] = Marmot::Math::dB_dU< order >( xi( d ), knots, p );
+          B[d][2][p] = Marmot::Math::d2B_dU2< order >( xi( d ), knots, p );
+        }
+      }
+
+      d2NdX2Sized d2N_dXi2_;
+      for ( int a = 0; a < nNodes; a++ )
+        for ( int l = 0; l < nDim; l++ )
+          for ( int m = 0; m < nDim; m++ ) {
+            double d2N       = 1.0;
+            int    remainder = a; // a = p + q nN + r nN^2: the index of the first direction runs fastest
+            for ( int d = 0; d < nDim; d++ ) {
+              const int nDerivative = ( d == l ? 1 : 0 ) + ( d == m ? 1 : 0 );
+              d2N *= B[d][nDerivative][remainder % nN];
+              remainder /= nN;
+            }
+            d2N_dXi2_( l * nDim + m, a ) = d2N;
+          }
+
+      return d2N_dXi2_;
     }
 
     /**

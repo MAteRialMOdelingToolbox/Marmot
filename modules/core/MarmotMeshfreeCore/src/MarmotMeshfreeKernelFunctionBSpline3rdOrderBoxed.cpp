@@ -71,25 +71,69 @@ namespace Marmot::Discretizations::Meshfree {
     return phi;
   }
 
-  double KernelFunctionBSpline3rdOrderBoxed::computeBSpline3rdOrder( double coord_minus_center, double* dw_dr ) const
+  double KernelFunctionBSpline3rdOrderBoxed::computeKernelFunctionGradientAndHessian( const double* coord,
+                                                                                      double*       grad,
+                                                                                      double*       hessian ) const
+  {
+    // the one-dimensional factors w(x_i - x_A,i) and their first and second derivatives, once per direction
+    std::array< double, maxDim > w, dw_dr, d2w_dr2;
+    for ( int i = 0; i < _dim; i++ )
+      w[i] = computeBSpline3rdOrder( coord[i] - _centerCoord[i], &dw_dr[i], &d2w_dr2[i] );
+
+    double phi = 1.0;
+    for ( int i = 0; i < _dim; i++ )
+      phi *= w[i];
+
+    // product rule: dphi/dx_i = w'_i prod_(k != i) w_k
+    for ( int i = 0; i < _dim; i++ ) {
+      grad[i] = 1.0;
+      for ( int k = 0; k < _dim; k++ )
+        grad[i] *= i == k ? dw_dr[k] : w[k];
+    }
+
+    // product rule: d2phi/dx_i dx_j = w''_i prod_(k != i) w_k for i = j, w'_i w'_j prod_(k != i, j) w_k otherwise
+    for ( int i = 0; i < _dim; i++ )
+      for ( int j = 0; j < _dim; j++ ) {
+        double d2Phi = 1.0;
+        for ( int k = 0; k < _dim; k++ ) {
+          if ( k == i && k == j )
+            d2Phi *= d2w_dr2[k];
+          else if ( k == i || k == j )
+            d2Phi *= dw_dr[k];
+          else
+            d2Phi *= w[k];
+        }
+        hessian[i * _dim + j] = d2Phi;
+      }
+    return phi;
+  }
+
+  double KernelFunctionBSpline3rdOrderBoxed::computeBSpline3rdOrder( double  coord_minus_center,
+                                                                     double* dw_dr,
+                                                                     double* d2w_dr2 ) const
   {
     const double z = std::abs( coord_minus_center ) / _supportRadius;
-    double       w, dw_dz;
+    double       w, dw_dz, d2w_dz2;
     if ( z <= 1. / 2 ) {
-      w     = 2.0 / 3.0 - 4.0 * z * z + 4.0 * z * z * z;
-      dw_dz = -8.0 * z + 12.0 * z * z;
+      w       = 2.0 / 3.0 - 4.0 * z * z + 4.0 * z * z * z;
+      dw_dz   = -8.0 * z + 12.0 * z * z;
+      d2w_dz2 = -8.0 + 24.0 * z;
     }
     // factored: expanded, the polynomial loses its value near z = 1 to cancellation
     else if ( z <= 1 ) {
-      w     = 4.0 / 3.0 * ( 1 - z ) * ( 1 - z ) * ( 1 - z );
-      dw_dz = -4.0 * ( 1 - z ) * ( 1 - z );
+      w       = 4.0 / 3.0 * ( 1 - z ) * ( 1 - z ) * ( 1 - z );
+      dw_dz   = -4.0 * ( 1 - z ) * ( 1 - z );
+      d2w_dz2 = 8.0 * ( 1 - z );
     }
     else {
-      w     = 0;
-      dw_dz = 0;
+      w       = 0;
+      dw_dz   = 0;
+      d2w_dz2 = 0;
     }
     if ( dw_dr )
       *dw_dr = dw_dz * ( coord_minus_center > 0 ? 1.0 / _supportRadius : -1.0 / _supportRadius );
+    if ( d2w_dr2 )
+      *d2w_dr2 = d2w_dz2 / ( _supportRadius * _supportRadius );
     return w;
   }
 

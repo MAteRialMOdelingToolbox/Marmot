@@ -23,11 +23,13 @@
  * ---------------------------------------------------------------------
  */
 #include "Marmot/MarmotMeshfreeReproducingKernelApproximationImplicit.h"
+#include "Marmot/MarmotJournal.h"
 #include "Marmot/MarmotMonomialBasisFunctions.h"
 #include <Eigen/Core>
 #include <Eigen/Dense>
 #include <Eigen/src/Core/Matrix.h>
 #include <cmath>
+#include <stdexcept>
 
 namespace Marmot::Discretizations::Meshfree {
   ReproducingKernelApproximationImplicit::ReproducingKernelApproximationImplicit( int    dim,
@@ -115,6 +117,19 @@ namespace Marmot::Discretizations::Meshfree {
       if ( completenessOrder > 0 )
         shapeFunctionValueGradients.col( A ) = bMat.rightCols( _dim ).transpose() * H_A * phi_A;
     }
+  }
+
+  void ReproducingKernelApproximationImplicit::computeShapeFunctionsGradientsAndSecondGradients(
+    const double*,
+    const std::vector< const KernelFunction* >&,
+    double*,
+    double*,
+    double* ) const
+  {
+    throw std::runtime_error( Marmot::Utilities::MakeString()
+                              << __PRETTY_FUNCTION__
+                              << ": the implicit gradient approximation has no second gradients; use the reproducing "
+                                 "kernel approximation with explicit gradients" );
   }
 
 }; // namespace Marmot::Discretizations::Meshfree

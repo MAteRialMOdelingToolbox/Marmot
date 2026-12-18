@@ -26,6 +26,7 @@
 #pragma once
 
 #include "Marmot/MarmotMeshfreeKernelFunction.h"
+#include <stdexcept>
 #include <vector>
 
 namespace Marmot::Discretizations::Meshfree {
@@ -41,7 +42,9 @@ namespace Marmot::Discretizations::Meshfree {
    * entries.
    *
    * The gradient output is a column-major @f$ d \times n @f$ array, i.e., entry @f$ i + d\,A @f$ holds
-   * @f$ \partial \Psi_A / \partial x_i @f$, where @f$ d @f$ is the spatial dimension.
+   * @f$ \partial \Psi_A / \partial x_i @f$, where @f$ d @f$ is the spatial dimension. The second gradient output
+   * (computeShapeFunctionsGradientsAndSecondGradients()) is a column-major @f$ d^2 \times n @f$ array, entry
+   * @f$ (i\, d + j) + d^2 A @f$ holds @f$ \partial^2 \Psi_A / \partial x_i \partial x_j @f$.
    */
   class Approximation {
 
@@ -73,6 +76,33 @@ namespace Marmot::Discretizations::Meshfree {
                                                     const std::vector< const KernelFunction* >& kernelFunctions,
                                                     double*                                     shapeFunctionValues,
                                                     double* shapeFunctionValueGradients ) const = 0;
+
+    /**
+     * @brief Compute the shape function values, gradients and second gradients
+     * @f$ \partial^2 \Psi_A / \partial x_i \partial x_j @f$ in one pass, for formulations with second gradients of the
+     * primary field in the weak form (e.g. strain gradient elasticity), which need @f$ C^1 @f$-continuous shape
+     * functions, i.e. kernels that are at least @f$ C^1 @f$.
+     * @details Appended to the interface, with a default that throws: an approximation without second gradients
+     * refuses a particle that needs them.
+     * @param[in]  coord                             Coordinates @f$ \boldsymbol{x} @f$ of the evaluation point.
+     * @param[in]  kernelFunctions                   The @f$ n @f$ candidate kernel functions.
+     * @param[out] shapeFunctionValues               Shape function values (length @f$ n @f$).
+     * @param[out] shapeFunctionValueGradients       Shape function gradients, column-major @f$ d \times n @f$.
+     * @param[out] shapeFunctionValueSecondGradients Second gradients, column-major @f$ d^2 \times n @f$: entry
+     *                                               @f$ (i\, d + j) + d^2 A @f$ holds
+     *                                               @f$ \partial^2 \Psi_A / \partial x_i \partial x_j @f$.
+     * @throws std::runtime_error in the default implementation.
+     */
+    virtual void computeShapeFunctionsGradientsAndSecondGradients(
+      [[maybe_unused]] const double*                               coord,
+      [[maybe_unused]] const std::vector< const KernelFunction* >& kernelFunctions,
+      [[maybe_unused]] double*                                     shapeFunctionValues,
+      [[maybe_unused]] double*                                     shapeFunctionValueGradients,
+      [[maybe_unused]] double*                                     shapeFunctionValueSecondGradients ) const
+    {
+      throw std::runtime_error( "Approximation::computeShapeFunctionsGradientsAndSecondGradients: not implemented for "
+                                "this approximation." );
+    }
   };
 
 } // namespace Marmot::Discretizations::Meshfree

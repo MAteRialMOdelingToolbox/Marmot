@@ -22,6 +22,8 @@
  * the top level directory of marmot.
  * ---------------------------------------------------------------------
  */
+#include "Marmot/MarmotBSpline.h"
+#include "Marmot/MarmotBSplineCellGeometry.h"
 #include "Marmot/MarmotJournal.h"
 #include "Marmot/MarmotLagrangianCellGeometry.h"
 #include "Marmot/MarmotMPMLibrary.h"
@@ -996,6 +998,265 @@ void testFactories()
   throwExceptionOnFailure( threw, "an unknown material point must throw" );
 }
 
+// the second derivatives of the monomial basis are the derivatives of its gradient, and symmetric
+void testMonomialBasisHessian()
+{
+  for ( int dim = 1; dim <= 3; dim++ )
+    for ( int order = 0; order <= 3; order++ ) {
+      const Math::MonomialBasis basis( order, dim );
+      const int                 n = basis.size();
+      const Eigen::VectorXd     x = point( dim, 0.7 );
+      Eigen::MatrixXd           d2H( n, dim * dim );
+      basis.evaluateHessian( x, d2H );
+
+      for ( int j = 0; j < dim; j++ ) {
+        const double    h  = 1e-5;
+        Eigen::VectorXd xp = x, xm = x;
+        xp[j] += h;
+        xm[j] -= h;
+        Eigen::MatrixXd dHp( n, dim ), dHm( n, dim );
+        basis.evaluateGradient( xp, dHp );
+        basis.evaluateGradient( xm, dHm );
+        for ( int i = 0; i < dim; i++ ) {
+          const Eigen::VectorXd fd = ( dHp.col( i ) - dHm.col( i ) ) / ( 2 * h );
+          throwExceptionOnFailure( ( d2H.col( i * dim + j ) - fd ).norm() < 1e-8 * ( 1 + fd.norm() ),
+                                   Marmot::Utilities::MakeString()
+                                     << "second derivative " << i << ", " << j << " of the monomial basis of order "
+                                     << order << " in " << dim << "D" );
+          throwExceptionOnFailure( ( d2H.col( i * dim + j ) - d2H.col( j * dim + i ) ).norm() == 0,
+                                   "the second derivatives of the monomial basis are symmetric" );
+        }
+      }
+    }
+}
+
+// the second derivatives of a kernel are the derivatives of its gradient; value and gradient are those of the other
+// evaluations
+template < typename Kernel >
+void checkKernelHessian( const std::string& name )
+{
+  for ( int dim = 1; dim <= 3; dim++ ) {
+    Eigen::VectorXd c = point( dim, 0.2 );
+    const double    r = 1.3;
+    const Kernel    kernel( c.data(), dim, r );
+
+    // in both pieces of the spline (not at the knot between them, where the 2nd order spline jumps in w'')
+    for ( double s : { 0.1, 0.45, 0.8 } ) {
+      Eigen::VectorXd x = c;
+      for ( int d = 0; d < dim; d++ )
+        x[d] += s * r * ( d % 2 ? -1 : 1 ) / ( d + 1 );
+
+      Eigen::VectorXd grad( dim ), gradWithHessian( dim );
+      Eigen::MatrixXd hessian( dim, dim );
+      const double    phi = kernel.computeKernelFunctionGradientAndHessian( x.data(),
+                                                                         gradWithHessian.data(),
+                                                                         hessian.data() );
+      throwExceptionOnFailure( phi == kernel.computeKernelFunctionAndGradient( x.data(), grad.data() ) &&
+                                 grad == gradWithHessian,
+                               name + ": value and gradient with the second derivatives are the value and gradient" );
+      throwExceptionOnFailure( ( hessian - hessian.transpose() ).norm() == 0, name + ": symmetric second derivatives" );
+
+      for ( int j = 0; j < dim; j++ ) {
+        const double    h  = 1e-6;
+        Eigen::VectorXd xp = x, xm = x, gradP( dim ), gradM( dim );
+        xp[j] += h;
+        xm[j] -= h;
+        kernel.computeKernelFunctionAndGradient( xp.data(), gradP.data() );
+        kernel.computeKernelFunctionAndGradient( xm.data(), gradM.data() );
+        const Eigen::VectorXd fd = ( gradP - gradM ) / ( 2 * h );
+        throwExceptionOnFailure( ( hessian.col( j ) - fd ).norm() < 1e-7 * ( 1 + fd.norm() ),
+                                 Marmot::Utilities::MakeString()
+                                   << name << ": second derivatives " << j << " in " << dim << "D" );
+      }
+    }
+
+    // outside the support: zero
+    Eigen::VectorXd outside = c;
+    outside[dim - 1] += 1.01 * r;
+    Eigen::VectorXd grad( dim );
+    Eigen::MatrixXd hessian( dim, dim );
+    throwExceptionOnFailure( kernel.computeKernelFunctionGradientAndHessian( outside.data(),
+                                                                             grad.data(),
+                                                                             hessian.data() ) == 0 &&
+                               grad.norm() == 0 && hessian.norm() == 0,
+                             name + ": zero second derivatives outside the support" );
+  }
+}
+
+void testKernelFunctionHessians()
+{
+  checkKernelHessian< Marmot::Discretizations::Meshfree::KernelFunctionBSpline2ndOrderBoxed >( "BSpline2ndOrderBoxed" );
+  checkKernelHessian< Marmot::Discretizations::Meshfree::KernelFunctionBSpline3rdOrderBoxed >( "BSpline3rdOrderBoxed" );
+}
+
+// the second gradients of the RK shape functions: values and gradients are those of the evaluation without second
+// gradients, the second gradients are the derivatives of the gradients, and they reproduce the second derivatives of
+// the complete polynomial basis (a constant second gradient of a quadratic field from order 2 on)
+template < typename Kernel >
+void checkSecondGradients( const std::string& name, int dim, int order, double supportRadius )
+{
+  using RK = Marmot::Discretizations::Meshfree::ReproducingKernelApproximation;
+  KernelGrid< Kernel > grid( dim, 6, supportRadius );
+  const RK             approximation( dim, order );
+  const int            nNodes = static_cast< int >( grid.pointers.size() );
+  const auto           a      = exponents( order, dim );
+
+  auto gradients = [&]( const Eigen::VectorXd& x ) {
+    Eigen::VectorXd N( nNodes );
+    Eigen::MatrixXd dN( dim, nNodes );
+    approximation.computeShapeFunctionsAndGradients( x.data(), grid.pointers, N.data(), dN.data() );
+    return std::make_pair( N, dN );
+  };
+
+  for ( double offset : { 2.1, 2.55, 3.0 } ) {
+    const Eigen::VectorXd x = point( dim, offset );
+    Eigen::VectorXd       N( nNodes );
+    Eigen::MatrixXd       dN( dim, nNodes ), d2N( dim * dim, nNodes );
+    approximation.computeShapeFunctionsGradientsAndSecondGradients( x.data(),
+                                                                    grid.pointers,
+                                                                    N.data(),
+                                                                    dN.data(),
+                                                                    d2N.data() );
+
+    const auto [NFirstOrder, dNFirstOrder] = gradients( x );
+    throwExceptionOnFailure( ( N - NFirstOrder ).norm() < 1e-13 && ( dN - dNFirstOrder ).norm() < 1e-12,
+                             name + ": values and gradients differ from the evaluation without second gradients" );
+
+    for ( int j = 0; j < dim; j++ ) {
+      const double    h  = 1e-6;
+      Eigen::VectorXd xp = x, xm = x;
+      xp[j] += h;
+      xm[j] -= h;
+      const Eigen::MatrixXd fd = ( gradients( xp ).second - gradients( xm ).second ) / ( 2 * h );
+      for ( int i = 0; i < dim; i++ ) {
+        throwExceptionOnFailure( ( d2N.row( i * dim + j ) - fd.row( i ) ).norm() < 1e-6 * ( 1 + fd.row( i ).norm() ),
+                                 Marmot::Utilities::MakeString()
+                                   << name << ", order " << order << " in " << dim << "D: second gradients " << i
+                                   << ", " << j << " are not the derivatives of the gradients, error "
+                                   << ( d2N.row( i * dim + j ) - fd.row( i ) ).norm() );
+        throwExceptionOnFailure( ( d2N.row( i * dim + j ) - d2N.row( j * dim + i ) ).norm() < 1e-11,
+                                 name + ": the second gradients are not symmetric" );
+      }
+    }
+
+    // sum_A Psi_A,ij x_A^alpha = d2(x^alpha)/dx_i dx_j, by differences of the exact first derivatives of the monomial
+    for ( const auto& alpha : a )
+      for ( int i = 0; i < dim; i++ )
+        for ( int j = 0; j < dim; j++ ) {
+          double reproduced = 0;
+          for ( int A = 0; A < nNodes; A++ )
+            reproduced += d2N( i * dim + j, A ) * monomial( alpha, grid.centers[A] );
+          const double    h  = 1e-4;
+          Eigen::VectorXd xp = x, xm = x;
+          xp[j] += h;
+          xm[j] -= h;
+          // central differences are exact for the (at most quadratic) derivatives of a monomial up to order 3
+          const double exact = ( monomialDerivative( alpha, xp, i ) - monomialDerivative( alpha, xm, i ) ) / ( 2 * h );
+          throwExceptionOnFailure( std::abs( reproduced - exact ) < 1e-8 * ( 1 + std::abs( exact ) ),
+                                   Marmot::Utilities::MakeString()
+                                     << name << ", order " << order << " in " << dim
+                                     << "D: second derivative of a monomial not reproduced, " << reproduced << " vs "
+                                     << exact );
+        }
+  }
+}
+
+void testReproducingKernelSecondGradients()
+{
+  using K2 = Marmot::Discretizations::Meshfree::KernelFunctionBSpline2ndOrderBoxed;
+  using K3 = Marmot::Discretizations::Meshfree::KernelFunctionBSpline3rdOrderBoxed;
+  for ( int dim = 1; dim <= 3; dim++ )
+    for ( int order = 1; order <= 3; order++ ) {
+      if ( dim == 3 && order == 3 )
+        continue; // covered by the lower dimensions; the cubic basis in 3D is slow to differentiate numerically
+      const double r = order == 1 ? 1.6 : order == 2 ? 2.4 : 3.4;
+      checkSecondGradients< K2 >( "RK second gradients, 2nd order B-spline", dim, order, r );
+      checkSecondGradients< K3 >( "RK second gradients, 3rd order B-spline", dim, order, r );
+    }
+
+  // an approximation without second gradients refuses to compute them
+  KernelGrid< K3 >                                                                grid( 2, 6, 2.4 );
+  const Marmot::Discretizations::Meshfree::ReproducingKernelApproximationImplicit implicit( 2, 2 );
+  const Eigen::VectorXd                                                           x = point( 2, 2.3 );
+  Eigen::VectorXd                                                                 N( 36 );
+  Eigen::MatrixXd                                                                 dN( 2, 36 ), d2N( 4, 36 );
+  throwExceptionOnFailure( throws( [&]() {
+                             implicit.computeShapeFunctionsGradientsAndSecondGradients( x.data(),
+                                                                                        grid.pointers,
+                                                                                        N.data(),
+                                                                                        dN.data(),
+                                                                                        d2N.data() );
+                           } ),
+                           "the implicit gradient approximation has no second gradients" );
+}
+
+// the second derivatives of the B-splines of a cell: those of a uniform quadratic B-spline are ( 1, -2, 1 ) / h^2, and
+// the second gradients of a cell are the derivatives of its gradients and sum to zero (partition of unity)
+template < int nDim, int order >
+void checkBSplineCellSecondGradients()
+{
+  using Geometry = Marmot::Discretizations::Cells::BSplineCellGeometry< nDim, order >;
+  const double h = 0.5;
+
+  // uniform knots of spacing h per direction, the cell is the span [ 0, h ]; control points at the Greville abscissae
+  Eigen::Matrix< double, 2 * order + 2, nDim > knots;
+  for ( int d = 0; d < nDim; d++ )
+    for ( int k = 0; k < 2 * order + 2; k++ )
+      knots( k, d ) = ( k - order ) * h;
+  Eigen::Matrix< double, nDim, Geometry::nNodes > nodes;
+  for ( int a = 0; a < Geometry::nNodes; a++ )
+    for ( int d = 0, r = a; d < nDim; d++, r /= ( order + 1 ) )
+      nodes( d, a ) = ( r % ( order + 1 ) - 0.5 * ( order - 1 ) ) * h;
+  const Geometry geometry( nodes.data(), nDim * Geometry::nNodes, knots.data(), nDim * ( 2 * order + 2 ) );
+
+  typename Geometry::XiSized xi;
+  for ( int d = 0; d < nDim; d++ )
+    xi( d ) = ( 0.3 + 0.2 * d ) * h;
+  const typename Geometry::d2NdX2Sized d2N = geometry.d2NdX2( xi );
+
+  throwExceptionOnFailure( d2N.rowwise().sum().norm() < 1e-12,
+                           Marmot::Utilities::MakeString() << "B-spline cell of order " << order << " in " << nDim
+                                                           << "D: the second gradients do not sum to zero" );
+  for ( int m = 0; m < nDim; m++ ) {
+    const double               eps = 1e-6;
+    typename Geometry::XiSized xiP = xi, xiM = xi;
+    xiP( m ) += eps;
+    xiM( m ) -= eps;
+    const typename Geometry::dNdXSized fd = ( geometry.dNdX( xiP ) - geometry.dNdX( xiM ) ) / ( 2 * eps );
+    for ( int l = 0; l < nDim; l++ )
+      throwExceptionOnFailure( ( d2N.row( l * nDim + m ) - fd.row( l ) ).norm() < 1e-7 * ( 1 + fd.row( l ).norm() ),
+                               Marmot::Utilities::MakeString()
+                                 << "B-spline cell of order " << order << " in " << nDim << "D: second gradients " << l
+                                 << ", " << m << " are not the derivatives of the gradients" );
+  }
+
+  // the second gradients reproduce the second derivatives of a quadratic field of the spline space: with the control
+  // values of Marsden's identity for x_0^2, c_a = g_a^2 - h^2 / 4 (order 2) and g_a^2 - h^2 / 3 (order 3) at the
+  // Greville abscissa g_a, sum_a N_a,00 c_a = 2
+  const double offset     = order == 2 ? h * h / 4 : h * h / 3;
+  double       reproduced = 0;
+  for ( int a = 0; a < Geometry::nNodes; a++ )
+    reproduced += d2N( 0, a ) * ( nodes( 0, a ) * nodes( 0, a ) - offset );
+  throwExceptionOnFailure( checkIfEqual( reproduced, 2.0, 1e-10 ),
+                           Marmot::Utilities::MakeString()
+                             << "B-spline cell of order " << order << " in " << nDim
+                             << "D: the second derivative of a quadratic field is not reproduced, " << reproduced );
+}
+
+void testBSplineSecondDerivatives()
+{
+  const double h       = 0.5;
+  const double knots[] = { -2 * h, -h, 0, h, 2 * h, 3 * h };
+  const double exact[] = { 1 / ( h * h ), -2 / ( h * h ), 1 / ( h * h ) };
+  for ( int i = 0; i < 3; i++ )
+    throwExceptionOnFailure( checkIfEqual( Math::d2B_dU2< 2 >( 0.3 * h, knots, i ), exact[i], 1e-12 ),
+                             "second derivative of a uniform quadratic B-spline" );
+
+  checkBSplineCellSecondGradients< 2, 2 >();
+  checkBSplineCellSecondGradients< 2, 3 >();
+  checkBSplineCellSecondGradients< 3, 2 >();
+}
+
 int main()
 {
   auto testFunctions = std::vector< std::function< void() > >{ testMonomialBasis,
@@ -1014,7 +1275,11 @@ int main()
                                                                testLagrangianCellInverseMap,
                                                                testSubdomainsTileTheDeformedDomain,
                                                                testFactories,
-                                                               testStiffnessVisitorsOnAnyDofsPerNode };
+                                                               testStiffnessVisitorsOnAnyDofsPerNode,
+                                                               testMonomialBasisHessian,
+                                                               testKernelFunctionHessians,
+                                                               testReproducingKernelSecondGradients,
+                                                               testBSplineSecondDerivatives };
   executeTestsAndCollectExceptions( testFunctions );
   return 0;
 }

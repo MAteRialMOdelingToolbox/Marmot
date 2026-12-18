@@ -98,17 +98,26 @@ namespace Marmot::Discretizations::Meshfree {
     double computeKernelFunctionAndGradient( const double* coord, double* grad ) const override;
 
     /**
-     * @brief Evaluate the one-dimensional B-spline @f$ w(r) @f$ and, if asked for, its derivative
-     * @f$ \mathrm{d}w / \mathrm{d}r @f$, which shares @f$ z @f$ with it:
+     * @brief Evaluate the one-dimensional B-spline @f$ w(r) @f$ and, if asked for, its derivatives, which
+     * share @f$ z @f$ with it: the first derivative
      * @f[
      *   \frac{\mathrm{d}w}{\mathrm{d}r} = \frac{\operatorname{sign}(r)}{a} \begin{cases} -4 z, & z \le \tfrac{1}{2},
      *   \\ -4 (1 - z), & \tfrac{1}{2} < z \le 1, \\ 0, & z > 1. \end{cases}
      * @f]
+     * and its second derivative
+     * @f[
+     *   \frac{\mathrm{d}^2 w}{\mathrm{d}r^2} = \frac{1}{a^2} \begin{cases} -4, & z \le \tfrac{1}{2}, \\ 4, &
+     *   \tfrac{1}{2} < z \le 1, \\ 0, & z > 1 \end{cases}
+     * @f]
      * @param[in]  coord_minus_center Signed distance @f$ r = x_i - x_{A,i} @f$ in one coordinate direction.
      * @param[out] dw_dr              The derivative @f$ \mathrm{d}w / \mathrm{d}r @f$; nullptr if not needed.
+     * @param[out] d2w_dr2            The second derivative @f$ \mathrm{d}^2 w / \mathrm{d}r^2 @f$; nullptr if not
+     *                                needed.
      * @return @f$ w(r) @f$.
      */
-    double computeBSpline2ndOrder( double coord_minus_center, double* dw_dr = nullptr ) const;
+    double computeBSpline2ndOrder( double  coord_minus_center,
+                                   double* dw_dr   = nullptr,
+                                   double* d2w_dr2 = nullptr ) const;
 
     /**
      * @brief Get the center coordinates.
@@ -141,6 +150,21 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[out] max Upper corner @f$ x_{A,i} + a @f$ (length @f$ d @f$).
      */
     void getBoundingBox( double* min, double* max ) const override;
+
+    /**
+     * @brief Evaluate the kernel, its gradient and its second derivatives (product rule) at once, from one evaluation
+     * of the one-dimensional factors @f$ w @f$, @f$ w' @f$ and @f$ w'' @f$ per direction:
+     * @f[
+     *   \frac{\partial^2 \phi_A}{\partial x_i \partial x_j} = \begin{cases}
+     *     w''(x_i - x_{A,i}) \prod_{k \neq i} w(x_k - x_{A,k}), & i = j, \\
+     *     w'(x_i - x_{A,i})\, w'(x_j - x_{A,j}) \prod_{k \neq i, j} w(x_k - x_{A,k}), & i \neq j. \end{cases}
+     * @f]
+     * @param[in]  coord   Coordinates @f$ \boldsymbol{x} @f$ of the evaluation point (length @f$ d @f$).
+     * @param[out] grad    Gradient @f$ \partial \phi_A / \partial x_i @f$ (length @f$ d @f$).
+     * @param[out] hessian Second derivatives, @f$ d \times d @f$ (entry @f$ i\, d + j @f$).
+     * @return The kernel value @f$ \phi_A(\boldsymbol{x}) @f$, as computeKernelFunction().
+     */
+    double computeKernelFunctionGradientAndHessian( const double* coord, double* grad, double* hessian ) const override;
   };
 
 } // namespace Marmot::Discretizations::Meshfree

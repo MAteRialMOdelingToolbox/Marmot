@@ -7,6 +7,12 @@ All notable changes to Marmot are documented in this file. The format follows
 ## [Unreleased]
 
 ### Added
+- Second gradients of the meshfree shape functions, for formulations with second gradients in the weak form:
+  `ReproducingKernelApproximation::computeShapeFunctionsGradientsAndSecondGradients` (exact; the implicit-gradient
+  approximation refuses it), the kernel Hessians `KernelFunction::computeKernelFunctionGradientAndHessian` (boxed
+  B-spline kernels of 2nd and 3rd order), `MonomialBasis::evaluateHessian`, `Math::d2B_dU2`,
+  `BSplineGeometryElement::d2NdXi2` and `BSplineCellGeometry::d2NdX2`. Documentation: the pages "Meshfree
+  Approximation" and "MPM Cells and Material Points".
 - Jacobians of functions whose value has a different size than their argument (m × n): `dF_dX< m, n >` for
   fixed sizes, ordered like `Eigen::Matrix< double, m, n >` (n is deduced from the argument, so `dF_dX< n >` of a
   square function is unchanged), and `dF_dX` and `dF_dX_2nd` for dynamic sizes, which so far assumed a value of the
