@@ -32,7 +32,8 @@ namespace Marmot::Math {
    * @brief B-spline basis functions of arbitrary degree and their derivatives (Cox--de Boor recursion).
    *
    * The functions evaluate the @f$ i @f$-th B-spline basis function @f$ N_{i,p}(u) @f$ of degree @f$ p @f$ over a
-   * non-decreasing knot vector @f$ \{z_0, z_1, \dots\} @f$, and its derivative @f$ \mathrm{d}N_{i,p}/\mathrm{d}u @f$.
+   * non-decreasing knot vector @f$ \{z_0, z_1, \dots\} @f$, its derivative @f$ \mathrm{d}N_{i,p}/\mathrm{d}u @f$ and
+   * its second derivative @f$ \mathrm{d}^2 N_{i,p}/\mathrm{d}u^2 @f$.
    * The degree is a template parameter, so the recursion is resolved at compile time. They are declared in the
    * global namespace.
    */
@@ -103,6 +104,44 @@ namespace Marmot::Math {
   }
 
   /**
+   * @brief Evaluate the second derivative @f$ \mathrm{d}^2 N_{i,p}/\mathrm{d}u^2 @f$ of a B-spline basis function, for
+   * the second gradients of @f$ C^1 @f$-continuous (@f$ p \ge 2 @f$) solution spaces.
+   *
+   * Differentiates the Cox--de Boor recursion of B() twice, term by term,
+   * @f[
+   *   \frac{\mathrm{d}^2 N_{i,p}}{\mathrm{d}u^2} = \frac{2 N'_{i,p-1} + (u - z_i)\, N''_{i,p-1}}{z_{i+p} - z_i}
+   *   + \frac{-2 N'_{i+1,p-1} + (z_{i+p+1} - u)\, N''_{i+1,p-1}}{z_{i+p+1} - z_{i+1}},
+   * @f]
+   * omitting terms with a knot difference below @f$ 10^{-14} @f$. The recursion ends at d2B_dU2< 0 > @f$ = 0 @f$. The
+   * second derivative is piecewise constant for @f$ p = 2 @f$ (it jumps at the knots) and continuous for
+   * @f$ p \ge 3 @f$ on simple knots.
+   *
+   * @tparam p Degree @f$ p @f$ of the B-spline.
+   * @param[in] u       Parameter value @f$ u @f$.
+   * @param[in] knotVec Knot vector @f$ z @f$; entries @f$ z_i, \dots, z_{i+p+1} @f$ are accessed.
+   * @param[in] i       Index @f$ i @f$ of the basis function.
+   * @return @f$ \mathrm{d}^2 N_{i,p}/\mathrm{d}u^2 @f$.
+   */
+  template < int p >
+  double d2B_dU2( double u, const double* knotVec, int i )
+  {
+    const auto& z = knotVec;
+    return
+      // clang-format off
+      ( std::abs( z[p+i]   - z[i] )  >= 1e-14 ?
+        ( 2               ) / (z[p+i] - z[i]     ) * dB_dU<p-1>(u, z, i)  +
+        ( u        - z[i] ) / (z[p+i] - z[i]     ) * d2B_dU2<p-1>(u, z, i)
+        : 0 )
+      +
+      ( std::abs( z[p+i+1] - z[i+1]) >= 1e-14 ?
+        (          - 2    ) / (z[p+i+1] - z[i+1] ) * dB_dU<p-1>(u, z, i+1) +
+        ( z[i+p+1] - u    ) / (z[p+i+1] - z[i+1] ) * d2B_dU2<p-1>(u, z, i+1)
+        : 0 )
+      ;
+    // clang-format on
+  }
+
+  /**
    * @brief Degree-0 B-spline, the indicator function of the half-open knot span @f$ [z_i, z_{i+1}) @f$.
    * @param[in] u       Parameter value @f$ u @f$.
    * @param[in] knotVec Knot vector @f$ z @f$.
@@ -126,6 +165,21 @@ namespace Marmot::Math {
    */
   template <>
   double inline dB_dU< 0 >( double u, const double* knotVec, int i )
+  {
+    return 0;
+  }
+
+  /**
+   * @brief Second derivative of the degree-0 B-spline, which is zero (almost everywhere).
+   * @param[in] u       Parameter value @f$ u @f$ (unused).
+   * @param[in] knotVec Knot vector (unused).
+   * @param[in] i       Index of the basis function (unused).
+   * @return @f$ 0 @f$.
+   */
+  template <>
+  double inline d2B_dU2< 0 >( [[maybe_unused]] double        u,
+                              [[maybe_unused]] const double* knotVec,
+                              [[maybe_unused]] int           i )
   {
     return 0;
   }

@@ -108,6 +108,23 @@ namespace Marmot::Discretizations::Meshfree {
                                                     const std::vector< const KernelFunction* >& kernelFunctions,
                                                     double*                                     shapeFunctionValues,
                                                     double* shapeFunctionValueGradients_ColMajor ) const override;
+
+    /**
+     * @brief Refused: the implicit gradients are not the derivatives of the values, so there are no second gradients
+     * that are consistent with them. Use ReproducingKernelApproximation for a formulation with second gradients.
+     * @param[in]  coord               Evaluation point (unused).
+     * @param[in]  kernelFunctions     The candidate kernel functions (unused).
+     * @param[out] shapeFunctionValues Shape function values (not written).
+     * @param[out] shapeFunctionValueGradients_ColMajor Gradients (not written).
+     * @param[out] shapeFunctionValueSecondGradients_ColMajor Second gradients (not written).
+     * @throws std::runtime_error always.
+     */
+    virtual void computeShapeFunctionsGradientsAndSecondGradients(
+      const double*                               coord,
+      const std::vector< const KernelFunction* >& kernelFunctions,
+      double*                                     shapeFunctionValues,
+      double*                                     shapeFunctionValueGradients_ColMajor,
+      double*                                     shapeFunctionValueSecondGradients_ColMajor ) const override;
   };
 
 } // namespace Marmot::Discretizations::Meshfree

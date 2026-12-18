@@ -119,6 +119,10 @@ The knot vectors are given in physical coordinates, and the parametric coordinat
 background grid whose B-spline geometry map is the identity (e.g. a uniform, axis-aligned grid). The cell's bounding
 box is the knot span. Compared to Lagrangian cells, B-spline cells of degree :math:`p \ge 2` have
 :math:`C^{p-1}`-continuous shape functions across cell boundaries, which mitigates the cell-crossing error of MPM.
+The B-spline geometry also provides the second gradients :math:`\partial^2 N_a/\partial X_i \partial X_j` of the shape
+functions (``d2NdX2``, a :math:`n_\mathrm{dim}^2 \times n_\mathrm{nodes}` matrix with the row
+:math:`i\,n_\mathrm{dim} + j`; it is not part of the ``GeometryCellPolicy`` concept), which the :math:`C^1`-continuous
+solution spaces of strain gradient formulations require.
 
 ``Marmot::Discretizations::Meshfree::LagrangeCell`` (aliases ``Marmot::Discretizations::Meshfree::Quad4`` and ``Hex8``, header ``MarmotMeshfreeQuadHexCell.h``) is a
 self-contained Quad4/Hexa8 geometry with centroid, volume, second moments, face centers, boundary surface vectors and

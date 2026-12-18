@@ -25,6 +25,8 @@
 
 #pragma once
 
+#include <stdexcept>
+
 namespace Marmot::Discretizations::Meshfree {
 
   /**
@@ -94,6 +96,28 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in] coord New center coordinates (length @f$ d @f$).
      */
     virtual void moveTo( const double* coord ) = 0;
+
+    /**
+     * @brief Evaluate the kernel function @f$ \phi_A(\boldsymbol{x}) @f$, its gradient and its second derivatives
+     * @f$ \partial^2 \phi_A / \partial x_i \partial x_j @f$ at once, for the second gradients of the shape functions
+     * (Approximation::computeShapeFunctionsGradientsAndSecondGradients()), which gradient elasticity needs.
+     * @details Appended to the interface, with a default that throws: a kernel that does not provide its second
+     * derivatives refuses an approximation that asks for them. The second derivatives of a kernel are bounded if it is
+     * at least @f$ C^1 @f$-continuous, and continuous if it is @f$ C^2 @f$.
+     * @param[in]  coord   Coordinates @f$ \boldsymbol{x} @f$ of the evaluation point (length @f$ d @f$).
+     * @param[out] grad    Gradient of the kernel with respect to @f$ \boldsymbol{x} @f$ (length @f$ d @f$).
+     * @param[out] hessian Second derivatives, @f$ d \times d @f$ (symmetric; entry @f$ i\, d + j @f$ is
+     *                     @f$ \partial^2 \phi_A / \partial x_i \partial x_j @f$).
+     * @return The kernel value; zero outside the support (the value computeKernelFunction() returns).
+     * @throws std::runtime_error in the default implementation.
+     */
+    virtual double computeKernelFunctionGradientAndHessian( [[maybe_unused]] const double* coord,
+                                                            [[maybe_unused]] double*       grad,
+                                                            [[maybe_unused]] double*       hessian ) const
+    {
+      throw std::runtime_error(
+        "KernelFunction::computeKernelFunctionGradientAndHessian: not implemented for this kernel function." );
+    }
   };
 
 } // namespace Marmot::Discretizations::Meshfree

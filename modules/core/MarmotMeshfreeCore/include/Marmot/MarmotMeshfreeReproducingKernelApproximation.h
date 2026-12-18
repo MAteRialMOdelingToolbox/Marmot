@@ -79,6 +79,32 @@ namespace Marmot::Discretizations::Meshfree {
    * systems are solved with a column-pivoting Householder QR decomposition of @f$ \boldsymbol{M} @f$, which is
    * computed once per evaluation point.
    *
+   * The second gradients (computeShapeFunctionsGradientsAndSecondGradients()), for weak forms with second gradients of
+   * the primary field such as strain gradient elasticity, are the exact second derivatives,
+   * @f[
+   *   \Psi_{A,ij} = \left( \boldsymbol{b}_{,ij}^T \boldsymbol{H} + \boldsymbol{b}_{,i}^T \boldsymbol{H}_{,j} +
+   *   \boldsymbol{b}_{,j}^T \boldsymbol{H}_{,i} + \boldsymbol{b}^T \boldsymbol{H}_{,ij} \right) \phi_A + \left(
+   *   \boldsymbol{b}_{,i}^T \boldsymbol{H} + \boldsymbol{b}^T \boldsymbol{H}_{,i} \right) \phi_{A,j} + \left(
+   *   \boldsymbol{b}_{,j}^T \boldsymbol{H} + \boldsymbol{b}^T \boldsymbol{H}_{,j} \right) \phi_{A,i} +
+   *   \boldsymbol{b}^T \boldsymbol{H}\, \phi_{A,ij},
+   *   \qquad \boldsymbol{b}_{,ij} = -\boldsymbol{M}^{-1} \left( \boldsymbol{M}_{,ij}\, \boldsymbol{b} +
+   *   \boldsymbol{M}_{,i}\, \boldsymbol{b}_{,j} + \boldsymbol{M}_{,j}\, \boldsymbol{b}_{,i} \right).
+   * @f]
+   * The second derivatives of the moment matrix are only needed applied to @f$ \boldsymbol{b} @f$, so the vectors
+   * @f[
+   *   \boldsymbol{M}_{,ij}\, \boldsymbol{b} = \sum_B \left[ \boldsymbol{H}_{,ij} (\boldsymbol{H}^T \boldsymbol{b}) +
+   *   \boldsymbol{H}_{,i} (\boldsymbol{H}_{,j}^T \boldsymbol{b}) + \boldsymbol{H}_{,j} (\boldsymbol{H}_{,i}^T
+   *   \boldsymbol{b}) + \boldsymbol{H} (\boldsymbol{H}_{,ij}^T \boldsymbol{b}) \right] \phi_B + \left[
+   *   \boldsymbol{H}_{,i} (\boldsymbol{H}^T \boldsymbol{b}) + \boldsymbol{H} (\boldsymbol{H}_{,i}^T \boldsymbol{b})
+   *   \right] \phi_{B,j} + \left[ \boldsymbol{H}_{,j} (\boldsymbol{H}^T \boldsymbol{b}) + \boldsymbol{H}
+   *   (\boldsymbol{H}_{,j}^T \boldsymbol{b}) \right] \phi_{B,i} + \boldsymbol{H} (\boldsymbol{H}^T \boldsymbol{b})\,
+   *   \phi_{B,ij}
+   * @f]
+   * are summed directly, without the matrices @f$ \boldsymbol{M}_{,ij} @f$. The second gradients are bounded for
+   * kernels that are at least @f$ C^1 @f$ (KernelFunctionBSpline2ndOrderBoxed: piecewise continuous second gradients)
+   * and continuous for @f$ C^2 @f$ kernels (KernelFunctionBSpline3rdOrderBoxed); a completeness order of at least 2 is
+   * needed for the second gradients to reproduce the (constant) second gradient of a quadratic field.
+   *
    * **One evaluation, four passes over the kernels.** First, every candidate kernel is evaluated once, with its
    * gradient if the gradients of the shape functions are asked for (evaluateKernelFunctions()); the values and
    * gradients are kept in the output arrays, which have one entry per candidate. Second, the basis
@@ -151,19 +177,23 @@ namespace Marmot::Discretizations::Meshfree {
 
     /**
      * @brief Evaluate every candidate kernel at a point, once: its value @f$ \phi_A(\boldsymbol{x}) @f$ and, if
-     * asked for, its gradient. A kernel with @f$ |\phi_A(\boldsymbol{x})| \le 10^{-14} @f$ does not cover the
-     * point: its value (and gradient) is set to zero, and it takes no further part.
+     * asked for, its gradient and its second derivatives. A kernel with @f$ |\phi_A(\boldsymbol{x})| \le 10^{-14}
+     * @f$ does not cover the point: its value (and derivatives) is set to zero, and it takes no further part.
      * @param[in]  coord           Evaluation point @f$ \boldsymbol{x} @f$ (length @f$ d @f$).
      * @param[in]  kernelFunctions The @f$ n_\mathrm{c} @f$ candidate kernel functions.
      * @param[out] phi             The kernel values, length @f$ n_\mathrm{c} @f$.
      * @param[out] dPhi_dx         The kernel gradients, column-major @f$ d \times n_\mathrm{c} @f$; nullptr if not
      *                             needed.
+     * @param[out] d2Phi_dxdx      The second derivatives of the kernels, column-major @f$ d^2 \times n_\mathrm{c}
+     *                             @f$ (entry @f$ (i\, d + j) + d^2 A @f$); nullptr if not needed, and only together
+     *                             with @p dPhi_dx.
      * @return The number of kernels that cover the point.
      */
     int evaluateKernelFunctions( const double*                               coord,
                                  const std::vector< const KernelFunction* >& kernelFunctions,
                                  double*                                     phi,
-                                 double*                                     dPhi_dx ) const;
+                                 double*                                     dPhi_dx,
+                                 double*                                     d2Phi_dxdx = nullptr ) const;
 
     /**
      * @brief The shape functions of a point that no candidate kernel covers, with a limit on the condition of the
@@ -389,6 +419,29 @@ namespace Marmot::Discretizations::Meshfree {
                                                     const std::vector< const KernelFunction* >& kernelFunctions,
                                                     double*                                     shapeFunctionValues,
                                                     double* shapeFunctionValueGradients_ColMajor ) const override;
+
+    /**
+     * @brief Compute the RK shape function values, their exact gradients @f$ \Psi_{A,i} @f$ and their exact second
+     * gradients @f$ \Psi_{A,ij} @f$ (see the class description). The kernels must provide their second derivatives
+     * (KernelFunction::computeKernelFunctionGradientAndHessian()).
+     * @param[in]  coord               Evaluation point @f$ \boldsymbol{x} @f$ (length @f$ d @f$).
+     * @param[in]  kernelFunctions     The @f$ n_\mathrm{c} @f$ candidate kernel functions.
+     * @param[out] shapeFunctionValues Shape function values (length @f$ n_\mathrm{c} @f$); zero for candidates that
+     *                                 do not cover @f$ \boldsymbol{x} @f$.
+     * @param[out] shapeFunctionValueGradients_ColMajor Gradients, column-major @f$ d \times n_\mathrm{c} @f$
+     *                                 (entry @f$ i + d A @f$ is @f$ \Psi_{A,i} @f$); zero for non-covering candidates.
+     * @param[out] shapeFunctionValueSecondGradients_ColMajor Second gradients, column-major @f$ d^2 \times
+     *                                 n_\mathrm{c} @f$ (entry @f$ (i\, d + j) + d^2 A @f$ is @f$ \Psi_{A,ij} @f$);
+     *                                 zero for non-covering candidates.
+     * @throws std::runtime_error if the moment matrix is singular (see factorizeMomentMatrix()), or a kernel does not
+     * provide its second derivatives.
+     */
+    virtual void computeShapeFunctionsGradientsAndSecondGradients(
+      const double*                               coord,
+      const std::vector< const KernelFunction* >& kernelFunctions,
+      double*                                     shapeFunctionValues,
+      double*                                     shapeFunctionValueGradients_ColMajor,
+      double*                                     shapeFunctionValueSecondGradients_ColMajor ) const override;
 
   private:
     /**

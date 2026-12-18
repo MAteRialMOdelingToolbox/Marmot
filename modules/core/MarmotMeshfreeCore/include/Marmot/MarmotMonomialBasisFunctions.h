@@ -140,8 +140,44 @@ namespace Marmot::Math {
       }
     }
 
+    /**
+     * @brief Evaluate the second derivatives @f$ \partial^2 \boldsymbol{H} / \partial \boldsymbol{x}\, \partial
+     * \boldsymbol{x} @f$ of the basis: the product of the powers with the factors of the coordinates @f$ i @f$ and
+     * @f$ j @f$ differentiated, @f$ \alpha_{ki}\, \alpha_{kj}\, x_i^{\alpha_{ki} - 1} x_j^{\alpha_{kj} - 1} @f$ times
+     * the other factors for @f$ i \neq j @f$, and @f$ \alpha_{ki} (\alpha_{ki} - 1)\, x_i^{\alpha_{ki} - 2} @f$ times
+     * the other factors for @f$ i = j @f$.
+     * @param[in]  x        Coordinates @f$ \boldsymbol{x} @f$, @f$ d @f$ of them.
+     * @param[out] d2H_dxdx The second derivatives, size() @f$ \times d^2 @f$: row @f$ k @f$ is entry @f$ k @f$ of the
+     *                      basis, column @f$ i\, d + j @f$ the derivative with respect to @f$ x_i @f$ and @f$ x_j @f$
+     *                      (symmetric in @f$ i, j @f$).
+     */
+    void evaluateHessian( const Eigen::Ref< const Eigen::VectorXd >& x, Eigen::Ref< Eigen::MatrixXd > d2H_dxdx ) const
+    {
+      for ( int k = 0; k < _size; k++ ) {
+        // zero with respect to a coordinate that is not a factor of the entry
+        d2H_dxdx.row( k ).setZero();
+        // with respect to the coordinates of the factors g and h: the product with these factors differentiated
+        for ( int g = _firstFactorOf[k]; g < _firstFactorOf[k + 1]; g++ )
+          for ( int h = _firstFactorOf[k]; h < _firstFactorOf[k + 1]; h++ ) {
+            double derivative = 1.0;
+            for ( int f = _firstFactorOf[k]; f < _firstFactorOf[k + 1]; f++ ) {
+              const int j     = _factors[f].coordinate;
+              const int alpha = _factors[f].exponent;
+              if ( f == g && f == h )
+                derivative *= alpha * ( alpha - 1 ) * power( x( j ), alpha - 2 );
+              else if ( f == g || f == h )
+                derivative *= alpha * power( x( j ), alpha - 1 );
+              else
+                derivative *= power( x( j ), alpha );
+            }
+            d2H_dxdx( k, _factors[g].coordinate * _dim + _factors[h].coordinate ) = derivative;
+          }
+      }
+    }
+
   private:
-    /// @brief @f$ x^\alpha @f$, @f$ \alpha \ge 0 @f$, by multiplication.
+    /// @brief @f$ x^\alpha @f$, @f$ \alpha \ge 0 @f$, by multiplication (1 for @f$ \alpha < 0 @f$, which only occurs
+    /// with a zero prefactor).
     static double power( double x, int alpha )
     {
       double result = 1.0;

@@ -29,6 +29,7 @@
 #include <Eigen/Core>
 #include <Eigen/Dense>
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <limits>
 #include <stdexcept>
@@ -63,13 +64,18 @@ namespace Marmot::Discretizations::Meshfree {
     const double*                               coord,
     const std::vector< const KernelFunction* >& kernelFunctions,
     double*                                     phi,
-    double*                                     dPhi_dx ) const
+    double*                                     dPhi_dx,
+    double*                                     d2Phi_dxdx ) const
   {
     int nCovering = 0;
     for ( size_t A = 0; A < kernelFunctions.size(); A++ ) {
-      double* dPhi_A_dx = dPhi_dx ? dPhi_dx + _dim * A : nullptr;
-      phi[A]            = dPhi_A_dx ? kernelFunctions[A]->computeKernelFunctionAndGradient( coord, dPhi_A_dx )
-                                    : kernelFunctions[A]->computeKernelFunction( coord );
+      double* dPhi_A_dx    = dPhi_dx ? dPhi_dx + _dim * A : nullptr;
+      double* d2Phi_A_dxdx = d2Phi_dxdx ? d2Phi_dxdx + _dim * _dim * A : nullptr;
+      if ( d2Phi_A_dxdx )
+        phi[A] = kernelFunctions[A]->computeKernelFunctionGradientAndHessian( coord, dPhi_A_dx, d2Phi_A_dxdx );
+      else
+        phi[A] = dPhi_A_dx ? kernelFunctions[A]->computeKernelFunctionAndGradient( coord, dPhi_A_dx )
+                           : kernelFunctions[A]->computeKernelFunction( coord );
 
       if ( std::abs( phi[A] ) > 1e-14 )
         nCovering++;
@@ -78,6 +84,9 @@ namespace Marmot::Discretizations::Meshfree {
         if ( dPhi_A_dx )
           for ( int i = 0; i < _dim; i++ )
             dPhi_A_dx[i] = 0.0;
+        if ( d2Phi_A_dxdx )
+          for ( int ij = 0; ij < _dim * _dim; ij++ )
+            d2Phi_A_dxdx[ij] = 0.0;
       }
     }
     return nCovering;
@@ -338,6 +347,134 @@ namespace Marmot::Discretizations::Meshfree {
           const double dPhi_A_dxi = dPhi_dx[_dim * A + i];
           dPsi_dx[_dim * A + i]   = ( db_dx.col( i ).dot( H_A ) + b.dot( dH_dx.col( _dim * A + i ) ) ) * phi_A +
                                   bH * dPhi_A_dxi;
+        }
+    }
+  }
+
+  void ReproducingKernelApproximation::computeShapeFunctionsGradientsAndSecondGradients(
+    const double*                               coord,
+    const std::vector< const KernelFunction* >& kernelFunctions,
+    double*                                     Psi,
+    double*                                     dPsi_dx,
+    double*                                     d2Psi_dxdx ) const
+  {
+    // the kernel values, gradients and second derivatives are kept in the output arrays until the shape functions
+    // overwrite them
+    const int dd         = _dim * _dim;
+    double*   phi        = Psi;
+    double*   dPhi_dx    = dPsi_dx;
+    double*   d2Phi_dxdx = d2Psi_dxdx;
+    const int nCovering  = evaluateKernelFunctions( coord, kernelFunctions, phi, dPhi_dx, d2Phi_dxdx );
+
+    Eigen::MatrixXd            H, dH_dx;
+    MomentMatrix               M;
+    MomentMatrixGradient       dM_dx;
+    const int                  completenessOrder = chooseCompletenessOrderAndAssembleMomentMatrix( coord,
+                                                                                  kernelFunctions,
+                                                                                  phi,
+                                                                                  dPhi_dx,
+                                                                                  nCovering,
+                                                                                  H,
+                                                                                  &dH_dx,
+                                                                                  M,
+                                                                                  &dM_dx );
+    const Math::MonomialBasis& basis             = _basisOfOrder[completenessOrder];
+    const int                  sizeH             = basis.size();
+    const Eigen::Index         nC                = static_cast< Eigen::Index >( kernelFunctions.size() );
+
+    // H_,ij of every covering kernel, columns d^2 A + i d + j
+    Eigen::MatrixXd d2H_dxdx( sizeH, dd * nC );
+    Coordinates     x_minus_xA( _dim );
+    for ( Eigen::Index A = 0; A < nC; A++ ) {
+      if ( phi[A] == 0.0 )
+        continue;
+      const double* xA = kernelFunctions[A]->getCenterCoordinates();
+      for ( int i = 0; i < _dim; i++ )
+        x_minus_xA( i ) = coord[i] - xA[i];
+      basis.evaluateHessian( x_minus_xA, d2H_dxdx.middleCols( dd * A, dd ) );
+    }
+
+    // b = M^-1 H0, and b_,i = -M^-1 ( M_,i b )
+    const auto        MQr = factorizeMomentMatrix( M, coord, nCovering );
+    const BasisVector b   = MQr.solve( BasisVector::Unit( sizeH, 0 ) );
+    BasisGradient     db_dx( sizeH, _dim );
+    for ( int i = 0; i < _dim; i++ )
+      db_dx.col( i ) = -MQr.solve( dM_dx[i] * b );
+
+    // the vectors M_,ij b for i <= j, summed over the covering kernels: the matrices M_,ij are not needed
+    std::array< BasisVector, maxDim * maxDim > d2M_dxdx_b;
+    for ( int i = 0; i < _dim; i++ )
+      for ( int j = i; j < _dim; j++ )
+        d2M_dxdx_b[i * _dim + j].setZero( sizeH );
+
+    for ( Eigen::Index B = 0; B < nC; B++ ) {
+      const double phi_B = phi[B];
+      if ( phi_B == 0.0 )
+        continue;
+      const auto                   H_B = H.col( B );
+      const double                 bH  = b.dot( H_B );
+      std::array< double, maxDim > b_dH;
+      for ( int i = 0; i < _dim; i++ )
+        b_dH[i] = b.dot( dH_dx.col( _dim * B + i ) );
+
+      for ( int i = 0; i < _dim; i++ ) {
+        const auto   dH_i   = dH_dx.col( _dim * B + i );
+        const double dPhi_i = dPhi_dx[_dim * B + i];
+        for ( int j = i; j < _dim; j++ ) {
+          const auto   dH_j   = dH_dx.col( _dim * B + j );
+          const auto   d2H_ij = d2H_dxdx.col( dd * B + i * _dim + j );
+          const double dPhi_j = dPhi_dx[_dim * B + j];
+          const double d2Phi  = d2Phi_dxdx[dd * B + i * _dim + j];
+          const double b_d2H  = b.dot( d2H_ij );
+          d2M_dxdx_b[i * _dim + j] += ( d2H_ij * bH + dH_i * b_dH[j] + dH_j * b_dH[i] + H_B * b_d2H ) * phi_B +
+                                      ( dH_i * bH + H_B * b_dH[i] ) * dPhi_j + ( dH_j * bH + H_B * b_dH[j] ) * dPhi_i +
+                                      H_B * ( bH * d2Phi );
+        }
+      }
+    }
+
+    // b_,ij = -M^-1 ( M_,ij b + M_,i b_,j + M_,j b_,i ), symmetric in i, j
+    std::array< BasisVector, maxDim * maxDim > d2b_dxdx;
+    for ( int i = 0; i < _dim; i++ )
+      for ( int j = i; j < _dim; j++ ) {
+        const BasisVector rhs  = d2M_dxdx_b[i * _dim + j] + dM_dx[i] * db_dx.col( j ) + dM_dx[j] * db_dx.col( i );
+        d2b_dxdx[i * _dim + j] = -MQr.solve( rhs );
+        d2b_dxdx[j * _dim + i] = d2b_dxdx[i * _dim + j];
+      }
+
+    // Psi_A = b^T H phi_A, Psi_A,i = ( b_,i^T H + b^T H_,i ) phi_A + b^T H phi_A,i, and
+    // Psi_A,ij = ( b_,ij^T H + b_,i^T H_,j + b_,j^T H_,i + b^T H_,ij ) phi_A + ( b_,i^T H + b^T H_,i ) phi_A,j
+    //            + ( b_,j^T H + b^T H_,j ) phi_A,i + b^T H phi_A,ij
+    for ( Eigen::Index A = 0; A < nC; A++ ) {
+      const double phi_A = phi[A];
+      if ( phi_A == 0.0 )
+        continue; // not covering: zero value, gradient and second gradient, already written
+      const auto H_A = H.col( A );
+
+      // the derivatives of the kernel, before the shape function overwrites them
+      std::array< double, maxDim >          dPhi_A;
+      std::array< double, maxDim * maxDim > d2Phi_A;
+      for ( int i = 0; i < _dim; i++ )
+        dPhi_A[i] = dPhi_dx[_dim * A + i];
+      for ( int ij = 0; ij < dd; ij++ )
+        d2Phi_A[ij] = d2Phi_dxdx[dd * A + ij];
+
+      // C = b^T H, the correction of the kernel, and its gradient C_,i = b_,i^T H + b^T H_,i
+      const double                 C = b.dot( H_A );
+      std::array< double, maxDim > dC;
+      for ( int i = 0; i < _dim; i++ )
+        dC[i] = db_dx.col( i ).dot( H_A ) + b.dot( dH_dx.col( _dim * A + i ) );
+
+      Psi[A] = C * phi_A;
+      for ( int i = 0; i < _dim; i++ )
+        dPsi_dx[_dim * A + i] = dC[i] * phi_A + C * dPhi_A[i];
+      for ( int i = 0; i < _dim; i++ )
+        for ( int j = 0; j < _dim; j++ ) {
+          const double d2C = d2b_dxdx[i * _dim + j].dot( H_A ) + db_dx.col( i ).dot( dH_dx.col( _dim * A + j ) ) +
+                             db_dx.col( j ).dot( dH_dx.col( _dim * A + i ) ) +
+                             b.dot( d2H_dxdx.col( dd * A + i * _dim + j ) );
+          d2Psi_dxdx[dd * A + i * _dim + j] = d2C * phi_A + dC[i] * dPhi_A[j] + dC[j] * dPhi_A[i] +
+                                              C * d2Phi_A[i * _dim + j];
         }
     }
   }

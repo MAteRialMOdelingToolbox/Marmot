@@ -19,7 +19,9 @@ polynomials up to a given *completeness order* :math:`n` are reproduced exactly.
 An approximation is evaluated at a point :math:`\boldsymbol{x}` for a list of :math:`n_\mathrm{c}` candidate kernels. It
 returns the values :math:`\Psi_A(\boldsymbol{x})` (an array of length :math:`n_\mathrm{c}`) and the gradients as a
 column-major :math:`d \times n_\mathrm{c}` array (entry :math:`i + d\,A` holds :math:`\partial\Psi_A/\partial x_i`),
-both indexed by the position of the kernel in the candidate list. Candidates that do not cover :math:`\boldsymbol{x}`
+both indexed by the position of the kernel in the candidate list. On request it also returns the second gradients
+(`Second gradients`_), as a column-major :math:`d^2 \times n_\mathrm{c}` array (entry :math:`(i\,d + j) + d^2 A`
+holds :math:`\partial^2\Psi_A/\partial x_i\partial x_j`). Candidates that do not cover :math:`\boldsymbol{x}`
 get zero entries. Whether :math:`\boldsymbol{x}` and :math:`\boldsymbol{x}_A` are reference or current coordinates is
 decided by the caller (the particle); the approximation only uses their difference.
 
@@ -182,6 +184,39 @@ where :math:`\boldsymbol{H}` and :math:`\boldsymbol{H}_{,i}` are evaluated at :m
 per point and reused for all nodes. These gradients are the derivatives of the values, and they reproduce the
 derivatives of the polynomials up to order :math:`n`.
 
+Second gradients
+^^^^^^^^^^^^^^^^
+
+Formulations with second gradients of the primary field in the weak form (strain gradient elasticity) need the second derivatives of the shape functions, and thus a :math:`C^1`-continuous
+approximation. ``Marmot::Discretizations::Meshfree::ReproducingKernelApproximation`` provides them exactly
+(``computeShapeFunctionsGradientsAndSecondGradients``), by differentiating once more: with the correction function
+:math:`C_A = \boldsymbol{b}^T\boldsymbol{H}(\boldsymbol{x} - \boldsymbol{x}_A)`,
+
+.. math::
+
+   \Psi_{A,ij} = C_{A,ij}\,\phi_A + C_{A,i}\,\phi_{A,j} + C_{A,j}\,\phi_{A,i} + C_A\,\phi_{A,ij},
+   \qquad
+   C_{A,ij} = \boldsymbol{b}_{,ij}^T\boldsymbol{H} + \boldsymbol{b}_{,i}^T\boldsymbol{H}_{,j}
+            + \boldsymbol{b}_{,j}^T\boldsymbol{H}_{,i} + \boldsymbol{b}^T\boldsymbol{H}_{,ij},
+
+.. math::
+
+   \boldsymbol{b}_{,ij} = -\boldsymbol{M}^{-1}\left(\boldsymbol{M}_{,ij}\,\boldsymbol{b}
+     + \boldsymbol{M}_{,i}\,\boldsymbol{b}_{,j} + \boldsymbol{M}_{,j}\,\boldsymbol{b}_{,i}\right).
+
+The vectors :math:`\boldsymbol{M}_{,ij}\,\boldsymbol{b}` are summed over the covering kernels directly (the matrices
+:math:`\boldsymbol{M}_{,ij}` are not formed), and all systems are solved with the one factorization of
+:math:`\boldsymbol{M}`. The kernels supply their second derivatives through
+``KernelFunction::computeKernelFunctionGradientAndHessian``, the basis through
+``Marmot::Math::MonomialBasis::evaluateHessian``. The second gradients reproduce the second derivatives of the
+polynomials up to order :math:`n`: a formulation that has to represent constant second gradients needs
+:math:`n \ge 2`. Their continuity is that of the second derivatives of the kernels: bounded, with jumps, for the
+:math:`C^1` kernel, continuous for the :math:`C^2` kernel.
+
+Both methods are appended to the interfaces with a default that throws ``std::runtime_error``: a kernel or an
+approximation without second derivatives refuses a formulation that needs them. This holds for the implicit
+gradients below, which are not the derivatives of :math:`\Psi_A` and have no second gradients.
+
 Implicit gradients
 ^^^^^^^^^^^^^^^^^^
 
@@ -220,8 +255,10 @@ gradients would vanish identically: it gets the Shepard gradients, and only ther
 Evaluation
 ^^^^^^^^^^
 
-An approximation offers the values alone (``computeShapeFunctions``) or the values with the gradients
-(``computeShapeFunctionsAndGradients``). Both classes evaluate a point in four passes over the candidate kernels:
+An approximation offers the values alone (``computeShapeFunctions``), the values with the gradients
+(``computeShapeFunctionsAndGradients``) or, for the explicit gradients, the values with the gradients and the second
+gradients (``computeShapeFunctionsGradientsAndSecondGradients``, which evaluates the kernels with
+``computeKernelFunctionGradientAndHessian`` and otherwise proceeds in the same way). Both classes evaluate a point in four passes over the candidate kernels:
 
 1. every kernel is evaluated once, with its gradient if the gradients are asked for (and the explicit gradients need
    it; ``computeKernelFunctionAndGradient`` gives both from one evaluation of the one-dimensional factors); a kernel
@@ -271,7 +308,10 @@ Both kernels are *boxed* tensor products of a one-dimensional B-spline :math:`w`
 and :math:`w = 0` for :math:`z > 1`. "2nd/3rd order" denotes the polynomial degree: the 2nd order kernel is the
 quadratic B-spline on the knots :math:`\{-a, -a/2, a/2, a\}` (scaled to :math:`w(0) = 1`), the 3rd order kernel the
 standard cubic B-spline on the uniform knots :math:`\{-a, -a/2, 0, a/2, a\}`. The gradients follow by the product rule,
-:math:`\partial\phi_A/\partial x_i = w'(x_i - x_{A,i})\prod_{j\ne i} w(x_j - x_{A,j})`. The kernels are not
+:math:`\partial\phi_A/\partial x_i = w'(x_i - x_{A,i})\prod_{j\ne i} w(x_j - x_{A,j})`, and likewise the second
+derivatives (``computeKernelFunctionGradientAndHessian``): the factor of the direction :math:`i` is replaced by
+:math:`w''` for :math:`i = j`, and the factors of the directions :math:`i` and :math:`j` by :math:`w'` otherwise.
+:math:`w''` is piecewise constant for the 2nd order kernel and continuous for the 3rd order kernel. The kernels are not
 normalized; a constant scaling of the kernel cancels in :math:`\Psi_A`.
 
 The support is the open box :math:`|x_i - x_{A,i}| < a` in every direction, i.e., the *support radius* :math:`a` is
@@ -319,8 +359,8 @@ B-spline basis functions
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
 ``MarmotBSpline.h`` provides the B-spline basis function :math:`N_{i,p}(u)` of degree :math:`p` over a non-decreasing
-knot vector :math:`\{z_0, z_1, \dots\}` (``B<p>(u, knotVec, i)``) and its derivative (``dB_dU<p>(u, knotVec, i)``),
-evaluated by the Cox--de Boor recursion,
+knot vector :math:`\{z_0, z_1, \dots\}` (``B<p>(u, knotVec, i)``), its derivative (``dB_dU<p>(u, knotVec, i)``) and its
+second derivative (``d2B_dU2<p>(u, knotVec, i)``), evaluated by the Cox--de Boor recursion and its derivatives,
 
 .. math::
 

@@ -64,6 +64,7 @@ namespace Marmot::Discretizations::Cells {
     using dNdXSized        = ParentBSplineGeometryElement::dNdXSized;        ///< Shape function gradients.
     using CoordinateVector = ParentBSplineGeometryElement::CoordinateVector; ///< Flat control point coordinates.
     using XiSized          = ParentBSplineGeometryElement::XiSized;          ///< Parametric (= physical) point.
+    using d2NdX2Sized      = ParentBSplineGeometryElement::d2NdX2Sized;      ///< Shape function second gradients.
 
     /**
      * @brief Constructs the geometry and its bounding box (the knot span).
@@ -123,6 +124,14 @@ namespace Marmot::Discretizations::Cells {
       const auto dN_dXi = ParentBSplineGeometryElement::dNdXi( xi );
       return dN_dXi;
     }
+
+    /**
+     * @brief Shape function second gradients; the parametric second derivatives, no transformation (identity map).
+     * @param[in] xi Parametric (= physical) coordinates.
+     * @return @f$ \partial^2 N_a/\partial \xi_l \partial \xi_m @f$ (row @f$ l\, n_\mathrm{dim} + m @f$, column
+     *         @f$ a @f$).
+     */
+    d2NdX2Sized d2NdX2( const XiSized& xi ) const { return ParentBSplineGeometryElement::d2NdXi2( xi ); }
 
     /**
      * @brief Determinant of the Jacobian of the geometry map defined by the control points.
