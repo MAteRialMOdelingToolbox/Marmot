@@ -257,13 +257,14 @@ void testViscoelasticRelaxation()
 
   auto stressRelaxed = solver.getHistory().back().stress;
 
-  // onlyShearCreep=1: only the deviatoric part of PK2 relaxes, PK2vol stays at
-  // its instantaneous value -- tau_final = F (PK2vol + (1-gamma) PK2dev) F^T with gamma=0.3,
-  // for the NeoHooke K=3500, G=1500, F=diag(1.1,1,1) response of testUniaxialElasticResponse.
+  // onlyShearCreep=1: only the material-deviatoric part DEV[PK2_0] relaxes, PK2vol = 1/3 (PK2_0 : C) C^{-1}
+  // stays at its instantaneous value -- equivalently tau_final = tau_vol + (1-gamma) tau_dev with gamma=0.3.
+  // For NeoHooke K=3500, G=1500, F=diag(1.1,1,1): tau_0 = diag(577.5, 262.5, 262.5), tr(tau_0)/3 = 367.5,
+  // tau_dev = diag(210, -105, -105), so tau_final = diag(514.5, 294.0, 294.0) with exact tr(tau_final) = tr(tau_0).
   Tensor33d stressTarget( 0.0 );
-  stressTarget( 0, 0 ) = 525.525;
-  stressTarget( 1, 1 ) = 283.977272727273;
-  stressTarget( 2, 2 ) = 283.977272727273;
+  stressTarget( 0, 0 ) = 514.5;
+  stressTarget( 1, 1 ) = 294.0;
+  stressTarget( 2, 2 ) = 294.0;
 
   throwExceptionOnFailure( checkIfEqual( stressRelaxed, stressTarget, 1.0 ),
                            "I-6: Viscoelastic relaxation - long-term stress wrong in " +
@@ -631,9 +632,7 @@ void testEnergyDensityDerivativesMatchThirdOrderAutodiff()
     const DualTensor& ) >;
   const std::vector< std::pair< std::vector< double >, Potential > > cases = {
     { { 0., 0., K, G, 0. },
-      [=]( const DualTensor& C_ ) {
-        return EDF::CoupledPotential( C_, EDF::Coupled::StandardNeoHooke{ K, G } );
-      } },
+      [=]( const DualTensor& C_ ) { return EDF::CoupledPotential( C_, EDF::Coupled::StandardNeoHooke{ K, G } ); } },
     { { 1., 0., C1, C2, C3, D1, 0. },
       [=]( const DualTensor& C_ ) { return EDF::YeohPotential( C_, C1, C2, C3, D1 ); } },
     { { 2., 0., C1, C2MooneyRivlin, D1, 0. },
@@ -704,6 +703,190 @@ void testDensityFollowsMaxwellPairs()
   }
 }
 
+// Test I-18: with onlyShearCreep=1 at finite strain, hydrostatic Kirchhoff stress trace is strictly preserved
+// during full relaxation for all five hyperelastic bases (no spurious volumetric relaxation from an Euclidean
+// trace split in the reference configuration), and for decoupled bases at large uniaxial stretch with near-total
+// shear relaxation the relaxed axial stress matches the exact equilibrium decoupled response and is insensitive
+// to bulk modulus K.
+void testVolumetricIsochoricSplitAllBases()
+{
+  const std::string matName = "COMPRESSIBLEFINITESTRAINLINEARVISCOELASTICITY";
+  const double      gamma   = 0.99;
+  const double      tau     = 1.0;
+
+  // Finite non-isochoric triaxial deformation (J != 1, large anisotropic stretch)
+  Tensor33d gradU( 0.0 );
+  gradU( 0, 0 ) = 0.40;
+  gradU( 1, 1 ) = -0.10;
+  gradU( 2, 2 ) = -0.05;
+  gradU( 0, 1 ) = 0.08;
+
+  // All 5 bases with K=5000, G~100, onlyShearCreep=1, nMaxwell=1 (gamma=0.99, tau=1)
+  const double                                                         K     = 5000.0;
+  const double                                                         D1    = 2.0 / K;
+  const std::vector< std::pair< std::string, std::vector< double > > > cases = {
+    { "NeoHooke", { 0.0, 1.0, K, 100.0, 1.0, gamma, tau } },
+    { "Yeoh", { 1.0, 1.0, 50.0, 5.0, 1.0, D1, 1.0, gamma, tau } },
+    { "MooneyRivlin", { 2.0, 1.0, 35.0, 15.0, D1, 1.0, gamma, tau } },
+    { "PenceGouNeoHooke", { 3.0, 1.0, K, 100.0, 1.0, gamma, tau } },
+    { "ArrudaBoyce", { 4.0, 1.0, 100.0, 3.0, D1, 1.0, gamma, tau } },
+  };
+
+  for ( const auto& [name, props] : cases ) {
+    auto matPropsElastic = props;
+    // Set nMaxwell = 0 to get the exact instantaneous elastic Kirchhoff stress tau0
+    const int nElasticProps = static_cast< int >( props.size() ) - 5;
+    matPropsElastic.resize( static_cast< std::size_t >( 3 + nElasticProps ) );
+    matPropsElastic[static_cast< std::size_t >( 2 + nElasticProps )] = 0.0;
+
+    auto solverEl = makeSolver( matName, matPropsElastic );
+    solverEl.addStep( makeStep( gradU, 0.0, 1.0, 1.0 ) );
+    solverEl.solve();
+    const Tensor33d tau0 = solverEl.getHistory().back().stress;
+
+    auto propsCopy = props;
+    auto solverVis = makeSolver( matName, propsCopy );
+    solverVis.addStep( makeStep( gradU, 0.0, 1e-4, 1e-4 ) );
+    solverVis.addStep( makeStep( Tensor33d( 0.0 ), 1e-4, 100.0 * tau, 10.0 * tau ) );
+    solverVis.solve();
+    const Tensor33d tauRelaxed = solverVis.getHistory().back().stress;
+
+    // Exact material volumetric-deviatoric split implies tau_relaxed = tau_vol + (1 - gamma) tau_dev
+    const double    p0        = Fastor::trace( tau0 ) / 3.0;
+    const Tensor33d tauTarget = p0 * Spatial3D::I + ( 1.0 - gamma ) * ( tau0 - p0 * Spatial3D::I );
+    const double    scale     = Fastor::max( Fastor::abs( tau0 ) );
+
+    throwExceptionOnFailure( checkIfEqual( tauRelaxed, tauTarget, 1e-4 * scale ),
+                             "I-18: relaxed Kirchhoff stress does not preserve volumetric-deviatoric split for " +
+                               name + " in " + std::string( __PRETTY_FUNCTION__ ) );
+  }
+
+  // Uniaxial tension (stress-free lateral faces) at 40% stretch with g_inf = 1e-3 and huge K contrast:
+  // with the old Euclidean trace split, PK2vol polluted axial stress proportionally to K; with the exact
+  // decoupled split, relaxed uniaxial stress approaches (1 - gamma) * G * (lambda^2 - 1/lambda) independent of K.
+  const double lambda    = 1.4;
+  const double G         = 10.0;
+  const double gammaHigh = 0.999;
+  const double tauRef    = ( 1.0 - gammaHigh ) * G * ( lambda * lambda - 1.0 / lambda );
+  for ( const double KTest : { 500.0, 50000.0 } ) {
+    std::vector< double > props  = { 3.0, 1.0, KTest, G, 1.0, gammaHigh, 1.0 }; // PenceGouNeoHooke
+    auto                  solver = makeSolver( matName, props );
+
+    auto makeUniaxialStep = []( double dF11, double t0, double t1, double dt ) {
+      Marmot::Materials::MaterialPointSolverFiniteStrain::Step step;
+      step.gradUIncrementTarget                = Tensor33d( 0.0 );
+      step.gradUIncrementTarget( 0, 0 )        = dF11;
+      step.stressIncrementTarget               = Tensor33d( 0.0 );
+      step.isGradUComponentControlled          = Tensor33t< bool >( true );
+      step.isGradUComponentControlled( 1, 1 )  = false;
+      step.isGradUComponentControlled( 2, 2 )  = false;
+      step.isStressComponentControlled         = Tensor33t< bool >( false );
+      step.isStressComponentControlled( 1, 1 ) = true;
+      step.isStressComponentControlled( 2, 2 ) = true;
+      step.timeStart                           = t0;
+      step.timeEnd                             = t1;
+      step.dTStart                             = dt;
+      step.dTMax                               = dt;
+      return step;
+    };
+
+    solver.addStep( makeUniaxialStep( lambda - 1.0, 0.0, 1.0, 0.1 ) );
+    solver.addStep( makeUniaxialStep( 0.0, 1.0, 100.0, 10.0 ) );
+    solver.solve();
+    const double tau11 = solver.getHistory().back().stress( 0, 0 );
+
+    throwExceptionOnFailure( std::abs( tau11 - tauRef ) < 1e-2 * tauRef,
+                             "I-18: uniaxial relaxed stress polluted by bulk modulus K=" + std::to_string( KTest ) +
+                               " (got " + std::to_string( tau11 ) + ", expected " + std::to_string( tauRef ) + ") in " +
+                               std::string( __PRETTY_FUNCTION__ ) );
+  }
+}
+
+// Test I-19: algorithmic tangent dTau/dF matches central finite differences for all five hyperelastic bases
+// and both full-creep (onlyShearCreep=0) and shear-only-creep (onlyShearCreep=1) modes at finite strain.
+void testAlgorithmicTangentMatchesFiniteDifference()
+{
+  const double                                                         K         = 3500.0;
+  const double                                                         D1        = 2.0 / K;
+  const std::vector< std::pair< std::string, std::vector< double > > > baseCases = {
+    { "NeoHooke", { 0.0, 0.0, K, 1500.0, 2.0, 0.3, 0.5, 0.25, 5.0 } },
+    { "Yeoh", { 1.0, 0.0, 700.0, -50.0, 20.0, D1, 2.0, 0.3, 0.5, 0.25, 5.0 } },
+    { "MooneyRivlin", { 2.0, 0.0, 500.0, 200.0, D1, 2.0, 0.3, 0.5, 0.25, 5.0 } },
+    { "PenceGouNeoHooke", { 3.0, 0.0, K, 1500.0, 2.0, 0.3, 0.5, 0.25, 5.0 } },
+    { "ArrudaBoyce", { 4.0, 0.0, 1500.0, 3.0, D1, 2.0, 0.3, 0.5, 0.25, 5.0 } },
+  };
+
+  // Two-step non-diagonal finite deformation history so creep state variables are non-zero
+  Tensor33d F1 = Spatial3D::I;
+  F1( 0, 0 )   = 1.12;
+  F1( 1, 1 )   = 0.94;
+  F1( 2, 2 )   = 0.97;
+  F1( 0, 1 )   = 0.05;
+  F1( 1, 2 )   = -0.03;
+
+  Tensor33d F2 = F1;
+  F2( 0, 0 ) += 0.08;
+  F2( 1, 1 ) -= 0.03;
+  F2( 2, 2 ) -= 0.02;
+  F2( 0, 2 ) = 0.04;
+  F2( 2, 0 ) = -0.02;
+
+  const double eps = 1e-7;
+
+  for ( const auto& [name, baseProps] : baseCases ) {
+    for ( const double onlyShearCreep : { 0.0, 1.0 } ) {
+      auto props = baseProps;
+      props[1]   = onlyShearCreep;
+
+      const CompressibleFiniteStrainLinearViscoelasticity mat( props.data(), static_cast< int >( props.size() ), 1 );
+      std::vector< double > state1( static_cast< std::size_t >( mat.getNumberOfRequiredStateVars() ), 0.0 );
+      // Step 1 to populate state
+      {
+        MaterialFiniteStrain::ConstitutiveResponse< 3 > resp{ Tensor33d( 0.0 ), 0.0, 0.0, state1.data() };
+        MaterialFiniteStrain::AlgorithmicModuli< 3 >    mod{ Tensor3333d( 0.0 ) };
+        mat.computeStress( resp, mod, { F1 }, { 0.0, 0.4 } );
+      }
+
+      // Step 2: analytic tangent at F2
+      auto                                            state2 = state1;
+      MaterialFiniteStrain::ConstitutiveResponse< 3 > resp2{ Tensor33d( 0.0 ), 0.0, 0.0, state2.data() };
+      MaterialFiniteStrain::AlgorithmicModuli< 3 >    mod2{ Tensor3333d( 0.0 ) };
+      mat.computeStress( resp2, mod2, { F2 }, { 0.4, 0.6 } );
+
+      // Central finite-difference tangent dTau/dF
+      Tensor3333d dTau_dF_fd( 0.0 );
+      for ( int k = 0; k < 3; k++ ) {
+        for ( int l = 0; l < 3; l++ ) {
+          Tensor33d Fp = F2;
+          Tensor33d Fm = F2;
+          Fp( k, l ) += eps;
+          Fm( k, l ) -= eps;
+
+          auto                                            stateP = state1;
+          auto                                            stateM = state1;
+          MaterialFiniteStrain::ConstitutiveResponse< 3 > respP{ Tensor33d( 0.0 ), 0.0, 0.0, stateP.data() };
+          MaterialFiniteStrain::ConstitutiveResponse< 3 > respM{ Tensor33d( 0.0 ), 0.0, 0.0, stateM.data() };
+          MaterialFiniteStrain::AlgorithmicModuli< 3 >    modTmp{ Tensor3333d( 0.0 ) };
+          mat.computeStress( respP, modTmp, { Fp }, { 0.4, 0.6 } );
+          mat.computeStress( respM, modTmp, { Fm }, { 0.4, 0.6 } );
+
+          for ( int i = 0; i < 3; i++ )
+            for ( int j = 0; j < 3; j++ )
+              dTau_dF_fd( i, j, k, l ) = ( respP.tau( i, j ) - respM.tau( i, j ) ) / ( 2.0 * eps );
+        }
+      }
+
+      const double maxAbs = Fastor::max( Fastor::abs( dTau_dF_fd ) );
+      const double maxErr = Fastor::max( Fastor::abs( mod2.dTau_dF - dTau_dF_fd ) );
+      throwExceptionOnFailure( maxErr < 1e-6 * maxAbs,
+                               "I-19: algorithmic tangent mismatch for " + name +
+                                 " (onlyShearCreep=" + std::to_string( static_cast< int >( onlyShearCreep ) ) +
+                                 ", relErr=" + std::to_string( maxErr / maxAbs ) + ") in " +
+                                 std::string( __PRETTY_FUNCTION__ ) );
+    }
+  }
+}
+
 // runs a test for full creep (onlyShearCreep=0) and shear creep only (onlyShearCreep=1)
 static std::function< void() > forBothCreepModes( void ( *test )( double ) )
 {
@@ -733,6 +916,8 @@ int main()
     forBothCreepModes( testYeohAndMooneyRivlinMatchSharedPotentials ), // I-15: Yeoh, MooneyRivlin stress
     testEnergyDensityDerivativesMatchThirdOrderAutodiff,               // I-16: derivatives vs third-order autodiff
     testDensityFollowsMaxwellPairs,                                    // I-17: optional density after the Maxwell pairs
+    testVolumetricIsochoricSplitAllBases,                              // I-18: exact vol-iso split for all bases
+    testAlgorithmicTangentMatchesFiniteDifference,                     // I-19: FD tangent check for all bases
   };
 
   executeTestsAndCollectExceptions( tests );
