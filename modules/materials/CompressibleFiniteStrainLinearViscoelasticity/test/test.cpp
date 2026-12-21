@@ -632,7 +632,9 @@ void testEnergyDensityDerivativesMatchThirdOrderAutodiff()
     const DualTensor& ) >;
   const std::vector< std::pair< std::vector< double >, Potential > > cases = {
     { { 0., 0., K, G, 0. },
-      [=]( const DualTensor& C_ ) { return EDF::CoupledPotential( C_, EDF::Coupled::StandardNeoHooke{ K, G } ); } },
+      [=]( const DualTensor& C_ ) {
+        return EDF::CoupledPotential( C_, EDF::Coupled::StandardNeoHooke{ K, G } );
+      } },
     { { 1., 0., C1, C2, C3, D1, 0. },
       [=]( const DualTensor& C_ ) { return EDF::YeohPotential( C_, C1, C2, C3, D1 ); } },
     { { 2., 0., C1, C2MooneyRivlin, D1, 0. },
