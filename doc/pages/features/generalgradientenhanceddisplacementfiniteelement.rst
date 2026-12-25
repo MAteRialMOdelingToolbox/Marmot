@@ -97,13 +97,28 @@ evaluated using the following expressions:
    \begin{aligned}
    & \mathbf{K}_{uu} = \sum_{qp} \mathbf{B}^\mathsf{T} \frac{\partial \mathbf{\sig}}{\partial \mathbf{\eps}} \mathbf{B}\, J_0\, w_{qp}, \\
    & \mathbf{K}_{u\knl} = \sum_{qp} \mathbf{B}^\mathsf{T} \frac{\partial \mathbf{\sig}}{\partial \knl} \mathbf{\Nk}\, J_0\, w_{qp}, \\
-   & \mathbf{K}_{\knl u} = -\sum_{qp} \mathbf{\Nk}^\mathsf{T} \frac{\partial \kl}{\partial \mathbf{\eps}} \mathbf{B}\, J_0\, w_{qp}, \\
+   & \mathbf{K}_{\knl u} = \sum_{qp} \left( -\mathbf{\Nk}^\mathsf{T} \frac{\partial \kl}{\partial \mathbf{\eps}}
+   + \partial_\mathbf{x} \mathbf{\Nk}^\mathsf{T} \, \partial_\mathbf{x} \mathbf{\Nk}\, \qk \, \frac{\partial c}{\partial \mathbf{\eps}}
+   \right) \mathbf{B}\, J_0\, w_{qp}, \\
    & \mathbf{K}_{\knl\knl} = \sum_{qp} \left( \mathbf{\Nk}^\mathsf{T}\, \mathbf{\Nk} + c \, \partial_\mathbf{x} \mathbf{\Nk}^\mathsf{T} \,
    \partial_\mathbf{x} \mathbf{\Nk} + \frac{\partial c}{\partial \knl} \, \partial_\mathbf{x} \mathbf{\Nk}^\mathsf{T} \, \partial_\mathbf{x}
    \mathbf{\Nk}\, \qk \, \mathbf{\Nk} - \mathbf{\Nk}^\mathsf{T}\, \frac{\partial \kl}{\partial \knl} \right) J_0\, w_{qp}\, .
    \end{aligned}
 
-The derivative :math:`\partial c / \partial \knl` is only non-zero if a variable length scale is used, and the derivative
+The derivatives :math:`\partial c / \partial \knl` and :math:`\partial c / \partial \eps` are only non-zero if a
+variable length scale is used; the latter if it depends on the local state, e.g., on a damage variable that depends on
+the strain through a local driving variable, which the material returns in ``tangents::dcddStrain``. With several
+nonlocal fields :math:`\knl_n`, the local variable and the interaction parameter of the field :math:`n` may depend on
+every field :math:`m`, also through the free strains in plane stress. The block that couples both fields is
+
+.. math::
+
+   \mathbf{K}_{\knl_n \knl_m} = \sum_{qp} \left( \delta_{nm} \left( \mathbf{\Nk}^\mathsf{T}\, \mathbf{\Nk} + c_n\,
+   \partial_\mathbf{x} \mathbf{\Nk}^\mathsf{T}\, \partial_\mathbf{x} \mathbf{\Nk} \right)
+   + \left( \partial_\mathbf{x} \mathbf{\Nk}^\mathsf{T}\, \partial_\mathbf{x} \knl_n\, \frac{\partial c_n}{\partial \knl_m}
+   - \mathbf{\Nk}^\mathsf{T}\, \frac{\partial \kl_n}{\partial \knl_m} \right) \mathbf{\Nk} \right) J_0\, w_{qp}\, ,
+
+with the Kronecker delta :math:`\delta_{nm}`. The derivative
 :math:`\partial \kl / \partial \knl` is only required in phase field formulations where it represents the derivative of the
 source function with respect to the crack phase field :math:`\frac{\partial s(d, \mathcal{Y})}{\partial d}`.
 
@@ -138,9 +153,13 @@ Constitutive updates are carried out per quadrature point using a Marmot materia
 
 - Axisymmetric
 
+Strain, stress and tangents have the six components of the 3D interface in every section; :math:`\mathbf{B}` has zero
+rows for the strains the section does not have. In plane stress, the material returns the tangents with respect to the
+in-plane strain and the nonlocal fields, which include the change of the free strains. The constructor rejects a
+section of another dimension than the element.
+
 Each quadrature point stores stress, strain and a material state vector; the element
-accumulates the history incrementally and may suggest a reduced time step if required
-by the material.
+accumulates the history incrementally.
 
 Axisymmetric elements
 ---------------------
@@ -154,7 +173,7 @@ not depend on the angle :math:`\theta`, and the strain has the hoop component
 
 .. math::
 
-   \Delta\eps = \begin{bmatrix} \Delta\varepsilon_{rr} \\ \Delta\varepsilon_{zz} \\
+   \begin{bmatrix} \Delta\varepsilon_{rr} \\ \Delta\varepsilon_{zz} \\
    \Delta\varepsilon_{\theta\theta} \\ \Delta\gamma_{rz} \end{bmatrix}
    = \sum_i \begin{bmatrix} \partial N_i / \partial r & 0 \\ 0 & \partial N_i / \partial z \\
    N_i / r & 0 \\ \partial N_i / \partial z & \partial N_i / \partial r \end{bmatrix}
@@ -181,10 +200,8 @@ homogeneous Neumann condition on the boundary and on the axis.
 
 The material is called through the 3D interface with the strain increment
 :math:`(\Delta\varepsilon_{rr}, \Delta\varepsilon_{zz}, \Delta\varepsilon_{\theta\theta}, \Delta\gamma_{rz}, 0, 0)`.
-The stress, the coupling tangents :math:`\partial \sig / \partial \knl` and :math:`\partial \kl / \partial \eps`, and the
-energy tangents are taken in the components (rr, zz, :math:`\theta\theta`, rz); the tangent of the element is the upper
-left :math:`4 \times 4` block of the 3D tangent, which is exact for any material, since :math:`\gamma_{r\theta} =
-\gamma_{z\theta} = 0` is kinematic.
+The hoop strain is the component 33, so the row 33 of :math:`\mathbf{B}` holds :math:`N_i / r`. The tangent is exact for
+any material, since :math:`\gamma_{r\theta} = \gamma_{z\theta} = 0` is kinematic.
 
 .. list-table::
    :header-rows: 1
@@ -228,14 +245,14 @@ Notes:
 Evaluation at the quadrature points
 -----------------------------------
 
-The implicit and the explicit kernel share one material update and integration per quadrature point for all sections;
-the explicit one skips the tangent blocks and the energy gradients and adds the artificial bulk viscosity.
+The explicit kernel is the implicit one without the tangent blocks and the energy gradients, and with the artificial
+bulk viscosity.
 
 The element stores the shape functions :math:`\mathbf{N}` and their gradients :math:`\partial_{\mathbf{x}} \mathbf{N}` per
 quadrature point, but not the strain-displacement matrix :math:`\mathbf{B}`, which is mostly zeros. The implicit kernel forms
-:math:`\mathbf{B}` on the fly, because the tangent blocks need it. In the plane and solid sections, neither kernel needs it
-for the strain increment and the internal force (the axisymmetric section forms its operator, which carries the hoop row):
-they are computed as the symmetric part of the displacement gradient and from the stress directly
+:math:`\mathbf{B}` on the fly for the tangent blocks, and uses it for the strain increment and the internal force as well.
+The explicit kernel has no tangent and does without :math:`\mathbf{B}`: it computes the strain increment as the symmetric
+part of the displacement gradient and the internal force from the stress directly
 (``Marmot::Discretizations::Elements::SmallStrain::strainIncrement`` and ``addInternalForce``),
 
 .. math::
@@ -245,7 +262,9 @@ they are computed as the symmetric part of the displacement gradient and from th
 
 with the nodal quantities arranged as :math:`n_\mathrm{dim} \times n_\mathrm{nodes}` matrices :math:`\Delta \mathbf{U}` and
 :math:`\mathbf{F}_u`. This is the same as :math:`\mathbf{B}\, \Delta \mathbf{\qu}` and :math:`\mathbf{B}^\mathsf{T} \sig\, J_0\, w_{qp}`,
-with a sixth (3D) of the data and half the operations.
+with a sixth (3D) of the data and half the operations. The axisymmetric section adds the hoop strain (``hoopStrainIncrement`` and ``addHoopInternalForce``)
+:math:`\Delta\varepsilon_{\theta\theta} = \sum_i N_i / r\, \Delta u_{r,i}` and its force
+:math:`N_i / r\, \sigma_{\theta\theta}\, J_0\, w_{qp}` in the radial direction.
 
 In the residual of the nonlocal field, the gradient :math:`\partial_{\mathbf{x}} \knl = \partial_{\mathbf{x}} \Nk\, \mathbf{\qk}` is
 formed first, so that the gradient term costs :math:`O(n_\mathrm{nodes})` per point instead of forming the
@@ -253,8 +272,6 @@ formed first, so that the gradient term costs :math:`O(n_\mathrm{nodes})` per po
 (of which the tangent :math:`\mathbf{K}_{\knl\knl}` needs only the term with the gradient coefficient :math:`c`; the term with its derivative is reassociated in the same way). For equal-order elements (as many nonlocal as displacement
 nodes), the nonlocal field shares :math:`\mathbf{N}` and :math:`\partial_{\mathbf{x}} \mathbf{N}` with the displacement field and
 they are stored only once.
-
-These are reorderings of the same floating-point operations; results change at most in the last digits.
 
 Implementation
 --------------

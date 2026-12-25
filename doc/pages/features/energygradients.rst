@@ -38,7 +38,8 @@ Plane stress
 In plane stress, the material's update is iterated until :math:`\sigma_f = 0` for the free components
 :math:`f = \{33, 13, 23\}` (``Marmot::ContinuumMechanics::ReducedStress``), which determines the strain increments
 :math:`\Delta\varepsilon_f` as functions of the in-plane strain increment and the non-local variables. The energy
-tangents of the converged 3D update are condensed by the total derivative
+tangents of the converged 3D update are condensed by the total derivative (in
+``GradientEnhancedHypoElasticEnergyTangentProvider::computePlaneStressWithEnergyTangents()``)
 
 .. math:: \frac{\mathrm{d} g}{\mathrm{d} \Delta\varepsilon_{p}}
    = \frac{\partial g}{\partial \Delta\varepsilon_{p}}
@@ -113,8 +114,8 @@ A material provides the energy tangents by inheriting from the capability class 
 implementing ``computeStressWithEnergyTangents()``, a variant of ``computeStress()`` that also returns the derivatives
 of the updated energy densities. Both should share one implementation of the update, so that they give the same
 stress. For plane stress, ``GradientEnhancedHypoElasticEnergyTangentProvider::computePlaneStressWithEnergyTangents()``
-runs the plane stress iteration of ``MaterialGradientEnhancedHypoElastic::computePlaneStress()`` around the variant; a
-material that overrides ``computePlaneStress()`` overrides it consistently.
+runs the plane stress iteration of ``MaterialGradientEnhancedHypoElastic::computePlaneStress()`` around the variant
+and condenses the energy tangents; a material that overrides ``computePlaneStress()`` overrides it consistently.
 
 Implementation
 --------------

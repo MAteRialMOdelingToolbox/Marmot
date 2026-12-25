@@ -33,7 +33,6 @@
 #include "Marmot/MarmotFiniteElement.h"
 #include "Marmot/MarmotGeometryElement.h"
 #include "Marmot/MarmotJournal.h"
-#include "Marmot/MarmotLowerDimensionalStress.h"
 #include "Marmot/MarmotMassLumping.h"
 #include "Marmot/MarmotMaterialGeneralGradientEnhancedHypoElastic.h"
 #include "Marmot/MarmotMaterialGeneralGradientEnhancedHypoElasticFactory.h"
@@ -56,7 +55,7 @@ namespace Marmot::Discretizations::Elements {
 
   /**
    * @class Marmot::Discretizations::Elements::GeneralGradientEnhancedDisplacementFiniteElement
-   * @tparam nDim Number of spatial dimensions (1, 2, or 3).
+   * @tparam nDim Number of spatial dimensions (2 or 3).
    * @tparam nNodes Number of element nodes for the displacement field.
    * @tparam nNonlocalVariables Number of nonlocal variables.
    * @tparam nNonLocalNodes Number of nonlocal element nodes. Usually the order of the nonlocal interpolation is similar
@@ -107,17 +106,24 @@ namespace Marmot::Discretizations::Elements {
     using NSized                = typename ParentGeometryElement::NSized;
     using dNdXiSized            = typename ParentGeometryElement::dNdXiSized;
     using BSized                = typename ParentGeometryElement::BSized;
-    using BSizedAxisymmetric    = typename ParentGeometryElement::BSizedAxisymmetric;
     using XiSized               = typename ParentGeometryElement::XiSized;
     using RhsSized              = Eigen::Matrix< double, sizeLoadVector, 1 >;
     using KeSizedMatrix         = Eigen::Matrix< double, sizeLoadVector, sizeLoadVector >;
     using USizedVector          = Eigen::Matrix< double, sizeDoFU, 1 >;
     using KSizedVector          = Eigen::Matrix< double, sizeDoFK, 1 >;
-    using CSized = Eigen::Matrix< double, ParentGeometryElement::voigtSize, ParentGeometryElement::voigtSize >;
-    using Voigt  = Eigen::Matrix< double, ParentGeometryElement::voigtSize, 1 >;
+    /// @brief Strain operator in 3D Voigt notation, for every section.
+    using B3DSized = Eigen::Matrix< double, 6, sizeDoFU >;
+    /// @brief Values of the non-local fields at a quadrature point.
+    using NonlocalValues = Eigen::Vector< double, nNonlocalVariables >;
+
+    using Material          = Marmot::Materials::MaterialGradientEnhancedHypoElastic< nNonlocalVariables >;
+    using MaterialResponse  = typename Material::response;
+    using MaterialTangents  = typename Material::tangents;
+    using MaterialIncrement = typename Material::increment;
 
     using EnergyTangentProvider = Marmot::Materials::GradientEnhancedHypoElasticEnergyTangentProvider<
       nNonlocalVariables >;
+    using EnergyTangents = typename EnergyTangentProvider::energyTangents;
 
     using ParentGeometryElementK = Marmot::Discretizations::Elements::GeometryElement< nDim, nNonLocalNodes >;
     using JacobianSizedK         = typename ParentGeometryElementK::JacobianSized;
@@ -271,7 +277,7 @@ namespace Marmot::Discretizations::Elements {
 
       std::unique_ptr< QPStateVarManager > managedStateVars;
 
-      std::unique_ptr< Marmot::Materials::MaterialGradientEnhancedHypoElastic< nNonlocalVariables > > material;
+      std::unique_ptr< Material > material;
 
       /// The material's energy tangent capability, nullptr if it has none
       const EnergyTangentProvider* energyTangentProvider = nullptr;
@@ -329,17 +335,16 @@ namespace Marmot::Discretizations::Elements {
      * @param res The material response, providing the local counterpart and the gradient coefficient.
      * @param qK The nodal values of all non-local fields, field-wise.
      */
-    void addNonLocalResidualAt(
-      Eigen::Ref< Eigen::Matrix< double, nNonLocalNodes, 1 > >                                               fK_n,
-      const QuadraturePoint&                                                                                 qp,
-      int                                                                                                    n,
-      double                                                                                                 K_n,
-      const typename Marmot::Materials::MaterialGradientEnhancedHypoElastic< nNonlocalVariables >::response& res,
-      const Eigen::Ref< const KSizedVector >&                                                                qK ) const
+    void addNonLocalResidualAt( Eigen::Ref< Eigen::Matrix< double, nNonLocalNodes, 1 > > fK_n,
+                                const QuadraturePoint&                                   qp,
+                                int                                                      n,
+                                double                                                   K_n,
+                                const MaterialResponse&                                  res,
+                                const Eigen::Ref< const KSizedVector >&                  qK ) const
     {
-      const Eigen::Matrix< double, nDim, 1 > dK_dX = nonLocalFieldGradientAt( qp, n, qK );
+      const Eigen::Matrix< double, nDim, 1 > gradK = nonLocalFieldGradientAt( qp, n, qK );
 
-      fK_n += ( qp.N_K().transpose() * ( K_n - res.KLocal( n ) ) + qp.dNdX_K().transpose() * ( res.c( n ) * dK_dX ) ) *
+      fK_n += ( qp.N_K().transpose() * ( K_n - res.KLocal( n ) ) + qp.dNdX_K().transpose() * ( res.c( n ) * gradK ) ) *
               qp.J0xW;
     }
 
@@ -348,7 +353,7 @@ namespace Marmot::Discretizations::Elements {
      * @param elementID Unique element label.
      * @param quadratureRule Quadrature rule: family and degree of exactness.
      * @param sectionType Section assumption (2D/3D).
-     * @throws std::invalid_argument for an axisymmetric section with nDim other than 2.
+     * @throws std::invalid_argument if the section is not one of nDim dimensions.
      */
     GeneralGradientEnhancedDisplacementFiniteElement(
       int                                                   elementID,
@@ -384,7 +389,11 @@ namespace Marmot::Discretizations::Elements {
     /** @brief Assign element properties (e.g., thickness in 2D, area in 1D). */
     void assignProperty( const Marmot::Discretizations::ElementProperties& marmotElementProperty ) override;
 
-    /** @brief Assign material section and instantiate per-quadrature-point materials. */
+    /**
+     * @brief Assign material section and instantiate per-quadrature-point materials.
+     * @throws std::invalid_argument if energy gradient outputs are assigned and the material provides no energy
+     * tangents; the element then keeps its material.
+     */
     void assignProperty( const Marmot::Discretizations::MaterialSection& marmotElementProperty ) override;
 
     /**
@@ -491,20 +500,10 @@ namespace Marmot::Discretizations::Elements {
      * \mathbf{\Nk}^\mathsf{T}\,\partial_\mathbf{x} \mathbf{\Nk}\, \mathbf{\qk} - \mathbf{\Nk}^\mathsf{T}\, \kl \right )
      * J_0\, w_{qp} \, .
      * \f]
-     * The stiffness submatrices are evaluated using the following expressions:
-     * \f[
-     * \mathbf{K}_e = \begin{bmatrix} \mathbf{K}_{uu} & \mathbf{K}_{uk} \\ \mathbf{K}_{ku} & \mathbf{K}_{kk}
-     * \end{bmatrix},\qquad
-     * \mathbf{\fuint} = \sum_{qp} \mathbf{B}^\mathsf{T}\, \sig\, J_0\, w_{qp}\, .
-     * \f]
-     * \f[
-     * \mathbf{\fk} = \sum_{qp} \left (\mathbf{\Nk}^\mathsf{T}\, \knl\, + c\, \partial_\mathbf{x}
-     * \mathbf{\Nk}^\mathsf{T}\,\partial_\mathbf{x} \mathbf{\Nk}\, \mathbf{\qk} - \mathbf{\Nk}^\mathsf{T}\, \kl \right )
-     * J_0\, w_{qp} \, .
-     * \f]
-     * Axisymmetric elements use the 4-row operator (rr, zz, \f$\theta\theta\f$, rz) with the hoop row
-     * \f$N_i / r\f$, see Spatial2D::Axisymmetric::BFromPlanarB(), and \f$J_0 w\f$ includes \f$2\pi r\f$.
-     * If pNewdT<1, the routine returns early to signal time step reduction.
+     * Stress, strain and tangents are those of the 3D material interface, for every section; the section enters through
+     * the strain operator (strainOperatorAt()), the material update (plane stress or 3D) and \f$J_0 w\f$
+     * (sectionFactorAt()). If energy gradient outputs are assigned, they are written too, see
+     * assignEnergyGradientOutput().
      * @param QTotal Total displacement vector in field-wise format: \f$\mathbf{q} = [\mathbf{\qu},
      * \mathbf{\qk}]^\mathsf{T}\f$.
      * @param dQ Incremental displacement.
@@ -518,14 +517,9 @@ namespace Marmot::Discretizations::Elements {
 
     /**
      * @brief Compute internal force without tangents.
-     * @details Uses the small-strain relation \f$\Delta \eps = \mathbf{B}\, \Delta \mathbf{\qu}\f$, which in the
-     * plane and solid sections is evaluated as the symmetric part of the displacement gradient, without forming B (see
-     * Discretizations::Elements::SmallStrain::strainIncrement() and addInternalForce()); the axisymmetric section forms
-     * its 4-row operator, see computeKernels(). Interpolates the non-local
-     * variables as \f$ \knl = \Nk\, \mathbf{\qk}\f$. Internal forces are evaluated by Gauss quadrature: \f[
-     * \mathbf{\fk} = \sum_{qp} \left (\mathbf{\Nk}^\mathsf{T}\, \knl\, + c\, \partial_\mathbf{x}
-     * \mathbf{\Nk}^\mathsf{T}\,\partial_\mathbf{x} \mathbf{\Nk}\, \mathbf{\qk} - \mathbf{\Nk}^\mathsf{T}\, \kl \right )
-     * J_0\, w_{qp} \, . \f] If pNewdT<1, the routine returns early to signal time step reduction.
+     * @details The internal force of computeKernels() and, if assigned, the artificial bulk viscosity
+     * (Marmot::Discretizations::Elements::BulkViscosity). Without tangents, the strain operator is not needed:
+     * strainIncrementAt() and addInternalForceAt() give the same strain and force with fewer operations.
      * @param QTotal Total displacement vector in field-wise format: \f$\mathbf{q} = [\mathbf{\qu},
      * \mathbf{\qk}]^\mathsf{T}\f$.
      * @param dQ Incremental displacement.
@@ -534,6 +528,7 @@ namespace Marmot::Discretizations::Elements {
      * @param dT Time increment.
      */
     void computeKernelsExplicit( const double* QTotal, const double* dQ, double* Pe, double time, double dT ) override;
+
     /**
      * @brief Compute consistent mass matrix using material density.
      * @details \f$\mathbf{M}_e = \sum_{p} \rho\, \mathbf{N}^\mathsf{T}\mathbf{N}\, J_0 w\f$ on the
@@ -640,8 +635,7 @@ namespace Marmot::Discretizations::Elements {
      * @param dElasticEnergy_dQ Gradient of the elastic energy; nullptr, together with @p dDissipation_dQ, stops it.
      * @param dDissipation_dQ Gradient of the dissipation.
      * @details Supported for all sections (plane stress, plane strain, axisymmetric and solid) with a material that is
-     * a Marmot::Materials::GradientEnhancedHypoElasticEnergyTangentProvider. In plane stress, the energy tangents are
-     * condensed with the free strains (Marmot::ContinuumMechanics::ReducedStress).
+     * a Marmot::Materials::GradientEnhancedHypoElasticEnergyTangentProvider.
      */
     void assignEnergyGradientOutput( double* dElasticEnergy_dQ, double* dDissipation_dQ ) override;
 
@@ -685,89 +679,171 @@ namespace Marmot::Discretizations::Elements {
     double* dElasticEnergy_dQOutput = nullptr;
     double* dDissipation_dQOutput   = nullptr;
 
+    /// @brief Number of spatial dimensions of the elements a section belongs to.
+    static constexpr int dimensionOfSection( SectionType section ) { return section == Solid ? 3 : 2; }
+
     /**
-     * @brief Throws std::invalid_argument unless the materials of all quadrature points provide energy tangents
-     * (Marmot::Materials::GradientEnhancedHypoElasticEnergyTangentProvider).
+     * @brief Check that a material provides energy tangents (EnergyTangentProvider).
+     * @param material The material, may be nullptr.
+     * @throws std::invalid_argument if there is no material or it provides no energy tangents.
      */
-    void checkEnergyGradientSupport() const;
-
-    /// @brief Response of the material at a quadrature point.
-    using MaterialResponse = typename Marmot::Materials::MaterialGradientEnhancedHypoElastic<
-      nNonlocalVariables >::response;
-    /// @brief Algorithmic tangents of the material at a quadrature point.
-    using MaterialTangents = typename Marmot::Materials::MaterialGradientEnhancedHypoElastic<
-      nNonlocalVariables >::tangents;
-    /// @brief Values of the non-local fields at a quadrature point.
-    using NonlocalValues = Eigen::Vector< double, nNonlocalVariables >;
+    void checkEnergyTangentsAreProvided( const Material* material ) const;
 
     /**
-     * @brief Internal force, and the tangent if requested, of all quadrature points; shared by computeKernels() and
-     * computeKernelsExplicit().
-     * @param QTotal Total degrees of freedom, field-wise.
-     * @param dQ Incremental degrees of freedom, field-wise.
-     * @param Pe Internal force vector (accumulated).
-     * @param Ke Tangent stiffness matrix (accumulated), nullptr for the explicit update.
-     * @param time Time data forwarded to materials.
-     * @param dT Time increment.
+     * @brief Radius \f$r = x_1\f$ of a point of an axisymmetric element.
+     * @param N The displacement shape functions at the point.
+     * @return The radius.
      */
-    void integrateInternalForce( const double* QTotal,
-                                 const double* dQ,
-                                 double*       Pe,
-                                 double*       Ke,
-                                 double        time,
-                                 double        dT );
+    double radiusAt( const NSized& N ) const
+    {
+      const Eigen::Map< const Eigen::Matrix< double, nDim, nNodes > > nodes( localGeometryElement.coordinates.data() );
+      return nodes.row( 0 ).dot( N );
+    }
 
     /**
-     * @brief Material update and integration at one quadrature point, for every section, implicit and explicit.
-     * @tparam nComponents Strain components of the section: 3 (plane), 4 (axisymmetric), 6 (solid).
+     * @brief Strain operator in 3D Voigt notation.
+     * @details The rows of the strains a section does not have are zero. The hoop strain of an axisymmetric element,
+     * \f$\varepsilon_{\theta\theta} = u_r / r = \sum_i N_i / r\, u_{r,i}\f$, is the component 33.
      * @param qp The quadrature point.
-     * @param B Strain operator of the section. The axisymmetric section always needs it; the plane and solid sections
-     * evaluate the strain and the internal force from dNdX and need it for the tangent only, so it may be nullptr in
-     * the explicit update.
-     * @param QTotal Total degrees of freedom, field-wise.
-     * @param dQ Incremental degrees of freedom, field-wise.
-     * @param Pe Internal force vector (accumulated).
-     * @param Ke Tangent stiffness matrix (accumulated), nullptr for the explicit update.
-     * @param energyGradients Whether the energy gradients are accumulated into the assigned outputs.
-     * @param time Time data forwarded to materials.
-     * @param dT Time increment.
+     * @return The operator.
      */
-    template < ContinuumMechanics::Voigt::VoigtSize nComponents >
-    void integrateQuadraturePoint( QuadraturePoint&                                      qp,
-                                   const Eigen::Matrix< double, nComponents, sizeDoFU >* B,
-                                   const double*                                         QTotal,
-                                   const double*                                         dQ,
-                                   double*                                               Pe,
-                                   double*                                               Ke,
-                                   bool                                                  energyGradients,
-                                   double                                                time,
-                                   double                                                dT );
+    B3DSized strainOperatorAt( const QuadraturePoint& qp ) const
+    {
+      const BSized B = localGeometryElement.B( qp.dNdX );
+
+      B3DSized B3D;
+      for ( int j = 0; j < sizeDoFU; j++ )
+        B3D.col( j ) = ContinuumMechanics::Voigt::make3DVoigt< ParentGeometryElement::voigtSize >( B.col( j ) );
+      if ( sectionType == SectionType::Axisymmetric )
+        B3D( 2, Eigen::seqN( 0, nNodes, nDim ) ) = qp.N / radiusAt( qp.N );
+      return B3D;
+    }
 
     /**
-     * @brief Static condensation of the free strains in plane stress, see Marmot::ContinuumMechanics::ReducedStress:
-     * from \f$\Delta\sigma_f = 0\f$, \f$f = \{33, 13, 23\}\f$, \f$\Delta\varepsilon_f = \frac{\partial
-     * \varepsilon_f}{\partial \varepsilon_p} \Delta\varepsilon_p + \frac{\partial \varepsilon_f}{\partial \knl}
-     * \Delta\knl\f$ with the in-plane components \f$p = \{11, 22, 12\}\f$.
-     * @details Afterwards the derivatives with respect to the strain (stress, local driving variables and, if
-     * requested, energy densities) are the total derivatives with respect to the in-plane strain, stored at the
-     * in-plane components with zeros elsewhere; the derivatives with respect to the non-local fields include the
-     * free strains.
-     * @param tan The material tangents after the plane stress update.
-     * @param energyTan The energy tangents after the plane stress update.
-     * @param energyGradients Whether the energy tangents are condensed too.
+     * @brief Strain increment \f$\mathbf{B}\, \Delta\mathbf{\qu}\f$ of the explicit kernel, without forming the
+     * operator (Marmot::Discretizations::Elements::SmallStrain).
+     * @param qp The quadrature point.
+     * @param dQU Incremental nodal displacements.
+     * @return The strain increment in 3D Voigt notation.
      */
-    static void condenseFreeStrains( MaterialTangents&                               tan,
-                                     typename EnergyTangentProvider::energyTangents& energyTan,
-                                     bool                                            energyGradients );
+    Marmot::Math::Vector6d strainIncrementAt( const QuadraturePoint&                  qp,
+                                              const Eigen::Ref< const USizedVector >& dQU ) const
+    {
+      Marmot::Math::Vector6d dE = ContinuumMechanics::Voigt::make3DVoigt< ParentGeometryElement::voigtSize >(
+        SmallStrain::strainIncrement< nDim, nNodes >( dQU, qp.dNdX ) );
+      if ( sectionType == SectionType::Axisymmetric )
+        dE( 2 ) = SmallStrain::hoopStrainIncrement< nDim, nNodes >( dQU, qp.N, radiusAt( qp.N ) );
+      return dE;
+    }
 
     /**
-     * @brief Block of the 3D tangent carried by the section.
-     * @tparam nComponents Strain components of the section.
-     * @param C Tangent in 3D Voigt notation; in plane stress after condenseFreeStrains().
-     * @return The section block.
+     * @brief Add the internal force \f$\mathbf{B}^\mathsf{T} \sig\, J_0 w\f$ of the explicit kernel, without forming
+     * the operator (Marmot::Discretizations::Elements::SmallStrain).
+     * @param fU The internal force of the displacement field.
+     * @param qp The quadrature point.
+     * @param stress The stress to integrate, in 3D Voigt notation.
      */
-    template < ContinuumMechanics::Voigt::VoigtSize nComponents >
-    static Eigen::Matrix< double, nComponents, nComponents > sectionTangent( const Marmot::Math::Matrix6d& C );
+    void addInternalForceAt( Eigen::Ref< USizedVector >    fU,
+                             const QuadraturePoint&        qp,
+                             const Marmot::Math::Vector6d& stress ) const
+    {
+      const auto sectionStress = ContinuumMechanics::Voigt::reduce3DVoigt< ParentGeometryElement::voigtSize >( stress );
+      SmallStrain::addInternalForce< nDim, nNodes >( fU, qp.dNdX, sectionStress, qp.J0xW );
+      if ( sectionType == SectionType::Axisymmetric )
+        SmallStrain::addHoopInternalForce< nDim, nNodes >( fU, qp.N, radiusAt( qp.N ), stress( 2 ), qp.J0xW );
+    }
+
+    /**
+     * @brief Values of the non-local fields at a quadrature point.
+     * @param qp The quadrature point.
+     * @param qK The nodal values of all non-local fields, field-wise.
+     * @return \f$\mathbf{N}_k\, \mathbf{\qk}\f$ for each field.
+     */
+    NonlocalValues nonLocalFieldsAt( const QuadraturePoint& qp, const Eigen::Ref< const KSizedVector >& qK ) const
+    {
+      NonlocalValues K;
+      for ( int n = 0; n < nNonlocalVariables; n++ )
+        K( n ) = qp.N_K() * qK.segment( n * nNonLocalNodes, nNonLocalNodes );
+      return K;
+    }
+
+    /**
+     * @brief The stored state of a quadrature point as the start of a material update.
+     * @param qp The quadrature point.
+     * @return The response, with a view on the material state variables.
+     */
+    MaterialResponse storedResponseAt( const QuadraturePoint& qp ) const
+    {
+      MaterialResponse res;
+      res.stress = qp.managedStateVars->stress;
+      res.KLocal.setZero();
+      res.c.setZero();
+      res.stateVars            = qp.managedStateVars->materialStateVars.data();
+      res.elasticEnergyDensity = qp.managedStateVars->elasticStrainEnergy / qp.J0xW;
+      res.dissipation          = qp.managedStateVars->dissipation / qp.J0xW;
+      return res;
+    }
+
+    /**
+     * @brief Store the result of a material update.
+     * @param qp The quadrature point.
+     * @param res The updated response.
+     * @param dE The strain increment in 3D Voigt notation.
+     */
+    void storeResponseAt( QuadraturePoint& qp, const MaterialResponse& res, const Marmot::Math::Vector6d& dE )
+    {
+      qp.managedStateVars->stress              = res.stress;
+      qp.managedStateVars->elasticStrainEnergy = res.elasticEnergyDensity * qp.J0xW;
+      qp.managedStateVars->dissipation         = res.dissipation * qp.J0xW;
+      qp.managedStateVars->totalStrainEnergy   = ( res.elasticEnergyDensity + res.dissipation ) * qp.J0xW;
+      qp.managedStateVars->strain += dE;
+    }
+
+    /**
+     * @brief The material update for the stress state of the section: plane stress, or 3D for all other sections.
+     * @param qp The quadrature point.
+     * @param[in,out] res The response.
+     * @param[out] tan The tangents.
+     * @param inc The increment.
+     */
+    void computeStressAt( const QuadraturePoint&   qp,
+                          MaterialResponse&        res,
+                          MaterialTangents&        tan,
+                          const MaterialIncrement& inc ) const
+    {
+      if ( sectionType == SectionType::PlaneStress )
+        qp.material->computePlaneStress( res, tan, inc );
+      else
+        qp.material->computeStress( res, tan, inc );
+    }
+
+    /**
+     * @brief computeStressAt(), which also yields the energy tangents of the update.
+     * @param qp The quadrature point.
+     * @param[in,out] res The response.
+     * @param[out] tan The tangents.
+     * @param inc The increment.
+     * @param[out] energyTan The energy tangents.
+     */
+    void computeStressWithEnergyTangentsAt( const QuadraturePoint&   qp,
+                                            MaterialResponse&        res,
+                                            MaterialTangents&        tan,
+                                            const MaterialIncrement& inc,
+                                            EnergyTangents&          energyTan ) const
+    {
+      if ( sectionType == SectionType::PlaneStress )
+        qp.energyTangentProvider->computePlaneStressWithEnergyTangents( res, tan, inc, energyTan );
+      else
+        qp.energyTangentProvider->computeStressWithEnergyTangents( res, tan, inc, energyTan );
+    }
+
+    /**
+     * @brief Add the energy gradients of a quadrature point to the assigned outputs.
+     * @param qp The quadrature point.
+     * @param B The strain operator, see strainOperatorAt().
+     * @param energyTan The energy tangents of the material.
+     */
+    void addEnergyGradientsAt( const QuadraturePoint& qp, const B3DSized& B, const EnergyTangents& energyTan ) const;
 
     /**
      * @brief Artificial bulk viscous stress at a quadrature point, see
@@ -784,21 +860,6 @@ namespace Marmot::Discretizations::Elements {
                               const NonlocalValues&   K,
                               double                  volumetricStrainIncrement,
                               double                  dT );
-
-    /**
-     * @brief Radius \f$r = x_1\f$ of a point of the element.
-     * @param xi Parametric coordinates.
-     * @return The radius.
-     */
-    double radiusAt( const XiSized& xi ) const;
-
-    /**
-     * @brief Axisymmetric strain operator, rows (rr, zz, \f$\theta\theta\f$, rz): the planar operator with the hoop
-     * row \f$N_i / r\f$, see Spatial2D::Axisymmetric::BFromPlanarB().
-     * @param qp The quadrature point.
-     * @return The operator.
-     */
-    BSizedAxisymmetric axisymmetricB( const QuadraturePoint& qp ) const;
   };
 
   template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
@@ -809,10 +870,11 @@ namespace Marmot::Discretizations::Elements {
       SectionType                                           sectionType )
     : elementProperties( nullptr, 0 ), elLabel( elementID ), sectionType( sectionType )
   {
-    if constexpr ( nDim != 2 )
-      if ( sectionType == SectionType::Axisymmetric )
-        throw std::invalid_argument( Marmot::Utilities::MakeString()
-                                     << __PRETTY_FUNCTION__ << ": the axisymmetric section is two-dimensional." );
+    if ( dimensionOfSection( sectionType ) != nDim )
+      throw std::invalid_argument( Marmot::Utilities::MakeString()
+                                   << __PRETTY_FUNCTION__ << ": element " << elLabel
+                                   << ": invalid section type; 2D elements are plane stress, plane strain or "
+                                      "axisymmetric, 3D elements are solid." );
 
     for ( const auto& qpInfo :
           Discretizations::Elements::Quadrature::getQuadraturePoints( localGeometryElement.referenceDomain,
@@ -853,32 +915,19 @@ namespace Marmot::Discretizations::Elements {
   void GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
     assignProperty( const Marmot::Discretizations::MaterialSection& section )
   {
-    using MaterialPointer = std::unique_ptr<
-      Marmot::Materials::MaterialGradientEnhancedHypoElastic< nNonlocalVariables > >;
+    for ( QuadraturePoint& qp : qps ) {
+      std::unique_ptr< Material > material( Marmot::Registry::MaterialGradientEnhancedHypoElasticFactory<
+                                            nNonlocalVariables >::createMaterial( section.materialName,
+                                                                                  section.materialProperties,
+                                                                                  section.nMaterialProperties,
+                                                                                  elLabel ) );
 
-    // the new materials replace the current ones only once all of them are accepted
-    std::vector< MaterialPointer > materials;
-    materials.reserve( qps.size() );
-    for ( size_t i = 0; i < qps.size(); i++ ) {
-      MaterialPointer material( Marmot::Registry::MaterialGradientEnhancedHypoElasticFactory<
-                                nNonlocalVariables >::createMaterial( section.materialName,
-                                                                      section.materialProperties,
-                                                                      section.nMaterialProperties,
-                                                                      elLabel ) );
+      // all points get the same material: an unsupported one is rejected at the first point, before any is replaced
+      if ( dElasticEnergy_dQOutput )
+        checkEnergyTangentsAreProvided( material.get() );
 
-      if ( dElasticEnergy_dQOutput && !dynamic_cast< const EnergyTangentProvider* >( material.get() ) )
-        throw std::invalid_argument( Marmot::Utilities::MakeString()
-                                     << __PRETTY_FUNCTION__ << ": element " << elLabel
-                                     << ": the material provides no energy tangents "
-                                        "(Marmot::Materials::GradientEnhancedHypoElasticEnergyTangentProvider), but "
-                                        "energy gradient outputs are assigned; the element keeps its material." );
-
-      materials.push_back( std::move( material ) );
-    }
-
-    for ( size_t i = 0; i < qps.size(); i++ ) {
-      qps[i].material              = std::move( materials[i] );
-      qps[i].energyTangentProvider = dynamic_cast< const EnergyTangentProvider* >( qps[i].material.get() );
+      qp.energyTangentProvider = dynamic_cast< const EnergyTangentProvider* >( material.get() );
+      qp.material              = std::move( material );
     }
   }
 
@@ -1039,14 +1088,13 @@ namespace Marmot::Discretizations::Elements {
   void GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
     initializeYourself()
   {
-    const bool axisymmetric = sectionType == SectionType::Axisymmetric;
-
-    if constexpr ( nDim == 2 )
-      if ( axisymmetric )
-        Spatial2D::Axisymmetric::checkNodesAreInTheMeridianHalfPlane( Eigen::Map<
-                                                                        const Eigen::Matrix< double, nDim, nNodes > >(
-                                                                        localGeometryElement.coordinates.data() ),
-                                                                      elLabel );
+    if ( sectionType == SectionType::Axisymmetric ) {
+      const Eigen::Map< const Eigen::Matrix< double, 2, Eigen::Dynamic > >
+        nodes( localGeometryElement.coordinates.data(), 2, nNodes );
+      Spatial2D::Axisymmetric::checkNodesAreInTheMeridianHalfPlane( nodes, elLabel );
+      for ( const QuadraturePoint& qp : qps )
+        Spatial2D::Axisymmetric::checkRadiusOfQuadraturePoint( radiusAt( localGeometryElement.N( qp.xi ) ), elLabel );
+    }
 
     for ( QuadraturePoint& qp : qps ) {
       const auto          dNdXi = localGeometryElement.dNdXi( qp.xi );
@@ -1067,9 +1115,6 @@ namespace Marmot::Discretizations::Elements {
         qp.dNdXK                     = nonLocalGeometryElement.dNdX( dNdXi_K, JInv_K );
       }
 
-      if ( axisymmetric )
-        Spatial2D::Axisymmetric::checkRadiusOfQuadraturePoint( radiusAt( qp.xi ), elLabel );
-
       qp.J0xW = qp.weight * qp.detJ * sectionFactorAt( qp.xi );
     }
   }
@@ -1078,343 +1123,164 @@ namespace Marmot::Discretizations::Elements {
   double GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
     sectionFactorAt( const XiSized& xi ) const
   {
-    if constexpr ( nDim == 3 )
-      return 1.0;
-    else if constexpr ( nDim == 2 ) {
-      if ( sectionType == SectionType::Axisymmetric )
-        return 2.0 * Marmot::Math::Constants::Pi * radiusAt( xi );
-      return elementProperties[0]; // thickness
+    switch ( sectionType ) {
+    case SectionType::Solid: return 1.0;
+    case SectionType::Axisymmetric: return 2.0 * Marmot::Math::Constants::Pi * radiusAt( localGeometryElement.N( xi ) );
+    default: return elementProperties[0]; // thickness
     }
-    else
-      return elementProperties[0]; // cross section
-  }
-
-  template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
-  double GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::radiusAt(
-    const XiSized& xi ) const
-  {
-    return ( localGeometryElement.NB( localGeometryElement.N( xi ) ) * localGeometryElement.coordinates )( 0 );
-  }
-
-  template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
-  typename GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
-    BSizedAxisymmetric
-    GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::axisymmetricB(
-      const QuadraturePoint& qp ) const
-  {
-    return Spatial2D::Axisymmetric::BFromPlanarB< nNodes >( localGeometryElement.B( qp.dNdX ),
-                                                            qp.N,
-                                                            radiusAt( qp.xi ) );
   }
 
   template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
   void GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
-    computeKernels( const double* QTotal, const double* dQ, double* Pe, double* Ke, double time, double dT )
+    computeKernels( const double* QTotal_, const double* dQ_, double* Pe_, double* Ke_, double time, double dT )
   {
-    integrateInternalForce( QTotal, dQ, Pe, Ke, time, dT );
-  }
+    const Eigen::Map< const RhsSized > QTotal( QTotal_ );
+    const Eigen::Map< const RhsSized > dQ( dQ_ );
+    Eigen::Map< RhsSized >             Pe( Pe_ );
+    Eigen::Map< KeSizedMatrix >        Ke( Ke_ );
 
-  template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
-  void GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
-    computeKernelsExplicit( const double* QTotal, const double* dQ, double* Pe, double time, double dT )
-  {
-    integrateInternalForce( QTotal, dQ, Pe, nullptr, time, dT );
-  }
+    // incremental nodal displacements, and total and incremental nodal non-local fields
+    const Eigen::Ref< const USizedVector > dQU( dQ.head( sizeDoFU ) );
+    const Eigen::Ref< const KSizedVector > dQK( dQ.tail( sizeDoFK ) );
+    const Eigen::Ref< const KSizedVector > qK( QTotal.tail( sizeDoFK ) );
 
-  template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
-  void GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
-    integrateInternalForce( const double* QTotal, const double* dQ, double* Pe, double* Ke, double time, double dT )
-  {
-    bool sectionSupported = false;
-    if constexpr ( nDim == 2 )
-      sectionSupported = sectionType == SectionType::PlaneStress || sectionType == SectionType::PlaneStrain ||
-                         sectionType == SectionType::Axisymmetric;
-    else if constexpr ( nDim == 3 )
-      sectionSupported = sectionType == SectionType::Solid;
+    // residual
+    Eigen::Ref< USizedVector > fU( Pe.head( sizeDoFU ) );
+    Eigen::Ref< KSizedVector > fK( Pe.tail( sizeDoFK ) );
 
-    if ( !sectionSupported )
-      throw std::invalid_argument( Marmot::Utilities::MakeString()
-                                   << __PRETTY_FUNCTION__ << ": element " << elLabel
-                                   << ": invalid section type; 2D elements are plane stress, plane strain or "
-                                      "axisymmetric, 3D elements are solid." );
+    // stiffness
+    // [ kUU  kUK
+    //   kKU  kKK ]
+    Eigen::Ref< Eigen::Matrix< double, sizeDoFU, sizeDoFU > > kUU( Ke.topLeftCorner( sizeDoFU, sizeDoFU ) );
+    Eigen::Ref< Eigen::Matrix< double, sizeDoFU, sizeDoFK > > kUK( Ke.topRightCorner( sizeDoFU, sizeDoFK ) );
+    Eigen::Ref< Eigen::Matrix< double, sizeDoFK, sizeDoFU > > kKU( Ke.bottomLeftCorner( sizeDoFK, sizeDoFU ) );
+    Eigen::Ref< Eigen::Matrix< double, sizeDoFK, sizeDoFK > > kKK( Ke.bottomRightCorner( sizeDoFK, sizeDoFK ) );
 
-    // energy gradients, if assigned, in the implicit update only
-    const bool energyGradients = Ke != nullptr && dElasticEnergy_dQOutput != nullptr;
+    const bool energyGradients = dElasticEnergy_dQOutput != nullptr;
     if ( energyGradients ) {
       Eigen::Map< RhsSized >( dElasticEnergy_dQOutput ).setZero();
       Eigen::Map< RhsSized >( dDissipation_dQOutput ).setZero();
     }
 
     for ( QuadraturePoint& qp : qps ) {
-      if constexpr ( nDim > 1 ) {
-        if constexpr ( nDim == 2 )
-          if ( sectionType == SectionType::Axisymmetric ) {
-            const BSizedAxisymmetric B = axisymmetricB( qp );
-            integrateQuadraturePoint< ContinuumMechanics::Voigt::Axial >( qp,
-                                                                          &B,
-                                                                          QTotal,
-                                                                          dQ,
-                                                                          Pe,
-                                                                          Ke,
-                                                                          energyGradients,
-                                                                          time,
-                                                                          dT );
-            continue;
-          }
 
-        /* B is not stored (see QuadraturePoint): the plane and solid sections evaluate the strain and the internal
-         * force from dNdX, and form B for the tangent blocks only. */
-        std::optional< BSized > B;
-        if ( Ke )
-          B = localGeometryElement.B( qp.dNdX );
-        integrateQuadraturePoint< ParentGeometryElement::voigtSize >( qp,
-                                                                      B ? &*B : nullptr,
-                                                                      QTotal,
-                                                                      dQ,
-                                                                      Pe,
-                                                                      Ke,
-                                                                      energyGradients,
-                                                                      time,
-                                                                      dT );
+      const B3DSized     B      = strainOperatorAt( qp );
+      const NSizedK&     N_K    = qp.N_K();
+      const dNdXiSizedK& dNdX_K = qp.dNdX_K();
+
+      const Marmot::Math::Vector6d dE = B * dQU;
+      const NonlocalValues         K  = nonLocalFieldsAt( qp, qK );
+      const NonlocalValues         dK = nonLocalFieldsAt( qp, dQK );
+
+      const MaterialIncrement inc = { dE, K, dK, time, dT };
+      MaterialResponse        res = storedResponseAt( qp );
+      MaterialTangents        tan;
+
+      if ( energyGradients ) {
+        EnergyTangents energyTan;
+        computeStressWithEnergyTangentsAt( qp, res, tan, inc, energyTan );
+        addEnergyGradientsAt( qp, B, energyTan );
       }
+      else
+        computeStressAt( qp, res, tan, inc );
+
+      fU += B.transpose() * res.stress * qp.J0xW;
+
+      // B^T C B: Eigen's lazyProduct is the faster one for matrices of this size
+      const Eigen::Matrix< double, sizeDoFU, 6 > BT_C = B.transpose() * tan.dStressddStrain;
+      kUU += BT_C.lazyProduct( B ) * qp.J0xW;
+
+      for ( int n = 0; n < nNonlocalVariables; n++ ) {
+        const Eigen::Index                     idxN  = static_cast< Eigen::Index >( n ) * nNonLocalNodes;
+        const Eigen::Matrix< double, nDim, 1 > gradK = nonLocalFieldGradientAt( qp, n, qK );
+
+        addNonLocalResidualAt( fK.segment( idxN, nNonLocalNodes ), qp, n, K( n ), res, qK );
+
+        kUK.block( 0, idxN, sizeDoFU, nNonLocalNodes ) += B.transpose() * tan.dStressddK.col( n ) * N_K * qp.J0xW;
+        kKU.block( idxN, 0, nNonLocalNodes, sizeDoFU ) += ( dNdX_K.transpose() * gradK *
+                                                              ( tan.dcddStrain.row( n ) * B ) -
+                                                            N_K.transpose() * ( tan.dKLocalddStrain.row( n ) * B ) ) *
+                                                          qp.J0xW;
+        kKK.block( idxN, idxN, nNonLocalNodes, nNonLocalNodes ) += ( N_K.transpose() * N_K +
+                                                                     res.c( n ) * dNdX_K.transpose() * dNdX_K ) *
+                                                                   qp.J0xW;
+
+        // the local driving variable and the interaction parameter of field n may depend on every field m
+        for ( int m = 0; m < nNonlocalVariables; m++ ) {
+          const Eigen::Index idxM = static_cast< Eigen::Index >( m ) * nNonLocalNodes;
+          kKK.block( idxN, idxM, nNonLocalNodes, nNonLocalNodes ) += ( dNdX_K.transpose() * gradK * tan.dcddK( n, m ) -
+                                                                       N_K.transpose() * tan.dKLocalddK( n, m ) ) *
+                                                                     N_K * qp.J0xW;
+        }
+      }
+
+      storeResponseAt( qp, res, dE );
     }
   }
 
   template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
-  template < ContinuumMechanics::Voigt::VoigtSize nComponents >
   void GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
-    integrateQuadraturePoint( QuadraturePoint&                                      qp,
-                              const Eigen::Matrix< double, nComponents, sizeDoFU >* B,
-                              const double*                                         QTotal_,
-                              const double*                                         dQ_,
-                              double*                                               Pe_,
-                              double*                                               Ke_,
-                              bool                                                  energyGradients,
-                              double                                                time,
-                              double                                                dT )
+    computeKernelsExplicit( const double* QTotal_, const double* dQ_, double* Pe_, double time, double dT )
   {
-    using namespace ContinuumMechanics::Voigt;
-    using SectionVector = Eigen::Matrix< double, nComponents, 1 >;
-    using SectionMatrix = Eigen::Matrix< double, nComponents, nComponents >;
-    using increment = typename Marmot::Materials::MaterialGradientEnhancedHypoElastic< nNonlocalVariables >::increment;
+    const Eigen::Map< const RhsSized > QTotal( QTotal_ );
+    const Eigen::Map< const RhsSized > dQ( dQ_ );
+    Eigen::Map< RhsSized >             Pe( Pe_ );
 
-    constexpr bool axisymmetric = nComponents == Axial;
-
-    const Eigen::Map< const RhsSized >     QTotal( QTotal_ );
-    const Eigen::Map< const RhsSized >     dQ( dQ_ );
-    Eigen::Map< RhsSized >                 Pe( Pe_ );
     const Eigen::Ref< const USizedVector > dQU( dQ.head( sizeDoFU ) );
     const Eigen::Ref< const KSizedVector > dQK( dQ.tail( sizeDoFK ) );
     const Eigen::Ref< const KSizedVector > qK( QTotal.tail( sizeDoFK ) );
-    Eigen::Ref< USizedVector >             fU( Pe.head( sizeDoFU ) );
-    Eigen::Ref< KSizedVector >             fK( Pe.tail( sizeDoFK ) );
 
-    const NSizedK&     N_K    = qp.N_K();
-    const dNdXiSizedK& dNdX_K = qp.dNdX_K();
+    Eigen::Ref< USizedVector > fU( Pe.head( sizeDoFU ) );
+    Eigen::Ref< KSizedVector > fK( Pe.tail( sizeDoFK ) );
 
-    // 1. strain increment of the section: the axisymmetric one through its operator, which carries the hoop row
-    SectionVector dE;
-    if constexpr ( axisymmetric )
-      dE = *B * dQU;
-    else
-      dE = Discretizations::Elements::SmallStrain::strainIncrement< nDim, nNodes >( dQU, qp.dNdX );
+    for ( QuadraturePoint& qp : qps ) {
 
-    // 2. the non-local fields and their increments at the quadrature point
-    NonlocalValues K;
-    NonlocalValues dK;
-    for ( int n = 0; n < nNonlocalVariables; n++ ) {
-      const Eigen::Index idx = static_cast< Eigen::Index >( n ) * nNonLocalNodes;
-      K( n )                 = N_K * qK.segment( idx, nNonLocalNodes );
-      dK( n )                = N_K * dQK.segment( idx, nNonLocalNodes );
-    }
+      const Marmot::Math::Vector6d dE = strainIncrementAt( qp, dQU );
+      const NonlocalValues         K  = nonLocalFieldsAt( qp, qK );
+      const NonlocalValues         dK = nonLocalFieldsAt( qp, dQK );
 
-    // 3. material update, through the 3D interface; plane stress iterates the out-of-plane strain
-    MaterialResponse res;
-    res.stress               = qp.managedStateVars->stress;
-    res.elasticEnergyDensity = qp.managedStateVars->elasticStrainEnergy / qp.J0xW;
-    res.dissipation          = qp.managedStateVars->dissipation / qp.J0xW;
-    res.stateVars            = qp.managedStateVars->materialStateVars.data();
-    const increment inc      = { make3DVoigt< nComponents >( dE ), K, dK, time, dT };
+      const MaterialIncrement inc = { dE, K, dK, time, dT };
+      MaterialResponse        res = storedResponseAt( qp );
 
-    MaterialTangents                               tan;
-    typename EnergyTangentProvider::energyTangents energyTan;
-
-    bool planeStress = false;
-    if constexpr ( nComponents == TwoD )
-      planeStress = sectionType == SectionType::PlaneStress;
-
-    if ( !Ke_ ) {
-      if ( planeStress )
+      if ( sectionType == SectionType::PlaneStress )
         qp.material->computePlaneStressExplicit( res, inc );
       else
         qp.material->computeStressExplicit( res, inc );
+
+      /* The artificial bulk viscosity is added to the stress that is INTEGRATED, never to the one that is STORED: the
+       * constitutive law must not see it and it must leave no trace in the state. With inactive coefficients it is
+       * never evaluated. In plane stress the out-of-plane strain is not in the element's kinematics, so the trace is
+       * over the in-plane components only and the term is approximate there; in the other sections it is the volumetric
+       * strain increment.
+       */
+      Marmot::Math::Vector6d integratedStress = res.stress;
+      if ( bulkViscosityCoefficients.areActive() )
+        integratedStress.head< 3 >().array() += bulkViscousStress( qp, res, K, dE.head< 3 >().sum(), dT );
+
+      addInternalForceAt( fU, qp, integratedStress );
+      for ( int n = 0; n < nNonlocalVariables; n++ )
+        addNonLocalResidualAt( fK.segment( n * nNonLocalNodes, nNonLocalNodes ), qp, n, K( n ), res, qK );
+
+      storeResponseAt( qp, res, dE );
     }
-    else if ( planeStress ) {
-      if ( energyGradients )
-        qp.energyTangentProvider->computePlaneStressWithEnergyTangents( res, tan, inc, energyTan );
-      else
-        qp.material->computePlaneStress( res, tan, inc );
-      condenseFreeStrains( tan, energyTan, energyGradients );
-    }
-    else {
-      if ( energyGradients )
-        qp.energyTangentProvider->computeStressWithEnergyTangents( res, tan, inc, energyTan );
-      else
-        qp.material->computeStress( res, tan, inc );
-    }
-
-    /* 4. internal forces. The artificial bulk viscosity is added to the stress that is INTEGRATED, never to the one
-     * that is STORED: the constitutive law must not see it and it must leave no trace in the state. With inactive
-     * coefficients it is never evaluated, so a run that does not ask for it is bit-identical to one built before it
-     * existed. In plane stress the out-of-plane strain is not in the element's kinematics, so the trace is over the
-     * in-plane components only and the term is approximate there; in plane strain, axisymmetric and solid it is the
-     * volumetric strain increment.
-     */
-    SectionVector S = reduce3DVoigt< nComponents >( res.stress );
-
-    if ( !Ke_ && bulkViscosityCoefficients.areActive() ) {
-      // normal components: 11, 22 (plane); rr, zz, tt (axisymmetric); 11, 22, 33 (solid)
-      constexpr int nNormalComponents = nComponents == TwoD ? 2 : 3;
-      S.template head< nNormalComponents >()
-        .array() += bulkViscousStress( qp, res, K, dE.template head< nNormalComponents >().sum(), dT );
-    }
-
-    if constexpr ( axisymmetric )
-      fU += B->transpose() * S * qp.J0xW;
-    else
-      Discretizations::Elements::SmallStrain::addInternalForce< nDim, nNodes >( fU, qp.dNdX, S, qp.J0xW );
-
-    for ( int n = 0; n < nNonlocalVariables; n++ )
-      addNonLocalResidualAt( fK.segment( n * nNonLocalNodes, nNonLocalNodes ), qp, n, K( n ), res, qK );
-
-    // 5. tangent blocks and energy gradients, implicit only
-    if ( Ke_ ) {
-      Eigen::Map< KeSizedMatrix >                               Ke( Ke_ );
-      Eigen::Ref< Eigen::Matrix< double, sizeDoFU, sizeDoFU > > kUU( Ke.topLeftCorner( sizeDoFU, sizeDoFU ) );
-      Eigen::Ref< Eigen::Matrix< double, sizeDoFU, sizeDoFK > > kUK( Ke.topRightCorner( sizeDoFU, sizeDoFK ) );
-      Eigen::Ref< Eigen::Matrix< double, sizeDoFK, sizeDoFU > > kKU( Ke.bottomLeftCorner( sizeDoFK, sizeDoFU ) );
-      Eigen::Ref< Eigen::Matrix< double, sizeDoFK, sizeDoFK > > kKK( Ke.bottomRightCorner( sizeDoFK, sizeDoFK ) );
-
-      const SectionMatrix C = sectionTangent< nComponents >( tan.dStressddStrain );
-      kUU += B->transpose() * C * *B * qp.J0xW;
-
-      for ( int n = 0; n < nNonlocalVariables; n++ ) {
-        const Eigen::Index  idx        = static_cast< Eigen::Index >( n ) * nNonLocalNodes;
-        const SectionVector dS_dK      = reduce3DVoigt< nComponents >( tan.dStressddK.col( n ) );
-        const SectionVector dKLocal_dE = reduce3DVoigt< nComponents >( tan.dKLocalddStrain.row( n ).transpose() );
-
-        kUK.block( 0, idx, sizeDoFU, nNonLocalNodes ) += B->transpose() * dS_dK * N_K * qp.J0xW;
-        kKU.block( idx, 0, nNonLocalNodes, sizeDoFU ) += N_K.transpose() * -dKLocal_dE.transpose() * *B * qp.J0xW;
-        kKK.block( idx,
-                   idx,
-                   nNonLocalNodes,
-                   nNonLocalNodes ) += ( N_K.transpose() * N_K + res.c( n ) * dNdX_K.transpose() * dNdX_K +
-                                         dNdX_K.transpose() *
-                                           ( tan.dcddK( n ) * nonLocalFieldGradientAt( qp, n, qK ) ) * N_K -
-                                         N_K.transpose() * tan.dKLocalddK( n, n ) * N_K ) *
-                                       qp.J0xW;
-      }
-
-      if ( energyGradients ) {
-        Eigen::Map< RhsSized > dElasticEnergy_dQ( dElasticEnergy_dQOutput );
-        Eigen::Map< RhsSized > dDissipation_dQ( dDissipation_dQOutput );
-
-        dElasticEnergy_dQ.head( sizeDoFU ) += B->transpose() *
-                                              reduce3DVoigt< nComponents >( energyTan.dElasticEnergyDensity_dStrain ) *
-                                              qp.J0xW;
-        dDissipation_dQ.head( sizeDoFU ) += B->transpose() *
-                                            reduce3DVoigt< nComponents >( energyTan.dDissipation_dStrain ) * qp.J0xW;
-        for ( int n = 0; n < nNonlocalVariables; n++ ) {
-          const Eigen::Index idx = sizeDoFU + static_cast< Eigen::Index >( n ) * nNonLocalNodes;
-          dElasticEnergy_dQ.segment( idx, nNonLocalNodes ) += N_K.transpose() *
-                                                              energyTan.dElasticEnergyDensity_dK( n ) * qp.J0xW;
-          dDissipation_dQ.segment( idx, nNonLocalNodes ) += N_K.transpose() * energyTan.dDissipation_dK( n ) * qp.J0xW;
-        }
-      }
-    }
-
-    // 6. the updated state
-    qp.managedStateVars->stress              = res.stress;
-    qp.managedStateVars->elasticStrainEnergy = res.elasticEnergyDensity * qp.J0xW;
-    qp.managedStateVars->dissipation         = res.dissipation * qp.J0xW;
-    qp.managedStateVars->totalStrainEnergy   = ( res.elasticEnergyDensity + res.dissipation ) * qp.J0xW;
-    qp.managedStateVars->strain += make3DVoigt< nComponents >( dE );
   }
 
   template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
   void GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
-    condenseFreeStrains( MaterialTangents&                               tan,
-                         typename EnergyTangentProvider::energyTangents& energyTan,
-                         bool                                            energyGradients )
+    addEnergyGradientsAt( const QuadraturePoint& qp, const B3DSized& B, const EnergyTangents& energyTan ) const
   {
-    using namespace ContinuumMechanics::ReducedStress;
-    using MatrixNonlocal6 = Eigen::Matrix< double, 6, nNonlocalVariables >;
+    const auto addGradient = [&]( double*                       gradient_,
+                                  const Marmot::Math::Vector6d& dEnergyDensity_dStrain,
+                                  const NonlocalValues&         dEnergyDensity_dK ) {
+      Eigen::Map< RhsSized > gradient( gradient_ );
+      gradient.head( sizeDoFU ) += B.transpose() * dEnergyDensity_dStrain * qp.J0xW;
+      for ( int n = 0; n < nNonlocalVariables; n++ )
+        gradient.segment( sizeDoFU + n * nNonLocalNodes, nNonLocalNodes ) += qp.N_K().transpose() *
+                                                                             dEnergyDensity_dK( n ) * qp.J0xW;
+    };
 
-    const auto condensation = condense( tan.dStressddStrain, planeStressPrescribed, planeStressFree );
-
-    Eigen::Matrix< double, 3, nNonlocalVariables > dStressF_dK;
-    for ( int j = 0; j < 3; j++ )
-      dStressF_dK.row( j ) = tan.dStressddK.row( planeStressFree[j] );
-    const Eigen::Matrix< double, 3, nNonlocalVariables > dStrainF_dK = freeStrainSensitivity( condensation,
-                                                                                              dStressF_dK );
-
-    // the 3D strain wrt the in-plane strain and wrt the nonlocal variables
-    Eigen::Matrix< double, 6, 3 > dStrain_dStrainP = Eigen::Matrix< double, 6, 3 >::Zero();
-    MatrixNonlocal6               dStrain_dK       = MatrixNonlocal6::Zero();
-    for ( int j = 0; j < 3; j++ ) {
-      dStrain_dStrainP( planeStressPrescribed[j], j ) = 1.;
-      dStrain_dStrainP.row( planeStressFree[j] )      = condensation.dStrainF_dStrainP.row( j );
-      dStrain_dK.row( planeStressFree[j] )            = dStrainF_dK.row( j );
-    }
-
-    // the derivatives wrt the nonlocal variables include the free strains
-    tan.dStressddK += tan.dStressddStrain * dStrain_dK;
-    tan.dKLocalddK += tan.dKLocalddStrain * dStrain_dK;
-
-    // the derivatives wrt the strain become those wrt the in-plane strain, stored at the in-plane components
-    const Eigen::Matrix< double, nNonlocalVariables, 3 > dKLocal_dStrainP = tan.dKLocalddStrain * dStrain_dStrainP;
-    tan.dKLocalddStrain.setZero();
-    tan.dStressddStrain.setZero();
-    for ( int j = 0; j < 3; j++ ) {
-      tan.dKLocalddStrain.col( planeStressPrescribed[j] ) = dKLocal_dStrainP.col( j );
-      for ( int i = 0; i < 3; i++ )
-        tan.dStressddStrain( planeStressPrescribed[i], planeStressPrescribed[j] ) = condensation.dStressP_dStrainP( i,
-                                                                                                                    j );
-    }
-
-    // total derivatives of the energy densities wrt the in-plane strain and the nonlocal variables
-    if ( energyGradients ) {
-      energyTan.dElasticEnergyDensity_dK += dStrain_dK.transpose() * energyTan.dElasticEnergyDensity_dStrain;
-      energyTan.dDissipation_dK += dStrain_dK.transpose() * energyTan.dDissipation_dStrain;
-
-      const Eigen::Vector3d dElasticEnergyDensity_dStrainP = dStrain_dStrainP.transpose() *
-                                                             energyTan.dElasticEnergyDensity_dStrain;
-      const Eigen::Vector3d dDissipation_dStrainP = dStrain_dStrainP.transpose() * energyTan.dDissipation_dStrain;
-      energyTan.dElasticEnergyDensity_dStrain.setZero();
-      energyTan.dDissipation_dStrain.setZero();
-      for ( int j = 0; j < 3; j++ ) {
-        energyTan.dElasticEnergyDensity_dStrain( planeStressPrescribed[j] ) = dElasticEnergyDensity_dStrainP( j );
-        energyTan.dDissipation_dStrain( planeStressPrescribed[j] )          = dDissipation_dStrainP( j );
-      }
-    }
-  }
-
-  template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
-  template < ContinuumMechanics::Voigt::VoigtSize nComponents >
-  Eigen::Matrix< double, nComponents, nComponents > GeneralGradientEnhancedDisplacementFiniteElement<
-    nDim,
-    nNodes,
-    nNonlocalVariables,
-    nNonLocalNodes >::sectionTangent( const Marmot::Math::Matrix6d& C )
-  {
-    // eps_33 = 0 (plane strain) and gamma_rt = gamma_zt = 0 (axisymmetric) are kinematic, so the block is exact; in
-    // plane stress, C carries the condensed in-plane tangent at the in-plane components
-    if constexpr ( nComponents == ContinuumMechanics::Voigt::TwoD )
-      return ContinuumMechanics::PlaneStrain::getPlaneStrainTangent( C );
-    else if constexpr ( nComponents == ContinuumMechanics::Voigt::Axial )
-      return Spatial2D::Axisymmetric::sectionTangent( C );
-    else
-      return C;
+    addGradient( dElasticEnergy_dQOutput, energyTan.dElasticEnergyDensity_dStrain, energyTan.dElasticEnergyDensity_dK );
+    addGradient( dDissipation_dQOutput, energyTan.dDissipation_dStrain, energyTan.dDissipation_dK );
   }
 
   template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
@@ -1639,9 +1505,6 @@ namespace Marmot::Discretizations::Elements {
   void GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
     computeCriticalTimeStepForExplicitDynamics( double& criticalTimeStep, const double* QTotal )
   {
-    using response  = typename Marmot::Materials::MaterialGradientEnhancedHypoElastic< nNonlocalVariables >::response;
-    using increment = typename Marmot::Materials::MaterialGradientEnhancedHypoElastic< nNonlocalVariables >::increment;
-
     /* The displacement field's limit: the element's own eigenvalue bound, from the strain operator it integrates its
      * internal force with and the displacement block of the lumped mass it assembles; see
      * Marmot::Discretizations::Elements::CriticalTimeStep. The non-local field is handled separately below, and only
@@ -1652,24 +1515,9 @@ namespace Marmot::Discretizations::Elements {
     double                                                                      pWaveModulus = 0.0;
     for ( int i = 0; i < static_cast< int >( qps.size() ); i++ ) {
       const auto& qp = qps[i];
-      if constexpr ( nDim == 2 ) {
-        if ( sectionType == SectionType::Axisymmetric )
-          stiffnessBound.addQuadraturePoint( axisymmetricB( qp ), 3, qp.J0xW );
-        else
-          stiffnessBound.addQuadraturePoint( localGeometryElement.B( qp.dNdX ), nDim, qp.J0xW );
-      }
-      else
-        stiffnessBound.addQuadraturePoint( localGeometryElement.B( qp.dNdX ), nDim, qp.J0xW );
+      stiffnessBound.addQuadraturePoint( strainOperatorAt( qp ), 3, qp.J0xW );
 
-      response waveSpeedResponse;
-      waveSpeedResponse.stress = qp.managedStateVars->stress;
-      waveSpeedResponse.KLocal.setZero();
-      waveSpeedResponse.c.setZero();
-      waveSpeedResponse.stateVars            = qp.managedStateVars->materialStateVars.data();
-      waveSpeedResponse.elasticEnergyDensity = qp.managedStateVars->elasticStrainEnergy / qp.J0xW;
-      waveSpeedResponse.dissipation          = qp.managedStateVars->dissipation / qp.J0xW;
-
-      const double c   = qp.material->getMaximumWaveSpeed( waveSpeedResponse );
+      const double c   = qp.material->getMaximumWaveSpeed( storedResponseAt( qp ) );
       const double rho = qp.material->getDensity( qp.managedStateVars->materialStateVars.data() );
       pWaveModulus = std::max( pWaveModulus, CriticalTimeStep::pWaveModulusOfQuadraturePoint( rho, c, elLabel, i ) );
     }
@@ -1726,23 +1574,14 @@ namespace Marmot::Discretizations::Elements {
 
       Eigen::VectorXd scratchStateVars = qp.managedStateVars->materialStateVars;
 
-      Eigen::Vector< double, nNonlocalVariables > K;
-      for ( int n = 0; n < nNonlocalVariables; n++ )
-        K( n ) = qp.N_K() * qK.segment( n * nNonLocalNodes, nNonLocalNodes );
+      MaterialResponse nonlocalResponse = storedResponseAt( qp );
+      nonlocalResponse.stateVars        = scratchStateVars.data();
 
-      response nonlocalResponse;
-      nonlocalResponse.stress = qp.managedStateVars->stress;
-      nonlocalResponse.KLocal.setZero();
-      nonlocalResponse.c.setZero();
-      nonlocalResponse.stateVars            = scratchStateVars.data();
-      nonlocalResponse.elasticEnergyDensity = qp.managedStateVars->elasticStrainEnergy / qp.J0xW;
-      nonlocalResponse.dissipation          = qp.managedStateVars->dissipation / qp.J0xW;
-
-      const increment noIncrement = { Marmot::Math::Vector6d::Zero(),
-                                      K,
-                                      Eigen::Vector< double, nNonlocalVariables >::Zero(),
-                                      0.0,
-                                      0.0 };
+      const MaterialIncrement noIncrement = { Marmot::Math::Vector6d::Zero(),
+                                              nonLocalFieldsAt( qp, qK ),
+                                              NonlocalValues::Zero(),
+                                              0.0,
+                                              0.0 };
 
       qp.material->computeStressExplicit( nonlocalResponse, noIncrement );
 
@@ -1816,8 +1655,8 @@ namespace Marmot::Discretizations::Elements {
                       << "element " << elLabel << ": the critical time step is bounded by the NON-LOCAL "
                       << "field (" << criticalTimeStep << " s), not by the mesh (" << mechanicalTimeStep
                       << " s). Mass scaling cannot raise it -- no density enters "
-                      << "that bound. Raise the micro-inertia m_k, which is the mass of this bound. It "
-                      << "is an element property in its own right, but it is capped at eta^2/4 by the "
+                      << "that bound. Raise the micro-inertia m_k of the material, which is the mass of this "
+                      << "bound. It is capped at eta^2/4 by the "
                       << "requirement that the field not ring, so raising it beyond that cap means "
                       << "raising the material's non-local viscosity eta with it. Reported once per "
                       << "element type." );
@@ -1843,7 +1682,8 @@ namespace Marmot::Discretizations::Elements {
                                    << __PRETTY_FUNCTION__ << ": assign both energy gradient outputs, or none." );
 
     if ( dElasticEnergy_dQ )
-      checkEnergyGradientSupport();
+      for ( const QuadraturePoint& qp : qps )
+        checkEnergyTangentsAreProvided( qp.material.get() );
 
     dElasticEnergy_dQOutput = dElasticEnergy_dQ;
     dDissipation_dQOutput   = dDissipation_dQ;
@@ -1851,19 +1691,13 @@ namespace Marmot::Discretizations::Elements {
 
   template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
   void GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
-    checkEnergyGradientSupport() const
+    checkEnergyTangentsAreProvided( const Material* material ) const
   {
-    for ( const auto& qp : qps ) {
-      if ( !qp.material )
-        throw std::invalid_argument( Marmot::Utilities::MakeString()
-                                     << __PRETTY_FUNCTION__ << ": element " << elLabel
-                                     << ": assign the material section before the energy gradient outputs." );
-      if ( !qp.energyTangentProvider )
-        throw std::invalid_argument( Marmot::Utilities::MakeString()
-                                     << __PRETTY_FUNCTION__ << ": element " << elLabel
-                                     << ": the material provides no energy tangents "
-                                        "(Marmot::Materials::GradientEnhancedHypoElasticEnergyTangentProvider)." );
-    }
+    if ( !dynamic_cast< const EnergyTangentProvider* >( material ) )
+      throw std::invalid_argument( Marmot::Utilities::MakeString()
+                                   << __PRETTY_FUNCTION__ << ": element " << elLabel
+                                   << ": energy gradients need a material that provides energy tangents "
+                                      "(Marmot::Materials::GradientEnhancedHypoElasticEnergyTangentProvider)." );
   }
 
   template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
@@ -1881,9 +1715,6 @@ namespace Marmot::Discretizations::Elements {
     Eigen::Map< RhsSized >     P_( P );
     Eigen::Ref< USizedVector > fU( P_.head( sizeDoFU ) );
 
-    // the boundary element of an axisymmetric element integrates over the ring; plane elements multiply by thickness
-    const bool axisymmetric = sectionType == SectionType::Axisymmetric;
-
     switch ( loadType ) {
 
     case Marmot::Discretizations::Elements::Element::Pressure: {
@@ -1893,13 +1724,13 @@ namespace Marmot::Discretizations::Elements {
                                                              elementFace,
                                                              nDim,
                                                              localGeometryElement.coordinates,
-                                                             axisymmetric );
+                                                             sectionType == SectionType::Axisymmetric );
 
       Eigen::VectorXd Pk = -p * boundaryEl.computeSurfaceNormalVectorialLoadVector();
 
-      if constexpr ( nDim == 2 )
-        if ( !axisymmetric )
-          Pk *= elementProperties[0]; // thickness
+      // the boundary element of an axisymmetric element integrates over the ring
+      if ( sectionType == SectionType::PlaneStress || sectionType == SectionType::PlaneStrain )
+        Pk *= elementProperties[0]; // thickness
 
       boundaryEl.assembleIntoParentVectorial( Pk, fU );
 
@@ -1915,40 +1746,38 @@ namespace Marmot::Discretizations::Elements {
   void GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
     setInitialConditions( StateTypes state, const double* values )
   {
-    if constexpr ( nDim > 1 ) {
-      switch ( state ) {
-      case Marmot::Discretizations::Elements::Element::GeostaticStress: {
-        for ( QuadraturePoint& qp : qps ) {
+    switch ( state ) {
+    case Marmot::Discretizations::Elements::Element::GeostaticStress: {
+      for ( QuadraturePoint& qp : qps ) {
 
-          XiSized coordAtGauss = localGeometryElement.NB( localGeometryElement.N( qp.xi ) ) *
-                                 localGeometryElement.coordinates;
+        XiSized coordAtGauss = localGeometryElement.NB( localGeometryElement.N( qp.xi ) ) *
+                               localGeometryElement.coordinates;
 
-          const double sigY1 = values[0];
-          const double sigY2 = values[2];
-          const double y1    = values[1];
-          const double y2    = values[3];
+        const double sigY1 = values[0];
+        const double sigY2 = values[2];
+        const double y1    = values[1];
+        const double y2    = values[3];
 
-          using namespace Math;
-          qp.managedStateVars->stress( 1 ) = linearInterpolation( coordAtGauss[1], y1, y2, sigY1, sigY2 ); // sigma_y
-          qp.managedStateVars->stress( 0 ) = values[4] * qp.managedStateVars->stress( 1 );                 // sigma_x
-          qp.managedStateVars->stress( 2 ) = values[5] * qp.managedStateVars->stress( 1 );                 // sigma_z
-        }
-        break;
+        using namespace Math;
+        qp.managedStateVars->stress( 1 ) = linearInterpolation( coordAtGauss[1], y1, y2, sigY1, sigY2 ); // sigma_y
+        qp.managedStateVars->stress( 0 ) = values[4] * qp.managedStateVars->stress( 1 );                 // sigma_x
+        qp.managedStateVars->stress( 2 ) = values[5] * qp.managedStateVars->stress( 1 );                 // sigma_z
       }
-      case Marmot::Discretizations::Elements::Element::MarmotMaterialStateVars: {
-        throw std::invalid_argument( "Please use initializeStateVars directly on material" );
+      break;
+    }
+    case Marmot::Discretizations::Elements::Element::MarmotMaterialStateVars: {
+      throw std::invalid_argument( "Please use initializeStateVars directly on material" );
+    }
+    case Marmot::Discretizations::Elements::Element::MarmotMaterialInitialization: {
+      for ( QuadraturePoint& qp : qps ) {
+        qp.material->initializeYourself( qp.managedStateVars->materialStateVars.data(),
+                                         static_cast< int >( qp.managedStateVars->materialStateVars.size() ) );
       }
-      case Marmot::Discretizations::Elements::Element::MarmotMaterialInitialization: {
-        for ( QuadraturePoint& qp : qps ) {
-          qp.material->initializeYourself( qp.managedStateVars->materialStateVars.data(),
-                                           static_cast< int >( qp.managedStateVars->materialStateVars.size() ) );
-        }
-        break;
-      }
-      default:
-        throw std::invalid_argument( Marmot::Utilities::MakeString()
-                                     << __PRETTY_FUNCTION__ << ": invalid initial condition" );
-      }
+      break;
+    }
+    default:
+      throw std::invalid_argument( Marmot::Utilities::MakeString()
+                                   << __PRETTY_FUNCTION__ << ": invalid initial condition" );
     }
   }
 
