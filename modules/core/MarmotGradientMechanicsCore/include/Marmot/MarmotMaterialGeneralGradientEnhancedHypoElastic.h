@@ -32,7 +32,6 @@
 #include "Marmot/MarmotTypedefs.h"
 #include <algorithm>
 #include <cmath>
-#include <functional>
 #include <stdexcept>
 #include <vector>
 
@@ -145,6 +144,25 @@ namespace Marmot::Materials {
         dcddStrain = Eigen::Matrix< double, nNonlocalVariables, 6 >::Zero();
     };
 
+    /// @brief The condensation of a 3D tangent to plane stress.
+    using PlaneStressCondensation = Marmot::ContinuumMechanics::ReducedStress::Condensation< 3, 3 >;
+
+    /**
+     * @brief Derivatives of the 3D strain in plane stress, where the free strains \f$\varepsilon_{33}, \gamma_{13},
+     * \gamma_{23}\f$ follow from the in-plane strain and the nonlocal variables.
+     * @details The total derivatives of a quantity \f$y( \boldsymbol\varepsilon, \knl )\f$ in plane stress are
+     * \f$\frac{\partial y}{\partial \boldsymbol\varepsilon} \frac{\partial \boldsymbol\varepsilon}{\partial
+     * \boldsymbol\varepsilon_p}\f$ and \f$\frac{\partial y}{\partial \knl} + \frac{\partial y}{\partial
+     * \boldsymbol\varepsilon} \frac{\partial \boldsymbol\varepsilon}{\partial \knl}\f$.
+     */
+    struct planeStressStrainSensitivity {
+      /// @brief 3D strain wrt the in-plane strain, in the columns 11, 22 and 12; the other columns are zero.
+      Marmot::Math::Matrix6d dStrain_dStrainInPlane = Marmot::Math::Matrix6d::Zero();
+      /// @brief 3D strain wrt the nonlocal variables.
+      Eigen::Matrix< double, 6, nNonlocalVariables >
+        dStrain_dK = Eigen::Matrix< double, 6, nNonlocalVariables >::Zero();
+    };
+
     /**
      * @brief Layout of the state variables for the material model.
      * @note Must be defined in derived classes to specify the structure and organization of the state variables used in
@@ -186,24 +204,21 @@ namespace Marmot::Materials {
      * @brief Compute the plane stress response of the material model.
      * @param[in,out] res Reference to the response struct to be filled with the computed stress and other response
      * variables.
-     * @param[in,out] tan Reference to the tangents struct to be filled with the algorithmic tangents of the converged
-     * 3D state; the condensation to plane stress is left to the caller
-     * (Marmot::ContinuumMechanics::ReducedStress::condense()).
+     * @param[in,out] tan Reference to the tangents struct to be filled with the algorithmic tangents in plane stress:
+     * the derivatives with respect to the strain are those with respect to the in-plane strain (the columns 33, 13 and
+     * 23 are zero), and all first derivatives include the change of the free strains.
      * @param[in] inc Reference to the increment struct containing the strain increment, nonlocal variable increments,
      * and time information.
      *
-     * The default implementation is iteratePlaneStress() around computeStress(): \f$\sigma_{33} = \sigma_{13} =
+     * The default implementation is iteratePlaneStress() around computeStress(), followed by
+     * condensePlaneStressTangents(): \f$\sigma_{33} = \sigma_{13} =
      * \sigma_{23} = 0\f$ for the prescribed in-plane strain increment. Derived classes can override this method if a
      * different approach for plane stress computation is desired.
      */
     virtual void computePlaneStress( response& res, tangents& tan, const increment& inc ) const
     {
-      using namespace std::placeholders;
-      iteratePlaneStress( stateLayout.totalSize(),
-                          res,
-                          tan,
-                          inc,
-                          std::bind( &MaterialGradientEnhancedHypoElastic::computeStress, this, _1, _2, _3 ) );
+      const auto condensation = iteratePlaneStress( res, tan, inc );
+      condensePlaneStressTangents( tan, condensation );
     }
 
     /**
@@ -211,11 +226,13 @@ namespace Marmot::Materials {
      * @tparam ComputeStress3D Callable with the signature of computeStress().
      * @param nStateVars Number of state variables of the material.
      * @param[in,out] res Response, as for computePlaneStress().
-     * @param[in,out] tan Tangents of the last call of @p computeStress3D, i.e., of the converged 3D state.
+     * @param[in,out] tan Tangents of the last call of @p computeStress3D, i.e., of the converged 3D state; see
+     * condensePlaneStressTangents().
      * @param[in] inc Increment, as for computePlaneStress(): its components \f$\Delta\varepsilon_{11},
      * \Delta\varepsilon_{22}, \Delta\gamma_{12}\f$ are prescribed, its \f$\Delta\gamma_{13}, \Delta\gamma_{23}\f$ are
      * the initial guess (zero from the elements), and \f$\Delta\varepsilon_{33}\f$ starts from the isochoric guess.
      * @param computeStress3D The 3D stress update, e.g., a variant of computeStress() with additional outputs.
+     * @return The condensation of the converged 3D tangent.
      * @details Marmot::ContinuumMechanics::ReducedStress::computeReducedStress() with the free components
      * \f$\sigma_{33} = \sigma_{13} = \sigma_{23} = 0\f$; every call of @p computeStress3D starts from the response and
      * the state variables of the start of the increment. The last call of @p computeStress3D is the one at the
@@ -224,13 +241,13 @@ namespace Marmot::Materials {
      * the start of the increment.
      */
     template < typename ComputeStress3D >
-    static void iteratePlaneStress( int               nStateVars,
-                                    response&         res,
-                                    tangents&         tan,
-                                    const increment&  inc,
-                                    ComputeStress3D&& computeStress3D )
+    static PlaneStressCondensation iteratePlaneStress( int               nStateVars,
+                                                       response&         res,
+                                                       tangents&         tan,
+                                                       const increment&  inc,
+                                                       ComputeStress3D&& computeStress3D )
     {
-      using namespace Marmot::ContinuumMechanics;
+      using namespace Marmot::ContinuumMechanics::ReducedStress;
 
       Eigen::Map< Eigen::VectorXd > stateVars( res.stateVars, nStateVars );
       const Eigen::VectorXd         stateVarsOld = stateVars;
@@ -253,16 +270,67 @@ namespace Marmot::Materials {
       dStrain( 2 )                   = -inc.dStrain( 0 ) - inc.dStrain( 1 );
 
       try {
-        ReducedStress::computeReducedStress( stressUpdate3D,
-                                             dStrain,
-                                             ReducedStress::planeStressPrescribed,
-                                             ReducedStress::planeStressFree );
+        return computeReducedStress( stressUpdate3D, dStrain, planeStressPrescribed, planeStressFree );
       }
       catch ( const Marmot::Utilities::StressUpdateFailed& ) {
         res       = resOld;
         stateVars = stateVarsOld;
         throw;
       }
+    }
+
+    /**
+     * @brief The plane stress iteration around computeStress().
+     * @param[in,out] res Response, as for computePlaneStress().
+     * @param[in,out] tan Tangents of the converged 3D state.
+     * @param[in] inc Increment, as for computePlaneStress().
+     * @return The condensation of the converged 3D tangent.
+     */
+    PlaneStressCondensation iteratePlaneStress( response& res, tangents& tan, const increment& inc ) const
+    {
+      return iteratePlaneStress( stateLayout.totalSize(),
+                                 res,
+                                 tan,
+                                 inc,
+                                 [this]( response& res3D, tangents& tan3D, const increment& inc3D ) {
+                                   computeStress( res3D, tan3D, inc3D );
+                                 } );
+    }
+
+    /**
+     * @brief Condense the tangents of the converged 3D state to plane stress: from the partial derivatives with
+     * respect to the 3D strain to the total ones with respect to the in-plane strain and the nonlocal variables.
+     * @param[in,out] tan The tangents from iteratePlaneStress(); on output as for computePlaneStress(). The second
+     * derivative d2cddK2 is not changed.
+     * @param[in] condensation The condensation from iteratePlaneStress().
+     * @return The sensitivity of the 3D strain, to condense the derivatives of further quantities.
+     * @throws Marmot::Utilities::StressUpdateFailed if the free strains cannot compensate the change of the free
+     * stresses with the nonlocal variables (Marmot::ContinuumMechanics::ReducedStress::freeStrainSensitivity()).
+     */
+    static planeStressStrainSensitivity condensePlaneStressTangents( tangents&                      tan,
+                                                                     const PlaneStressCondensation& condensation )
+    {
+      using namespace Marmot::ContinuumMechanics::ReducedStress;
+
+      const Eigen::Matrix< double, 3, nNonlocalVariables > dStressFree_dK = tan.dStressddK( planeStressFree,
+                                                                                            Eigen::placeholders::all );
+
+      planeStressStrainSensitivity sensitivity;
+      auto& [dStrain_dStrainInPlane, dStrain_dK] = sensitivity;
+
+      dStrain_dStrainInPlane( planeStressPrescribed, planeStressPrescribed ).setIdentity();
+      dStrain_dStrainInPlane( planeStressFree, planeStressPrescribed ) = condensation.dStrainF_dStrainP;
+      dStrain_dK( planeStressFree, Eigen::placeholders::all ) = freeStrainSensitivity( condensation, dStressFree_dK );
+
+      tan.dStressddK += tan.dStressddStrain * dStrain_dK;
+      tan.dKLocalddK += tan.dKLocalddStrain * dStrain_dK;
+      tan.dcddK += tan.dcddStrain * dStrain_dK;
+
+      tan.dStressddStrain *= dStrain_dStrainInPlane;
+      tan.dKLocalddStrain *= dStrain_dStrainInPlane;
+      tan.dcddStrain *= dStrain_dStrainInPlane;
+
+      return sensitivity;
     }
 
     /**
@@ -273,13 +341,13 @@ namespace Marmot::Materials {
      * and time information.
      *
      * This method can be used when only the plane stress response is needed without the tangents, e.g., for explicit
-     * dynamics. The default implementation calls the `computePlaneStress` method ignoring the tangents.
-     * This method maybe overridden in derived classes if a different approach for plane stress computation is desired.
+     * dynamics. The default implementation is iteratePlaneStress() around computeStress(), without the condensation of
+     * the tangents. A class that overrides computePlaneStress() overrides this method consistently.
      */
     virtual void computePlaneStressExplicit( response& res, const increment& inc ) const
     {
       tangents tan;
-      computePlaneStress( res, tan, inc );
+      iteratePlaneStress( res, tan, inc );
     }
 
     /**
