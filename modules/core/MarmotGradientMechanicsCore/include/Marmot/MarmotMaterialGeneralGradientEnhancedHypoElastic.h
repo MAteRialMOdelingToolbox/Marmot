@@ -134,6 +134,15 @@ namespace Marmot::Materials {
       /// @brief Second derivative of nonlocal interaction parameters with respect to nonlocal variables.
       Eigen::Matrix< double, nNonlocalVariables, nNonlocalVariables >
         d2cddK2 = Eigen::Matrix< double, nNonlocalVariables, nNonlocalVariables >::Zero();
+      /**
+       * @brief Algorithmic tangent matrix relating the increment of the nonlocal interaction parameters to the
+       * increment of strain.
+       * @details Nonzero for an interaction parameter that depends on the local state, e.g., on a damage variable
+       * driven by the strain; zero, the default, for an interaction parameter that depends at most on the nonlocal
+       * variables.
+       */
+      Eigen::Matrix< double, nNonlocalVariables, 6 >
+        dcddStrain = Eigen::Matrix< double, nNonlocalVariables, 6 >::Zero();
     };
 
     /**
