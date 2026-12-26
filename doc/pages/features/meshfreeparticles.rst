@@ -361,8 +361,8 @@ pattern). The abbreviations denote what the code does:
        particle center stabilizes the nodal integration, with smoothed second derivatives of the shape functions.
        Combined with SQCNI or SNNI smoothing, e.g., ``SQCNIxNSNI``; see :doc:`naturallystabilizednodalintegration`.
    * - VNSNI
-     - **Viscous NSNI** (V-NSNI): NSNI with a stress gradient that is not stored but viscous, for softening materials;
-       see :doc:`naturallystabilizednodalintegration`.
+     - **Viscous NSNI** (V-NSNI): NSNI with a stress gradient that is not stored but viscous, for softening materials
+       and for impact or cyclic loading of materials that yield; see :doc:`naturallystabilizednodalintegration`.
    * - SDI
      - **Subdomain integration** (:cpp:class:`Marmot::Discretizations::Meshfree::GenericSDIParticle`): the particle domain is
        subdivided into :math:`2^{n_\text{dim}}` subdomains, each an integration point with its own material point

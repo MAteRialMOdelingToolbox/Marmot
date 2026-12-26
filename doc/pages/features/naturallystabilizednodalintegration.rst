@@ -22,11 +22,12 @@ There is one implementation for all particle families,
      - ``...xNSNI/...``
      - stored from increment to increment
        (:cpp:class:`Marmot::Discretizations::Meshfree::NSNI::StoredStressGradient`): a stiffness
-     - materials without softening; displacement particles
+     - elastic and hardening materials under monotonic loading; displacement particles
    * - **V-NSNI**
      - ``...xVNSNI/...``
      - viscous (:cpp:class:`Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient`): a damping
-     - softening materials; displacement and gradient-enhanced particles
+     - softening materials, and impact or cyclic loading of materials that yield; displacement and gradient-enhanced
+       particles
 
 The force
 ---------
@@ -99,8 +100,20 @@ the material tangent,
    \mathbb C = \frac{\partial\boldsymbol\tau}{\partial\Delta\boldsymbol F} ,
 
 with the rotation :math:`\Delta\boldsymbol R` of the polar decomposition of :math:`\Delta\boldsymbol F`. For a linear
-material, it is the gradient of the stress itself, however the deformation is divided into increments. If the material
-softens, the stored stress gradient does not follow the stress of the particle to zero.
+material, it is the gradient of the stress itself, however the deformation is divided into increments.
+
+The stored stress gradient does not follow the yield surface, though. If a second gradient builds up while the particle
+is elastic and decays while it yields, it is stored with the elastic tangent :math:`\mathbb C^\mathrm{e}` and released
+with the smaller elastoplastic one :math:`\mathbb C^\mathrm{ep}`. For small strains, the stabilization then returns
+
+.. math::
+
+   \frac{1}{2}\,\boldsymbol H : \left( \mathbb C^\mathrm{e} - \mathbb C^\mathrm{ep} \right) : \boldsymbol H
+
+more work than was put in (the last indices of the two :math:`\boldsymbol H` are contracted with
+:math:`\boldsymbol M^Y/J_Y`), with a hardening material as well as with a softening one. In the opposite order, the same
+amount is lost. A monotonic loading has few such cycles, an impact has many. Watch the state ``NSNI work``: a negative
+value means that the stabilization has created energy.
 
 **V-NSNI** stores no stress gradient. It charges the *rate* of the second gradient, with the stiffness of the material
 over a relaxation time :math:`\theta`,
@@ -129,10 +142,20 @@ with the tangent of the undeformed material; :math:`h` is the edge length of a s
 In the **implicit scheme**, :math:`\theta` has to be set with the property ``NSNI relaxation time``; a particle without
 it is refused. The time of a wave is so short against the time in which a quasi-static loading grows that
 :math:`(\theta/\Delta t)\,\mathbb C^+_n` would vanish and leave the particle without a stabilization. Time is a parameter
-of the loading here, and :math:`\theta` is set relative to it: a loading that moves with the velocity :math:`v` needs
-:math:`\theta \sim (f/E)\, h/v`, with the strength :math:`f` and Young's modulus :math:`E` of the material. The stresses
-of the stabilization are then of the order of the strength where the deformation localizes in a row of particles, and
-much smaller elsewhere.
+of the loading here, and :math:`\theta` is set relative to it,
+
+.. math::
+
+   \theta = \kappa\,\frac{f}{E}\,\frac{\ell}{v} , \qquad \kappa \approx 1 ,
+
+with the strength :math:`f` and Young's modulus :math:`E` of the material, the velocity :math:`v` of the loading and the
+width :math:`\ell` of the zone in which the deformation localizes. For a nonlocal material, :math:`\ell` is its length;
+for a bar that necks, half the width of the bar. The localized deformation strains this zone at the rate :math:`v/\ell`,
+and a pattern that grows at the same rate causes a stress of the order of :math:`f`: enough to suppress it. The width is
+not the size of the particles, so :math:`\theta` does not change with it.
+
+The implicit scheme with V-NSNI therefore needs a loading with a known velocity. With an arc length control, the
+pseudo-time nearly stops after the peak load, and the damping acts like a stiff penalty.
 
 Tangent
 -------
@@ -191,8 +214,9 @@ The property follows those of the SQCNI particle. The state variables follow the
      - :math:`\partial\tau_{ij}/\partial x_k` at the index :math:`k + n_\mathrm{dim}\,(j + n_\mathrm{dim}\,i)`
    * - ``NSNI work``
      - the work of the stabilization forces, summed over the increments, with the mean of the forces at both ends of an
-       increment. For NSNI it is the energy stored in the stabilization, less what softening has taken out of it; for
-       V-NSNI it is the energy dissipated by it.
+       increment. For NSNI it is the energy stored in the stabilization as long as the particle is elastic; once it
+       yields or softens, the energy lost or created by the change of its tangent is included. For V-NSNI it is the
+       energy dissipated by the stabilization.
 
 Adding another stress gradient
 ------------------------------

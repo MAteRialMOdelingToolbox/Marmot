@@ -1040,6 +1040,32 @@ namespace {
     I.eye();
     return I;
   }
+
+  // the work of a stabilization, as the particle sums it up, for the second gradient H, applied with the first tangent
+  // of the material and removed with the second one, at small strains
+  template < typename StressGradient >
+  double workOfACycle( StressGradient&                    method,
+                       double*                            state,
+                       const std::array< Tensor2222, 2 >& tangents,
+                       const Tensor222&                   H )
+  {
+    using namespace Marmot::Math::Tensors::FastorIndices;
+    using ijmM = Fastor::Index< i_, j_, m_, M_ >;
+    using mMK  = Fastor::Index< m_, M_, K_ >;
+
+    double    work = 0.0;
+    Tensor222 g( 0.0 ), increment = H;
+    for ( const Tensor2222& tangent : tangents ) {
+      method.startIncrement( state, 0.5 );
+      const Tensor222 g_np = method.carriedOver( g, identity() ) +
+                             Fastor::einsum< ijmM, mMK >( method.modulus( tangent ), increment );
+      method.finishIncrement( state, tangent, identity() );
+      work += NSNI::workOfStabilization< 2 >( Tensor222( 0.5 * ( g + g_np ) ), increment, identity(), identity() );
+      g         = g_np;
+      increment = -H;
+    }
+    return work;
+  }
 } // namespace
 
 void testPositivePartOfTheTangentOfNSNI()
@@ -1156,6 +1182,41 @@ void testViscousStressGradientOfNSNI()
   }
 }
 
+void testWorkOfACycleOfNSNI()
+{
+  // the elastic tangent and a smaller, still positive one of a particle that yields and hardens
+  const Tensor2222 elastic = elasticTangent( 7.0 ), plastic = elasticTangent( 2.0 );
+  Tensor222        H( 0.0 );
+  H( 0, 0, 0 ) = 0.3;
+  H( 0, 0, 1 ) = -0.2;
+  H( 1, 1, 0 ) = 0.1;
+
+  // 1/2 H : ( elastic - plastic ) : H, which differ by 5 in the pair (0, 0)
+  const double difference = 0.5 * 5.0 * ( 0.3 * 0.3 + 0.2 * 0.2 );
+
+  // NSNI: an elastic cycle is closed; stored elastically and released while the particle yields, more work is returned
+  // than was put in; in the opposite order, the same amount is lost
+  NSNI::StoredStressGradient< 2 > nsni;
+  throwExceptionOnFailure( std::abs( workOfACycle( nsni, nullptr, { elastic, elastic }, H ) ) < 1e-14,
+                           "an elastic cycle of NSNI is closed" );
+  throwExceptionOnFailure( checkIfEqual( workOfACycle( nsni, nullptr, { elastic, plastic }, H ), -difference, 1e-14 ),
+                           "NSNI returns more work than was put in" );
+  throwExceptionOnFailure( checkIfEqual( workOfACycle( nsni, nullptr, { plastic, elastic }, H ), difference, 1e-14 ),
+                           "NSNI loses work in the opposite order" );
+
+  // V-NSNI stores nothing that it could return: it dissipates in each of these cycles
+  using VNSNI = NSNI::ViscousStressGradient< 2 >;
+  VNSNI vnsni;
+  vnsni.setProperty( VNSNI::relaxationTimeName, 1.0 );
+  for ( const auto& tangents : { std::array< Tensor2222, 2 >{ elastic, elastic },
+                                 std::array< Tensor2222, 2 >{ elastic, plastic },
+                                 std::array< Tensor2222, 2 >{ plastic, elastic } } ) {
+    std::array< double, VNSNI::nStateVars > state;
+    vnsni.finishIncrement( state.data(), elastic, identity() );
+    throwExceptionOnFailure( workOfACycle( vnsni, state.data(), tangents, H ) > 0.0, "V-NSNI dissipates" );
+  }
+}
+
 int main()
 {
   auto testFunctions = std::vector< std::function< void() > >{ testMonomialBasis,
@@ -1177,7 +1238,8 @@ int main()
                                                                testStiffnessVisitorsOnAnyDofsPerNode,
                                                                testPositivePartOfTheTangentOfNSNI,
                                                                testStoredStressGradientOfNSNI,
-                                                               testViscousStressGradientOfNSNI };
+                                                               testViscousStressGradientOfNSNI,
+                                                               testWorkOfACycleOfNSNI };
   executeTestsAndCollectExceptions( testFunctions );
   return 0;
 }

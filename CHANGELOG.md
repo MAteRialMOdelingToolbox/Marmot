@@ -7,14 +7,15 @@ All notable changes to Marmot are documented in this file. The format follows
 ## [Unreleased]
 
 ### Added
-- V-NSNI, the naturally stabilized nodal integration with a viscous stress gradient, for softening materials: the
-  particles `Displacement...xVNSNI/...` and `GradientEnhanced...FiniteStrain...xVNSNI/...`. The stabilization is a
-  damping: the positive part of the material tangent of the last accepted state, times a relaxation time, on the rate of
-  the second gradient of the displacement. It stores no stress gradient, dissipates and does not depend on the size of
-  the time increments, as long as the particle rotates little in each of them. In the explicit scheme, the relaxation
-  time is the time a longitudinal wave takes through the particle unless the property `NSNI relaxation time` sets it.
-  The implicit scheme refuses a particle without this property: the time of a wave is so short against the loading time
-  that the particle would hardly be stabilized.
+- V-NSNI, the naturally stabilized nodal integration with a viscous stress gradient, for softening materials and for
+  impact or cyclic loading of materials that yield: the particles `Displacement...xVNSNI/...` and
+  `GradientEnhanced...FiniteStrain...xVNSNI/...`. The stabilization is a damping: the positive part of the material
+  tangent of the last accepted state, times a relaxation time, on the rate of the second gradient of the displacement.
+  It stores no stress gradient, dissipates and does not depend on the size of the time increments, as long as the
+  particle rotates little in each of them. In the explicit scheme, the relaxation time is the time a longitudinal wave
+  takes through the particle unless the property `NSNI relaxation time` sets it. The implicit scheme refuses a particle
+  without this property: the time of a wave is so short against the loading time that the particle would hardly be
+  stabilized.
 - `Particle::checkImplicitIncrementIsPossible()` refuses a particle that takes no implicit increment, whatever its size
   is: a deactivated one, or a V-NSNI particle without its relaxation time. A host calls it to tell such a refusal from
   an increment that failed and may succeed with a smaller size.
@@ -355,9 +356,11 @@ All notable changes to Marmot are documented in this file. The format follows
 - **Breaking**, **Results** NSNI (`Displacement...xNSNI/...`) stores the stress gradient of the stabilization from
   increment to increment, rotated with the particle, as in the paper of Hillman and Chen (2016). So far, only the stress
   gradient of the last increment entered the force, so the stabilization vanished with the size of the increments
-  (#208). The state variables of these particles gain the stored stress gradient and the work of the stabilization, and
-  those of all displacement particles but the SDI ones the entry `deactivated`: a checkpoint written before cannot be
-  restored.
+  (#208). NSNI is for elastic and hardening materials under monotonic loading: a stress gradient that is stored
+  elastically and released while the particle yields returns more work than was put in, which the new state `NSNI work`
+  shows by a negative value. The state variables of these particles gain the stored stress gradient and the work of the
+  stabilization, and those of all displacement particles but the SDI ones the entry `deactivated`: a checkpoint written
+  before cannot be restored.
 - **Breaking** for hosts: `addBoundOfAbsoluteStiffnessTimes()` and `AbsoluteStiffnessBound` take a second array for the
   bound of the damping, and the time increment.
 - **Breaking:** The materials own a copy of their properties: the bases `MaterialHypoElastic`, `MaterialFiniteStrain`,

@@ -150,9 +150,13 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
    *   \frac{\partial \boldsymbol{\tau}}{\partial \Delta\boldsymbol{F}} : \nabla\nabla \Delta\boldsymbol{x} ,
    * @f]
    * with the rotation @f$ \Delta\boldsymbol{R} @f$ of the increment (rotationOf()). The stabilization is a stiffness:
-   * it stores energy and pushes a zero-energy mode back. The method is made for materials that harden. When a material
-   * softens, its tangent no longer unloads what was stored before, and the stored stress gradient loads the crack:
-   * ViscousStressGradient stores nothing.
+   * it stores energy and pushes a zero-energy mode back. The method is made for elastic and hardening materials under
+   * monotonic loading. The stored stress gradient does not follow the yield surface: what was stored with the elastic
+   * tangent @f$ \mathbb{C}^\mathrm{e} @f$ and is released with the elastoplastic one @f$ \mathbb{C}^\mathrm{ep} @f$
+   * returns @f$ \frac{1}{2} \boldsymbol{H} : (\mathbb{C}^\mathrm{e} - \mathbb{C}^\mathrm{ep}) : \boldsymbol{H} @f$
+   * more work than was put in, with @f$ \boldsymbol{H} = \nabla\nabla \Delta\boldsymbol{x} @f$. For softening
+   * materials, and for impact or cyclic loading of materials that yield, use ViscousStressGradient, which stores
+   * nothing.
    *
    * @tparam nDim Spatial dimension.
    */
@@ -234,9 +238,10 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
    *
    * The implicit scheme is for loadings that are slow against this time, and with @f$ \theta = h / c @f$ a particle
    * would hardly be stabilized. There, the relaxation time has to be set (checkPropertiesOfImplicitScheme()), in the
-   * time unit of the analysis. A loading that moves with the velocity @f$ v @f$ needs @f$ \theta \sim (f / E)\, h / v
-   * @f$, with the strength @f$ f @f$ and Young's modulus @f$ E @f$: then the stresses of the stabilization are of the
-   * order of the strength where the deformation localizes in a row of particles, and much smaller elsewhere.
+   * time unit of the analysis: @f$ \theta = \kappa\, (f / E)\, \ell / v @f$ with @f$ \kappa \approx 1 @f$, the
+   * strength @f$ f @f$, Young's modulus @f$ E @f$, the velocity @f$ v @f$ of the loading and the width @f$ \ell @f$ of
+   * the zone in which the deformation localizes. The localized deformation strains this zone at the rate @f$ v / \ell
+   * @f$, and a pattern that grows at the same rate causes a stress of the order of @f$ f @f$.
    *
    * @tparam nDim Spatial dimension.
    */
@@ -285,9 +290,10 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
         throw std::logic_error(
           Marmot::Utilities::MakeString()
           << "set the property \"" << relaxationTimeName
-          << "\" of the V-NSNI particles, e.g. to ( strength / Young's modulus ) * particle size / loading velocity. "
-             "Its default, the time of a wave through the particle, is made for the explicit scheme: it is so short "
-             "against the loading time of an implicit analysis that the particles would hardly be stabilized" );
+          << "\" of the V-NSNI particles, e.g. to ( strength / Young's modulus ) * width of the zone in which the "
+             "deformation localizes / loading velocity. Its default, the time of a wave through the particle, is made "
+             "for the explicit scheme: it is so short against the loading time of an implicit analysis that the "
+             "particles would hardly be stabilized" );
     }
 
     /**
