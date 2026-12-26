@@ -573,31 +573,21 @@ namespace Marmot::Discretizations::Elements {
 
     /**
      * @brief Compute the critical time step for explicit dynamics.
-     * @param[out] criticalTimeStep Computed critical time step.
+     * @param[out] criticalTimeStep The smaller one of the limits of the displacement field and of the non-local fields.
      * @param[in] QTotal Total (current) degrees of freedom of the element.
-     * @details The displacement field's limit is the element's own eigenvalue bound \f$2 / \omega_{\max}\f$, from
-     * the strain operator the element integrates with (the axisymmetric one with its hoop row) and the displacement
-     * block of the lumped mass computeLumpedInertia() assembles, for an isotropic material with the largest P-wave
-     * modulus \f$\rho c^2\f$ of the quadrature points; see Marmot::Discretizations::Elements::CriticalTimeStep. It
-     * holds for every element order and quadrature rule.
+     * @details The limit of the displacement field is \f$2 / \omega_{\max}\f$ of the element itself, with the strain
+     * operator and the lumped mass it integrates with, and for an isotropic material with the largest P-wave modulus
+     * \f$\rho c^2\f$ of the quadrature points; see Marmot::Discretizations::Elements::CriticalTimeStep.
      *
-     * @details Where the non-local field carries a micro-inertia the returned increment is the
-     * minimum of the mechanical estimate above and the non-local field's own limit. That one is
-     * NOT an \f$l/c\f$ estimate: it is a Gershgorin bound on the largest eigenvalue of
-     * \f$\mathbf{M}_k^{-1}\mathbf{K}_k\f$, built from the micro-inertia that is actually
-     * assembled and from both parts of the non-local operator -- the reaction term and the
-     * Laplacian. Both matter. Dropping the reaction term loses the ceiling the field has on a mesh
-     * coarser than its own internal length, and using \f$h/c_k\f$ with the continuum wave speed
-     * \f$c_k = \sqrt{c/m_k}\f$ overestimates the limit by the square root of the discrete
-     * Laplacian's eigenvalue constant, roughly a factor of two to three for a hexahedron. The
-     * damping the non-local viscosity provides is accounted for by the usual central-difference
-     * factor \f$\sqrt{1+\zeta^2}-\zeta\f$, which only ever lowers the result.
-     *
-     * The bound is an upper bound on the eigenvalue and therefore a lower bound on the increment,
-     * i.e. it errs safe. It is tight exactly where it has to be, on the Laplacian part that
-     * dominates once the element is smaller than the internal length; on the reaction part it is
-     * loose by up to a factor of three in the eigenvalue, which costs nothing there because that
-     * part is then negligible.
+     * A non-local field with a micro-inertia \f$m_k\f$ has a limit of its own, with the operator
+     * \f$\mathbf{K}_k = \sum_{qp} (\mathbf{N}_k^\mathsf{T} \mathbf{N}_k + c\, \partial_\mathbf{x}
+     * \mathbf{N}_k^\mathsf{T}\, \partial_\mathbf{x} \mathbf{N}_k)\, J_0 w\f$ and the lumped micro-inertia
+     * \f$\mathbf{M}_k\f$ and damping \f$\mathbf{C}_k\f$,
+     * \f[ \Delta t = \min_i \frac{2}{\omega_i} \left( \sqrt{1 + \zeta_i^2} - \zeta_i \right), \qquad
+     * \omega_i^2 = \frac{\sum_j |K_{k,ij}|}{M_{k,i}}, \qquad \zeta_i = \frac{C_{k,i}}{2\, M_{k,i}\, \omega_i}\, . \f]
+     * \f$\max_i \omega_i^2\f$ bounds the largest eigenvalue of \f$\mathbf{M}_k^{-1} \mathbf{K}_k\f$ from above
+     * (Gershgorin), so the limit is safe. A field without micro-inertia is first order in time; its limit is not
+     * checked.
      */
     void computeCriticalTimeStepForExplicitDynamics( double& criticalTimeStep, const double* QTotal ) override;
 
@@ -774,6 +764,54 @@ namespace Marmot::Discretizations::Elements {
         return qp.N_K();
       }
     }
+
+    /**
+     * @brief Critical time step of the displacement field.
+     * @param lumpedInertia The assembled lumped inertia of the element.
+     * @return CriticalTimeStep::IsotropicElasticStiffnessBound with the largest wave speed of the quadrature points.
+     */
+    double criticalTimeStepOfTheDisplacementField( const RhsSized& lumpedInertia ) const;
+
+    /**
+     * @brief Critical time step of the non-local fields that carry a micro-inertia.
+     * @param lumpedInertia The assembled lumped inertia of the element.
+     * @param QTotal Total degrees of freedom.
+     * @return The smallest one, infinity if no field carries a micro-inertia: a field that is first order in time is
+     * not integrated by the central difference method.
+     */
+    double criticalTimeStepOfTheNonLocalFields( const RhsSized& lumpedInertia, const double* QTotal );
+
+    /**
+     * @brief The interaction parameters \f$c\f$ at the current state, from a material update without an increment,
+     * since the material does not store them.
+     * @param qp The quadrature point.
+     * @param qK The nodal values of all non-local fields, field-wise.
+     * @return The parameter of each field.
+     */
+    NonlocalValues interactionParametersAt( const QuadraturePoint&                  qp,
+                                            const Eigen::Ref< const KSizedVector >& qK ) const
+    {
+      // the update works on a copy of the material's state, so it leaves no trace
+      Eigen::VectorXd  stateVars = qp.managedStateVars->materialStateVars;
+      MaterialResponse res       = storedResponseAt( qp );
+      res.stateVars              = stateVars.data();
+
+      const MaterialIncrement noIncrement = { Marmot::Math::Vector6d::Zero(),
+                                              nonLocalFieldsAt( qp, qK ),
+                                              NonlocalValues::Zero(),
+                                              0.0,
+                                              0.0 };
+      qp.material->computeStressExplicit( res, noIncrement );
+      return res.c;
+    }
+
+    /**
+     * @brief Warn, once per element type, that a non-local field and not the displacement field bounds the time step:
+     * the two are raised by different means.
+     * @param nonLocalTimeStep The critical time step of the non-local fields.
+     * @param displacementTimeStep The critical time step of the displacement field.
+     */
+    void warnThatTheNonLocalFieldGoverns( double nonLocalTimeStep, double displacementTimeStep ) const;
 
     /**
      * @brief Values of the non-local fields at a quadrature point.
@@ -1413,162 +1451,87 @@ namespace Marmot::Discretizations::Elements {
   void GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
     computeCriticalTimeStepForExplicitDynamics( double& criticalTimeStep, const double* QTotal )
   {
-    /* The displacement field's limit: the element's own eigenvalue bound, from the strain operator it integrates its
-     * internal force with and the displacement block of the lumped mass it assembles; see
-     * Marmot::Discretizations::Elements::CriticalTimeStep. The non-local field is handled separately below, and only
-     * where it has been made second order in time: a first-order non-local field has a forward-Euler limit set by its
-     * viscosity against the Helmholtz operator, which is a different formula, is not a wave speed, and is still not
-     * checked anywhere. */
-    Discretizations::Elements::CriticalTimeStep::IsotropicElasticStiffnessBound stiffnessBound( sizeDoFU );
-    double                                                                      pWaveModulus = 0.0;
+    // the inertia as assembled, so that the time step belongs to the mass that is integrated
+    RhsSized lumpedInertia;
+    computeLumpedInertia( lumpedInertia.data() );
+
+    const double displacementTimeStep = criticalTimeStepOfTheDisplacementField( lumpedInertia );
+    const double nonLocalTimeStep     = criticalTimeStepOfTheNonLocalFields( lumpedInertia, QTotal );
+    criticalTimeStep                  = std::min( displacementTimeStep, nonLocalTimeStep );
+
+    if ( nonLocalTimeStep < displacementTimeStep )
+      warnThatTheNonLocalFieldGoverns( nonLocalTimeStep, displacementTimeStep );
+  }
+
+  template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
+  double GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
+    criticalTimeStepOfTheDisplacementField( const RhsSized& lumpedInertia ) const
+  {
+    CriticalTimeStep::IsotropicElasticStiffnessBound stiffnessBound( sizeDoFU );
+    double                                           pWaveModulus = 0.0;
     for ( int i = 0; i < static_cast< int >( qps.size() ); i++ ) {
-      const auto& qp = qps[i];
+      const QuadraturePoint& qp = qps[i];
       stiffnessBound.addQuadraturePoint( strainOperatorAt( qp ), 3, qp.J0xW );
 
       const double c   = qp.material->getMaximumWaveSpeed( storedResponseAt( qp ) );
       const double rho = qp.material->getDensity( qp.managedStateVars->materialStateVars.data() );
       pWaveModulus = std::max( pWaveModulus, CriticalTimeStep::pWaveModulusOfQuadraturePoint( rho, c, elLabel, i ) );
     }
+    return stiffnessBound.criticalTimeStep( lumpedInertia.head( sizeDoFU ), pWaveModulus );
+  }
 
-    /* The inertia that is actually ASSEMBLED, read by calling the very function that assembles it rather than
-     * re-deriving the lumping here; the non-local part below reads its block as well. */
-    RhsSized lumpedInertia = RhsSized::Zero();
-    computeLumpedInertia( lumpedInertia.data() );
-    criticalTimeStep = stiffnessBound.criticalTimeStep( lumpedInertia.head( sizeDoFU ), pWaveModulus );
+  template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
+  double GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
+    criticalTimeStepOfTheNonLocalFields( const RhsSized& lumpedInertia, const double* QTotal_ )
+  {
+    double criticalTimeStep = std::numeric_limits< double >::infinity();
+    if ( !( lumpedInertia.tail( sizeDoFK ).array() > 0.0 ).any() )
+      return criticalTimeStep;
 
-    /* The non-local field's own limit, where it has one. Without a micro-inertia that field is
-     * first order in time and is not integrated by the central-difference update this function's
-     * estimate belongs to, so there is nothing here to bound.
-     *
-     * Asked of the material, quadrature point by quadrature point, since that is where the
-     * micro-inertia lives -- and asked before the lumped damping is assembled below, so that the
-     * parabolic case, which is every deck that has not opted in, does not pay for it.
-     */
-    bool anyMicroInertia = false;
-    for ( const auto& qp : qps ) {
-      const std::vector< double > m_k = qp.material->getNonlocalMicroInertia(
-        qp.managedStateVars->materialStateVars.data() );
-      anyMicroInertia = anyMicroInertia || std::any_of( m_k.begin(), m_k.end(), []( double m ) { return m > 0.0; } );
-    }
-    if ( !anyMicroInertia )
-      return;
-
-    /* Kept so that the caller can be told WHICH of the two limits it is being given. The
-     * distinction decides whether anything the user might reach for actually raises the increment:
-     * the mechanical limit answers to mass scaling and to the mesh, the non-local one to the
-     * micro-inertia and hence to the non-local viscosity, and neither responds to the other's knob.
-     */
-    const double mechanicalTimeStep = criticalTimeStep;
-
-    /* The damping that is actually ASSEMBLED, read like the inertia above. The non-local blocks of
-     * the two are m_k * r_i and eta * r_i with the same weights r_i, so the ratio below is the
-     * field's damping rate whatever the lumping does.
-     */
-    RhsSized lumpedDamping = RhsSized::Zero();
+    RhsSized lumpedDamping;
     computeLumpedDamping( lumpedDamping.data() );
 
-    Eigen::Map< const RhsSized >           Q( QTotal );
-    const Eigen::Ref< const KSizedVector > qK( Q.tail( sizeDoFK ) );
+    const Eigen::Map< const RhsSized > QTotal( QTotal_ );
 
-    /* The interaction parameters c are a material RESPONSE, not a stored property, so a stress
-     * evaluation is the only way to read them. Done on a SCRATCH copy of the state variables with
-     * a zero strain increment, so it leaves no trace, and once per element per step rather than
-     * per increment. c does not depend on the section assumption, so that is not dispatched on.
-     */
-    Eigen::MatrixXd cAtQp( nNonlocalVariables, static_cast< Eigen::Index >( qps.size() ) );
-
-    for ( size_t i = 0; i < qps.size(); i++ ) {
-      const QuadraturePoint& qp = qps[i];
-
-      Eigen::VectorXd scratchStateVars = qp.managedStateVars->materialStateVars;
-
-      MaterialResponse nonlocalResponse = storedResponseAt( qp );
-      nonlocalResponse.stateVars        = scratchStateVars.data();
-
-      const MaterialIncrement noIncrement = { Marmot::Math::Vector6d::Zero(),
-                                              nonLocalFieldsAt( qp, qK ),
-                                              NonlocalValues::Zero(),
-                                              0.0,
-                                              0.0 };
-
-      qp.material->computeStressExplicit( nonlocalResponse, noIncrement );
-
-      cAtQp.col( static_cast< Eigen::Index >( i ) ) = nonlocalResponse.c;
+    // N_k^T N_k + c dN_k^T dN_k of each field, one below the other
+    Eigen::Matrix< double, sizeDoFK, nNonLocalNodes > K = Eigen::Matrix< double, sizeDoFK, nNonLocalNodes >::Zero();
+    for ( const QuadraturePoint& qp : qps ) {
+      const NonlocalValues c = interactionParametersAt( qp, QTotal.tail( sizeDoFK ) );
+      for ( int n = 0; n < nNonlocalVariables; n++ )
+        K.middleRows( n * nNonLocalNodes, nNonLocalNodes ) += ( qp.N_K().transpose() * qp.N_K() +
+                                                                c( n ) * qp.dNdX_K().transpose() * qp.dNdX_K() ) *
+                                                              qp.J0xW;
     }
 
-    for ( int n = 0; n < nNonlocalVariables; n++ ) {
+    for ( int i = 0; i < sizeDoFK; i++ ) {
+      const double m = lumpedInertia( sizeDoFU + i );
+      if ( m <= 0.0 )
+        continue; // a field without micro-inertia next to one with it
 
-      /* One non-local variable may carry a micro-inertia while another does not. The one that does
-       * not is first order in time and has no limit to contribute here, and its lumped
-       * micro-inertia is zero, which is exactly what would make the bound below divide by zero.
-       * Read off the assembled block rather than off the material, because that is what the bound
-       * divides by, and because the material may report the micro-inertia per quadrature point
-       * while this block is one number per non-local node.
-       */
-      if ( !( lumpedInertia.segment( sizeDoFU + n * nNonLocalNodes, nNonLocalNodes ).array() > 0.0 ).any() )
-        continue;
-
-      Eigen::Matrix< double, nNonLocalNodes, nNonLocalNodes >
-        KK = Eigen::Matrix< double, nNonLocalNodes, nNonLocalNodes >::Zero();
-
-      for ( size_t i = 0; i < qps.size(); i++ ) {
-        const QuadraturePoint& qp = qps[i];
-        KK += ( qp.N_K().transpose() * qp.N_K() +
-                cAtQp( n, static_cast< Eigen::Index >( i ) ) * qp.dNdX_K().transpose() * qp.dNdX_K() ) *
-              qp.J0xW;
-      }
-
-      for ( int i = 0; i < nNonLocalNodes; i++ ) {
-        const Eigen::Index idx = sizeDoFU + n * nNonLocalNodes + i;
-
-        const double lumpedInertiaHere = lumpedInertia( idx );
-        if ( lumpedInertiaHere <= 0.0 )
-          continue;
-
-        // Gershgorin: no eigenvalue of M^-1 K lies outside the union of the discs its rows define,
-        // and the matrix is similar to a symmetric positive definite one, so this bounds the
-        // largest.
-        const double omegaMax = std::sqrt( KK.row( i ).cwiseAbs().sum() / lumpedInertiaHere );
-
-        // The damping ratio of that highest mode. The non-local viscosity damps it proportionally
-        // to the mass, so the ratio falls off as the frequency rises: it is the LOW modes this
-        // damping controls, and the highest one is barely touched -- which is why the factor below
-        // is close to one for any reasonable viscosity and is included for correctness rather than
-        // for the increment it buys.
-        const double zeta = 0.5 * ( lumpedDamping( idx ) / lumpedInertiaHere ) / omegaMax;
-
-        const double dt = 2.0 / omegaMax * ( std::sqrt( 1.0 + zeta * zeta ) - zeta );
-
-        if ( dt < criticalTimeStep )
-          criticalTimeStep = dt;
-      }
+      // Gershgorin: the largest sum of the absolute values in a row of M^-1 K bounds its largest eigenvalue omega^2
+      const double omega = std::sqrt( K.row( i ).cwiseAbs().sum() / m );
+      // the damping lowers the limit of the central difference method
+      const double zeta = 0.5 * ( lumpedDamping( sizeDoFU + i ) / m ) / omega;
+      criticalTimeStep  = std::min( criticalTimeStep, 2.0 / omega * ( std::sqrt( 1.0 + zeta * zeta ) - zeta ) );
     }
+    return criticalTimeStep;
+  }
 
-    /* Say so when the non-local field, not the mesh, bounds the increment. The caller receives one
-     * number and the two remedies are disjoint: a run bounded here gains nothing from mass scaling,
-     * since no density enters this bound, and needs a larger micro-inertia -- and hence, once that
-     * is at its non-ringing cap of eta^2/4, a larger non-local viscosity to raise the cap. Both
-     * limits are linear in h once h << l, so whichever is in charge stays in charge under
-     * refinement. Warned once per element type, since Marmot::Utilities::Journal has no verbosity levels.
-     */
-    /* Atomic because the critical time step may be evaluated per element in parallel: a plain bool
-     * is a data race, and the exchange is what makes "once" once rather than once per thread. Being
-     * a function-local static, "once" lasts as long as the PROCESS -- a second analysis in the same
-     * process stays silent, which is the trade against one identical line per element.
-     */
-    static std::atomic< bool > nonlocalLimitAlreadyReported{ false };
-    if ( criticalTimeStep < mechanicalTimeStep && !nonlocalLimitAlreadyReported.exchange( true ) ) {
-      Marmot::Utilities::Journal::
-        warningToMSG( Marmot::Utilities::MakeString()
-                      << "element " << elLabel << ": the critical time step is bounded by the NON-LOCAL "
-                      << "field (" << criticalTimeStep << " s), not by the mesh (" << mechanicalTimeStep
-                      << " s). Mass scaling cannot raise it -- no density enters "
-                      << "that bound. Raise the micro-inertia m_k of the material, which is the mass of this "
-                      << "bound. It is capped at eta^2/4 by the "
-                      << "requirement that the field not ring, so raising it beyond that cap means "
-                      << "raising the material's non-local viscosity eta with it. Reported once per "
-                      << "element type." );
-    }
+  template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
+  void GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
+    warnThatTheNonLocalFieldGoverns( double nonLocalTimeStep, double displacementTimeStep ) const
+  {
+    static std::atomic< bool > alreadyWarned{ false }; // atomic: the elements may be evaluated in parallel
+    if ( alreadyWarned.exchange( true ) )
+      return;
+
+    Marmot::Utilities::Journal::
+      warningToMSG( Marmot::Utilities::MakeString()
+                    << "element " << elLabel << ": the critical time step is bounded by the NON-LOCAL field ("
+                    << nonLocalTimeStep << " s), not by the displacement field (" << displacementTimeStep
+                    << " s). Mass scaling cannot raise it, since no density enters that bound: raise the micro-inertia "
+                       "m_k of the material, and its non-local viscosity eta with it, since m_k <= eta^2/4. Reported "
+                       "once per element type." );
   }
 
   template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
