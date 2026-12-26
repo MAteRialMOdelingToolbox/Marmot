@@ -264,7 +264,7 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in,out] dFInt_ddQ Stiffness matrix, column-major, square of the same size.
      * @param[in] timeNew Time at the end of the increment.
      * @param[in] dT Time increment.
-     * @throws std::logic_error for a deactivated particle (deactivate()): it takes explicit increments only.
+     * @throws std::logic_error if the particle takes no implicit increment (checkImplicitIncrementIsPossible()).
      */
     virtual void computePhysicsKernels( const double* dQ,
                                         double*       fInt,
@@ -614,6 +614,19 @@ namespace Marmot::Discretizations::Meshfree {
      */
     bool isDeactivated() const { return _deactivated != nullptr && *_deactivated != 0.0; }
 
+    /**
+     * @brief Refuse the implicit increments (computePhysicsKernels(), which calls this) of a particle that takes none,
+     * whatever their size is. A host that repeats a failed increment with a smaller one calls it before, since a
+     * smaller one is refused as well.
+     * @details A derived particle with a further condition overrides it and calls the one of its base class.
+     * @throws std::logic_error if the particle is deactivated (see deactivate()).
+     */
+    virtual void checkImplicitIncrementIsPossible() const
+    {
+      if ( isDeactivated() )
+        throw std::logic_error( "the particle is deactivated; a deactivated particle takes explicit increments only" );
+    }
+
   protected:
     /// @brief The name of the state of the deactivation (see deactivate()), for getStateView().
     static constexpr const char* deactivationStateName = "deactivated";
@@ -647,19 +660,6 @@ namespace Marmot::Discretizations::Meshfree {
      * @return The view, of size 1.
      */
     Marmot::Utilities::StateView deactivationStateView() const { return { _deactivated, 1 }; }
-
-    /**
-     * @brief Refuse an implicit increment of a deactivated particle (see deactivate()).
-     * @param[in] method The name of the method that refuses, for the message.
-     * @throws std::logic_error if the particle is deactivated.
-     */
-    void refuseIfDeactivated( const char* method ) const
-    {
-      if ( isDeactivated() )
-        throw std::logic_error(
-          std::string( method ) +
-          ": the particle is deactivated; a deactivated particle takes explicit increments only." );
-    }
 
     /**
      * @brief The shape functions linearized about the center (see getInterpolationVectorLinearizedAboutCenter()),

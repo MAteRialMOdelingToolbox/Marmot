@@ -280,7 +280,7 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
       if ( !_relaxationTime )
         throw std::logic_error(
           Marmot::Utilities::MakeString()
-          << __PRETTY_FUNCTION__ << ": set the property \"" << relaxationTimeName
+          << "set the property \"" << relaxationTimeName
           << "\" of the V-NSNI particles, e.g. to ( strength / Young's modulus ) * particle size / loading velocity. "
              "Its default, the time of a wave through the particle, is made for the explicit scheme: it is so short "
              "against the loading time of an implicit analysis that the particles would hardly be stabilized" );

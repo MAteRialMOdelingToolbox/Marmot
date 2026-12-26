@@ -1003,7 +1003,7 @@ namespace Marmot::Discretizations::Meshfree {
     using namespace Marmot::Math::Tensors::FastorIndices;
     using namespace Fastor;
 
-    refuseIfDeactivated( __PRETTY_FUNCTION__ );
+    this->checkImplicitIncrementIsPossible();
 
     constexpr int nodeBlockSize = nDim + nNonlocal;
 

@@ -142,7 +142,7 @@ What is shared, and what a particle family does
 The particle interface, ``MarmotParticle.h``, holds what all particles share: ``deactivate()`` and ``isDeactivated()``,
 the entry of the state (``numberOfStateVarsWithDeactivation()``, ``assignDeactivationStateVar()``,
 ``deactivationStateView()``, ``deactivationStateName``), the refusal of an implicit increment
-(``refuseIfDeactivated()``) and the motion of the particle's own points with its center
+(``checkImplicitIncrementIsPossible()``) and the motion of the particle's own points with its center
 (``interpolationVectorLinearizedAboutCenter()``). The rest belongs to the kinematics of each family, which is its own.
 To let a new particle family be deactivated:
 
@@ -156,7 +156,7 @@ To let a new particle family be deactivated:
    increment), and zero its state ``stress``;
 #. add nothing on the displacement rows in ``computePhysicsKernelsExplicit()``, ``describeStiffness()`` and a load of
    the particle's own stress (the CWF correction), and on the rows of a nonlocal field the averaging alone;
-#. call ``refuseIfDeactivated()`` in ``computePhysicsKernels()``;
+#. call ``checkImplicitIncrementIsPossible()`` in ``computePhysicsKernels()``;
 #. test it with ``Marmot::Testing::checkDeactivatedParticle()``.
 
 Both families do steps 2 and 3 in methods of the same names, ``interpolateIncrement()`` and ``evaluateMaterialPoint()``

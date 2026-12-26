@@ -345,19 +345,14 @@ namespace Marmot::Discretizations::Meshfree {
     }
 
     /**
-     * @brief Implicit scheme: as the base class, with a stress gradient whose properties are set for it (its
+     * @brief As the base class; the stress gradient may need properties in the implicit scheme (its
      * checkPropertiesOfImplicitScheme()).
-     * @param[in] dQ Increment of the nodal dofs, node by node.
-     * @param[in,out] fInt Internal force vector; the contribution is added.
-     * @param[in,out] dFInt_ddQ Tangent, column-major; the contribution is added.
-     * @param[in] timeNew Time at the end of the increment.
-     * @param[in] dT Time increment.
-     * @throws std::logic_error if a property that the method needs in the implicit scheme is not set.
+     * @throws std::logic_error if such a property is not set, or if the base class refuses.
      */
-    void computePhysicsKernels( const double* dQ, double* fInt, double* dFInt_ddQ, double timeNew, double dT ) override
+    void checkImplicitIncrementIsPossible() const override
     {
+      SQCNIParticle::checkImplicitIncrementIsPossible();
       _method.checkPropertiesOfImplicitScheme();
-      SQCNIParticle::computePhysicsKernels( dQ, fInt, dFInt_ddQ, timeNew, dT );
     }
 
     /**
