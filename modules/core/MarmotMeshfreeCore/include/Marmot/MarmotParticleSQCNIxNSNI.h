@@ -300,8 +300,7 @@ namespace Marmot::Discretizations::Meshfree {
 
     /**
      * @brief Initialize the state as the base class does. A method with state variables of its own gets the undeformed
-     * particle; the material is evaluated once for its tangent. Properties the method cannot do without have to be set
-     * before (NSNI::ViscousStressGradient::initialize()).
+     * particle; the material is evaluated once for its tangent.
      */
     void initializeYourself() override
     {
@@ -343,6 +342,22 @@ namespace Marmot::Discretizations::Meshfree {
       const std::vector< std::string > ofMethod = StressGradient< nDim >::getPropertyNames();
       names.insert( names.end(), ofMethod.begin(), ofMethod.end() );
       return names;
+    }
+
+    /**
+     * @brief Implicit scheme: as the base class, with a stress gradient whose properties are set for it (its
+     * checkPropertiesOfImplicitScheme()).
+     * @param[in] dQ Increment of the nodal dofs, node by node.
+     * @param[in,out] fInt Internal force vector; the contribution is added.
+     * @param[in,out] dFInt_ddQ Tangent, column-major; the contribution is added.
+     * @param[in] timeNew Time at the end of the increment.
+     * @param[in] dT Time increment.
+     * @throws std::logic_error if a property that the method needs in the implicit scheme is not set.
+     */
+    void computePhysicsKernels( const double* dQ, double* fInt, double* dFInt_ddQ, double timeNew, double dT ) override
+    {
+      _method.checkPropertiesOfImplicitScheme();
+      SQCNIParticle::computePhysicsKernels( dQ, fInt, dFInt_ddQ, timeNew, dT );
     }
 
     /**

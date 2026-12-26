@@ -310,7 +310,7 @@ The properties are set in this order:
    * - ``newmark-beta gamma``
      - Newmark parameter :math:`\gamma`
    * - ``NSNI relaxation time``
-     - V-NSNI particles only, see :doc:`naturallystabilizednodalintegration`
+     - V-NSNI particles only, to be set for the implicit scheme, see :doc:`naturallystabilizednodalintegration`
 
 State variables
 ---------------

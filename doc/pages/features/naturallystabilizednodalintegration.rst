@@ -113,7 +113,7 @@ The stabilization therefore vanishes with the stiffness of the material, holds n
 dissipates: its power is a quadratic form of :math:`\boldsymbol H` without negative eigenvalues. It does not depend on
 the size of the time increments.
 
-The relaxation time is a time scale of the material, not a parameter to calibrate. By default, it is the time a
+The relaxation time is a time scale, not a parameter to calibrate. In the explicit scheme, its default is the time a
 longitudinal wave takes through the particle,
 
 .. math::
@@ -123,11 +123,13 @@ longitudinal wave takes through the particle,
 
 with the tangent of the undeformed material; :math:`h` is the edge length of a square or a cube.
 
-In a **quasi-static analysis**, time is a parameter of the loading, and :math:`\theta` is set relative to it, with the
-property ``NSNI relaxation time``. The default would be the time of a wave, which is so short on the time scale of the
-loading that the particle would practically not be stabilized. A loading that moves with the velocity :math:`v` needs
-:math:`\theta \sim (f/E)\, h/v`, with the strength :math:`f` and Young's modulus :math:`E` of the material. If the
-material has no density, the property has to be set before the particle is initialized.
+In the **implicit scheme**, :math:`\theta` has to be set with the property ``NSNI relaxation time``; a particle without
+it is refused. The time of a wave is so short against the time in which a quasi-static loading grows that
+:math:`(\theta/\Delta t)\,\mathbb C^+_n` would vanish and leave the particle without a stabilization. Time is a parameter
+of the loading here, and :math:`\theta` is set relative to it: a loading that moves with the velocity :math:`v` needs
+:math:`\theta \sim (f/E)\, h/v`, with the strength :math:`f` and Young's modulus :math:`E` of the material. The stresses
+of the stabilization are then of the order of the strength where the deformation localizes in a row of particles, and
+much smaller elsewhere.
 
 Tangent
 -------
@@ -173,7 +175,7 @@ Properties and state variables
      - Default
    * - ``NSNI relaxation time``
      - V-NSNI only: the relaxation time :math:`\theta`
-     - :math:`h/c`
+     - :math:`h/c` in the explicit scheme; none in the implicit scheme, where it has to be set
 
 The property follows those of the SQCNI particle. The state variables follow them as well:
 
@@ -196,6 +198,7 @@ A method is a class template of the spatial dimension with the members of ``NSNI
 ``carriedOver()`` and ``modulus()`` give the two parts of the stress gradient, ``isDamping`` tells which of the two
 bounds of the time step it belongs to, and ``startIncrement()`` and ``finishIncrement()`` handle the ``nStateVars``
 state variables of its own, which ``initialize()`` sets if there are any (see ``NSNI::ViscousStressGradient``).
+``checkPropertiesOfImplicitScheme()`` refuses a particle whose properties are not set for the implicit scheme.
 ``ParticleSQCNIxNSNI< DisplacementParticleSQCNI< 2, 4 >, NSNI::MyStressGradient >`` is then a particle with it, to be
 registered under a name of its own.
 

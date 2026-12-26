@@ -34,6 +34,7 @@
 #include "Marmot/MarmotParticleDomain.h"
 #include "Marmot/MarmotParticleLibrary.h"
 #include "Marmot/MarmotParticleStiffnessVisitors.h"
+#include "Marmot/MarmotParticleTesting.h"
 #include "Marmot/MarmotTesting.h"
 #include <Eigen/Dense>
 #include <cmath>
@@ -1133,26 +1134,18 @@ void testViscousStressGradientOfNSNI()
   throwExceptionOnFailure( distance( vnsni.carriedOver( Tensor222( 1.0 ), identity() ), Tensor222( 0.0 ) ) == 0.0,
                            "a viscous stress gradient is not stored" );
 
-  // without a density, the relaxation time has to be set; one that was set is kept
+  // the implicit scheme takes a relaxation time that was set, not h / c; the particle keeps it when it is initialized
+  throwExceptionOnFailure( throwsLogicError( [&]() { vnsni.checkPropertiesOfImplicitScheme(); } ),
+                           "the implicit scheme takes h / c" );
   VNSNI ofStatics;
-  undeformed.density = 0.0;
-  bool refused       = false;
-  try {
-    ofStatics.initialize( state.data(), undeformed );
-  }
-  catch ( const std::logic_error& ) {
-    refused = true;
-  }
-  throwExceptionOnFailure( refused, "without a density and a relaxation time, a particle is refused" );
   ofStatics.setProperty( VNSNI::relaxationTimeName, 3.0 );
   ofStatics.initialize( state.data(), undeformed );
-  undeformed.density = 8.0;
-  ofStatics.initialize( state.data(), undeformed );
+  ofStatics.checkPropertiesOfImplicitScheme();
   throwExceptionOnFailure( ofStatics.relaxationTime() == 3.0, "a relaxation time that was set is kept" );
 
   for ( const double invalid :
         { -1.0, std::numeric_limits< double >::quiet_NaN(), std::numeric_limits< double >::infinity() } ) {
-    refused = false;
+    bool refused = false;
     try {
       vnsni.setProperty( VNSNI::relaxationTimeName, invalid );
     }

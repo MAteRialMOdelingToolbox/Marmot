@@ -172,6 +172,9 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
     /// @brief Set a property: there is none, the particle does not call it.
     void setProperty( const std::string&, double ) {}
 
+    /// @brief Check the properties before an evaluation in the implicit scheme: there are none.
+    void checkPropertiesOfImplicitScheme() const {}
+
     /// @brief Start an increment: nothing to do.
     void startIncrement( const double*, double ) {}
 
@@ -219,15 +222,17 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
    * the material softens. @f$ \mathbb{C}^+_n @f$ is fixed during an increment, so the force is linear in the second
    * gradient of the increment.
    *
-   * **The relaxation time.** In dynamics, @f$ \theta = h / c @f$ unless it is set, the time a wave takes through the
-   * particle: the periods of the zero-energy modes are of this order, so they decay within a few such times for any
-   * particle size. The size @f$ h = \sqrt{12\, \mathrm{tr}\boldsymbol{M}_0 / (n_\mathrm{dim} V_0)} @f$ (the edge of a
-   * square or a cube) follows from the second moments, the wave speed @f$ c = \sqrt{\max_k (\partial \tau_{kk} /
-   * \partial \Delta F_{kk}) / \rho_0} @f$ from the undeformed tangent. In statics, there is no such time: it has to be
-   * set, in the time unit of the analysis. A loading that moves with the velocity @f$ v @f$ needs @f$ \theta \sim
-   * (f / E)\, h / v @f$, with the strength @f$ f @f$ and Young's modulus @f$ E @f$: then the stresses of the
-   * stabilization are of the order of the strength where the deformation localizes in a row of particles, and much
-   * smaller elsewhere. With a density, a static analysis takes @f$ h / c @f$ too, which is far too short for it.
+   * **The relaxation time.** In the explicit scheme, @f$ \theta = h / c @f$ unless it is set, the time a wave takes
+   * through the particle: the periods of the zero-energy modes are of this order, so they decay within a few such times
+   * for any particle size. The size @f$ h = \sqrt{12\, \mathrm{tr}\boldsymbol{M}_0 / (n_\mathrm{dim} V_0)} @f$ (the
+   * edge of a square or a cube) follows from the second moments, the wave speed @f$ c = \sqrt{\max_k (\partial
+   * \tau_{kk} / \partial \Delta F_{kk}) / \rho_0} @f$ from the undeformed tangent.
+   *
+   * The implicit scheme is for loadings that are slow against this time, and with @f$ \theta = h / c @f$ a particle
+   * would hardly be stabilized. There, the relaxation time has to be set (checkPropertiesOfImplicitScheme()), in the
+   * time unit of the analysis. A loading that moves with the velocity @f$ v @f$ needs @f$ \theta \sim (f / E)\, h / v
+   * @f$, with the strength @f$ f @f$ and Young's modulus @f$ E @f$: then the stresses of the stabilization are of the
+   * order of the strength where the deformation localizes in a row of particles, and much smaller elsewhere.
    *
    * @tparam nDim Spatial dimension.
    */
@@ -266,11 +271,26 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
     }
 
     /**
-     * @brief Take the undeformed tangent as the one of the last accepted state, and derive the time @f$ h / c @f$.
+     * @brief Check the properties before an evaluation in the implicit scheme, which needs a relaxation time on the
+     * time scale of the loading (see the class).
+     * @throws std::logic_error if the relaxation time was not set.
+     */
+    void checkPropertiesOfImplicitScheme() const
+    {
+      if ( !_relaxationTime )
+        throw std::logic_error(
+          Marmot::Utilities::MakeString()
+          << __PRETTY_FUNCTION__ << ": set the property \"" << relaxationTimeName
+          << "\" of the V-NSNI particles, e.g. to ( strength / Young's modulus ) * particle size / loading velocity. "
+             "Its default, the time of a wave through the particle, is made for the explicit scheme: it is so short "
+             "against the loading time of an implicit analysis that the particles would hardly be stabilized" );
+    }
+
+    /**
+     * @brief Take the undeformed tangent as the one of the last accepted state, and derive the time @f$ h / c @f$; it
+     * stays zero for a material without a density, which the explicit scheme cannot use.
      * @param[out] state The nStateVars state variables.
      * @param[in] undeformed The undeformed particle.
-     * @throws std::logic_error if there is no such time, for a material without a density or a stiffness, and no
-     * relaxation time was set before.
      */
     void initialize( double* state, const UndeformedParticle< nDim >& undeformed )
     {
@@ -285,10 +305,6 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
       }
       if ( undeformed.density > 0.0 && stiffness > 0.0 )
         _timeOfWave = std::sqrt( 12.0 * trace / ( nDim * undeformed.volume ) * undeformed.density / stiffness );
-      else if ( !_relaxationTime )
-        throw std::logic_error( Marmot::Utilities::MakeString()
-                                << __PRETTY_FUNCTION__ << ": the material has no density, so the property \""
-                                << relaxationTimeName << "\" has to be set before the particle is initialized" );
     }
 
     /// @brief The relaxation time @f$ \theta @f$. @return The time that was set, otherwise @f$ h / c @f$.

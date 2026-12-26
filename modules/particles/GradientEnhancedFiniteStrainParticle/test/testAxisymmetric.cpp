@@ -921,8 +921,8 @@ namespace {
 
 } // namespace
 
-// the relaxation time of V-NSNI is h / c by default, with the edge h of the square section: the second moments are
-// those of the ring over its volume
+// the relaxation time of V-NSNI is h / c by default in the explicit scheme, with the edge h of the square section: the
+// second moments are those of the ring over its volume
 void testDefaultRelaxationTime()
 {
   const double          h = 0.5, c = std::sqrt( ( neoHookeK + 4. / 3. * neoHookeG ) / neoHookeDensity );
@@ -935,8 +935,8 @@ void testDefaultRelaxationTime()
 
   auto force = [&]( const Patch& patch ) {
     Eigen::VectorXd P = Eigen::VectorXd::Zero( nDof );
-    Eigen::MatrixXd K = Eigen::MatrixXd::Zero( nDof, nDof );
-    patch.particles[middle]->computePhysicsKernels( dQ.data(), P.data(), K.data(), 1e-3, 1e-3 );
+    patch.particles[middle]->updatePhysicsExplicit( dQ.data(), 1e-3, 1e-3 );
+    patch.particles[middle]->computePhysicsKernelsExplicit( P.data() );
     return P;
   };
   // once per particle: an evaluation changes its state variables

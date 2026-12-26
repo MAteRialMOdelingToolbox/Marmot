@@ -442,12 +442,15 @@ namespace Marmot::Testing {
   }
 
   /**
-   * @brief Check the stabilization of a V-NSNI particle (NSNI::ViscousStressGradient), a damping: at given nodal
-   * velocities, its force does not depend on the size of the time increment, it is the same in the implicit and in the
-   * explicit scheme, it is that of the relaxation time @f$ h / c @f$ unless another one is set, the state `NSNI
-   * work` is the work of the mean of the forces at both ends of the increments, which is positive, a particle that is
-   * given the state variables of another one (a checkpoint) continues as that one, and in a strongly deformed state,
-   * the damping matrix has no negative eigenvalue: no velocity gets energy from it.
+   * @brief Check the stabilization of a V-NSNI particle (NSNI::ViscousStressGradient), a damping.
+   * @details At given nodal velocities:
+   *  - the force does not depend on the size of the time increment, and is the same in the implicit and in the explicit
+   *    scheme;
+   *  - without a relaxation time, the explicit scheme takes @f$ h / c @f$, and the implicit scheme refuses the
+   * particle;
+   *  - the state `NSNI work` is the work of the mean of the forces at both ends of the increments, and positive;
+   *  - a particle that is given the state variables of another one (a checkpoint) continues as that one;
+   *  - in a strongly deformed state, the damping matrix has no negative eigenvalue: no velocity gets energy from it.
    * @tparam Setup The test's particle with its kernel functions: `particle`, `stateVars`, `assignKernels()`,
    * `trial( dQ, dT )` (a pair, the force first) and `accept( dQ, dT )`.
    * @param[in] name Name of the particle, for the messages.
@@ -485,7 +488,9 @@ namespace Marmot::Testing {
     };
     check( stabilization( 1.0, 0.1 * dT, false ), ofUnitTime, "the damping depends on the time increment" );
     check( stabilization( 1.0, dT, true ), ofUnitTime, "the damping of the explicit scheme is another one" );
-    check( stabilization( std::nullopt, dT, false ), timeOfWave * ofUnitTime, "the relaxation time is not h / c" );
+    check( stabilization( std::nullopt, dT, true ), timeOfWave * ofUnitTime, "the relaxation time is not h / c" );
+    throwExceptionOnFailure( throwsLogicError( [&]() { force( std::nullopt, dT, false ); } ),
+                             name + ": the implicit scheme takes a particle without a relaxation time" );
 
     // from rest, the first increment does half the work of the ones that follow
     const std::unique_ptr< Setup > s     = makeSetup( 1.0 );
