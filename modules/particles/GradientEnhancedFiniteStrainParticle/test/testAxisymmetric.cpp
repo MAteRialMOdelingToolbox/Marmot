@@ -24,7 +24,7 @@
  */
 
 // The axisymmetric particles (the page "Axisymmetric Particles" of the documentation): the displacement SQCNI particle
-// and the gradient-enhanced SQCNIxNSNI particle in the meridian half plane (r, z), on patches of particles whose
+// and the gradient-enhanced SQCNIxVNSNI particle in the meridian half plane (r, z), on patches of particles whose
 // nodes are a grid of B-spline kernels.
 
 #include "Marmot/MarmotConstants.h"
@@ -45,6 +45,7 @@
 #include <iostream>
 #include <map>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -78,7 +79,7 @@ namespace {
                                       2,
                                       neoHookeDensity };
 
-  const ParticleType gradientEnhanced = { "GradientEnhancedFiniteStrainSQCNIxNSNI/Axisymmetric/Quad",
+  const ParticleType gradientEnhanced = { "GradientEnhancedFiniteStrainSQCNIxVNSNI/Axisymmetric/Quad",
                                           "GRADIENTENHANCEDCOMPRESSIBLENEOHOOKEDAMAGE",
                                           damageProperties,
                                           3,
@@ -103,7 +104,13 @@ namespace {
     std::vector< std::vector< double > >                                 stateVars;
     std::vector< std::vector< int > >                                    nodesOfParticle;
 
-    Patch( const ParticleType& type_, double r0_, double z0_, double h_, int nr_, int nz_ )
+    Patch( const ParticleType&     type_,
+           double                  r0_,
+           double                  z0_,
+           double                  h_,
+           int                     nr_,
+           int                     nz_,
+           std::optional< double > nsniRelaxationTime = 1.0 )
       : type( type_ ), r0( r0_ ), z0( z0_ ), h( h_ ), nr( nr_ ), nz( nz_ )
     {
       for ( int j = 0; j < nz; j++ )
@@ -130,6 +137,9 @@ namespace {
           stateVars.emplace_back( particles.back()->getNumberOfRequiredStateVars(), 0.0 );
           particles.back()->assignStateVars( stateVars.back().data(), static_cast< int >( stateVars.back().size() ) );
           particles.back()->initializeYourself();
+          // a relaxation time of V-NSNI as long as the tests' increments
+          if ( nsniRelaxationTime && type.name.find( "xVNSNI" ) != std::string::npos )
+            particles.back()->setProperty( "NSNI relaxation time", &*nsniRelaxationTime );
         }
       assignKernels();
     }
@@ -489,11 +499,9 @@ namespace {
 
   // The tangent of one particle against central differences, after an accepted increment (F_n != I, the hoop stretch
   // != 1), for an increment with all components (and a nonlocal field that damages the gradient-enhanced material).
-  // The displacement particle's tangent is exact. The NSNI stabilization of the gradient-enhanced particle omits the
-  // derivative of dtau/dDeltaF itself (its dependence on the deformation and on the damage), as in plane strain: its
-  // nonlocal rows are exact, its displacement rows within the bound of the plane-strain test. For a displacement
-  // increment that is a linear field, whose second gradient and hence stabilization vanish, its tangent is exact as
-  // well, including the couplings of the hoop stress with the nonlocal field.
+  // It is exact, including the couplings of the hoop stress with the nonlocal field and the V-NSNI stabilization of the
+  // gradient-enhanced particle, whose modulus does not depend on the increment; and also for a displacement increment
+  // that is a linear field, whose second gradient and hence stabilization vanish.
   void testTangent( const ParticleType& type )
   {
     Patch      patch( type, 1.0, 0.0, 0.25, 3, 3 );
@@ -556,28 +564,13 @@ namespace {
       dQLinear( a ) = i == 0 ? 0.01 * Y[0] + 0.003 * Y[1] : i == 1 ? -0.004 * Y[0] + 0.006 * Y[1] : dQ( a );
     }
 
-    const auto e = tangentErrors( dQ );
-    if ( nBlock == 2 ) {
-      std::cout << type.name << ": tangent against central differences, relative error " << e[4] << std::endl;
-      throwExceptionOnFailure( e[4] < 1e-7,
+    for ( const Eigen::VectorXd& increment : { dQ, dQLinear } ) {
+      const auto e = tangentErrors( increment );
+      std::cout << type.name << ": tangent against central differences, relative errors U-U " << e[0] << ", U-N "
+                << e[1] << ", N-U " << e[2] << ", N-N " << e[3] << ", all " << e[4] << std::endl;
+      throwExceptionOnFailure( e[4] < ( nBlock == 2 ? 1e-7 : 1e-6 ),
                                Marmot::Utilities::MakeString()
                                  << type.name << ": the tangent is inconsistent, relative error " << e[4] );
-    }
-    else {
-      const auto eLinear = tangentErrors( dQLinear );
-      std::cout << type.name << ": tangent against central differences, relative errors U-U " << e[0] << ", U-N "
-                << e[1] << " (both NSNI), N-U " << e[2] << ", N-N " << e[3] << "; for a linear displacement increment "
-                << eLinear[4] << std::endl;
-      throwExceptionOnFailure( e[2] < 5e-5 && e[3] < 1e-7,
-                               Marmot::Utilities::MakeString()
-                                 << type.name << ": the nonlocal rows are inconsistent, " << e[2] << ", " << e[3] );
-      throwExceptionOnFailure( e[0] < 5e-3,
-                               Marmot::Utilities::MakeString()
-                                 << type.name << ": the U-U block is beyond the NSNI approximation, " << e[0] );
-      throwExceptionOnFailure( eLinear[4] < 1e-6,
-                               Marmot::Utilities::MakeString()
-                                 << type.name << ": the tangent of a linear displacement increment is inconsistent, "
-                                 << eLinear[4] );
     }
   }
 
@@ -585,7 +578,7 @@ namespace {
   // description leaves the particle as it was; and the bound of the critical time step of the assembled patch, the
   // Collatz-Wielandt bound max_i (|K| 1)_i / m_i of the displacement block with the ring-weighted lumped mass, never
   // below the largest eigenvalue of M^-1 K.
-  void testStiffnessBound( const ParticleType& type, bool explicitPath )
+  void testStiffnessBound( const ParticleType& type )
   {
     Patch patch( type, 1.0, 0.0, 0.25, 4, 4 );
     patch.forceAndTangent( patch.field( [&]( double r, double z ) -> std::array< double, 2 > {
@@ -612,11 +605,7 @@ namespace {
       Eigen::VectorXd dQ( n );
       for ( int a = 0; a < n; a++ )
         dQ( a ) = a % nBlock < 2 ? 0.003 * std::sin( 1.3 * a ) : 1e-4;
-      checkDescribingTheStiffnessLeavesTheParticleUnchanged( type.name,
-                                                             *patch.particles[p],
-                                                             patch.stateVars[p],
-                                                             dQ,
-                                                             explicitPath );
+      checkDescribingTheStiffnessLeavesTheParticleUnchanged( type.name, *patch.particles[p], patch.stateVars[p], dQ );
       patch.stateVars[p] = committed;
     }
 
@@ -633,7 +622,8 @@ namespace {
         w( a ) = a % nBlock < 2 ? 1.0 : 0.0;
       assembleStiffness( *patch.particles[p], k.data(), 1.0, 1.0 );
       patch.particles[p]->computeLumpedInertia( m.data() );
-      addBoundOfAbsoluteStiffnessTimes( *patch.particles[p], w.data(), 1, b.data(), 1.0, 1.0 );
+      // the stiffness over a unit time increment, with the damping of the stabilization
+      addBoundOfAbsoluteStiffnessTimes( *patch.particles[p], w.data(), 1, b.data(), b.data(), 1.0, 1.0 );
       patch.scatter( static_cast< int >( p ), k, K );
       patch.scatter( static_cast< int >( p ), m, M );
       patch.scatter( static_cast< int >( p ), b, bound );
@@ -684,15 +674,6 @@ namespace {
     particle.acceptStateAndPosition();
     throwExceptionOnFailure( patch.stateTensor( p, "deformation gradient" ) == F,
                              type.name + ": the deformation gradient of a deactivated particle changes" );
-  }
-
-  /// An axisymmetric particle without the explicit path refuses the deactivation (Particle::deactivate()).
-  void testDeactivationIsRefused( const ParticleType& type )
-  {
-    Patch     patch( type, 1.0, 0.0, 0.25, 4, 4 );
-    Particle& particle = *patch.particles[5];
-    throwExceptionOnFailure( throwsLogicError( [&]() { particle.deactivate(); } ) && !particle.isDeactivated(),
-                             type.name + ": a particle without the explicit path is deactivated" );
   }
 
   // Lame's thick-walled cylinder in plane strain (u_z = 0), inner radius a, outer b, inner pressure p:
@@ -940,6 +921,33 @@ namespace {
 
 } // namespace
 
+// the relaxation time of V-NSNI is h / c by default, with the edge h of the square section: the second moments are
+// those of the ring over its volume
+void testDefaultRelaxationTime()
+{
+  const double          h = 0.5, c = std::sqrt( ( neoHookeK + 4. / 3. * neoHookeG ) / neoHookeDensity );
+  const Patch           byDefault( gradientEnhanced, 2.0, 0.0, h, 5, 5, std::nullopt );
+  const Patch           timeOfWave( gradientEnhanced, 2.0, 0.0, h, 5, 5, h / c );
+  const Patch           unstabilized( gradientEnhanced, 2.0, 0.0, h, 5, 5, 0.0 );
+  const int             middle = 12;
+  const int             nDof   = static_cast< int >( byDefault.nodesOfParticle[middle].size() ) * 3;
+  const Eigen::VectorXd dQ     = 1e-6 * Eigen::VectorXd::LinSpaced( nDof, 1.0, 2.0 ).array().square().matrix();
+
+  auto force = [&]( const Patch& patch ) {
+    Eigen::VectorXd P = Eigen::VectorXd::Zero( nDof );
+    Eigen::MatrixXd K = Eigen::MatrixXd::Zero( nDof, nDof );
+    patch.particles[middle]->computePhysicsKernels( dQ.data(), P.data(), K.data(), 1e-3, 1e-3 );
+    return P;
+  };
+  // once per particle: an evaluation changes its state variables
+  const Eigen::VectorXd ofTimeOfWave  = force( timeOfWave );
+  const Eigen::VectorXd stabilization = ofTimeOfWave - force( unstabilized );
+  const double          error         = ( force( byDefault ) - ofTimeOfWave ).norm() / stabilization.norm();
+  throwExceptionOnFailure( stabilization.norm() > 0.0 && error < 1e-9,
+                           Marmot::Utilities::MakeString()
+                             << gradientEnhanced.name << ": the default relaxation time is not h / c, " << error );
+}
+
 int main()
 {
   std::vector< std::function< void() > > testFunctions;
@@ -957,11 +965,12 @@ int main()
     testFunctions.push_back( [type]() { testRefusals( *type ); } );
     testFunctions.push_back( [type]() { testTheParticleSaysItsSection( *type ); } );
   }
-  testFunctions.push_back( []() { testStiffnessBound( displacement, false ); } );
-  testFunctions.push_back( []() { testStiffnessBound( gradientEnhanced, true ); } );
+  testFunctions.push_back( []() { testStiffnessBound( displacement ); } );
+  testFunctions.push_back( []() { testStiffnessBound( gradientEnhanced ); } );
   testFunctions.push_back( testThickWalledCylinder );
+  testFunctions.push_back( testDefaultRelaxationTime );
   testFunctions.push_back( []() { testDeactivation( gradientEnhanced ); } );
-  testFunctions.push_back( []() { testDeactivationIsRefused( displacement ); } );
+  testFunctions.push_back( []() { testDeactivation( displacement ); } );
 
   executeTestsAndCollectExceptions( testFunctions );
   return 0;

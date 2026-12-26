@@ -45,8 +45,9 @@ namespace Marmot::Discretizations::Meshfree {
   inline constexpr int maxDofsPerNode = 12;
 
   /**
-   * @brief Bounds the absolute value of a particle's stiffness times nonnegative weights,
-   * @f$ |\boldsymbol{K}|\, \boldsymbol{W} @f$, from the stiffness it describes node by node, without forming it.
+   * @brief Bounds the absolute value of a particle's stiffness and of its damping times nonnegative weights,
+   * @f$ |\boldsymbol{K}|\, \boldsymbol{W} @f$ and @f$ |\boldsymbol{C}|\, \boldsymbol{W} @f$, from the stiffness it
+   * describes node by node, without forming it.
    *
    * @details What a critical time step needs from a stiffness is a bound of its spectral radius, e.g. the
    * Collatz-Wielandt bound, @f$ \max_i (|\boldsymbol{K}|\boldsymbol{w})_i / w_i @f$ for positive weights
@@ -58,7 +59,7 @@ namespace Marmot::Discretizations::Meshfree {
    * the factors @f$ a = \partial f_{Ai}/\partial \Delta q_k @f$, @f$ \boldsymbol{b} @f$ (its gradient factors) and
    * @f$ \boldsymbol{h} @f$ (its second-gradient factors):
    * @f[
-   *   \sum_B |K_{Ai,Bk}|\, w_B \le |a| \sum_B w_B |N_B|
+   *   \sum_B |K_{Ai,Bk} + C_{Ai,Bk} / \Delta t|\, w_B \le |a| \sum_B w_B |N_B|
    *   + \sqrt{ \sum_B w_B \|\boldsymbol{g}_B\| \; \boldsymbol{b}^T \Big( \sum_B
    *     \frac{w_B}{\|\boldsymbol{g}_B\|} \boldsymbol{g}_B \boldsymbol{g}_B^T \Big) \boldsymbol{b} }
    *   + (\text{the same for } \boldsymbol{h} \text{ and the second gradients}),
@@ -68,7 +69,12 @@ namespace Marmot::Discretizations::Meshfree {
    * \sqrt{\sum_B w_B \|\boldsymbol{g}_B\|} \sqrt{\sum_B w_B (\boldsymbol{b}\cdot\boldsymbol{g}_B)^2 /
    * \|\boldsymbol{g}_B\|} @f$, which keeps the directions of the gradients: it is exact if all gradients are
    * parallel, and @f$ 2/\sqrt{3} @f$ times the exact sum (@f$ \pi/(2\sqrt{2}) @f$ in 2D) if their directions are
-   * spread evenly. The terms are added by the triangle inequality. The bound holds for every stiffness of the form of
+   * spread evenly. The terms are added by the triangle inequality. They bound the stiffness; the last one, the
+   * stabilization, bounds the damping over the time increment if the particle describes it as one
+   * (StiffnessVisitor::setSecondGradientsAreDamping()): the two are kept apart, because the
+   * scheme that integrates them treats them differently. An explicit scheme takes the damping with the velocity of the
+   * increment before, and is stable for @f$ \lambda_\mathrm{max}( \Delta t^2 \boldsymbol{M}^{-1}\boldsymbol{K} +
+   * 2 \Delta t\, \boldsymbol{M}^{-1}\boldsymbol{C} ) \le 4 @f$. The bound holds for every stiffness of the form of
    * StiffnessVisitor, symmetric or not; the second gradients of the shape functions must be symmetric (their
    * symmetric components are used).
    *
@@ -87,10 +93,21 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in] columnWeights The nonnegative weights @f$ \boldsymbol{W} @f$, column-major, (nNodes nDofPerNode) x
      * nColumns, in the dof order of the particle.
      * @param[in] nColumns The number of columns of @p columnWeights.
-     * @param[in,out] bound The bound, column-major, (nNodes nDofPerNode) x nColumns; the bound of every row is added.
+     * @param[in,out] bound The bound of the stiffness, column-major, (nNodes nDofPerNode) x nColumns; the bound of
+     * every row is added.
+     * @param[in,out] boundOfDamping The bound of the damping, likewise.
+     * @param[in] dT The time increment the stiffness is described for.
      */
-    AbsoluteStiffnessBound( const double* columnWeights, int nColumns, double* bound )
-      : _columnWeights( columnWeights ), _nColumns( nColumns ), _bound( bound )
+    AbsoluteStiffnessBound( const double* columnWeights,
+                            int           nColumns,
+                            double*       bound,
+                            double*       boundOfDamping,
+                            double        dT )
+      : _columnWeights( columnWeights ),
+        _nColumns( nColumns ),
+        _bound( bound ),
+        _boundOfDamping( boundOfDamping ),
+        _dT( dT )
     {
     }
 
@@ -177,7 +194,9 @@ namespace Marmot::Discretizations::Meshfree {
 
     const double*          _columnWeights;               ///< the weights, column-major
     const int              _nColumns;                    ///< the number of columns of the weights
-    double*                _bound;                       ///< the bound, column-major
+    double*                _bound;                       ///< the bound of the stiffness, column-major
+    double*                _boundOfDamping;              ///< the bound of the damping, column-major
+    const double           _dT;                          ///< the time increment the stiffness is described for
     int                    _nDof                = 0;     ///< the number of dofs of the particle
     bool                   _withSecondGradients = false; ///< the particle has second gradients
     std::vector< Moments > _moments;                     ///< entry @f$ c\, n_{\text{dof/node}} + k @f$
@@ -191,10 +210,11 @@ namespace Marmot::Discretizations::Meshfree {
   };
 
   /**
-   * @brief Add an upper bound of @f$ |\boldsymbol{K}|\, \boldsymbol{W} @f$, the absolute value of a particle's
-   * stiffness times nonnegative weights, without forming the stiffness (AbsoluteStiffnessBound, which the particle
-   * describes its stiffness to; see Particle::describeStiffness() for the state it is of). The particle is left as it
-   * was found.
+   * @brief Add upper bounds of @f$ |\boldsymbol{K}|\, \boldsymbol{W} @f$ and @f$ |\boldsymbol{C}|\, \boldsymbol{W}
+   * @f$, the absolute values of a particle's stiffness and of the damping of its stabilization (zero for a particle
+   * whose stabilization is not a damping) times nonnegative weights, without forming them (AbsoluteStiffnessBound,
+   * which the particle describes its stiffness to; see Particle::describeStiffness() for the state it is of). The
+   * particle is left as it was found.
    *
    * @details The bound a host needs for the critical time step of an explicit scheme, e.g. by the Collatz-Wielandt
    * bound of the mass-scaled stiffness, which needs @f$ |\boldsymbol{K}|\boldsymbol{w} @f$ only. It costs O(nodes)
@@ -203,7 +223,8 @@ namespace Marmot::Discretizations::Meshfree {
    * @param[in] columnWeights The nonnegative weights @f$ \boldsymbol{W} @f$, column-major, nDof x nColumns, in the dof
    * order of the particle.
    * @param[in] nColumns The number of columns of @p columnWeights.
-   * @param[in,out] bound Column-major, nDof x nColumns: the bound is added.
+   * @param[in,out] bound Column-major, nDof x nColumns: the bound of the stiffness is added.
+   * @param[in,out] boundOfDamping Column-major, nDof x nColumns: the bound of the damping is added.
    * @param[in] timeNew The time of the zero increment the stiffness is evaluated with.
    * @param[in] dT The time increment of the zero increment.
    * @throws std::invalid_argument for a particle of a dimension other than 2 or 3, or with more than maxDofsPerNode
@@ -213,6 +234,7 @@ namespace Marmot::Discretizations::Meshfree {
                                          const double* columnWeights,
                                          int           nColumns,
                                          double*       bound,
+                                         double*       boundOfDamping,
                                          double        timeNew,
                                          double        dT );
 

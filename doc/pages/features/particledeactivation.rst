@@ -42,7 +42,7 @@ life cycle of a particle") with the same calls, and these do the following.
    it cannot turn inside out.
 
 ``computePhysicsKernelsExplicit(fInt)``
-   Adds nothing: no stress, no internal force, and for an NSNI particle no stabilization.
+   Adds nothing: no stress, no internal force, and for an NSNI or V-NSNI particle no stabilization.
 
 ``computeBodyLoad(...)``
    As for an active particle: a body force acts on its mass, lumped to the nodes with :math:`T_A V_0`.
@@ -118,12 +118,12 @@ Only the particles with the explicit path hold the entry, and can be deactivated
 
    * - Particles
      - Deactivation
-   * - ``GradientEnhancedFiniteStrain...`` and ``GradientEnhanced6FiniteStrain...``: point, SQCNI and SQCNIxNSNI in
-       plane strain and 3D, SQCNIxNSNI axisymmetric (:doc:`gradientenhancedfinitestrainparticle`)
+   * - ``GradientEnhancedFiniteStrain...`` and ``GradientEnhanced6FiniteStrain...``: all particles
+       (:doc:`gradientenhancedfinitestrainparticle`)
      - yes
-   * - ``Displacement...xNSNI`` (:doc:`displacementparticle`)
+   * - ``Displacement...``: all particles but the SDI ones (:doc:`displacementparticle`)
      - yes
-   * - ``Displacement/.../Point``, ``DisplacementSQCNI...``, ``Displacement...xSDI``
+   * - ``Displacement...xSDI``
      - no: they have no explicit path, and ``deactivate()`` throws ``std::logic_error``
 
 What is shared, and what a particle family does
@@ -141,8 +141,8 @@ To let a new particle family be deactivated:
    of the particle, and answer ``getStateView()`` for ``deactivationStateName``;
 #. interpolate the increment at the center only: the interpolation of a deactivated particle keeps
    :math:`\Delta\boldsymbol{u}` and discards its gradient (:math:`\Delta\boldsymbol{F} = \boldsymbol{I}`) and every
-   other field (the second gradient of an NSNI particle may stay, since only the stabilization reads it, which step 4
-   removes);
+   other field (the second gradient of a stabilized particle may stay, since only the stabilization reads it, which step
+   4 removes);
 #. move the material point without calling the material (nor, in an axisymmetric particle, adding the hoop stretch
    increment), and zero its state ``stress``;
 #. return without adding anything from ``computePhysicsKernelsExplicit()``, ``describeStiffness()`` and a load of the
@@ -164,8 +164,7 @@ particle that supports it, whose correction is not zero before the deactivation)
 damping, the momentum, the zero bound of the stiffness, the translation of the center and the vertices by
 :math:`\Delta\boldsymbol{u} = N_B \Delta\boldsymbol{q}_B` with the unchanged deformation gradient, and the refusal of an
 implicit increment. It runs for every gradient-enhanced particle in the plane and in 3D, with one nonlocal field and
-with six (``TestGradientEnhancedFiniteStrainParticle``), for the displacement NSNI particles
-(``TestDisplacementParticle``, which also checks that the other displacement particles refuse the deactivation) and for
-the axisymmetric gradient-enhanced particle, whose deformation gradient with the hoop stretch must stay as it was while
-it moves outward (``TestAxisymmetricParticles``, which also checks that the axisymmetric displacement particle refuses
-it). A new particle family is covered once its tests run the check.
+with six (``TestGradientEnhancedFiniteStrainParticle``), for the displacement particles
+(``TestDisplacementParticle``, which also checks that the SDI particles refuse the deactivation) and for
+the axisymmetric particles, whose deformation gradient with the hoop stretch must stay as it was while
+they move outward (``TestAxisymmetricParticles``). A new particle family is covered once its tests run the check.

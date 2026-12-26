@@ -37,6 +37,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <optional>
 #include <random>
 #include <string>
 #include <vector>
@@ -74,6 +75,30 @@ namespace {
 
   const bool testMaterialRegistered = Marmot::Registry::MaterialGradientEnhancedFiniteStrainFactory<
     1 >::registerMaterial< LocalFieldDependingOnTheNonlocalField >( testMaterialName );
+
+  // Once it is damaged, its tangent is negative for a change of the volume, and still positive in shear.
+  class SofteningNeoHookeDamage : public Materials::GradientEnhancedCompressibleNeoHookeDamage {
+  public:
+    using GradientEnhancedCompressibleNeoHookeDamage::computeStress;
+    using GradientEnhancedCompressibleNeoHookeDamage::GradientEnhancedCompressibleNeoHookeDamage;
+
+    void computeStress( ConstitutiveResponse< 3 >& response,
+                        AlgorithmicModuli< 3 >&    tangents,
+                        const Deformation< 3 >&    deformation,
+                        const TimeIncrement&       timeIncrement ) const override
+    {
+      GradientEnhancedCompressibleNeoHookeDamage::computeStress( response, tangents, deformation, timeIncrement );
+      if ( deformation.N( 0 ) > matProps[2] )
+        for ( int i = 0; i < 3; i++ )
+          for ( int k = 0; k < 3; k++ )
+            tangents.dTau_dF( i, i, k, k ) -= 2.0 * matProps[0];
+    }
+  };
+
+  const std::string softeningMaterialName = "TESTSOFTENINGNEOHOOKEDAMAGE";
+
+  const bool softeningMaterialRegistered = Marmot::Registry::MaterialGradientEnhancedFiniteStrainFactory<
+    1 >::registerMaterial< SofteningNeoHookeDamage >( softeningMaterialName );
 
   // Counts its live instances: a particle that is destroyed must destroy the material of its material point.
   class LifetimeCountingNeoHookeDamage : public Materials::GradientEnhancedCompressibleNeoHookeDamage {
@@ -156,7 +181,8 @@ namespace {
            const std::vector< double >& vertices,
            double                       volume,
            const std::string&           materialName       = "GRADIENTENHANCEDCOMPRESSIBLENEOHOOKEDAMAGE",
-           const std::vector< double >& materialProperties = matProps )
+           const std::vector< double >& materialProperties = matProps,
+           std::optional< double >      nsniRelaxationTime = 1.0 )
     {
       particle.reset(
         Marmot::Registry::ParticleFactory::createParticle( name,
@@ -171,6 +197,9 @@ namespace {
       stateVars.assign( particle->getNumberOfRequiredStateVars(), 0.0 );
       particle->assignStateVars( stateVars.data(), static_cast< int >( stateVars.size() ) );
       particle->initializeYourself();
+      // a relaxation time of V-NSNI as long as the tests' increments
+      if ( nsniRelaxationTime && name.find( "xVNSNI" ) != std::string::npos )
+        particle->setProperty( "NSNI relaxation time", &*nsniRelaxationTime );
       assignKernels();
     }
 
@@ -262,21 +291,6 @@ namespace {
 
     /// relative error of K against the difference quotients
     double error( const Eigen::MatrixXd& K ) const { return ( K * D - KD ).norm() / KD.norm(); }
-
-    /// relative error of the rows selected by @p row, along the directions of one field
-    double error( const Eigen::MatrixXd& K, const std::function< bool( int ) >& row, bool nonlocalDirections ) const
-    {
-      const Eigen::MatrixXd KDa = K * D;
-      double                num = 0, den = 0;
-      for ( int j = 0; j < D.cols(); j++ )
-        if ( nonlocal[j] == nonlocalDirections )
-          for ( int a = 0; a < KD.rows(); a++ )
-            if ( row( a ) ) {
-              num += std::pow( KDa( a, j ) - KD( a, j ), 2 );
-              den += std::pow( KD( a, j ), 2 );
-            }
-      return std::sqrt( num / std::max( den, 1e-300 ) );
-    }
   };
 
   NumericalTangent numericalTangentAlong( const std::function< Eigen::VectorXd( const Eigen::VectorXd& ) >& f,
@@ -330,18 +344,6 @@ namespace {
       f, Q0, []( int j ) { return ( j % ( nDim + 1 ) ) == nDim; }, 1e-7, 1e-9 );
   }
 
-  // relative errors of the U-U, U-N, N-U, N-N blocks in the interleaved layout
-  template < int nDim >
-  std::array< double, 4 > blockErrors( const Eigen::MatrixXd& K, const NumericalTangent& numK )
-  {
-    const auto uRow = []( int a ) { return ( a % ( nDim + 1 ) ) != nDim; };
-    const auto nRow = []( int a ) { return ( a % ( nDim + 1 ) ) == nDim; };
-    return { numK.error( K, uRow, false ),
-             numK.error( K, uRow, true ),
-             numK.error( K, nRow, false ),
-             numK.error( K, nRow, true ) };
-  }
-
   // the particle geometries: a point, a quad and a hexahedron in the interior of the kernel grid
   std::vector< double > vertices( const std::string& shape )
   {
@@ -392,42 +394,21 @@ namespace {
     return false;
   }
 
-  // exact: the full tangent; approximate (NSNI): the stabilization's tangent omits the derivative of
-  // dTau/dDeltaF itself (d2tau/dF2 and the damage dependence), so only the N rows are exact there
-  enum class Tangent { Exact, NSNIApproximate };
-
-  Tangent tangentMode( const std::string& name )
-  {
-    return name.find( "NSNI" ) != std::string::npos ? Tangent::NSNIApproximate : Tangent::Exact;
-  }
-
   template < int nDim >
-  void checkTangent( const std::string& what, const Eigen::MatrixXd& K, const NumericalTangent& numK, Tangent mode )
+  void checkTangent( const std::string& what, const Eigen::MatrixXd& K, const NumericalTangent& numK )
   {
-    const auto be = blockErrors< nDim >( K, numK );
-    if ( mode == Tangent::Exact ) {
-      const double err = numK.error( K );
-      throwExceptionOnFailure( err < 1e-7,
-                               Marmot::Utilities::MakeString()
-                                 << what << ": tangent inconsistent, relative error " << err );
-    }
-    else {
-      throwExceptionOnFailure( be[2] < 5e-5 && be[3] < 1e-7,
-                               Marmot::Utilities::MakeString()
-                                 << what << ": nonlocal rows inconsistent, " << be[2] << ", " << be[3] );
-      throwExceptionOnFailure( be[0] < 5e-3,
-                               Marmot::Utilities::MakeString()
-                                 << what << ": U-U block beyond the NSNI approximation, " << be[0] );
-    }
+    const double err = numK.error( K );
+    throwExceptionOnFailure( err < 1e-7,
+                             Marmot::Utilities::MakeString()
+                               << what << ": tangent inconsistent, relative error " << err );
   }
 
   template < int nDim >
   void checkParticle( const std::string& name, const std::string& shape )
   {
-    const auto    v    = vertices( shape );
-    const double  V    = volume( shape );
-    const auto    mode = tangentMode( name );
-    constexpr int nB   = nDim + 1;
+    const auto    v  = vertices( shape );
+    const double  V  = volume( shape );
+    constexpr int nB = nDim + 1;
 
     // first step, from the undeformed state
     {
@@ -435,7 +416,7 @@ namespace {
       const Eigen::VectorXd dQ = increment< nDim >( s.nNodes(), 0.02, 3e-3 );
       const auto [P, K]        = s.trial( dQ );
       const auto numK = numericalTangent< nDim >( [&]( const Eigen::VectorXd& q ) { return s.trial( q ).first; }, dQ );
-      checkTangent< nDim >( name + ", first step", K, numK, mode );
+      checkTangent< nDim >( name + ", first step", K, numK );
 
       // translation invariance: the displacement residuals of every direction sum to zero
       for ( int i = 0; i < nDim; i++ ) {
@@ -453,7 +434,7 @@ namespace {
       const Eigen::VectorXd dQ = increment< nDim >( s.nNodes(), 0.01, 1e-3 );
       const auto [P, K]        = s.trial( dQ );
       const auto numK = numericalTangent< nDim >( [&]( const Eigen::VectorXd& q ) { return s.trial( q ).first; }, dQ );
-      checkTangent< nDim >( name + ", second step", K, numK, mode );
+      checkTangent< nDim >( name + ", second step", K, numK );
     }
 
     // a finite rigid rotation (about z) of the kernel nodes does not load the particle
@@ -476,13 +457,14 @@ namespace {
     // dynamics: with Newmark integration, the inertia enters residual and tangent consistently
     {
       Setup< nDim > s( name, v, V );
-      s.setProperties( { { "newmark-beta beta", 0.25 }, { "newmark-beta gamma", 0.5 } } );
+      s.setProperties(
+        { { "newmark-beta beta", 0.25 }, { "newmark-beta gamma", 0.5 }, { "NSNI relaxation time", 0.01 } } );
       const double          dT = 0.01;
       const Eigen::VectorXd dQ = increment< nDim >( s.nNodes(), 0.003, 3e-3 );
       const auto [P, K]        = s.trial( dQ, dT );
       const auto numK = numericalTangent< nDim >( [&]( const Eigen::VectorXd& q ) { return s.trial( q, dT ).first; },
                                                   dQ );
-      checkTangent< nDim >( name + ", dynamic", K, numK, mode );
+      checkTangent< nDim >( name + ", dynamic", K, numK );
     }
 
     // body force per unit undeformed volume: by the partition of unity of the test functions, the displacement loads
@@ -596,7 +578,7 @@ namespace {
     const Eigen::VectorXd dQ = increment< nDim >( s.nNodes(), 0.02, 3e-3 );
     const auto [P, K]        = s.trial( dQ );
     const auto numK = numericalTangent< nDim >( [&]( const Eigen::VectorXd& q ) { return s.trial( q ).first; }, dQ );
-    checkTangent< nDim >( name + ", dL/dN != 0", K, numK, tangentMode( name ) );
+    checkTangent< nDim >( name + ", dL/dN != 0", K, numK );
   }
 
   template < int nDim >
@@ -605,7 +587,7 @@ namespace {
     using Vec          = Eigen::Matrix< double, nDim, 1 >;
     constexpr int nB   = nDim + 1;
     const auto    v    = vertices( shape );
-    const bool    full = name.find( "SQCNI/" ) != std::string::npos || name.find( "SQCNIxNSNI/" ) != std::string::npos;
+    const bool    full = name.find( "SQCNI/" ) != std::string::npos || name.find( "SQCNIxVNSNI/" ) != std::string::npos;
 
     for ( bool afterStep : { false, true } ) {
       if ( afterStep && !full )
@@ -913,14 +895,40 @@ namespace {
                                                                                                      1e-3 ) );
   }
 
+  // V-NSNI is a damping, of the displacement alone, also where the tangent of the material has turned negative
+  template < int nDim >
+  void checkVNSNI( const std::string& name, const std::string& shape )
+  {
+    const Setup< nDim > sizes( name, vertices( shape ), volume( shape ) );
+    Eigen::VectorXd     velocities = increment< nDim >( sizes.nNodes(), 0.1, 0.0 );
+    // a uniform nonlocal field that damages the material (kappa0 = 1e-3) in the time 1, so that it softens
+    for ( int A = 0; A < sizes.nNodes(); A++ )
+      velocities[A * ( nDim + 1 ) + nDim] = 5e-3;
+
+    // the edge over the speed of the longitudinal wave, rho c^2 = K + 4/3 G
+    const double edge = std::pow( sizes.particle->getVolumeUndeformed(), 1.0 / nDim );
+    checkStabilizationIsADamping< Setup< nDim > >(
+      name,
+      [&]( std::optional< double > relaxationTime ) {
+        return std::make_unique< Setup< nDim > >( name,
+                                                  vertices( shape ),
+                                                  volume( shape ),
+                                                  softeningMaterialName,
+                                                  matProps,
+                                                  relaxationTime );
+      },
+      velocities,
+      edge / std::sqrt( ( 3500. + 4. / 3. * 1500. ) / matProps[5] ) );
+  }
+
 } // namespace
 
-void testSQCNIxNSNIFirstIncrementIsDeterministic()
+void testFirstIncrementOfVNSNIIsDeterministic()
 {
   // regression: the intermediate second moments used to be set only on the first accepted increment, so the
   // stabilization of the very first increment was scaled by whatever the heap held. Two particles built after
   // different heap histories must agree bit for bit.
-  const std::string name = "GradientEnhancedFiniteStrainSQCNIxNSNI/PlaneStrain/Quad";
+  const std::string name = "GradientEnhancedFiniteStrainSQCNIxVNSNI/PlaneStrain/Quad";
 
   Setup< 2 > a( name, vertices( "Quad" ), 0.36 );
   const auto Pa = a.trial( increment< 2 >( a.nNodes(), 0.02, 3e-3 ) ).first;
@@ -1054,7 +1062,7 @@ namespace {
 
     // the description of the stiffness leaves the particle as it was, also in the middle of an increment
     const Eigen::VectorXd dQ = increment< nDim, nNonlocal >( s.nNodes(), 0.5 * scaleU, 0.5e-2 * scaleU );
-    Marmot::Testing::checkDescribingTheStiffnessLeavesTheParticleUnchanged( name, *s.particle, s.stateVars, dQ, true );
+    Marmot::Testing::checkDescribingTheStiffnessLeavesTheParticleUnchanged( name, *s.particle, s.stateVars, dQ );
   }
 
   // The explicit force after an accepted increment, where F_n != I and the nonlocal field is no longer zero: the
@@ -1207,7 +1215,7 @@ void testParticlesDestroyTheirMaterialPoint()
   const std::vector< std::pair< std::string, std::string > > particles = {
     { "GradientEnhancedFiniteStrain/PlaneStrain/Point", "Point" },
     { "GradientEnhancedFiniteStrainSQCNI/PlaneStrain/Quad", "Quad" },
-    { "GradientEnhancedFiniteStrainSQCNIxNSNI/PlaneStrain/Quad", "Quad" },
+    { "GradientEnhancedFiniteStrainSQCNIxVNSNI/PlaneStrain/Quad", "Quad" },
   };
   for ( const auto& [name, shape] : particles ) {
     {
@@ -1271,10 +1279,10 @@ int main()
     { "GradientEnhancedFiniteStrainSNNI/PlaneStrain/Quad", "Quad" },
     { "GradientEnhancedFiniteStrainSQCNI_R/PlaneStrain/Quad", "Quad" },
     { "GradientEnhancedFiniteStrainSQCNI_RU/PlaneStrain/Quad", "Quad" },
-    { "GradientEnhancedFiniteStrainSQCNIxNSNI/PlaneStrain/Quad", "Quad" },
-    { "GradientEnhancedFiniteStrainSNNIxNSNI/PlaneStrain/Quad", "Quad" },
-    { "GradientEnhancedFiniteStrainSQCNI_RxNSNI/PlaneStrain/Quad", "Quad" },
-    { "GradientEnhancedFiniteStrainSQCNI_RUxNSNI/PlaneStrain/Quad", "Quad" },
+    { "GradientEnhancedFiniteStrainSQCNIxVNSNI/PlaneStrain/Quad", "Quad" },
+    { "GradientEnhancedFiniteStrainSNNIxVNSNI/PlaneStrain/Quad", "Quad" },
+    { "GradientEnhancedFiniteStrainSQCNI_RxVNSNI/PlaneStrain/Quad", "Quad" },
+    { "GradientEnhancedFiniteStrainSQCNI_RUxVNSNI/PlaneStrain/Quad", "Quad" },
   };
   const std::vector< std::pair< std::string, std::string > > solid = {
     { "GradientEnhancedFiniteStrain/3D/Point", "Point3D" },
@@ -1282,10 +1290,10 @@ int main()
     { "GradientEnhancedFiniteStrainSNNI/3D/Hexa", "Hexa" },
     { "GradientEnhancedFiniteStrainSQCNI_R/3D/Hexa", "Hexa" },
     { "GradientEnhancedFiniteStrainSQCNI_RU/3D/Hexa", "Hexa" },
-    { "GradientEnhancedFiniteStrainSQCNIxNSNI/3D/Hexa", "Hexa" },
-    { "GradientEnhancedFiniteStrainSNNIxNSNI/3D/Hexa", "Hexa" },
-    { "GradientEnhancedFiniteStrainSQCNI_RxNSNI/3D/Hexa", "Hexa" },
-    { "GradientEnhancedFiniteStrainSQCNI_RUxNSNI/3D/Hexa", "Hexa" },
+    { "GradientEnhancedFiniteStrainSQCNIxVNSNI/3D/Hexa", "Hexa" },
+    { "GradientEnhancedFiniteStrainSNNIxVNSNI/3D/Hexa", "Hexa" },
+    { "GradientEnhancedFiniteStrainSQCNI_RxVNSNI/3D/Hexa", "Hexa" },
+    { "GradientEnhancedFiniteStrainSQCNI_RUxVNSNI/3D/Hexa", "Hexa" },
   };
 
   std::vector< std::function< void() > > testFunctions;
@@ -1313,7 +1321,13 @@ int main()
     testFunctions.push_back( [name = name, shape = shape]() { checkUpdateShapeFunctions< 2 >( name, shape ); } );
   for ( const auto& [name, shape] : solid )
     testFunctions.push_back( [name = name, shape = shape]() { checkUpdateShapeFunctions< 3 >( name, shape ); } );
-  testFunctions.push_back( testSQCNIxNSNIFirstIncrementIsDeterministic );
+  for ( const auto& [name, shape] : planeStrain )
+    if ( name.find( "xVNSNI" ) != std::string::npos )
+      testFunctions.push_back( [name = name, shape = shape]() { checkVNSNI< 2 >( name, shape ); } );
+  for ( const auto& [name, shape] : solid )
+    if ( name.find( "xVNSNI" ) != std::string::npos )
+      testFunctions.push_back( [name = name, shape = shape]() { checkVNSNI< 3 >( name, shape ); } );
+  testFunctions.push_back( testFirstIncrementOfVNSNIIsDeterministic );
   testFunctions.push_back( testParticlesDestroyTheirMaterialPoint );
   testFunctions.push_back( testWrongNumberOfCenterCoordinatesIsRejected );
 
@@ -1362,7 +1376,7 @@ int main()
   for ( const auto& [name, shape] :
         std::vector< std::pair< std::string, std::string > >{ { "GradientEnhanced6FiniteStrain/3D/Point", "Point3D" },
                                                               { "GradientEnhanced6FiniteStrainSQCNI/3D/Hexa", "Hexa" },
-                                                              { "GradientEnhanced6FiniteStrainSQCNIxNSNI/3D/Hexa",
+                                                              { "GradientEnhanced6FiniteStrainSQCNIxVNSNI/3D/Hexa",
                                                                 "Hexa" } } ) {
     testFunctions.push_back( [name = name, shape = shape]() {
       checkExplicitAgreesWithImplicit< 3, 6 >( name, shape, "GM7/COROTATIONAL", gm7Props, 2e-5 );
@@ -1388,7 +1402,7 @@ int main()
   for ( const auto& [name, shape] :
         std::vector< std::pair< std::string, std::string > >{ { "GradientEnhanced6FiniteStrain/3D/Point", "Point3D" },
                                                               { "GradientEnhanced6FiniteStrainSQCNI/3D/Hexa", "Hexa" },
-                                                              { "GradientEnhanced6FiniteStrainSQCNIxNSNI/3D/Hexa",
+                                                              { "GradientEnhanced6FiniteStrainSQCNIxVNSNI/3D/Hexa",
                                                                 "Hexa" } } )
     testFunctions.push_back( [name = name, shape = shape]() {
       checkBoundOfAbsoluteStiffness< 3, 6 >( name, shape, "GM7/COROTATIONAL", gm7Props, 2e-4, 1.5 );
@@ -1406,7 +1420,7 @@ int main()
   for ( const auto& [name, shape] :
         std::vector< std::pair< std::string, std::string > >{ { "GradientEnhanced6FiniteStrain/3D/Point", "Point3D" },
                                                               { "GradientEnhanced6FiniteStrainSQCNI/3D/Hexa", "Hexa" },
-                                                              { "GradientEnhanced6FiniteStrainSQCNIxNSNI/3D/Hexa",
+                                                              { "GradientEnhanced6FiniteStrainSQCNIxVNSNI/3D/Hexa",
                                                                 "Hexa" } } )
     testFunctions.push_back(
       [name = name, shape = shape]() { testDeactivation< 3, 6 >( name, shape, "GM7/COROTATIONAL", gm7Props, 2e-4 ); } );

@@ -83,32 +83,9 @@ deformation gradient the smoothing domain conforms to the deformed particle (SQC
 translated with the particle (SNNI); the variants ``_R`` and ``_RU`` update it with the rotation, or with the rotation
 and the principal stretches, of :math:`\boldsymbol{F}_n`.
 
-**NSNI** (``DisplacementParticleSQCNIxNSNI``). In addition to the smoothed gradients of SQCNI/SNNI, smoothed second
-derivatives are computed from the gradients at the face centers,
-:math:`N_{B,IJ} = \mathrm{sym}\left[ V_s^{-1} \sum_f \partial N_B/\partial Y_I(\boldsymbol{Y}_f)\,(N_J\,dA)_f \right]`.
-The residual is augmented by the naturally stabilized nodal integration term, the second-order term of a Taylor
-expansion of the test function gradient and of the stress about the particle center,
-
-.. math::
-
-   r^{\mathrm{stab}}_{Aj} = \Delta F^{-1}_{Ii}\,N_{A,IJ}\,\frac{M_{JK}}{J_Y}\,\frac{\partial \tau_{ij}}{\partial Y_K},
-   \qquad
-   \frac{\partial \tau_{ij}}{\partial Y_K} \approx \frac{\partial \tau_{ij}}{\partial \Delta F_{mM}}\,
-   \Delta q_{Bm}\,N_{B,MK},
-
-with the second moments :math:`M_{JK} = \int_{\Omega_Y} (Y_J - Y_{c,J})(Y_K - Y_{c,K})\,dV` of the particle geometry in
-the intermediate configuration and :math:`J_Y = \det\boldsymbol{F}_n` (so that :math:`M/J_Y` refers to the undeformed
-volume, like :math:`V_0` in the residual). The second moments are initialized at construction and updated on
-acceptance of each increment. The explicit variant of the particle additionally adds the corresponding gradient term
-:math:`\rho_0\,(\partial v_i/\partial Y_J)\,M_{JK}\,(\partial T_A/\partial Y_K)/J_Y` to the lumped momentum.
-
-.. note::
-
-   The tangent of the stabilization differentiates the second gradient of the increment and the inverse of
-   :math:`\Delta\boldsymbol{F}`, but not :math:`\partial\boldsymbol{\tau}/\partial\Delta\boldsymbol{F}` itself: the
-   term with :math:`\partial^2\boldsymbol{\tau}/\partial\Delta\boldsymbol{F}^2` is omitted, since the material interface
-   does not provide it. The NSNI tangent is therefore approximate by construction; the module test measures a relative
-   error of about :math:`10^{-3}` against a numerical tangent. The tangents of all other particles are exact.
+**NSNI / V-NSNI** (``ParticleSQCNIxNSNI``). The SQCNI or SNNI particle with a naturally stabilized nodal integration:
+the second-order term of an expansion of the integrand about the particle center, with a stress gradient that is stored
+(NSNI) or viscous (V-NSNI). See :doc:`naturallystabilizednodalintegration`.
 
 **SDI** (``DisplacementParticleSQCNIxSDI``, built on ``GenericSDIParticle``). The particle geometry is subdivided
 uniformly into :math:`2^{n_\mathrm{dim}}` subdomains. Each subdomain :math:`s` owns a material point at its center with
@@ -197,37 +174,69 @@ Registered particles
      - 2D, quadrilateral
      - rotation and principal stretch
    * - ``DisplacementSQCNIxNSNI/PlaneStrain/Quad``
-     - ``DisplacementParticleSQCNIxNSNI<2, 4>``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<2, 4>, NSNI::StoredStressGradient>``
      - 2D, quadrilateral
      - SQCNI + NSNI (deformation gradient)
    * - ``DisplacementSQCNIxNSNI/3D/Hexa``
-     - ``DisplacementParticleSQCNIxNSNI<3, 8>``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<3, 8>, NSNI::StoredStressGradient>``
      - 3D, hexahedron
      - SQCNI + NSNI (deformation gradient)
    * - ``DisplacementSNNIxNSNI/PlaneStrain/Quad``
-     - ``DisplacementParticleSQCNIxNSNI<2, 4>``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<2, 4>, NSNI::StoredStressGradient>``
      - 2D, quadrilateral
      - SNNI + NSNI (none)
    * - ``DisplacementSNNIxNSNI/3D/Hexa``
-     - ``DisplacementParticleSQCNIxNSNI<3, 8>``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<3, 8>, NSNI::StoredStressGradient>``
      - 3D, hexahedron
      - SNNI + NSNI (none)
    * - ``DisplacementSQCNI_RxNSNI/PlaneStrain/Quad``
-     - ``DisplacementParticleSQCNIxNSNI<2, 4>``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<2, 4>, NSNI::StoredStressGradient>``
      - 2D, quadrilateral
-     - NSNI (rotation only)
+     - SQCNI + NSNI (rotation only)
    * - ``DisplacementSQCNI_RxNSNI/3D/Hexa``
-     - ``DisplacementParticleSQCNIxNSNI<3, 8>``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<3, 8>, NSNI::StoredStressGradient>``
      - 3D, hexahedron
-     - NSNI (rotation only)
+     - SQCNI + NSNI (rotation only)
    * - ``DisplacementSQCNI_RUxNSNI/PlaneStrain/Quad``
-     - ``DisplacementParticleSQCNIxNSNI<2, 4>``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<2, 4>, NSNI::StoredStressGradient>``
      - 2D, quadrilateral
-     - NSNI (rotation and principal stretch)
+     - SQCNI + NSNI (rotation and principal stretch)
    * - ``DisplacementSQCNI_RUxNSNI/3D/Hexa``
-     - ``DisplacementParticleSQCNIxNSNI<3, 8>``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<3, 8>, NSNI::StoredStressGradient>``
      - 3D, hexahedron
-     - NSNI (rotation and principal stretch)
+     - SQCNI + NSNI (rotation and principal stretch)
+   * - ``DisplacementSQCNIxVNSNI/PlaneStrain/Quad``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<2, 4>, NSNI::ViscousStressGradient>``
+     - 2D, quadrilateral
+     - SQCNI + V-NSNI (deformation gradient)
+   * - ``DisplacementSQCNIxVNSNI/3D/Hexa``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<3, 8>, NSNI::ViscousStressGradient>``
+     - 3D, hexahedron
+     - SQCNI + V-NSNI (deformation gradient)
+   * - ``DisplacementSNNIxVNSNI/PlaneStrain/Quad``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<2, 4>, NSNI::ViscousStressGradient>``
+     - 2D, quadrilateral
+     - SNNI + V-NSNI (none)
+   * - ``DisplacementSNNIxVNSNI/3D/Hexa``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<3, 8>, NSNI::ViscousStressGradient>``
+     - 3D, hexahedron
+     - SNNI + V-NSNI (none)
+   * - ``DisplacementSQCNI_RxVNSNI/PlaneStrain/Quad``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<2, 4>, NSNI::ViscousStressGradient>``
+     - 2D, quadrilateral
+     - SQCNI + V-NSNI (rotation only)
+   * - ``DisplacementSQCNI_RxVNSNI/3D/Hexa``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<3, 8>, NSNI::ViscousStressGradient>``
+     - 3D, hexahedron
+     - SQCNI + V-NSNI (rotation only)
+   * - ``DisplacementSQCNI_RUxVNSNI/PlaneStrain/Quad``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<2, 4>, NSNI::ViscousStressGradient>``
+     - 2D, quadrilateral
+     - SQCNI + V-NSNI (rotation and principal stretch)
+   * - ``DisplacementSQCNI_RUxVNSNI/3D/Hexa``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<3, 8>, NSNI::ViscousStressGradient>``
+     - 3D, hexahedron
+     - SQCNI + V-NSNI (rotation and principal stretch)
    * - ``DisplacementSQCNIxSDI/PlaneStrain/Quad``
      - ``DisplacementParticleSQCNIxSDI<2, 4>``
      - 2D, quadrilateral
@@ -271,7 +280,7 @@ Supported loads
      - -- (no faces)
      - -- (no faces)
      - yes
-   * - ``DisplacementParticleSQCNI``, ``DisplacementParticleSQCNIxNSNI``
+   * - ``DisplacementParticleSQCNI``, also with NSNI or V-NSNI
      - yes (also explicit)
      - yes
      - yes
@@ -300,6 +309,8 @@ The properties are set in this order:
      - Newmark parameter :math:`\beta` (0: no inertia)
    * - ``newmark-beta gamma``
      - Newmark parameter :math:`\gamma`
+   * - ``NSNI relaxation time``
+     - V-NSNI particles only, see :doc:`naturallystabilizednodalintegration`
 
 State variables
 ---------------
@@ -307,9 +318,11 @@ State variables
 The point, SQCNI and NSNI particles carry the states of their :doc:`displacementmaterialpoint` (including the material
 state). The particles with a geometry additionally provide the states ``vertex displacements`` and
 ``smoothing vertex displacements`` (``nDim`` x ``nVertices`` values) of the particle geometry and of the smoothing
-domain. The SDI particle stores a central block (center displacement, central deformation gradient and its increment,
-padded to a multiple of 8 values), followed by the states of the material points of the subdomains, each padded to a
-multiple of 8 values; ``getStateView`` addresses a subdomain by the evaluation-point index ``qp``.
+domain, and the NSNI and V-NSNI particles those of their stabilization
+(:doc:`naturallystabilizednodalintegration`). The SDI particle stores a central block (center displacement, central
+deformation gradient and its increment, padded to a multiple of 8 values), followed by the states of the material points
+of the subdomains, each padded to a multiple of 8 values; ``getStateView`` addresses a subdomain by the evaluation-point
+index ``qp``.
 
 Implementation
 --------------
@@ -318,9 +331,6 @@ Implementation
    :allow-dot-graphs:
 
 .. doxygenclass:: Marmot::Discretizations::Meshfree::DisplacementParticleSQCNI
-   :allow-dot-graphs:
-
-.. doxygenclass:: Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxNSNI
    :allow-dot-graphs:
 
 .. doxygenclass:: Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxSDI

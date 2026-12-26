@@ -12,8 +12,8 @@ particles,
 
    * - Axisymmetric particle
      - Plane-strain twin
-   * - ``GradientEnhancedFiniteStrainSQCNIxNSNI/Axisymmetric/Quad``
-     - ``GradientEnhancedFiniteStrainSQCNIxNSNI/PlaneStrain/Quad`` (:doc:`gradientenhancedfinitestrainparticle`)
+   * - ``GradientEnhancedFiniteStrainSQCNIxVNSNI/Axisymmetric/Quad``
+     - ``GradientEnhancedFiniteStrainSQCNIxVNSNI/PlaneStrain/Quad`` (:doc:`gradientenhancedfinitestrainparticle`)
    * - ``DisplacementSQCNI/Axisymmetric/Quad``
      - ``DisplacementSQCNI/PlaneStrain/Quad`` (:doc:`displacementparticle`)
 
@@ -204,12 +204,11 @@ variationally consistent integration for Galerkin meshfree methods*, IJNME 96, 2
 the area term and its cancellation against the smoothed hoop strain, is derived here, for the quadrature written
 above.
 
-The stabilization (NSNI)
-------------------------
+The stabilization (V-NSNI)
+--------------------------
 
-NSNI (Hillman and Chen, *An accelerated, convergent, and stable nodal integration in Galerkin meshfree methods for
-linear and nonlinear mechanics*, IJNME 107, 2016) adds the second-order term of the Taylor expansion of the integrand
-about the particle center: for two factors :math:`a`, :math:`b` of the integrand,
+The naturally stabilized nodal integration (:doc:`naturallystabilizednodalintegration`) adds the second-order term of
+the Taylor expansion of the integrand about the particle center: for two factors :math:`a`, :math:`b` of the integrand,
 
 .. math::
 
@@ -232,9 +231,8 @@ strain. Its second gradients of the shape functions are smoothed over the ring l
 
 (symmetrized; :math:`\int N_{A,I}\,dA = \oint N_A\,n_I\,ds`), with the Gauss points of the faces. For
 a linear field both terms cancel (:math:`\oint r\,n_J\,ds = \delta_{Jr}A`), so that the stabilization vanishes in the
-patch test, as in plane strain. As there, the stress gradient of the stabilization is linearized in the in-plane
-deformation gradient only; its parts through the nonlocal field and through the hoop stretch are left out (the
-stabilization acts on the in-plane gradient, which carries every oscillating mode of the nodal integration).
+patch test, as in plane strain. The stabilization charges the second gradient of the in-plane displacement, which
+carries every oscillating mode of the nodal integration.
 
 Loads and corrections
 ---------------------

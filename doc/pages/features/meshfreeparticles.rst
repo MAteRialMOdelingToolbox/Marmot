@@ -100,12 +100,11 @@ which integrates a first-order field on its own and damps a second-order one) an
 The lumped damping defaults to no damping; ``updatePhysicsExplicit``, ``computePhysicsKernelsExplicit``, the explicit
 loads, the lumped inertia and the momentum throw unless a particle overrides them, so that a force, a load or a mass is
 never left out silently: a particle without the explicit path is refused by an explicit host, instead of being
-integrated with its mass and without its force. The registered particles with the explicit path are the NSNI
-particles of the displacement family (``Displacement*xNSNI/...``) and all particles of the gradient-enhanced family
-(``GradientEnhanced*FiniteStrain*/...``); the point, SQCNI, SNNI and SDI particles of the displacement family have
-none. EdelweissMeshfree loads the particles of an explicit analysis through ``computeBodyLoad`` and
-``computeDistributedLoad`` and discards their tangent; it does not call the explicit loads. A particle gives no
-critical time step: the critical time step of a particle discretization is a property of the assembled system (see
+integrated with its mass and without its force. All registered particles of the displacement and of the
+gradient-enhanced family have the explicit path, but the SDI particles (``Displacement*xSDI/...``). EdelweissMeshfree
+loads the particles of an explicit analysis through ``computeBodyLoad`` and ``computeDistributedLoad`` and discards
+their tangent; it does not call the explicit loads. A particle gives no critical time step: the critical time step of a
+particle discretization is a property of the assembled system (see
 :doc:`gradientenhancedfinitestrainparticle`). What the host needs from a particle to bound it is its stiffness,
 which the particle describes node by node (``describeStiffness``, see below); the bound is a visitor of that
 description, ``addBoundOfAbsoluteStiffnessTimes``. A particle that does not describe its stiffness throws. The order in
@@ -166,8 +165,8 @@ call 2 or 3, where ``NED`` asks for it; between calls 1 and 2 the working copy h
 
 **The tangent is required in an explicit analysis.** The particles call the material with its tangent
 (``computeStress``), never ``computeStressExplicit``: the stiffness a particle describes, and with it the bound of the
-critical time step, and the NSNI stabilization are formed from the tangent. A material whose tangent is inconsistent
-gives a bound of the critical time step that is too large, with no message.
+critical time step, and the stabilization of an NSNI or V-NSNI particle are formed from the tangent. A material whose
+tangent is inconsistent gives a bound of the critical time step that is too large, with no message.
 
 A particle without the explicit path refuses calls 1 and 5 (the defaults throw), so the host stops at the first
 increment instead of integrating a mass without a force.
@@ -205,10 +204,10 @@ By the chain rule, the block of the tangent that couples the force :math:`\bolds
 The three derivatives belong to node :math:`A` alone (its test function and the state of the material point). The
 particles compute them once per node (:cpp:struct:`Marmot::Discretizations::Meshfree::StiffnessOfNode`, in
 ``addStiffnessOfNode`` of :cpp:class:`Marmot::Discretizations::Meshfree::DisplacementParticle` and
-:cpp:class:`Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle`, which the NSNI particles extend by
-their stabilization), and every block of the node's rows follows from the shape functions of the other node
-(``addRowsOfNode``). The tangent of ``computePhysicsKernels`` is assembled this way, from the stiffness of each node and
-its inertia.
+:cpp:class:`Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle`, which
+:cpp:class:`Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI` extends by the stabilization), and every block of the
+node's rows follows from the shape functions of the other node (``addRowsOfNode``). The tangent of
+``computePhysicsKernels`` is assembled this way, from the stiffness of each node and its inertia.
 
 **The stiffness, described to a visitor.** In this factored form a particle describes its stiffness, the tangent of a
 zero increment without the inertia (see above for the state it is of): ``describeStiffness`` hands a
@@ -217,9 +216,10 @@ then the three derivatives of every node. It evaluates the material point at a z
 evaluation changes, the state variables it was assigned and the response and the tangents the material point keeps
 (:cpp:class:`Marmot::Discretizations::Meshfree::SavedMaterialPoint`), also if the evaluation or the visitor throws: the
 particle is left as it was found. The density the material point keeps is taken once, when it is initialized. The
-particle knows nothing of what the visitor does with its stiffness. For an NSNI particle, the part of the
-stabilization that acts through the stress gradient of the increment vanishes at a zero increment; the stabilization
-itself is shared by the displacement and the gradient-enhanced particles (``Marmot::Discretizations::Meshfree::NSNI``).
+particle knows nothing of what the visitor does with its stiffness. The derivatives with respect to the
+second gradient belong to the stabilization alone. The particle tells the visitor beforehand whether they are a
+stiffness (NSNI) or a damping over the time increment, :math:`\boldsymbol{C}/\Delta t` (V-NSNI), see
+:doc:`naturallystabilizednodalintegration`.
 
 **The bound of the absolute stiffness.** An explicit host bounds the critical time step of the particles by the
 Collatz-Wielandt bound of the mass-scaled stiffness, which needs the row sums :math:`|\boldsymbol{K}|\,\boldsymbol{w}`
@@ -241,11 +241,15 @@ weights :math:`w_B` of component :math:`k` of the nodes, the value factor :math:
    \boldsymbol{g}_B \boldsymbol{g}_B^T \Big) \boldsymbol{b}}
    + \ldots ,
 
-and the same for the second gradients. The value term is exact; the gradient term is the Cauchy-Schwarz inequality
-over the nodes, which keeps the directions of the gradients: it is exact for parallel gradients and
+and the same for the second gradients. The terms of the value and of the gradient bound the stiffness. The term of the
+second gradient belongs to the stabilization; if that is a damping (:doc:`naturallystabilizednodalintegration`), its
+bound, :math:`|\boldsymbol{C}|\,\boldsymbol{w}`, is returned apart from the one of the stiffness, because the two enter
+the stability limit of an explicit scheme with different powers of the time increment. The value term is exact; the
+gradient term is the Cauchy-Schwarz inequality over the nodes, which keeps the directions of the gradients: it is exact
+for parallel gradients and
 :math:`2/\sqrt{3}` of the exact sum for gradients spread evenly in 3D (:math:`\pi/(2\sqrt{2})` in 2D). The terms are
-added by the triangle inequality, so the bound never lies below :math:`|\boldsymbol{K}|\,\boldsymbol{w}`, for symmetric
-and unsymmetric stiffnesses alike.
+added by the triangle inequality, so the bounds never lie below the exact values, for symmetric and unsymmetric
+stiffnesses alike.
 
 The particle domain
 -------------------
@@ -257,9 +261,7 @@ convention. It is kept in three versions:
 - the **undeformed geometry**, with vertices :math:`\boldsymbol{X}_v` and centroid :math:`\boldsymbol{X}_c`, which
   also gives the undeformed volume;
 - the **deformed geometry**, the particle in the reference intermediate configuration, used for the particle
-  position, the face centers and boundary surface vectors :math:`\boldsymbol{N}\,dA_Y` of distributed loads, and the
-  second moments :math:`\int (\boldsymbol{Y}-\boldsymbol{Y}_c)\otimes(\boldsymbol{Y}-\boldsymbol{Y}_c)\,dV` about the
-  centroid;
+  position, and the face centers and boundary surface vectors :math:`\boldsymbol{N}\,dA_Y` of distributed loads;
 - the **smoothing domain** :math:`\Omega_s`, over whose boundary the smoothed shape function gradients are
   integrated.
 
@@ -355,12 +357,12 @@ pattern). The abbreviations denote what the code does:
        undeformed shape and is only translated with the particle (``None``). The prefixes ``R-`` and ``RS-`` select
        the ``RotationOnly`` and ``RotationAndPrincipalStretch`` updates.
    * - NSNI
-     - **Naturally stabilized nodal integration**: in addition to the smoothed first derivatives, smoothed second
-       derivatives of the shape functions are computed (by the divergence theorem applied to the first derivatives on
-       the smoothing domain boundary). They enter a stabilization term built from a Taylor expansion of the stress
-       gradient about the particle center, weighted with the second moments of the deformed particle geometry
-       (``ParticleDomain::getGeometrySecondMoments``). Combined with SQCNI or SNNI smoothing, e.g.,
-       ``SQCNIxNSNI``; see :doc:`displacementparticle`.
+     - **Naturally stabilized nodal integration**: the second-order term of an expansion of the integrand about the
+       particle center stabilizes the nodal integration, with smoothed second derivatives of the shape functions.
+       Combined with SQCNI or SNNI smoothing, e.g., ``SQCNIxNSNI``; see :doc:`naturallystabilizednodalintegration`.
+   * - VNSNI
+     - **Viscous NSNI** (V-NSNI): NSNI with a stress gradient that is not stored but viscous, for softening materials;
+       see :doc:`naturallystabilizednodalintegration`.
    * - SDI
      - **Subdomain integration** (:cpp:class:`Marmot::Discretizations::Meshfree::GenericSDIParticle`): the particle domain is
        subdivided into :math:`2^{n_\text{dim}}` subdomains, each an integration point with its own material point
@@ -382,8 +384,8 @@ pattern). The abbreviations denote what the code does:
        :doc:`displacementparticle` and :doc:`gradientenhancedfinitestrainparticle`.
 
 **Where the smoothing lives.** The SQCNI, SNNI, NSNI and SDI particles of both families
-(``DisplacementParticleSQCNI``, ``DisplacementParticleSQCNIxNSNI``, ``DisplacementParticleSQCNIxSDI`` and the
-gradient-enhanced finite-strain twins of the first two) differ only in how their smoothing domain follows the
+(``DisplacementParticleSQCNI``, ``DisplacementParticleSQCNIxSDI``, ``GradientEnhancedFiniteStrainParticleSQCNI``, and
+``ParticleSQCNIxNSNI`` over the first and the last) differ only in how their smoothing domain follows the
 deformation, in whether second derivatives are needed and in how many smoothing domains a particle has (one, or one per
 subdomain). They compute the smoothed gradients with one function,
 ``ParticleSectionIntegrals::smoothShapeFunctionGradients()`` (``MarmotParticleSectionIntegrals.h``), which also gives

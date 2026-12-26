@@ -31,6 +31,9 @@
 #include "Marmot/MarmotTesting.h"
 #include <Eigen/Core>
 #include <cmath>
+#include <functional>
+#include <memory>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -42,14 +45,16 @@
 namespace Marmot::Testing {
 
   /**
-   * @brief Check the bound of @f$ |\boldsymbol{K}|\, \boldsymbol{W} @f$ of a particle
-   * (Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes()) against its stiffness @f$ \boldsymbol{K}
-   * @f$: the bound never lies below @f$ |\boldsymbol{K}|\, \boldsymbol{W} @f$, and the largest entry of each column
+   * @brief Check the bounds of @f$ |\boldsymbol{K}|\, \boldsymbol{W} @f$ and @f$ |\boldsymbol{C}|\, \boldsymbol{W}
+   * @f$ of a particle, the damping @f$ \boldsymbol{C} @f$ that of its stabilization
+   * (Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes()) against the stiffness it
+   * describes for two time increments, @f$ \boldsymbol{K} + \boldsymbol{C} / \Delta t @f$: the bounds never lie below
+   * the exact values, and the largest entry of each column of the bound of @f$ |\boldsymbol{K} + \boldsymbol{C}| @f$
    * (what the Collatz-Wielandt bound takes) is at most @p maxOverestimate times the exact one. The stiffness the
    * particle describes, assembled (Marmot::Discretizations::Meshfree::assembleStiffness()), is @p K.
    * @param name The name of the particle, for the messages.
    * @param particle The particle, at the state of @p K.
-   * @param K The stiffness of the particle at a zero increment, column-major, nDof x nDof.
+   * @param K The stiffness of the particle at a zero increment of unit time, column-major, nDof x nDof.
    * @param W The nonnegative weights, nDof x nColumns.
    * @param maxOverestimate The largest admissible ratio of the largest entries of a column.
    * @throws std::runtime_error (throwExceptionOnFailure()) if the bound fails either check.
@@ -60,12 +65,14 @@ namespace Marmot::Testing {
                                                            const Eigen::MatrixXd&                       W,
                                                            double maxOverestimate )
   {
-    const int       nColumns = static_cast< int >( W.cols() );
-    Eigen::MatrixXd bound    = Eigen::MatrixXd::Zero( W.rows(), nColumns );
+    const int       nColumns       = static_cast< int >( W.cols() );
+    Eigen::MatrixXd bound          = Eigen::MatrixXd::Zero( W.rows(), nColumns );
+    Eigen::MatrixXd boundOfDamping = bound;
     Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes( particle,
                                                                          W.data(),
                                                                          nColumns,
                                                                          bound.data(),
+                                                                         boundOfDamping.data(),
                                                                          1.0,
                                                                          1.0 );
 
@@ -74,13 +81,25 @@ namespace Marmot::Testing {
     throwExceptionOnFailure( ( assembled - K ).cwiseAbs().maxCoeff() <= 1e-13 * K.cwiseAbs().maxCoeff(),
                              name + ": the assembled stiffness is not the tangent of a zero increment" );
 
+    // K + C / 2, over twice the time
+    Eigen::MatrixXd overTwice = Eigen::MatrixXd::Zero( K.rows(), K.cols() );
+    Marmot::Discretizations::Meshfree::assembleStiffness( particle, overTwice.data(), 1.0, 2.0 );
+    const Eigen::MatrixXd ofStiffness = ( 2.0 * overTwice - K ).cwiseAbs() * W;
+    const Eigen::MatrixXd ofDamping   = ( 2.0 * ( K - overTwice ) ).cwiseAbs() * W;
+    const bool            isDamped    = name.find( "xVNSNI" ) != std::string::npos;
+    throwExceptionOnFailure( isDamped ? boundOfDamping.maxCoeff() > 0.0 : boundOfDamping.cwiseAbs().maxCoeff() == 0.0,
+                             name + ": a particle has a damping if and only if its stabilization is one" );
+
     const Eigen::MatrixXd exact = K.cwiseAbs() * W;
     for ( int c = 0; c < nColumns; c++ ) {
       const double largest = exact.col( c ).maxCoeff();
-      throwExceptionOnFailure( ( bound.col( c ) - exact.col( c ) ).minCoeff() >= -1e-12 * largest,
+      throwExceptionOnFailure( ( bound.col( c ) - ofStiffness.col( c ) ).minCoeff() >= -1e-12 * largest,
                                Marmot::Utilities::MakeString()
                                  << name << ": the bound of |K| W lies below it in column " << c );
-      const double overestimate = bound.col( c ).maxCoeff() / largest;
+      throwExceptionOnFailure( ( boundOfDamping.col( c ) - ofDamping.col( c ) ).minCoeff() >= -1e-12 * largest,
+                               Marmot::Utilities::MakeString()
+                                 << name << ": the bound of |C| W lies below it in column " << c );
+      const double overestimate = ( bound.col( c ) + boundOfDamping.col( c ) ).maxCoeff() / largest;
       throwExceptionOnFailure( overestimate <= maxOverestimate,
                                Marmot::Utilities::MakeString()
                                  << name << ": the bound of |K| W overestimates its largest entry of column " << c
@@ -236,9 +255,16 @@ namespace Marmot::Testing {
 
     // no stiffness
     const Eigen::VectorXd W     = Eigen::VectorXd::Ones( nDof );
-    Eigen::VectorXd       bound = Eigen::VectorXd::Zero( nDof );
-    Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes( particle, W.data(), 1, bound.data(), dT, dT );
-    throwExceptionOnFailure( bound.cwiseAbs().maxCoeff() == 0.0, name + ": a deactivated particle has a stiffness" );
+    Eigen::VectorXd       bound = Eigen::VectorXd::Zero( nDof ), boundOfDamping = bound;
+    Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes( particle,
+                                                                         W.data(),
+                                                                         1,
+                                                                         bound.data(),
+                                                                         boundOfDamping.data(),
+                                                                         dT,
+                                                                         dT );
+    throwExceptionOnFailure( bound.cwiseAbs().maxCoeff() == 0.0 && boundOfDamping.cwiseAbs().maxCoeff() == 0.0,
+                             name + ": a deactivated particle has a stiffness" );
 
     // accepted, it has translated by Delta u, its center and its vertices, and kept its deformation gradient
     particle.acceptStateAndPosition();
@@ -268,46 +294,37 @@ namespace Marmot::Testing {
    * @brief Check that a particle that describes its stiffness (Particle::describeStiffness()) is left as it was found,
    * in the middle of an increment: advanced by @p dQ and not yet accepted, so that its state holds the increment and
    * its material point keeps the response of it, both of which the zero increment of the description would overwrite.
-   * The state variables, the bound of two descriptions in a row (addBoundOfAbsoluteStiffnessTimes()) and, for a
-   * particle with the explicit path, the internal force before and after a description, which reads the response the
-   * material point keeps, must be equal to the last bit; also after a description whose visitor throws.
+   * The state variables, the bound of two descriptions in a row (addBoundOfAbsoluteStiffnessTimes()) and the explicit
+   * internal force before and after a description, which reads the response the material point keeps, must be equal to
+   * the last bit; also after a description whose visitor throws.
    * @param name The name of the particle, for the messages.
    * @param particle The particle, with kernel functions assigned.
    * @param stateVars Its state variables.
    * @param dQ The increment of its nodes, node-wise.
-   * @param explicitPath Whether the particle has the explicit path: it is advanced by updatePhysicsExplicit() and its
-   * explicit internal force is compared; else it is advanced by computePhysicsKernels().
    * @throws std::runtime_error (throwExceptionOnFailure()) if the description changes the particle.
    */
   inline void checkDescribingTheStiffnessLeavesTheParticleUnchanged(
     const std::string&                           name,
     Marmot::Discretizations::Meshfree::Particle& particle,
     const std::vector< double >&                 stateVars,
-    const Eigen::VectorXd&                       dQ,
-    bool                                         explicitPath )
+    const Eigen::VectorXd&                       dQ )
   {
     const auto nDof = dQ.size();
-    if ( explicitPath )
-      particle.updatePhysicsExplicit( dQ.data(), 1.0, 1.0 );
-    else {
-      Eigen::VectorXd force   = Eigen::VectorXd::Zero( nDof );
-      Eigen::MatrixXd tangent = Eigen::MatrixXd::Zero( nDof, nDof );
-      particle.computePhysicsKernels( dQ.data(), force.data(), tangent.data(), 1.0, 1.0 );
-    }
+    particle.updatePhysicsExplicit( dQ.data(), 1.0, 1.0 );
 
     const auto forceAndBound = [&]() {
       Eigen::VectorXd force = Eigen::VectorXd::Zero( nDof );
-      if ( explicitPath )
-        particle.computePhysicsKernelsExplicit( force.data() );
+      particle.computePhysicsKernelsExplicit( force.data() );
       const Eigen::VectorXd W     = Eigen::VectorXd::Ones( nDof );
-      Eigen::VectorXd       bound = Eigen::VectorXd::Zero( nDof );
+      Eigen::VectorXd       bound = Eigen::VectorXd::Zero( nDof ), boundOfDamping = bound;
       Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes( particle,
                                                                            W.data(),
                                                                            1,
                                                                            bound.data(),
+                                                                           boundOfDamping.data(),
                                                                            1.0,
                                                                            1.0 );
-      return std::make_pair( force, bound );
+      return std::make_pair( force, Eigen::VectorXd( bound + boundOfDamping ) );
     };
 
     const std::vector< double > stateBefore   = stateVars;
@@ -339,8 +356,7 @@ namespace Marmot::Testing {
       thrown = true;
     }
     Eigen::VectorXd forceAfterThrow = Eigen::VectorXd::Zero( nDof );
-    if ( explicitPath )
-      particle.computePhysicsKernelsExplicit( forceAfterThrow.data() );
+    particle.computePhysicsKernelsExplicit( forceAfterThrow.data() );
     throwExceptionOnFailure( thrown && stateVars == stateBefore && forceAfterThrow == forceBefore,
                              name + ": a description that throws does not leave the particle as it was" );
   }
@@ -396,6 +412,131 @@ namespace Marmot::Testing {
     throwExceptionOnFailure( residualUpdated == residualAssigned && tangentUpdated == tangentAssigned,
                              name + ": updateShapeFunctions() evaluates other shape functions than assigning the same "
                                     "kernel functions again" );
+  }
+
+  /**
+   * @brief Check the stabilization of a V-NSNI particle (NSNI::ViscousStressGradient), a damping: at given nodal
+   * velocities, its force does not depend on the size of the time increment, it is the same in the implicit and in the
+   * explicit scheme, it is that of the relaxation time @f$ h / c @f$ unless another one is set, the state `NSNI
+   * work` is the work of the mean of the forces at both ends of the increments, which is positive, a particle that is
+   * given the state variables of another one (a checkpoint) continues as that one, and in a strongly deformed state,
+   * the damping matrix has no negative eigenvalue: no velocity gets energy from it.
+   * @tparam Setup The test's particle with its kernel functions: `particle`, `stateVars`, `assignKernels()`,
+   * `trial( dQ, dT )` (a pair, the force first) and `accept( dQ, dT )`.
+   * @param[in] name Name of the particle, for the messages.
+   * @param[in] makeSetup A new, undeformed particle of a relaxation time (none: the particle's own).
+   * @param[in] velocities Nodal velocities, small enough that the increments of 1e-6 stay linear, and large enough that
+   * the increment of the time 1 changes the tangent of the material.
+   * @param[in] timeOfWave The time @f$ h / c @f$ of the particle.
+   */
+  template < typename Setup >
+  void checkStabilizationIsADamping(
+    const std::string&                                                          name,
+    const std::function< std::unique_ptr< Setup >( std::optional< double > ) >& makeSetup,
+    const Eigen::VectorXd&                                                      velocities,
+    double                                                                      timeOfWave )
+  {
+    const double dT    = 1e-6;
+    auto         force = [&]( std::optional< double > relaxationTime, double timeIncrement, bool isExplicit ) {
+      const std::unique_ptr< Setup > s  = makeSetup( relaxationTime );
+      const Eigen::VectorXd          dQ = velocities * timeIncrement;
+      if ( !isExplicit )
+        return Eigen::VectorXd( s->trial( dQ, timeIncrement ).first );
+      Eigen::VectorXd P = Eigen::VectorXd::Zero( dQ.size() );
+      s->particle->updatePhysicsExplicit( dQ.data(), timeIncrement, timeIncrement );
+      s->particle->computePhysicsKernelsExplicit( P.data() );
+      return P;
+    };
+    auto stabilization = [&]( std::optional< double > relaxationTime, double timeIncrement, bool isExplicit ) {
+      return Eigen::VectorXd( force( relaxationTime, timeIncrement, isExplicit ) -
+                              force( 0.0, timeIncrement, isExplicit ) );
+    };
+    const Eigen::VectorXd ofUnitTime = stabilization( 1.0, dT, false );
+    auto                  check = [&]( const Eigen::VectorXd& f, const Eigen::VectorXd& expected, const char* what ) {
+      const double error = ( f - expected ).norm() / expected.norm();
+      throwExceptionOnFailure( error < 1e-3, Marmot::Utilities::MakeString() << name << ": " << what << ", " << error );
+    };
+    check( stabilization( 1.0, 0.1 * dT, false ), ofUnitTime, "the damping depends on the time increment" );
+    check( stabilization( 1.0, dT, true ), ofUnitTime, "the damping of the explicit scheme is another one" );
+    check( stabilization( std::nullopt, dT, false ), timeOfWave * ofUnitTime, "the relaxation time is not h / c" );
+
+    // from rest, the first increment does half the work of the ones that follow
+    const std::unique_ptr< Setup > s     = makeSetup( 1.0 );
+    const double                   power = ofUnitTime.dot( velocities );
+    throwExceptionOnFailure( power > 0.0, name + ": the damping creates energy" );
+    for ( const double halves : { 1.0, 3.0 } ) {
+      s->accept( velocities * dT, dT );
+      const double work = *s->particle->getStateView( "NSNI work", 0 ).stateLocation;
+      throwExceptionOnFailure( std::abs( work / ( 0.5 * halves * power * dT ) - 1.0 ) < 1e-3,
+                               Marmot::Utilities::MakeString() << name << ": the work of the damping is " << work );
+    }
+
+    // large increments, so that the tangent of the last accepted state is another one than the undeformed one
+    s->accept( velocities, 1.0 );
+    const std::unique_ptr< Setup > resumed = makeSetup( 1.0 );
+    std::copy( s->stateVars.begin(), s->stateVars.end(), resumed->stateVars.begin() );
+    resumed->particle->acceptStateAndPosition();
+    resumed->assignKernels();
+    const Eigen::VectorXd next = 0.5 * velocities.reverse();
+    throwExceptionOnFailure( resumed->trial( next, 1.0 ).first == s->trial( next, 1.0 ).first,
+                             name + ": a particle resumed from its state variables is another one" );
+
+    const std::unique_ptr< Setup > undamped = makeSetup( 0.0 );
+    std::copy( s->stateVars.begin(), s->stateVars.end(), undamped->stateVars.begin() );
+    undamped->particle->acceptStateAndPosition();
+    undamped->assignKernels();
+    const Eigen::VectorXd rest        = Eigen::VectorXd::Zero( velocities.size() );
+    const Eigen::MatrixXd damping     = s->trial( rest, 1.0 ).second - undamped->trial( rest, 1.0 ).second;
+    const Eigen::VectorXd eigenvalues = Eigen::SelfAdjointEigenSolver< Eigen::MatrixXd >(
+                                          0.5 * ( damping + damping.transpose() ) )
+                                          .eigenvalues();
+    throwExceptionOnFailure( eigenvalues.maxCoeff() > 0.0 && eigenvalues.minCoeff() > -1e-10 * eigenvalues.maxCoeff(),
+                             Marmot::Utilities::MakeString()
+                               << name << ": the damping matrix has the eigenvalue " << eigenvalues.minCoeff()
+                               << ", the largest one is " << eigenvalues.maxCoeff() );
+  }
+
+  /**
+   * @brief Check the stabilization of an NSNI particle (NSNI::StoredStressGradient), a stiffness: its force after a
+   * deformation does not depend on the number of increments, and the deformation taken back leaves neither force nor
+   * work.
+   * @tparam Setup See checkStabilizationIsADamping().
+   * @param[in] name Name of the particle, for the messages.
+   * @param[in] makeSetup A new, undeformed particle: with its stabilization (true) or the same without it (false).
+   * @param[in] dQ Nodal increments, small enough to stay linear.
+   */
+  template < typename Setup >
+  void checkStabilizationIsAStiffness( const std::string&                                       name,
+                                       const std::function< std::unique_ptr< Setup >( bool ) >& makeSetup,
+                                       const Eigen::VectorXd&                                   dQ )
+  {
+    // the force of the last increment, after the others were accepted; with the work of all of them
+    auto stabilization = [&]( const std::vector< double >& increments ) {
+      Eigen::VectorXd f[2];
+      double          work = 0.0;
+      for ( const bool stabilized : { false, true } ) {
+        const std::unique_ptr< Setup > s = makeSetup( stabilized );
+        for ( size_t i = 0; i + 1 < increments.size(); i++ )
+          s->accept( increments[i] * dQ );
+        f[stabilized] = s->trial( increments.back() * dQ ).first;
+        if ( stabilized ) {
+          s->accept( increments.back() * dQ );
+          work = *s->particle->getStateView( "NSNI work", 0 ).stateLocation;
+        }
+      }
+      return std::make_pair( Eigen::VectorXd( f[1] - f[0] ), work );
+    };
+    const auto [force, work]             = stabilization( { 1.0 } );
+    const auto [forceOfFour, workOfFour] = stabilization( { 0.1, 0.4, 0.2, 0.3 } );
+    const auto [forceBack, workBack]     = stabilization( { 0.5, 0.5, -1.0 } );
+
+    throwExceptionOnFailure( force.dot( dQ ) > 0.0 && std::abs( work / ( 0.5 * force.dot( dQ ) ) - 1.0 ) < 1e-3,
+                             Marmot::Utilities::MakeString() << name << ": the work of the stabilization is " << work );
+    throwExceptionOnFailure( ( forceOfFour - force ).norm() < 1e-3 * force.norm() &&
+                               std::abs( workOfFour - work ) < 1e-3 * work,
+                             name + ": the stabilization depends on the number of increments" );
+    throwExceptionOnFailure( forceBack.norm() < 1e-3 * force.norm() && std::abs( workBack ) < 1e-3 * work,
+                             name + ": the stabilization does not unload" );
   }
 
 } // namespace Marmot::Testing

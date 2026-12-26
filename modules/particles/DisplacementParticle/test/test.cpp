@@ -35,6 +35,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <optional>
 #include <random>
 #include <string>
 #include <vector>
@@ -83,7 +84,12 @@ namespace {
     std::vector< int >                                                assignedGridIndices;
     double                                                            volume;
 
-    Setup( const std::string& name, const std::vector< double >& vertices, double volume_ ) : volume( volume_ )
+    Setup( const std::string&           name,
+           const std::vector< double >& vertices,
+           double                       volume_,
+           std::optional< double >      nsniRelaxationTime         = 1.0,
+           bool                         acceptBeforeInitialization = false )
+      : volume( volume_ )
     {
       particle.reset( Marmot::Registry::ParticleFactory::createParticle( name,
                                                                          1,
@@ -96,7 +102,16 @@ namespace {
                                                                          approximation ) );
       stateVars.assign( particle->getNumberOfRequiredStateVars(), 0.0 );
       particle->assignStateVars( stateVars.data(), static_cast< int >( stateVars.size() ) );
+      // a host that sets an initial velocity may accept the particle before it is initialized, with the deformation
+      // gradient still zero
+      if ( acceptBeforeInitialization )
+        particle->acceptStateAndPosition();
       particle->initializeYourself();
+      if ( acceptBeforeInitialization )
+        particle->acceptStateAndPosition();
+      // a relaxation time of V-NSNI as long as the tests' increments
+      if ( nsniRelaxationTime && name.find( "xVNSNI" ) != std::string::npos )
+        particle->setProperty( "NSNI relaxation time", &*nsniRelaxationTime );
       assignKernels();
     }
 
@@ -624,13 +639,14 @@ namespace {
     // dynamics: with Newmark integration, the inertia enters residual and tangent consistently
     {
       Setup< nDim > s( name, v, V );
-      s.setProperties( { { "newmark-beta beta", 0.25 }, { "newmark-beta gamma", 0.5 } } );
+      s.setProperties(
+        { { "newmark-beta beta", 0.25 }, { "newmark-beta gamma", 0.5 }, { "NSNI relaxation time", 0.01 } } );
       const double          dT = 0.01;
       const Eigen::VectorXd dQ = increment( s.nDof(), 0.003 );
       const auto [P, K]        = s.trial( dQ, dT );
       const auto   numK = numericalTangent( [&]( const Eigen::VectorXd& q ) { return s.trial( q, dT ).first; }, dQ );
       const double err  = numK.error( K );
-      throwExceptionOnFailure( err < ( name.find( "NSNI" ) != std::string::npos ? 5e-3 : 1e-7 ),
+      throwExceptionOnFailure( err < ( name.find( "xNSNI" ) != std::string::npos ? 5e-3 : 1e-7 ),
                                Marmot::Utilities::MakeString() << name << ": dynamic tangent inconsistent, " << err );
 
       // lumped momentum of the accepted state: m v
@@ -649,8 +665,8 @@ namespace {
       }
     }
 
-    // the explicit internal force (NSNI particles implement the explicit interface) is the quasi-static implicit one
-    if ( name.find( "NSNI" ) != std::string::npos ) {
+    // the explicit internal force (of all but the SDI particles) is the quasi-static implicit one
+    if ( name.find( "SDI" ) == std::string::npos ) {
       Setup< nDim >         s( name, v, V );
       const Eigen::VectorXd dQ        = increment( s.nDof(), 0.03 );
       const Eigen::VectorXd P         = s.trial( dQ ).first;
@@ -662,7 +678,7 @@ namespace {
                                  << name << ": explicit internal force differs from the implicit one, "
                                  << ( P - PExplicit ).norm() / P.norm() );
     }
-    // every other particle refuses the explicit path, instead of being integrated with its mass and without its force
+    // the SDI particles refuse the explicit path, instead of being integrated with its mass and without its force
     else {
       Setup< nDim >         s( name, v, V );
       const Eigen::VectorXd dQ        = increment( s.nDof(), 0.03 );
@@ -676,7 +692,8 @@ namespace {
     // theorem of the smoothed gradient), before and after an accepted finite increment
     // (after a step, only the full SQCNI smooths over the deformed particle itself, which makes the balance exact)
     const bool smoothsOverDeformedParticle = name.find( "SQCNI/" ) != std::string::npos ||
-                                             name.find( "SQCNIxNSNI/" ) != std::string::npos;
+                                             name.find( "SQCNIxNSNI/" ) != std::string::npos ||
+                                             name.find( "SQCNIxVNSNI/" ) != std::string::npos;
     if ( numberOfFaces( shape ) > 0 &&
          Setup< nDim >( name, v, V ).particle->getSupportedDistributedLoadTypes().count( "CWFCORRECTION" ) )
       for ( bool afterStep : { false, true } ) {
@@ -772,13 +789,74 @@ namespace {
 
     Marmot::Testing::checkAbsoluteStiffnessBoundAgainstStiffness( name, *s.particle, K, W, maxOverestimate );
 
-    // the description of the stiffness leaves the particle as it was, also in the middle of an increment (the
-    // explicit path: the NSNI particles)
+    // the description of the stiffness leaves the particle as it was, also in the middle of an increment
     Marmot::Testing::checkDescribingTheStiffnessLeavesTheParticleUnchanged( name,
                                                                             *s.particle,
                                                                             s.stateVars,
-                                                                            increment( n, 0.01 ),
-                                                                            name.find( "NSNI" ) != std::string::npos );
+                                                                            increment( n, 0.01 ) );
+  }
+
+  // V-NSNI is a damping, also for a particle that was accepted before it was initialized
+  template < int nDim >
+  void checkVNSNI( const std::string& name, const std::string& shape )
+  {
+    const Setup< nDim >   sizes( name, vertices( shape ), volumeArgument( shape ) );
+    const Eigen::VectorXd velocities = increment( sizes.nDof(), 0.1 );
+
+    // the edge over the speed of the longitudinal wave, rho c^2 = K + 4/3 G
+    const double edge = std::pow( sizes.particle->getVolumeUndeformed(), 1.0 / nDim );
+    for ( const bool acceptBeforeInitialization : { false, true } )
+      checkStabilizationIsADamping< Setup< nDim > >(
+        name + ( acceptBeforeInitialization ? ", accepted before it was initialized" : "" ),
+        [&]( std::optional< double > relaxationTime ) {
+          return std::make_unique< Setup< nDim > >( name,
+                                                    vertices( shape ),
+                                                    volumeArgument( shape ),
+                                                    relaxationTime,
+                                                    acceptBeforeInitialization );
+        },
+        velocities,
+        edge / std::sqrt( ( 3500. + 4. / 3. * 1500. ) / density ) );
+  }
+
+  // NSNI is a stiffness; the forces of a deformed particle, the stored ones included, rotate with it
+  template < int nDim >
+  void checkNSNI( const std::string& name, const std::string& shape )
+  {
+    // in increments this small, the update of the smoothing domain does not matter
+    const std::string withoutNSNI = nDim == 2 ? "DisplacementSQCNI/PlaneStrain/Quad" : "DisplacementSQCNI/3D/Hexa";
+    auto              makeSetup   = [&]( bool stabilized ) {
+      return std::make_unique< Setup< nDim > >( stabilized ? name : withoutNSNI,
+                                                vertices( shape ),
+                                                volumeArgument( shape ) );
+    };
+    const std::unique_ptr< Setup< nDim > > s = makeSetup( true );
+    checkStabilizationIsAStiffness< Setup< nDim > >( name, makeSetup, increment( s->nDof(), 1e-6 ) );
+
+    s->accept( increment( s->nDof(), 0.03 ) );
+    Eigen::Matrix3d R = Eigen::Matrix3d::Identity();
+    R.topLeftCorner< 2, 2 >() << std::cos( 0.5 ), -std::sin( 0.5 ), std::sin( 0.5 ), std::cos( 0.5 );
+    Eigen::VectorXd       rotation( s->nDof() ), rotated( s->nDof() );
+    const Eigen::VectorXd P = s->trial( Eigen::VectorXd::Zero( s->nDof() ) ).first;
+    for ( int A = 0; A < s->nNodes(); A++ ) {
+      const Eigen::Vector3d X( s->grid.centers[s->assignedGridIndices[A]].data() );
+      rotation.segment< nDim >( A * nDim ) = ( ( R - Eigen::Matrix3d::Identity() ) * X ).template head< nDim >();
+      rotated.segment< nDim >( A * nDim )  = R.topLeftCorner< nDim, nDim >() * P.segment< nDim >( A * nDim );
+    }
+    const double error = ( s->trial( rotation ).first - rotated ).norm() / P.norm();
+    throwExceptionOnFailure( error < 1e-10,
+                             Marmot::Utilities::MakeString()
+                               << name << ": the forces do not rotate with the particle, " << error );
+
+    // the explicit force of an accepted state is the one of a zero increment from it, also after a large rotation
+    s->particle->updatePhysicsExplicit( rotation.data(), 1.0, 1.0 );
+    s->particle->acceptStateAndPosition();
+    s->assignKernels();
+    Eigen::VectorXd ofAcceptedState = Eigen::VectorXd::Zero( s->nDof() );
+    s->particle->computePhysicsKernelsExplicit( ofAcceptedState.data() );
+    const Eigen::VectorXd ofZeroIncrement = s->trial( Eigen::VectorXd::Zero( s->nDof() ) ).first;
+    throwExceptionOnFailure( ( ofAcceptedState - ofZeroIncrement ).norm() < 1e-10 * ofZeroIncrement.norm(),
+                             name + ": the explicit force of an accepted state is not the one of a zero increment" );
   }
 
   // A point of the particle's own (a vertex, the center) moves with getInterpolationVectorLinearizedAboutCenter():
@@ -844,7 +922,7 @@ namespace {
                                                                                                       0.03 ) );
   }
 
-  // A deactivated particle (Particle::deactivate()) with the explicit path, the NSNI particles, as the page
+  // A deactivated particle (Particle::deactivate()) with the explicit path, all but the SDI particles, as the page
   // "Deactivated Particles" says (Marmot::Testing::checkDeactivatedParticle()). The increment taken while it is
   // deactivated is reversed, so that it is not a multiple of the deforming one: another deformation, which the particle
   // discards.
@@ -859,7 +937,7 @@ namespace {
                                                1e-3 );
   }
 
-  // a particle without the explicit path (point, SQCNI, SDI) has no entry `deactivated` in its state, and refuses the
+  // a particle without the explicit path (SDI) has no entry `deactivated` in its state, and refuses the
   // deactivation
   template < int nDim >
   void testDeactivationIsRefused( const std::string& name, const std::string& shape )
@@ -896,6 +974,10 @@ int main()
     { "DisplacementSNNIxNSNI/PlaneStrain/Quad", "Quad" },
     { "DisplacementSQCNI_RxNSNI/PlaneStrain/Quad", "Quad" },
     { "DisplacementSQCNI_RUxNSNI/PlaneStrain/Quad", "Quad" },
+    { "DisplacementSQCNIxVNSNI/PlaneStrain/Quad", "Quad" },
+    { "DisplacementSNNIxVNSNI/PlaneStrain/Quad", "Quad" },
+    { "DisplacementSQCNI_RxVNSNI/PlaneStrain/Quad", "Quad" },
+    { "DisplacementSQCNI_RUxVNSNI/PlaneStrain/Quad", "Quad" },
     { "DisplacementSQCNIxSDI/PlaneStrain/Quad", "Quad" },
   };
   const std::vector< std::pair< std::string, std::string > > solid = {
@@ -904,6 +986,10 @@ int main()
     { "DisplacementSNNIxNSNI/3D/Hexa", "Hexa" },
     { "DisplacementSQCNI_RxNSNI/3D/Hexa", "Hexa" },
     { "DisplacementSQCNI_RUxNSNI/3D/Hexa", "Hexa" },
+    { "DisplacementSQCNIxVNSNI/3D/Hexa", "Hexa" },
+    { "DisplacementSNNIxVNSNI/3D/Hexa", "Hexa" },
+    { "DisplacementSQCNI_RxVNSNI/3D/Hexa", "Hexa" },
+    { "DisplacementSQCNI_RUxVNSNI/3D/Hexa", "Hexa" },
     { "DisplacementSQCNIxSDI/3D/Hexa", "Hexa" },
     { "DisplacementSNNIxSDI/3D/Hexa", "Hexa" },
     { "DisplacementR-SNNIxSDI/3D/Hexa", "Hexa" },
@@ -919,9 +1005,9 @@ int main()
     throwExceptionOnFailure( !Marmot::Registry::ParticleFactory::isRegistered( "NoSuchParticle/3D/Hexa" ),
                              "an unknown name is not registered" );
   } );
-  // the NSNI stabilization's tangent omits d2tau/dF2 (not exposed by the material interface), so it is
-  // approximate by construction: measured 1.1e-3 (2D) and 1.3e-3 (3D) relative error; all others are exact
-  auto tolerance = []( const std::string& name ) { return name.find( "NSNI" ) != std::string::npos ? 5e-3 : 1e-7; };
+  // the tangent of NSNI omits d2tau/dF2 (not exposed by the material interface) and the derivative of the rotation of
+  // the stored stress gradient, so it is approximate by construction; all others, V-NSNI included, are exact
+  auto tolerance = []( const std::string& name ) { return name.find( "xNSNI" ) != std::string::npos ? 5e-3 : 1e-7; };
   for ( const auto& [name, shape] : planeStrain )
     testFunctions.push_back(
       [&, name = name, shape = shape]() { checkParticle< 2 >( name, shape, tolerance( name ) ); } );
@@ -965,15 +1051,28 @@ int main()
       checkFormerNSNIName< 3 >( name + "/3D/Hexa", formerName + "/3D/Hexa", "Hexa" );
     } );
   }
-  // deactivation: the particles with the explicit path (NSNI) take it, the others refuse it
+  // the stabilization of NSNI is a stiffness, that of V-NSNI a damping
   for ( const auto& [name, shape] : planeStrain ) {
-    if ( name.find( "NSNI" ) != std::string::npos )
+    if ( name.find( "xNSNI" ) != std::string::npos )
+      testFunctions.push_back( [name = name, shape = shape]() { checkNSNI< 2 >( name, shape ); } );
+    if ( name.find( "xVNSNI" ) != std::string::npos )
+      testFunctions.push_back( [name = name, shape = shape]() { checkVNSNI< 2 >( name, shape ); } );
+  }
+  for ( const auto& [name, shape] : solid ) {
+    if ( name.find( "xNSNI" ) != std::string::npos )
+      testFunctions.push_back( [name = name, shape = shape]() { checkNSNI< 3 >( name, shape ); } );
+    if ( name.find( "xVNSNI" ) != std::string::npos )
+      testFunctions.push_back( [name = name, shape = shape]() { checkVNSNI< 3 >( name, shape ); } );
+  }
+  // deactivation: the particles with the explicit path take it, the others (SDI) refuse it
+  for ( const auto& [name, shape] : planeStrain ) {
+    if ( name.find( "SDI" ) == std::string::npos )
       testFunctions.push_back( [name = name, shape = shape]() { testDeactivation< 2 >( name, shape ); } );
     else
       testFunctions.push_back( [name = name, shape = shape]() { testDeactivationIsRefused< 2 >( name, shape ); } );
   }
   for ( const auto& [name, shape] : solid ) {
-    if ( name.find( "NSNI" ) != std::string::npos )
+    if ( name.find( "SDI" ) == std::string::npos )
       testFunctions.push_back( [name = name, shape = shape]() { testDeactivation< 3 >( name, shape ); } );
     else
       testFunctions.push_back( [name = name, shape = shape]() { testDeactivationIsRefused< 3 >( name, shape ); } );

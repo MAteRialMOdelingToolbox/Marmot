@@ -58,6 +58,11 @@ namespace Marmot::Discretizations::Meshfree {
    *   + \sum_{l,m} \frac{\partial \boldsymbol{f}_A}{\partial (\partial^2 \Delta\boldsymbol{q} / \partial Y_l
    *   \partial Y_m)}\, \frac{\partial^2 N_B}{\partial Y_l \partial Y_m} .
    * @f]
+   * The second gradient enters through the stabilization alone, which is a stiffness or a damping
+   * (setSecondGradientsAreDamping()): as a damping, its blocks are @f$ \boldsymbol{C}_{AB} / \Delta t @f$, with a
+   * damping matrix @f$ \boldsymbol{C} @f$ that does not depend on the time increment @f$ \Delta t @f$ the stiffness is
+   * described for. A visitor can therefore tell the two apart.
+   *
    * The particle describes the stiffness in this factored form: first the shape functions at its evaluation point
    * (visitShapeFunctions()), once, then for every node @f$ A @f$ the three derivatives of its force, which do not
    * depend on @f$ B @f$ (visitStiffnessOfNode()). A visitor does with them what it needs, e.g. bound the absolute
@@ -81,6 +86,13 @@ namespace Marmot::Discretizations::Meshfree {
   class StiffnessVisitor {
   public:
     virtual ~StiffnessVisitor() = default;
+
+    /**
+     * @brief Say what the second-gradient blocks are that the particle describes next: a stiffness (the default), or a
+     * damping over the time increment (see the class). A stabilized particle calls it before visitShapeFunctions().
+     * @param[in] areDamping Whether they are a damping over the time increment.
+     */
+    void setSecondGradientsAreDamping( bool areDamping ) { _secondGradientsAreDamping = areDamping; }
 
     /**
      * @brief The shape functions at the evaluation point of the particle, before its nodes.
@@ -112,6 +124,9 @@ namespace Marmot::Discretizations::Meshfree {
                                        const double* df_dIncrement,
                                        const double* df_dIncrementGradient,
                                        const double* df_dIncrementSecondGradient ) = 0;
+
+  protected:
+    bool _secondGradientsAreDamping = false; ///< see setSecondGradientsAreDamping()
   };
 
   /**
@@ -310,8 +325,8 @@ namespace Marmot::Discretizations::Meshfree {
   };
 
   /**
-   * @brief The NSNI stabilization of the displacement rows of a particle, shared by the displacement and the
-   * gradient-enhanced particles (whose dofs of a node start with the displacement).
+   * @brief The NSNI stabilization of the displacement rows of a particle (ParticleSQCNIxNSNI); the dofs of a node start
+   * with the displacement.
    *
    * @details The stabilization adds to the force of node @f$ A @f$ the term @f$ D_{iK}\, \partial \tau_{ij} /
    * \partial Y_K @f$, with the moment-weighted second gradient of the test function
@@ -370,21 +385,47 @@ namespace Marmot::Discretizations::Meshfree {
      * @tparam nDim Spatial dimension.
      * @param[in] dY_dx The inverse of the gradient of the motion of the particle, @f$ \partial Y / \partial x @f$.
      * @param[in] d2T_dYdY The second gradient of the test function of the node.
-     * @param[in] secondMoments The second moments @f$ \boldsymbol{M}^Y @f$ of the particle domain.
-     * @param[in] J_Y The volume ratio @f$ J_Y @f$ of the intermediate reference configuration.
+     * @param[in] secondMomentsPerJ The second moments of the particle domain over the volume ratio,
+     * @f$ \boldsymbol{M}^Y / J_Y @f$.
      * @return @f$ D_{iK} @f$.
      */
     template < int nDim >
     Fastor::Tensor< double, nDim, nDim > momentWeightedSecondGradient(
       const Fastor::Tensor< double, nDim, nDim >& dY_dx,
       const Fastor::Tensor< double, nDim, nDim >& d2T_dYdY,
-      const Fastor::Tensor< double, nDim, nDim >& secondMoments,
-      double                                      J_Y )
+      const Fastor::Tensor< double, nDim, nDim >& secondMomentsPerJ )
     {
       using namespace Marmot::Math::Tensors::FastorIndices;
-      const Fastor::Tensor< double, nDim, nDim > d2T_dYdY_x_M = Fastor::einsum< ij, jk >( d2T_dYdY, secondMoments ) /
-                                                                J_Y;
+      const Fastor::Tensor< double, nDim, nDim > d2T_dYdY_x_M = Fastor::einsum< ij, jk >( d2T_dYdY, secondMomentsPerJ );
       return Fastor::einsum< ji, jk >( dY_dx, d2T_dYdY_x_M );
+    }
+
+    /**
+     * @brief The work of the stabilization forces of all nodes of a particle over an increment, @f$ W = \sum_A \Delta
+     * q_{Aj}\, D_{A,iK}\, g_{ijK} = \partial Y_L / \partial x_i\; H_{jLM}\, M^Y_{MK} / J_Y\; g_{ijK} @f$.
+     * @tparam nDim Spatial dimension.
+     * @param[in] dTau_dY The stress gradient @f$ \boldsymbol{g} @f$, @f$ g_{ijK} = \partial \tau_{ij} / \partial Y_K
+     * @f$.
+     * @param[in] secondGradientOfIncrement @f$ H_{jLM} = \partial^2 \Delta u_j / \partial Y_L \partial Y_M @f$.
+     * @param[in] dY_dx @f$ \partial Y / \partial x @f$.
+     * @param[in] secondMomentsPerJ @f$ \boldsymbol{M}^Y / J_Y @f$.
+     * @return @f$ W @f$.
+     */
+    template < int nDim >
+    double workOfStabilization( const Fastor::Tensor< double, nDim, nDim, nDim >& dTau_dY,
+                                const Fastor::Tensor< double, nDim, nDim, nDim >& secondGradientOfIncrement,
+                                const Fastor::Tensor< double, nDim, nDim >&       dY_dx,
+                                const Fastor::Tensor< double, nDim, nDim >&       secondMomentsPerJ )
+    {
+      double work = 0.0;
+      for ( int i = 0; i < nDim; i++ )
+        for ( int j = 0; j < nDim; j++ )
+          for ( int L = 0; L < nDim; L++ )
+            for ( int M = 0; M < nDim; M++ )
+              for ( int K = 0; K < nDim; K++ )
+                work += dY_dx( L, i ) * secondGradientOfIncrement( j, L, M ) * secondMomentsPerJ( M, K ) *
+                        dTau_dY( i, j, K );
+      return work;
     }
 
     /**
@@ -396,7 +437,7 @@ namespace Marmot::Discretizations::Meshfree {
      * @tparam nDofPerNode Number of degrees of freedom per node; the displacement comes first.
      * @param[in] D The moment-weighted second gradient of the test function of the node.
      * @param[in] dTau_dDeltaF The derivative of the Kirchhoff stress with respect to the increment of the deformation
-     * gradient.
+     * gradient, or what the stress gradient takes instead (its modulus, see MarmotNSNIStressGradient.h).
      * @param[in,out] ofNode The derivatives of the node; the stabilization is added.
      */
     template < int nDim, int nDofPerNode >
@@ -417,13 +458,13 @@ namespace Marmot::Discretizations::Meshfree {
 
     /**
      * @brief Add the derivatives of the stabilization of node @f$ A @f$ through the spatial gradient of the shape
-     * functions in the stress gradient of the increment, @f$ \partial f_{Aj} / \partial (\partial \Delta u_k /
+     * functions, @f$ \partial f_{Aj} / \partial (\partial \Delta u_k /
      * \partial Y_l) \mathrel{-}= D_{km}\, \partial \tau_{ij} / \partial Y_m\, \partial Y_l / \partial x_i @f$; zero
-     * at a zero increment.
+     * without a stress gradient.
      * @tparam nDim        Spatial dimension.
      * @tparam nDofPerNode Number of degrees of freedom per node; the displacement comes first.
      * @param[in] D The moment-weighted second gradient of the test function of the node.
-     * @param[in] dTau_dY The gradient of the Kirchhoff stress of the increment along @f$ \boldsymbol{Y} @f$.
+     * @param[in] dTau_dY The gradient of the Kirchhoff stress along @f$ \boldsymbol{Y} @f$.
      * @param[in] dY_dx The inverse of the gradient of the motion of the particle.
      * @param[in,out] ofNode The derivatives of the node; the stabilization is added.
      */
