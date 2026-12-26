@@ -670,37 +670,13 @@ namespace Marmot::Discretizations::Elements {
      * @param qp The quadrature point.
      * @param n Index of the non-local field.
      * @param qK The nodal values of all non-local fields, field-wise.
+     * @return The gradient.
      */
     Eigen::Matrix< double, nDim, 1 > nonLocalFieldGradientAt( const QuadraturePoint&                  qp,
                                                               int                                     n,
                                                               const Eigen::Ref< const KSizedVector >& qK ) const
     {
       return qp.dNdX_K() * qK.segment( n * nNonLocalNodes, nNonLocalNodes );
-    }
-
-    /**
-     * @brief Add the residual of the n-th non-local field at a quadrature point.
-     * @details \f$\left( \mathbf{N}_k^\mathsf{T} (\knl - \kl) + \partial_\mathbf{x}\mathbf{N}_k^\mathsf{T}\,
-     * (c\, \partial_\mathbf{x} \knl) \right) J_0 w\f$. The gradient of the field is formed first, which takes fewer
-     * operations than the matrix \f$\partial_\mathbf{x}\mathbf{N}_k^\mathsf{T}\,\partial_\mathbf{x}\mathbf{N}_k\f$.
-     * @param fK_n The residual block of the n-th non-local field.
-     * @param qp The quadrature point.
-     * @param n Index of the non-local field.
-     * @param K_n The interpolated non-local field at the quadrature point.
-     * @param res The material response, providing the local counterpart and the gradient coefficient.
-     * @param qK The nodal values of all non-local fields, field-wise.
-     */
-    void addNonLocalResidualAt( Eigen::Ref< Eigen::Matrix< double, nNonLocalNodes, 1 > > fK_n,
-                                const QuadraturePoint&                                   qp,
-                                int                                                      n,
-                                double                                                   K_n,
-                                const MaterialResponse&                                  res,
-                                const Eigen::Ref< const KSizedVector >&                  qK ) const
-    {
-      const Eigen::Matrix< double, nDim, 1 > gradK = nonLocalFieldGradientAt( qp, n, qK );
-
-      fK_n += ( qp.N_K().transpose() * ( K_n - res.KLocal( n ) ) + qp.dNdX_K().transpose() * ( res.c( n ) * gradK ) ) *
-              qp.J0xW;
     }
 
     /**
@@ -736,25 +712,7 @@ namespace Marmot::Discretizations::Elements {
     }
 
     /**
-     * @brief The material update for the stress state of the section: plane stress, or 3D for all other sections.
-     * @param qp The quadrature point.
-     * @param[in,out] res The response.
-     * @param[out] tan The tangents.
-     * @param inc The increment.
-     */
-    void computeStressAt( const QuadraturePoint&   qp,
-                          MaterialResponse&        res,
-                          MaterialTangents&        tan,
-                          const MaterialIncrement& inc ) const
-    {
-      if ( sectionType == SectionType::PlaneStress )
-        qp.material->computePlaneStress( res, tan, inc );
-      else
-        qp.material->computeStress( res, tan, inc );
-    }
-
-    /**
-     * @brief computeStressAt(), which also yields the energy tangents of the update.
+     * @brief The material update for the stress state of the section, which also yields the energy tangents.
      * @param qp The quadrature point.
      * @param[in,out] res The response.
      * @param[out] tan The tangents.
@@ -1150,8 +1108,10 @@ namespace Marmot::Discretizations::Elements {
         computeStressWithEnergyTangentsAt( qp, res, tan, inc, energyTan );
         addEnergyGradientsAt( qp, B, energyTan );
       }
+      else if ( sectionType == SectionType::PlaneStress )
+        qp.material->computePlaneStress( res, tan, inc );
       else
-        computeStressAt( qp, res, tan, inc );
+        qp.material->computeStress( res, tan, inc );
 
       fU += B.transpose() * res.stress * qp.J0xW;
 
@@ -1163,7 +1123,9 @@ namespace Marmot::Discretizations::Elements {
         const Eigen::Index                     idxN  = static_cast< Eigen::Index >( n ) * nNonLocalNodes;
         const Eigen::Matrix< double, nDim, 1 > gradK = nonLocalFieldGradientAt( qp, n, qK );
 
-        addNonLocalResidualAt( fK.segment( idxN, nNonLocalNodes ), qp, n, K( n ), res, qK );
+        fK.segment( idxN, nNonLocalNodes ) += ( N_K.transpose() * ( K( n ) - res.KLocal( n ) ) +
+                                                dNdX_K.transpose() * ( res.c( n ) * gradK ) ) *
+                                              qp.J0xW;
 
         kUK.block( 0, idxN, sizeDoFU, nNonLocalNodes ) += B.transpose() * tan.dStressddK.col( n ) * N_K * qp.J0xW;
         kKU.block( idxN, 0, nNonLocalNodes, sizeDoFU ) += ( dNdX_K.transpose() * gradK *
@@ -1204,6 +1166,9 @@ namespace Marmot::Discretizations::Elements {
 
     for ( QuadraturePoint& qp : qps ) {
 
+      const NSizedK&     N_K    = qp.N_K();
+      const dNdXiSizedK& dNdX_K = qp.dNdX_K();
+
       const Marmot::Math::Vector6d dE = strainIncrementAt( qp, dQU );
       const NonlocalValues         K  = nonLocalFieldsAt( qp, qK );
       const NonlocalValues         dK = nonLocalFieldsAt( qp, dQK );
@@ -1227,8 +1192,14 @@ namespace Marmot::Discretizations::Elements {
         integratedStress.head< 3 >().array() += bulkViscousStress( qp, res, K, dE.head< 3 >().sum(), dT );
 
       addInternalForceAt( fU, qp, integratedStress );
-      for ( int n = 0; n < nNonlocalVariables; n++ )
-        addNonLocalResidualAt( fK.segment( n * nNonLocalNodes, nNonLocalNodes ), qp, n, K( n ), res, qK );
+      for ( int n = 0; n < nNonlocalVariables; n++ ) {
+        const Eigen::Index                     idxN  = static_cast< Eigen::Index >( n ) * nNonLocalNodes;
+        const Eigen::Matrix< double, nDim, 1 > gradK = nonLocalFieldGradientAt( qp, n, qK );
+
+        fK.segment( idxN, nNonLocalNodes ) += ( N_K.transpose() * ( K( n ) - res.KLocal( n ) ) +
+                                                dNdX_K.transpose() * ( res.c( n ) * gradK ) ) *
+                                              qp.J0xW;
+      }
 
       storeResponseAt( qp, res, dE );
     }
