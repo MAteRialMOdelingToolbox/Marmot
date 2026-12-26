@@ -36,9 +36,9 @@ All notable changes to Marmot are documented in this file. The format follows
   size of the argument.
 - Deactivation of particles in an explicit analysis (`Particle::deactivate()`, `Particle::isDeactivated()`): a
   deactivated particle keeps its mass and translates with its center (its deformation gradient and hoop stretch stay as
-  they were), calls its material no more (its state `stress` is zero), adds no internal force and no CWF correction,
-  describes no stiffness of its motion, stays in the averaging of its nonlocal fields, moves its own points with
-  its center (`getInterpolationVectorLinearizedAboutCenter()` is the shape functions at the center), and refuses an
+  they were), calls its material no more (its state `stress` is zero), adds no force on the displacement and no CWF
+  correction, describes no stiffness of its motion, stays in the averaging of its nonlocal fields, moves its own points
+  with its center (`getInterpolationVectorLinearizedAboutCenter()` is the shape functions at the center), and refuses an
   implicit increment. A host commits the state variables once more after `deactivate()`. Supported by the particles
   with the explicit path, the gradient-enhanced particles and the displacement NSNI particles; the other displacement
   particles refuse it. Documentation: the page "Deactivated Particles" (Features); tests:
@@ -591,8 +591,7 @@ All notable changes to Marmot are documented in this file. The format follows
 ### Fixed
 - A deactivated gradient-enhanced particle stays in the nonlocal averaging, with the local field it had at the
   deactivation. It left the averaging before, so the nonlocal field, and a damage that follows it, fell in the particles
-  around it. It takes part in the critical time step with the averaging. It refuses the deactivation before its first
-  increment, when it has no local field yet.
+  around it. It takes part in the critical time step with the averaging.
   **Results**: explicit analyses that deactivate gradient-enhanced particles.
   **Breaking**: the state variables of the gradient-enhanced finite-strain material points, and of the particles and
   cells with them, gain the entry `nonlocal radius`, so a checkpoint written before cannot be restored.

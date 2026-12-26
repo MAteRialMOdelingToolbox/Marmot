@@ -514,12 +514,13 @@ namespace Marmot::Discretizations::MaterialPoints {
 
     /// @brief Response of the last computeYourself(), in nDim components.
     struct Response {
-      Fastor::Tensor< double, nDim, nDim > S;  ///< Kirchhoff stress @f$ \boldsymbol{\tau} @f$
-      NonlocalVector                       dL; ///< @f$ \Delta L_K @f$: the local driving forces of this evaluation
-                                               ///< minus the values stored in the local state variable (which is
-                                               ///< then overwritten by the new values)
-      NonlocalVector nonLocalRadius;           ///< nonlocal radii @f$ R_K @f$ of the material, @f$ c_K = R_K^2 @f$
-      double         tau33 = 0.0;              ///< 2D: the out-of-plane (hoop) Kirchhoff stress @f$ \tau_{33} @f$
+      Fastor::Tensor< double, nDim, nDim > S; ///< Kirchhoff stress @f$ \boldsymbol{\tau} @f$
+      /// @f$ \Delta L_K @f$: the local driving forces of this evaluation minus the values stored in the local state
+      /// variable (which is then overwritten by the new values)
+      NonlocalVector dL;
+      /// nonlocal radii @f$ R_K @f$ of the material, @f$ c_K = R_K^2 @f$
+      NonlocalVector nonLocalRadius = NonlocalVector::Zero();
+      double         tau33          = 0.0; ///< 2D: the out-of-plane (hoop) Kirchhoff stress @f$ \tau_{33} @f$
     } response;
 
     /// @brief Algorithmic tangents of the last computeYourself(), with respect to @f$ \Delta\boldsymbol{F} @f$ and

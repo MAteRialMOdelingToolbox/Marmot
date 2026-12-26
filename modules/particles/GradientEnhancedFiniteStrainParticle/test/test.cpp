@@ -1282,25 +1282,6 @@ namespace {
     throwExceptionOnFailure( ofAveragingDeactivated > 0.0, name + ": the deactivated particle leaves the averaging" );
   }
 
-  // Before its first increment, a particle has neither a local field nor a nonlocal radius to stay in the averaging
-  // with, and it refuses to be deactivated. A look at its stiffness evaluates the material, but is no increment.
-  void testADeactivationBeforeTheFirstIncrementIsRefused( const std::string& name, const std::string& shape )
-  {
-    Setup< 2 >      s( name, vertices( shape ), volume( shape ), viscousMaterialName, matProps );
-    Eigen::MatrixXd stiffness = Eigen::MatrixXd::Zero( s.nDof(), s.nDof() );
-    Marmot::Discretizations::Meshfree::assembleStiffness( *s.particle, stiffness.data(), 0.0, 0.0 );
-    throwExceptionOnFailure( Marmot::Testing::throwsLogicError( [&]() { s.particle->deactivate(); } ) &&
-                               !s.particle->isDeactivated(),
-                             name + ": a particle is deactivated before its first increment" );
-
-    const Eigen::VectorXd atRest = Eigen::VectorXd::Zero( s.nDof() );
-    s.particle->updatePhysicsExplicit( atRest.data(), 1e-3, 1e-3 );
-    s.particle->acceptStateAndPosition();
-    s.particle->deactivate();
-    throwExceptionOnFailure( s.particle->isDeactivated(),
-                             name + ": a particle at rest is not deactivated after its first increment" );
-  }
-
 } // namespace
 
 void testParticlesDestroyTheirMaterialPoint()
@@ -1505,10 +1486,8 @@ int main()
         { std::pair< std::string, std::string >{ "GradientEnhancedFiniteStrain/PlaneStrain/Point", "Point" },
           { "GradientEnhancedFiniteStrainSQCNIxVNSNI/PlaneStrain/Quad", "Quad" },
           { "GradientEnhancedFiniteStrainSQCNI_RxVNSNI/PlaneStrain/Quad", "Quad" } } )
-    testFunctions.push_back( [name = name, shape = shape]() {
-      testADeactivatedParticleStaysInTheNonlocalAveraging( name, shape );
-      testADeactivationBeforeTheFirstIncrementIsRefused( name, shape );
-    } );
+    testFunctions.push_back(
+      [name = name, shape = shape]() { testADeactivatedParticleStaysInTheNonlocalAveraging( name, shape ); } );
   for ( const auto& [name, shape] : planeStrain )
     if ( name.find( "xVNSNI" ) != std::string::npos )
       testFunctions.push_back( [name = name, shape = shape]() {
