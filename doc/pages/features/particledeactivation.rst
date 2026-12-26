@@ -7,9 +7,8 @@ increment, adds nothing to the solution but cost, and its deformation is no long
 stretched particle may then turn inside out, or collapse the critical time step of the whole analysis. A host may
 therefore **deactivate** such a particle: ``Marmot::Discretizations::Meshfree::Particle::deactivate()``. From then on,
 the particle is a mass that translates with its center, without a stress; a gradient-enhanced particle stays in the
-averaging of its nonlocal fields. The decision when to deactivate a particle is
-the host's (EdelweissMeshfree takes it with a criterion on a state variable, e.g. the damage of the material); the
-particle knows only that it is deactivated.
+averaging of its nonlocal fields. The decision when to deactivate a particle is the host's (EdelweissMeshfree takes it
+with a criterion on a state variable, e.g. the damage of the material); the particle knows only that it is deactivated.
 
 This page is the one place where what a deactivated particle does is written down; the documentation of the methods
 points here.
@@ -50,11 +49,12 @@ life cycle of a particle") with the same calls, and these do the following.
 
       f^N_{AK} = \left( T_A\,(\bar{N}_K - L_K) + c_K\,\nabla_X T_A \cdot \nabla_X \bar{N}_K \right) V_0 .
 
-   The particle thus **stays in the nonlocal averaging**. If it left it, the average over the neighborhood would lose its
-   largest source in the increment of the deactivation: the nonlocal field, and with it the damage of a model without a
-   history of its own, would fall in the particles around it, which would heal. The source moves with the particle: one
-   that flies past intact material raises the field there, as an active damaged particle does. The nonlocal radius is a part of the
-   state (``nonlocal radius``), so that the term is the same after a restart.
+   The particle thus **stays in the nonlocal averaging**. If it left it, the average over the neighborhood would lose
+   its largest source in the increment of the deactivation: the nonlocal field, and with it the damage of a model
+   without a history of its own, would fall in the particles around it, which would heal. The source moves with the
+   particle: one that flies past intact material raises the field there, as an active damaged particle does. The
+   nonlocal radius :math:`R_K`, with :math:`c_K = R_K^2`, is a part of the state (``nonlocal radius``), so that the
+   term is the same after a restart.
 
 ``computeBodyLoad(...)``
    As for an active particle: a body force acts on its mass, lumped to the nodes with :math:`T_A V_0`.
@@ -150,13 +150,13 @@ To let a new particle family be deactivated:
    ``assignDeactivationStateVar()`` in ``assignStateVars()`` and assign the state variables it leaves to the rest
    of the particle, and answer ``getStateView()`` for ``deactivationStateName``;
 #. interpolate the displacement increment at the center only: the interpolation of a deactivated particle keeps
-   :math:`\Delta\boldsymbol{u}` and discards its gradient (:math:`\Delta\boldsymbol{F} = \boldsymbol{I}`); the nonlocal
-   fields and their gradients it follows as an active particle (the second gradient of the displacement of an NSNI particle may stay, since only the stabilization reads it, which step 4
-   removes);
+   :math:`\Delta\boldsymbol{u}` and discards its gradient (:math:`\Delta\boldsymbol{F} = \boldsymbol{I}`), while the
+   nonlocal fields and their gradients are interpolated as for an active particle (the second gradient of the
+   displacement of an NSNI particle may stay, since only the stabilization reads it, which step 4 removes);
 #. move the material point without calling the material (nor, in an axisymmetric particle, adding the hoop stretch
    increment), and zero its state ``stress``;
-#. add nothing on the displacement rows in ``computePhysicsKernelsExplicit()``, ``describeStiffness()`` and a load of the
-   particle's own stress (the CWF correction), and on the rows of a nonlocal field the averaging alone;
+#. add nothing on the displacement rows in ``computePhysicsKernelsExplicit()``, ``describeStiffness()`` and a load of
+   the particle's own stress (the CWF correction), and on the rows of a nonlocal field the averaging alone;
 #. call ``refuseIfDeactivated()`` in ``computePhysicsKernels()``;
 #. test it with ``Marmot::Testing::checkDeactivatedParticle()``.
 
