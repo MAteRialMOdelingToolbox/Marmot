@@ -3,6 +3,8 @@
 #include "Marmot/MarmotMaterialFiniteStrain.h"
 #include "Marmot/MarmotMaterialPointSolverFiniteStrain.h"
 #include "Marmot/MarmotTesting.h"
+#include <algorithm>
+#include <array>
 #include <string>
 
 using namespace Marmot::Testing;
@@ -605,6 +607,47 @@ void testWithMPSolverSubstepped()
                              std::string( __PRETTY_FUNCTION__ ) );
 }
 
+// A converged plastic state lies on the yield surface up to round-off, on either side of it. A zero increment from it
+// is elastic, whatever the sign of the round-off is: elastic tangent, unchanged state variables.
+void testZeroIncrementFromPlasticState()
+{
+  using Material = FiniteStrainJ2Plasticity;
+
+  for ( int k = 1; k < 5; k++ ) {
+    const std::array< double, 7 > properties = { 175000, 80800, 260, 580, 9, 70, static_cast< double >( k ) };
+    std::array< double, 7 >       elastic    = properties;
+    elastic[2] = elastic[3] = 1e12; // never yields
+    const Material material( properties.data(), 7, 1 );
+    const Material elasticMaterial( elastic.data(), 7, 1 );
+
+    for ( int state = 1; state <= 20; state++ ) {
+      Material::Deformation< 3 > deformation;
+      deformation.F = Spatial3D::I;
+      deformation.F( 0, 1 ) += 2e-3 * state;
+      deformation.F( 1, 1 ) += 1e-3 * state;
+      deformation.F( 2, 0 ) -= 5e-4 * state;
+
+      std::array< double, 10 > stateVars{};
+      std::copy_n( Tensor33d( Spatial3D::I ).data(), 9, stateVars.begin() );
+
+      const Material::TimeIncrement       timeIncrement = { 0, 0.1 };
+      Material::AlgorithmicModuli< 3 >    tangents, elasticTangents;
+      Material::ConstitutiveResponse< 3 > response( Tensor33d( 0.0 ), 0.0, 0.0, stateVars.data() );
+      material.computeStress( response, tangents, deformation, timeIncrement );
+      const std::array< double, 10 > converged = stateVars;
+      throwExceptionOnFailure( converged[9] > 0.0, "the material does not yield" );
+
+      material.computeStress( response, tangents, deformation, timeIncrement );
+      const std::string where = ", " + getAlgorithmName( k ) + ", state " + std::to_string( state );
+      throwExceptionOnFailure( stateVars == converged, "a zero increment changes the state variables" + where );
+
+      elasticMaterial.computeStress( response, elasticTangents, deformation, timeIncrement );
+      throwExceptionOnFailure( checkIfEqual( tangents.dTau_dF, elasticTangents.dTau_dF, 1e-6 ),
+                               "a zero increment has the elastoplastic tangent" + where );
+    }
+  }
+}
+
 int main()
 {
   auto tests = std::vector< std::function< void() > >{ testUndeformedResponse,
@@ -612,7 +655,8 @@ int main()
                                                        testAlgorithmicTangent,
                                                        testRotation,
                                                        testWithMPSolver,
-                                                       testWithMPSolverSubstepped };
+                                                       testWithMPSolverSubstepped,
+                                                       testZeroIncrementFromPlasticState };
 
   executeTestsAndCollectExceptions( tests );
 

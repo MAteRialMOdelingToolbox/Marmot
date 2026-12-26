@@ -591,6 +591,11 @@ All notable changes to Marmot are documented in this file. The format follows
   only, isotropic). Plane stress is `ReducedStress::planeStressPrescribed` / `planeStressFree`.
 
 ### Fixed
+- `FiniteStrainJ2Plasticity`: a zero increment from a plastic state is elastic. Such a state lies on the yield surface
+  up to the tolerance of the return mapping, and the check for yielding compared with zero, so round-off chose between
+  the elastic and the elastoplastic tangent. At the start of an increment, this could decide whether the increment
+  converged. A trial state now yields above a margin that is larger than the tolerance (`yieldMargin`).
+  **Results**: the convergence, and with it the increments of an adaptive step, of implicit analyses with this material.
 - A deactivated gradient-enhanced particle stays in the nonlocal averaging, with the local field it had at the
   deactivation. It left the averaging before, so the nonlocal field, and a damage that follows it, fell in the particles
   around it. It takes part in the critical time step with the averaging.

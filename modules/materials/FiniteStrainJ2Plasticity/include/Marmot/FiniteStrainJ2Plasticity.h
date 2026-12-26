@@ -309,10 +309,16 @@ namespace Marmot::Materials {
       return { f, df_dMandel, T( -Marmot::Math::Constants::sqrt2_3 / fy ) };
     }
 
-    /** @brief Check yield condition \f$f(\boldsymbol F^{\mathrm e},\beta_{\mathrm p})>0\f$.
+    /** The yield function, normalized by #fy, above which a trial state yields. The return mapping meets \f$f=0\f$ up
+     * to its tolerance 1e-12 only, so a converged plastic state lies on either side of the yield surface. The margin is
+     * larger than this tolerance: a zero increment from such a state is elastic, and round-off does not choose between
+     * the elastic and the elastoplastic tangent. */
+    static constexpr double yieldMargin = 1e-10;
+
+    /** @brief Check whether a trial state yields, \f$f(\boldsymbol F^{\mathrm e},\beta_{\mathrm p})\f$ > #yieldMargin.
      *  @param Fe    Elastic deformation gradient \f$\boldsymbol F^{\mathrm e}\f$.
      *  @param betaP Stress-like hardening variable \f$\beta_{\mathrm p}\f$.
-     *  @return True if yielding occurs, i.e. \f$f>0\f$.
+     *  @return True if yielding occurs.
      */
 
     bool isYielding( const Math::Tensors::FastorTensors::Tensor33d& Fe, const double betaP ) const
@@ -323,10 +329,7 @@ namespace Marmot::Materials {
       double                                  f, df_dBetaP;
       Math::Tensors::FastorTensors::Tensor33d df_dFe;
       std::tie( f, df_dFe, df_dBetaP ) = yieldFunction( Fe, betaP );
-      if ( f > 0.0 )
-        return true;
-      else
-        return false;
+      return f > yieldMargin;
     }
 
     /** @brief Compute Mandel stress \f$\boldsymbol M\f$ and its derivative w.r.t. \f$\boldsymbol F^{\mathrm e}\f$.
