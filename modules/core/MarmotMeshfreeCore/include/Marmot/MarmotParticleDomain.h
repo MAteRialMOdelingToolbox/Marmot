@@ -40,8 +40,8 @@ namespace Marmot::Discretizations::Meshfree {
    *  - the **undeformed geometry** with the vertices @f$ \boldsymbol{X}_v @f$ and the centroid
    *    @f$ \boldsymbol{X}_c @f$ given at construction,
    *  - the **deformed geometry** (the geometry in the reference intermediate configuration, i.e., the last accepted
-   *    configuration), used for the particle position, the face centers, the boundary surface vectors of
-   *    distributed loads and the second moments of the NSNI stabilization,
+   *    configuration), used for the particle position, the face centers and the boundary surface vectors of
+   *    distributed loads,
    *  - the **smoothing domain**, over whose boundary the smoothed shape function gradients are integrated (see
    *    ParticleSectionIntegrals).
    *
@@ -132,6 +132,12 @@ namespace Marmot::Discretizations::Meshfree {
      * DeformationGradient it coincides with the smoothing domain.
      */
     const LagrangeCellType& geometryDeformed() const { return _cellForGeometryDeformed; }
+
+    /**
+     * @brief The undeformed geometry, for its integrals in the section (ParticleSectionIntegrals).
+     * @return A const reference to the cell of the geometry in the undeformed configuration.
+     */
+    const LagrangeCellType& geometryUndeformed() const { return _cellForGeometryUndeformed; }
 
     /**
      * @brief Gets the number of vertices defining the particle.
@@ -226,14 +232,6 @@ namespace Marmot::Discretizations::Meshfree {
     {
       return _cellForGeometryUndeformed.getSubCellIndicesOnParentFace( parentFaceId );
     }
-
-    /**
-     * @brief Returns the second moments of area/volume for the deformed geometry,
-     *        @f$ \int (\boldsymbol{x} - \boldsymbol{x}_c) \otimes (\boldsymbol{x} - \boldsymbol{x}_c)\, dV @f$ about
-     * the centroid (Gauss quadrature on the cell).
-     * @return An Eigen matrix representing the second moments.
-     */
-    DeformationGradientSized getGeometrySecondMoments() const { return _cellForGeometryDeformed.secondMoments(); }
 
     /**
      * @brief Updates the particle's position and volume to the reference intermediate configuration.

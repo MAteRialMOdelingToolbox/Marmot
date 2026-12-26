@@ -143,9 +143,16 @@ namespace Marmot::Discretizations::Meshfree {
       return LagrangeCellType( vertexCoordinates.data(), nDim * nVertices );
     }
 
+    /**
+     * @brief Where updateShapeFunctions() puts the smoothed second gradients of the shape functions.
+     * @return Null: this particle has none; a stabilized particle returns its array (see
+     * ParticleSectionIntegrals::smoothShapeFunctionGradients()).
+     */
+    virtual std::array< Eigen::MatrixXd, nDim >* smoothedSecondGradients() { return nullptr; }
+
     /// \brief Build a Lagrange cell from the undeformed vertex coordinates
     /// \return The smoothing domain in the undeformed configuration.
-    LagrangeCellType _makeUndeformedCell() const
+    LagrangeCellType geometryUndeformed() const
     {
       return LagrangeCellType( _vertexCoordinates_Undeformed.data(), nDim * nVertices );
     }
@@ -200,7 +207,7 @@ namespace Marmot::Discretizations::Meshfree {
      * @brief Shape of the particle.
      * @return Shape name of the undeformed smoothing domain cell.
      */
-    std::string getParticleShape() const override { return _makeUndeformedCell().getCellShape(); }
+    std::string getParticleShape() const override { return geometryUndeformed().getCellShape(); }
 
     /**
      * @brief Construct the particle from its vertices.
@@ -472,7 +479,7 @@ namespace Marmot::Discretizations::Meshfree {
      */
     int getNumberOfEvaluationPoints() const override
     {
-      return SectionIntegrals::numberOfFaceQuadraturePoints( _makeUndeformedCell() );
+      return SectionIntegrals::numberOfFaceQuadraturePoints( geometryUndeformed() );
     };
 
   private:
@@ -521,7 +528,7 @@ namespace Marmot::Discretizations::Meshfree {
       _vertexCoordinates_Undeformed( vertexCoordinates )
 
   {
-    SectionIntegrals::checkParticle( _makeUndeformedCell(),
+    SectionIntegrals::checkParticle( geometryUndeformed(),
                                      smoothingVolumeUpdateType == DeformationGradient,
                                      elementID );
   }
@@ -676,7 +683,7 @@ namespace Marmot::Discretizations::Meshfree {
         // The deformed smoothing domain is not consistent with the physical domain of the particle, so the face is
         // not taken from it: the undeformed boundary vector is mapped by Nanson's formula with F_n, and placed at the
         // undeformed face center translated by the particle displacement.
-        const auto                             cellUndeformed = _makeUndeformedCell();
+        const auto                             cellUndeformed = geometryUndeformed();
         const Eigen::Matrix< double, nDim, 1 > N_dA0_eigen    = cellUndeformed.boundarySurfaceVector( boundaryFaceID );
         const Eigen::Matrix< double, nDim, 1 > Y0 = cellUndeformed.getFaceCenterCoordinates( boundaryFaceID );
 
@@ -822,7 +829,7 @@ namespace Marmot::Discretizations::Meshfree {
                                                     ParentPointParticle::_assignedKernelFunctions,
                                                     ParentPointParticle::_N,
                                                     ParentPointParticle::_dN_dY,
-                                                    nullptr ); // no second derivatives (not NSNI)
+                                                    smoothedSecondGradients() );
 
     ParentPointParticle::_T     = ParentPointParticle::_N;
     ParentPointParticle::_dT_dY = ParentPointParticle::_dN_dY;

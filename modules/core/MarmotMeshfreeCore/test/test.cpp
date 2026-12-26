@@ -30,6 +30,7 @@
 #include "Marmot/MarmotMeshfreeReproducingKernelApproximation.h"
 #include "Marmot/MarmotMeshfreeReproducingKernelApproximationImplicit.h"
 #include "Marmot/MarmotMonomialBasisFunctions.h"
+#include "Marmot/MarmotNSNIStressGradient.h"
 #include "Marmot/MarmotParticleDomain.h"
 #include "Marmot/MarmotParticleLibrary.h"
 #include "Marmot/MarmotParticleStiffnessVisitors.h"
@@ -154,31 +155,38 @@ namespace {
       h.push_back( random( n, nDim * nDim * n ) );
     }
 
+    // the second gradients are the damping over the time increment
+    const double                   dT = 0.1;
     Eigen::MatrixXd                K = Eigen::MatrixXd::Zero( nDof, nDof ), bound = Eigen::MatrixXd::Zero( nDof, 1 );
-    const Eigen::MatrixXd          W = Eigen::MatrixXd::Ones( nDof, 1 );
+    Eigen::MatrixXd                boundOfDamping = bound;
+    const Eigen::MatrixXd          W              = Eigen::MatrixXd::Ones( nDof, 1 );
     StiffnessAssembler< nDim >     assembler( K.data() );
-    AbsoluteStiffnessBound< nDim > absoluteStiffness( W.data(), 1, bound.data() );
+    AbsoluteStiffnessBound< nDim > absoluteStiffness( W.data(), 1, bound.data(), boundOfDamping.data(), dT );
+    absoluteStiffness.setSecondGradientsAreDamping( true );
     for ( StiffnessVisitor* visitor : std::vector< StiffnessVisitor* >{ &assembler, &absoluteStiffness } ) {
       visitor->visitShapeFunctions( nDim, n, nNodes, N.data(), dN_dY.data(), d2N_dYdY.data() );
       for ( int A = 0; A < nNodes; A++ )
         visitor->visitStiffnessOfNode( A, a[A].data(), b[A].data(), h[A].data() );
     }
 
-    Eigen::MatrixXd byHand = Eigen::MatrixXd::Zero( nDof, nDof );
+    Eigen::MatrixXd byHand = Eigen::MatrixXd::Zero( nDof, nDof ), damping = byHand;
     for ( int A = 0; A < nNodes; A++ )
       for ( int B = 0; B < nNodes; B++ ) {
         Eigen::MatrixXd K_AB = a[A] * N( 0, B );
         for ( int l = 0; l < nDim; l++ )
           K_AB += b[A].middleCols( n * l, n ) * dN_dY( l, B );
-        for ( int lm = 0; lm < nDim * nDim; lm++ )
-          K_AB += h[A].middleCols( n * lm, n ) * d2N_dYdY( lm, B );
         byHand.block( n * A, n * B, n, n ) = K_AB;
+        for ( int lm = 0; lm < nDim * nDim; lm++ )
+          damping.block( n * A, n * B, n, n ) += dT * h[A].middleCols( n * lm, n ) * d2N_dYdY( lm, B );
       }
-    throwExceptionOnFailure( ( K - byHand ).cwiseAbs().maxCoeff() <= 1e-14 * byHand.cwiseAbs().maxCoeff(),
+    throwExceptionOnFailure( ( K - byHand - damping / dT ).cwiseAbs().maxCoeff() <= 1e-14 * K.cwiseAbs().maxCoeff(),
                              "StiffnessAssembler: the stiffness of 5 dofs per node is not the chain rule" );
     const Eigen::MatrixXd exact = byHand.cwiseAbs() * W;
     throwExceptionOnFailure( ( bound - exact ).minCoeff() >= -1e-12 * exact.maxCoeff(),
                              "AbsoluteStiffnessBound: the bound of 5 dofs per node lies below |K| W" );
+    const Eigen::MatrixXd exactOfDamping = damping.cwiseAbs() * W;
+    throwExceptionOnFailure( ( boundOfDamping - exactOfDamping ).minCoeff() >= -1e-12 * exactOfDamping.maxCoeff(),
+                             "AbsoluteStiffnessBound: the bound of 5 dofs per node lies below |C| W" );
 
     for ( StiffnessVisitor* visitor : std::vector< StiffnessVisitor* >{ &assembler, &absoluteStiffness } ) {
       bool refused = false;
@@ -996,6 +1004,165 @@ void testFactories()
   throwExceptionOnFailure( threw, "an unknown material point must throw" );
 }
 
+namespace {
+  using Tensor22   = Fastor::Tensor< double, 2, 2 >;
+  using Tensor222  = Fastor::Tensor< double, 2, 2, 2 >;
+  using Tensor2222 = Fastor::Tensor< double, 2, 2, 2, 2 >;
+
+  // the linear elastic tangent, with a stiffness of the pair (0, 0)
+  Tensor2222 elasticTangent( double c0000 )
+  {
+    const double lambda = 3.0, mu = 2.0;
+    Tensor2222   C;
+    for ( int i = 0; i < 2; i++ )
+      for ( int j = 0; j < 2; j++ )
+        for ( int k = 0; k < 2; k++ )
+          for ( int l = 0; l < 2; l++ )
+            C( i, j, k, l ) = lambda * ( i == j ) * ( k == l ) +
+                              mu * ( ( i == k ) * ( j == l ) + ( i == l ) * ( j == k ) );
+    C( 0, 0, 0, 0 ) = c0000;
+    return C;
+  }
+
+  template < typename T >
+  double distance( const T& a, const T& b )
+  {
+    double largest = 0.0;
+    for ( Fastor::FASTOR_INDEX i = 0; i < a.size(); i++ )
+      largest = std::max( largest, std::abs( a.data()[i] - b.data()[i] ) );
+    return largest;
+  }
+
+  Tensor22 identity()
+  {
+    Tensor22 I;
+    I.eye();
+    return I;
+  }
+} // namespace
+
+void testPositivePartOfTheTangentOfNSNI()
+{
+  // a stable tangent is its own positive part, a softening one is not
+  const Tensor2222 stable = elasticTangent( 7.0 ), softening = elasticTangent( -7.0 );
+  throwExceptionOnFailure( distance( NSNI::positivePartOfNextTangent< 2 >( stable, identity() ), stable ) < 1e-14,
+                           "the positive part of a stable tangent is the tangent" );
+  const Tensor2222 positive = NSNI::positivePartOfNextTangent< 2 >( softening, identity() );
+  throwExceptionOnFailure( distance( NSNI::positivePartOfNextTangent< 2 >( positive, identity() ), positive ) < 1e-14 &&
+                             distance( positive, softening ) > 1.0,
+                           "the positive part of a softening tangent is a projection" );
+
+  // the power of the damping with it is not negative, that with the tangent itself is
+  Tensor22 G( 0.0 );
+  G( 0, 0 )   = 1.0;
+  auto energy = [&]( const Tensor2222& C ) {
+    double sum = 0.0;
+    for ( int i = 0; i < 2; i++ )
+      for ( int j = 0; j < 2; j++ )
+        for ( int k = 0; k < 2; k++ )
+          for ( int l = 0; l < 2; l++ )
+            sum += G( j, i ) * C( i, j, k, l ) * G( k, l );
+    return sum;
+  };
+  throwExceptionOnFailure( energy( softening ) < 0.0 && energy( positive ) >= 0.0, "the positive part dissipates" );
+
+  // with respect to the next increment: d tau / d F' = d tau / d F . Delta F^T, for Delta F = diag( 2, 1 )
+  Tensor22 stretch = identity();
+  stretch( 0, 0 )  = 2.0;
+  Tensor2222 C( 0.0 );
+  C( 0, 0, 0, 0 ) = 5.0;
+  throwExceptionOnFailure( checkIfEqual( NSNI::positivePartOfNextTangent< 2 >( C, stretch )( 0, 0, 0, 0 ), 10., 1e-13 ),
+                           "the tangent refers to the next increment" );
+}
+
+void testStoredStressGradientOfNSNI()
+{
+  const NSNI::StoredStressGradient< 2 > nsni;
+  const Tensor2222                      C = elasticTangent( 7.0 );
+  throwExceptionOnFailure( distance( nsni.modulus( C ), C ) == 0.0, "the modulus is the tangent" );
+
+  Tensor222 g;
+  for ( int a = 0; a < 8; a++ )
+    g.data()[a] = 1.0 + a;
+  throwExceptionOnFailure( distance( nsni.carriedOver( g, identity() ), g ) < 1e-14, "the stress gradient is stored" );
+
+  // a rotation by 90 degrees and a stretch: e1 -> e2, e2 -> -e1; the stretch does not count
+  Tensor22 F( 0.0 );
+  F( 1, 0 )               = 1.5;
+  F( 0, 1 )               = -0.8;
+  const Tensor222 rotated = nsni.carriedOver( g, F );
+  for ( int K = 0; K < 2; K++ )
+    throwExceptionOnFailure( checkIfEqual( rotated( 1, 1, K ), g( 0, 0, K ), 1e-13 ) &&
+                               checkIfEqual( rotated( 0, 0, K ), g( 1, 1, K ), 1e-13 ) &&
+                               checkIfEqual( rotated( 0, 1, K ), -g( 1, 0, K ), 1e-13 ),
+                             "the stored stress gradient rotates with the particle" );
+}
+
+void testViscousStressGradientOfNSNI()
+{
+  using VNSNI = NSNI::ViscousStressGradient< 2 >;
+
+  // a box of 2 x 1 in plane strain: M = V diag( 4, 1 ) / 12, so h^2 is the mean of the squared edges
+  const double                  V = 2.0;
+  NSNI::UndeformedParticle< 2 > undeformed{ elasticTangent( 7.0 ), Tensor22( 0.0 ), 8.0, V };
+  undeformed.secondMoments( 0, 0 ) = V * 4.0 / 12.0;
+  undeformed.secondMoments( 1, 1 ) = V * 1.0 / 12.0;
+  const double timeOfWave          = std::sqrt( 2.5 ) / std::sqrt( 7.0 / undeformed.density );
+
+  VNSNI                                   vnsni;
+  std::array< double, VNSNI::nStateVars > state;
+  vnsni.initialize( state.data(), undeformed );
+  throwExceptionOnFailure( checkIfEqual( vnsni.relaxationTime(), timeOfWave, 1e-14 ), "relaxation time h / c" );
+
+  // the modulus: of the last accepted state, whatever the tangent of the increment is
+  const Tensor2222 softening = elasticTangent( -7.0 );
+  vnsni.startIncrement( state.data(), 0.5 );
+  throwExceptionOnFailure( distance( vnsni.modulus( softening ),
+                                     Tensor2222( 2.0 * timeOfWave * undeformed.dTau_dDeltaF ) ) < 1e-13,
+                           "the first increment is damped with the undeformed tangent" );
+  vnsni.finishIncrement( state.data(), softening, identity() );
+  vnsni.startIncrement( state.data(), 0.5 );
+  throwExceptionOnFailure( distance( vnsni.modulus( softening ),
+                                     Tensor2222( 2.0 * timeOfWave *
+                                                 NSNI::positivePartOfNextTangent< 2 >( softening, identity() ) ) ) <
+                             1e-13,
+                           "the next increment is damped with the positive part of the tangent" );
+  vnsni.startIncrement( state.data(), 0.0 );
+  throwExceptionOnFailure( distance( vnsni.modulus( softening ), Tensor2222( 0.0 ) ) == 0.0,
+                           "an increment without time is not damped" );
+  throwExceptionOnFailure( distance( vnsni.carriedOver( Tensor222( 1.0 ), identity() ), Tensor222( 0.0 ) ) == 0.0,
+                           "a viscous stress gradient is not stored" );
+
+  // without a density, the relaxation time has to be set; one that was set is kept
+  VNSNI ofStatics;
+  undeformed.density = 0.0;
+  bool refused       = false;
+  try {
+    ofStatics.initialize( state.data(), undeformed );
+  }
+  catch ( const std::logic_error& ) {
+    refused = true;
+  }
+  throwExceptionOnFailure( refused, "without a density and a relaxation time, a particle is refused" );
+  ofStatics.setProperty( VNSNI::relaxationTimeName, 3.0 );
+  ofStatics.initialize( state.data(), undeformed );
+  undeformed.density = 8.0;
+  ofStatics.initialize( state.data(), undeformed );
+  throwExceptionOnFailure( ofStatics.relaxationTime() == 3.0, "a relaxation time that was set is kept" );
+
+  for ( const double invalid :
+        { -1.0, std::numeric_limits< double >::quiet_NaN(), std::numeric_limits< double >::infinity() } ) {
+    refused = false;
+    try {
+      vnsni.setProperty( VNSNI::relaxationTimeName, invalid );
+    }
+    catch ( const std::invalid_argument& ) {
+      refused = true;
+    }
+    throwExceptionOnFailure( refused, "an invalid relaxation time is refused" );
+  }
+}
+
 int main()
 {
   auto testFunctions = std::vector< std::function< void() > >{ testMonomialBasis,
@@ -1014,7 +1181,10 @@ int main()
                                                                testLagrangianCellInverseMap,
                                                                testSubdomainsTileTheDeformedDomain,
                                                                testFactories,
-                                                               testStiffnessVisitorsOnAnyDofsPerNode };
+                                                               testStiffnessVisitorsOnAnyDofsPerNode,
+                                                               testPositivePartOfTheTangentOfNSNI,
+                                                               testStoredStressGradientOfNSNI,
+                                                               testViscousStressGradientOfNSNI };
   executeTestsAndCollectExceptions( testFunctions );
   return 0;
 }

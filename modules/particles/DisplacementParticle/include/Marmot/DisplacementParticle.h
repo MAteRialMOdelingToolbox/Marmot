@@ -75,7 +75,7 @@ namespace Marmot::Discretizations::Meshfree {
    * Newmark-beta integration of the center displacement increment (no inertia for the default
    * @f$ \beta = 0 @f$). The second term of the tangent is the geometric stiffness.
    *
-   * The derived classes DisplacementParticleSQCNI (SQCNI, SNNI) and DisplacementParticleSQCNIxNSNI (NSNI) change
+   * The derived classes DisplacementParticleSQCNI (SQCNI, SNNI) and ParticleSQCNIxNSNI (NSNI, V-NSNI) change
    * where and how the shape functions and their gradients are evaluated; the subdomain-integrated
    * DisplacementParticleSQCNIxSDI is not derived from this class, but uses the same material point and kernel.
    *
@@ -136,6 +136,37 @@ namespace Marmot::Discretizations::Meshfree {
       this->_mp->getCenterDisplacement( u.data() );
       return u;
     }
+
+    /**
+     * @brief The internal force of node @p A on its displacement dofs at the current response of the material point.
+     * @details @f$ f_{Aj} = \partial T_A/\partial x_i\, \tau_{ij} V_0 @f$; an axisymmetric particle adds the hoop
+     * term (Hoop::force()). Its derivatives are addStiffnessOfNode(). Derived particles add their own terms (e.g. a
+     * stabilization).
+     * @param[in] A The node.
+     * @param[in] dY_dx The inverse of the gradient of the motion of the particle, @f$ \partial Y / \partial x @f$,
+     * the same for all its nodes: computed once per particle by the caller.
+     * @return The force @f$ \boldsymbol{f}_A @f$.
+     */
+    virtual Fastor::Tensor< double, nDim > internalForceOfNode(
+      int                                         A,
+      const Fastor::Tensor< double, nDim, nDim >& dY_dx ) const;
+
+    /**
+     * @brief Evaluate what the stabilization of a derived particle needs of an increment, between the evaluation of the
+     * material point and the forces and the stiffness of the nodes (internalForceOfNode(), addStiffnessOfNode()).
+     * Called for every evaluated increment, implicit or explicit, also the zero increment of describeStiffness(); not
+     * for a deactivated particle (Particle::deactivate()). A particle without a stabilization does nothing.
+     * @param[in] dQ Increment of the nodal dofs, node by node.
+     * @param[in] dT Time increment.
+     */
+    virtual void evaluateStabilization( [[maybe_unused]] const double* dQ, [[maybe_unused]] double dT ) {}
+
+    /**
+     * @brief Evaluate the material point at the current state: a zero increment (evaluateMaterialPoint()).
+     * @param[in] timeNew Time at the end of the zero increment.
+     * @param[in] dT Its time increment.
+     */
+    void evaluateMaterialPointAtCurrentState( double timeNew, double dT );
 
     /**
      * @brief The stiffness of node @p A at the current response of the material point: the tangent of
@@ -237,6 +268,7 @@ namespace Marmot::Discretizations::Meshfree {
     };
 
     static constexpr int nDofPerNodeU = nDim;                 ///< dofs per node of the displacement field
+    static constexpr int nDofPerNode  = nDofPerNodeU;         ///< dofs per node of all fields
 
     using Material = Marmot::Materials::MaterialFiniteStrain; ///< material interface consumed by the material point
 
@@ -250,10 +282,7 @@ namespace Marmot::Discretizations::Meshfree {
      */
     void setProperties( const double* properties, int nProperties ) override
     {
-      // Combine property names from base and derived
-      std::vector< std::string >
-        allPropertyNames = Marmot::Discretizations::Meshfree::GenericParticle< nDim >::getPropertyNames();
-      allPropertyNames.insert( allPropertyNames.end(), _validProperties.begin(), _validProperties.end() );
+      const std::vector< std::string > allPropertyNames = getPropertyNames();
 
       if ( nProperties != static_cast< int >( allPropertyNames.size() ) ) {
         std::ostringstream oss;
@@ -306,19 +335,24 @@ namespace Marmot::Discretizations::Meshfree {
     };
 
     /**
-     * @brief Number of state variables: those of the material point, including the material state.
+     * @brief Number of state variables: those of the material point, including the material state, then the entry
+     * `deactivated` (Particle::deactivate()).
      * @return The number of state variables.
      */
-    int getNumberOfRequiredStateVars() const override { return _mp->getNumberOfRequiredStateVars(); };
+    int getNumberOfRequiredStateVars() const override
+    {
+      return this->numberOfStateVarsWithDeactivation( _mp->getNumberOfRequiredStateVars() );
+    };
 
     /**
-     * @brief Assigns the state vector to the material point.
+     * @brief Assigns the state vector: the entry of the deactivation (Particle::deactivate()), and the rest to the
+     * material point.
      * @param[in] stateVars State vector, owned by the host.
      * @param[in] nStateVars Its length.
      */
     void assignStateVars( double* stateVars, int nStateVars ) override
     {
-      _mp->assignStateVars( stateVars, nStateVars );
+      _mp->assignStateVars( stateVars, this->assignDeactivationStateVar( stateVars, nStateVars ) );
     }
 
     /**
@@ -394,8 +428,30 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in,out] dFInt_ddQ Tangent @f$ \partial r/\partial\Delta q @f$, the contribution is added.
      * @param[in] timeNew Time at the end of the increment.
      * @param[in] dT Time increment.
+     * @throws std::logic_error for a deactivated particle (Particle::deactivate()).
      */
     void computePhysicsKernels( const double* dQ, double* fInt, double* dFInt_ddQ, double timeNew, double dT ) override;
+
+    /**
+     * @brief Explicit scheme: updates the material point with the increment dQ, and sets
+     * @f$ \boldsymbol{v}_{n+1} = \Delta\boldsymbol{u}/\Delta t @f$ and
+     * @f$ \boldsymbol{a} = (\boldsymbol{v}_{n+1} - \boldsymbol{v}_n)/\Delta t @f$ (not for a zero-length increment).
+     * A deactivated particle (Particle::deactivate()) translates with its center: of its increment, only
+     * @f$ \Delta\boldsymbol{u} @f$ is interpolated (the gradients are zero), and evaluateMaterialPoint() moves the
+     * material point without calling its material, so that @f$ \boldsymbol{F} @f$ stays as it was.
+     * @param[in] dQ Nodal displacement increments of the current step (nDim values per node).
+     * @param[in] timeNew Time at the end of the increment.
+     * @param[in] dT Time increment.
+     */
+    void updatePhysicsExplicit( const double* dQ, double timeNew, double dT ) override;
+
+    /**
+     * @brief Explicit scheme: the internal force of the state of the last updatePhysicsExplicit() (as
+     * computePhysicsKernels(), without inertia and tangent). A deactivated particle (Particle::deactivate()) adds
+     * nothing.
+     * @param[in,out] fInt Internal force vector, the contribution is added.
+     */
+    void computePhysicsKernelsExplicit( double* fInt ) override;
 
     /**
      * @brief Body load: a body force @f$ \boldsymbol{b} @f$ per unit undeformed volume (dead load),
@@ -456,7 +512,8 @@ namespace Marmot::Discretizations::Meshfree {
     void describeStiffness( StiffnessVisitor& visitor, double timeNew, double dT ) override;
 
     /**
-     * @brief State of the material point (see DisplacementMaterialPoint::getStateView()).
+     * @brief States: `deactivated`, 1 for a deactivated particle and 0 for an active one (Particle::deactivate()),
+     * otherwise those of the material point (see DisplacementMaterialPoint::getStateView()).
      * @param[in] stateName Name of the state.
      * @param[in] qp Evaluation point (not used; the particle has a single material point).
      * @return The view on the state.
@@ -548,6 +605,8 @@ namespace Marmot::Discretizations::Meshfree {
   Marmot::Utilities::StateView DisplacementParticle< nDim, section >::getStateView( const std::string& stateName,
                                                                                     int                qp ) const
   {
+    if ( stateName == this->deactivationStateName )
+      return this->deactivationStateView();
     return _mp->getStateView( stateName );
   }
 
@@ -611,12 +670,15 @@ namespace Marmot::Discretizations::Meshfree {
     using namespace Marmot::Math::Tensors::FastorIndices;
     using namespace Fastor;
 
+    this->refuseIfDeactivated( __PRETTY_FUNCTION__ );
+
     constexpr int nodeBlockSize = nDim;
 
     TensorD  du;
     TensorDD du_dY;
     interpolateIncrement( dQ, du, du_dY );
     evaluateMaterialPoint( du, du_dY, timeNew, dT );
+    evaluateStabilization( dQ, dT );
 
     const double density0 = _mp->getDensityUndeformed();
 
@@ -634,10 +696,6 @@ namespace Marmot::Discretizations::Meshfree {
     _mp->setVelocity( v );
     _mp->setAcceleration( a );
 
-    Tensor< double, nDim > r_U( 0.0 );
-
-    const auto& S = _mp->response.S;
-
     const double V0 = getVolumeUndeformed();
 
     Eigen::Map< Eigen::VectorXd > P( fInt, this->_nNodes * nodeBlockSize );
@@ -649,18 +707,9 @@ namespace Marmot::Discretizations::Meshfree {
     StiffnessOfNode< nDim, nDim > rowsOfNode;
     for ( int A = 0; A < this->_nNodes; A++ ) {
 
-      const double                 T_A     = this->_T( A );
-      const auto                   dT_A_dY = TensorMap< const double, nDim >( this->_dT_dY.col( A ).data() );
-      const Tensor< double, nDim > dT_A_dx = einsum< ji, j >( dY_dx, dT_A_dY );
+      const double T_A = this->_T( A );
 
-      r_U = ( +einsum< i, ij >( dT_A_dx, S ) ) * V0;
-
-      if constexpr ( isAxisymmetric )
-        r_U( 0 ) += Hoop::force( T_A,
-                                 Hoop::radiusOfCenter( *_mp ),
-                                 _mp->outOfPlaneStretchIncrement(),
-                                 _mp->response.tau33,
-                                 V0 );
+      Tensor< double, nDim > r_U = internalForceOfNode( A, dY_dx );
 
       // add inertia
       r_U += density0 * a * T_A * V0;
@@ -675,6 +724,68 @@ namespace Marmot::Discretizations::Meshfree {
                                     da_ddu.data() );
       addRowsOfNode( rowsOfNode, A, this->_N, this->_dN_dY, d2N_dYdY, K );
     }
+  }
+
+  template < int nDim, Section section >
+  void DisplacementParticle< nDim, section >::updatePhysicsExplicit( const double* dQ, double timeNew, double dT )
+  {
+    TensorD  du;
+    TensorDD du_dY;
+    interpolateIncrement( dQ, du, du_dY );
+    evaluateMaterialPoint( du, du_dY, timeNew, dT );
+    if ( !this->isDeactivated() )
+      evaluateStabilization( dQ, dT );
+
+    // a zero-length increment (the start of a step) leaves the rates as they are
+    if ( dT <= 0.0 )
+      return;
+
+    const TensorD v_n  = _mp->getVelocity();
+    const TensorD v_np = du / dT;
+    _mp->setVelocity( v_np );
+    _mp->setAcceleration( TensorD( ( v_np - v_n ) / dT ) );
+  }
+
+  template < int nDim, Section section >
+  void DisplacementParticle< nDim, section >::computePhysicsKernelsExplicit( double* fInt )
+  {
+    if ( this->isDeactivated() )
+      return;
+
+    const TensorDD dY_dx = inv( _mp->dx_dY() );
+    for ( int A = 0; A < this->_nNodes; A++ ) {
+      const TensorD f_A = internalForceOfNode( A, dY_dx );
+      for ( int i = 0; i < nDim; i++ )
+        fInt[nDim * A + i] += f_A( i );
+    }
+  }
+
+  template < int nDim, Section section >
+  Fastor::Tensor< double, nDim > DisplacementParticle< nDim, section >::internalForceOfNode(
+    int                                         A,
+    const Fastor::Tensor< double, nDim, nDim >& dY_dx ) const
+  {
+    using namespace Marmot::Math::Tensors::FastorIndices;
+    using namespace Fastor;
+
+    const double  V0      = getVolumeUndeformed();
+    const auto    dT_A_dY = TensorMap< const double, nDim >( this->_dT_dY.col( A ).data() );
+    const TensorD dT_A_dx = einsum< ji, j >( dY_dx, dT_A_dY );
+
+    TensorD f_A = einsum< i, ij >( dT_A_dx, _mp->response.S ) * V0;
+    if constexpr ( isAxisymmetric )
+      f_A( 0 ) += Hoop::force( this->_T( A ),
+                               Hoop::radiusOfCenter( *_mp ),
+                               _mp->outOfPlaneStretchIncrement(),
+                               _mp->response.tau33,
+                               V0 );
+    return f_A;
+  }
+
+  template < int nDim, Section section >
+  void DisplacementParticle< nDim, section >::evaluateMaterialPointAtCurrentState( double timeNew, double dT )
+  {
+    evaluateMaterialPoint( TensorD( 0.0 ), TensorDD( 0.0 ), timeNew, dT );
   }
 
   template < int nDim, Section section >
@@ -724,8 +835,8 @@ namespace Marmot::Discretizations::Meshfree {
     // what the evaluation changes is put back on return
     const SavedMaterialPoint saved( *_mp );
 
-    // the material point at the current state: a zero increment
-    evaluateMaterialPoint( TensorD( 0.0 ), TensorDD( 0.0 ), timeNew, dT );
+    evaluateMaterialPointAtCurrentState( timeNew, dT );
+    evaluateStabilization( std::vector< double >( nDofPerNode * this->_nNodes, 0.0 ).data(), dT );
 
     const TensorDD dY_dx = inv( _mp->dx_dY() );
     describeStiffnessNodeByNode< nDim, nDim >( visitor,
