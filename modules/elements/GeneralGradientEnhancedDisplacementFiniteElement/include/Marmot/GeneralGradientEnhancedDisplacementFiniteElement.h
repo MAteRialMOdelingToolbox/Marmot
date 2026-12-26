@@ -138,10 +138,8 @@ namespace Marmot::Discretizations::Elements {
     /** Section assumption applied by this element instance. */
     const SectionType sectionType;
     /**
-     * @brief Coefficients of the artificial bulk viscosity, assigned via the named property
-     * "bulk viscosity". They default to zero, which is inactive: unless that property is
-     * assigned, no viscous stress is formed and the element integrates exactly what it
-     * integrated before the device existed.
+     * @brief Coefficients of the artificial bulk viscosity, from the named properties "bulk viscosity" and "bulk
+     * viscosity damage degradation". The default is zero: no viscous stress.
      */
     Discretizations::Elements::BulkViscosity::Coefficients bulkViscosityCoefficients;
 
@@ -165,13 +163,10 @@ namespace Marmot::Discretizations::Elements {
 
     /**
      * @brief Data and state associated with a quadrature point.
-     * @details Holds parent coordinates, integration weight, Jacobian determinant, shape functions N and their
-     * gradients dNdX for the displacement and the non-local field, and a material instance with managed state
-     * variables. The strain-displacement B-matrix is not stored: it is mostly zeros, the explicit kernel does not
-     * need it, and the implicit kernel forms it on the fly for the tangent blocks. Without it, the data the kernels
-     * read per point shrinks from about 5 KB to under 1 KB (GC3D20R), which matters because the element loop is bound
-     * by the memory traffic on this data. For equal-order elements, the non-local field shares N and dNdX with the
-     * displacement field, see N_K() and dNdX_K(); otherwise they are held by a base class.
+     * @details Holds the shape functions and their gradients, the integration weight and the material with its state
+     * variables. The strain operator B is not stored, see strainOperatorAt(): it is mostly zeros and the explicit
+     * kernel does not need it. Equal-order elements interpolate both fields with the same N and dNdX, which are stored
+     * once, see N_K() and dNdX_K().
      */
     struct QuadraturePoint
       : std::conditional_t< nonLocalSharesShapeFunctions, NoNonLocalShapeFunctions, NonLocalShapeFunctions > {
@@ -221,18 +216,10 @@ namespace Marmot::Discretizations::Elements {
       double smallestElementExtent = 0.0;
 
       /**
-       * @brief Wave speed the artificial bulk viscosity is scaled with, cached on first use.
-       * @details A current wave speed costs a full constitutive evaluation, which is affordable
-       * for the critical time step (asked for rarely) and not per quadrature point per explicit
-       * increment. What is cached is the UNDAMAGED speed: the term damps the highest frequency the
-       * MESH can carry, which the undamaged material sets, and holding it fixed as the material
-       * softens damps slightly harder -- the safe direction here. Empty means "not yet computed": a
-       * reference of zero (a material without density or stiffness) is a value like any other and is
-       * cached too, so the query is made once per quadrature point whatever the material answers.
-       *
-       * It is also the reference the optional degradation is measured against (see
-       * Marmot::Discretizations::Elements::BulkViscosity::degradationFactor), which is the one case that does
-       * ask for the current speed every increment -- hence opt-in through a named property.
+       * @brief Wave speed of the undamaged material, which the artificial bulk viscosity is scaled with.
+       * @details The viscosity damps the highest frequency the mesh can carry, which the undamaged stiffness sets. It
+       * is also the reference of the optional degradation with damage (BulkViscosity::degradationFactor()). Evaluated
+       * on first use and then kept, since a wave speed costs a full material update.
        */
       std::optional< double > referenceWaveSpeed;
 
@@ -1308,25 +1295,15 @@ namespace Marmot::Discretizations::Elements {
                        double                  volumetricStrainIncrement,
                        double                  dT )
   {
-    /* The reference is the speed at a ZERO non-local field -- what the default argument asks
-     * for -- not "the speed the first time this was called". The two queries then differ in
-     * the field alone, so their ratio measures damage and nothing else, on a restart and after
-     * a refinement alike.
-     */
+    // The default argument asks for a non-local field of zero: the ratio of the two wave speeds then measures the
+    // damage that follows from the field, no matter in which increment the reference is evaluated.
     if ( !qp.referenceWaveSpeed )
       qp.referenceWaveSpeed = qp.material->getMaximumWaveSpeed( res );
     const double referenceWaveSpeed = *qp.referenceWaveSpeed;
 
-    /* Evaluated here rather than inside the viscous stress because it is the only part that
-     * needs the CURRENT tangent -- a full constitutive evaluation per quadrature point per
-     * increment unless the material has a closed form for it, which is the material's
-     * business and not the element's. At the default exponent the material is
-     * never asked, so such a deck integrates exactly what it did before. The current field
-     * must be passed explicitly: it is an INPUT to the constitutive
-     * law, so a query without it asks for the response at a field of zero -- the undamaged
-     * tangent, wherever damage is driven by that field alone. Omitting it made this factor
-     * identically 1.0 and the property inert.
-     */
+    // The current wave speed needs the current non-local field, an input of the material law: at the default field of
+    // zero, damage that follows from the field would not show. Not evaluated without degradation, since it costs a
+    // material update.
     const double degradation = bulkViscosityCoefficients.isDegraded()
                                  ? Discretizations::Elements::BulkViscosity::
                                      degradationFactor( qp.material->getMaximumWaveSpeed( res, K ),
@@ -1352,13 +1329,7 @@ namespace Marmot::Discretizations::Elements {
     Eigen::Map< KeSizedMatrix > Me( M );
     Me.setZero();
 
-    /* The non-local block carries what the LUMPED path assembles there: the micro-inertia. It
-     * used to carry the viscosity, from before inertia and damping were told apart, which left an
-     * implicit consumer integrating the field with a viscosity as its mass. Zero where the material
-     * provides none is correct -- the field is then first order and has no inertia. There is no
-     * consistent counterpart to computeLumpedDamping() yet.
-     */
-
+    // the non-local block carries the micro-inertia, zero for a field that is first order in time
     for ( const auto& point :
           Discretizations::Elements::ConsistentMass::integrationRule( localGeometryElement.shape ) ) {
       const XiSized xi = point.xi;

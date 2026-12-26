@@ -1102,11 +1102,9 @@ void testSetInitialConditionsRejectsUnsupportedStateTypes()
 void testComputeConsistentInertiaConservesTotalMassAndMicroInertia()
 {
   // The non-local block of the consistent inertia carries the MICRO-INERTIA, the coefficient of
-  // that field's second time derivative -- the same one computeLumpedInertia() assembles there.
-  // It carried the non-local viscosity until inertia and damping were told apart, which left this
-  // path and the lumped one disagreeing about what the matrix is; the viscosity is now reported
-  // by computeLumpedDamping() alone. Without a micro-inertia the block is zero, which is correct:
-  // the field is then first order in time and has no inertia at all.
+  // that field's second time derivative -- the same one computeLumpedInertia() assembles there. The
+  // viscosity is reported by computeLumpedDamping() alone. Without a micro-inertia the block is zero:
+  // the field is then first order in time and has no inertia.
   constexpr int nDim          = 2;
   constexpr int nNodes        = 4;
   constexpr int nNonlocalVars = 1;
@@ -1573,11 +1571,11 @@ double criticalTimeStepOfCube( double edgeLength, double microInertia, double no
    * non-local field in the regime where its limit is set by the Laplacian rather than by the
    * reaction term.
    *
-   * l is 10 against element sizes of 0.1 - 0.2 rather than the 1 it once was, because the damping
-   * the callers below must now carry is bounded BELOW by the admissibility condition: the smallest
+   * l is 10 against element sizes of 0.1 - 0.2, because the damping
+   * the callers below must carry is bounded BELOW by the admissibility condition: the smallest
    * damping ratio a legal (m_k, eta) pair can have is zeta = 1/sqrt(1 + C l^2/h^2), reached exactly
    * at m_k = eta^2/4. Only l/h buys that back, and at l/h = 50 it is a fraction of a percent, small
-   * enough for the scaling ratios below to stay inside the tolerances they were written with.
+   * enough for the tolerances of the scaling ratios below.
    */
   std::vector< double > matProps = { 20000.0, 0.2, 1.0, 10.0, density, nonlocalViscosity };
   if ( microInertia > 0.0 )
@@ -1636,7 +1634,7 @@ void testNonlocalMicroInertiaIsZeroUnlessAssigned()
   // Deliberately dirtied: the contract is that the element WRITES the whole vector, so an element
   // whose material provides no micro-inertia has to zero its non-local block rather than leave what
   // happened to be there. The displacement block is not checked against zero here: it legitimately
-  // carries the density-based mass computeLumpedInertia() now reports for every field at once.
+  // carries the density-based mass.
   constexpr int         sizeDoFU = nNodes * nDim;
   std::vector< double > microInertia( element->getNDofPerElement(), 12345.0 );
   element->computeLumpedInertia( microInertia.data() );
@@ -1679,7 +1677,7 @@ void testNonlocalMicroInertiaSumsToMicroInertiaTimesVolume()
   element->assignStateVars( stateVars.data(), nStateVarsTotal );
   element->initializeYourself();
 
-  // The displacement block carries the ordinary density-based mass now, not the micro-inertia --
+  // The displacement block carries the ordinary density-based mass, not the micro-inertia --
   // that only ever lands in the non-local block, which is what is summed below.
   constexpr int         sizeDoFU = nNodes * nDim;
   std::vector< double > microInertia( element->getNDofPerElement(), 0.0 );
@@ -1774,9 +1772,8 @@ void testNonlocalCriticalTimeStepScalesWithSqrtOfMicroInertia()
    * the expected ratio exact rather than approximate: the damping ratio of the highest mode is then
    * zeta = eta / (2 sqrt(m_k A)) = 1 / sqrt(A) whatever m_k is, so the damping factor
    * sqrt(1+zeta^2) - zeta is identical for the two and cancels out of the ratio entirely. It cannot
-   * be removed instead by setting eta to zero, which is what this test did while the micro-inertia
-   * was an element property: an undamped second-order field rings forever, and the material now
-   * rejects the pairing.
+   * be removed instead by setting eta to zero: an undamped second-order field rings forever, and
+   * the material rejects the pairing.
    *
    * A high density keeps the mechanical limit far above the non-local one, so what is measured is
    * the non-local branch.
@@ -1891,9 +1888,9 @@ namespace {
 
 /* The degradation end to end through the element rather than as a formula. AT2 is degraded by the
  * non-local field alone, so its wave speed at a field of phi is (1 - phi) times the undamaged one
- * and (c/c_0)^n is exactly (1 - phi)^n. Every query used to be made at a zeroed field, making the
- * ratio identically 1.0 -- which the unit tests on degradationFactor() could not see, because they
- * never went through the element.
+ * and (c/c_0)^n is exactly (1 - phi)^n. A query at a zeroed field would make the ratio identically
+ * 1.0, which the unit tests on degradationFactor() cannot see, because they do not go through the
+ * element.
  */
 void testBulkViscosityDegradesWithTheNonlocalField()
 {
@@ -1922,8 +1919,7 @@ void testBulkViscosityDegradesWithTheNonlocalField()
 }
 
 /* And with the exponent at its default it must NOT degrade -- the same viscous force at every
- * field value. Asserted because it is the shape the defect had: before the fix both the degraded
- * and the undegraded case behaved like this one.
+ * field value.
  */
 void testBulkViscosityIsUndegradedByDefault()
 {
@@ -2083,10 +2079,9 @@ namespace {
 /* What the degradation costs is what the material makes of ONE wave-speed query per quadrature
  * point per increment, and nothing else: the reference is cached on the first increment, and with
  * the exponent at its default -- or with no bulk viscosity at all -- the material is never asked for
- * its current speed, which is what makes such a deck bit-identical to one built before the feature
- * existed. Pinned through the count because a second query per increment, or a reference that is
- * no longer cached, would change no result and would go unnoticed by every other test here while
- * doubling the material cost of an explicit run.
+ * its current speed, so such a deck does not pay for the feature. Pinned through the count because a second query per
+ * increment, or a reference that is no longer cached, would change no result and would go unnoticed by every other test
+ * here while doubling the material cost of an explicit run.
  */
 void testBulkViscosityDegradationAsksForTheWaveSpeedOncePerQuadraturePointPerIncrement()
 {
@@ -2183,7 +2178,7 @@ namespace {
 
 /* The contract an override of getMaximumWaveSpeed() has to keep is checked against the default, over
  * a range of fields. An override that ignores the field must be caught: it would make the degradation
- * factor identically 1 and the property inert, which is what the element's comments say happened once.
+ * factor identically 1 and the property inert.
  */
 void testWaveSpeedOverrideCheckAcceptsTheClosedFormAndRejectsAnOverrideThatIgnoresTheField()
 {
@@ -2345,9 +2340,8 @@ void testNonlocalViscosityLowersTheCriticalTimeStep()
 {
   const double density = 1.0e4;
 
-  /* The baseline is the LEAST damped admissible pairing, eta = 2 sqrt(m_k), rather than the
-   * undamped one this test used to compare against: m_k > 0 with eta = 0 is exactly what the
-   * material now rejects, since an undamped second-order field rings forever. Raising eta tenfold
+  /* The baseline is the LEAST damped admissible pairing, eta = 2 sqrt(m_k): the material rejects an
+   * undamped one, since an undamped second-order field rings forever. Raising eta tenfold
    * at a fixed m_k raises the damping ratio tenfold, which is all this test needs.
    */
   const double dtLeastDamped = criticalTimeStepOfCube( 0.2, 1.0e-4, 2.0e-2, density );
