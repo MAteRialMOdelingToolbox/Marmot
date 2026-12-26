@@ -598,10 +598,9 @@ namespace Marmot::Discretizations::Meshfree {
      * working copy the host has assigned. A host deactivates at an accepted state, after its commit, and restores the
      * working copy from the committed state before the next increment, so it commits the state variables once more
      * after deactivate(); from then on it restores and checkpoints the deactivation with them.
-     * @throws std::logic_error if the particle cannot be deactivated: it has no entry `deactivated` in its state, or
-     * (a gradient-enhanced particle) no increment behind it.
+     * @throws std::logic_error if the particle cannot be deactivated: it has no entry `deactivated` in its state.
      */
-    virtual void deactivate()
+    void deactivate()
     {
       if ( _deactivated == nullptr )
         throw std::logic_error( "Particle::deactivate: this particle cannot be deactivated." );

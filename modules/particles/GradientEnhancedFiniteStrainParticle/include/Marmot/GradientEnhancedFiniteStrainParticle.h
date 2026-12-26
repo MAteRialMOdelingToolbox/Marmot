@@ -295,22 +295,6 @@ namespace Marmot::Discretizations::Meshfree {
     }
 
     /**
-     * @brief Deactivate the particle, see Particle::deactivate(). It stays in the nonlocal averaging with the local
-     * fields @f$ L_K @f$ and the nonlocal radii @f$ R_K @f$ of its last material evaluation, so it needs one: without,
-     * both are zero, and it would pull the nonlocal fields around it to zero.
-     * @throws std::logic_error before the first increment of the particle, whose nonlocal radii are still zero.
-     */
-    void deactivate() override
-    {
-      if ( ( _mp->getNonlocalRadius().array() == 0.0 ).all() )
-        throw std::logic_error( Marmot::Utilities::MakeString()
-                                << __PRETTY_FUNCTION__
-                                << ": the particle has not taken an increment yet, so it has no local field to stay in "
-                                   "the nonlocal averaging with. Deactivate it after its first increment." );
-      Particle::deactivate();
-    }
-
-    /**
      * @brief Assign the kernel functions of the nodes and evaluate the shape functions with them
      * (updateShapeFunctions()).
      *
@@ -864,7 +848,7 @@ namespace Marmot::Discretizations::Meshfree {
      *   \frac{\partial f^N_{AK}}{\partial (\partial \Delta\bar{N}_K / \partial Y_l)} \mathrel{+}= V_0\, c_K
      *   \frac{\partial T_A}{\partial X_i} \frac{\partial Y_l}{\partial X_i} .
      * @f]
-     * It is all the stiffness a deactivated particle has (deactivate()).
+     * It is all the stiffness a deactivated particle has (Particle::deactivate()).
      * @param[in] A The node.
      * @param[in,out] ofNode The derivatives; the terms are added.
      */

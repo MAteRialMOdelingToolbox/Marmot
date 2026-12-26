@@ -107,9 +107,8 @@ life cycle of a particle") with the same calls, and these do the following.
 The state of the deactivation
 -----------------------------
 
-A gradient-enhanced particle is deactivated after at least one increment: before its first increment it has neither a
-local field nor a nonlocal radius, and would pull the nonlocal fields around it to zero. ``deactivate()`` therefore
-throws ``std::logic_error`` as long as its nonlocal radii are zero.
+Deactivate a gradient-enhanced particle after its first increment at the earliest: before, its nonlocal radius is not
+known yet, and the gradient term of its averaging is missing.
 
 Whether a particle is deactivated is part of its state: the entry ``deactivated`` of its state variables, 1 for a
 deactivated particle and 0 for an active one, which a host reads through ``getStateView("deactivated", 0)`` (e.g. for an
@@ -169,16 +168,16 @@ Tests
 ``Marmot::Testing::checkDeactivatedParticle()`` (``MarmotParticleTesting.h``) deforms a particle in an explicit
 increment, deactivates it, advances it by another increment and checks, step by step, what this page says: the state
 ``deactivated``, the motion of the particle's own points with its center, the zero stress (not zero before the
-deactivation, so that a material called again would fail the check), the zero force, the zero CWF correction (of a
-particle that supports it, whose correction is not zero before the deactivation), the unchanged lumped inertia and
-damping, the momentum, the bound of the stiffness (zero on the displacement rows, not on those of a nonlocal field), the
-translation of the center and the vertices by
-:math:`\Delta\boldsymbol{u} = N_B \Delta\boldsymbol{q}_B` with the unchanged deformation gradient, and the refusal of an
-implicit increment. It runs for every gradient-enhanced particle in the plane and in 3D, with one nonlocal field and
-with six (``TestGradientEnhancedFiniteStrainParticle``), for the displacement NSNI particles
-(``TestDisplacementParticle``, which also checks that the other displacement particles refuse the deactivation) and for
-the axisymmetric gradient-enhanced particle, whose deformation gradient with the hoop stretch must stay as it was while
-it moves outward (``TestAxisymmetricParticles``, which also checks that the axisymmetric displacement particle refuses
-it). A new particle family is covered once its tests run the check. ``TestGradientEnhancedFiniteStrainParticle`` also
-checks that a gradient-enhanced particle stays in the averaging, with the same residual as before its deactivation and
-after a restart, and that it refuses the deactivation before its first increment.
+deactivation, so that a material called again would fail the check), the zero force on the displacement rows, the
+residual that changes by the described stiffness times the increment, the zero CWF correction (of a particle that
+supports it, whose correction is not zero before the deactivation), the unchanged lumped inertia and damping, the
+momentum, the bound of the stiffness (zero on the displacement rows, not on those of a nonlocal field), the translation
+of the center and the vertices by :math:`\Delta\boldsymbol{u} = N_B \Delta\boldsymbol{q}_B` with the unchanged
+deformation gradient, and the refusal of an implicit increment. It runs for every gradient-enhanced particle in the
+plane and in 3D, with one nonlocal field and with six (``TestGradientEnhancedFiniteStrainParticle``), for the
+displacement NSNI particles (``TestDisplacementParticle``, which also checks that the other displacement particles
+refuse the deactivation) and for the axisymmetric gradient-enhanced particle, whose deformation gradient with the hoop
+stretch must stay as it was while it moves outward (``TestAxisymmetricParticles``, which also checks that the
+axisymmetric displacement particle refuses it). A new particle family is covered once its tests run the check.
+``TestGradientEnhancedFiniteStrainParticle`` also checks that a gradient-enhanced particle stays in the averaging, with
+the same residual as before its deactivation and after a restart.
