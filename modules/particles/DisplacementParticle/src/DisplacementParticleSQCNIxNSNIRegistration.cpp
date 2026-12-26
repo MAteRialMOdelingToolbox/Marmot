@@ -65,30 +65,24 @@ namespace {
   using U3 = SQCNI3::SmoothingDomainUpdateType;
 
   /// register the particles with NSNI and V-NSNI for one update type of the smoothing domain, named by the naming
-  /// convention <Formulation><IntegrationScheme>/<Dimension>/<Shape>; NSNI also under its former name, kept for
-  /// existing input files
+  /// convention <Formulation><IntegrationScheme>/<Dimension>/<Shape>
   template < U2 updateType2, U3 updateType3 >
-  bool registerParticles( const std::string& smoothing, const std::string& formerSmoothing )
+  bool registerParticles( const std::string& smoothing )
   {
     const std::string planeStrain = "/PlaneStrain/Quad", solid = "/3D/Hexa";
     using Factory = Marmot::Registry::ParticleFactory;
     return Factory::registerParticle( "Displacement" + smoothing + "xNSNI" + planeStrain,
                                       create< NSNI2, updateType2 > ) &&
            Factory::registerParticle( "Displacement" + smoothing + "xNSNI" + solid, create< NSNI3, updateType3 > ) &&
-           Factory::registerParticle( "Displacement/" + formerSmoothing + "xNSNI" + planeStrain,
-                                      create< NSNI2, updateType2 > ) &&
-           Factory::registerParticle( "Displacement/" + formerSmoothing + "xNSNI" + solid,
-                                      create< NSNI3, updateType3 > ) &&
            Factory::registerParticle( "Displacement" + smoothing + "xVNSNI" + planeStrain,
                                       create< VNSNI2, updateType2 > ) &&
            Factory::registerParticle( "Displacement" + smoothing + "xVNSNI" + solid, create< VNSNI3, updateType3 > );
   }
 
-  const static bool
-    registered = registerParticles< U2::DeformationGradient, U3::DeformationGradient >( "SQCNI", "SQCNI" ) &&
-                 registerParticles< U2::None, U3::None >( "SNNI", "SNNI" ) &&
-                 registerParticles< U2::RotationOnly, U3::RotationOnly >( "SQCNI_R", "R-SNNI" ) &&
-                 registerParticles< U2::RotationAndPrincipalStretch, U3::RotationAndPrincipalStretch >( "SQCNI_RU",
-                                                                                                        "RS-SNNI" );
+  const static bool registered = registerParticles< U2::DeformationGradient, U3::DeformationGradient >( "SQCNI" ) &&
+                                 registerParticles< U2::None, U3::None >( "SNNI" ) &&
+                                 registerParticles< U2::RotationOnly, U3::RotationOnly >( "SQCNI_R" ) &&
+                                 registerParticles< U2::RotationAndPrincipalStretch, U3::RotationAndPrincipalStretch >(
+                                   "SQCNI_RU" );
 
 } // namespace

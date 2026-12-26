@@ -261,10 +261,8 @@ Registered particles
 .. note::
 
    The NSNI particles follow the naming convention of all other particles (``<Formulation><IntegrationScheme>/...``,
-   with ``_R`` / ``_RU`` for the rotated smoothing domains, as the gradient-enhanced and the u-p-J particles). Their
-   former names, ``Displacement/SQCNIxNSNI/...``, ``Displacement/SNNIxNSNI/...``, ``Displacement/R-SNNIxNSNI/...`` and
-   ``Displacement/RS-SNNIxNSNI/...``, remain registered as aliases for existing input files. The SDI names
-   (``DisplacementR-SNNIxSDI``, ``DisplacementRS-SNNIxSDI``) are spelled as those of the u-p-J SDI particles.
+   with ``_R`` / ``_RU`` for the rotated smoothing domains, as the gradient-enhanced and the u-p-J particles). The SDI
+   names (``DisplacementR-SNNIxSDI``, ``DisplacementRS-SNNIxSDI``) are spelled as those of the u-p-J SDI particles.
 
 Supported loads
 ^^^^^^^^^^^^^^^

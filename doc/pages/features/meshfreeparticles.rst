@@ -409,8 +409,7 @@ axisymmetric section weights every integral with the ring and integrates with tw
 (:doc:`axisymmetricparticles`).
 
 The complete list of registered names, with their shapes and dimensions, is given on the pages of the formulations,
-:doc:`displacementparticle` and :doc:`gradientenhancedfinitestrainparticle`. The names are case-insensitive. The former
-names of the displacement NSNI particles (``Displacement/SQCNIxNSNI/...`` etc.) remain registered as aliases.
+:doc:`displacementparticle` and :doc:`gradientenhancedfinitestrainparticle`. The names are case-insensitive.
 
 GenericParticle: point particles and VCI
 ----------------------------------------

@@ -949,19 +949,6 @@ namespace {
   }
 } // namespace
 
-// the NSNI particles keep their former names ("Displacement/SQCNIxNSNI/..." etc.) as aliases of the names of the naming
-// convention: the same particle, with the same residual
-template < int nDim >
-void checkFormerNSNIName( const std::string& name, const std::string& formerName, const std::string& shape )
-{
-  Setup< nDim >         s( name, vertices( shape ), volumeArgument( shape ) );
-  Setup< nDim >         former( formerName, vertices( shape ), volumeArgument( shape ) );
-  const Eigen::VectorXd dQ = increment( s.nDof(), 0.03 );
-  throwExceptionOnFailure( s.nDof() == former.nDof() &&
-                             ( s.trial( dQ ).first - former.trial( dQ ).first ).norm() == 0.0,
-                           formerName + " is not an alias of " + name );
-}
-
 int main()
 {
   const std::vector< std::pair< std::string, std::string > > planeStrain = {
@@ -1037,20 +1024,6 @@ int main()
     testFunctions.push_back( [name = name, shape = shape]() { checkUpdateShapeFunctions< 2 >( name, shape ); } );
   for ( const auto& [name, shape] : solid )
     testFunctions.push_back( [name = name, shape = shape]() { checkUpdateShapeFunctions< 3 >( name, shape ); } );
-  for ( const auto& [name, formerName] :
-        std::vector< std::pair< std::string, std::string > >{ { "DisplacementSQCNIxNSNI", "Displacement/SQCNIxNSNI" },
-                                                              { "DisplacementSNNIxNSNI", "Displacement/SNNIxNSNI" },
-                                                              { "DisplacementSQCNI_RxNSNI",
-                                                                "Displacement/R-SNNIxNSNI" },
-                                                              { "DisplacementSQCNI_RUxNSNI",
-                                                                "Displacement/RS-SNNIxNSNI" } } ) {
-    testFunctions.push_back( [name = name, formerName = formerName]() {
-      checkFormerNSNIName< 2 >( name + "/PlaneStrain/Quad", formerName + "/PlaneStrain/Quad", "Quad" );
-    } );
-    testFunctions.push_back( [name = name, formerName = formerName]() {
-      checkFormerNSNIName< 3 >( name + "/3D/Hexa", formerName + "/3D/Hexa", "Hexa" );
-    } );
-  }
   // the stabilization of NSNI is a stiffness, that of V-NSNI a damping
   for ( const auto& [name, shape] : planeStrain ) {
     if ( name.find( "xNSNI" ) != std::string::npos )

@@ -81,11 +81,6 @@ As materials and elements, all meshfree types register themselves by name with a
 The integration schemes of the particles (SQCNI, SNNI, NSNI, V-NSNI, SDI) and the corrections VCI and CWF are defined in
 :doc:`meshfreeparticles`; the registered names of each formulation are listed on its pages.
 
-.. note::
-   The displacement NSNI particles were formerly registered as ``Displacement/SQCNIxNSNI/...`` (with a slash after
-   the formulation) and ``Displacement/R-SNNIxNSNI/...``; these names remain as aliases, see
-   :doc:`displacementparticle`.
-
 Usage with EdelweissMeshfree
 ----------------------------
 
