@@ -100,16 +100,34 @@
         </inbodydescription>
         <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotGradientMechanicsCore/include/Marmot/MarmotMaterialGeneralGradientEnhancedHypoElastic.h" line="136" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotGradientMechanicsCore/include/Marmot/MarmotMaterialGeneralGradientEnhancedHypoElastic.h" bodystart="136" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_materials_1_1_material_gradient_enhanced_hypo_elastic_1_1tangents_1a8f328297db643540293455cfa3515143" prot="public" static="no" mutable="no">
+        <type>Eigen::Matrix&lt; double, nNonlocalVariables, 6 &gt;</type>
+        <definition>Eigen::Matrix&lt; double, nNonlocalVariables, 6 &gt; Marmot::Materials::MaterialGradientEnhancedHypoElastic&lt; nNonlocalVariables &gt;::tangents::dcddStrain</definition>
+        <argsstring></argsstring>
+        <name>dcddStrain</name>
+        <qualifiedname>Marmot::Materials::MaterialGradientEnhancedHypoElastic::tangents::dcddStrain</qualifiedname>
+        <initializer>= Eigen::Matrix&lt; double, nNonlocalVariables, 6 &gt;::Zero()</initializer>
+        <briefdescription>
+<para>Algorithmic tangent matrix relating the increment of the nonlocal interaction parameters to the increment of strain. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Nonzero for an interaction parameter that depends on the local state, e.g., on a damage variable driven by the strain; zero, the default, for an interaction parameter that depends at most on the nonlocal variables. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotGradientMechanicsCore/include/Marmot/MarmotMaterialGeneralGradientEnhancedHypoElastic.h" line="145" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotGradientMechanicsCore/include/Marmot/MarmotMaterialGeneralGradientEnhancedHypoElastic.h" bodystart="145" bodyend="-1"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
 <para>Struct to hold the algorithmic tangent matrices for the material model. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotGradientMechanicsCore/include/Marmot/MarmotMaterialGeneralGradientEnhancedHypoElastic.h" line="117" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotGradientMechanicsCore/include/Marmot/MarmotMaterialGeneralGradientEnhancedHypoElastic.h" bodystart="117" bodyend="137"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotGradientMechanicsCore/include/Marmot/MarmotMaterialGeneralGradientEnhancedHypoElastic.h" line="117" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotGradientMechanicsCore/include/Marmot/MarmotMaterialGeneralGradientEnhancedHypoElastic.h" bodystart="117" bodyend="146"/>
     <listofallmembers>
       <member refid="struct_marmot_1_1_materials_1_1_material_gradient_enhanced_hypo_elastic_1_1tangents_1a3ac7659193f1bc51eff18a1cfaf36918" prot="public" virt="non-virtual"><scope>Marmot::Materials::MaterialGradientEnhancedHypoElastic::tangents</scope><name>d2cddK2</name></member>
       <member refid="struct_marmot_1_1_materials_1_1_material_gradient_enhanced_hypo_elastic_1_1tangents_1ad6c57f536b76582a52aa803ffb136f93" prot="public" virt="non-virtual"><scope>Marmot::Materials::MaterialGradientEnhancedHypoElastic::tangents</scope><name>dcddK</name></member>
+      <member refid="struct_marmot_1_1_materials_1_1_material_gradient_enhanced_hypo_elastic_1_1tangents_1a8f328297db643540293455cfa3515143" prot="public" virt="non-virtual"><scope>Marmot::Materials::MaterialGradientEnhancedHypoElastic::tangents</scope><name>dcddStrain</name></member>
       <member refid="struct_marmot_1_1_materials_1_1_material_gradient_enhanced_hypo_elastic_1_1tangents_1afe29db2a45079cb38063042c72d9d77d" prot="public" virt="non-virtual"><scope>Marmot::Materials::MaterialGradientEnhancedHypoElastic::tangents</scope><name>dKLocalddK</name></member>
       <member refid="struct_marmot_1_1_materials_1_1_material_gradient_enhanced_hypo_elastic_1_1tangents_1ac48b9abd5a488a2fb014105cfa02edb2" prot="public" virt="non-virtual"><scope>Marmot::Materials::MaterialGradientEnhancedHypoElastic::tangents</scope><name>dKLocalddStrain</name></member>
       <member refid="struct_marmot_1_1_materials_1_1_material_gradient_enhanced_hypo_elastic_1_1tangents_1a7fa47c7d0e0509d580d563f6691c36ef" prot="public" virt="non-virtual"><scope>Marmot::Materials::MaterialGradientEnhancedHypoElastic::tangents</scope><name>dStressddK</name></member>

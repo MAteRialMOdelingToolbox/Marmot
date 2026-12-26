@@ -42,7 +42,7 @@
 <parametername direction="in">dTau_dF</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The 3D tangent <formula id="247">$ \partial \tau_{ij} / \partial F_{kL} $</formula> of the material. </para>
+<para>The 3D tangent <formula id="263">$ \partial \tau_{ij} / \partial F_{kL} $</formula> of the material. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>

@@ -30,8 +30,8 @@
           <declname>maxOverestimate</declname>
         </param>
         <briefdescription>
-<para>Check the bound of <formula id="153">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula> of a particle (<ref refid="_marmot_particle_stiffness_visitors_8h_1a3d65119bd6c2ee382e8727acb4941ebe" kindref="member">Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes()</ref>) against its stiffness  <formula id="154">$ \boldsymbol{K}
-$</formula>: the bound never lies below <formula id="153">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula>, and the largest entry of each column (what the Collatz-Wielandt bound takes) is at most <computeroutput>maxOverestimate</computeroutput> times the exact one. The stiffness the particle describes, assembled (<ref refid="_marmot_particle_stiffness_visitors_8h_1ad37467af1b4bb17a958c394b9b7652e5" kindref="member">Marmot::Discretizations::Meshfree::assembleStiffness()</ref>), is <computeroutput>K</computeroutput>. </para>
+<para>Check the bound of <formula id="222">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula> of a particle (<ref refid="_marmot_particle_stiffness_visitors_8h_1a3d65119bd6c2ee382e8727acb4941ebe" kindref="member">Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes()</ref>) against its stiffness  <formula id="248">$ \boldsymbol{K}
+$</formula>: the bound never lies below <formula id="222">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula>, and the largest entry of each column (what the Collatz-Wielandt bound takes) is at most <computeroutput>maxOverestimate</computeroutput> times the exact one. The stiffness the particle describes, assembled (<ref refid="_marmot_particle_stiffness_visitors_8h_1ad37467af1b4bb17a958c394b9b7652e5" kindref="member">Marmot::Discretizations::Meshfree::assembleStiffness()</ref>), is <computeroutput>K</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -168,12 +168,12 @@ $</formula>: the bound never lies below <formula id="153">$ |\boldsymbol{K}|\, \
 <para>The particle, active and with kernel functions assigned, is advanced by <computeroutput>deformingIncrement</computeroutput> and accepted, so that its deformation gradient is not the identity, and deactivated. Then it is advanced by <computeroutput>increment</computeroutput> over <computeroutput>dT</computeroutput>, with the shape functions it has, and accepted. The checks:<itemizedlist>
 <listitem><para>its state <computeroutput>deactivated</computeroutput> is 0 before the deactivation and 1 after it;</para>
 </listitem><listitem><para>its material is not called: its state <computeroutput>deformation gradient</computeroutput> stays as it was, and its state <computeroutput>stress</computeroutput>, not zero before the deactivation, is zero;</para>
-</listitem><listitem><para>its own points (its vertices) move with the shape functions at its center, <formula id="151">$ G_B = N_B $</formula>;</para>
+</listitem><listitem><para>its own points (its vertices) move with the shape functions at its center, <formula id="75">$ G_B = N_B $</formula>;</para>
 </listitem><listitem><para>it adds no internal force, and no CWF correction on a face (<computeroutput>CWFCORRECTION</computeroutput>, if it supports one), whereas the correction of the deformed active particle is not zero;</para>
 </listitem><listitem><para>it keeps its lumped inertia and its lumped damping;</para>
-</listitem><listitem><para>its lumped momentum is its lumped inertia times <formula id="155">$ \Delta\boldsymbol{u}/\Delta t $</formula> on the displacement rows (the first <formula id="156">$ n_\mathrm{dim} $</formula> dofs of a node) and zero on the rows of every other field;</para>
+</listitem><listitem><para>its lumped momentum is its lumped inertia times <formula id="249">$ \Delta\boldsymbol{u}/\Delta t $</formula> on the displacement rows (the first <formula id="250">$ n_\mathrm{dim} $</formula> dofs of a node) and zero on the rows of every other field;</para>
 </listitem><listitem><para>it describes no stiffness: the bound of its absolute stiffness is zero;</para>
-</listitem><listitem><para>it translates with its center: its center and its vertices move by <formula id="157">$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}_B $</formula>, with the shape functions at the center;</para>
+</listitem><listitem><para>it translates with its center: its center and its vertices move by <formula id="251">$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}_B $</formula>, with the shape functions at the center;</para>
 </listitem><listitem><para>it refuses an implicit increment. <simplesect kind="post"><para>The particle is deactivated, at the accepted state of <computeroutput>increment</computeroutput>. </para>
 </simplesect>
 <parameterlist kind="param"><parameteritem>

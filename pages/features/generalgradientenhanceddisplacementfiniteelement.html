@@ -176,12 +176,20 @@ evaluated using the following expressions:</p>
 \[\begin{split}\begin{aligned}
 &amp; \mathbf{K}_{uu} = \sum_{qp} \mathbf{B}^\mathsf{T} \frac{\partial \mathbf{\sig}}{\partial \mathbf{\eps}} \mathbf{B}\, J_0\, w_{qp}, \\
 &amp; \mathbf{K}_{u\knl} = \sum_{qp} \mathbf{B}^\mathsf{T} \frac{\partial \mathbf{\sig}}{\partial \knl} \mathbf{\Nk}\, J_0\, w_{qp}, \\
-&amp; \mathbf{K}_{\knl u} = -\sum_{qp} \mathbf{\Nk}^\mathsf{T} \frac{\partial \kl}{\partial \mathbf{\eps}} \mathbf{B}\, J_0\, w_{qp}, \\
+&amp; \mathbf{K}_{\knl u} = \sum_{qp} \left( -\mathbf{\Nk}^\mathsf{T} \frac{\partial \kl}{\partial \mathbf{\eps}}
++ \partial_\mathbf{x} \mathbf{\Nk}^\mathsf{T} \, \partial_\mathbf{x} \mathbf{\Nk}\, \qk \, \frac{\partial c}{\partial \mathbf{\eps}}
+\right) \mathbf{B}\, J_0\, w_{qp}, \\
 &amp; \mathbf{K}_{\knl\knl} = \sum_{qp} \left( \mathbf{\Nk}^\mathsf{T}\, \mathbf{\Nk} + c \, \partial_\mathbf{x} \mathbf{\Nk}^\mathsf{T} \,
 \partial_\mathbf{x} \mathbf{\Nk} + \frac{\partial c}{\partial \knl} \, \partial_\mathbf{x} \mathbf{\Nk}^\mathsf{T} \, \partial_\mathbf{x}
 \mathbf{\Nk}\, \qk \, \mathbf{\Nk} - \mathbf{\Nk}^\mathsf{T}\, \frac{\partial \kl}{\partial \knl} \right) J_0\, w_{qp}\, .
 \end{aligned}\end{split}\]</div>
-<p>The derivative <span class="math notranslate nohighlight">\(\partial c / \partial \knl\)</span> is only non-zero if a variable length scale is used, and the derivative
+<p>The derivatives <span class="math notranslate nohighlight">\(\partial c / \partial \knl\)</span> and <span class="math notranslate nohighlight">\(\partial c / \partial \eps\)</span> are only non-zero if a
+variable length scale is used; the latter if it depends on the local state, e.g., on a damage variable that depends on
+the strain through a local driving variable, which the material returns in <code class="docutils literal notranslate"><span class="pre">tangents::dcddStrain</span></code>. With several
+nonlocal fields, <span class="math notranslate nohighlight">\(\partial c / \partial \knl\)</span> and <span class="math notranslate nohighlight">\(\partial \kl / \partial \knl\)</span> are matrices; their
+off-diagonal entries, e.g., from the free strains in plane stress, give the blocks of <span class="math notranslate nohighlight">\(\mathbf{K}_{\knl\knl}\)</span>
+that couple the fields, while the first two terms of <span class="math notranslate nohighlight">\(\mathbf{K}_{\knl\knl}\)</span> act on the diagonal blocks only.
+The derivative
 <span class="math notranslate nohighlight">\(\partial \kl / \partial \knl\)</span> is only required in phase field formulations where it represents the derivative of the
 source function with respect to the crack phase field <span class="math notranslate nohighlight">\(\frac{\partial s(d, \mathcal{Y})}{\partial d}\)</span>.</p>
 <p>The body-force vector is obtained using</p>
@@ -235,9 +243,9 @@ r} \left( r \frac{\partial \knl}{\partial r} \right) + \frac{\partial^2 \knl}{\p
 homogeneous Neumann condition on the boundary and on the axis.</p>
 <p>The material is called through the 3D interface with the strain increment
 <span class="math notranslate nohighlight">\((\Delta\varepsilon_{rr}, \Delta\varepsilon_{zz}, \Delta\varepsilon_{\theta\theta}, \Delta\gamma_{rz}, 0, 0)\)</span>.
-The stress, the coupling tangents <span class="math notranslate nohighlight">\(\partial \sig / \partial \knl\)</span> and <span class="math notranslate nohighlight">\(\partial \kl / \partial \eps\)</span>, and the
-energy tangents are taken in the components (rr, zz, <span class="math notranslate nohighlight">\(\theta\theta\)</span>, rz); the tangent of the element is the upper
-left <span class="math notranslate nohighlight">\(4 \times 4\)</span> block of the 3D tangent, which is exact for any material, since <span class="math notranslate nohighlight">\(\gamma_{r\theta} =
+The stress, the coupling tangents <span class="math notranslate nohighlight">\(\partial \sig / \partial \knl\)</span>, <span class="math notranslate nohighlight">\(\partial \kl / \partial \eps\)</span> and
+<span class="math notranslate nohighlight">\(\partial c / \partial \eps\)</span>, and the energy tangents are taken in the components (rr, zz,
+<span class="math notranslate nohighlight">\(\theta\theta\)</span>, rz); the tangent of the element is the upper left <span class="math notranslate nohighlight">\(4 \times 4\)</span> block of the 3D tangent, which is exact for any material, since <span class="math notranslate nohighlight">\(\gamma_{r\theta} =
 \gamma_{z\theta} = 0\)</span> is kinematic.</p>
 <table class="docutils align-left">
 <thead>
@@ -1115,7 +1123,7 @@ Supported for all sections (plane stress, plane strain, axisymmetric and solid) 
 <dd><p>Static condensation of the free strains in plane stress, see Marmot::ContinuumMechanics::ReducedStress: from <span class="math notranslate nohighlight">\(\Delta\sigma_f = 0\)</span>, <span class="math notranslate nohighlight">\(f = \{33, 13, 23\}\)</span>,   <span class="math notranslate nohighlight">\(\Delta\varepsilon_f = \frac{\partial
 \varepsilon_f}{\partial \varepsilon_p} \Delta\varepsilon_p + \frac{\partial \varepsilon_f}{\partial \knl}
 \Delta\knl\)</span> with the in-plane components <span class="math notranslate nohighlight">\(p = \{11, 22, 12\}\)</span>. </p>
-<p>Afterwards the derivatives with respect to the strain (stress, local driving variables and, if requested, energy densities) are the total derivatives with respect to the in-plane strain, stored at the in-plane components with zeros elsewhere; the derivatives with respect to the non-local fields include the free strains. </p>
+<p>Afterwards the derivatives with respect to the strain (stress, local driving variables, interaction parameters and, if requested, energy densities) are the total derivatives with respect to the in-plane strain, stored at the in-plane components with zeros elsewhere; the derivatives with respect to the non-local fields include the free strains. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

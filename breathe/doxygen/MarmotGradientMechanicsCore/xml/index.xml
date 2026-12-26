@@ -69,6 +69,7 @@
     <member refid="struct_marmot_1_1_materials_1_1_material_gradient_enhanced_hypo_elastic_1_1tangents_1afe29db2a45079cb38063042c72d9d77d" kind="variable"><name>dKLocalddK</name></member>
     <member refid="struct_marmot_1_1_materials_1_1_material_gradient_enhanced_hypo_elastic_1_1tangents_1ad6c57f536b76582a52aa803ffb136f93" kind="variable"><name>dcddK</name></member>
     <member refid="struct_marmot_1_1_materials_1_1_material_gradient_enhanced_hypo_elastic_1_1tangents_1a3ac7659193f1bc51eff18a1cfaf36918" kind="variable"><name>d2cddK2</name></member>
+    <member refid="struct_marmot_1_1_materials_1_1_material_gradient_enhanced_hypo_elastic_1_1tangents_1a8f328297db643540293455cfa3515143" kind="variable"><name>dcddStrain</name></member>
   </compound>
   <compound refid="namespace_marmot" kind="namespace"><name>Marmot</name>
   </compound>
