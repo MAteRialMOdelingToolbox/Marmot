@@ -1249,6 +1249,39 @@ namespace {
     }
   }
 
+  // A deactivated V-NSNI particle: the stabilization belongs to the stress and goes with it, the nonlocal averaging
+  // stays.
+  void testADeactivatedVNSNIParticleKeepsTheNonlocalAveragingAlone( const std::string& name, const std::string& shape )
+  {
+    constexpr int nDim = 2, nBlock = nDim + 1;
+    const double  dT = 1e-3;
+    Setup< nDim > s( name, vertices( shape ), volume( shape ), viscousMaterialName, matProps );
+    // the forces of an increment: their norms on the displacement rows and on the nonlocal rows
+    const auto forcesOf = [&]( const Eigen::VectorXd& dQ ) {
+      Eigen::VectorXd P = Eigen::VectorXd::Zero( s.nDof() );
+      s.particle->updatePhysicsExplicit( dQ.data(), dT, dT );
+      s.particle->computePhysicsKernelsExplicit( P.data() );
+      s.particle->acceptStateAndPosition();
+      const Eigen::Map< const Eigen::Matrix< double, nBlock, Eigen::Dynamic > > ofNodes( P.data(), nBlock, s.nNodes() );
+      return std::make_pair( ofNodes.topRows( nDim ).norm(), ofNodes.row( nDim ).norm() );
+    };
+    const auto stressGradient = [&]() {
+      const auto view = s.particle->getStateView( "NSNI stress gradient", 0 );
+      return Eigen::Map< const Eigen::VectorXd >( view.stateLocation, view.stateSize ).norm();
+    };
+    const Eigen::VectorXd dQ = increment< nDim, 1 >( s.nNodes(), 0.02, 1e-4 );
+
+    const auto [ofStress, ofAveraging] = forcesOf( dQ );
+    throwExceptionOnFailure( ofStress > 0.0 && ofAveraging > 0.0 && stressGradient() > 0.0,
+                             name + ": the active particle has no stress, no stress gradient or no averaging" );
+
+    s.particle->deactivate();
+    const auto [ofStressDeactivated, ofAveragingDeactivated] = forcesOf( dQ );
+    throwExceptionOnFailure( ofStressDeactivated == 0.0 && stressGradient() == 0.0,
+                             name + ": the deactivated particle keeps a force of its stress or of the stabilization" );
+    throwExceptionOnFailure( ofAveragingDeactivated > 0.0, name + ": the deactivated particle leaves the averaging" );
+  }
+
   // Before its first increment, a particle has neither a local field nor a nonlocal radius to stay in the averaging
   // with, and it refuses to be deactivated. A look at its stiffness evaluates the material, but is no increment.
   void testADeactivationBeforeTheFirstIncrementIsRefused( const std::string& name, const std::string& shape )
@@ -1476,6 +1509,11 @@ int main()
       testADeactivatedParticleStaysInTheNonlocalAveraging( name, shape );
       testADeactivationBeforeTheFirstIncrementIsRefused( name, shape );
     } );
+  for ( const auto& [name, shape] : planeStrain )
+    if ( name.find( "xVNSNI" ) != std::string::npos )
+      testFunctions.push_back( [name = name, shape = shape]() {
+        testADeactivatedVNSNIParticleKeepsTheNonlocalAveragingAlone( name, shape );
+      } );
   // the deactivated particles, with one nonlocal field and with six
   for ( const auto& [name, shape] : planeStrain )
     testFunctions.push_back( [name = name, shape = shape]() {
