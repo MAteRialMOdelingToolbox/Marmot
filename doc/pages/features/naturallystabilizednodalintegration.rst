@@ -74,6 +74,8 @@ them. In the explicit scheme, the expansion of the momentum adds
 :math:`\rho_0\,(\partial v_i/\partial Y_J)\,(M^Y_{JK}/J_Y)\,(\partial T_A/\partial Y_K)` to the lumped momentum.
 
 Only the momentum balance is stabilized. The equations of nonlocal fields are integrated as in the SQCNI particle.
+The stress is expanded in the deformation gradient only: where it depends on a nonlocal field as well, the gradient of
+this field is not included in :math:`\boldsymbol g`.
 
 The stress gradient
 -------------------
@@ -110,8 +112,9 @@ over a relaxation time :math:`\theta`,
 :math:`\mathbb C^+_n` is the positive part of the material tangent at the last accepted state: the tangent as a matrix
 of the pairs of indices, symmetrized, with the negative eigenvalues set to zero (``NSNI::positivePartOfNextTangent``).
 The stabilization therefore vanishes with the stiffness of the material, holds no force in an open crack, and
-dissipates: its power is a quadratic form of :math:`\boldsymbol H` without negative eigenvalues. It does not depend on
-the size of the time increments.
+dissipates: its power is a quadratic form of :math:`\boldsymbol H` without negative eigenvalues. :math:`\mathbb C^+_n`
+keeps the orientation of the last accepted state, so the stabilization is objective and independent of the size of the
+time increments as long as the particle rotates little in each of them.
 
 The relaxation time is a time scale, not a parameter to calibrate. In the explicit scheme, its default is the time a
 longitudinal wave takes through the particle,

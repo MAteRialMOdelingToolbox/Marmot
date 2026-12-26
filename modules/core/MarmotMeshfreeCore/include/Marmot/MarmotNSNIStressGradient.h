@@ -61,6 +61,9 @@
  *  - ViscousStressGradient (V-NSNI) carries nothing over. Its modulus is @f$ \theta / \Delta t @f$ times the positive
  *    part of the tangent of the last accepted state.
  *
+ * The stress is expanded in the deformation gradient only. In a gradient-enhanced particle it depends on a nonlocal
+ * field as well; the gradient of this field is not included in @f$ \boldsymbol{g} @f$.
+ *
  * A further method is a further class with the same members. A particle calls them in every evaluated increment in this
  * order: startIncrement(), carriedOver() and modulus(), finishIncrement().
  */
@@ -220,7 +223,8 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
    * accepted state (positivePartOfNextTangent(); before the first increment, of the undeformed material). Nothing is
    * stored: the stabilization slows a zero-energy mode down, takes energy from it and does not give it back, also when
    * the material softens. @f$ \mathbb{C}^+_n @f$ is fixed during an increment, so the force is linear in the second
-   * gradient of the increment.
+   * gradient of the increment. It also keeps the orientation of the last accepted state: the stabilization is objective
+   * and independent of the size of the increments as long as the particle rotates little in each of them.
    *
    * **The relaxation time.** In the explicit scheme, @f$ \theta = h / c @f$ unless it is set, the time a wave takes
    * through the particle: the periods of the zero-energy modes are of this order, so they decay within a few such times
