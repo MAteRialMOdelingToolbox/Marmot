@@ -753,6 +753,50 @@ namespace Marmot::Discretizations::Elements {
         SmallStrain::addHoopInternalForce< nDim, nNodes >( fU, qp.N, radiusAt( qp.N ), stress( 2 ), qp.J0xW );
     }
 
+    /// @brief Number of corner nodes, the nodes of the linear element of the same shape.
+    static constexpr int nNodesLinear = MassLumping::nLinearNodes< nDim, nNodes >();
+    /// @brief The linear element of the same shape.
+    using LinearGeometryElement = GeometryElement< nDim, nNodesLinear >;
+
+    /**
+     * @brief Weight \f$w\f$ of the shape functions in blendedShapeFunctionsAt(), a property of the geometry alone.
+     * @return MassLumping::manifoldBlendWeight() of this element.
+     */
+    double massLumpingWeight() const;
+
+    /**
+     * @brief Shape functions whose row sums give the lumped matrices, \f$\hat{\mathbf{N}} = w\, \mathbf{N} + (1-w)\,
+     * \mathbf{N}_\mathrm{lin}\f$, see computeLumpedInertia().
+     * @param qp The quadrature point.
+     * @param weight The weight \f$w\f$, massLumpingWeight().
+     * @return The blended shape functions of the displacement field.
+     */
+    NSized blendedShapeFunctionsAt( const QuadraturePoint& qp, double weight ) const
+    {
+      NSized N = weight * qp.N;
+      N.template head< nNodesLinear >() += ( 1.0 - weight ) * LinearGeometryElement().N( qp.xi );
+      return N;
+    }
+
+    /**
+     * @brief The same for the non-local field: blended if it is interpolated like the displacements, and simply
+     * \f$\mathbf{N}_k\f$ if it is linear, since the row sums of a linear element are positive.
+     * @param qp The quadrature point.
+     * @param weight The weight \f$w\f$, massLumpingWeight().
+     * @return The blended shape functions of the non-local field.
+     */
+    NSizedK blendedNonLocalShapeFunctionsAt( const QuadraturePoint& qp, [[maybe_unused]] double weight ) const
+    {
+      if constexpr ( nonLocalSharesShapeFunctions )
+        return blendedShapeFunctionsAt( qp, weight );
+      else {
+        static_assert( nNonLocalNodes == nNodesLinear,
+                       "The lumped matrices need a non-local field that is either linear or interpolated like the "
+                       "displacements." );
+        return qp.N_K();
+      }
+    }
+
     /**
      * @brief Values of the non-local fields at a quadrature point.
      * @param qp The quadrature point.
@@ -1367,137 +1411,57 @@ namespace Marmot::Discretizations::Elements {
   }
 
   template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
-  void GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
-    computeLumpedInertia( double* M )
+  double GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
+    massLumpingWeight() const
   {
-    Eigen::Map< RhsSized > LMM( M );
-    LMM.setZero();
-
-    /* Row sums of the consistent mass matrix, from this element's own shape functions and from the
-     * linear (corner-node) shape functions of the same element. Density-free: the blend weight and
-     * the mass distribution are properties of the element geometry alone, and deriving them in one
-     * place is what keeps this function and computeCriticalTimeStepForExplicitDynamics consistent
-     * with each other -- a time step derived from a different mass distribution than the one
-     * actually assembled is exactly the kind of inconsistency that surfaces as an unexplained
-     * instability rather than as a clean failure.
-     */
-    constexpr int nNodesLinear = Marmot::Discretizations::Elements::MassLumping::nLinearNodes< nDim, nNodes >();
-
-    // computeLumpedInertia() only knows how to weight the non-local block against either the
-    // displacement interpolation itself (equal-order, nNonLocalNodes == nNodes) or the linear
-    // corner-node interpolation (reduced-order, nNonLocalNodes == nNodesLinear); assigning N_lin
-    // to a differently-sized non-local weight vector below would silently misbehave for any other
-    // nNonLocalNodes.
-    static_assert( nNodes == nNonLocalNodes || nNonLocalNodes == nNodesLinear,
-                   "GeneralGradientEnhancedDisplacementFiniteElement::computeLumpedInertia requires the "
-                   "non-local field to use either the displacement interpolation order (nNonLocalNodes == "
-                   "nNodes) or linear corner-node interpolation (nNonLocalNodes == the number of corner nodes)." );
-
-    auto            linGeometryEl    = Marmot::Discretizations::Elements::GeometryElement< nDim, nNodesLinear >();
-    Eigen::VectorXd rowSumsHighOrder = Eigen::VectorXd::Zero( nNodes );
-    Eigen::VectorXd rowSumsLinear    = Eigen::VectorXd::Zero( nNodesLinear );
-    for ( const auto& qp : qps ) {
-      rowSumsHighOrder += Eigen::VectorXd( localGeometryElement.N( qp.xi ) ) * qp.J0xW;
-      rowSumsLinear += Eigen::VectorXd( linGeometryEl.N( qp.xi ) ) * qp.J0xW;
+    // the integrals of the shape functions, of the element and of its linear counterpart
+    Eigen::VectorXd integralN       = Eigen::VectorXd::Zero( nNodes );
+    Eigen::VectorXd integralNLinear = Eigen::VectorXd::Zero( nNodesLinear );
+    for ( const QuadraturePoint& qp : qps ) {
+      integralN += qp.N.transpose() * qp.J0xW;
+      integralNLinear += LinearGeometryElement().N( qp.xi ).transpose() * qp.J0xW;
     }
-    const double weight = Discretizations::Elements::MassLumping::manifoldBlendWeight( rowSumsHighOrder,
-                                                                                       rowSumsLinear );
+    return MassLumping::manifoldBlendWeight( integralN, integralNLinear );
+  }
 
-    for ( const auto& qp : qps ) {
-      const auto N_    = localGeometryElement.N( qp.xi );
-      const auto N_lin = linGeometryEl.N( qp.xi );
+  template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
+  void GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
+    computeLumpedInertia( double* M_ )
+  {
+    Eigen::Map< RhsSized > M( M_ );
+    M.setZero();
 
-      Eigen::VectorXd N_weighted = weight * ( N_ );
-      N_weighted.template head< nNodesLinear >() += ( 1.0 - weight ) * N_lin;
+    const double weight = massLumpingWeight();
+    for ( const QuadraturePoint& qp : qps ) {
+      const double*               stateVars = qp.managedStateVars->materialStateVars.data();
+      const double                rho       = qp.material->getDensity( stateVars );
+      const std::vector< double > m_k       = qp.material->getNonlocalMicroInertia( stateVars );
 
-      // when nNodes == nNonlocalNodes
-      Eigen::VectorXd N_weighted_nonlocal;
-      if constexpr ( nNodes != nNonLocalNodes ) {
-        N_weighted_nonlocal = Eigen::VectorXd::Zero( nNonLocalNodes );
-        N_weighted_nonlocal = N_lin;
-      }
-      else {
-        N_weighted_nonlocal = N_weighted;
-      }
+      const NSized N = blendedShapeFunctionsAt( qp, weight );
+      for ( int i = 0; i < nNodes; i++ )
+        M.template segment< nDim >( i * nDim ).array() += N( i ) * qp.J0xW * rho;
 
-      const double    rho = qp.material->getDensity( qp.managedStateVars->materialStateVars.data() );
-      Eigen::VectorXd m_  = N_weighted * qp.J0xW * rho;
-      for ( int i = 0; i < nNodes; i++ ) {
-        for ( int d = 0; d < nDim; d++ )
-          LMM( i * nDim + d ) += m_( i );
-      }
-
-      const std::vector< double > m_k = qp.material->getNonlocalMicroInertia(
-        qp.managedStateVars->materialStateVars.data() );
-      for ( int n = 0; n < nNonlocalVariables; n++ ) {
-        Eigen::Index    idx = n * nNonLocalNodes;
-        Eigen::VectorXd mK  = N_weighted_nonlocal * qp.J0xW * m_k[n];
-        for ( int i = 0; i < nNonLocalNodes; i++ )
-          LMM( sizeDoFU + idx + i ) += mK( i );
-      }
+      const NSizedK N_K = blendedNonLocalShapeFunctionsAt( qp, weight );
+      for ( int n = 0; n < nNonlocalVariables; n++ )
+        M.segment( sizeDoFU + n * nNonLocalNodes, nNonLocalNodes ) += N_K.transpose() * qp.J0xW * m_k[n];
     }
   }
 
   template < int nDim, int nNodes, int nNonlocalVariables, int nNonLocalNodes >
   void GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVariables, nNonLocalNodes >::
-    computeLumpedDamping( double* C )
+    computeLumpedDamping( double* C_ )
   {
-    Eigen::Map< RhsSized > LMM( C );
-    LMM.setZero();
+    Eigen::Map< RhsSized > C( C_ );
+    C.setZero();
 
-    // The displacement block carries no damping through this path -- only the non-local block,
-    // via the material's non-local viscosity, is assembled below.
-
-    /* The blend below is deliberately the same one computeLumpedInertia() applies to the non-local
-     * block, and is now the same in every respect: since the micro-inertia became a material
-     * property both coefficients are material responses read per quadrature point, so the two
-     * blocks differ only in which of the two they multiply. The blend is still derived here rather
-     * than shared through a helper, because the critical time step is read off the RATIO of the two
-     * distributions and a helper that drifted would be invisible in either one alone -- but there
-     * is no longer anything preventing that helper from existing.
-     */
-    constexpr int nNodesLinear = Marmot::Discretizations::Elements::MassLumping::nLinearNodes< nDim, nNodes >();
-
-    // The same precondition computeLumpedInertia() carries, and for the same reason: below,
-    // N_weighted_nonlocal is assigned the LINEAR shape function vector and then indexed as though
-    // it held nNonLocalNodes entries, which reads past its end for any other non-local
-    // interpolation order.
-    static_assert( nNodes == nNonLocalNodes || nNonLocalNodes == nNodesLinear,
-                   "GeneralGradientEnhancedDisplacementFiniteElement::computeLumpedDamping requires the "
-                   "non-local field to use either the displacement interpolation order (nNonLocalNodes == "
-                   "nNodes) or linear corner-node interpolation (nNonLocalNodes == the number of corner nodes)." );
-
-    auto            linGeometryEl    = Marmot::Discretizations::Elements::GeometryElement< nDim, nNodesLinear >();
-    Eigen::VectorXd rowSumsHighOrder = Eigen::VectorXd::Zero( nNodes );
-    Eigen::VectorXd rowSumsLinear    = Eigen::VectorXd::Zero( nNodesLinear );
-    for ( const auto& qp : qps ) {
-      rowSumsHighOrder += Eigen::VectorXd( localGeometryElement.N( qp.xi ) ) * qp.J0xW;
-      rowSumsLinear += Eigen::VectorXd( linGeometryEl.N( qp.xi ) ) * qp.J0xW;
-    }
-    const double weight = Discretizations::Elements::MassLumping::manifoldBlendWeight( rowSumsHighOrder,
-                                                                                       rowSumsLinear );
-
-    for ( const auto& qp : qps ) {
-      const auto N_    = localGeometryElement.N( qp.xi );
-      const auto N_lin = linGeometryEl.N( qp.xi );
-
-      Eigen::VectorXd N_weighted = weight * ( N_ );
-      N_weighted.template head< nNodesLinear >() += ( 1.0 - weight ) * N_lin;
-
-      Eigen::VectorXd N_weighted_nonlocal;
-      if constexpr ( nNodes != nNonLocalNodes )
-        N_weighted_nonlocal = N_lin;
-      else
-        N_weighted_nonlocal = N_weighted;
-
+    const double weight = massLumpingWeight();
+    for ( const QuadraturePoint& qp : qps ) {
       const std::vector< double > eta = qp.material->getNonlocalViscosity(
         qp.managedStateVars->materialStateVars.data() );
-      for ( int n = 0; n < nNonlocalVariables; n++ ) {
-        Eigen::Index    idx = n * nNonLocalNodes;
-        Eigen::VectorXd cK  = N_weighted_nonlocal * qp.J0xW * eta[n];
-        for ( int i = 0; i < nNonLocalNodes; i++ )
-          LMM( sizeDoFU + idx + i ) += cK( i );
-      }
+
+      const NSizedK N_K = blendedNonLocalShapeFunctionsAt( qp, weight );
+      for ( int n = 0; n < nNonlocalVariables; n++ )
+        C.segment( sizeDoFU + n * nNonLocalNodes, nNonLocalNodes ) += N_K.transpose() * qp.J0xW * eta[n];
     }
   }
 
