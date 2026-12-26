@@ -80,17 +80,7 @@ namespace Marmot::Materials {
     {
     }
 
-    /**
-     * @brief Virtual destructor.
-     *
-     * This class is abstract and instances are owned through base-class pointers
-     * (e.g. the std::unique_ptr held by the gradient-enhanced elements), so the
-     * destructor must be virtual — destroying a derived object through a base
-     * pointer with a non-virtual destructor is undefined behaviour. libstdc++
-     * silently invokes the wrong destructor, while libc++/clang diagnoses it
-     * (-Wdelete-abstract-non-virtual-dtor) and emits a trap instruction, which
-     * aborted every simulation using such a material on macOS/arm64.
-     */
+    /// @brief Virtual, since the elements own their materials through pointers to this base class.
     virtual ~MaterialGradientEnhancedHypoElastic() = default;
 
     /// @brief Struct to hold the increment information.
@@ -473,20 +463,15 @@ namespace Marmot::Materials {
      * into the damped hyperbolic one
      * \f$ m_k\,\ddot{\bar\varepsilon} + \eta\,\dot{\bar\varepsilon} + \bar\varepsilon -
      * c\,\nabla^2\bar\varepsilon = \tilde\varepsilon \f$, whose critical time step falls off with \f$h\f$ rather than
-     * with \f$h^2\f$. The nonlocal viscosity keeps its meaning exactly: what was the coefficient of the highest time
-     * derivative becomes the damping.
+     * with \f$h^2\f$. The nonlocal viscosity becomes the damping.
      *
      * It sits here, next to getNonlocalViscosity(), because the two are **one parameter and not two**: the zeroth-order
      * reaction mode does not ring only while \f$m_k \le \eta^2/4\f$, and the largest admissible value is the best one
-     * because the critical time step grows with \f$\sqrt{m_k}\f$. Nothing could check that while the two lived at
-     * different levels of the stack, and the deck author computed \f$\eta^2/4\f$ by hand; see
-     * validatedNonlocalMicroInertia(), which derived classes should return through.
+     * because the critical time step grows with \f$\sqrt{m_k}\f$. Derived classes return their value through
+     * validatedNonlocalMicroInertia(), which checks the bound.
      *
-     * @note The default is zero for every nonlocal variable, which is the quasi-static model and the behaviour of every
-     * material that predates this interface: the field is then first order in time and is integrated by its viscosity
-     * alone. A derived class opts in by overriding this, and a run opts in by giving the material the property the
-     * override reads -- so this is deliberately not pure virtual, unlike getNonlocalViscosity(), which a
-     * gradient-enhanced material must answer for any explicit path to exist at all.
+     * @note The default is zero for every nonlocal variable: the field is then first order in time and is integrated by
+     * its viscosity alone. A derived class that supports a micro-inertia overrides this function.
      */
     virtual std::vector< double > getNonlocalMicroInertia( [[maybe_unused]] const double* stateVars ) const
     {
