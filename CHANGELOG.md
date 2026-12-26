@@ -558,10 +558,6 @@ All notable changes to Marmot are documented in this file. The format follows
   **Results**: explicit analyses that deactivate gradient-enhanced particles.
   **Breaking**: the state variables of the gradient-enhanced finite-strain material points, and of the particles and
   cells with them, gain the entry `nonlocal radius`, so a checkpoint written before cannot be restored.
-- The gradient-enhanced elements take the undamaged reference of the artificial bulk viscosity from the initial state of
-  the material, also for a material that keeps its damage in its state, and their critical time step is not larger than
-  the one of the initial state.
-  **Results**: explicit analyses with materials that keep their damage in their state.
 - `GeneralGradientEnhancedDisplacementFiniteElement` with several nonlocal fields: the tangent block K_KK coupling
   field n to field m now carries `dKLocalddK( n, m )` and `dcddK( n, m )`; before, only the diagonal blocks were
   assembled, with `dcddK( n )` read by linear index, so `dcddK( 1 )` of two fields was the entry (1, 0). The tangent
