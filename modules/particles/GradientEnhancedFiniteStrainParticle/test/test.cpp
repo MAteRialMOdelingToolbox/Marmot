@@ -1241,6 +1241,25 @@ namespace {
     }
   }
 
+  // Before its first increment, a particle has neither a local field nor a nonlocal radius to stay in the averaging
+  // with, and it refuses to be deactivated. A look at its stiffness evaluates the material, but is no increment.
+  void testADeactivationBeforeTheFirstIncrementIsRefused( const std::string& name, const std::string& shape )
+  {
+    Setup< 2 >      s( name, vertices( shape ), volume( shape ), viscousMaterialName, matProps );
+    Eigen::MatrixXd stiffness = Eigen::MatrixXd::Zero( s.nDof(), s.nDof() );
+    Marmot::Discretizations::Meshfree::assembleStiffness( *s.particle, stiffness.data(), 0.0, 0.0 );
+    throwExceptionOnFailure( Marmot::Testing::throwsLogicError( [&]() { s.particle->deactivate(); } ) &&
+                               !s.particle->isDeactivated(),
+                             name + ": a particle is deactivated before its first increment" );
+
+    const Eigen::VectorXd atRest = Eigen::VectorXd::Zero( s.nDof() );
+    s.particle->updatePhysicsExplicit( atRest.data(), 1e-3, 1e-3 );
+    s.particle->acceptStateAndPosition();
+    s.particle->deactivate();
+    throwExceptionOnFailure( s.particle->isDeactivated(),
+                             name + ": a particle at rest is not deactivated after its first increment" );
+  }
+
 } // namespace
 
 void testParticlesDestroyTheirMaterialPoint()
@@ -1439,8 +1458,10 @@ int main()
         { std::pair< std::string, std::string >{ "GradientEnhancedFiniteStrain/PlaneStrain/Point", "Point" },
           { "GradientEnhancedFiniteStrainSQCNIxNSNI/PlaneStrain/Quad", "Quad" },
           { "GradientEnhancedFiniteStrainSQCNI_RxNSNI/PlaneStrain/Quad", "Quad" } } )
-    testFunctions.push_back(
-      [name = name, shape = shape]() { testADeactivatedParticleStaysInTheNonlocalAveraging( name, shape ); } );
+    testFunctions.push_back( [name = name, shape = shape]() {
+      testADeactivatedParticleStaysInTheNonlocalAveraging( name, shape );
+      testADeactivationBeforeTheFirstIncrementIsRefused( name, shape );
+    } );
   // the deactivated particles, with one nonlocal field and with six
   for ( const auto& [name, shape] : planeStrain )
     testFunctions.push_back( [name = name, shape = shape]() {

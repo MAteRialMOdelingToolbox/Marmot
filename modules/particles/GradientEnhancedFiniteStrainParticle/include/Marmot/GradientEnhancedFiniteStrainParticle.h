@@ -295,6 +295,22 @@ namespace Marmot::Discretizations::Meshfree {
     }
 
     /**
+     * @brief Deactivate the particle, see Particle::deactivate(). It stays in the nonlocal averaging with the local
+     * fields @f$ L_K @f$ and the nonlocal radii @f$ R_K @f$ of its last material evaluation, so it needs one: without,
+     * both are zero, and it would pull the nonlocal fields around it to zero.
+     * @throws std::logic_error before the first increment of the particle, whose nonlocal radii are still zero.
+     */
+    void deactivate() override
+    {
+      if ( ( _mp->getNonlocalRadius().array() == 0.0 ).all() )
+        throw std::logic_error( Marmot::Utilities::MakeString()
+                                << __PRETTY_FUNCTION__
+                                << ": the particle has not taken an increment yet, so it has no local field to stay in "
+                                   "the nonlocal averaging with. Deactivate it after its first increment." );
+      Particle::deactivate();
+    }
+
+    /**
      * @brief Assign the kernel functions of the nodes and evaluate the shape functions with them
      * (updateShapeFunctions()).
      *
@@ -842,8 +858,13 @@ namespace Marmot::Discretizations::Meshfree {
 
     /**
      * @brief Add the part of the stiffness of node @p A that the nonlocal averaging has by itself, without the
-     * material: @f$ \partial f^N_{AK}/\partial\Delta\bar{N}_K \mathrel{+}= T_A V_0 @f$ and the gradient term with
-     * @f$ c_K\,\nabla_X T_A\, V_0 @f$. It is all the stiffness a deactivated particle has (Particle::deactivate()).
+     * derivatives of the material:
+     * @f[
+     *   \frac{\partial f^N_{AK}}{\partial \Delta\bar{N}_K} \mathrel{+}= V_0\, T_A , \qquad
+     *   \frac{\partial f^N_{AK}}{\partial (\partial \Delta\bar{N}_K / \partial Y_l)} \mathrel{+}= V_0\, c_K
+     *   \frac{\partial T_A}{\partial X_i} \frac{\partial Y_l}{\partial X_i} .
+     * @f]
+     * It is all the stiffness a deactivated particle has (deactivate()).
      * @param[in] A The node.
      * @param[in,out] ofNode The derivatives; the terms are added.
      */
@@ -1236,8 +1257,8 @@ namespace Marmot::Discretizations::Meshfree {
       const auto dQU = Tensor< double, nDim >( dQ + idxB_u );
 
       du += N_B * dQU;
-      // a deactivated particle translates with its center: the gradient of the increment is discarded (Delta F = I);
-      // the nonlocal fields it follows
+      // a deactivated particle translates with its center: the gradient of the displacement increment is discarded
+      // (Delta F = I); it follows the nonlocal fields as an active one
       if ( !isDeactivated() )
         du_dY += einsum< i, j >( dQU, dN_B_dY );
 

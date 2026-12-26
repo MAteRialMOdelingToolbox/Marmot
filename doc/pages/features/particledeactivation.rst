@@ -107,8 +107,9 @@ life cycle of a particle") with the same calls, and these do the following.
 The state of the deactivation
 -----------------------------
 
-A particle is deactivated after at least one increment: before its first increment it has neither a local field nor a
-nonlocal radius, and would pull the nonlocal fields around it to zero.
+A gradient-enhanced particle is deactivated after at least one increment: before its first increment it has neither a
+local field nor a nonlocal radius, and would pull the nonlocal fields around it to zero. ``deactivate()`` therefore
+throws ``std::logic_error`` as long as its nonlocal radii are zero.
 
 Whether a particle is deactivated is part of its state: the entry ``deactivated`` of its state variables, 1 for a
 deactivated particle and 0 for an active one, which a host reads through ``getStateView("deactivated", 0)`` (e.g. for an
@@ -178,5 +179,6 @@ with six (``TestGradientEnhancedFiniteStrainParticle``), for the displacement NS
 (``TestDisplacementParticle``, which also checks that the other displacement particles refuse the deactivation) and for
 the axisymmetric gradient-enhanced particle, whose deformation gradient with the hoop stretch must stay as it was while
 it moves outward (``TestAxisymmetricParticles``, which also checks that the axisymmetric displacement particle refuses
-it). A new particle family is covered once its tests run the check. That a gradient-enhanced particle stays in the averaging, with the same
-residual as before its deactivation and after a restart, is checked in ``TestGradientEnhancedFiniteStrainParticle``.
+it). A new particle family is covered once its tests run the check. ``TestGradientEnhancedFiniteStrainParticle`` also
+checks that a gradient-enhanced particle stays in the averaging, with the same residual as before its deactivation and
+after a restart, and that it refuses the deactivation before its first increment.

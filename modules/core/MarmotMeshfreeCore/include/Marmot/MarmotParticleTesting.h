@@ -116,8 +116,8 @@ namespace Marmot::Testing {
    * - its material is not called: its state `deformation gradient` stays as it was, and its state `stress`, not zero
    *   before the deactivation, is zero;
    * - its own points (its vertices) move with the shape functions at its center, @f$ G_B = N_B @f$;
-   * - it adds no internal force on the displacement rows, and no CWF correction on a face (`CWFCORRECTION`, if it
-   * supports one), whereas the correction of the deformed active particle is not zero;
+   * - it adds no internal force on the displacement rows, and no CWF correction on a face (`CWFCORRECTION`, if it has
+   *   one), whereas the correction of the deformed active particle is not zero;
    * - it keeps its lumped inertia and its lumped damping;
    * - its lumped momentum is its lumped inertia times the increment at its center over @f$ \Delta t @f$, on the
    *   displacement rows (the first @f$ n_\mathrm{dim} @f$ dofs of a node) and on those of every other field, which it

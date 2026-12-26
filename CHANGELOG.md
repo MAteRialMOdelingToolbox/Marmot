@@ -554,7 +554,8 @@ All notable changes to Marmot are documented in this file. The format follows
 ### Fixed
 - A deactivated gradient-enhanced particle stays in the nonlocal averaging, with the local field it had at the
   deactivation. It left the averaging before, so the nonlocal field, and a damage that follows it, fell in the particles
-  around it. It takes part in the critical time step with the averaging.
+  around it. It takes part in the critical time step with the averaging. It refuses the deactivation before its first
+  increment, when it has no local field yet.
   **Results**: explicit analyses that deactivate gradient-enhanced particles.
   **Breaking**: the state variables of the gradient-enhanced finite-strain material points, and of the particles and
   cells with them, gain the entry `nonlocal radius`, so a checkpoint written before cannot be restored.
