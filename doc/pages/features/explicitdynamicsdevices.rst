@@ -487,13 +487,6 @@ provides no micro-inertia -- including every material that predates this interfa
 a zero -- leaves its non-local field first order in time, and the critical time step is the
 mechanical one exactly as before.
 
-.. note::
-
-   The micro-inertia was briefly an *element* property, assigned with
-   ``*elementProperty, propertyName=nonlocal micro inertia``. That name is now **rejected** by the
-   element rather than ignored, so a deck carrying it fails loudly instead of running parabolically
-   while its author believes otherwise. Move the value into the material's property list.
-
 Notes and limitations
 ^^^^^^^^^^^^^^^^^^^^^^
 

@@ -407,13 +407,6 @@ namespace Marmot::Discretizations::Elements {
      *        "bulk viscosity damage degradation".
      * @throws std::invalid_argument if the name is not understood, if the count does not match
      *         what the property expects, or if a coefficient is negative.
-     * @note The micro-inertia of the non-local field was an element property here and is now a
-     *       MATERIAL one -- see Marmot::Materials::MaterialGradientEnhancedHypoElastic::getNonlocalMicroInertia().
-     *       It is inseparable from the non-local viscosity, which has always been a material
-     *       property: the two are one parameter, bounded by \f$m_k \le \eta^2/4\f$, and that bound
-     *       is checkable only where both are visible. The retired name is deliberately not
-     *       accepted here, so a deck still assigning it fails loudly rather than running
-     *       parabolically while its author believes otherwise.
      */
     void assignProperty( const std::string& propertyName, const double* properties, int nProperties ) override;
 
@@ -1036,24 +1029,6 @@ namespace Marmot::Discretizations::Elements {
                                         "negative one would AMPLIFY the viscous stress as the material fails." );
 
       bulkViscosityCoefficients.degradation = properties[0];
-    }
-    else if ( propertyName == "nonlocal micro inertia" ) {
-      /* Retired, and rejected rather than ignored. It is now a MATERIAL property, because it is
-       * inseparable from the non-local viscosity, which always was one: m_k <= eta^2/4 is the
-       * condition for the zeroth-order reaction mode not to ring, and neither side could check it
-       * while the two lived at different levels of the stack.
-       *
-       * A deck that still assigns it here must fail, not be ignored: ignoring it would leave the
-       * non-local field FIRST order in time -- integrated by its viscosity, with a critical time step
-       * falling off as h^2 and nothing checking it -- while the deck's author reads the property in
-       * their own input file and believes the field is hyperbolic.
-       */
-      throw std::
-        invalid_argument( Marmot::Utilities::MakeString()
-                          << __PRETTY_FUNCTION__
-                          << ": 'nonlocal micro inertia' is no longer an element property. It is now a material "
-                             "property, alongside the non-local viscosity it is bounded by (m_k <= eta^2/4): give it "
-                             "to the material instead of to the element set." );
     }
     else {
       Marmot::Discretizations::Elements::Element::assignProperty( propertyName, properties, nProperties );

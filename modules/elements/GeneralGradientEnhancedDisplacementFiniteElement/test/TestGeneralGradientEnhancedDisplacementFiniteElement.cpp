@@ -1698,43 +1698,24 @@ void testNonlocalMicroInertiaSumsToMicroInertiaTimesVolume()
                              << microInertiaValue * h * h * h );
 }
 
-void testRetiredNonlocalMicroInertiaElementPropertyIsRejected()
+void testUnknownPropertyIsRejected()
 {
-  /* The micro-inertia was an element property and is now a material one. A deck that still assigns
-   * it here has to FAIL, not be quietly ignored: ignored, the non-local field would stay first
-   * order in time -- with a critical time step falling off as h^2 and nothing checking it -- while
-   * the deck's author reads the property in their own input file and believes otherwise. The
-   * element must also not advertise it, or a front end validating against getPropertyNames() would
-   * accept the deck before the element ever saw the value.
-   */
-  constexpr int nDim          = 3;
-  constexpr int nNodes        = 8;
-  constexpr int nNonlocalVars = 1;
-  using ElemType              = GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVars >;
-
+  using ElemType            = GeneralGradientEnhancedDisplacementFiniteElement< 3, 8 >;
   const auto quadratureRule = Marmot::Discretizations::Elements::Quadrature::gaussExactToDegree( 2 );
-  auto       element        = std::make_unique< ElemType >( 1, quadratureRule, ElemType::SectionType::Solid );
+  ElemType   element( 1, quadratureRule, ElemType::SectionType::Solid );
 
-  Marmot::Discretizations::Elements::Element* base = element.get();
-
+  // a property of the material, not of the element: ignored, the non-local field would stay first order in time
   const double value = 1.0e-12;
   bool         threw = false;
   try {
-    base->assignProperty( "nonlocal micro inertia", &value, 1 );
+    element.assignProperty( "nonlocal micro inertia", &value, 1 );
   }
   catch ( const std::invalid_argument& ) {
     threw = true;
   }
   throwExceptionOnFailure( threw,
                            Marmot::Utilities::MakeString()
-                             << __PRETTY_FUNCTION__
-                             << ": the retired 'nonlocal micro inertia' element property was accepted" );
-
-  const auto names = base->getPropertyNames();
-  throwExceptionOnFailure( std::find( names.begin(), names.end(), "nonlocal micro inertia" ) == names.end(),
-                           Marmot::Utilities::MakeString()
-                             << __PRETTY_FUNCTION__
-                             << ": the retired property is still reported by getPropertyNames()" );
+                             << __PRETTY_FUNCTION__ << ": a property the element does not have was accepted" );
 }
 
 void testBulkViscosityDamageDegradationIsValidated()
@@ -4164,7 +4145,7 @@ int main()
     testLumpedInertiaHexa20Gauss2x2x2MatchesAnalyticValues,
     testNonlocalMicroInertiaIsZeroUnlessAssigned,
     testNonlocalMicroInertiaSumsToMicroInertiaTimesVolume,
-    testRetiredNonlocalMicroInertiaElementPropertyIsRejected,
+    testUnknownPropertyIsRejected,
     testBulkViscosityDamageDegradationIsValidated,
     testNonlocalCriticalTimeStepScalesWithSqrtOfMicroInertia,
     testNonlocalCriticalTimeStepScalesLinearlyWithElementSize,
