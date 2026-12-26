@@ -23,14 +23,21 @@ All notable changes to Marmot are documented in this file. The format follows
   enter the critical time step differently.
 - Explicit dynamics and deactivation of all displacement particles but the SDI ones (so far, of the NSNI particles
   only).
+- Interaction parameters that depend on the strain in gradient-enhanced materials: the derivative
+  `tangents::dcddStrain` of `MaterialGradientEnhancedHypoElastic` (zero by default) and its term
+  `∇Nᵀ (∇K̄) (∂c/∂ε) B` in the coupling block K_Ku of `GeneralGradientEnhancedDisplacementFiniteElement`, condensed
+  in plane stress like the other strain derivatives (which also adds `∂c/∂ε ∂ε_free/∂K̄` to `∂c/∂K̄` there). For a
+  damage-dependent interaction whose damage depends on a local driving variable, e.g., over-nonlocal formulations
+  with a decreasing interaction, the tangent of the element is then consistent. Results are unchanged for materials
+  that do not set it.
 - Jacobians of functions whose value has a different size than their argument (m × n): `dF_dX< m, n >` for
   fixed sizes, ordered like `Eigen::Matrix< double, m, n >` (n is deduced from the argument, so `dF_dX< n >` of a
   square function is unchanged), and `dF_dX` and `dF_dX_2nd` for dynamic sizes, which so far assumed a value of the
   size of the argument.
 - Deactivation of particles in an explicit analysis (`Particle::deactivate()`, `Particle::isDeactivated()`): a
-  deactivated particle keeps its mass and translates with its center (its deformation gradient, hoop stretch and
-  nonlocal fields stay as they were), calls its material no more (its state `stress` is zero), adds no internal force
-  and no CWF correction, describes no stiffness (so the critical time step does not see it), moves its own points with
+  deactivated particle keeps its mass and translates with its center (its deformation gradient and hoop stretch stay as
+  they were), calls its material no more (its state `stress` is zero), adds no internal force and no CWF correction,
+  describes no stiffness of its motion, stays in the averaging of its nonlocal fields, moves its own points with
   its center (`getInterpolationVectorLinearizedAboutCenter()` is the shape functions at the center), and refuses an
   implicit increment. A host commits the state variables once more after `deactivate()`. Supported by the particles
   with the explicit path, the gradient-enhanced and the displacement particles; the SDI particles refuse it.
@@ -572,7 +579,20 @@ All notable changes to Marmot are documented in this file. The format follows
   only, isotropic). Plane stress is `ReducedStress::planeStressPrescribed` / `planeStressFree`.
 
 ### Fixed
-- The gradient-enhanced finite strain particles (`GradientEnhancedFiniteStrain`, `...SQCNI`) own
+- A deactivated gradient-enhanced particle stays in the nonlocal averaging, with the local field it had at the
+  deactivation. It left the averaging before, so the nonlocal field, and a damage that follows it, fell in the particles
+  around it. It takes part in the critical time step with the averaging. It refuses the deactivation before its first
+  increment, when it has no local field yet.
+  **Results**: explicit analyses that deactivate gradient-enhanced particles.
+  **Breaking**: the state variables of the gradient-enhanced finite-strain material points, and of the particles and
+  cells with them, gain the entry `nonlocal radius`, so a checkpoint written before cannot be restored.
+- `GeneralGradientEnhancedDisplacementFiniteElement` with several nonlocal fields: the tangent block K_KK coupling
+  field n to field m now carries `dKLocalddK( n, m )` and `dcddK( n, m )`; before, only the diagonal blocks were
+  assembled, with `dcddK( n )` read by linear index, so `dcddK( 1 )` of two fields was the entry (1, 0). The tangent
+  was inconsistent for materials whose local driving variable or interaction parameter of one field depends on
+  another, which in plane stress includes any coupling through the free strains. **Results** (convergence only) for
+  such materials; unchanged for a single field.
+- The gradient-enhanced finite strain particles (`GradientEnhancedFiniteStrain`, `...SQCNI`, `...SQCNIxNSNI`) own
   their material point (`std::unique_ptr`) and destroy it with its material; every particle leaked both. They and the
   `GenericParticle` particles check the number of center coordinates before they read them.
 - **Results** `InterfaceMaterialHypoElastic` keeps the full stress of the layer in its own state variables (state

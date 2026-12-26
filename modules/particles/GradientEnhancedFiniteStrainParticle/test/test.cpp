@@ -1208,6 +1208,66 @@ namespace {
                                                1e-3 );
   }
 
+  // A deactivated particle stays in the nonlocal averaging: its residual on the nonlocal rows is the one it has while
+  // it is active, at the same nonlocal field, with the local field it had at the deactivation; and a particle restored
+  // from its state alone, whose material is never called, has the same.
+  void testADeactivatedParticleStaysInTheNonlocalAveraging( const std::string& name, const std::string& shape )
+  {
+    constexpr int nBlock = 3;
+    const double  dT     = 1e-3;
+    const auto    create = [&]() {
+      return std::make_unique< Setup< 2 > >( name, vertices( shape ), volume( shape ), viscousMaterialName, matProps );
+    };
+    const auto residual = []( Setup< 2 >& s ) {
+      Eigen::VectorXd P = Eigen::VectorXd::Zero( s.nDof() );
+      s.particle->computePhysicsKernelsExplicit( P.data() );
+      return P;
+    };
+    auto                  active    = create();
+    const Eigen::VectorXd deforming = increment< 2, 1 >( active->nNodes(), 0.02, 1e-4 );
+    active->particle->updatePhysicsExplicit( deforming.data(), dT, dT );
+    active->particle->acceptStateAndPosition();
+    const Eigen::VectorXd before = residual( *active );
+
+    active->particle->deactivate();
+    const Eigen::VectorXd after    = residual( *active );
+    auto                  restored = create();
+    restored->stateVars            = active->stateVars;
+    restored->particle->acceptStateAndPosition();
+    const Eigen::VectorXd afterTheRestart = residual( *restored );
+
+    double largest = 0.0;
+    for ( int A = 0; A < active->nNodes(); A++ )
+      largest = std::max( largest, std::abs( before( A * nBlock + 2 ) ) );
+    throwExceptionOnFailure( largest > 0.0, name + ": the nonlocal residual of the active particle is zero" );
+    for ( int A = 0; A < active->nNodes(); A++ ) {
+      const int row = A * nBlock + 2;
+      throwExceptionOnFailure( std::abs( after( row ) - before( row ) ) <= 1e-13 * largest,
+                               name + ": a deactivated particle leaves the nonlocal averaging" );
+      throwExceptionOnFailure( std::abs( afterTheRestart( row ) - after( row ) ) <= 1e-12 * largest,
+                               name + ": a deactivated particle has another nonlocal residual after a restart" );
+    }
+  }
+
+  // Before its first increment, a particle has neither a local field nor a nonlocal radius to stay in the averaging
+  // with, and it refuses to be deactivated. A look at its stiffness evaluates the material, but is no increment.
+  void testADeactivationBeforeTheFirstIncrementIsRefused( const std::string& name, const std::string& shape )
+  {
+    Setup< 2 >      s( name, vertices( shape ), volume( shape ), viscousMaterialName, matProps );
+    Eigen::MatrixXd stiffness = Eigen::MatrixXd::Zero( s.nDof(), s.nDof() );
+    Marmot::Discretizations::Meshfree::assembleStiffness( *s.particle, stiffness.data(), 0.0, 0.0 );
+    throwExceptionOnFailure( Marmot::Testing::throwsLogicError( [&]() { s.particle->deactivate(); } ) &&
+                               !s.particle->isDeactivated(),
+                             name + ": a particle is deactivated before its first increment" );
+
+    const Eigen::VectorXd atRest = Eigen::VectorXd::Zero( s.nDof() );
+    s.particle->updatePhysicsExplicit( atRest.data(), 1e-3, 1e-3 );
+    s.particle->acceptStateAndPosition();
+    s.particle->deactivate();
+    throwExceptionOnFailure( s.particle->isDeactivated(),
+                             name + ": a particle at rest is not deactivated after its first increment" );
+  }
+
 } // namespace
 
 void testParticlesDestroyTheirMaterialPoint()
@@ -1408,6 +1468,14 @@ int main()
       checkBoundOfAbsoluteStiffness< 3, 6 >( name, shape, "GM7/COROTATIONAL", gm7Props, 2e-4, 1.5 );
     } );
 
+  for ( const auto& [name, shape] :
+        { std::pair< std::string, std::string >{ "GradientEnhancedFiniteStrain/PlaneStrain/Point", "Point" },
+          { "GradientEnhancedFiniteStrainSQCNIxVNSNI/PlaneStrain/Quad", "Quad" },
+          { "GradientEnhancedFiniteStrainSQCNI_RxVNSNI/PlaneStrain/Quad", "Quad" } } )
+    testFunctions.push_back( [name = name, shape = shape]() {
+      testADeactivatedParticleStaysInTheNonlocalAveraging( name, shape );
+      testADeactivationBeforeTheFirstIncrementIsRefused( name, shape );
+    } );
   // the deactivated particles, with one nonlocal field and with six
   for ( const auto& [name, shape] : planeStrain )
     testFunctions.push_back( [name = name, shape = shape]() {
