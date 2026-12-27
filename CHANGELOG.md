@@ -7,6 +7,27 @@ All notable changes to Marmot are documented in this file. The format follows
 ## [Unreleased]
 
 ### Added
+- V-NSNI, the naturally stabilized nodal integration with a viscous stress gradient, for softening materials and for
+  impact or cyclic loading of materials that yield: the particles `Displacement...xVNSNI/...` and
+  `GradientEnhanced...FiniteStrain...xVNSNI/...`. The stabilization is a damping: the positive part of the material
+  tangent of the last accepted state, times a relaxation time, on the rate of the second gradient of the displacement.
+  It stores no stress gradient, dissipates and does not depend on the size of the time increments, as long as the
+  particle rotates little in each of them. In the explicit scheme, the relaxation time is the time a longitudinal wave
+  takes through the particle unless the property `NSNI relaxation time` sets it. The implicit scheme refuses a particle
+  without this property: the time of a wave is so short against the loading time that the particle would hardly be
+  stabilized.
+- `Particle::checkImplicitIncrementIsPossible()` refuses a particle that takes no implicit increment, whatever its size
+  is: a deactivated one, or a V-NSNI particle without its relaxation time. A host calls it to tell such a refusal from
+  an increment that failed and may succeed with a smaller size.
+- `ParticleSQCNIxNSNI< SQCNIParticle, StressGradient >`: one class stabilizes the SQCNI particles of every family, and
+  the method is its template parameter, `NSNI::StoredStressGradient` or `NSNI::ViscousStressGradient`
+  (`MarmotNSNIStressGradient.h`). The state variables `NSNI stress gradient` and `NSNI work` are available for output.
+  Documentation: the page "Naturally Stabilized Nodal Integration" (Features).
+- `StiffnessVisitor::setSecondGradientsAreDamping()`: a stabilized particle says whether its stabilization is a
+  stiffness or a damping, and `addBoundOfAbsoluteStiffnessTimes()` returns the bounds of the two separately, since they
+  enter the critical time step differently.
+- The explicit scheme and the deactivation (`Particle::deactivate()`) for all displacement particles but the SDI ones;
+  only the NSNI particles had them.
 - Interaction parameters that depend on the strain in gradient-enhanced materials: the derivative
   `tangents::dcddStrain` of `MaterialGradientEnhancedHypoElastic` (zero by default) and its term
   `∇Nᵀ (∇K̄) (∂c/∂ε) B` in the coupling block K_Ku of `GeneralGradientEnhancedDisplacementFiniteElement`, condensed
@@ -250,7 +271,7 @@ All notable changes to Marmot are documented in this file. The format follows
   analytic tangent through the spectral derivatives of ln C and C^(1/2).
 - `Registry::ParticleFactory::isRegistered`: whether a particle name is registered, i.e. whether its module is built
   (replaces the declared but undefined private `checkIfParticleIsRegistered`).
-- Explicit dynamics of the gradient-enhanced finite-strain particles (point, SQCNI, SQCNIxNSNI; any number of
+- Explicit dynamics of the gradient-enhanced finite-strain particles (point, SQCNI, SQCNIxVNSNI; any number of
   nonlocal variables): `updatePhysicsExplicit`, `computePhysicsKernelsExplicit` (nonlocal balance in total form),
   lumped inertia (density; micro-inertia on the nonlocal rows, zero for a first-order field), lumped damping (nonlocal
   viscosity) and lumped momentum (including the nonlocal rate). `Particle::computeLumpedDamping` (default: no
@@ -298,12 +319,12 @@ All notable changes to Marmot are documented in this file. The format follows
   order 0, as the explicit approximation does, instead of implicit gradients of order 0, which vanish identically. This
   also applies, without a limit, to a point covered by fewer kernels than the linear basis has entries.
 - Axisymmetric RKPM particles, `DisplacementSQCNI/Axisymmetric/Quad` and
-  `GradientEnhancedFiniteStrainSQCNIxNSNI/Axisymmetric/Quad`: the twins of the plane-strain SQCNI particles for a body
+  `GradientEnhancedFiniteStrainSQCNIxVNSNI/Axisymmetric/Quad`: the twins of the plane-strain SQCNI particles for a body
   of revolution under a load of revolution, in the meridian half plane (r, z) (feature page "Axisymmetric Particles").
   Every integral is taken over the ring the particle sweeps (weight 2πr, ring volume V_0), the hoop stretch
   increment 1 + Δu_r / r of the center enters the material as ΔF_33, and the smoothed gradient gains the area term of
   the ring (two Gauss points per face), so that the linear patch tests pass exactly; a `PRESSURE` is integrated with
-  the same two points per face, so that the patch test with a traction on the boundary passes exactly as well; NSNI
+  the same two points per face, so that the patch test with a traction on the boundary passes exactly as well; V-NSNI
   uses the ring's second moments. A particle may touch the axis with a vertex or a face (the ring weight vanishes
   there); one with a vertex at r < 0 is refused. Only the update `DeformationGradient` is registered; VCI and
   `CWFCORRECTION` are refused. The section is a template parameter of the particle classes, `Meshfree::Section`
@@ -332,6 +353,16 @@ All notable changes to Marmot are documented in this file. The format follows
   `createBaseMaterial`, shared by all interface materials to set up their bulk material.
 
 ### Changed
+- **Breaking**, **Results** NSNI (`Displacement...xNSNI/...`) stores the stress gradient of the stabilization from
+  increment to increment, rotated with the particle, as in the paper of Hillman and Chen (2016). So far, only the stress
+  gradient of the last increment entered the force, so the stabilization vanished with the size of the increments
+  (#208). NSNI is for elastic and hardening materials under monotonic loading: a stress gradient that is stored
+  elastically and released while the particle yields returns more work than was put in, which the new state `NSNI work`
+  shows by a negative value. The state variables of these particles gain the stored stress gradient and the work of the
+  stabilization, and those of all displacement particles but the SDI ones the entry `deactivated`: a checkpoint written
+  before cannot be restored.
+- **Breaking** for hosts: `addBoundOfAbsoluteStiffnessTimes()` and `AbsoluteStiffnessBound` take a second array for the
+  bound of the damping, and the time increment.
 - **Breaking:** The materials own a copy of their properties: the bases `MaterialHypoElastic`, `MaterialFiniteStrain`,
   `MaterialGradientEnhancedFiniteStrain`, `MaterialGradientEnhancedHypoElastic`, `InterfaceLayerMaterialHypoElastic`,
   `BondSlipLaw` and `TransportMaterial` copy them into `std::vector< double > materialProperties` (was a pointer into
@@ -482,14 +513,13 @@ All notable changes to Marmot are documented in this file. The format follows
   `Materials::MaterialGradientEnhancedFiniteStrain<nNonlocal>` and `Registry::MaterialGradientEnhancedFiniteStrainFactory
   <nNonlocal>` (instantiated for 1 and 6), the material point `GradientEnhancedFiniteStrainMaterialPoint<nDim,
   nNonlocal>` (one class; `GradientEnhancedFiniteStrainMaterialPoint2D`/`3D` are removed) and the particles
-  `GradientEnhancedFiniteStrainParticle<nDim, nNonlocal>`, `...SQCNI<nDim, nVertices, nNonlocal>`,
-  `...SQCNIxNSNI<nDim, nVertices, nNonlocal>`. Nonlocal quantities are Eigen vectors (`L`, `nonLocalRadius`, `N`,
-  `getNonlocalViscosity`, `getNonlocalMicroInertia`), the mixed tangents one tensor per nonlocal variable
-  (`dTau_dN[K]`, `dL_dF[K]`). The material point keeps the total
-  gradient and the rate of the nonlocal fields (new states `nonlocal damage gradient`, `nonlocal damage rate`).
+  `GradientEnhancedFiniteStrainParticle<nDim, nNonlocal>` and `...SQCNI<nDim, nVertices, nNonlocal>`.
+  Nonlocal quantities are Eigen vectors (`L`, `nonLocalRadius`, `N`, `getNonlocalViscosity`,
+  `getNonlocalMicroInertia`), the mixed tangents one tensor per nonlocal variable (`dTau_dN[K]`, `dL_dF[K]`). The
+  material point keeps the total gradient and the rate of the nonlocal fields (new states `nonlocal damage gradient`, `nonlocal damage rate`).
   Registered with six nonlocal variables (`strain symmetric`, 3D): `GradientEnhanced6FiniteStrain/3D`,
   `GradientEnhanced6FiniteStrain/3D/Point`, `GradientEnhanced6FiniteStrainSQCNI/3D/Hexa`,
-  `GradientEnhanced6FiniteStrainSQCNIxNSNI/3D/Hexa`. The cell and the finite element carry one nonlocal variable. The
+  `GradientEnhanced6FiniteStrainSQCNIxVNSNI/3D/Hexa`. The cell and the finite element carry one nonlocal variable. The
   Hughes-Winget wrapper shares its base `GradientEnhancedHypoElasticWrapper` with the corotational one. Results with
   one nonlocal variable are unchanged (bitwise).
 - **Breaking:** `Particle::updatePhysicsExplicit`, `Particle::computePhysicsKernelsExplicit`,
@@ -526,6 +556,18 @@ All notable changes to Marmot are documented in this file. The format follows
   with `axisymmetric = true` and call `computeSurfaceNormalVectorialLoadVector()`.
 
 ### Removed
+- **Breaking:** NSNI for the gradient-enhanced particles, `GradientEnhanced...FiniteStrain...xNSNI/...`: their materials
+  soften, and the particles `GradientEnhanced...FiniteStrain...xVNSNI/...` take their place.
+- **Breaking:** the second names of the displacement NSNI particles, one name per particle is left:
+
+  | removed | name |
+  | --- | --- |
+  | `Displacement/SQCNIxNSNI/...` | `DisplacementSQCNIxNSNI/...` |
+  | `Displacement/SNNIxNSNI/...` | `DisplacementSNNIxNSNI/...` |
+  | `Displacement/R-SNNIxNSNI/...` | `DisplacementSQCNI_RxNSNI/...` |
+  | `Displacement/RS-SNNIxNSNI/...` | `DisplacementSQCNI_RUxNSNI/...` |
+- **Breaking:** the classes `DisplacementParticleSQCNIxNSNI` and `GradientEnhancedFiniteStrainParticleSQCNIxNSNI`
+  (`ParticleSQCNIxNSNI` stabilizes both families), and `ParticleDomain::getGeometrySecondMoments()`, which nothing uses.
 - **Breaking:** `PlaneStress::compute_dStress_dDeformationGradient`, `PlaneStrain::reduce3D_dStress_dDeformationGradient`
   and `PlaneStrain::dStrainDStrainPlaneStrain`, which nothing used. The plane-stress tangent discarded the projected
   3D tangent and condensed F33 alone (its test certified that); `ReducedStress` is the static condensation.
@@ -552,6 +594,11 @@ All notable changes to Marmot are documented in this file. The format follows
   only, isotropic). Plane stress is `ReducedStress::planeStressPrescribed` / `planeStressFree`.
 
 ### Fixed
+- `FiniteStrainJ2Plasticity`: a zero increment from a plastic state is elastic. Such a state lies on the yield surface
+  up to the tolerance of the return mapping, and the check for yielding compared with zero, so round-off chose between
+  the elastic and the elastoplastic tangent. At the start of an increment, this could decide whether the increment
+  converged. A trial state now yields above a margin that is larger than the tolerance (`yieldMargin`).
+  **Results**: the convergence, and with it the increments of an adaptive step, of implicit analyses with this material.
 - A deactivated gradient-enhanced particle stays in the nonlocal averaging, with the local field it had at the
   deactivation. It left the averaging before, so the nonlocal field, and a damage that follows it, fell in the particles
   around it. It takes part in the critical time step with the averaging.

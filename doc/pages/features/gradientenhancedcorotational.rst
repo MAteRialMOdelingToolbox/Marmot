@@ -88,7 +88,7 @@ Its material properties are those of :doc:`gm7`, unchanged; the wrapper consumes
 .. code-block:: python
 
   material = {"material": "GM7/COROTATIONAL", "properties": np.array([...])}
-  particle = MarmotParticleWrapper("GradientEnhanced6FiniteStrainSQCNIxNSNI/3D/Hexa", ..., material)
+  particle = MarmotParticleWrapper("GradientEnhanced6FiniteStrainSQCNIxVNSNI/3D/Hexa", ..., material)
 
 State variables
 ^^^^^^^^^^^^^^^

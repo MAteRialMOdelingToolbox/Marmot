@@ -41,7 +41,7 @@ namespace Marmot::Registry {
    *
    * Particle names are case-insensitive: they are converted to upper case both at registration and at creation.
    * They follow the pattern `<Physics><IntegrationScheme>/<Dimension>/<Shape>`, e.g.,
-   * @c DisplacementSQCNI/PlaneStrain/Quad or @c GradientEnhancedFiniteStrainSQCNIxNSNI/3D/Hexa.
+   * @c DisplacementSQCNI/PlaneStrain/Quad or @c GradientEnhancedFiniteStrainSQCNIxVNSNI/3D/Hexa.
    */
   class ParticleFactory {
   public:
