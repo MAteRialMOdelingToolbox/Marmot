@@ -1010,17 +1010,23 @@ namespace {
   using Tensor222  = Fastor::Tensor< double, 2, 2, 2 >;
   using Tensor2222 = Fastor::Tensor< double, 2, 2, 2, 2 >;
 
+  Tensor22 identity()
+  {
+    Tensor22 I;
+    I.eye();
+    return I;
+  }
+
   // the linear elastic tangent, with a stiffness of the pair (0, 0)
   Tensor2222 elasticTangent( double c0000 )
   {
-    const double lambda = 3.0, mu = 2.0;
-    Tensor2222   C;
-    for ( int i = 0; i < 2; i++ )
-      for ( int j = 0; j < 2; j++ )
-        for ( int k = 0; k < 2; k++ )
-          for ( int l = 0; l < 2; l++ )
-            C( i, j, k, l ) = lambda * ( i == j ) * ( k == l ) +
-                              mu * ( ( i == k ) * ( j == l ) + ( i == l ) * ( j == k ) );
+    using namespace Marmot::Math::Tensors::FastorIndices;
+    using Fastor::einsum;
+
+    const double   lambda = 3.0, mu = 2.0;
+    const Tensor22 I = identity();
+    Tensor2222     C = lambda * einsum< ij, kl >( I, I ) +
+                   mu * ( einsum< ik, jl, to_ijkl >( I, I ) + einsum< il, jk, to_ijkl >( I, I ) );
     C( 0, 0, 0, 0 ) = c0000;
     return C;
   }
@@ -1034,13 +1040,6 @@ namespace {
     return largest;
   }
 
-  Tensor22 identity()
-  {
-    Tensor22 I;
-    I.eye();
-    return I;
-  }
-
   // the work of a stabilization, as the particle sums it up, for the second gradient H, applied with the first tangent
   // of the material and removed with the second one, at small strains
   template < typename StressGradient >
@@ -1050,8 +1049,6 @@ namespace {
                        const Tensor222&                   H )
   {
     using namespace Marmot::Math::Tensors::FastorIndices;
-    using ijmM = Fastor::Index< i_, j_, m_, M_ >;
-    using mMK  = Fastor::Index< m_, M_, K_ >;
 
     double    work = 0.0;
     Tensor222 g( 0.0 ), increment = H;
@@ -1083,13 +1080,8 @@ void testPositivePartOfTheTangentOfNSNI()
   Tensor22 G( 0.0 );
   G( 0, 0 )   = 1.0;
   auto energy = [&]( const Tensor2222& C ) {
-    double sum = 0.0;
-    for ( int i = 0; i < 2; i++ )
-      for ( int j = 0; j < 2; j++ )
-        for ( int k = 0; k < 2; k++ )
-          for ( int l = 0; l < 2; l++ )
-            sum += G( j, i ) * C( i, j, k, l ) * G( k, l );
-    return sum;
+    using namespace Marmot::Math::Tensors::FastorIndices;
+    return Fastor::einsum< ji, ijkl, kl >( G, C, G ).toscalar();
   };
   throwExceptionOnFailure( energy( softening ) < 0.0 && energy( positive ) >= 0.0, "the positive part dissipates" );
 

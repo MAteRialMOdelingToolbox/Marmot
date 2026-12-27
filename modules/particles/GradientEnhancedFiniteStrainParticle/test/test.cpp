@@ -89,9 +89,7 @@ namespace {
     {
       GradientEnhancedCompressibleNeoHookeDamage::computeStress( response, tangents, deformation, timeIncrement );
       if ( deformation.N( 0 ) > matProps[2] )
-        for ( int i = 0; i < 3; i++ )
-          for ( int k = 0; k < 3; k++ )
-            tangents.dTau_dF( i, i, k, k ) -= 2.0 * matProps[0];
+        tangents.dTau_dF -= 2.0 * matProps[0] * Marmot::Math::Tensors::FastorTensors::Spatial3D::IHyd;
     }
   };
 

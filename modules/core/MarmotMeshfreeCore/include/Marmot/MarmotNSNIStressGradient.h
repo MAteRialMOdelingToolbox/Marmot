@@ -24,6 +24,8 @@
  */
 #pragma once
 
+#include "Marmot/MarmotFastorTensorBasics.h"
+#include "Marmot/MarmotJournal.h"
 #include "Marmot/MarmotUtils.h"
 #include <Eigen/Eigenvalues>
 #include <Eigen/SVD>
@@ -118,26 +120,19 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
     const Fastor::Tensor< double, nDim, nDim, nDim, nDim >& dTau_dDeltaF,
     const Fastor::Tensor< double, nDim, nDim >&             dx_dY )
   {
-    using Matrix = Eigen::Matrix< double, nDim * nDim, nDim * nDim >;
-    Matrix A     = Matrix::Zero();
-    for ( int i = 0; i < nDim; i++ )
-      for ( int j = 0; j < nDim; j++ )
-        for ( int m = 0; m < nDim; m++ )
-          for ( int L = 0; L < nDim; L++ )
-            for ( int M = 0; M < nDim; M++ )
-              A( j * nDim + i, m * nDim + L ) += dTau_dDeltaF( i, j, m, M ) * dx_dY( L, M );
+    using namespace Marmot::Math::Tensors::FastorIndices;
+    using Tensor4 = Fastor::Tensor< double, nDim, nDim, nDim, nDim >;
+    using Matrix  = Eigen::Matrix< double, nDim * nDim, nDim * nDim, Eigen::RowMajor >;
+
+    // d tau_ij / d Delta F'_mL with the indices in the order (j, i, m, L): its data is the matrix of the pairs
+    const Tensor4 nextTangent = Fastor::einsum< ijmM, LM, to_jimL >( dTau_dDeltaF, dx_dY );
+    const Matrix  A( nextTangent.data() );
 
     const Eigen::SelfAdjointEigenSolver< Matrix > eigen( 0.5 * ( A + A.transpose() ) );
     const Matrix positive = eigen.eigenvectors() * eigen.eigenvalues().cwiseMax( 0.0 ).asDiagonal() *
                             eigen.eigenvectors().transpose();
 
-    Fastor::Tensor< double, nDim, nDim, nDim, nDim > result;
-    for ( int i = 0; i < nDim; i++ )
-      for ( int j = 0; j < nDim; j++ )
-        for ( int m = 0; m < nDim; m++ )
-          for ( int L = 0; L < nDim; L++ )
-            result( i, j, m, L ) = positive( j * nDim + i, m * nDim + L );
-    return result;
+    return Fastor::permute< Fastor::Index< 1, 0, 2, 3 > >( Tensor4( positive.data() ) );
   }
 
   /**
@@ -189,19 +184,13 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
      * @brief The part of the stress gradient of the last accepted state that is still there: all of it, rotated.
      * @param[in] g_n The stress gradient of the last accepted state.
      * @param[in] dx_dY The motion of the particle in the increment, @f$ \Delta\boldsymbol{F} @f$.
-     * @return @f$ \Delta R_{ia}\, \Delta R_{jb}\, g_{abK} @f$.
+     * @return @f$ \Delta R_{ik}\, \Delta R_{jl}\, g_{klK} @f$.
      */
     Tensor3 carriedOver( const Tensor3& g_n, const Tensor2& dx_dY ) const
     {
+      using namespace Marmot::Math::Tensors::FastorIndices;
       const Tensor2 R = rotationOf< nDim >( dx_dY );
-      Tensor3       rotated( 0.0 );
-      for ( int i = 0; i < nDim; i++ )
-        for ( int j = 0; j < nDim; j++ )
-          for ( int a = 0; a < nDim; a++ )
-            for ( int b = 0; b < nDim; b++ )
-              for ( int K = 0; K < nDim; K++ )
-                rotated( i, j, K ) += R( i, a ) * R( j, b ) * g_n( a, b, K );
-      return rotated;
+      return Fastor::einsum< ik, jl, klK, to_ijK >( R, R, g_n );
     }
 
     /**
@@ -308,11 +297,10 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
       I.eye();
       finishIncrement( state, undeformed.dTau_dDeltaF, I );
 
-      double stiffness = 0.0, trace = 0.0;
-      for ( int k = 0; k < nDim; k++ ) {
+      double stiffness = 0.0;
+      for ( int k = 0; k < nDim; k++ )
         stiffness = std::max( stiffness, undeformed.dTau_dDeltaF( k, k, k, k ) );
-        trace += undeformed.secondMoments( k, k );
-      }
+      const double trace = Fastor::trace( undeformed.secondMoments );
       if ( undeformed.density > 0.0 && stiffness > 0.0 )
         _timeOfWave = std::sqrt( 12.0 * trace / ( nDim * undeformed.volume ) * undeformed.density / stiffness );
     }

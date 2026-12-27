@@ -197,6 +197,35 @@ namespace Marmot::Discretizations::Meshfree {
     {
       return df_dIncrementSecondGradient.template middleCols< nDofPerNode >( nDofPerNode * lm );
     }
+
+    /// @brief A derivative of the displacement rows with respect to displacements, row-major as a Fastor tensor.
+    using DisplacementBlock = Eigen::Matrix< double, nDim, nDim, Eigen::RowMajor >;
+
+    /**
+     * @brief Add to the displacement rows the derivative with respect to the displacement gradient. The displacement
+     * comes first in the dofs of a node.
+     * @param[in] df_dGradient @f$ \partial f_{Aj} / \partial (\partial \Delta u_k / \partial Y_l) @f$ at
+     * @f$ (l, j, k) @f$, the order of the blocks.
+     */
+    void addToDisplacementGradientBlocks( const Fastor::Tensor< double, nDim, nDim, nDim >& df_dGradient )
+    {
+      for ( int l = 0; l < nDim; l++ )
+        gradientBlock( l ).template topLeftCorner< nDim, nDim >() += Eigen::Map< const DisplacementBlock >(
+          df_dGradient.data() + l * nDim * nDim );
+    }
+
+    /**
+     * @brief Add to the displacement rows the derivative with respect to the second gradient of the displacement.
+     * @param[in] df_dSecondGradient @f$ \partial f_{Aj} / \partial (\partial^2 \Delta u_k / \partial Y_l \partial
+     * Y_m) @f$ at @f$ (l, m, j, k) @f$, the order of the blocks.
+     */
+    void addToDisplacementSecondGradientBlocks(
+      const Fastor::Tensor< double, nDim, nDim, nDim, nDim >& df_dSecondGradient )
+    {
+      for ( int lm = 0; lm < nDim * nDim; lm++ )
+        secondGradientBlock( lm ).template topLeftCorner< nDim, nDim >() += Eigen::Map< const DisplacementBlock >(
+          df_dSecondGradient.data() + lm * nDim * nDim );
+    }
   };
 
   /**
@@ -373,9 +402,7 @@ namespace Marmot::Discretizations::Meshfree {
       Eigen::MatrixXd secondGradients( nDim * nDim, nNodes );
       for ( int B = 0; B < nNodes; B++ ) {
         const Fastor::Tensor< double, nDim, nDim > d2N_B_dYdY = secondGradientOfNode< nDim >( d2N_dYdY, B );
-        for ( int l = 0; l < nDim; l++ )
-          for ( int m = 0; m < nDim; m++ )
-            secondGradients( l * nDim + m, B ) = d2N_B_dYdY( l, m );
+        secondGradients.col( B ) = Eigen::Map< const Eigen::VectorXd >( d2N_B_dYdY.data(), nDim * nDim );
       }
       return secondGradients;
     }
@@ -417,15 +444,10 @@ namespace Marmot::Discretizations::Meshfree {
                                 const Fastor::Tensor< double, nDim, nDim >&       dY_dx,
                                 const Fastor::Tensor< double, nDim, nDim >&       secondMomentsPerJ )
     {
-      double work = 0.0;
-      for ( int i = 0; i < nDim; i++ )
-        for ( int j = 0; j < nDim; j++ )
-          for ( int L = 0; L < nDim; L++ )
-            for ( int M = 0; M < nDim; M++ )
-              for ( int K = 0; K < nDim; K++ )
-                work += dY_dx( L, i ) * secondGradientOfIncrement( j, L, M ) * secondMomentsPerJ( M, K ) *
-                        dTau_dY( i, j, K );
-      return work;
+      using namespace Marmot::Math::Tensors::FastorIndices;
+      const Fastor::Tensor< double, nDim, nDim, nDim >
+        momentWeighted = Fastor::einsum< Li, jLM, MK, to_ijK >( dY_dx, secondGradientOfIncrement, secondMomentsPerJ );
+      return Fastor::einsum< ijK, ijK >( momentWeighted, dTau_dY ).toscalar();
     }
 
     /**
@@ -445,15 +467,8 @@ namespace Marmot::Discretizations::Meshfree {
                                 const Fastor::Tensor< double, nDim, nDim, nDim, nDim >& dTau_dDeltaF,
                                 StiffnessOfNode< nDim, nDofPerNode >&                   ofNode )
     {
-      for ( int l = 0; l < nDim; l++ )
-        for ( int m = 0; m < nDim; m++ )
-          for ( int j = 0; j < nDim; j++ )
-            for ( int k = 0; k < nDim; k++ ) {
-              double dfStabilization = 0.0;
-              for ( int i = 0; i < nDim; i++ )
-                dfStabilization += D( i, m ) * dTau_dDeltaF( i, j, k, l );
-              ofNode.secondGradientBlock( l * nDim + m )( j, k ) += dfStabilization;
-            }
+      using namespace Marmot::Math::Tensors::FastorIndices;
+      ofNode.addToDisplacementSecondGradientBlocks( Fastor::einsum< im, ijkl, to_lmjk >( D, dTau_dDeltaF ) );
     }
 
     /**
@@ -474,15 +489,8 @@ namespace Marmot::Discretizations::Meshfree {
                                 const Fastor::Tensor< double, nDim, nDim >&       dY_dx,
                                 StiffnessOfNode< nDim, nDofPerNode >&             ofNode )
     {
-      for ( int l = 0; l < nDim; l++ )
-        for ( int j = 0; j < nDim; j++ )
-          for ( int k = 0; k < nDim; k++ ) {
-            double dfStabilization = 0.0;
-            for ( int i = 0; i < nDim; i++ )
-              for ( int m = 0; m < nDim; m++ )
-                dfStabilization += D( k, m ) * dTau_dY( i, j, m ) * dY_dx( l, i );
-            ofNode.gradientBlock( l )( j, k ) -= dfStabilization;
-          }
+      using namespace Marmot::Math::Tensors::FastorIndices;
+      ofNode.addToDisplacementGradientBlocks( -Fastor::einsum< km, ijm, li, to_ljk >( D, dTau_dY, dY_dx ) );
     }
 
   } // namespace NSNI

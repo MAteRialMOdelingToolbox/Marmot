@@ -754,9 +754,8 @@ namespace Marmot::Discretizations::Meshfree {
 
     const TensorDD dY_dx = inv( _mp->dx_dY() );
     for ( int A = 0; A < this->_nNodes; A++ ) {
-      const TensorD f_A = internalForceOfNode( A, dY_dx );
-      for ( int i = 0; i < nDim; i++ )
-        fInt[nDim * A + i] += f_A( i );
+      Fastor::TensorMap< double, nDim > fInt_A( fInt + nDim * A );
+      fInt_A += internalForceOfNode( A, dY_dx );
     }
   }
 
@@ -802,16 +801,9 @@ namespace Marmot::Discretizations::Meshfree {
     const auto    dT_A_dY = TensorMap< const double, nDim >( this->_dT_dY.col( A ).data() );
     const TensorD dT_A_dx = einsum< ji, j >( dY_dx, dT_A_dY );
 
-    for ( int l = 0; l < nDim; l++ )
-      for ( int j = 0; j < nDim; j++ )
-        for ( int k = 0; k < nDim; k++ ) {
-          double material = 0.0, geometric = 0.0;
-          for ( int i = 0; i < nDim; i++ ) {
-            material += dT_A_dx( i ) * t.dS_dDeltaF( i, j, k, l );
-            geometric += S( i, j ) * dY_dx( l, i );
-          }
-          ofNode.gradientBlock( l )( j, k ) += V0 * ( material - dT_A_dx( k ) * geometric );
-        }
+    const Tensor< double, nDim, nDim, nDim > material  = einsum< i, ijkl, to_ljk >( dT_A_dx, t.dS_dDeltaF );
+    const Tensor< double, nDim, nDim, nDim > geometric = einsum< k, ij, li, to_ljk >( dT_A_dx, S, dY_dx );
+    ofNode.addToDisplacementGradientBlocks( V0 * ( material - geometric ) );
 
     if constexpr ( isAxisymmetric )
       Hoop::addStiffnessOfNode( this->_T( A ),

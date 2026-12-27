@@ -1141,28 +1141,16 @@ namespace Marmot::Discretizations::Meshfree {
     const Tensor< double, nDim > dT_A_dx = einsum< ji, j >( dY_dx, dT_A_dY );
 
     // displacement rows, displacement columns: the material and the geometric part
-    for ( int l = 0; l < nDim; l++ )
-      for ( int j = 0; j < nDim; j++ ) {
-        double geometric = 0.0;
-        for ( int i = 0; i < nDim; i++ )
-          geometric += S( i, j ) * dY_dx( l, i );
-        for ( int k = 0; k < nDim; k++ ) {
-          double material = 0.0;
-          for ( int i = 0; i < nDim; i++ )
-            material += dT_A_dx( i ) * t.dS_dDeltaF( i, j, k, l );
-          ofNode.gradientBlock( l )( j, k ) += V0 * ( material - dT_A_dx( k ) * geometric );
-        }
-      }
+    const Tensor< double, nDim, nDim, nDim > material  = einsum< i, ijkl, to_ljk >( dT_A_dx, t.dS_dDeltaF );
+    const Tensor< double, nDim, nDim, nDim > geometric = einsum< k, ij, li, to_ljk >( dT_A_dx, S, dY_dx );
+    ofNode.addToDisplacementGradientBlocks( V0 * ( material - geometric ) );
 
     for ( int K = 0; K < nNonlocal; K++ ) {
       const int nK = nDim + K;
       // displacement rows, nonlocal column K
-      for ( int j = 0; j < nDim; j++ ) {
-        double dfU_dN = 0.0;
-        for ( int i = 0; i < nDim; i++ )
-          dfU_dN += dT_A_dx( i ) * t.dS_dN[K]( i, j );
-        ofNode.df_dIncrement( j, nK ) += V0 * dfU_dN;
-      }
+      const Tensor< double, nDim > dfU_dN = V0 * einsum< i, ij >( dT_A_dx, t.dS_dN[K] );
+      ofNode.df_dIncrement.col( nK ).template head< nDim >() += Eigen::Map< const Eigen::Matrix< double, nDim, 1 > >(
+        dfU_dN.data() );
       // nonlocal row K: displacement columns
       for ( int l = 0; l < nDim; l++ )
         for ( int k = 0; k < nDim; k++ )
@@ -1184,20 +1172,17 @@ namespace Marmot::Discretizations::Meshfree {
     using namespace Marmot::Math::Tensors::FastorIndices;
     using namespace Fastor;
 
-    const NonlocalVector               R       = _mp->getNonlocalRadius();
-    const double                       V0      = getVolumeUndeformed();
-    const Tensor< double, nDim, nDim > dY_dX   = _mp->dY_dX();
-    const auto                         dT_A_dY = TensorMap< const double, nDim >( _dT_dY.col( A ).data() );
-    const Tensor< double, nDim >       dT_A_dX = einsum< ji, j >( dY_dX, dT_A_dY );
+    const NonlocalVector               R                 = _mp->getNonlocalRadius();
+    const double                       V0                = getVolumeUndeformed();
+    const Tensor< double, nDim, nDim > dY_dX             = _mp->dY_dX();
+    const auto                         dT_A_dY           = TensorMap< const double, nDim >( _dT_dY.col( A ).data() );
+    const Tensor< double, nDim >       dT_A_dX           = einsum< ji, j >( dY_dX, dT_A_dY );
+    const Tensor< double, nDim >       dT_A_dX_dot_dY_dX = einsum< i, li >( dT_A_dX, dY_dX );
 
     for ( int K = 0; K < nNonlocal; K++ ) {
       const int nK = nDim + K;
-      for ( int l = 0; l < nDim; l++ ) {
-        double dT_A_dX_dot_dYl_dX = 0.0;
-        for ( int i = 0; i < nDim; i++ )
-          dT_A_dX_dot_dYl_dX += dT_A_dX( i ) * dY_dX( l, i );
-        ofNode.gradientBlock( l )( nK, nK ) += V0 * R( K ) * R( K ) * dT_A_dX_dot_dYl_dX;
-      }
+      for ( int l = 0; l < nDim; l++ )
+        ofNode.gradientBlock( l )( nK, nK ) += V0 * R( K ) * R( K ) * dT_A_dX_dot_dY_dX( l );
       ofNode.df_dIncrement( nK, nK ) += V0 * _T( A );
     }
   }

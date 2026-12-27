@@ -192,10 +192,6 @@ namespace Marmot::Discretizations::Meshfree {
     void evaluateStabilization( const double* dQ, double dT ) override
     {
       using namespace Marmot::Math::Tensors::FastorIndices;
-      using ijmM = Fastor::Index< i_, j_, m_, M_ >;
-      using mMK  = Fastor::Index< m_, M_, K_ >;
-      using ijK  = Fastor::Index< i_, j_, K_ >;
-      using Kk   = Fastor::Index< K_, k_ >;
 
       const Tensor4& dTau_dDeltaF = this->_mp->tangents.dS_dDeltaF;
       const Tensor2  dx_dY        = this->_mp->dx_dY();
@@ -228,9 +224,7 @@ namespace Marmot::Discretizations::Meshfree {
     {
       using namespace Marmot::Math::Tensors::FastorIndices;
       return SQCNIParticle::internalForceOfNode( A, dY_dx ) +
-             Fastor::einsum< Fastor::Index< i_, K_ >,
-                             Fastor::Index< i_, j_, K_ > >( momentWeightedSecondGradientOfTestFunction( A, dY_dx ),
-                                                            _dTau_dY );
+             Fastor::einsum< iK, ijK >( momentWeightedSecondGradientOfTestFunction( A, dY_dx ), _dTau_dY );
     }
 
     /**
@@ -409,13 +403,15 @@ namespace Marmot::Discretizations::Meshfree {
      */
     void computeLumpedMomentum( double* pLumped ) const override
     {
+      using namespace Marmot::Math::Tensors::FastorIndices;
       SQCNIParticle::computeLumpedMomentum( pLumped );
 
       const Tensor2 momentum = this->_mp->getDensityUndeformed() * Tensor2( _dv_dY % _secondMomentsPerJ );
-      for ( int A = 0; A < this->_nNodes; A++ )
-        for ( int i = 0; i < nDim; i++ )
-          for ( int K = 0; K < nDim; K++ )
-            pLumped[nDofPerNode * A + i] += momentum( i, K ) * this->_dT_dY( K, A );
+      for ( int A = 0; A < this->_nNodes; A++ ) {
+        const Fastor::Tensor< double, nDim > dT_A_dY( this->_dT_dY.col( A ).data() );
+        Fastor::TensorMap< double, nDim >    p_A( pLumped + nDofPerNode * A );
+        p_A += Fastor::einsum< ij, j >( momentum, dT_A_dY );
+      }
     }
   };
 
