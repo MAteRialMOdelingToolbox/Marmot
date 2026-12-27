@@ -173,8 +173,8 @@ A particle without the explicit path refuses calls 1 and 5 (the defaults throw),
 increment instead of integrating a mass without a force.
 
 A host may **deactivate** a particle at an accepted state (``deactivate()``), e.g. once its material is fully damaged:
-it takes the same calls, keeps its mass and translates with its center, but computes no stress and describes no
-stiffness; see :doc:`particledeactivation`.
+it takes the same calls, keeps its mass, translates with its center and stays in the averaging of its nonlocal fields,
+but computes no stress and describes no stiffness of its motion; see :doc:`particledeactivation`.
 
 The tangent through the interpolated increment
 ----------------------------------------------

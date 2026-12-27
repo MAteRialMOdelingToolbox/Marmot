@@ -169,10 +169,11 @@ $</formula>: the bound never lies below <formula id="222">$ |\boldsymbol{K}|\, \
 <listitem><para>its state <computeroutput>deactivated</computeroutput> is 0 before the deactivation and 1 after it;</para>
 </listitem><listitem><para>its material is not called: its state <computeroutput>deformation gradient</computeroutput> stays as it was, and its state <computeroutput>stress</computeroutput>, not zero before the deactivation, is zero;</para>
 </listitem><listitem><para>its own points (its vertices) move with the shape functions at its center, <formula id="75">$ G_B = N_B $</formula>;</para>
-</listitem><listitem><para>it adds no internal force, and no CWF correction on a face (<computeroutput>CWFCORRECTION</computeroutput>, if it supports one), whereas the correction of the deformed active particle is not zero;</para>
+</listitem><listitem><para>it adds no internal force on the displacement rows, and no CWF correction on a face (<computeroutput>CWFCORRECTION</computeroutput>, if it has one), whereas the correction of the deformed active particle is not zero;</para>
 </listitem><listitem><para>it keeps its lumped inertia and its lumped damping;</para>
-</listitem><listitem><para>its lumped momentum is its lumped inertia times <formula id="249">$ \Delta\boldsymbol{u}/\Delta t $</formula> on the displacement rows (the first <formula id="250">$ n_\mathrm{dim} $</formula> dofs of a node) and zero on the rows of every other field;</para>
-</listitem><listitem><para>it describes no stiffness: the bound of its absolute stiffness is zero;</para>
+</listitem><listitem><para>its lumped momentum is its lumped inertia times the increment at its center over <formula id="249">$ \Delta t $</formula>, on the displacement rows (the first <formula id="250">$ n_\mathrm{dim} $</formula> dofs of a node) and on those of every other field, which it follows;</para>
+</listitem><listitem><para>it describes no stiffness on the displacement rows, and one on those of every other field: the bound of its absolute stiffness is zero and not zero there;</para>
+</listitem><listitem><para>its internal force changes over the increment by the stiffness it describes times the increment;</para>
 </listitem><listitem><para>it translates with its center: its center and its vertices move by <formula id="251">$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}_B $</formula>, with the shape functions at the center;</para>
 </listitem><listitem><para>it refuses an implicit increment. <simplesect kind="post"><para>The particle is deactivated, at the accepted state of <computeroutput>increment</computeroutput>. </para>
 </simplesect>
@@ -232,7 +233,7 @@ $</formula>: the bound never lies below <formula id="222">$ |\boldsymbol{K}|\, \
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="137" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="137" bodyend="265"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="140" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="140" bodyend="292"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_testing_1ab53dc9b566332842d48381549aa8090a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -318,7 +319,7 @@ $</formula>: the bound never lies below <formula id="222">$ |\boldsymbol{K}|\, \
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="282" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="282" bodyend="346"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="309" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="309" bodyend="373"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_testing_1a0b08cdac780fdfcc7b2673706116c8cd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -404,7 +405,7 @@ $</formula>: the bound never lies below <formula id="222">$ |\boldsymbol{K}|\, \
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="364" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="364" bodyend="399"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="391" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="391" bodyend="426"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
