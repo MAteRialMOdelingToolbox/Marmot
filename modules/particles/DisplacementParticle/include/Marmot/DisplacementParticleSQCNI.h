@@ -40,6 +40,7 @@
 #ifdef _MSC_VER
 #  pragma warning( pop )
 #endif
+#include <array>
 #include <cmath>
 
 namespace Marmot::Discretizations::Meshfree {
@@ -103,6 +104,22 @@ namespace Marmot::Discretizations::Meshfree {
     {
       return _particleDomain.smoothingDomain();
     }
+
+    /**
+     * @brief The undeformed geometry of the particle.
+     * @return The cell of the particle in the undeformed configuration.
+     */
+    const typename ParticleDomainType::LagrangeCellType& geometryUndeformed() const
+    {
+      return _particleDomain.geometryUndeformed();
+    }
+
+    /**
+     * @brief Where updateShapeFunctions() puts the smoothed second gradients of the shape functions.
+     * @return Null: this particle has none; a stabilized particle returns its array (see
+     * ParticleSectionIntegrals::smoothShapeFunctionGradients()).
+     */
+    virtual std::array< Eigen::MatrixXd, nDim >* smoothedSecondGradients() { return nullptr; }
 
   public:
     /// how the smoothing domain follows the deformation
@@ -304,7 +321,7 @@ namespace Marmot::Discretizations::Meshfree {
                                                       this->_assignedKernelFunctions,
                                                       this->_N,
                                                       this->_dN_dY,
-                                                      nullptr ); // no second derivatives (not NSNI)
+                                                      smoothedSecondGradients() );
 
       this->_T     = this->_N;
       this->_dT_dY = this->_dN_dY;

@@ -179,8 +179,14 @@ namespace Marmot::Discretizations::Meshfree {
           double sum = std::abs( a ) * m.sumOfValues;
           if ( withGradientTerm )
             sum += std::sqrt( std::max( 0.0, m.sumOfGradientNorms * b.dot( m.gradientMoments * b ) ) );
-          if ( withSecondGradientTerm )
-            sum += std::sqrt( std::max( 0.0, m.sumOfSecondGradientNorms * h.dot( m.secondGradientMoments * h ) ) );
+          if ( withSecondGradientTerm ) {
+            const double ofSecondGradients = std::sqrt(
+              std::max( 0.0, m.sumOfSecondGradientNorms * h.dot( m.secondGradientMoments * h ) ) );
+            if ( _secondGradientsAreDamping ) // described as C / dT
+              _boundOfDamping[c * _nDof + n * A + i] += _dT * ofSecondGradients;
+            else
+              sum += ofSecondGradients;
+          }
           _bound[c * _nDof + n * A + i] += sum;
         }
       }
@@ -269,10 +275,18 @@ namespace Marmot::Discretizations::Meshfree {
                                          const double* columnWeights,
                                          int           nColumns,
                                          double*       bound,
+                                         double*       boundOfDamping,
                                          double        timeNew,
                                          double        dT )
   {
-    describeStiffnessTo< AbsoluteStiffnessBound >( particle, timeNew, dT, columnWeights, nColumns, bound );
+    describeStiffnessTo< AbsoluteStiffnessBound >( particle,
+                                                   timeNew,
+                                                   dT,
+                                                   columnWeights,
+                                                   nColumns,
+                                                   bound,
+                                                   boundOfDamping,
+                                                   dT );
   }
 
   void assembleStiffness( Particle& particle, double* K, double timeNew, double dT )

@@ -73,7 +73,7 @@ The Kirchhoff stress follows by push-forward from :math:`\boldsymbol{S}` with :m
 
    \boldsymbol{\tau} = \boldsymbol{F}^{\rm e} \, \boldsymbol{S} \, \big(\boldsymbol{F}^{\rm e})^{\mathsf{T}}.
 
-Stress update at a material point proceeds by computing the trial elastic split :math:`\boldsymbol{F}^{\rm e,tr}=\boldsymbol{F}\,\big(\boldsymbol{F}^{\rm p,old}\big)^{-1}` and evaluating the yield function :math:`f`. If plastic yielding occurs (:math:`f > 0`) a fully implicit return-mapping is solved for the unknown vector
+Stress update at a material point proceeds by computing the trial elastic split :math:`\boldsymbol{F}^{\rm e,tr}=\boldsymbol{F}\,\big(\boldsymbol{F}^{\rm p,old}\big)^{-1}` and evaluating the yield function :math:`f`. If plastic yielding occurs (:math:`f > 0`, in the implementation by a margin above the tolerance of the return mapping, so that a zero increment from a converged plastic state is elastic) a fully implicit return-mapping is solved for the unknown vector
 
 .. math::
 

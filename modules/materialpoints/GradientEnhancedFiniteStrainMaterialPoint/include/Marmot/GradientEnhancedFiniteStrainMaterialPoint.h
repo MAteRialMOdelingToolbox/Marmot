@@ -196,6 +196,7 @@ namespace Marmot::Discretizations::MaterialPoints {
         { .name = "F0 ZZ", .length = 1 },
         { .name = Names::nonlocalState() + " gradient", .length = 3 * nNonlocal },
         { .name = Names::nonlocalState() + " rate", .length = nNonlocal },
+        { .name = "nonlocal radius", .length = nNonlocal },
         { .name = "begin of material state", .length = 0 },
       } );
 
@@ -223,6 +224,7 @@ namespace Marmot::Discretizations::MaterialPoints {
       /// @f$ \nabla_X\Delta\bar{N}_K @f$ added by incrementDeformation()
       Eigen::Map< Eigen::Matrix< double, 3, nNonlocal > > nonlocalFieldGradient;
       Eigen::Map< NonlocalVector >  nonlocalFieldRate; ///< @f$ \dot{\bar{N}}_K @f$ of the last explicit increment
+      Eigen::Map< NonlocalVector >  nonlocalRadius;    ///< nonlocal radii @f$ R_K @f$ of the last material evaluation
       Eigen::Map< Eigen::VectorXd > materialState;     ///< state variables of the material
 
       /**
@@ -252,6 +254,7 @@ namespace Marmot::Discretizations::MaterialPoints {
           F0_ZZ( find( "F0 ZZ" ) ),
           nonlocalFieldGradient( &find( Names::nonlocalState() + " gradient" ) ),
           nonlocalFieldRate( &find( Names::nonlocalState() + " rate" ) ),
+          nonlocalRadius( &find( "nonlocal radius" ) ),
           materialState( &find( "begin of material state" ), nStateVars - getNumberOfRequiredStateVars() ){};
     };
 
@@ -511,12 +514,13 @@ namespace Marmot::Discretizations::MaterialPoints {
 
     /// @brief Response of the last computeYourself(), in nDim components.
     struct Response {
-      Fastor::Tensor< double, nDim, nDim > S;  ///< Kirchhoff stress @f$ \boldsymbol{\tau} @f$
-      NonlocalVector                       dL; ///< @f$ \Delta L_K @f$: the local driving forces of this evaluation
-                                               ///< minus the values stored in the local state variable (which is
-                                               ///< then overwritten by the new values)
-      NonlocalVector nonLocalRadius;           ///< nonlocal radii @f$ R_K @f$ of the material, @f$ c_K = R_K^2 @f$
-      double         tau33 = 0.0;              ///< 2D: the out-of-plane (hoop) Kirchhoff stress @f$ \tau_{33} @f$
+      Fastor::Tensor< double, nDim, nDim > S; ///< Kirchhoff stress @f$ \boldsymbol{\tau} @f$
+      /// @f$ \Delta L_K @f$: the local driving forces of this evaluation minus the values stored in the local state
+      /// variable (which is then overwritten by the new values)
+      NonlocalVector dL;
+      /// nonlocal radii @f$ R_K @f$ of the material, @f$ c_K = R_K^2 @f$
+      NonlocalVector nonLocalRadius = NonlocalVector::Zero();
+      double         tau33          = 0.0; ///< 2D: the out-of-plane (hoop) Kirchhoff stress @f$ \tau_{33} @f$
     } response;
 
     /// @brief Algorithmic tangents of the last computeYourself(), with respect to @f$ \Delta\boldsymbol{F} @f$ and
@@ -587,6 +591,14 @@ namespace Marmot::Discretizations::MaterialPoints {
      * @return @f$ L_K @f$.
      */
     NonlocalVector getLocalField() const { return state->localField; };
+
+    /**
+     * @brief The nonlocal radii of the last computeYourself().
+     * @details A part of the state, so that a point whose material is not called any more (the one of a deactivated
+     * particle) has them also after a restart.
+     * @return @f$ R_K @f$, with @f$ c_K = R_K^2 @f$.
+     */
+    NonlocalVector getNonlocalRadius() const { return state->nonlocalRadius; };
 
     /**
      * @brief Gradient of the nonlocal fields with respect to the undeformed configuration, totals.

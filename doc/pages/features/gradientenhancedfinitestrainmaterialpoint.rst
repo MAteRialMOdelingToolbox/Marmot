@@ -169,6 +169,9 @@ the nonlocal states depend on the number of nonlocal variables: ``nonlocal damag
    * - ``nonlocal damage rate`` / ``nonlocal strain rate``
      - :math:`n_\mathrm{nonlocal}`
      - :math:`\dot{\bar N}_K` of the last explicit increment
+   * - ``nonlocal radius``
+     - :math:`n_\mathrm{nonlocal}`
+     - :math:`R_K` of the last material evaluation, :math:`c_K = R_K^2`
    * - ``begin of material state``
      - 0
      - start of the material state variables

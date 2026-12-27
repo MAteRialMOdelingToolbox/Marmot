@@ -264,7 +264,7 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in,out] dFInt_ddQ Stiffness matrix, column-major, square of the same size.
      * @param[in] timeNew Time at the end of the increment.
      * @param[in] dT Time increment.
-     * @throws std::logic_error for a deactivated particle (deactivate()): it takes explicit increments only.
+     * @throws std::logic_error if the particle takes no implicit increment (checkImplicitIncrementIsPossible()).
      */
     virtual void computePhysicsKernels( const double* dQ,
                                         double*       fInt,
@@ -328,7 +328,7 @@ namespace Marmot::Discretizations::Meshfree {
      * @brief Explicit dynamics: compute the internal force vector for the state set by updatePhysicsExplicit().
      * @details Call 5 of an explicit increment, on the kernel functions of the new configuration. The call order of an
      * explicit increment and its contracts: the page "Meshfree Particles", section "The explicit life cycle of a
-     * particle". A deactivated particle (deactivate()) adds nothing.
+     * particle". A deactivated particle (deactivate()) adds its part of the averaging of its nonlocal fields only.
      * @param[in,out] fInt Internal force vector (node-wise).
      * @throws std::runtime_error in the default implementation: a particle without it would be integrated with its
      * mass and without its force, silently.
@@ -525,7 +525,7 @@ namespace Marmot::Discretizations::Meshfree {
      * tangents the material point keeps). The default throws: a particle that does not describe its stiffness refuses
      * a host that needs it, e.g. for the bound of the critical time step of an explicit scheme
      * (addBoundOfAbsoluteStiffnessTimes() in MarmotParticleStiffnessVisitors.h). A deactivated particle (deactivate())
-     * has no stiffness and describes nothing.
+     * describes the stiffness of the averaging of its nonlocal fields only.
      * @param[in,out] visitor The visitor.
      * @param[in] timeNew The time of the zero increment the material point is evaluated with.
      * @param[in] dT The time increment of the zero increment.
@@ -592,9 +592,9 @@ namespace Marmot::Discretizations::Meshfree {
      * @brief Deactivate the particle, for good: from now on it is a mass that translates with its center, without a
      * stress. Meant for an explicit analysis, where a host deactivates a particle at an accepted state, e.g. once its
      * material is fully damaged.
-     * @details What a deactivated particle does in each call (no stress, no stiffness, its mass kept, the translation,
-     * no implicit increment) is written down once, on the page "Deactivated Particles" of the documentation. The
-     * deactivation is the entry `deactivated` of the state variables (getStateView()), and it is written into the
+     * @details What a deactivated particle does in each call (no stress, its mass kept, the translation, the nonlocal
+     * averaging, no implicit increment) is written down once, on the page "Deactivated Particles" of the documentation.
+     * The deactivation is the entry `deactivated` of the state variables (getStateView()), and it is written into the
      * working copy the host has assigned. A host deactivates at an accepted state, after its commit, and restores the
      * working copy from the committed state before the next increment, so it commits the state variables once more
      * after deactivate(); from then on it restores and checkpoints the deactivation with them.
@@ -613,6 +613,19 @@ namespace Marmot::Discretizations::Meshfree {
      * deactivated.
      */
     bool isDeactivated() const { return _deactivated != nullptr && *_deactivated != 0.0; }
+
+    /**
+     * @brief Refuse the implicit increments (computePhysicsKernels(), which calls this) of a particle that takes none,
+     * whatever their size is. A host that repeats a failed increment with a smaller one calls it before, since a
+     * smaller one is refused as well.
+     * @details A derived particle with a further condition overrides it and calls the one of its base class.
+     * @throws std::logic_error if the particle is deactivated (see deactivate()).
+     */
+    virtual void checkImplicitIncrementIsPossible() const
+    {
+      if ( isDeactivated() )
+        throw std::logic_error( "the particle is deactivated; a deactivated particle takes explicit increments only" );
+    }
 
   protected:
     /// @brief The name of the state of the deactivation (see deactivate()), for getStateView().
@@ -647,19 +660,6 @@ namespace Marmot::Discretizations::Meshfree {
      * @return The view, of size 1.
      */
     Marmot::Utilities::StateView deactivationStateView() const { return { _deactivated, 1 }; }
-
-    /**
-     * @brief Refuse an implicit increment of a deactivated particle (see deactivate()).
-     * @param[in] method The name of the method that refuses, for the message.
-     * @throws std::logic_error if the particle is deactivated.
-     */
-    void refuseIfDeactivated( const char* method ) const
-    {
-      if ( isDeactivated() )
-        throw std::logic_error(
-          std::string( method ) +
-          ": the particle is deactivated; a deactivated particle takes explicit increments only." );
-    }
 
     /**
      * @brief The shape functions linearized about the center (see getInterpolationVectorLinearizedAboutCenter()),

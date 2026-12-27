@@ -147,6 +147,13 @@ namespace Marmot::Math::Tensors {
 
   }   // namespace FastorTensors
 
+  /**
+   * @brief The index names for Fastor::einsum; the names with `to_` set the order of the result.
+   *
+   * @note Contract two tensors per call. With three or more, Fastor chooses from the sizes which pair it contracts
+   * first, and the result can come out in another index order than its type says. With unequal sizes, an output index
+   * does not correct this either.
+   */
   namespace FastorIndices {
     enum IndexTag { i_, j_, k_, l_, m_, n_, o_, p_, A_, B_, I_, J_, K_, L_, M_, N_, P_ };
 
@@ -192,6 +199,8 @@ namespace Marmot::Math::Tensors {
     using LN     = Fastor::Index< L_, N_ >;
     using Lm     = Fastor::Index< L_, m_ >;
     using LmN    = Fastor::Index< L_, m_, N_ >;
+    using Li     = Fastor::Index< L_, i_ >;
+    using LM     = Fastor::Index< L_, M_ >;
     using MJKL   = Fastor::Index< M_, J_, K_, L_ >;
     using MK     = Fastor::Index< M_, K_ >;
     using ML     = Fastor::Index< M_, L_ >;
@@ -228,7 +237,10 @@ namespace Marmot::Math::Tensors {
     using ijB    = Fastor::Index< i_, j_, B_ >;
     using ijKJ   = Fastor::Index< i_, j_, K_, J_ >;
     using ijKL   = Fastor::Index< i_, j_, K_, L_ >;
+    using ijK    = Fastor::Index< i_, j_, K_ >;
     using ijL    = Fastor::Index< i_, j_, L_ >;
+    using ijM    = Fastor::Index< i_, j_, M_ >;
+    using ilK    = Fastor::Index< i_, l_, K_ >;
     using ijLm   = Fastor::Index< i_, j_, L_, m_ >;
     using ijk    = Fastor::Index< i_, j_, k_ >;
     using ijkB   = Fastor::Index< i_, j_, k_, B_ >;
@@ -264,6 +276,7 @@ namespace Marmot::Math::Tensors {
     using jkl    = Fastor::Index< j_, k_, l_ >;
     using jl     = Fastor::Index< j_, l_ >;
     using jn     = Fastor::Index< j_, n_ >;
+    using jLM    = Fastor::Index< j_, L_, M_ >;
     using k      = Fastor::Index< k_ >;
     using kA     = Fastor::Index< k_, A_ >;
     using kB     = Fastor::Index< k_, B_ >;
@@ -277,9 +290,13 @@ namespace Marmot::Math::Tensors {
     using kl     = Fastor::Index< k_, l_ >;
     using klmn   = Fastor::Index< k_, l_, m_, n_ >;
     using km     = Fastor::Index< k_, m_ >;
+    using klK    = Fastor::Index< k_, l_, K_ >;
     using l      = Fastor::Index< l_ >;
     using lB     = Fastor::Index< l_, B_ >;
     using lm     = Fastor::Index< l_, m_ >;
+    using li     = Fastor::Index< l_, i_ >;
+    using lj     = Fastor::Index< l_, j_ >;
+    using ljm    = Fastor::Index< l_, j_, m_ >;
     using m      = Fastor::Index< m_ >;
     using mij    = Fastor::Index< m_, i_, j_ >;
     using mK     = Fastor::Index< m_, K_ >;
@@ -296,9 +313,11 @@ namespace Marmot::Math::Tensors {
     using nB     = Fastor::Index< n_, B_ >;
     using nkl    = Fastor::Index< n_, k_, l_ >;
     using mo     = Fastor::Index< m_, o_ >;
+    using mMK    = Fastor::Index< m_, M_, K_ >;
     using okl    = Fastor::Index< o_, k_, l_ >;
 
     using ijklmn = Fastor::Index< i_, j_, k_, l_, m_, n_ >;
+    using ijmM   = Fastor::Index< i_, j_, m_, M_ >;
 
     using to_IJKL   = Fastor::OIndex< I_, J_, K_, L_ >;
     using to_IJkK   = Fastor::OIndex< I_, J_, k_, K_ >;
@@ -334,6 +353,7 @@ namespace Marmot::Math::Tensors {
     using to_jikL   = Fastor::OIndex< j_, i_, k_, L_ >;
     using to_jikl   = Fastor::OIndex< j_, i_, k_, l_ >;
     using to_jkiB   = Fastor::OIndex< j_, k_, i_, B_ >;
+    using to_jimL   = Fastor::OIndex< j_, i_, m_, L_ >;
     using to_AB     = Fastor::OIndex< A_, B_ >;
     using to_ABj    = Fastor::OIndex< A_, B_, j_ >;
     using to_AiBj   = Fastor::OIndex< A_, i_, B_, j_ >;
@@ -344,6 +364,10 @@ namespace Marmot::Math::Tensors {
     using to_kK     = Fastor::OIndex< k_, K_ >;
     using to_kL     = Fastor::OIndex< k_, L_ >;
     using to_ijklmn = Fastor::OIndex< i_, j_, k_, l_, m_, n_ >;
+    using to_ijK    = Fastor::OIndex< i_, j_, K_ >;
+    using to_ijM    = Fastor::OIndex< i_, j_, M_ >;
+    using to_ljk    = Fastor::OIndex< l_, j_, k_ >;
+    using to_lmjk   = Fastor::OIndex< l_, m_, j_, k_ >;
   } // namespace FastorIndices
 
   /**

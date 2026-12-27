@@ -62,7 +62,7 @@ namespace Marmot::Discretizations::Meshfree {
 
   /**
    * @brief Register a gradient-enhanced finite-strain particle with a smoothing domain (SQCNI, SNNI, ... and their
-   * NSNI variants) with the Marmot::Registry::ParticleFactory.
+   * V-NSNI variants) with the Marmot::Registry::ParticleFactory.
    * @tparam ParticleType A GradientEnhancedFiniteStrainParticleSQCNI or a class derived from it.
    * @tparam updateType   How the smoothing domain follows the deformation.
    * @param[in] name The registered name.

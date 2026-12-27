@@ -1,0 +1,244 @@
+Naturally Stabilized Nodal Integration
+======================================
+
+A nodally integrated particle evaluates the stress at one point. A deformation whose gradient vanishes there costs no
+energy, and such modes grow. The naturally stabilized nodal integration (NSNI, Hillman and Chen, *An accelerated,
+convergent, and stable nodal integration in Galerkin meshfree methods for linear and nonlinear mechanics*, IJNME 107,
+2016) charges them, with the gradients of the integrand over the particle and without a parameter to tune.
+
+There is one implementation for all particle families,
+:cpp:class:`Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI`, which extends an SQCNI or SNNI particle
+(:doc:`meshfreeparticles`), and the method is its template parameter:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 14 16 35 35
+
+   * - Method
+     - Particle names
+     - Stress gradient
+     - Use
+   * - **NSNI**
+     - ``...xNSNI/...``
+     - stored from increment to increment
+       (:cpp:class:`Marmot::Discretizations::Meshfree::NSNI::StoredStressGradient`): a stiffness
+     - elastic and hardening materials under monotonic loading; displacement particles
+   * - **V-NSNI**
+     - ``...xVNSNI/...``
+     - viscous (:cpp:class:`Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient`): a damping
+     - softening materials, and impact or cyclic loading of materials that yield; displacement and gradient-enhanced
+       particles
+
+The force
+---------
+
+The integrand of the internal force of node :math:`A` is a product of the gradient of the test function :math:`T_A` and
+the Kirchhoff stress :math:`\boldsymbol\tau`. Both are expanded to first order about the center
+:math:`\boldsymbol Y_c` of the particle, in the intermediate configuration :math:`\boldsymbol Y` (the last accepted
+state):
+
+.. math::
+
+   \frac{\partial T_A}{\partial x_i}(\boldsymbol Y) \approx \frac{\partial T_A}{\partial x_i}
+   + \frac{\partial^2 T_A}{\partial x_i\,\partial Y_L}\,(Y_L - Y_{c,L}) ,
+   \qquad
+   \tau_{ij}(\boldsymbol Y) \approx \tau_{ij} + g_{ijK}\,(Y_K - Y_{c,K}) ,
+   \qquad g_{ijK} = \frac{\partial\tau_{ij}}{\partial Y_K} .
+
+In the integral over the particle, the terms linear in :math:`\boldsymbol Y - \boldsymbol Y_c` vanish, since
+:math:`\boldsymbol Y_c` is the centroid. The product of the two constant terms is the force of the SQCNI particle. The
+product of the two linear terms is the **stabilization**,
+
+.. math::
+
+   f^\mathrm{stab}_{Aj} = D_{A,iK}\,g_{ijK} , \qquad
+   D_{A,iK} = \frac{\partial Y_J}{\partial x_i}\,\frac{\partial^2 T_A}{\partial Y_J\,\partial Y_L}\,
+   \frac{M^Y_{LK}}{J_Y} ,
+
+with the second moments of the particle domain about its centroid, pushed forward from the undeformed particle,
+
+.. math::
+
+   \boldsymbol M^Y = \int (\boldsymbol Y - \boldsymbol Y_c)\otimes(\boldsymbol Y - \boldsymbol Y_c)\,dV_Y
+   = J_Y\,\boldsymbol F_n\,\boldsymbol M_0\,\boldsymbol F_n^\mathsf{T} , \qquad J_Y = \det\boldsymbol F_n .
+
+The second gradients of the shape functions are smoothed like the first ones, from the gradients at the faces of the
+smoothing domain, and symmetrized,
+
+.. math::
+
+   \frac{\partial^2 N_B}{\partial Y_I\,\partial Y_J} \approx \mathrm{sym}\left[ \frac{1}{V_s} \sum_f
+   \frac{\partial N_B}{\partial Y_I}(\boldsymbol Y_f)\,(n_J\,dA)_f \right] .
+
+They vanish in the sum over a linear field, so the stabilization does not affect the patch test. VCI does not correct
+them. In the explicit scheme, the expansion of the momentum adds
+:math:`\rho_0\,(\partial v_i/\partial Y_J)\,(M^Y_{JK}/J_Y)\,(\partial T_A/\partial Y_K)` to the lumped momentum.
+
+Only the momentum balance is stabilized. The equations of nonlocal fields are integrated as in the SQCNI particle.
+The stress is expanded in the deformation gradient only: where it depends on a nonlocal field as well, the gradient of
+this field is not included in :math:`\boldsymbol g`.
+
+The stress gradient
+-------------------
+
+What remains is the stress gradient :math:`\boldsymbol g` at the end of the increment. Both methods have the form
+
+.. math::
+
+   g_{ijK} = \hat g_{ijK} + \mathbb C_{ijmM}\,H_{mMK} , \qquad
+   H_{mMK} = \sum_B \Delta q_{Bm}\,\frac{\partial^2 N_B}{\partial Y_M\,\partial Y_K} ,
+
+with the second gradient :math:`\boldsymbol H` of the displacement increment, a part :math:`\hat{\boldsymbol g}` that is
+**carried over** from the last accepted state, and a **modulus** :math:`\mathbb C`.
+
+**NSNI** integrates the stress gradient like a hypoelastic stress. It is stored, rotates with the particle and grows by
+the material tangent,
+
+.. math::
+
+   \hat g_{ijK} = \Delta R_{ik}\,g^n_{klK}\,\Delta R_{jl} , \qquad
+   \mathbb C = \frac{\partial\boldsymbol\tau}{\partial\Delta\boldsymbol F} ,
+
+with the rotation :math:`\Delta\boldsymbol R` of the polar decomposition of :math:`\Delta\boldsymbol F`. For a linear
+material, it is the gradient of the stress itself, however the deformation is divided into increments.
+
+The stored stress gradient does not follow the yield surface, though. If a second gradient builds up while the particle
+is elastic and decays while it yields, it is stored with the elastic tangent :math:`\mathbb C^\mathrm{e}` and released
+with the smaller elastoplastic one :math:`\mathbb C^\mathrm{ep}`. For small strains, the stabilization then returns
+
+.. math::
+
+   \frac{1}{2}\,\boldsymbol H : \left( \mathbb C^\mathrm{e} - \mathbb C^\mathrm{ep} \right) : \boldsymbol H
+
+more work than was put in (the last indices of the two :math:`\boldsymbol H` are contracted with
+:math:`\boldsymbol M^Y/J_Y`), with a hardening material as well as with a softening one. In the opposite order, the same
+amount is lost. A monotonic loading has few such cycles, an impact has many. Watch the state ``NSNI work``: a negative
+value means that the stabilization has created energy.
+
+**V-NSNI** stores no stress gradient. It charges the *rate* of the second gradient, with the stiffness of the material
+over a relaxation time :math:`\theta`,
+
+.. math::
+
+   \hat{\boldsymbol g} = \boldsymbol 0 , \qquad \mathbb C = \frac{\theta}{\Delta t}\,\mathbb C^+_n .
+
+:math:`\mathbb C^+_n` is the positive part of the material tangent at the last accepted state: the tangent as a matrix
+of the pairs of indices, symmetrized, with the negative eigenvalues set to zero (``NSNI::positivePartOfNextTangent``).
+The stabilization therefore vanishes with the stiffness of the material, holds no force in an open crack, and
+dissipates: its power is a quadratic form of :math:`\boldsymbol H` without negative eigenvalues. :math:`\mathbb C^+_n`
+keeps the orientation of the last accepted state, so the stabilization is objective and independent of the size of the
+time increments as long as the particle rotates little in each of them.
+
+The relaxation time is a time scale, not a parameter to calibrate. In the explicit scheme, its default is the time a
+longitudinal wave takes through the particle,
+
+.. math::
+
+   \theta = \frac{h}{c} , \qquad h^2 = \frac{12\,\mathrm{tr}\boldsymbol M_0}{n_\mathrm{dim}\,V_0} , \qquad
+   \rho_0\,c^2 = \max_k \frac{\partial\tau_{kk}}{\partial\Delta F_{kk}} ,
+
+with the tangent of the undeformed material; :math:`h` is the edge length of a square or a cube.
+
+In the **implicit scheme**, :math:`\theta` has to be set with the property ``NSNI relaxation time``; a particle without
+it is refused. The time of a wave is so short against the time in which a quasi-static loading grows that
+:math:`(\theta/\Delta t)\,\mathbb C^+_n` would vanish and leave the particle without a stabilization. Time is a parameter
+of the loading here, and :math:`\theta` is set relative to it,
+
+.. math::
+
+   \theta = \kappa\,\frac{f}{E}\,\frac{\ell}{v} , \qquad \kappa \approx 1 ,
+
+with the strength :math:`f` and Young's modulus :math:`E` of the material, the velocity :math:`v` of the loading and the
+width :math:`\ell` of the zone in which the deformation localizes. For a nonlocal material, :math:`\ell` is its length;
+for a bar that necks, half the width of the bar. The localized deformation strains this zone at the rate :math:`v/\ell`,
+and a pattern that grows at the same rate causes a stress of the order of :math:`f`: enough to suppress it. The width is
+not the size of the particles, so :math:`\theta` does not change with it.
+
+The implicit scheme with V-NSNI therefore needs a loading with a known velocity. With an arc length control, the
+pseudo-time nearly stops after the peak load, and the damping acts like a stiff penalty.
+
+Tangent
+-------
+
+The stiffness of the stabilization is
+
+.. math::
+
+   \frac{\partial f^\mathrm{stab}_{Aj}}{\partial \Delta q_{Bm}} =
+   D_{A,iK}\,\mathbb C_{ijmM}\,\frac{\partial^2 N_B}{\partial Y_M\,\partial Y_K}
+   - \frac{\partial Y_L}{\partial x_i}\,\frac{\partial N_B}{\partial Y_L}\,D_{A,mK}\,g_{ijK} .
+
+For V-NSNI it is complete, since :math:`\mathbb C^+_n` does not change within the increment. For NSNI it is approximate:
+the derivatives of the material tangent, which the material interface does not provide, and of the rotation
+:math:`\Delta\boldsymbol R` are omitted.
+
+Explicit dynamics
+-----------------
+
+NSNI adds a stiffness :math:`\boldsymbol K^\mathrm{stab}` and V-NSNI a damping :math:`\boldsymbol C`. Both lower the
+critical time step, the damping the more, the larger the second gradients of the shape functions are: choose the support
+wide enough that a stretched particle keeps its cover of kernel functions. The explicit scheme takes the damping at the
+velocity of the last half step, and is stable for
+
+.. math::
+
+   \lambda_\mathrm{max}\left( \Delta t^2\,\boldsymbol M^{-1}\boldsymbol K
+   + 2\,\Delta t\,\boldsymbol M^{-1}\boldsymbol C \right) \le 4 .
+
+A particle tells the visitor of its stiffness which of the two its stabilization is
+(``StiffnessVisitor::setSecondGradientsAreDamping``), and ``addBoundOfAbsoluteStiffnessTimes`` returns the bounds of
+:math:`\boldsymbol K` and :math:`\boldsymbol C` separately (:doc:`meshfreeparticles`). They bound the stiffness of the
+section above, for NSNI without the omitted derivatives.
+
+Properties and state variables
+------------------------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Property
+     - Meaning
+     - Default
+   * - ``NSNI relaxation time``
+     - V-NSNI only: the relaxation time :math:`\theta`
+     - :math:`h/c` in the explicit scheme; none in the implicit scheme, where it has to be set
+
+The property follows those of the SQCNI particle. The state variables follow them as well:
+
+.. list-table::
+   :header-rows: 1
+
+   * - State
+     - Meaning
+   * - ``NSNI stress gradient``
+     - :math:`\partial\tau_{ij}/\partial x_k` at the index :math:`k + n_\mathrm{dim}\,(j + n_\mathrm{dim}\,i)`
+   * - ``NSNI work``
+     - the work of the stabilization forces, summed over the increments, with the mean of the forces at both ends of an
+       increment. For NSNI it is the energy stored in the stabilization as long as the particle is elastic; once it
+       yields or softens, the energy lost or created by the change of its tangent is included. For V-NSNI it is the
+       energy dissipated by the stabilization.
+
+Adding another stress gradient
+------------------------------
+
+A method is a class template of the spatial dimension with the members of ``NSNI::StoredStressGradient``:
+``carriedOver()`` and ``modulus()`` give the two parts of the stress gradient, ``isDamping`` tells which of the two
+bounds of the time step it belongs to, and ``startIncrement()`` and ``finishIncrement()`` handle the ``nStateVars``
+state variables of its own, which ``initialize()`` sets if there are any (see ``NSNI::ViscousStressGradient``).
+``checkPropertiesOfImplicitScheme()`` refuses a particle whose properties are not set for the implicit scheme.
+``ParticleSQCNIxNSNI< DisplacementParticleSQCNI< 2, 4 >, NSNI::MyStressGradient >`` is then a particle with it, to be
+registered under a name of its own.
+
+Implementation
+--------------
+
+.. doxygenclass:: Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI
+   :allow-dot-graphs:
+
+.. doxygenclass:: Marmot::Discretizations::Meshfree::NSNI::StoredStressGradient
+   :allow-dot-graphs:
+   :members:
+
+.. doxygenclass:: Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient
+   :allow-dot-graphs:
+   :members:
