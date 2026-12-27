@@ -265,7 +265,7 @@ namespace Marmot::Discretizations::Meshfree {
      * @brief Explicit scheme: the internal force of GradientEnhancedFiniteStrainParticle::computePhysicsKernelsExplicit
      * plus the NSNI stabilization of the displacement rows, @f$ \partial^2 T_A/\partial x_i\partial Y_J\,
      * M^Y_{JK}/J_Y\;\partial\tau_{ij}/\partial Y_K @f$, with the stress gradient of the last increment. A deactivated
-     * particle (Particle::deactivate()) adds nothing.
+     * particle (Particle::deactivate()) adds the nonlocal rows only.
      * @param[in,out] fInt Internal force vector, node by node; the contribution is added.
      */
     void computePhysicsKernelsExplicit( double* fInt ) override;
@@ -535,10 +535,9 @@ namespace Marmot::Discretizations::Meshfree {
     using mMK  = Index< m_, M_, K_ >;
     using ijK  = Fastor::Index< i_, j_, K_ >;
 
+    ParentPointParticle::computePhysicsKernelsExplicit( fInt );
     if ( this->isDeactivated() )
       return;
-
-    ParentPointParticle::computePhysicsKernelsExplicit( fInt );
 
     constexpr int nodeBlockSize = nDim + nNonlocal;
 

@@ -174,8 +174,9 @@ namespace Marmot::Discretizations::MaterialPoints {
     this->response.dL             = response3D.L - state->localField;
     this->response.nonLocalRadius = response3D.nonLocalRadius;
 
-    state->localField = response3D.L;
-    state->stress     = response3D.tau;
+    state->localField     = response3D.L;
+    state->stress         = response3D.tau;
+    state->nonlocalRadius = response3D.nonLocalRadius;
 
     const auto& I = Spatial3D::I;
 
