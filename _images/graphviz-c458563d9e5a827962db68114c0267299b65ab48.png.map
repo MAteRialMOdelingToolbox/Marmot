@@ -1,0 +1,7 @@
+<map id="%1" name="%1">
+<area shape="rect" id="node1" title="Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; SQCNIParticle, StressGradient &gt;" alt="" coords="100,101,1007,149"/>
+<area shape="rect" id="node3" title="SQCNIParticle" alt="" coords="474,197,633,245"/>
+<area shape="poly" id="edge1" title="public&#45;inheritance" alt="" coords="555,148,556,184,551,180,552,152"/>
+<area shape="rect" id="node2" title="Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; SQCNIParticle, StressGradient &gt;::SavedStabilization" alt="" coords="5,5,1102,53"/>
+<area shape="poly" id="edge2" title="usage" alt="" coords="555,52,556,87,551,84,552,56"/>
+</map>

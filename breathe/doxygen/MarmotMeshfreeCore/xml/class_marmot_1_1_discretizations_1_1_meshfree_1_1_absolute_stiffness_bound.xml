@@ -27,7 +27,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="83" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="83" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="89" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="89" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -44,7 +44,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="178" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="178" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="195" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="195" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a88bc157b6d75690d8f4b6910bc0d7a20" prot="private" static="no" mutable="no">
         <type>const int</type>
@@ -59,7 +59,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="179" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="179" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="196" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="196" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1af5b84e44bbe12e6947d04ce0897dfd9e" prot="private" static="no" mutable="no">
         <type>double *</type>
@@ -68,13 +68,43 @@
         <name>_bound</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::_bound</qualifiedname>
         <briefdescription>
-<para>the bound, column-major </para>
+<para>the bound of the stiffness, column-major </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="180" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="180" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="197" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="197" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1ae94bcb044a81f9ed6db0724828dc911e" prot="private" static="no" mutable="no">
+        <type>double *</type>
+        <definition>double* Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound&lt; nDim &gt;::_boundOfDamping</definition>
+        <argsstring></argsstring>
+        <name>_boundOfDamping</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::_boundOfDamping</qualifiedname>
+        <briefdescription>
+<para>the bound of the damping, column-major </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="198" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="198" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a899b3222b1362c0695f5581c51bfdab9" prot="private" static="no" mutable="no">
+        <type>const double</type>
+        <definition>const double Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound&lt; nDim &gt;::_dT</definition>
+        <argsstring></argsstring>
+        <name>_dT</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::_dT</qualifiedname>
+        <briefdescription>
+<para>the time increment the stiffness is described for </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="199" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="199" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a28f18f8fa00a7b7eec51022b2d87eb1b" prot="private" static="no" mutable="no">
         <type>int</type>
@@ -90,7 +120,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="181" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="181" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="200" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="200" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1ac2e369754a229500def83d4eab9e783f" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -106,7 +136,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="182" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="182" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="201" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="201" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a25cdc436e5264ecce1f65c68de43a5ce" prot="private" static="no" mutable="no">
         <type>std::vector&lt; Moments &gt;</type>
@@ -117,18 +147,18 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>entry <formula id="244">$ c\, n_{\text{dof/node}} + k $</formula> </para>
+<para>entry <formula id="258">$ c\, n_{\text{dof/node}} + k $</formula> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="183" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="183" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="202" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="202" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a1631fd1b428396c2518bbde36fa6b08d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a08d3d3c7a5fcb973fa7216c4390bb5e9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
         <definition>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound&lt; nDim &gt;::AbsoluteStiffnessBound</definition>
-        <argsstring>(const double *columnWeights, int nColumns, double *bound)</argsstring>
+        <argsstring>(const double *columnWeights, int nColumns, double *bound, double *boundOfDamping, double dT)</argsstring>
         <name>AbsoluteStiffnessBound</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::AbsoluteStiffnessBound</qualifiedname>
         <param>
@@ -143,6 +173,14 @@
           <type>double *</type>
           <declname>bound</declname>
         </param>
+        <param>
+          <type>double *</type>
+          <declname>boundOfDamping</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>dT</declname>
+        </param>
         <briefdescription>
 <para>A bound to be added to <computeroutput>bound</computeroutput>, for the weights <computeroutput>columnWeights</computeroutput>. </para>
         </briefdescription>
@@ -152,7 +190,7 @@
 <parametername direction="in">columnWeights</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The nonnegative weights <formula id="236">$ \boldsymbol{W} $</formula>, column-major, (nNodes nDofPerNode) x nColumns, in the dof order of the particle. </para>
+<para>The nonnegative weights <formula id="250">$ \boldsymbol{W} $</formula>, column-major, (nNodes nDofPerNode) x nColumns, in the dof order of the particle. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -168,7 +206,23 @@
 <parametername direction="inout">bound</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The bound, column-major, (nNodes nDofPerNode) x nColumns; the bound of every row is added. </para>
+<para>The bound of the stiffness, column-major, (nNodes nDofPerNode) x nColumns; the bound of every row is added. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="inout">boundOfDamping</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The bound of the damping, likewise. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">dT</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The time increment the stiffness is described for. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -176,7 +230,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="92" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="92" bodyend="95"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="101" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="101" bodyend="112"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a82f1d4575f5bbebaffe338326a9aa1fe" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -275,7 +329,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="108" column="10"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="125" column="10"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a7a8aaba0a83f6ebae0104ecbbb8edd46" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -301,7 +355,7 @@
           <declname>df_dIncrementSecondGradient</declname>
         </param>
         <briefdescription>
-<para>Add the bound of the rows of node <computeroutput>A:</computeroutput> <formula id="237">$ (|\boldsymbol{K}|\boldsymbol{W})_{Ai,c} $</formula> for all components <formula id="16">$ i $</formula> and columns <formula id="238">$ c $</formula>. </para>
+<para>Add the bound of the rows of node <computeroutput>A:</computeroutput> <formula id="251">$ (|\boldsymbol{K}|\boldsymbol{W})_{Ai,c} $</formula> for all components <formula id="16">$ i $</formula> and columns <formula id="252">$ c $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -341,7 +395,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="123" column="10"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="140" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -424,7 +478,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="139" column="10"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="156" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -458,8 +512,8 @@
           <declname>moments</declname>
         </param>
         <briefdescription>
-<para>Add the moments of one node: <formula id="239">$ w \|\boldsymbol{g}\| $</formula> and  <formula id="240">$ w\, \boldsymbol{g}
-\boldsymbol{g}^T / \|\boldsymbol{g}\| $</formula> (nothing for <formula id="241">$ \boldsymbol{g} = \boldsymbol{0} $</formula>). </para>
+<para>Add the moments of one node: <formula id="253">$ w \|\boldsymbol{g}\| $</formula> and  <formula id="254">$ w\, \boldsymbol{g}
+\boldsymbol{g}^T / \|\boldsymbol{g}\| $</formula> (nothing for <formula id="255">$ \boldsymbol{g} = \boldsymbol{0} $</formula>). </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -508,7 +562,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="166" column="17"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="183" column="17"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a7088f0fc62fbd5915d747f1117305bdb" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Eigen::Matrix&lt; double, <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a6c82c6b4c717f1600e15c3d15ddcc4fd" kindref="member">nSym</ref>, 1 &gt;</type>
@@ -521,7 +575,7 @@
           <declname>d2N_dYdY</declname>
         </param>
         <briefdescription>
-<para>The independent components <formula id="242">$ (l, m), l \le m $</formula> of a symmetric second gradient. </para>
+<para>The independent components <formula id="256">$ (l, m), l \le m $</formula> of a symmetric second gradient. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -529,31 +583,32 @@
 <parametername direction="in">d2N_dYdY</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The second gradient of one node, entry <formula id="108">$ l\, n_{\text{dim}} + m $</formula>. </para>
+<para>The second gradient of one node, entry <formula id="111">$ l\, n_{\text{dim}} + m $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The nSym components, in the order <formula id="243">$ (0,0), (0,1), \ldots, (1,1), \ldots $</formula>. </para>
+<simplesect kind="return"><para>The nSym components, in the order <formula id="257">$ (0,0), (0,1), \ldots, (1,1), \ldots $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="176" column="26"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="193" column="26"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Bounds the absolute value of a particle&apos;s stiffness times nonnegative weights, <formula id="222">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula>, from the stiffness it describes node by node, without forming it. </para>
+<para>Bounds the absolute value of a particle&apos;s stiffness and of its damping times nonnegative weights, <formula id="233">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula> and <formula id="234">$ |\boldsymbol{C}|\, \boldsymbol{W} $</formula>, from the stiffness it describes node by node, without forming it. </para>
     </briefdescription>
     <detaileddescription>
-<para>What a critical time step needs from a stiffness is a bound of its spectral radius, e.g. the Collatz-Wielandt bound, <formula id="223">$ \max_i (|\boldsymbol{K}|\boldsymbol{w})_i / w_i $</formula> for positive weights <formula id="224">$ \boldsymbol{w} $</formula>. The stiffness of a particle with <formula id="84">$ n $</formula> nodes has <formula id="82">$ n^2 $</formula> blocks; this bound of <formula id="225">$ |\boldsymbol{K}|\boldsymbol{W} $</formula> costs <formula id="226">$ O(n) $</formula>: the rows of node <formula id="1">$ A $</formula> are linear in the shape functions of the other node <formula id="80">$ B $</formula> (see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor" kindref="compound">StiffnessVisitor</ref>), and the sum over <formula id="80">$ B $</formula> is taken from a few weighted moments of the shape functions, computed once per particle (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a82f1d4575f5bbebaffe338326a9aa1fe" kindref="member">visitShapeFunctions()</ref>). Row <formula id="16">$ i $</formula> of node <formula id="1">$ A $</formula>, column component <formula id="88">$ k $</formula>, with the weights <formula id="227">$ w_B $</formula> of component <formula id="88">$ k $</formula> of the nodes and the factors <formula id="228">$ a = \partial f_{Ai}/\partial \Delta q_k $</formula>, <formula id="155">$ \boldsymbol{b} $</formula> (its gradient factors) and <formula id="229">$ \boldsymbol{h} $</formula> (its second-gradient factors):      <formula id="230">\[  \sum_B |K_{Ai,Bk}|\, w_B \le |a| \sum_B w_B |N_B|
+<para>What a critical time step needs from a stiffness is a bound of its spectral radius, e.g. the Collatz-Wielandt bound, <formula id="235">$ \max_i (|\boldsymbol{K}|\boldsymbol{w})_i / w_i $</formula> for positive weights <formula id="236">$ \boldsymbol{w} $</formula>. The stiffness of a particle with <formula id="87">$ n $</formula> nodes has <formula id="85">$ n^2 $</formula> blocks; this bound of <formula id="237">$ |\boldsymbol{K}|\boldsymbol{W} $</formula> costs <formula id="238">$ O(n) $</formula>: the rows of node <formula id="1">$ A $</formula> are linear in the shape functions of the other node <formula id="80">$ B $</formula> (see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor" kindref="compound">StiffnessVisitor</ref>), and the sum over <formula id="80">$ B $</formula> is taken from a few weighted moments of the shape functions, computed once per particle (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a82f1d4575f5bbebaffe338326a9aa1fe" kindref="member">visitShapeFunctions()</ref>). Row <formula id="16">$ i $</formula> of node <formula id="1">$ A $</formula>, column component <formula id="91">$ k $</formula>, with the weights <formula id="239">$ w_B $</formula> of component <formula id="91">$ k $</formula> of the nodes and the factors <formula id="240">$ a = \partial f_{Ai}/\partial \Delta q_k $</formula>, <formula id="166">$ \boldsymbol{b} $</formula> (its gradient factors) and <formula id="241">$ \boldsymbol{h} $</formula> (its second-gradient factors):      <formula id="242">\[  \sum_B |K_{Ai,Bk} + C_{Ai,Bk} / \Delta t|\, w_B \le |a| \sum_B w_B |N_B|
   + \sqrt{ \sum_B w_B \|\boldsymbol{g}_B\| \; \boldsymbol{b}^T \Big( \sum_B
     \frac{w_B}{\|\boldsymbol{g}_B\|} \boldsymbol{g}_B \boldsymbol{g}_B^T \Big) \boldsymbol{b} }
   + (\text{the same for } \boldsymbol{h} \text{ and the second gradients}),
-\]</formula> with <formula id="231">$ \boldsymbol{g}_B = \partial N_B / \partial \boldsymbol{Y} $</formula>. The first term is exact; the others are the Cauchy-Schwarz inequality over the nodes,   <formula id="232">$ \sum_B w_B |\boldsymbol{b}\cdot\boldsymbol{g}_B| \le
+\]</formula> with <formula id="243">$ \boldsymbol{g}_B = \partial N_B / \partial \boldsymbol{Y} $</formula>. The first term is exact; the others are the Cauchy-Schwarz inequality over the nodes,   <formula id="244">$ \sum_B w_B |\boldsymbol{b}\cdot\boldsymbol{g}_B| \le
 \sqrt{\sum_B w_B \|\boldsymbol{g}_B\|} \sqrt{\sum_B w_B (\boldsymbol{b}\cdot\boldsymbol{g}_B)^2 /
-\|\boldsymbol{g}_B\|} $</formula>, which keeps the directions of the gradients: it is exact if all gradients are parallel, and <formula id="233">$ 2/\sqrt{3} $</formula> times the exact sum ( <formula id="234">$ \pi/(2\sqrt{2}) $</formula> in 2D) if their directions are spread evenly. The terms are added by the triangle inequality. The bound holds for every stiffness of the form of <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor" kindref="compound">StiffnessVisitor</ref>, symmetric or not; the second gradients of the shape functions must be symmetric (their symmetric components are used).</para>
-<para>A host uses it through <ref refid="_marmot_particle_stiffness_visitors_8h_1a3d65119bd6c2ee382e8727acb4941ebe" kindref="member">addBoundOfAbsoluteStiffnessTimes()</ref>.</para>
+\|\boldsymbol{g}_B\|} $</formula>, which keeps the directions of the gradients: it is exact if all gradients are parallel, and <formula id="245">$ 2/\sqrt{3} $</formula> times the exact sum ( <formula id="246">$ \pi/(2\sqrt{2}) $</formula> in 2D) if their directions are spread evenly. The terms are added by the triangle inequality. They bound the stiffness; the last one, the stabilization, bounds the damping over the time increment if the particle describes it as one (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor_1a149b1f96759a9534838965a43657430e" kindref="member">StiffnessVisitor::setSecondGradientsAreDamping()</ref>): the two are kept apart, because the scheme that integrates them treats them differently. An explicit scheme takes the damping with the velocity of the increment before, and is stable for  <formula id="247">$ \lambda_\mathrm{max}( \Delta t^2 \boldsymbol{M}^{-1}\boldsymbol{K} +
+2 \Delta t\, \boldsymbol{M}^{-1}\boldsymbol{C} ) \le 4 $</formula>. The bound holds for every stiffness of the form of <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor" kindref="compound">StiffnessVisitor</ref>, symmetric or not; the second gradients of the shape functions must be symmetric (their symmetric components are used).</para>
+<para>A host uses it through <ref refid="_marmot_particle_stiffness_visitors_8h_1a7d36dc537eea701ce290fe18283e4457" kindref="member">addBoundOfAbsoluteStiffnessTimes()</ref>.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>nDim</parametername>
@@ -589,18 +644,22 @@
         <link refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor"/>
       </node>
     </collaborationgraph>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="80" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="80" bodyend="191"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="86" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="86" bodyend="210"/>
     <listofallmembers>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1af5b84e44bbe12e6947d04ce0897dfd9e" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound</scope><name>_bound</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1ae94bcb044a81f9ed6db0724828dc911e" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound</scope><name>_boundOfDamping</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1ac49ed13692a727ec005da51339fab21e" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound</scope><name>_columnWeights</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a899b3222b1362c0695f5581c51bfdab9" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound</scope><name>_dT</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a25cdc436e5264ecce1f65c68de43a5ce" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound</scope><name>_moments</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a88bc157b6d75690d8f4b6910bc0d7a20" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound</scope><name>_nColumns</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a28f18f8fa00a7b7eec51022b2d87eb1b" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound</scope><name>_nDof</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor_1affe55a5a00a5d3c64e4beab28f551e31" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound</scope><name>_secondGradientsAreDamping</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1ac2e369754a229500def83d4eab9e783f" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound</scope><name>_withSecondGradients</name></member>
-      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a1631fd1b428396c2518bbde36fa6b08d" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound</scope><name>AbsoluteStiffnessBound</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a08d3d3c7a5fcb973fa7216c4390bb5e9" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound</scope><name>AbsoluteStiffnessBound</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a6438468c1194e67fc3b181a5c777b665" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound</scope><name>addBoundOfRowsOfNode</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a86e744b8e76f308c56d4ca15a4f8054d" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound</scope><name>addMoments</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a6c82c6b4c717f1600e15c3d15ddcc4fd" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound</scope><name>nSym</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor_1a149b1f96759a9534838965a43657430e" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound</scope><name>setSecondGradientsAreDamping</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a7088f0fc62fbd5915d747f1117305bdb" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound</scope><name>symmetricComponents</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a82f1d4575f5bbebaffe338326a9aa1fe" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound</scope><name>visitShapeFunctions</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a7a8aaba0a83f6ebae0104ecbbb8edd46" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound</scope><name>visitStiffnessOfNode</name></member>

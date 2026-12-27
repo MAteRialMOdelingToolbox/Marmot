@@ -13,6 +13,7 @@
     <includedby refid="_generic_particle_8h" local="yes">/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericParticle.h</includedby>
     <includedby refid="_generic_s_d_i_particle_8h" local="yes">/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/GenericSDIParticle.h</includedby>
     <includedby refid="_marmot_particle_library_8h" local="yes">/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleLibrary.h</includedby>
+    <includedby refid="_marmot_particle_s_q_c_n_ix_n_s_n_i_8h" local="yes">/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h</includedby>
     <includedby refid="_marmot_particle_section_integrals_8h" local="yes">/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSectionIntegrals.h</includedby>
     <includedby refid="_marmot_particle_stiffness_8h" local="yes">/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h</includedby>
     <includedby refid="_marmot_particle_stiffness_visitors_8h" local="yes">/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h</includedby>
@@ -90,32 +91,40 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
       </node>
       <node id="4">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleLibrary.h</label>
         <link refid="_marmot_particle_library_8h_source"/>
       </node>
       <node id="5">
+        <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h</label>
+        <link refid="_marmot_particle_s_q_c_n_ix_n_s_n_i_8h_source"/>
+      </node>
+      <node id="6">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSectionIntegrals.h</label>
         <link refid="_marmot_particle_section_integrals_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="6">
+      <node id="7">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h</label>
         <link refid="_marmot_particle_stiffness_8h_source"/>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="7" relation="include">
+        <childnode refid="6" relation="include">
         </childnode>
-      </node>
-      <node id="7">
-        <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h</label>
-        <link refid="_marmot_particle_stiffness_visitors_8h"/>
         <childnode refid="8" relation="include">
         </childnode>
       </node>
       <node id="8">
+        <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h</label>
+        <link refid="_marmot_particle_stiffness_visitors_8h"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
         <label>/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h</label>
         <link refid="_marmot_particle_testing_8h_source"/>
       </node>
@@ -344,26 +353,24 @@
 <codeline lineno="609"><highlight class="normal"></highlight></codeline>
 <codeline lineno="615" refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a530d8f71283085ede245ef4626a223a1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a530d8f71283085ede245ef4626a223a1" kindref="member">isDeactivated</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_deactivated<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal"><sp/>&amp;&amp;<sp/>*_deactivated<sp/>!=<sp/>0.0;<sp/>}</highlight></codeline>
 <codeline lineno="616"><highlight class="normal"></highlight></codeline>
-<codeline lineno="617"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">protected</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="619" refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a8c2a3ea986cd5e987854c3aab6da97a0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a8c2a3ea986cd5e987854c3aab6da97a0" kindref="member">deactivationStateName</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;deactivated&quot;</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="620"><highlight class="normal"></highlight></codeline>
-<codeline lineno="628" refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a35c14cf5ce1997606ed6f31a52860496" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a35c14cf5ce1997606ed6f31a52860496" kindref="member">numberOfStateVarsWithDeactivation</ref>(<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>nStateVarsOfTheRest<sp/>)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>nStateVarsOfTheRest<sp/>+<sp/>1;<sp/>}</highlight></codeline>
+<codeline lineno="624" refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aea8e368419683d587475f82fbfe29bfa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aea8e368419683d587475f82fbfe29bfa" kindref="member">checkImplicitIncrementIsPossible</ref>()</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="625"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="626"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a530d8f71283085ede245ef4626a223a1" kindref="member">isDeactivated</ref>()<sp/>)</highlight></codeline>
+<codeline lineno="627"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::logic_error(<sp/></highlight><highlight class="stringliteral">&quot;the<sp/>particle<sp/>is<sp/>deactivated;<sp/>a<sp/>deactivated<sp/>particle<sp/>takes<sp/>explicit<sp/>increments<sp/>only&quot;</highlight><highlight class="normal"><sp/>);</highlight></codeline>
+<codeline lineno="628"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="629"><highlight class="normal"></highlight></codeline>
-<codeline lineno="638" refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ace2766e3a4c664f81c72d85e53efef58" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ace2766e3a4c664f81c72d85e53efef58" kindref="member">assignDeactivationStateVar</ref>(<sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal">*<sp/>stateVars,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>nStateVars<sp/>)</highlight></codeline>
-<codeline lineno="639"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="640"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>_deactivated<sp/>=<sp/>stateVars<sp/>+<sp/>nStateVars<sp/>-<sp/>1;</highlight></codeline>
-<codeline lineno="641"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>nStateVars<sp/>-<sp/>1;</highlight></codeline>
-<codeline lineno="642"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="643"><highlight class="normal"></highlight></codeline>
-<codeline lineno="649" refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1acb34f5944589f8177c460e3fc6d4ad58" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Marmot::Utilities::StateView<sp/><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1acb34f5944589f8177c460e3fc6d4ad58" kindref="member">deactivationStateView</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{<sp/>_deactivated,<sp/>1<sp/>};<sp/>}</highlight></codeline>
-<codeline lineno="650"><highlight class="normal"></highlight></codeline>
-<codeline lineno="656" refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ae0a2d430f8d5488e27be2773cb06e09e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ae0a2d430f8d5488e27be2773cb06e09e" kindref="member">refuseIfDeactivated</ref>(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>method<sp/>)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
-<codeline lineno="657"><highlight class="keyword"><sp/><sp/><sp/><sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="658"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a530d8f71283085ede245ef4626a223a1" kindref="member">isDeactivated</ref>()<sp/>)</highlight></codeline>
-<codeline lineno="659"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>std::logic_error(</highlight></codeline>
-<codeline lineno="660"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string(<sp/>method<sp/>)<sp/>+</highlight></codeline>
-<codeline lineno="661"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;:<sp/>the<sp/>particle<sp/>is<sp/>deactivated;<sp/>a<sp/>deactivated<sp/>particle<sp/>takes<sp/>explicit<sp/>increments<sp/>only.&quot;</highlight><highlight class="normal"><sp/>);</highlight></codeline>
-<codeline lineno="662"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="630"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">protected</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="632" refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a8c2a3ea986cd5e987854c3aab6da97a0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a8c2a3ea986cd5e987854c3aab6da97a0" kindref="member">deactivationStateName</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;deactivated&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="633"><highlight class="normal"></highlight></codeline>
+<codeline lineno="641" refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a35c14cf5ce1997606ed6f31a52860496" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a35c14cf5ce1997606ed6f31a52860496" kindref="member">numberOfStateVarsWithDeactivation</ref>(<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>nStateVarsOfTheRest<sp/>)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>nStateVarsOfTheRest<sp/>+<sp/>1;<sp/>}</highlight></codeline>
+<codeline lineno="642"><highlight class="normal"></highlight></codeline>
+<codeline lineno="651" refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ace2766e3a4c664f81c72d85e53efef58" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ace2766e3a4c664f81c72d85e53efef58" kindref="member">assignDeactivationStateVar</ref>(<sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal">*<sp/>stateVars,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>nStateVars<sp/>)</highlight></codeline>
+<codeline lineno="652"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="653"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>_deactivated<sp/>=<sp/>stateVars<sp/>+<sp/>nStateVars<sp/>-<sp/>1;</highlight></codeline>
+<codeline lineno="654"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>nStateVars<sp/>-<sp/>1;</highlight></codeline>
+<codeline lineno="655"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="656"><highlight class="normal"></highlight></codeline>
+<codeline lineno="662" refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1acb34f5944589f8177c460e3fc6d4ad58" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Marmot::Utilities::StateView<sp/><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1acb34f5944589f8177c460e3fc6d4ad58" kindref="member">deactivationStateView</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{<sp/>_deactivated,<sp/>1<sp/>};<sp/>}</highlight></codeline>
 <codeline lineno="663"><highlight class="normal"></highlight></codeline>
 <codeline lineno="677" refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ac83ebfa2c567451faedaddd9eb1ca4d7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ac83ebfa2c567451faedaddd9eb1ca4d7" kindref="member">interpolationVectorLinearizedAboutCenter</ref>(<sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal">*<sp/><sp/><sp/><sp/><sp/><sp/><sp/>vec,</highlight></codeline>
 <codeline lineno="678"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal">*<sp/>N,</highlight></codeline>

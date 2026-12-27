@@ -42,8 +42,9 @@ life cycle of a particle") with the same calls, and these do the following.
    it cannot turn inside out.
 
 ``computePhysicsKernelsExplicit(fInt)``
-   Adds nothing on the displacement rows: no stress, no internal force, and for an NSNI particle no stabilization. On
-   the rows of a nonlocal field it adds what an active particle adds, with the local field it had at the deactivation,
+   Adds nothing on the displacement rows: no stress, no internal force, and for an NSNI or V-NSNI particle no
+   stabilization. On the rows of a nonlocal field it adds what an active particle adds, with the local field it had at
+   the deactivation,
 
    .. math::
 
@@ -127,12 +128,12 @@ Only the particles with the explicit path hold the entry, and can be deactivated
 
    * - Particles
      - Deactivation
-   * - ``GradientEnhancedFiniteStrain...`` and ``GradientEnhanced6FiniteStrain...``: point, SQCNI and SQCNIxNSNI in
-       plane strain and 3D, SQCNIxNSNI axisymmetric (:doc:`gradientenhancedfinitestrainparticle`)
+   * - ``GradientEnhancedFiniteStrain...`` and ``GradientEnhanced6FiniteStrain...``: all particles
+       (:doc:`gradientenhancedfinitestrainparticle`)
      - yes
-   * - ``Displacement...xNSNI`` (:doc:`displacementparticle`)
+   * - ``Displacement...``: all particles but the SDI ones (:doc:`displacementparticle`)
      - yes
-   * - ``Displacement/.../Point``, ``DisplacementSQCNI...``, ``Displacement...xSDI``
+   * - ``Displacement...xSDI``
      - no: they have no explicit path, and ``deactivate()`` throws ``std::logic_error``
 
 What is shared, and what a particle family does
@@ -141,7 +142,7 @@ What is shared, and what a particle family does
 The particle interface, ``MarmotParticle.h``, holds what all particles share: ``deactivate()`` and ``isDeactivated()``,
 the entry of the state (``numberOfStateVarsWithDeactivation()``, ``assignDeactivationStateVar()``,
 ``deactivationStateView()``, ``deactivationStateName``), the refusal of an implicit increment
-(``refuseIfDeactivated()``) and the motion of the particle's own points with its center
+(``checkImplicitIncrementIsPossible()``) and the motion of the particle's own points with its center
 (``interpolationVectorLinearizedAboutCenter()``). The rest belongs to the kinematics of each family, which is its own.
 To let a new particle family be deactivated:
 
@@ -150,13 +151,12 @@ To let a new particle family be deactivated:
    of the particle, and answer ``getStateView()`` for ``deactivationStateName``;
 #. interpolate the displacement increment at the center only: the interpolation of a deactivated particle keeps
    :math:`\Delta\boldsymbol{u}` and discards its gradient (:math:`\Delta\boldsymbol{F} = \boldsymbol{I}`), while the
-   nonlocal fields and their gradients are interpolated as for an active particle (the second gradient of the
-   displacement of an NSNI particle may stay, since only the stabilization reads it, which step 4 removes);
+   nonlocal fields and their gradients are interpolated as for an active particle;
 #. move the material point without calling the material (nor, in an axisymmetric particle, adding the hoop stretch
    increment), and zero its state ``stress``;
 #. add nothing on the displacement rows in ``computePhysicsKernelsExplicit()``, ``describeStiffness()`` and a load of
    the particle's own stress (the CWF correction), and on the rows of a nonlocal field the averaging alone;
-#. call ``refuseIfDeactivated()`` in ``computePhysicsKernels()``;
+#. call ``checkImplicitIncrementIsPossible()`` in ``computePhysicsKernels()``;
 #. test it with ``Marmot::Testing::checkDeactivatedParticle()``.
 
 Both families do steps 2 and 3 in methods of the same names, ``interpolateIncrement()`` and ``evaluateMaterialPoint()``
@@ -175,9 +175,9 @@ momentum, the bound of the stiffness (zero on the displacement rows, not on thos
 of the center and the vertices by :math:`\Delta\boldsymbol{u} = N_B \Delta\boldsymbol{q}_B` with the unchanged
 deformation gradient, and the refusal of an implicit increment. It runs for every gradient-enhanced particle in the
 plane and in 3D, with one nonlocal field and with six (``TestGradientEnhancedFiniteStrainParticle``), for the
-displacement NSNI particles (``TestDisplacementParticle``, which also checks that the other displacement particles
-refuse the deactivation) and for the axisymmetric gradient-enhanced particle, whose deformation gradient with the hoop
-stretch must stay as it was while it moves outward (``TestAxisymmetricParticles``, which also checks that the
-axisymmetric displacement particle refuses it). A new particle family is covered once its tests run the check.
+displacement particles (``TestDisplacementParticle``, which also checks that the SDI particles refuse the deactivation)
+and for the axisymmetric particles, whose deformation gradient with the hoop stretch must stay as it was while they move
+outward (``TestAxisymmetricParticles``). A new particle family is covered once its tests run the check.
 ``TestGradientEnhancedFiniteStrainParticle`` also checks that a gradient-enhanced particle stays in the averaging, with
-the same residual as before its deactivation and after a restart.
+the same residual as before its deactivation and after a restart, and that the stress gradient of a V-NSNI particle
+vanishes with its stress.

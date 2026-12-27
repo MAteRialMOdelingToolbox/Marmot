@@ -70,6 +70,7 @@
 <li class="toctree-l4"><a class="reference internal" href="gradientenhancedfinitestrainmaterialpoint.html">Gradient-Enhanced Finite-Strain Material Point</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gradientenhancedfinitestraincell.html">Gradient-Enhanced Finite-Strain Cell</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gradientenhancedfinitestrainparticle.html">Gradient-Enhanced Finite-Strain Particles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="naturallystabilizednodalintegration.html">Naturally Stabilized Nodal Integration</a></li>
 <li class="toctree-l4"><a class="reference internal" href="axisymmetricparticles.html">Axisymmetric Particles</a></li>
 <li class="toctree-l4"><a class="reference internal" href="particledeactivation.html">Deactivated Particles</a></li>
 </ul>
@@ -221,12 +222,11 @@ which integrates a first-order field on its own and damps a second-order one) an
 The lumped damping defaults to no damping; <code class="docutils literal notranslate"><span class="pre">updatePhysicsExplicit</span></code>, <code class="docutils literal notranslate"><span class="pre">computePhysicsKernelsExplicit</span></code>, the explicit
 loads, the lumped inertia and the momentum throw unless a particle overrides them, so that a force, a load or a mass is
 never left out silently: a particle without the explicit path is refused by an explicit host, instead of being
-integrated with its mass and without its force. The registered particles with the explicit path are the NSNI
-particles of the displacement family (<code class="docutils literal notranslate"><span class="pre">Displacement*xNSNI/...</span></code>) and all particles of the gradient-enhanced family
-(<code class="docutils literal notranslate"><span class="pre">GradientEnhanced*FiniteStrain*/...</span></code>); the point, SQCNI, SNNI and SDI particles of the displacement family have
-none. EdelweissMeshfree loads the particles of an explicit analysis through <code class="docutils literal notranslate"><span class="pre">computeBodyLoad</span></code> and
-<code class="docutils literal notranslate"><span class="pre">computeDistributedLoad</span></code> and discards their tangent; it does not call the explicit loads. A particle gives no
-critical time step: the critical time step of a particle discretization is a property of the assembled system (see
+integrated with its mass and without its force. All registered particles of the displacement and of the
+gradient-enhanced family have the explicit path, but the SDI particles (<code class="docutils literal notranslate"><span class="pre">Displacement*xSDI/...</span></code>). EdelweissMeshfree
+loads the particles of an explicit analysis through <code class="docutils literal notranslate"><span class="pre">computeBodyLoad</span></code> and <code class="docutils literal notranslate"><span class="pre">computeDistributedLoad</span></code> and discards
+their tangent; it does not call the explicit loads. A particle gives no critical time step: the critical time step of a
+particle discretization is a property of the assembled system (see
 <a class="reference internal" href="gradientenhancedfinitestrainparticle.html"><span class="doc">Gradient-Enhanced Finite-Strain Particles</span></a>). What the host needs from a particle to bound it is its stiffness,
 which the particle describes node by node (<code class="docutils literal notranslate"><span class="pre">describeStiffness</span></code>, see below); the bound is a visitor of that
 description, <code class="docutils literal notranslate"><span class="pre">addBoundOfAbsoluteStiffnessTimes</span></code>. A particle that does not describe its stiffness throws. The order in
@@ -280,8 +280,8 @@ configuration of the last accept with the working copy of the state, which is th
 call 2 or 3, where <code class="docutils literal notranslate"><span class="pre">NED</span></code> asks for it; between calls 1 and 2 the working copy holds the advanced state.</p>
 <p><strong>The tangent is required in an explicit analysis.</strong> The particles call the material with its tangent
 (<code class="docutils literal notranslate"><span class="pre">computeStress</span></code>), never <code class="docutils literal notranslate"><span class="pre">computeStressExplicit</span></code>: the stiffness a particle describes, and with it the bound of the
-critical time step, and the NSNI stabilization are formed from the tangent. A material whose tangent is inconsistent
-gives a bound of the critical time step that is too large, with no message.</p>
+critical time step, and the stabilization of an NSNI or V-NSNI particle are formed from the tangent. A material whose
+tangent is inconsistent gives a bound of the critical time step that is too large, with no message.</p>
 <p>A particle without the explicit path refuses calls 1 and 5 (the defaults throw), so the host stops at the first
 increment instead of integrating a mass without a force.</p>
 <p>A host may <strong>deactivate</strong> a particle at an accepted state (<code class="docutils literal notranslate"><span class="pre">deactivate()</span></code>), e.g. once its material is fully damaged:
@@ -310,10 +310,10 @@ gradient,</p>
 <p>The three derivatives belong to node <span class="math notranslate nohighlight">\(A\)</span> alone (its test function and the state of the material point). The
 particles compute them once per node (<a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4I_i_iEN6Marmot15Discretizations8Meshfree15StiffnessOfNodeE" title="Marmot::Discretizations::Meshfree::StiffnessOfNode"><code class="xref cpp cpp-struct docutils literal notranslate"><span class="pre">Marmot::Discretizations::Meshfree::StiffnessOfNode</span></code></a>, in
 <code class="docutils literal notranslate"><span class="pre">addStiffnessOfNode</span></code> of <a class="reference internal" href="displacementparticle.html#_CPPv4I_i_7SectionEN6Marmot15Discretizations8Meshfree20DisplacementParticleE" title="Marmot::Discretizations::Meshfree::DisplacementParticle"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Marmot::Discretizations::Meshfree::DisplacementParticle</span></code></a> and
-<a class="reference internal" href="gradientenhancedfinitestrainparticle.html#_CPPv4I_i_i_7SectionEN6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticleE" title="Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle</span></code></a>, which the NSNI particles extend by
-their stabilization), and every block of the node’s rows follows from the shape functions of the other node
-(<code class="docutils literal notranslate"><span class="pre">addRowsOfNode</span></code>). The tangent of <code class="docutils literal notranslate"><span class="pre">computePhysicsKernels</span></code> is assembled this way, from the stiffness of each node and
-its inertia.</p>
+<a class="reference internal" href="gradientenhancedfinitestrainparticle.html#_CPPv4I_i_i_7SectionEN6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticleE" title="Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle</span></code></a>, which
+<a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4I0I_iE0EN6Marmot15Discretizations8Meshfree18ParticleSQCNIxNSNIE" title="Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI</span></code></a> extends by the stabilization), and every block of the
+node’s rows follows from the shape functions of the other node (<code class="docutils literal notranslate"><span class="pre">addRowsOfNode</span></code>). The tangent of
+<code class="docutils literal notranslate"><span class="pre">computePhysicsKernels</span></code> is assembled this way, from the stiffness of each node and its inertia.</p>
 <p><strong>The stiffness, described to a visitor.</strong> In this factored form a particle describes its stiffness, the tangent of a
 zero increment without the inertia (see above for the state it is of): <code class="docutils literal notranslate"><span class="pre">describeStiffness</span></code> hands a
 <a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree16StiffnessVisitorE" title="Marmot::Discretizations::Meshfree::StiffnessVisitor"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Marmot::Discretizations::Meshfree::StiffnessVisitor</span></code></a> first the shape functions at the evaluation point,
@@ -321,9 +321,10 @@ then the three derivatives of every node. It evaluates the material point at a z
 evaluation changes, the state variables it was assigned and the response and the tangents the material point keeps
 (<a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4I0EN6Marmot15Discretizations8Meshfree18SavedMaterialPointE" title="Marmot::Discretizations::Meshfree::SavedMaterialPoint"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Marmot::Discretizations::Meshfree::SavedMaterialPoint</span></code></a>), also if the evaluation or the visitor throws: the
 particle is left as it was found. The density the material point keeps is taken once, when it is initialized. The
-particle knows nothing of what the visitor does with its stiffness. For an NSNI particle, the part of the
-stabilization that acts through the stress gradient of the increment vanishes at a zero increment; the stabilization
-itself is shared by the displacement and the gradient-enhanced particles (<code class="docutils literal notranslate"><span class="pre">Marmot::Discretizations::Meshfree::NSNI</span></code>).</p>
+particle knows nothing of what the visitor does with its stiffness. The derivatives with respect to the
+second gradient belong to the stabilization alone. The particle tells the visitor beforehand whether they are a
+stiffness (NSNI) or a damping over the time increment, <span class="math notranslate nohighlight">\(\boldsymbol{C}/\Delta t\)</span> (V-NSNI), see
+<a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a>.</p>
 <p><strong>The bound of the absolute stiffness.</strong> An explicit host bounds the critical time step of the particles by the
 Collatz-Wielandt bound of the mass-scaled stiffness, which needs the row sums <span class="math notranslate nohighlight">\(|\boldsymbol{K}|\,\boldsymbol{w}\)</span>
 only. The stiffness of a particle with <span class="math notranslate nohighlight">\(n\)</span> nodes has <span class="math notranslate nohighlight">\(n^2\)</span> blocks; its rows are linear in the shape
@@ -341,11 +342,15 @@ weights <span class="math notranslate nohighlight">\(w_B\)</span> of component <
 + \sqrt{\sum_B w_B \|\boldsymbol{g}_B\| \;\; \boldsymbol{b}^T \Big( \sum_B \frac{w_B}{\|\boldsymbol{g}_B\|}
 \boldsymbol{g}_B \boldsymbol{g}_B^T \Big) \boldsymbol{b}}
 + \ldots ,\]</div>
-<p>and the same for the second gradients. The value term is exact; the gradient term is the Cauchy-Schwarz inequality
-over the nodes, which keeps the directions of the gradients: it is exact for parallel gradients and
+<p>and the same for the second gradients. The terms of the value and of the gradient bound the stiffness. The term of the
+second gradient belongs to the stabilization; if that is a damping (<a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a>), its
+bound, <span class="math notranslate nohighlight">\(|\boldsymbol{C}|\,\boldsymbol{w}\)</span>, is returned apart from the one of the stiffness, because the two enter
+the stability limit of an explicit scheme with different powers of the time increment. The value term is exact; the
+gradient term is the Cauchy-Schwarz inequality over the nodes, which keeps the directions of the gradients: it is exact
+for parallel gradients and
 <span class="math notranslate nohighlight">\(2/\sqrt{3}\)</span> of the exact sum for gradients spread evenly in 3D (<span class="math notranslate nohighlight">\(\pi/(2\sqrt{2})\)</span> in 2D). The terms are
-added by the triangle inequality, so the bound never lies below <span class="math notranslate nohighlight">\(|\boldsymbol{K}|\,\boldsymbol{w}\)</span>, for symmetric
-and unsymmetric stiffnesses alike.</p>
+added by the triangle inequality, so the bounds never lie below the exact values, for symmetric and unsymmetric
+stiffnesses alike.</p>
 </section>
 <section id="the-particle-domain">
 <h2>The particle domain<a class="headerlink" href="#the-particle-domain" title="Link to this heading"></a></h2>
@@ -356,9 +361,7 @@ convention. It is kept in three versions:</p>
 <li><p>the <strong>undeformed geometry</strong>, with vertices <span class="math notranslate nohighlight">\(\boldsymbol{X}_v\)</span> and centroid <span class="math notranslate nohighlight">\(\boldsymbol{X}_c\)</span>, which
 also gives the undeformed volume;</p></li>
 <li><p>the <strong>deformed geometry</strong>, the particle in the reference intermediate configuration, used for the particle
-position, the face centers and boundary surface vectors <span class="math notranslate nohighlight">\(\boldsymbol{N}\,dA_Y\)</span> of distributed loads, and the
-second moments <span class="math notranslate nohighlight">\(\int (\boldsymbol{Y}-\boldsymbol{Y}_c)\otimes(\boldsymbol{Y}-\boldsymbol{Y}_c)\,dV\)</span> about the
-centroid;</p></li>
+position, and the face centers and boundary surface vectors <span class="math notranslate nohighlight">\(\boldsymbol{N}\,dA_Y\)</span> of distributed loads;</p></li>
 <li><p>the <strong>smoothing domain</strong> <span class="math notranslate nohighlight">\(\Omega_s\)</span>, over whose boundary the smoothed shape function gradients are
 integrated.</p></li>
 </ul>
@@ -461,26 +464,27 @@ undeformed shape and is only translated with the particle (<code class="docutils
 the <code class="docutils literal notranslate"><span class="pre">RotationOnly</span></code> and <code class="docutils literal notranslate"><span class="pre">RotationAndPrincipalStretch</span></code> updates.</p></td>
 </tr>
 <tr class="row-odd"><td><p>NSNI</p></td>
-<td><p><strong>Naturally stabilized nodal integration</strong>: in addition to the smoothed first derivatives, smoothed second
-derivatives of the shape functions are computed (by the divergence theorem applied to the first derivatives on
-the smoothing domain boundary). They enter a stabilization term built from a Taylor expansion of the stress
-gradient about the particle center, weighted with the second moments of the deformed particle geometry
-(<code class="docutils literal notranslate"><span class="pre">ParticleDomain::getGeometrySecondMoments</span></code>). Combined with SQCNI or SNNI smoothing, e.g.,
-<code class="docutils literal notranslate"><span class="pre">SQCNIxNSNI</span></code>; see <a class="reference internal" href="displacementparticle.html"><span class="doc">Displacement Particle</span></a>.</p></td>
+<td><p><strong>Naturally stabilized nodal integration</strong>: the second-order term of an expansion of the integrand about the
+particle center stabilizes the nodal integration, with smoothed second derivatives of the shape functions.
+Combined with SQCNI or SNNI smoothing, e.g., <code class="docutils literal notranslate"><span class="pre">SQCNIxNSNI</span></code>; see <a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p>SDI</p></td>
+<tr class="row-even"><td><p>VNSNI</p></td>
+<td><p><strong>Viscous NSNI</strong> (V-NSNI): NSNI with a stress gradient that is not stored but viscous, for softening materials
+and for impact or cyclic loading of materials that yield; see <a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SDI</p></td>
 <td><p><strong>Subdomain integration</strong> (<a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4I_i_iEN6Marmot15Discretizations8Meshfree18GenericSDIParticleE" title="Marmot::Discretizations::Meshfree::GenericSDIParticle"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Marmot::Discretizations::Meshfree::GenericSDIParticle</span></code></a>): the particle domain is
 subdivided into <span class="math notranslate nohighlight">\(2^{n_\text{dim}}\)</span> subdomains, each an integration point with its own material point
 and its own smoothed gradients; the weak form is the sum over the subdomains. Combined with SQCNI or SNNI
 smoothing, e.g., <code class="docutils literal notranslate"><span class="pre">SQCNIxSDI</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>VCI</p></td>
+<tr class="row-even"><td><p>VCI</p></td>
 <td><p><strong>Variationally consistent integration</strong> (Chen, Hillman and Rüter, 2013): a Petrov-Galerkin correction of
 the test function gradients such that the integration by parts holds exactly under the numerical integration
 for a monomial basis of the chosen order; enabled through the property <code class="docutils literal notranslate"><span class="pre">VCI</span> <span class="pre">order</span></code> and computed by the host
 framework with the particles’ <code class="docutils literal notranslate"><span class="pre">vci_...</span></code> contributions (see below). It is not part of the type names.</p></td>
 </tr>
-<tr class="row-even"><td><p>CWF</p></td>
+<tr class="row-odd"><td><p>CWF</p></td>
 <td><p><strong>Consistent weak form</strong> correction: the distributed load type <code class="docutils literal notranslate"><span class="pre">CWFCORRECTION</span></code> of the SQCNI-type particles
 adds, on a particle face at an essential boundary, the boundary term of the weak form that is otherwise
 dropped (the RK test functions do not vanish on the boundary). It is evaluated with the current stress,
@@ -493,8 +497,8 @@ dropped (the RK test functions do not vanish on the boundary). It is evaluated w
 </tbody>
 </table>
 <p><strong>Where the smoothing lives.</strong> The SQCNI, SNNI, NSNI and SDI particles of both families
-(<code class="docutils literal notranslate"><span class="pre">DisplacementParticleSQCNI</span></code>, <code class="docutils literal notranslate"><span class="pre">DisplacementParticleSQCNIxNSNI</span></code>, <code class="docutils literal notranslate"><span class="pre">DisplacementParticleSQCNIxSDI</span></code> and the
-gradient-enhanced finite-strain twins of the first two) differ only in how their smoothing domain follows the
+(<code class="docutils literal notranslate"><span class="pre">DisplacementParticleSQCNI</span></code>, <code class="docutils literal notranslate"><span class="pre">DisplacementParticleSQCNIxSDI</span></code>, <code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNI</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">ParticleSQCNIxNSNI</span></code> over the first and the last) differ only in how their smoothing domain follows the
 deformation, in whether second derivatives are needed and in how many smoothing domains a particle has (one, or one per
 subdomain). They compute the smoothed gradients with one function,
 <code class="docutils literal notranslate"><span class="pre">ParticleSectionIntegrals::smoothShapeFunctionGradients()</span></code> (<code class="docutils literal notranslate"><span class="pre">MarmotParticleSectionIntegrals.h</span></code>), which also gives
@@ -517,8 +521,7 @@ The form of the integrals depends on the section of the particle, the template p
 axisymmetric section weights every integral with the ring and integrates with two Gauss points per face
 (<a class="reference internal" href="axisymmetricparticles.html"><span class="doc">Axisymmetric Particles</span></a>).</p>
 <p>The complete list of registered names, with their shapes and dimensions, is given on the pages of the formulations,
-<a class="reference internal" href="displacementparticle.html"><span class="doc">Displacement Particle</span></a> and <a class="reference internal" href="gradientenhancedfinitestrainparticle.html"><span class="doc">Gradient-Enhanced Finite-Strain Particles</span></a>. The names are case-insensitive. The former
-names of the displacement NSNI particles (<code class="docutils literal notranslate"><span class="pre">Displacement/SQCNIxNSNI/...</span></code> etc.) remain registered as aliases.</p>
+<a class="reference internal" href="displacementparticle.html"><span class="doc">Displacement Particle</span></a> and <a class="reference internal" href="gradientenhancedfinitestrainparticle.html"><span class="doc">Gradient-Enhanced Finite-Strain Particles</span></a>. The names are case-insensitive.</p>
 </section>
 <section id="genericparticle-point-particles-and-vci">
 <h2>GenericParticle: point particles and VCI<a class="headerlink" href="#genericparticle-point-particles-and-vci" title="Link to this heading"></a></h2>
@@ -648,56 +651,46 @@ which must outlive the particle.</p>
 <span id="_CPPv3N6Marmot15Discretizations8Meshfree8ParticleE"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree8ParticleE"></span><span id="Marmot::Discretizations::Meshfree::Particle"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Particle</span></span></span><br /></dt>
 <dd><p>Inheritance diagram for Marmot::Discretizations::Meshfree::Particle:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-a0a0df8eac58fa3b29364b10bd38e71eac6a9e67.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-03b8a6a65d0380034edf605112cd40eb28d9daa1.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
-    &quot;16&quot; [label=&quot;Marmot::Discretizations::Meshfree::DisplacementParticle&lt; nDim, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::DisplacementParticle&lt; nDim, section &gt;&quot;]
-    &quot;13&quot; [label=&quot;Marmot::Discretizations::Meshfree::DisplacementParticle&lt; nDim, Section::Cartesian &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::DisplacementParticle&lt; nDim, Section::Cartesian &gt;&quot;]
     &quot;12&quot; [label=&quot;Marmot::Discretizations::Meshfree::DisplacementParticle&lt; nDim, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::DisplacementParticle&lt; nDim, section &gt;&quot;]
-    &quot;14&quot; [label=&quot;Marmot::Discretizations::Meshfree::DisplacementParticleSQCNI&lt; nDim, nVertices, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::DisplacementParticleSQCNI&lt; nDim, nVertices, section &gt;&quot;]
-    &quot;15&quot; [label=&quot;Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxNSNI&lt; nDim, nVertices &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxNSNI&lt; nDim, nVertices &gt;&quot;]
-    &quot;18&quot; [label=&quot;Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxSDI&lt; nDim, nVertices &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxSDI&lt; nDim, nVertices &gt;&quot;]
-    &quot;11&quot; [label=&quot;Marmot::Discretizations::Meshfree::GenericParticle&lt; nDim &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GenericParticle&lt; nDim &gt;&quot;]
-    &quot;17&quot; [label=&quot;Marmot::Discretizations::Meshfree::GenericSDIParticle&lt; nDim, nVertices &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GenericSDIParticle&lt; nDim, nVertices &gt;&quot;]
+    &quot;10&quot; [label=&quot;Marmot::Discretizations::Meshfree::DisplacementParticle&lt; nDim, Section::Cartesian &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::DisplacementParticle&lt; nDim, Section::Cartesian &gt;&quot;]
+    &quot;9&quot; [label=&quot;Marmot::Discretizations::Meshfree::DisplacementParticle&lt; nDim, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::DisplacementParticle&lt; nDim, section &gt;&quot;]
+    &quot;11&quot; [label=&quot;Marmot::Discretizations::Meshfree::DisplacementParticleSQCNI&lt; nDim, nVertices, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::DisplacementParticleSQCNI&lt; nDim, nVertices, section &gt;&quot;]
+    &quot;14&quot; [label=&quot;Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxSDI&lt; nDim, nVertices &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxSDI&lt; nDim, nVertices &gt;&quot;]
+    &quot;8&quot; [label=&quot;Marmot::Discretizations::Meshfree::GenericParticle&lt; nDim &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GenericParticle&lt; nDim &gt;&quot;]
+    &quot;13&quot; [label=&quot;Marmot::Discretizations::Meshfree::GenericSDIParticle&lt; nDim, nVertices &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GenericSDIParticle&lt; nDim, nVertices &gt;&quot;]
     &quot;4&quot; [label=&quot;Marmot::Discretizations::Meshfree::SectionIntegrals&lt; nDim, nVertices &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::SectionIntegrals&lt; nDim, nVertices &gt;&quot;]
     &quot;2&quot; [label=&quot;Marmot::Discretizations::Meshfree::TensorD&lt; nDim, nVertices &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::TensorD&lt; nDim, nVertices &gt;&quot;]
     &quot;3&quot; [label=&quot;Marmot::Discretizations::Meshfree::TensorDD&lt; nDim, nVertices &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::TensorDD&lt; nDim, nVertices &gt;&quot;]
-    &quot;19&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot;]
-    &quot;9&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, Section::Cartesian &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, Section::Cartesian &gt;&quot;]
+    &quot;15&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot;]
+    &quot;6&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, Section::Cartesian &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, Section::Cartesian &gt;&quot;]
     &quot;5&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot;]
-    &quot;10&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot;]
-    &quot;7&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;&quot;]
-    &quot;6&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot;]
-    &quot;8&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot;]
+    &quot;7&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot;]
     &quot;1&quot; [label=&quot;Marmot::Discretizations::Meshfree::Particle&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::Particle&quot; fillcolor=&quot;#BFBFBF&quot;]
-    &quot;16&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;13&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;13&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;template-instance&quot;]
-    &quot;12&quot; -&gt; &quot;11&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;12&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;template-instance&quot;]
+    &quot;12&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
+    &quot;10&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
+    &quot;10&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;template-instance&quot;]
+    &quot;9&quot; -&gt; &quot;8&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
+    &quot;9&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;template-instance&quot;]
+    &quot;11&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
     &quot;14&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;15&quot; -&gt; &quot;14&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;18&quot; -&gt; &quot;17&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;11&quot; -&gt; &quot;1&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;17&quot; -&gt; &quot;1&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
+    &quot;8&quot; -&gt; &quot;1&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
+    &quot;13&quot; -&gt; &quot;1&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
     &quot;4&quot; -&gt; &quot;1&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;4&quot; -&gt; &quot;17&quot; [dir=forward tooltip=&quot;template-instance&quot;]
+    &quot;4&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;template-instance&quot;]
     &quot;2&quot; -&gt; &quot;1&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;2&quot; -&gt; &quot;17&quot; [dir=forward tooltip=&quot;template-instance&quot;]
+    &quot;2&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;template-instance&quot;]
     &quot;3&quot; -&gt; &quot;1&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;3&quot; -&gt; &quot;17&quot; [dir=forward tooltip=&quot;template-instance&quot;]
-    &quot;19&quot; -&gt; &quot;1&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;9&quot; -&gt; &quot;1&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;9&quot; -&gt; &quot;19&quot; [dir=forward tooltip=&quot;template-instance&quot;]
+    &quot;3&quot; -&gt; &quot;13&quot; [dir=forward tooltip=&quot;template-instance&quot;]
+    &quot;15&quot; -&gt; &quot;1&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
+    &quot;6&quot; -&gt; &quot;1&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
+    &quot;6&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;template-instance&quot;]
     &quot;5&quot; -&gt; &quot;1&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;5&quot; -&gt; &quot;19&quot; [dir=forward tooltip=&quot;template-instance&quot;]
-    &quot;10&quot; -&gt; &quot;9&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;7&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;7&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;template-instance&quot;]
-    &quot;6&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;6&quot; -&gt; &quot;10&quot; [dir=forward tooltip=&quot;template-instance&quot;]
-    &quot;8&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
+    &quot;5&quot; -&gt; &quot;15&quot; [dir=forward tooltip=&quot;template-instance&quot;]
+    &quot;7&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -1053,7 +1046,7 @@ dV = \int_{\partial\Omega} T_A P_C n_i \, dA .
 </ul>
 </dd>
 <dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n">std</span></a><span class="p">::</span><span class="n">logic_error</span></span></span> – for a deactivated particle (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1aaa1dc5574ae24eb310e22b78458822c0"><span class="std std-ref">deactivate()</span></a>): it takes explicit increments only. </p>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n">std</span></a><span class="p">::</span><span class="n">logic_error</span></span></span> – if the particle takes no implicit increment (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1aea8e368419683d587475f82fbfe29bfa"><span class="std std-ref">checkImplicitIncrementIsPossible()</span></a>). </p>
 </dd>
 </dl>
 </dd></dl>
@@ -1293,7 +1286,7 @@ dV = \int_{\partial\Omega} T_A P_C n_i \, dA .
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree8Particle17describeStiffnessER16StiffnessVisitordd">
 <span id="_CPPv3N6Marmot15Discretizations8Meshfree8Particle17describeStiffnessER16StiffnessVisitordd"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree8Particle17describeStiffnessER16StiffnessVisitordd"></span><span id="Marmot::Discretizations::Meshfree::Particle::describeStiffness__StiffnessVisitorR.double.double"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1aab0d22df342729365537585c8b3a6517"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">describeStiffness</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree16StiffnessVisitorE" title="Marmot::Discretizations::Meshfree::StiffnessVisitor"><span class="n"><span class="pre">StiffnessVisitor</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">visitor</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeNew</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dT</span></span><span class="sig-paren">)</span><br /></dt>
 <dd><p>Describe the stiffness of the particle to a visitor, node by node: the shape functions at its evaluation point, then for every node the derivatives of its force with respect to the increment the particle interpolates (see <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessVisitor"><span class="std std-ref">StiffnessVisitor</span></a>). </p>
-<p>The stiffness is the tangent of <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1a153da1e94e222703cfe32025067e320b"><span class="std std-ref">computePhysicsKernels()</span></a> at a zero increment, without the inertia: the material point is evaluated with the configuration of the last <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1a7a9a889fbae0e7b252333e5b9736243d"><span class="std std-ref">acceptStateAndPosition()</span></a> and the working copy of the state. It is the stiffness of an accepted state after <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1a7a9a889fbae0e7b252333e5b9736243d"><span class="std std-ref">acceptStateAndPosition()</span></a>, where an explicit host asks for it (in the middle of an increment, the working copy holds the advanced state, and the stiffness describes neither). Wherever it is called, the particle is left as it was found (state variables, and the response and the tangents the material point keeps). The default throws: a particle that does not describe its stiffness refuses a host that needs it, e.g. for the bound of the critical time step of an explicit scheme (<a class="reference internal" href="#namespaceMarmot_1_1Discretizations_1_1Meshfree_1a3d65119bd6c2ee382e8727acb4941ebe"><span class="std std-ref">addBoundOfAbsoluteStiffnessTimes()</span></a> in MarmotParticleStiffnessVisitors.h). A deactivated particle (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1aaa1dc5574ae24eb310e22b78458822c0"><span class="std std-ref">deactivate()</span></a>) describes the stiffness of the averaging of its nonlocal fields only. </p>
+<p>The stiffness is the tangent of <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1a153da1e94e222703cfe32025067e320b"><span class="std std-ref">computePhysicsKernels()</span></a> at a zero increment, without the inertia: the material point is evaluated with the configuration of the last <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1a7a9a889fbae0e7b252333e5b9736243d"><span class="std std-ref">acceptStateAndPosition()</span></a> and the working copy of the state. It is the stiffness of an accepted state after <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1a7a9a889fbae0e7b252333e5b9736243d"><span class="std std-ref">acceptStateAndPosition()</span></a>, where an explicit host asks for it (in the middle of an increment, the working copy holds the advanced state, and the stiffness describes neither). Wherever it is called, the particle is left as it was found (state variables, and the response and the tangents the material point keeps). The default throws: a particle that does not describe its stiffness refuses a host that needs it, e.g. for the bound of the critical time step of an explicit scheme (<a class="reference internal" href="#namespaceMarmot_1_1Discretizations_1_1Meshfree_1a7d36dc537eea701ce290fe18283e4457"><span class="std std-ref">addBoundOfAbsoluteStiffnessTimes()</span></a> in MarmotParticleStiffnessVisitors.h). A deactivated particle (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1aaa1dc5574ae24eb310e22b78458822c0"><span class="std std-ref">deactivate()</span></a>) describes the stiffness of the averaging of its nonlocal fields only. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1368,6 +1361,18 @@ N_B / \partial \boldsymbol{Y} \)</span>, with the shape functions and gradients 
 </dl>
 </dd></dl>
 
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot15Discretizations8Meshfree8Particle32checkImplicitIncrementIsPossibleEv">
+<span id="_CPPv3NK6Marmot15Discretizations8Meshfree8Particle32checkImplicitIncrementIsPossibleEv"></span><span id="_CPPv2NK6Marmot15Discretizations8Meshfree8Particle32checkImplicitIncrementIsPossibleEv"></span><span id="Marmot::Discretizations::Meshfree::Particle::checkImplicitIncrementIsPossibleC"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1aea8e368419683d587475f82fbfe29bfa"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">checkImplicitIncrementIsPossible</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><br /></dt>
+<dd><p>Refuse the implicit increments (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1a153da1e94e222703cfe32025067e320b"><span class="std std-ref">computePhysicsKernels()</span></a>, which calls this) of a particle that takes none, whatever their size is. A host that repeats a failed increment with a smaller one calls it before, since a smaller one is refused as well. </p>
+<p>A derived particle with a further condition overrides it and calls the one of its base class. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n">std</span></a><span class="p">::</span><span class="n">logic_error</span></span></span> – if the particle is deactivated (see <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1aaa1dc5574ae24eb310e22b78458822c0"><span class="std std-ref">deactivate()</span></a>). </p>
+</dd>
+</dl>
+</dd></dl>
+
 </div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-protected-functions">Protected Functions</p>
@@ -1395,20 +1400,6 @@ N_B / \partial \boldsymbol{Y} \)</span>, with the shape functions and gradients 
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The view, of size 1. </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot15Discretizations8Meshfree8Particle19refuseIfDeactivatedEPKc">
-<span id="_CPPv3NK6Marmot15Discretizations8Meshfree8Particle19refuseIfDeactivatedEPKc"></span><span id="_CPPv2NK6Marmot15Discretizations8Meshfree8Particle19refuseIfDeactivatedEPKc"></span><span id="Marmot::Discretizations::Meshfree::Particle::refuseIfDeactivated__cCPC"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1ae0a2d430f8d5488e27be2773cb06e09e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">refuseIfDeactivated</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">method</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><br /></dt>
-<dd><p>Refuse an implicit increment of a deactivated particle (see <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1aaa1dc5574ae24eb310e22b78458822c0"><span class="std std-ref">deactivate()</span></a>). </p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>method</strong> – <strong>[in]</strong> The name of the method that refuses, for the message. </p>
-</dd>
-<dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv4St" title="std"><span class="n">std</span></a><span class="p">::</span><span class="n">logic_error</span></span></span> – if the particle is deactivated. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -1490,7 +1481,7 @@ N_B / \partial \boldsymbol{Y} \)</span>, with the shape functions and gradients 
 <p>The geometry of a cell-shaped particle, independent of physics or meshfree approximation. </p>
 <p>A particle domain is a Lagrangian cell (<a class="reference internal" href="meshfreecells.html#classMarmot_1_1Discretizations_1_1Meshfree_1_1LagrangeCell"><span class="std std-ref">LagrangeCell</span></a>, e.g., a 4-node quadrilateral or an 8-node hexahedron) that is kept in three versions:<ul class="simple">
 <li><p>the <strong>undeformed geometry</strong> with the vertices <span class="math notranslate nohighlight">\( \boldsymbol{X}_v \)</span> and the centroid <span class="math notranslate nohighlight">\( \boldsymbol{X}_c \)</span> given at construction,</p></li>
-<li><p>the <strong>deformed geometry</strong> (the geometry in the reference intermediate configuration, i.e., the last accepted configuration), used for the particle position, the face centers, the boundary surface vectors of distributed loads and the second moments of the NSNI stabilization,</p></li>
+<li><p>the <strong>deformed geometry</strong> (the geometry in the reference intermediate configuration, i.e., the last accepted configuration), used for the particle position, the face centers and the boundary surface vectors of distributed loads,</p></li>
 <li><p>the <strong>smoothing domain</strong>, over whose boundary the smoothed shape function gradients are integrated (see <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1ParticleSectionIntegrals"><span class="std std-ref">ParticleSectionIntegrals</span></a>).</p></li>
 </ul>
 </p>
@@ -1629,6 +1620,17 @@ N_B / \partial \boldsymbol{Y} \)</span>, with the shape functions and gradients 
 </dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot15Discretizations8Meshfree14ParticleDomain18geometryUndeformedEv">
+<span id="_CPPv3NK6Marmot15Discretizations8Meshfree14ParticleDomain18geometryUndeformedEv"></span><span id="_CPPv2NK6Marmot15Discretizations8Meshfree14ParticleDomain18geometryUndeformedEv"></span><span id="Marmot::Discretizations::Meshfree::ParticleDomain::geometryUndeformedC"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1ParticleDomain_1abb53496439ee5eb1359122955bf535f9"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree14ParticleDomain16LagrangeCellTypeE" title="Marmot::Discretizations::Meshfree::ParticleDomain::LagrangeCellType"><span class="n"><span class="pre">LagrangeCellType</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">geometryUndeformed</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><br /></dt>
+<dd><p>The undeformed geometry, for its integrals in the section (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1ParticleSectionIntegrals"><span class="std std-ref">ParticleSectionIntegrals</span></a>). </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A const reference to the cell of the geometry in the undeformed configuration. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK6Marmot15Discretizations8Meshfree14ParticleDomain19getNumberOfVerticesEv">
 <span id="_CPPv3NK6Marmot15Discretizations8Meshfree14ParticleDomain19getNumberOfVerticesEv"></span><span id="_CPPv2NK6Marmot15Discretizations8Meshfree14ParticleDomain19getNumberOfVerticesEv"></span><span id="Marmot::Discretizations::Meshfree::ParticleDomain::getNumberOfVerticesC"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1ParticleDomain_1acc39d7203da5d08e46e2b4a09aaa0880"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getNumberOfVertices</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><br /></dt>
 <dd><p>Gets the number of vertices defining the particle. </p>
@@ -1759,17 +1761,6 @@ N_B / \partial \boldsymbol{Y} \)</span>, with the shape functions and gradients 
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>A vector of integers representing the sub-cell indices. </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NK6Marmot15Discretizations8Meshfree14ParticleDomain24getGeometrySecondMomentsEv">
-<span id="_CPPv3NK6Marmot15Discretizations8Meshfree14ParticleDomain24getGeometrySecondMomentsEv"></span><span id="_CPPv2NK6Marmot15Discretizations8Meshfree14ParticleDomain24getGeometrySecondMomentsEv"></span><span id="Marmot::Discretizations::Meshfree::ParticleDomain::getGeometrySecondMomentsC"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1ParticleDomain_1aba1d9e7eecde2d2266d8372581938462"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree14ParticleDomain24DeformationGradientSizedE" title="Marmot::Discretizations::Meshfree::ParticleDomain::DeformationGradientSized"><span class="n"><span class="pre">DeformationGradientSized</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getGeometrySecondMoments</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><br /></dt>
-<dd><p>Returns the second moments of area/volume for the deformed geometry, <span class="math notranslate nohighlight">\( \int (\boldsymbol{x} - \boldsymbol{x}_c) \otimes (\boldsymbol{x} - \boldsymbol{x}_c)\, dV \)</span> about the centroid (Gauss quadrature on the cell). </p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>An Eigen matrix representing the second moments. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -2232,24 +2223,22 @@ w(\boldsymbol{Y}_g)\, \)</span> <code class="docutils literal notranslate"><a cl
 <span id="_CPPv3I_iEN6Marmot15Discretizations8Meshfree15GenericParticleE"></span><span id="_CPPv2I_iEN6Marmot15Discretizations8Meshfree15GenericParticleE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nDim</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1GenericParticle"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GenericParticle</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15DiscretizationsE" title="Marmot::Discretizations"><span class="n"><span class="pre">Discretizations</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8MeshfreeE" title="Marmot::Discretizations::Meshfree"><span class="n"><span class="pre">Meshfree</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8ParticleE" title="Marmot::Discretizations::Meshfree::Particle"><span class="n"><span class="pre">Particle</span></span></a><br /></dt>
 <dd><p>Inheritance diagram for Marmot::Discretizations::Meshfree::GenericParticle:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-dde7b18d2beaaf84e03911fbd07b417318af74f3.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-bebebdd24a0e610fc1f7bbfaa805b75fa66e5b59.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
-    &quot;7&quot; [label=&quot;Marmot::Discretizations::Meshfree::DisplacementParticle&lt; nDim, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::DisplacementParticle&lt; nDim, section &gt;&quot;]
+    &quot;6&quot; [label=&quot;Marmot::Discretizations::Meshfree::DisplacementParticle&lt; nDim, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::DisplacementParticle&lt; nDim, section &gt;&quot;]
     &quot;4&quot; [label=&quot;Marmot::Discretizations::Meshfree::DisplacementParticle&lt; nDim, Section::Cartesian &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::DisplacementParticle&lt; nDim, Section::Cartesian &gt;&quot;]
     &quot;3&quot; [label=&quot;Marmot::Discretizations::Meshfree::DisplacementParticle&lt; nDim, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::DisplacementParticle&lt; nDim, section &gt;&quot;]
     &quot;5&quot; [label=&quot;Marmot::Discretizations::Meshfree::DisplacementParticleSQCNI&lt; nDim, nVertices, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::DisplacementParticleSQCNI&lt; nDim, nVertices, section &gt;&quot;]
-    &quot;6&quot; [label=&quot;Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxNSNI&lt; nDim, nVertices &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::DisplacementParticleSQCNIxNSNI&lt; nDim, nVertices &gt;&quot;]
     &quot;1&quot; [label=&quot;Marmot::Discretizations::Meshfree::GenericParticle&lt; nDim &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GenericParticle&lt; nDim &gt;&quot; fillcolor=&quot;#BFBFBF&quot;]
     &quot;2&quot; [label=&quot;Marmot::Discretizations::Meshfree::Particle&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::Particle&quot;]
-    &quot;7&quot; -&gt; &quot;1&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
+    &quot;6&quot; -&gt; &quot;1&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
     &quot;4&quot; -&gt; &quot;1&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;4&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;template-instance&quot;]
+    &quot;4&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;template-instance&quot;]
     &quot;3&quot; -&gt; &quot;1&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;3&quot; -&gt; &quot;7&quot; [dir=forward tooltip=&quot;template-instance&quot;]
+    &quot;3&quot; -&gt; &quot;6&quot; [dir=forward tooltip=&quot;template-instance&quot;]
     &quot;5&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
-    &quot;6&quot; -&gt; &quot;5&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
 }" class="graphviz" /></div>
 </div>
@@ -3566,7 +3555,7 @@ w(\boldsymbol{Y}_g)\, \)</span> <code class="docutils literal notranslate"><a cl
 <li><p>Allows the user (the host framework) to create instances of particles by name (<a class="reference internal" href="#classMarmot_1_1Registry_1_1ParticleFactory_1a266536851384fc947103426794ba6875"><span class="std std-ref">createParticle()</span></a>).</p></li>
 </ul>
 </p>
-<p>Particle names are case-insensitive: they are converted to upper case both at registration and at creation. They follow the pattern <code class="docutils literal notranslate"><span class="pre">&lt;Physics&gt;&lt;IntegrationScheme&gt;/&lt;Dimension&gt;/&lt;Shape&gt;</span></code>, e.g., <code class="docutils literal notranslate"><span class="pre">DisplacementSQCNI/PlaneStrain/Quad</span></code> or <code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIxNSNI/3D/Hexa</span></code>. </p>
+<p>Particle names are case-insensitive: they are converted to upper case both at registration and at creation. They follow the pattern <code class="docutils literal notranslate"><span class="pre">&lt;Physics&gt;&lt;IntegrationScheme&gt;/&lt;Dimension&gt;/&lt;Shape&gt;</span></code>, e.g., <code class="docutils literal notranslate"><span class="pre">DisplacementSQCNI/PlaneStrain/Quad</span></code> or <code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIxVNSNI/3D/Hexa</span></code>. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
 <dl class="cpp type">
@@ -3692,7 +3681,8 @@ w(\boldsymbol{Y}_g)\, \)</span> <code class="docutils literal notranslate"><a cl
   + \sum_{l,m} \frac{\partial \boldsymbol{f}_A}{\partial (\partial^2 \Delta\boldsymbol{q} / \partial Y_l
   \partial Y_m)}\, \frac{\partial^2 N_B}{\partial Y_l \partial Y_m} .
 \]</div>
- The particle describes the stiffness in this factored form: first the shape functions at its evaluation point (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessVisitor_1aa2e93274e740593d3ab2ad570194174b"><span class="std std-ref">visitShapeFunctions()</span></a>), once, then for every node <span class="math notranslate nohighlight">\( A \)</span> the three derivatives of its force, which do not depend on <span class="math notranslate nohighlight">\( B \)</span> (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessVisitor_1a96a2984c188f6732600f490905cc33bd"><span class="std std-ref">visitStiffnessOfNode()</span></a>). A visitor does with them what it needs, e.g. bound the absolute value of the stiffness (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1AbsoluteStiffnessBound"><span class="std std-ref">AbsoluteStiffnessBound</span></a>) without forming its <span class="math notranslate nohighlight">\( n^2 \)</span> blocks, or form them (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessAssembler"><span class="std std-ref">StiffnessAssembler</span></a>; both in MarmotParticleStiffnessVisitors.h, for the host).</p>
+ The second gradient enters through the stabilization alone, which is a stiffness or a damping (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessVisitor_1a149b1f96759a9534838965a43657430e"><span class="std std-ref">setSecondGradientsAreDamping()</span></a>): as a damping, its blocks are <span class="math notranslate nohighlight">\( \boldsymbol{C}_{AB} / \Delta t \)</span>, with a damping matrix <span class="math notranslate nohighlight">\( \boldsymbol{C} \)</span> that does not depend on the time increment <span class="math notranslate nohighlight">\( \Delta t \)</span> the stiffness is described for. A visitor can therefore tell the two apart.</p>
+<p>The particle describes the stiffness in this factored form: first the shape functions at its evaluation point (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessVisitor_1aa2e93274e740593d3ab2ad570194174b"><span class="std std-ref">visitShapeFunctions()</span></a>), once, then for every node <span class="math notranslate nohighlight">\( A \)</span> the three derivatives of its force, which do not depend on <span class="math notranslate nohighlight">\( B \)</span> (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessVisitor_1a96a2984c188f6732600f490905cc33bd"><span class="std std-ref">visitStiffnessOfNode()</span></a>). A visitor does with them what it needs, e.g. bound the absolute value of the stiffness (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1AbsoluteStiffnessBound"><span class="std std-ref">AbsoluteStiffnessBound</span></a>) without forming its <span class="math notranslate nohighlight">\( n^2 \)</span> blocks, or form them (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessAssembler"><span class="std std-ref">StiffnessAssembler</span></a>; both in MarmotParticleStiffnessVisitors.h, for the host).</p>
 <p>The visitor is not templated, as <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle"><span class="std std-ref">Particle</span></a> is not: the dimension and the number of dofs per node are given with the shape functions, and all arrays are column-major. A particle without second gradients gives nullptr for both second-gradient arrays (of the shape functions and of the forces). With <span class="math notranslate nohighlight">\( n_d \)</span> = nDim and <span class="math notranslate nohighlight">\( n \)</span> = nDofPerNode:<ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">N:</span></code> 1 x nNodes, <code class="docutils literal notranslate"><span class="pre">dN_dY:</span></code> <span class="math notranslate nohighlight">\( n_d \)</span> x nNodes, <code class="docutils literal notranslate"><span class="pre">d2N_dYdY:</span></code> <span class="math notranslate nohighlight">\( n_d^2 \)</span> x nNodes, entry <span class="math notranslate nohighlight">\( (l\, n_d + m, B) \)</span> is <span class="math notranslate nohighlight">\( \partial^2 N_B / \partial Y_l \partial Y_m \)</span>;</p></li>
 <li><p>each derivative of the force of a node is a block of <span class="math notranslate nohighlight">\( n \)</span> x <span class="math notranslate nohighlight">\( n \)</span>: row <span class="math notranslate nohighlight">\( i \)</span> is the component of the force of the node, column <span class="math notranslate nohighlight">\( k \)</span> the component of the interpolated increment (the fields of a node, in its dof order). The <span class="math notranslate nohighlight">\( n_d \)</span> gradient blocks follow each other, block <span class="math notranslate nohighlight">\( l \)</span> at offset <span class="math notranslate nohighlight">\( l\, n^2 \)</span>, and so do the <span class="math notranslate nohighlight">\( n_d^2 \)</span> second-gradient blocks, block <span class="math notranslate nohighlight">\( l\, n_d + m \)</span> at offset <span class="math notranslate nohighlight">\( (l\, n_d + m)\, n^2 \)</span>.</p></li>
@@ -3706,6 +3696,17 @@ w(\boldsymbol{Y}_g)\, \)</span> <code class="docutils literal notranslate"><a cl
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree16StiffnessVisitorD0Ev">
 <span id="_CPPv3N6Marmot15Discretizations8Meshfree16StiffnessVisitorD0Ev"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree16StiffnessVisitorD0Ev"></span><span id="Marmot::Discretizations::Meshfree::StiffnessVisitor::~StiffnessVisitor"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessVisitor_1a528e7157331ae4265c06487a3f9660c9"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~StiffnessVisitor</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><br /></dt>
 <dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree16StiffnessVisitor28setSecondGradientsAreDampingEb">
+<span id="_CPPv3N6Marmot15Discretizations8Meshfree16StiffnessVisitor28setSecondGradientsAreDampingEb"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree16StiffnessVisitor28setSecondGradientsAreDampingEb"></span><span id="Marmot::Discretizations::Meshfree::StiffnessVisitor::setSecondGradientsAreDamping__b"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessVisitor_1a149b1f96759a9534838965a43657430e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setSecondGradientsAreDamping</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">areDamping</span></span><span class="sig-paren">)</span><br /></dt>
+<dd><p>Say what the second-gradient blocks are that the particle describes next: a stiffness (the default), or a damping over the time increment (see the class). A stabilized particle calls it before <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessVisitor_1aa2e93274e740593d3ab2ad570194174b"><span class="std std-ref">visitShapeFunctions()</span></a>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>areDamping</strong> – <strong>[in]</strong> Whether they are a damping over the time increment. </p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree16StiffnessVisitor19visitShapeFunctionsEiiiPKdPKdPKd">
@@ -3744,6 +3745,15 @@ w(\boldsymbol{Y}_g)\, \)</span> <code class="docutils literal notranslate"><a cl
 </dd></dl>
 
 </div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-protected-attributes">Protected Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree16StiffnessVisitor26_secondGradientsAreDampingE">
+<span id="_CPPv3N6Marmot15Discretizations8Meshfree16StiffnessVisitor26_secondGradientsAreDampingE"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree16StiffnessVisitor26_secondGradientsAreDampingE"></span><span id="Marmot::Discretizations::Meshfree::StiffnessVisitor::_secondGradientsAreDamping__b"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessVisitor_1affe55a5a00a5d3c64e4beab28f551e31"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_secondGradientsAreDamping</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span><br /></dt>
+<dd><p>see <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessVisitor_1a149b1f96759a9534838965a43657430e"><span class="std std-ref">setSecondGradientsAreDamping()</span></a></p>
+</dd></dl>
+
+</div>
 </dd></dl>
 
 <dl class="cpp struct">
@@ -3764,6 +3774,12 @@ w(\boldsymbol{Y}_g)\, \)</span> <code class="docutils literal notranslate"><a cl
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree15StiffnessOfNode5BlockE">
 <span id="_CPPv3N6Marmot15Discretizations8Meshfree15StiffnessOfNode5BlockE"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree15StiffnessOfNode5BlockE"></span><span class="target" id="structMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessOfNode_1a836ca325a89af4ad85b25effffa3baab"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Block</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4I_i_iEN6Marmot15Discretizations8Meshfree15StiffnessOfNodeE" title="Marmot::Discretizations::Meshfree::StiffnessOfNode::nDofPerNode"><span class="n"><span class="pre">nDofPerNode</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4I_i_iEN6Marmot15Discretizations8Meshfree15StiffnessOfNodeE" title="Marmot::Discretizations::Meshfree::StiffnessOfNode::nDofPerNode"><span class="n"><span class="pre">nDofPerNode</span></span></a><span class="p"><span class="pre">&gt;</span></span><br /></dt>
 <dd><p>A derivative of the force of the node with respect to a component of the interpolated increment. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree15StiffnessOfNode17DisplacementBlockE">
+<span id="_CPPv3N6Marmot15Discretizations8Meshfree15StiffnessOfNode17DisplacementBlockE"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree15StiffnessOfNode17DisplacementBlockE"></span><span class="target" id="structMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessOfNode_1a1ddbc30736f3f686ef4264c27c9e5c81"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DisplacementBlock</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4I_i_iEN6Marmot15Discretizations8Meshfree15StiffnessOfNodeE" title="Marmot::Discretizations::Meshfree::StiffnessOfNode::nDim"><span class="n"><span class="pre">nDim</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4I_i_iEN6Marmot15Discretizations8Meshfree15StiffnessOfNodeE" title="Marmot::Discretizations::Meshfree::StiffnessOfNode::nDim"><span class="n"><span class="pre">nDim</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">RowMajor</span></span><span class="p"><span class="pre">&gt;</span></span><br /></dt>
+<dd><p>A derivative of the displacement rows with respect to displacements, row-major as a Fastor tensor. </p>
 </dd></dl>
 
 </div>
@@ -3831,6 +3847,29 @@ w(\boldsymbol{Y}_g)\, \)</span> <code class="docutils literal notranslate"><a cl
 </dl>
 </dd></dl>
 
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree15StiffnessOfNode31addToDisplacementGradientBlocksERKN6Fastor6TensorId4nDim4nDim4nDimEE">
+<span id="_CPPv3N6Marmot15Discretizations8Meshfree15StiffnessOfNode31addToDisplacementGradientBlocksERKN6Fastor6TensorId4nDim4nDim4nDimEE"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree15StiffnessOfNode31addToDisplacementGradientBlocksERKN6Fastor6TensorId4nDim4nDim4nDimEE"></span><span id="Marmot::Discretizations::Meshfree::StiffnessOfNode::addToDisplacementGradientBlocks__Fastor::Tensor:double.nDim.nDim.nDim:CR"></span><span class="target" id="structMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessOfNode_1af3d6161e793dfca8b6177a4fb0550c93"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">addToDisplacementGradientBlocks</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">Fastor</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4I_i_iEN6Marmot15Discretizations8Meshfree15StiffnessOfNodeE" title="Marmot::Discretizations::Meshfree::StiffnessOfNode::nDim"><span class="n"><span class="pre">nDim</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4I_i_iEN6Marmot15Discretizations8Meshfree15StiffnessOfNodeE" title="Marmot::Discretizations::Meshfree::StiffnessOfNode::nDim"><span class="n"><span class="pre">nDim</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4I_i_iEN6Marmot15Discretizations8Meshfree15StiffnessOfNodeE" title="Marmot::Discretizations::Meshfree::StiffnessOfNode::nDim"><span class="n"><span class="pre">nDim</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">df_dGradient</span></span><span class="sig-paren">)</span><br /></dt>
+<dd><p>Add to the displacement rows the derivative with respect to the displacement gradient. The displacement comes first in the dofs of a node. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>df_dGradient</strong> – <strong>[in]</strong> <span class="math notranslate nohighlight">\( \partial f_{Aj} / \partial (\partial \Delta u_k / \partial Y_l) \)</span> at <span class="math notranslate nohighlight">\( (l, j, k) \)</span>, the order of the blocks. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree15StiffnessOfNode37addToDisplacementSecondGradientBlocksERKN6Fastor6TensorId4nDim4nDim4nDim4nDimEE">
+<span id="_CPPv3N6Marmot15Discretizations8Meshfree15StiffnessOfNode37addToDisplacementSecondGradientBlocksERKN6Fastor6TensorId4nDim4nDim4nDim4nDimEE"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree15StiffnessOfNode37addToDisplacementSecondGradientBlocksERKN6Fastor6TensorId4nDim4nDim4nDim4nDimEE"></span><span id="Marmot::Discretizations::Meshfree::StiffnessOfNode::addToDisplacementSecondGradientBlocks__Fastor::Tensor:double.nDim.nDim.nDim.nDim:CR"></span><span class="target" id="structMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessOfNode_1a16b15ee73e600581975205f8bb5e8cbe"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">addToDisplacementSecondGradientBlocks</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">Fastor</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4I_i_iEN6Marmot15Discretizations8Meshfree15StiffnessOfNodeE" title="Marmot::Discretizations::Meshfree::StiffnessOfNode::nDim"><span class="n"><span class="pre">nDim</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4I_i_iEN6Marmot15Discretizations8Meshfree15StiffnessOfNodeE" title="Marmot::Discretizations::Meshfree::StiffnessOfNode::nDim"><span class="n"><span class="pre">nDim</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4I_i_iEN6Marmot15Discretizations8Meshfree15StiffnessOfNodeE" title="Marmot::Discretizations::Meshfree::StiffnessOfNode::nDim"><span class="n"><span class="pre">nDim</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4I_i_iEN6Marmot15Discretizations8Meshfree15StiffnessOfNodeE" title="Marmot::Discretizations::Meshfree::StiffnessOfNode::nDim"><span class="n"><span class="pre">nDim</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">df_dSecondGradient</span></span><span class="sig-paren">)</span><br /></dt>
+<dd><p>Add to the displacement rows the derivative with respect to the second gradient of the displacement. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>df_dSecondGradient</strong> – <strong>[in]</strong> <span class="math notranslate nohighlight">\( \partial f_{Aj} / \partial (\partial^2 \Delta u_k / \partial Y_l \partial
+Y_m) \)</span> at <span class="math notranslate nohighlight">\( (l, m, j, k) \)</span>, the order of the blocks. </p>
+</dd>
+</dl>
+</dd></dl>
+
 </div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
@@ -3883,17 +3922,18 @@ w(\boldsymbol{Y}_g)\, \)</span> <code class="docutils literal notranslate"><a cl
 }" class="graphviz" /></div>
 </div>
 </figure>
-<p>Bounds the absolute value of a particle’s stiffness times nonnegative weights, <span class="math notranslate nohighlight">\( |\boldsymbol{K}|\, \boldsymbol{W} \)</span>, from the stiffness it describes node by node, without forming it. </p>
+<p>Bounds the absolute value of a particle’s stiffness and of its damping times nonnegative weights, <span class="math notranslate nohighlight">\( |\boldsymbol{K}|\, \boldsymbol{W} \)</span> and <span class="math notranslate nohighlight">\( |\boldsymbol{C}|\, \boldsymbol{W} \)</span>, from the stiffness it describes node by node, without forming it. </p>
 <p>What a critical time step needs from a stiffness is a bound of its spectral radius, e.g. the Collatz-Wielandt bound, <span class="math notranslate nohighlight">\( \max_i (|\boldsymbol{K}|\boldsymbol{w})_i / w_i \)</span> for positive weights <span class="math notranslate nohighlight">\( \boldsymbol{w} \)</span>. The stiffness of a particle with <span class="math notranslate nohighlight">\( n \)</span> nodes has <span class="math notranslate nohighlight">\( n^2 \)</span> blocks; this bound of <span class="math notranslate nohighlight">\( |\boldsymbol{K}|\boldsymbol{W} \)</span> costs <span class="math notranslate nohighlight">\( O(n) \)</span>: the rows of node <span class="math notranslate nohighlight">\( A \)</span> are linear in the shape functions of the other node <span class="math notranslate nohighlight">\( B \)</span> (see <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessVisitor"><span class="std std-ref">StiffnessVisitor</span></a>), and the sum over <span class="math notranslate nohighlight">\( B \)</span> is taken from a few weighted moments of the shape functions, computed once per particle (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1AbsoluteStiffnessBound_1a82f1d4575f5bbebaffe338326a9aa1fe"><span class="std std-ref">visitShapeFunctions()</span></a>). Row <span class="math notranslate nohighlight">\( i \)</span> of node <span class="math notranslate nohighlight">\( A \)</span>, column component <span class="math notranslate nohighlight">\( k \)</span>, with the weights <span class="math notranslate nohighlight">\( w_B \)</span> of component <span class="math notranslate nohighlight">\( k \)</span> of the nodes and the factors <span class="math notranslate nohighlight">\( a = \partial f_{Ai}/\partial \Delta q_k \)</span>, <span class="math notranslate nohighlight">\( \boldsymbol{b} \)</span> (its gradient factors) and <span class="math notranslate nohighlight">\( \boldsymbol{h} \)</span> (its second-gradient factors):      <div class="math notranslate nohighlight">
-\[  \sum_B |K_{Ai,Bk}|\, w_B \le |a| \sum_B w_B |N_B|
+\[  \sum_B |K_{Ai,Bk} + C_{Ai,Bk} / \Delta t|\, w_B \le |a| \sum_B w_B |N_B|
   + \sqrt{ \sum_B w_B \|\boldsymbol{g}_B\| \; \boldsymbol{b}^T \Big( \sum_B
     \frac{w_B}{\|\boldsymbol{g}_B\|} \boldsymbol{g}_B \boldsymbol{g}_B^T \Big) \boldsymbol{b} }
   + (\text{the same for } \boldsymbol{h} \text{ and the second gradients}),
 \]</div>
  with <span class="math notranslate nohighlight">\( \boldsymbol{g}_B = \partial N_B / \partial \boldsymbol{Y} \)</span>. The first term is exact; the others are the Cauchy-Schwarz inequality over the nodes,   <span class="math notranslate nohighlight">\( \sum_B w_B |\boldsymbol{b}\cdot\boldsymbol{g}_B| \le
 \sqrt{\sum_B w_B \|\boldsymbol{g}_B\|} \sqrt{\sum_B w_B (\boldsymbol{b}\cdot\boldsymbol{g}_B)^2 /
-\|\boldsymbol{g}_B\|} \)</span>, which keeps the directions of the gradients: it is exact if all gradients are parallel, and <span class="math notranslate nohighlight">\( 2/\sqrt{3} \)</span> times the exact sum ( <span class="math notranslate nohighlight">\( \pi/(2\sqrt{2}) \)</span> in 2D) if their directions are spread evenly. The terms are added by the triangle inequality. The bound holds for every stiffness of the form of <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessVisitor"><span class="std std-ref">StiffnessVisitor</span></a>, symmetric or not; the second gradients of the shape functions must be symmetric (their symmetric components are used).</p>
-<p>A host uses it through <a class="reference internal" href="#namespaceMarmot_1_1Discretizations_1_1Meshfree_1a3d65119bd6c2ee382e8727acb4941ebe"><span class="std std-ref">addBoundOfAbsoluteStiffnessTimes()</span></a>.</p>
+\|\boldsymbol{g}_B\|} \)</span>, which keeps the directions of the gradients: it is exact if all gradients are parallel, and <span class="math notranslate nohighlight">\( 2/\sqrt{3} \)</span> times the exact sum ( <span class="math notranslate nohighlight">\( \pi/(2\sqrt{2}) \)</span> in 2D) if their directions are spread evenly. The terms are added by the triangle inequality. They bound the stiffness; the last one, the stabilization, bounds the damping over the time increment if the particle describes it as one (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessVisitor_1a149b1f96759a9534838965a43657430e"><span class="std std-ref">StiffnessVisitor::setSecondGradientsAreDamping()</span></a>): the two are kept apart, because the scheme that integrates them treats them differently. An explicit scheme takes the damping with the velocity of the increment before, and is stable for  <span class="math notranslate nohighlight">\( \lambda_\mathrm{max}( \Delta t^2 \boldsymbol{M}^{-1}\boldsymbol{K} +
+2 \Delta t\, \boldsymbol{M}^{-1}\boldsymbol{C} ) \le 4 \)</span>. The bound holds for every stiffness of the form of <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1StiffnessVisitor"><span class="std std-ref">StiffnessVisitor</span></a>, symmetric or not; the second gradients of the shape functions must be symmetric (their symmetric components are used).</p>
+<p>A host uses it through <a class="reference internal" href="#namespaceMarmot_1_1Discretizations_1_1Meshfree_1a7d36dc537eea701ce290fe18283e4457"><span class="std std-ref">addBoundOfAbsoluteStiffnessTimes()</span></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>nDim</strong> – Spatial dimension. </p>
@@ -3902,15 +3942,17 @@ w(\boldsymbol{Y}_g)\, \)</span> <code class="docutils literal notranslate"><a cl
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree22AbsoluteStiffnessBound22AbsoluteStiffnessBoundEPKdiPd">
-<span id="_CPPv3N6Marmot15Discretizations8Meshfree22AbsoluteStiffnessBound22AbsoluteStiffnessBoundEPKdiPd"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree22AbsoluteStiffnessBound22AbsoluteStiffnessBoundEPKdiPd"></span><span id="Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::AbsoluteStiffnessBound__doubleCP.i.doubleP"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1AbsoluteStiffnessBound_1a1631fd1b428396c2518bbde36fa6b08d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AbsoluteStiffnessBound</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">columnWeights</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nColumns</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">bound</span></span><span class="sig-paren">)</span><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree22AbsoluteStiffnessBound22AbsoluteStiffnessBoundEPKdiPdPdd">
+<span id="_CPPv3N6Marmot15Discretizations8Meshfree22AbsoluteStiffnessBound22AbsoluteStiffnessBoundEPKdiPdPdd"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree22AbsoluteStiffnessBound22AbsoluteStiffnessBoundEPKdiPdPdd"></span><span id="Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::AbsoluteStiffnessBound__doubleCP.i.doubleP.doubleP.double"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1AbsoluteStiffnessBound_1a08d3d3c7a5fcb973fa7216c4390bb5e9"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AbsoluteStiffnessBound</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">columnWeights</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nColumns</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">bound</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">boundOfDamping</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dT</span></span><span class="sig-paren">)</span><br /></dt>
 <dd><p>A bound to be added to <code class="docutils literal notranslate"><span class="pre">bound</span></code>, for the weights <code class="docutils literal notranslate"><span class="pre">columnWeights</span></code>. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>columnWeights</strong> – <strong>[in]</strong> The nonnegative weights <span class="math notranslate nohighlight">\( \boldsymbol{W} \)</span>, column-major, (nNodes nDofPerNode) x nColumns, in the dof order of the particle. </p></li>
 <li><p><strong>nColumns</strong> – <strong>[in]</strong> The number of columns of <code class="docutils literal notranslate"><span class="pre">columnWeights</span></code>. </p></li>
-<li><p><strong>bound</strong> – <strong>[inout]</strong> The bound, column-major, (nNodes nDofPerNode) x nColumns; the bound of every row is added. </p></li>
+<li><p><strong>bound</strong> – <strong>[inout]</strong> The bound of the stiffness, column-major, (nNodes nDofPerNode) x nColumns; the bound of every row is added. </p></li>
+<li><p><strong>boundOfDamping</strong> – <strong>[inout]</strong> The bound of the damping, likewise. </p></li>
+<li><p><strong>dT</strong> – <strong>[in]</strong> The time increment the stiffness is described for. </p></li>
 </ul>
 </dd>
 </dl>
@@ -4002,7 +4044,19 @@ w(\boldsymbol{Y}_g)\, \)</span> <code class="docutils literal notranslate"><a cl
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree22AbsoluteStiffnessBound6_boundE">
 <span id="_CPPv3N6Marmot15Discretizations8Meshfree22AbsoluteStiffnessBound6_boundE"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree22AbsoluteStiffnessBound6_boundE"></span><span id="Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::_bound__doubleP"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1AbsoluteStiffnessBound_1af5b84e44bbe12e6947d04ce0897dfd9e"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">_bound</span></span></span><br /></dt>
-<dd><p>the bound, column-major </p>
+<dd><p>the bound of the stiffness, column-major </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree22AbsoluteStiffnessBound15_boundOfDampingE">
+<span id="_CPPv3N6Marmot15Discretizations8Meshfree22AbsoluteStiffnessBound15_boundOfDampingE"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree22AbsoluteStiffnessBound15_boundOfDampingE"></span><span id="Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::_boundOfDamping__doubleP"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1AbsoluteStiffnessBound_1ae94bcb044a81f9ed6db0724828dc911e"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">_boundOfDamping</span></span></span><br /></dt>
+<dd><p>the bound of the damping, column-major </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree22AbsoluteStiffnessBound3_dTE">
+<span id="_CPPv3N6Marmot15Discretizations8Meshfree22AbsoluteStiffnessBound3_dTE"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree22AbsoluteStiffnessBound3_dTE"></span><span id="Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::_dT__doubleC"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1AbsoluteStiffnessBound_1a899b3222b1362c0695f5581c51bfdab9"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_dT</span></span></span><br /></dt>
+<dd><p>the time increment the stiffness is described for </p>
 </dd></dl>
 
 <dl class="cpp var">
@@ -4109,9 +4163,10 @@ w(\boldsymbol{Y}_g)\, \)</span> <code class="docutils literal notranslate"><a cl
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree32addBoundOfAbsoluteStiffnessTimesER8ParticlePKdiPddd">
-<span id="_CPPv3N6Marmot15Discretizations8Meshfree32addBoundOfAbsoluteStiffnessTimesER8ParticlePKdiPddd"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree32addBoundOfAbsoluteStiffnessTimesER8ParticlePKdiPddd"></span><span id="Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes__ParticleR.doubleCP.i.doubleP.double.double"></span><span class="target" id="namespaceMarmot_1_1Discretizations_1_1Meshfree_1a3d65119bd6c2ee382e8727acb4941ebe"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15DiscretizationsE" title="Marmot::Discretizations"><span class="n"><span class="pre">Discretizations</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8MeshfreeE" title="Marmot::Discretizations::Meshfree"><span class="n"><span class="pre">Meshfree</span></span></a><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">addBoundOfAbsoluteStiffnessTimes</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8ParticleE" title="Marmot::Discretizations::Meshfree::Particle"><span class="n"><span class="pre">Particle</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">particle</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">columnWeights</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nColumns</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">bound</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeNew</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dT</span></span><span class="sig-paren">)</span><br /></dt>
-<dd><p>Add an upper bound of <span class="math notranslate nohighlight">\( |\boldsymbol{K}|\, \boldsymbol{W} \)</span>, the absolute value of a particle’s stiffness times nonnegative weights, without forming the stiffness (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1AbsoluteStiffnessBound"><span class="std std-ref">AbsoluteStiffnessBound</span></a>, which the particle describes its stiffness to; see <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1aab0d22df342729365537585c8b3a6517"><span class="std std-ref">Particle::describeStiffness()</span></a> for the state it is of). The particle is left as it was found. </p>
+<dt class="sig sig-object cpp" id="_CPPv4N6Marmot15Discretizations8Meshfree32addBoundOfAbsoluteStiffnessTimesER8ParticlePKdiPdPddd">
+<span id="_CPPv3N6Marmot15Discretizations8Meshfree32addBoundOfAbsoluteStiffnessTimesER8ParticlePKdiPdPddd"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree32addBoundOfAbsoluteStiffnessTimesER8ParticlePKdiPdPddd"></span><span id="Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes__ParticleR.doubleCP.i.doubleP.doubleP.double.double"></span><span class="target" id="namespaceMarmot_1_1Discretizations_1_1Meshfree_1a7d36dc537eea701ce290fe18283e4457"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15DiscretizationsE" title="Marmot::Discretizations"><span class="n"><span class="pre">Discretizations</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8MeshfreeE" title="Marmot::Discretizations::Meshfree"><span class="n"><span class="pre">Meshfree</span></span></a><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">addBoundOfAbsoluteStiffnessTimes</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8ParticleE" title="Marmot::Discretizations::Meshfree::Particle"><span class="n"><span class="pre">Particle</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">particle</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">columnWeights</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">nColumns</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">bound</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">boundOfDamping</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeNew</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dT</span></span><span class="sig-paren">)</span><br /></dt>
+<dd><p>Add upper bounds of <span class="math notranslate nohighlight">\( |\boldsymbol{K}|\, \boldsymbol{W} \)</span> and  <span class="math notranslate nohighlight">\( |\boldsymbol{C}|\, \boldsymbol{W}
+\)</span>, the absolute values of a particle’s stiffness and of the damping of its stabilization (zero for a particle whose stabilization is not a damping) times nonnegative weights, without forming them (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1AbsoluteStiffnessBound"><span class="std std-ref">AbsoluteStiffnessBound</span></a>, which the particle describes its stiffness to; see <a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1aab0d22df342729365537585c8b3a6517"><span class="std std-ref">Particle::describeStiffness()</span></a> for the state it is of). The particle is left as it was found. </p>
 <p>The bound a host needs for the critical time step of an explicit scheme, e.g. by the Collatz-Wielandt bound of the mass-scaled stiffness, which needs <span class="math notranslate nohighlight">\( |\boldsymbol{K}|\boldsymbol{w} \)</span> only. It costs O(nodes) instead of the O(nodes^2) of the stiffness. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -4119,7 +4174,8 @@ w(\boldsymbol{Y}_g)\, \)</span> <code class="docutils literal notranslate"><a cl
 <li><p><strong>particle</strong> – <strong>[inout]</strong> The particle (<a class="reference internal" href="#classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle_1aab0d22df342729365537585c8b3a6517"><span class="std std-ref">Particle::describeStiffness()</span></a>). </p></li>
 <li><p><strong>columnWeights</strong> – <strong>[in]</strong> The nonnegative weights <span class="math notranslate nohighlight">\( \boldsymbol{W} \)</span>, column-major, nDof x nColumns, in the dof order of the particle. </p></li>
 <li><p><strong>nColumns</strong> – <strong>[in]</strong> The number of columns of <code class="docutils literal notranslate"><span class="pre">columnWeights</span></code>. </p></li>
-<li><p><strong>bound</strong> – <strong>[inout]</strong> Column-major, nDof x nColumns: the bound is added. </p></li>
+<li><p><strong>bound</strong> – <strong>[inout]</strong> Column-major, nDof x nColumns: the bound of the stiffness is added. </p></li>
+<li><p><strong>boundOfDamping</strong> – <strong>[inout]</strong> Column-major, nDof x nColumns: the bound of the damping is added. </p></li>
 <li><p><strong>timeNew</strong> – <strong>[in]</strong> The time of the zero increment the stiffness is evaluated with. </p></li>
 <li><p><strong>dT</strong> – <strong>[in]</strong> The time increment of the zero increment. </p></li>
 </ul>

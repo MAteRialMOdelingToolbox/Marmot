@@ -30,8 +30,8 @@
           <declname>maxOverestimate</declname>
         </param>
         <briefdescription>
-<para>Check the bound of <formula id="222">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula> of a particle (<ref refid="_marmot_particle_stiffness_visitors_8h_1a3d65119bd6c2ee382e8727acb4941ebe" kindref="member">Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes()</ref>) against its stiffness  <formula id="248">$ \boldsymbol{K}
-$</formula>: the bound never lies below <formula id="222">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula>, and the largest entry of each column (what the Collatz-Wielandt bound takes) is at most <computeroutput>maxOverestimate</computeroutput> times the exact one. The stiffness the particle describes, assembled (<ref refid="_marmot_particle_stiffness_visitors_8h_1ad37467af1b4bb17a958c394b9b7652e5" kindref="member">Marmot::Discretizations::Meshfree::assembleStiffness()</ref>), is <computeroutput>K</computeroutput>. </para>
+<para>Check the bounds of <formula id="233">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula> and  <formula id="248">$ |\boldsymbol{C}|\, \boldsymbol{W}
+$</formula> of a particle, the damping <formula id="83">$ \boldsymbol{C} $</formula> that of its stabilization (<ref refid="_marmot_particle_stiffness_visitors_8h_1a7d36dc537eea701ce290fe18283e4457" kindref="member">Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes()</ref>) against the stiffness it describes for two time increments, <formula id="262">$ \boldsymbol{K} + \boldsymbol{C} / \Delta t $</formula>: the bounds never lie below the exact values, and the largest entry of each column of the bound of <formula id="263">$ |\boldsymbol{K} + \boldsymbol{C}| $</formula> (what the Collatz-Wielandt bound takes) is at most <computeroutput>maxOverestimate</computeroutput> times the exact one. The stiffness the particle describes, assembled (<ref refid="_marmot_particle_stiffness_visitors_8h_1ad37467af1b4bb17a958c394b9b7652e5" kindref="member">Marmot::Discretizations::Meshfree::assembleStiffness()</ref>), is <computeroutput>K</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -55,7 +55,7 @@ $</formula>: the bound never lies below <formula id="222">$ |\boldsymbol{K}|\, \
 <parametername>K</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The stiffness of the particle at a zero increment, column-major, nDof x nDof. </para>
+<para>The stiffness of the particle at a zero increment of unit time, column-major, nDof x nDof. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -88,7 +88,7 @@ $</formula>: the bound never lies below <formula id="222">$ |\boldsymbol{K}|\, \
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="57" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="57" bodyend="89"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="62" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="62" bodyend="108"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_testing_1a57ec44fe06d2e3ca4d4a06414d39d78b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -133,7 +133,7 @@ $</formula>: the bound never lies below <formula id="222">$ |\boldsymbol{K}|\, \
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="98" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="98" bodyend="107"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="117" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="117" bodyend="126"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_testing_1a65992faf240035084ada1fe908d3118f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -171,10 +171,10 @@ $</formula>: the bound never lies below <formula id="222">$ |\boldsymbol{K}|\, \
 </listitem><listitem><para>its own points (its vertices) move with the shape functions at its center, <formula id="75">$ G_B = N_B $</formula>;</para>
 </listitem><listitem><para>it adds no internal force on the displacement rows, and no CWF correction on a face (<computeroutput>CWFCORRECTION</computeroutput>, if it has one), whereas the correction of the deformed active particle is not zero;</para>
 </listitem><listitem><para>it keeps its lumped inertia and its lumped damping;</para>
-</listitem><listitem><para>its lumped momentum is its lumped inertia times the increment at its center over <formula id="249">$ \Delta t $</formula>, on the displacement rows (the first <formula id="250">$ n_\mathrm{dim} $</formula> dofs of a node) and on those of every other field, which it follows;</para>
+</listitem><listitem><para>its lumped momentum is its lumped inertia times the increment at its center over <formula id="84">$ \Delta t $</formula>, on the displacement rows (the first <formula id="264">$ n_\mathrm{dim} $</formula> dofs of a node) and on those of every other field, which it follows;</para>
 </listitem><listitem><para>it describes no stiffness on the displacement rows, and one on those of every other field: the bound of its absolute stiffness is zero and not zero there;</para>
 </listitem><listitem><para>its internal force changes over the increment by the stiffness it describes times the increment;</para>
-</listitem><listitem><para>it translates with its center: its center and its vertices move by <formula id="251">$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}_B $</formula>, with the shape functions at the center;</para>
+</listitem><listitem><para>it translates with its center: its center and its vertices move by <formula id="265">$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}_B $</formula>, with the shape functions at the center;</para>
 </listitem><listitem><para>it refuses an implicit increment. <simplesect kind="post"><para>The particle is deactivated, at the accepted state of <computeroutput>increment</computeroutput>. </para>
 </simplesect>
 <parameterlist kind="param"><parameteritem>
@@ -233,12 +233,12 @@ $</formula>: the bound never lies below <formula id="222">$ |\boldsymbol{K}|\, \
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="140" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="140" bodyend="292"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="159" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="159" bodyend="318"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_marmot_1_1_testing_1ab53dc9b566332842d48381549aa8090a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="namespace_marmot_1_1_testing_1a8f50a0545fe812663c78ba08fb5e50f1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
         <definition>void Marmot::Testing::checkDescribingTheStiffnessLeavesTheParticleUnchanged</definition>
-        <argsstring>(const std::string &amp;name, Marmot::Discretizations::Meshfree::Particle &amp;particle, const std::vector&lt; double &gt; &amp;stateVars, const Eigen::VectorXd &amp;dQ, bool explicitPath)</argsstring>
+        <argsstring>(const std::string &amp;name, Marmot::Discretizations::Meshfree::Particle &amp;particle, const std::vector&lt; double &gt; &amp;stateVars, const Eigen::VectorXd &amp;dQ)</argsstring>
         <name>checkDescribingTheStiffnessLeavesTheParticleUnchanged</name>
         <qualifiedname>Marmot::Testing::checkDescribingTheStiffnessLeavesTheParticleUnchanged</qualifiedname>
         <param>
@@ -257,12 +257,8 @@ $</formula>: the bound never lies below <formula id="222">$ |\boldsymbol{K}|\, \
           <type>const Eigen::VectorXd &amp;</type>
           <declname>dQ</declname>
         </param>
-        <param>
-          <type>bool</type>
-          <declname>explicitPath</declname>
-        </param>
         <briefdescription>
-<para>Check that a particle that describes its stiffness (Particle::describeStiffness()) is left as it was found, in the middle of an increment: advanced by <computeroutput>dQ</computeroutput> and not yet accepted, so that its state holds the increment and its material point keeps the response of it, both of which the zero increment of the description would overwrite. The state variables, the bound of two descriptions in a row (addBoundOfAbsoluteStiffnessTimes()) and, for a particle with the explicit path, the internal force before and after a description, which reads the response the material point keeps, must be equal to the last bit; also after a description whose visitor throws. </para>
+<para>Check that a particle that describes its stiffness (Particle::describeStiffness()) is left as it was found, in the middle of an increment: advanced by <computeroutput>dQ</computeroutput> and not yet accepted, so that its state holds the increment and its material point keeps the response of it, both of which the zero increment of the description would overwrite. The state variables, the bound of two descriptions in a row (addBoundOfAbsoluteStiffnessTimes()) and the explicit internal force before and after a description, which reads the response the material point keeps, must be equal to the last bit; also after a description whose visitor throws. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -297,14 +293,6 @@ $</formula>: the bound never lies below <formula id="222">$ |\boldsymbol{K}|\, \
 <para>The increment of its nodes, node-wise. </para>
 </parameterdescription>
 </parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>explicitPath</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Whether the particle has the explicit path: it is advanced by updatePhysicsExplicit() and its explicit internal force is compared; else it is advanced by computePhysicsKernels(). </para>
-</parameterdescription>
-</parameteritem>
 </parameterlist>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
@@ -319,7 +307,7 @@ $</formula>: the bound never lies below <formula id="222">$ |\boldsymbol{K}|\, \
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="309" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="309" bodyend="373"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="333" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="333" bodyend="389"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_testing_1a0b08cdac780fdfcc7b2673706116c8cd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -405,7 +393,160 @@ $</formula>: the bound never lies below <formula id="222">$ |\boldsymbol{K}|\, \
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="391" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="391" bodyend="426"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="407" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="407" bodyend="442"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_testing_1a6ed55f3fc084f93da60a1515204c33b1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Setup</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void Marmot::Testing::checkStabilizationIsADamping</definition>
+        <argsstring>(const std::string &amp;name, const std::function&lt; std::unique_ptr&lt; Setup &gt;(std::optional&lt; double &gt;) &gt; &amp;makeSetup, const Eigen::VectorXd &amp;velocities, double timeOfWave)</argsstring>
+        <name>checkStabilizationIsADamping</name>
+        <qualifiedname>Marmot::Testing::checkStabilizationIsADamping</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>const std::function&lt; std::unique_ptr&lt; Setup &gt;(std::optional&lt; double &gt;) &gt; &amp;</type>
+          <declname>makeSetup</declname>
+        </param>
+        <param>
+          <type>const Eigen::VectorXd &amp;</type>
+          <declname>velocities</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>timeOfWave</declname>
+        </param>
+        <briefdescription>
+<para>Check the stabilization of a V-NSNI particle (NSNI::ViscousStressGradient), a damping. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>At given nodal velocities:<itemizedlist>
+<listitem><para>the force does not depend on the size of the time increment, and is the same in the implicit and in the explicit scheme;</para>
+</listitem><listitem><para>without a relaxation time, the explicit scheme takes <formula id="266">$ h / c $</formula>, and the implicit scheme refuses the particle;</para>
+</listitem><listitem><para>the state <computeroutput>NSNI work</computeroutput> is the work of the mean of the forces at both ends of the increments, and positive;</para>
+</listitem><listitem><para>a particle that is given the state variables of another one (a checkpoint) continues as that one;</para>
+</listitem><listitem><para>in a strongly deformed state, the damping matrix has no negative eigenvalue: no velocity gets energy from it. <parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Setup</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The test&apos;s particle with its kernel functions: <computeroutput>particle</computeroutput>, <computeroutput>stateVars</computeroutput>, <computeroutput>assignKernels()</computeroutput>, <computeroutput>trial( dQ, dT )</computeroutput> (a pair, the force first) and <computeroutput>accept( dQ, dT )</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Name of the particle, for the messages. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">makeSetup</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A new, undeformed particle of a relaxation time (none: the particle&apos;s own). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">velocities</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Nodal velocities, small enough that the increments of 1e-6 stay linear, and large enough that the increment of the time 1 changes the tangent of the material. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">timeOfWave</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The time <formula id="266">$ h / c $</formula> of the particle. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+</listitem></itemizedlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="463" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="463" bodyend="529"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_testing_1a504d745220f576e265b4d944751714b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Setup</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void Marmot::Testing::checkStabilizationIsAStiffness</definition>
+        <argsstring>(const std::string &amp;name, const std::function&lt; std::unique_ptr&lt; Setup &gt;(bool) &gt; &amp;makeSetup, const Eigen::VectorXd &amp;dQ)</argsstring>
+        <name>checkStabilizationIsAStiffness</name>
+        <qualifiedname>Marmot::Testing::checkStabilizationIsAStiffness</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>const std::function&lt; std::unique_ptr&lt; Setup &gt;(bool) &gt; &amp;</type>
+          <declname>makeSetup</declname>
+        </param>
+        <param>
+          <type>const Eigen::VectorXd &amp;</type>
+          <declname>dQ</declname>
+        </param>
+        <briefdescription>
+<para>Check the stabilization of an NSNI particle (NSNI::StoredStressGradient), a stiffness: its force after a deformation does not depend on the number of increments, and the deformation taken back leaves neither force nor work. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Setup</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>See <ref refid="namespace_marmot_1_1_testing_1a6ed55f3fc084f93da60a1515204c33b1" kindref="member">checkStabilizationIsADamping()</ref>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Name of the particle, for the messages. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">makeSetup</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A new, undeformed particle: with its stabilization (true) or the same without it (false). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">dQ</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Nodal increments, small enough to stay linear. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="541" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="541" bodyend="572"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -413,6 +554,6 @@ $</formula>: the bound never lies below <formula id="222">$ |\boldsymbol{K}|\, \
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="42" column="1"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="45" column="1"/>
   </compounddef>
 </doxygen>

@@ -24,7 +24,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Deactivated Particles" href="particledeactivation.html" />
-    <link rel="prev" title="Gradient-Enhanced Finite-Strain Particles" href="gradientenhancedfinitestrainparticle.html" /> 
+    <link rel="prev" title="Naturally Stabilized Nodal Integration" href="naturallystabilizednodalintegration.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -70,6 +70,7 @@
 <li class="toctree-l4"><a class="reference internal" href="gradientenhancedfinitestrainmaterialpoint.html">Gradient-Enhanced Finite-Strain Material Point</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gradientenhancedfinitestraincell.html">Gradient-Enhanced Finite-Strain Cell</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gradientenhancedfinitestrainparticle.html">Gradient-Enhanced Finite-Strain Particles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="naturallystabilizednodalintegration.html">Naturally Stabilized Nodal Integration</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">Axisymmetric Particles</a></li>
 <li class="toctree-l4"><a class="reference internal" href="particledeactivation.html">Deactivated Particles</a></li>
 </ul>
@@ -125,8 +126,8 @@ particles,</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIxNSNI/Axisymmetric/Quad</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIxNSNI/PlaneStrain/Quad</span></code> (<a class="reference internal" href="gradientenhancedfinitestrainparticle.html"><span class="doc">Gradient-Enhanced Finite-Strain Particles</span></a>)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIxVNSNI/Axisymmetric/Quad</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIxVNSNI/PlaneStrain/Quad</span></code> (<a class="reference internal" href="gradientenhancedfinitestrainparticle.html"><span class="doc">Gradient-Enhanced Finite-Strain Particles</span></a>)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DisplacementSQCNI/Axisymmetric/Quad</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">DisplacementSQCNI/PlaneStrain/Quad</span></code> (<a class="reference internal" href="displacementparticle.html"><span class="doc">Displacement Particle</span></a>)</p></td>
@@ -286,11 +287,10 @@ variationally consistent integration for Galerkin meshfree methods</em>, IJNME 9
 the area term and its cancellation against the smoothed hoop strain, is derived here, for the quadrature written
 above.</p>
 </section>
-<section id="the-stabilization-nsni">
-<h2>The stabilization (NSNI)<a class="headerlink" href="#the-stabilization-nsni" title="Link to this heading"></a></h2>
-<p>NSNI (Hillman and Chen, <em>An accelerated, convergent, and stable nodal integration in Galerkin meshfree methods for
-linear and nonlinear mechanics</em>, IJNME 107, 2016) adds the second-order term of the Taylor expansion of the integrand
-about the particle center: for two factors <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(b\)</span> of the integrand,</p>
+<section id="the-stabilization-v-nsni">
+<h2>The stabilization (V-NSNI)<a class="headerlink" href="#the-stabilization-v-nsni" title="Link to this heading"></a></h2>
+<p>The naturally stabilized nodal integration (<a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a>) adds the second-order term of
+the Taylor expansion of the integrand about the particle center: for two factors <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(b\)</span> of the integrand,</p>
 <div class="math notranslate nohighlight">
 \[\int_\Omega (a + \nabla a\cdot\boldsymbol\xi)(b + \nabla b\cdot\boldsymbol\xi)\,2\pi r\,dA
 = a\,b\,V + (a\,\nabla b + b\,\nabla a)\cdot\boldsymbol m + \nabla a\cdot\boldsymbol M\,\nabla b ,
@@ -307,9 +307,8 @@ strain. Its second gradients of the shape functions are smoothed over the ring l
 \[\hat N_{A,IJ} = \frac{2\pi}{|\Omega_s|}\Bigl(\oint r\,N_{A,I}\,n_J\,ds - \delta_{Jr}\oint N_A\,n_I\,ds\Bigr)\]</div>
 <p>(symmetrized; <span class="math notranslate nohighlight">\(\int N_{A,I}\,dA = \oint N_A\,n_I\,ds\)</span>), with the Gauss points of the faces. For
 a linear field both terms cancel (<span class="math notranslate nohighlight">\(\oint r\,n_J\,ds = \delta_{Jr}A\)</span>), so that the stabilization vanishes in the
-patch test, as in plane strain. As there, the stress gradient of the stabilization is linearized in the in-plane
-deformation gradient only; its parts through the nonlocal field and through the hoop stretch are left out (the
-stabilization acts on the in-plane gradient, which carries every oscillating mode of the nodal integration).</p>
+patch test, as in plane strain. The stabilization charges the second gradient of the in-plane displacement, which
+carries every oscillating mode of the nodal integration.</p>
 </section>
 <section id="loads-and-corrections">
 <h2>Loads and corrections<a class="headerlink" href="#loads-and-corrections" title="Link to this heading"></a></h2>
@@ -597,7 +596,7 @@ F_{\theta\theta})\, V_0 \)</span>. </p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="gradientenhancedfinitestrainparticle.html" class="btn btn-neutral float-left" title="Gradient-Enhanced Finite-Strain Particles" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="naturallystabilizednodalintegration.html" class="btn btn-neutral float-left" title="Naturally Stabilized Nodal Integration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="particledeactivation.html" class="btn btn-neutral float-right" title="Deactivated Particles" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

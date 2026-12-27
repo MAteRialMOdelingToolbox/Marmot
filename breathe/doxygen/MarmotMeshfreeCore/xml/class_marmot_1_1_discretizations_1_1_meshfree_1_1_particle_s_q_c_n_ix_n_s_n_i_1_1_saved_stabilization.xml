@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1_1_saved_stabilization" kind="class" language="C++" prot="private">
+    <compoundname>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI::SavedStabilization</compoundname>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1_1_saved_stabilization_1a006c718293b07128d3385cf84959d08d" prot="private" static="no" mutable="no">
+        <type><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i" kindref="compound">ParticleSQCNIxNSNI</ref> &amp;</type>
+        <definition>ParticleSQCNIxNSNI&amp; Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; SQCNIParticle, StressGradient &gt;::SavedStabilization::_particle</definition>
+        <argsstring></argsstring>
+        <name>_particle</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI::SavedStabilization::_particle</qualifiedname>
+        <briefdescription>
+<para>the particle </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="180" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="180" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1_1_saved_stabilization_1a95fc12e203fee3fae5ea2caaefa02478" prot="private" static="no" mutable="no">
+        <type>const Tensor3</type>
+        <definition>const Tensor3 Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; SQCNIParticle, StressGradient &gt;::SavedStabilization::_dTau_dY</definition>
+        <argsstring></argsstring>
+        <name>_dTau_dY</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI::SavedStabilization::_dTau_dY</qualifiedname>
+        <briefdescription>
+<para>its saved stress gradient </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="181" column="35" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="181" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1_1_saved_stabilization_1a361ca0c9d44aa0aff81d35b0e9734dee" prot="private" static="no" mutable="no">
+        <type>const std::vector&lt; double &gt;</type>
+        <definition>const std::vector&lt; double &gt; Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; SQCNIParticle, StressGradient &gt;::SavedStabilization::_stateVars</definition>
+        <argsstring></argsstring>
+        <name>_stateVars</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI::SavedStabilization::_stateVars</qualifiedname>
+        <briefdescription>
+<para>its saved state variables </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="182" column="25" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="182" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1_1_saved_stabilization_1ae01fb808585b22187aae320266687484" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; SQCNIParticle, StressGradient &gt;::SavedStabilization::SavedStabilization</definition>
+        <argsstring>(ParticleSQCNIxNSNI &amp;particle)</argsstring>
+        <name>SavedStabilization</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI::SavedStabilization::SavedStabilization</qualifiedname>
+        <param>
+          <type><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i" kindref="compound">ParticleSQCNIxNSNI</ref> &amp;</type>
+          <declname>particle</declname>
+        </param>
+        <briefdescription>
+<para>Save. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">particle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The particle; it is put back on destruction. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="162" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="162" bodyend="167"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1_1_saved_stabilization_1a2d5daec0e69d80400223c0c337267e47" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; SQCNIParticle, StressGradient &gt;::SavedStabilization::~SavedStabilization</definition>
+        <argsstring>()</argsstring>
+        <name>~SavedStabilization</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI::SavedStabilization::~SavedStabilization</qualifiedname>
+        <briefdescription>
+<para>Put back. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="170" column="7" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="170" bodyend="174"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1_1_saved_stabilization_1a07d7bf6aecb76df5c54fdd81b733e6c5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; SQCNIParticle, StressGradient &gt;::SavedStabilization::SavedStabilization</definition>
+        <argsstring>(const SavedStabilization &amp;)=delete</argsstring>
+        <name>SavedStabilization</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI::SavedStabilization::SavedStabilization</qualifiedname>
+        <param>
+          <type>const SavedStabilization &amp;</type>
+        </param>
+        <briefdescription>
+<para>not copyable: it puts back once </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="176" column="7"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1_1_saved_stabilization_1a65642553f6b43448d415d33ba08d1412" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>SavedStabilization &amp;</type>
+        <definition>SavedStabilization &amp; Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; SQCNIParticle, StressGradient &gt;::SavedStabilization::operator=</definition>
+        <argsstring>(const SavedStabilization &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI::SavedStabilization::operator=</qualifiedname>
+        <param>
+          <type>const SavedStabilization &amp;</type>
+        </param>
+        <briefdescription>
+<para>not copyable: it puts back once </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="177" column="26"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The state variables and the stress gradient of the stabilization, saved, and put back when this goes out of scope (as <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_saved_material_point" kindref="compound">SavedMaterialPoint</ref> for the material point). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="159" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="159" bodyend="183"/>
+    <listofallmembers>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1_1_saved_stabilization_1a95fc12e203fee3fae5ea2caaefa02478" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI::SavedStabilization</scope><name>_dTau_dY</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1_1_saved_stabilization_1a006c718293b07128d3385cf84959d08d" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI::SavedStabilization</scope><name>_particle</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1_1_saved_stabilization_1a361ca0c9d44aa0aff81d35b0e9734dee" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI::SavedStabilization</scope><name>_stateVars</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1_1_saved_stabilization_1a65642553f6b43448d415d33ba08d1412" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI::SavedStabilization</scope><name>operator=</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1_1_saved_stabilization_1ae01fb808585b22187aae320266687484" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI::SavedStabilization</scope><name>SavedStabilization</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1_1_saved_stabilization_1a07d7bf6aecb76df5c54fdd81b733e6c5" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI::SavedStabilization</scope><name>SavedStabilization</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1_1_saved_stabilization_1a2d5daec0e69d80400223c0c337267e47" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI::SavedStabilization</scope><name>~SavedStabilization</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

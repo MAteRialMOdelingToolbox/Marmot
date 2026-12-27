@@ -288,7 +288,7 @@ Marmot::Discretizations::Meshfree::Particle* (*)( int           particleNumber,
 </listitem><listitem><para>Allows the user (the host framework) to create instances of particles by name (<ref refid="class_marmot_1_1_registry_1_1_particle_factory_1a2d3fade456c7640eb56112869f4c5b30" kindref="member">createParticle()</ref>).</para>
 </listitem></itemizedlist>
 </para>
-<para>Particle names are case-insensitive: they are converted to upper case both at registration and at creation. They follow the pattern <computeroutput>&lt;Physics&gt;&lt;IntegrationScheme&gt;/&lt;Dimension&gt;/&lt;Shape&gt;</computeroutput>, e.g., <computeroutput>DisplacementSQCNI/PlaneStrain/Quad</computeroutput> or <computeroutput>GradientEnhancedFiniteStrainSQCNIxNSNI/3D/Hexa</computeroutput>. </para>
+<para>Particle names are case-insensitive: they are converted to upper case both at registration and at creation. They follow the pattern <computeroutput>&lt;Physics&gt;&lt;IntegrationScheme&gt;/&lt;Dimension&gt;/&lt;Shape&gt;</computeroutput>, e.g., <computeroutput>DisplacementSQCNI/PlaneStrain/Quad</computeroutput> or <computeroutput>GradientEnhancedFiniteStrainSQCNIxVNSNI/3D/Hexa</computeroutput>. </para>
     </detaileddescription>
     <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleLibrary.h" line="46" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleLibrary.h" bodystart="46" bodyend="122"/>
     <listofallmembers>

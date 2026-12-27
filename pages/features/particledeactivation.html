@@ -70,6 +70,7 @@
 <li class="toctree-l4"><a class="reference internal" href="gradientenhancedfinitestrainmaterialpoint.html">Gradient-Enhanced Finite-Strain Material Point</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gradientenhancedfinitestraincell.html">Gradient-Enhanced Finite-Strain Cell</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gradientenhancedfinitestrainparticle.html">Gradient-Enhanced Finite-Strain Particles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="naturallystabilizednodalintegration.html">Naturally Stabilized Nodal Integration</a></li>
 <li class="toctree-l4"><a class="reference internal" href="axisymmetricparticles.html">Axisymmetric Particles</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">Deactivated Particles</a></li>
 </ul>
@@ -142,8 +143,9 @@ as for an active particle, <span class="math notranslate nohighlight">\(\boldsym
 undeformed vertices mapped with the unchanged <span class="math notranslate nohighlight">\(\boldsymbol{F}_n\)</span> about the moved center. Its shape is kept, so
 it cannot turn inside out.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">computePhysicsKernelsExplicit(fInt)</span></code></dt><dd><p>Adds nothing on the displacement rows: no stress, no internal force, and for an NSNI particle no stabilization. On
-the rows of a nonlocal field it adds what an active particle adds, with the local field it had at the deactivation,</p>
+<dt><code class="docutils literal notranslate"><span class="pre">computePhysicsKernelsExplicit(fInt)</span></code></dt><dd><p>Adds nothing on the displacement rows: no stress, no internal force, and for an NSNI or V-NSNI particle no
+stabilization. On the rows of a nonlocal field it adds what an active particle adds, with the local field it had at
+the deactivation,</p>
 <div class="math notranslate nohighlight">
 \[f^N_{AK} = \left( T_A\,(\bar{N}_K - L_K) + c_K\,\nabla_X T_A \cdot \nabla_X \bar{N}_K \right) V_0 .\]</div>
 <p>The particle thus <strong>stays in the nonlocal averaging</strong>. If it left it, the average over the neighborhood would lose
@@ -218,14 +220,14 @@ its name; its position in the state variables is the particle’s.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrain...</span></code> and <code class="docutils literal notranslate"><span class="pre">GradientEnhanced6FiniteStrain...</span></code>: point, SQCNI and SQCNIxNSNI in
-plane strain and 3D, SQCNIxNSNI axisymmetric (<a class="reference internal" href="gradientenhancedfinitestrainparticle.html"><span class="doc">Gradient-Enhanced Finite-Strain Particles</span></a>)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrain...</span></code> and <code class="docutils literal notranslate"><span class="pre">GradientEnhanced6FiniteStrain...</span></code>: all particles
+(<a class="reference internal" href="gradientenhancedfinitestrainparticle.html"><span class="doc">Gradient-Enhanced Finite-Strain Particles</span></a>)</p></td>
 <td><p>yes</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Displacement...xNSNI</span></code> (<a class="reference internal" href="displacementparticle.html"><span class="doc">Displacement Particle</span></a>)</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Displacement...</span></code>: all particles but the SDI ones (<a class="reference internal" href="displacementparticle.html"><span class="doc">Displacement Particle</span></a>)</p></td>
 <td><p>yes</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Displacement/.../Point</span></code>, <code class="docutils literal notranslate"><span class="pre">DisplacementSQCNI...</span></code>, <code class="docutils literal notranslate"><span class="pre">Displacement...xSDI</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Displacement...xSDI</span></code></p></td>
 <td><p>no: they have no explicit path, and <code class="docutils literal notranslate"><span class="pre">deactivate()</span></code> throws <code class="docutils literal notranslate"><span class="pre">std::logic_error</span></code></p></td>
 </tr>
 </tbody>
@@ -236,7 +238,7 @@ plane strain and 3D, SQCNIxNSNI axisymmetric (<a class="reference internal" href
 <p>The particle interface, <code class="docutils literal notranslate"><span class="pre">MarmotParticle.h</span></code>, holds what all particles share: <code class="docutils literal notranslate"><span class="pre">deactivate()</span></code> and <code class="docutils literal notranslate"><span class="pre">isDeactivated()</span></code>,
 the entry of the state (<code class="docutils literal notranslate"><span class="pre">numberOfStateVarsWithDeactivation()</span></code>, <code class="docutils literal notranslate"><span class="pre">assignDeactivationStateVar()</span></code>,
 <code class="docutils literal notranslate"><span class="pre">deactivationStateView()</span></code>, <code class="docutils literal notranslate"><span class="pre">deactivationStateName</span></code>), the refusal of an implicit increment
-(<code class="docutils literal notranslate"><span class="pre">refuseIfDeactivated()</span></code>) and the motion of the particle’s own points with its center
+(<code class="docutils literal notranslate"><span class="pre">checkImplicitIncrementIsPossible()</span></code>) and the motion of the particle’s own points with its center
 (<code class="docutils literal notranslate"><span class="pre">interpolationVectorLinearizedAboutCenter()</span></code>). The rest belongs to the kinematics of each family, which is its own.
 To let a new particle family be deactivated:</p>
 <ol class="arabic simple">
@@ -245,13 +247,12 @@ To let a new particle family be deactivated:</p>
 of the particle, and answer <code class="docutils literal notranslate"><span class="pre">getStateView()</span></code> for <code class="docutils literal notranslate"><span class="pre">deactivationStateName</span></code>;</p></li>
 <li><p>interpolate the displacement increment at the center only: the interpolation of a deactivated particle keeps
 <span class="math notranslate nohighlight">\(\Delta\boldsymbol{u}\)</span> and discards its gradient (<span class="math notranslate nohighlight">\(\Delta\boldsymbol{F} = \boldsymbol{I}\)</span>), while the
-nonlocal fields and their gradients are interpolated as for an active particle (the second gradient of the
-displacement of an NSNI particle may stay, since only the stabilization reads it, which step 4 removes);</p></li>
+nonlocal fields and their gradients are interpolated as for an active particle;</p></li>
 <li><p>move the material point without calling the material (nor, in an axisymmetric particle, adding the hoop stretch
 increment), and zero its state <code class="docutils literal notranslate"><span class="pre">stress</span></code>;</p></li>
 <li><p>add nothing on the displacement rows in <code class="docutils literal notranslate"><span class="pre">computePhysicsKernelsExplicit()</span></code>, <code class="docutils literal notranslate"><span class="pre">describeStiffness()</span></code> and a load of
 the particle’s own stress (the CWF correction), and on the rows of a nonlocal field the averaging alone;</p></li>
-<li><p>call <code class="docutils literal notranslate"><span class="pre">refuseIfDeactivated()</span></code> in <code class="docutils literal notranslate"><span class="pre">computePhysicsKernels()</span></code>;</p></li>
+<li><p>call <code class="docutils literal notranslate"><span class="pre">checkImplicitIncrementIsPossible()</span></code> in <code class="docutils literal notranslate"><span class="pre">computePhysicsKernels()</span></code>;</p></li>
 <li><p>test it with <code class="docutils literal notranslate"><span class="pre">Marmot::Testing::checkDeactivatedParticle()</span></code>.</p></li>
 </ol>
 <p>Both families do steps 2 and 3 in methods of the same names, <code class="docutils literal notranslate"><span class="pre">interpolateIncrement()</span></code> and <code class="docutils literal notranslate"><span class="pre">evaluateMaterialPoint()</span></code>
@@ -269,12 +270,12 @@ momentum, the bound of the stiffness (zero on the displacement rows, not on thos
 of the center and the vertices by <span class="math notranslate nohighlight">\(\Delta\boldsymbol{u} = N_B \Delta\boldsymbol{q}_B\)</span> with the unchanged
 deformation gradient, and the refusal of an implicit increment. It runs for every gradient-enhanced particle in the
 plane and in 3D, with one nonlocal field and with six (<code class="docutils literal notranslate"><span class="pre">TestGradientEnhancedFiniteStrainParticle</span></code>), for the
-displacement NSNI particles (<code class="docutils literal notranslate"><span class="pre">TestDisplacementParticle</span></code>, which also checks that the other displacement particles
-refuse the deactivation) and for the axisymmetric gradient-enhanced particle, whose deformation gradient with the hoop
-stretch must stay as it was while it moves outward (<code class="docutils literal notranslate"><span class="pre">TestAxisymmetricParticles</span></code>, which also checks that the
-axisymmetric displacement particle refuses it). A new particle family is covered once its tests run the check.
+displacement particles (<code class="docutils literal notranslate"><span class="pre">TestDisplacementParticle</span></code>, which also checks that the SDI particles refuse the deactivation)
+and for the axisymmetric particles, whose deformation gradient with the hoop stretch must stay as it was while they move
+outward (<code class="docutils literal notranslate"><span class="pre">TestAxisymmetricParticles</span></code>). A new particle family is covered once its tests run the check.
 <code class="docutils literal notranslate"><span class="pre">TestGradientEnhancedFiniteStrainParticle</span></code> also checks that a gradient-enhanced particle stays in the averaging, with
-the same residual as before its deactivation and after a restart.</p>
+the same residual as before its deactivation and after a restart, and that the stress gradient of a V-NSNI particle
+vanishes with its stress.</p>
 </section>
 </section>
 

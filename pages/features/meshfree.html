@@ -68,6 +68,7 @@
 <li class="toctree-l4"><a class="reference internal" href="gradientenhancedfinitestrainmaterialpoint.html">Gradient-Enhanced Finite-Strain Material Point</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gradientenhancedfinitestraincell.html">Gradient-Enhanced Finite-Strain Cell</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gradientenhancedfinitestrainparticle.html">Gradient-Enhanced Finite-Strain Particles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="naturallystabilizednodalintegration.html">Naturally Stabilized Nodal Integration</a></li>
 <li class="toctree-l4"><a class="reference internal" href="axisymmetricparticles.html">Axisymmetric Particles</a></li>
 <li class="toctree-l4"><a class="reference internal" href="particledeactivation.html">Deactivated Particles</a></li>
 </ul>
@@ -145,7 +146,8 @@ the reproducing kernel approximation, kernel functions, generic particle impleme
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">particles/</span></code></p></td>
 <td><p>RKPM particles of a formulation, with their integration schemes</p></td>
-<td><p><a class="reference internal" href="displacementparticle.html"><span class="doc">Displacement Particle</span></a>, <a class="reference internal" href="gradientenhancedfinitestrainparticle.html"><span class="doc">Gradient-Enhanced Finite-Strain Particles</span></a>, <a class="reference internal" href="axisymmetricparticles.html"><span class="doc">Axisymmetric Particles</span></a>,
+<td><p><a class="reference internal" href="displacementparticle.html"><span class="doc">Displacement Particle</span></a>, <a class="reference internal" href="gradientenhancedfinitestrainparticle.html"><span class="doc">Gradient-Enhanced Finite-Strain Particles</span></a>,
+<a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a>, <a class="reference internal" href="axisymmetricparticles.html"><span class="doc">Axisymmetric Particles</span></a>,
 <a class="reference internal" href="particledeactivation.html"><span class="doc">Deactivated Particles</span></a></p></td>
 </tr>
 </tbody>
@@ -188,19 +190,13 @@ the meshfree counterpart of <a class="reference internal" href="gradientenhanced
 </tr>
 <tr class="row-odd"><td><p>particle</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&lt;Formulation&gt;&lt;IntegrationScheme&gt;/&lt;Dimension&gt;/&lt;Shape&gt;</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIxNSNI/PlaneStrain/Quad</span></code>, <code class="docutils literal notranslate"><span class="pre">DisplacementSQCNI/3D/Hexa</span></code>,
+<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIxVNSNI/PlaneStrain/Quad</span></code>, <code class="docutils literal notranslate"><span class="pre">DisplacementSQCNI/3D/Hexa</span></code>,
 <code class="docutils literal notranslate"><span class="pre">Displacement/PlaneStrain/Point</span></code>, <code class="docutils literal notranslate"><span class="pre">DisplacementSQCNI/Axisymmetric/Quad</span></code></p></td>
 </tr>
 </tbody>
 </table>
-<p>The integration schemes of the particles (SQCNI, SNNI, NSNI, SDI) and the corrections VCI and CWF are defined in
+<p>The integration schemes of the particles (SQCNI, SNNI, NSNI, V-NSNI, SDI) and the corrections VCI and CWF are defined in
 <a class="reference internal" href="meshfreeparticles.html"><span class="doc">Meshfree Particles</span></a>; the registered names of each formulation are listed on its pages.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The displacement NSNI particles were formerly registered as <code class="docutils literal notranslate"><span class="pre">Displacement/SQCNIxNSNI/...</span></code> (with a slash after
-the formulation) and <code class="docutils literal notranslate"><span class="pre">Displacement/R-SNNIxNSNI/...</span></code>; these names remain as aliases, see
-<a class="reference internal" href="displacementparticle.html"><span class="doc">Displacement Particle</span></a>.</p>
-</div>
 </section>
 <section id="usage-with-edelweissmeshfree">
 <h2>Usage with EdelweissMeshfree<a class="headerlink" href="#usage-with-edelweissmeshfree" title="Link to this heading"></a></h2>
@@ -227,6 +223,7 @@ through <code class="docutils literal notranslate"><span class="pre">MarmotParti
 <li class="toctree-l1"><a class="reference internal" href="gradientenhancedfinitestrainmaterialpoint.html">Gradient-Enhanced Finite-Strain Material Point</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gradientenhancedfinitestraincell.html">Gradient-Enhanced Finite-Strain Cell</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gradientenhancedfinitestrainparticle.html">Gradient-Enhanced Finite-Strain Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="naturallystabilizednodalintegration.html">Naturally Stabilized Nodal Integration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="axisymmetricparticles.html">Axisymmetric Particles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="particledeactivation.html">Deactivated Particles</a></li>
 </ul>

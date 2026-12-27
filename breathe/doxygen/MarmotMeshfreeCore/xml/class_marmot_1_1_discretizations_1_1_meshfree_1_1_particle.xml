@@ -227,7 +227,7 @@ dV = \int_{\partial\Omega} T_A P_C n_i \, dA .
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" line="619" column="33" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" bodystart="619" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" line="632" column="33" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" bodystart="632" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -881,7 +881,7 @@ dV = \int_{\partial\Omega} T_A P_C n_i \, dA .
 <parametername>std::logic_error</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>for a deactivated particle (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aaa1dc5574ae24eb310e22b78458822c0" kindref="member">deactivate()</ref>): it takes explicit increments only. </para>
+<para>if the particle takes no implicit increment (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aea8e368419683d587475f82fbfe29bfa" kindref="member">checkImplicitIncrementIsPossible()</ref>). </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1663,7 +1663,7 @@ particle&quot;. A deactivated particle (<ref refid="class_marmot_1_1_discretizat
 <para>Describe the stiffness of the particle to a visitor, node by node: the shape functions at its evaluation point, then for every node the derivatives of its force with respect to the increment the particle interpolates (see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor" kindref="compound">StiffnessVisitor</ref>). </para>
         </briefdescription>
         <detaileddescription>
-<para>The stiffness is the tangent of <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a153da1e94e222703cfe32025067e320b" kindref="member">computePhysicsKernels()</ref> at a zero increment, without the inertia: the material point is evaluated with the configuration of the last <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a7a9a889fbae0e7b252333e5b9736243d" kindref="member">acceptStateAndPosition()</ref> and the working copy of the state. It is the stiffness of an accepted state after <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a7a9a889fbae0e7b252333e5b9736243d" kindref="member">acceptStateAndPosition()</ref>, where an explicit host asks for it (in the middle of an increment, the working copy holds the advanced state, and the stiffness describes neither). Wherever it is called, the particle is left as it was found (state variables, and the response and the tangents the material point keeps). The default throws: a particle that does not describe its stiffness refuses a host that needs it, e.g. for the bound of the critical time step of an explicit scheme (<ref refid="_marmot_particle_stiffness_visitors_8h_1a3d65119bd6c2ee382e8727acb4941ebe" kindref="member">addBoundOfAbsoluteStiffnessTimes()</ref> in <ref refid="_marmot_particle_stiffness_visitors_8h" kindref="compound">MarmotParticleStiffnessVisitors.h</ref>). A deactivated particle (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aaa1dc5574ae24eb310e22b78458822c0" kindref="member">deactivate()</ref>) describes the stiffness of the averaging of its nonlocal fields only. <parameterlist kind="param"><parameteritem>
+<para>The stiffness is the tangent of <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a153da1e94e222703cfe32025067e320b" kindref="member">computePhysicsKernels()</ref> at a zero increment, without the inertia: the material point is evaluated with the configuration of the last <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a7a9a889fbae0e7b252333e5b9736243d" kindref="member">acceptStateAndPosition()</ref> and the working copy of the state. It is the stiffness of an accepted state after <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a7a9a889fbae0e7b252333e5b9736243d" kindref="member">acceptStateAndPosition()</ref>, where an explicit host asks for it (in the middle of an increment, the working copy holds the advanced state, and the stiffness describes neither). Wherever it is called, the particle is left as it was found (state variables, and the response and the tangents the material point keeps). The default throws: a particle that does not describe its stiffness refuses a host that needs it, e.g. for the bound of the critical time step of an explicit scheme (<ref refid="_marmot_particle_stiffness_visitors_8h_1a7d36dc537eea701ce290fe18283e4457" kindref="member">addBoundOfAbsoluteStiffnessTimes()</ref> in <ref refid="_marmot_particle_stiffness_visitors_8h" kindref="compound">MarmotParticleStiffnessVisitors.h</ref>). A deactivated particle (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aaa1dc5574ae24eb310e22b78458822c0" kindref="member">deactivate()</ref>) describes the stiffness of the averaging of its nonlocal fields only. <parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="inout">visitor</parametername>
 </parameternamelist>
@@ -1821,6 +1821,31 @@ N_B / \partial \boldsymbol{Y} $</formula>, with the shape functions and gradient
         </inbodydescription>
         <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" line="615" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" bodystart="615" bodyend="615"/>
       </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aea8e368419683d587475f82fbfe29bfa" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void Marmot::Discretizations::Meshfree::Particle::checkImplicitIncrementIsPossible</definition>
+        <argsstring>() const</argsstring>
+        <name>checkImplicitIncrementIsPossible</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::Particle::checkImplicitIncrementIsPossible</qualifiedname>
+        <briefdescription>
+<para>Refuse the implicit increments (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a153da1e94e222703cfe32025067e320b" kindref="member">computePhysicsKernels()</ref>, which calls this) of a particle that takes none, whatever their size is. A host that repeats a failed increment with a smaller one calls it before, since a smaller one is refused as well. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>A derived particle with a further condition overrides it and calls the one of its base class. <parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::logic_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the particle is deactivated (see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aaa1dc5574ae24eb310e22b78458822c0" kindref="member">deactivate()</ref>). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" line="624" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" bodystart="624" bodyend="628"/>
+      </memberdef>
     </sectiondef>
     <sectiondef kind="protected-static-func">
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a35c14cf5ce1997606ed6f31a52860496" prot="protected" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -1852,7 +1877,7 @@ N_B / \partial \boldsymbol{Y} $</formula>, with the shape functions and gradient
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" line="628" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" bodystart="628" bodyend="628"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" line="641" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" bodystart="641" bodyend="641"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -1897,7 +1922,7 @@ N_B / \partial \boldsymbol{Y} $</formula>, with the shape functions and gradient
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" line="638" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" bodystart="638" bodyend="642"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" line="651" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" bodystart="651" bodyend="655"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1acb34f5944589f8177c460e3fc6d4ad58" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Marmot::Utilities::StateView</type>
@@ -1915,45 +1940,7 @@ N_B / \partial \boldsymbol{Y} $</formula>, with the shape functions and gradient
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" line="649" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" bodystart="649" bodyend="649"/>
-      </memberdef>
-      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ae0a2d430f8d5488e27be2773cb06e09e" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>void</type>
-        <definition>void Marmot::Discretizations::Meshfree::Particle::refuseIfDeactivated</definition>
-        <argsstring>(const char *method) const</argsstring>
-        <name>refuseIfDeactivated</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::Particle::refuseIfDeactivated</qualifiedname>
-        <param>
-          <type>const char *</type>
-          <declname>method</declname>
-        </param>
-        <briefdescription>
-<para>Refuse an implicit increment of a deactivated particle (see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aaa1dc5574ae24eb310e22b78458822c0" kindref="member">deactivate()</ref>). </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername direction="in">method</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The name of the method that refuses, for the message. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername>std::logic_error</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>if the particle is deactivated. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" line="656" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" bodystart="656" bodyend="662"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" line="662" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticle.h" bodystart="662" bodyend="662"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ac83ebfa2c567451faedaddd9eb1ca4d7" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -2104,6 +2091,7 @@ cycle of a particle&quot;. <ref refid="class_marmot_1_1_discretizations_1_1_mesh
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ace2766e3a4c664f81c72d85e53efef58" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::Particle</scope><name>assignDeactivationStateVar</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a6cc5735e24f3c305aa6a85219908527a" prot="public" virt="pure-virtual"><scope>Marmot::Discretizations::Meshfree::Particle</scope><name>assignMeshfreeKernelFunctions</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a695b0ec37ec3e51e766bb9b12dd38813" prot="public" virt="pure-virtual"><scope>Marmot::Discretizations::Meshfree::Particle</scope><name>assignStateVars</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aea8e368419683d587475f82fbfe29bfa" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::Particle</scope><name>checkImplicitIncrementIsPossible</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1abf6cf34751b3791f91a25d592ee9cc95" prot="public" virt="pure-virtual"><scope>Marmot::Discretizations::Meshfree::Particle</scope><name>computeBodyLoad</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a99516fb62c45b198a972e061d4c40227" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::Particle</scope><name>computeBodyLoadExplicit</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a7d46e721a71cf53a8f00b08b0e2724a5" prot="public" virt="pure-virtual"><scope>Marmot::Discretizations::Meshfree::Particle</scope><name>computeDistributedLoad</name></member>
@@ -2142,7 +2130,6 @@ cycle of a particle&quot;. <ref refid="class_marmot_1_1_discretizations_1_1_mesh
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a530d8f71283085ede245ef4626a223a1" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::Particle</scope><name>isDeactivated</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a35c14cf5ce1997606ed6f31a52860496" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::Particle</scope><name>numberOfStateVarsWithDeactivation</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a3e0a311f869ebad9df640e91a74c88a8" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::Particle</scope><name>Particle</name></member>
-      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ae0a2d430f8d5488e27be2773cb06e09e" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::Particle</scope><name>refuseIfDeactivated</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a2f273397ca5e3019269f9dae06dd95d8" prot="public" virt="pure-virtual"><scope>Marmot::Discretizations::Meshfree::Particle</scope><name>setInitialCondition</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a054d08b1ecbb992b83a65d0cb0fa1986" prot="public" virt="pure-virtual"><scope>Marmot::Discretizations::Meshfree::Particle</scope><name>setProperties</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aa96fbc7b18e0e211a93a8494cdd21978" prot="public" virt="pure-virtual"><scope>Marmot::Discretizations::Meshfree::Particle</scope><name>setProperty</name></member>

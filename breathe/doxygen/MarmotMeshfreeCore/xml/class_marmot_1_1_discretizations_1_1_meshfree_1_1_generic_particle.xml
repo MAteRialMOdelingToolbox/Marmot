@@ -49,7 +49,7 @@
         <name>_volReferenceIntermediate</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::GenericParticle::_volReferenceIntermediate</qualifiedname>
         <briefdescription>
-<para>Volume <formula id="427">$ V_Y $</formula> in the reference intermediate configuration (the integration weight of the VCI integrals). </para>
+<para>Volume <formula id="486">$ V_Y $</formula> in the reference intermediate configuration (the integration weight of the VCI integrals). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -109,7 +109,7 @@
         <name>_vciOrder</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::GenericParticle::_vciOrder</qualifiedname>
         <briefdescription>
-<para>Order <formula id="88">$ k $</formula> of the VCI polynomial basis. </para>
+<para>Order <formula id="91">$ k $</formula> of the VCI polynomial basis. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -139,7 +139,7 @@
         <name>_P</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::GenericParticle::_P</qualifiedname>
         <briefdescription>
-<para>VCI basis <formula id="431">$ P_C $</formula> at the particle center, size <formula id="54">$ n_C $</formula>. </para>
+<para>VCI basis <formula id="490">$ P_C $</formula> at the particle center, size <formula id="54">$ n_C $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -156,7 +156,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>Gradient <formula id="432">$ \partial P_C / \partial Y_i $</formula> at the particle center, <formula id="433">$ n_C \times n_{\text{dim}} $</formula>. </para>
+<para>Gradient <formula id="491">$ \partial P_C / \partial Y_i $</formula> at the particle center, <formula id="492">$ n_C \times n_{\text{dim}} $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -169,7 +169,7 @@
         <name>_N</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::GenericParticle::_N</qualifiedname>
         <briefdescription>
-<para>The vector of trial shape functions <formula id="35">$ N_A $</formula> ( <formula id="434">$ 1 \times n_{\text{nodes}} $</formula>). </para>
+<para>The vector of trial shape functions <formula id="35">$ N_A $</formula> ( <formula id="493">$ 1 \times n_{\text{nodes}} $</formula>). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -186,7 +186,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>The matrix of trial shape functions gradients <formula id="71">$ \partial N_A / \partial Y_i $</formula> ( <formula id="435">$ n_{\text{dim}} \times n_{\text{nodes}} $</formula>) </para>
+<para>The matrix of trial shape functions gradients <formula id="71">$ \partial N_A / \partial Y_i $</formula> ( <formula id="494">$ n_{\text{dim}} \times n_{\text{nodes}} $</formula>) </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -199,7 +199,7 @@
         <name>_T</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::GenericParticle::_T</qualifiedname>
         <briefdescription>
-<para>The vector of test shape functions <formula id="318">$ T_A $</formula> ( <formula id="434">$ 1 \times n_{\text{nodes}} $</formula>). </para>
+<para>The vector of test shape functions <formula id="333">$ T_A $</formula> ( <formula id="493">$ 1 \times n_{\text{nodes}} $</formula>). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -216,7 +216,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>The matrix of test shape functions gradients <formula id="422">$ \partial T_A / \partial Y_i $</formula> ( <formula id="435">$ n_{\text{dim}} \times n_{\text{nodes}} $</formula>), including the VCI correction </para>
+<para>The matrix of test shape functions gradients <formula id="481">$ \partial T_A / \partial Y_i $</formula> ( <formula id="494">$ n_{\text{dim}} \times n_{\text{nodes}} $</formula>), including the VCI correction </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -258,12 +258,12 @@
 <para>Set the VCI order, resize the VCI basis and evaluate it at the current particle center. </para>
         </briefdescription>
         <detaileddescription>
-<para>The number of constraints is the number of monomials of degree <formula id="194">$ \le $</formula> <computeroutput>order</computeroutput> in nDim variables (Math::computeSizeOfMonomialBasisVector()). The basis is evaluated right away, since VCI may run before the first accepted increment updates it. <parameterlist kind="param"><parameteritem>
+<para>The number of constraints is the number of monomials of degree <formula id="205">$ \le $</formula> <computeroutput>order</computeroutput> in nDim variables (Math::computeSizeOfMonomialBasisVector()). The basis is evaluated right away, since VCI may run before the first accepted increment updates it. <parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">order</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The VCI order <formula id="88">$ k $</formula>. </para>
+<para>The VCI order <formula id="91">$ k $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -898,7 +898,7 @@
           <declname>boundaryFaceID</declname>
         </param>
         <briefdescription>
-<para>Not available: the boundary integral needs the physics-specific kinematics ( <formula id="436">$ dY/dX $</formula>). </para>
+<para>Not available: the boundary integral needs the physics-specific kinematics ( <formula id="495">$ dY/dX $</formula>). </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -953,7 +953,7 @@
           <declname>R_AiC_RowMajor</declname>
         </param>
         <briefdescription>
-<para>Accumulate <formula id="437">$ R_{AiC} \mathrel{+}= \partial_i T_A\, P_C\, V_Y $</formula>. </para>
+<para>Accumulate <formula id="496">$ R_{AiC} \mathrel{+}= \partial_i T_A\, P_C\, V_Y $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -983,7 +983,7 @@
           <declname>R_AiC_RowMajor</declname>
         </param>
         <briefdescription>
-<para>Accumulate <formula id="438">$ R_{AiC} \mathrel{+}= T_A\, \partial_i P_C\, V_Y $</formula>. </para>
+<para>Accumulate <formula id="497">$ R_{AiC} \mathrel{+}= T_A\, \partial_i P_C\, V_Y $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -1013,7 +1013,7 @@
           <declname>mMatrix_ACD_RowMajor</declname>
         </param>
         <briefdescription>
-<para>Accumulate <formula id="439">$ M_{ACD} \mathrel{+}= \chi_A P_C P_D V_Y $</formula>, with <formula id="440">$ \chi_A = 1 $</formula> if the particle center is in the support of kernel function <formula id="1">$ A $</formula>, else 0. </para>
+<para>Accumulate <formula id="498">$ M_{ACD} \mathrel{+}= \chi_A P_C P_D V_Y $</formula>, with <formula id="499">$ \chi_A = 1 $</formula> if the particle center is in the support of kernel function <formula id="1">$ A $</formula>, else 0. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -1043,7 +1043,7 @@
           <declname>eta_AiC_RowMajor</declname>
         </param>
         <briefdescription>
-<para>Add the VCI correction to the test function gradients, <formula id="430">$ \partial_i T_A \mathrel{+}= \chi_A \sum_C \eta_{AiC} P_C $</formula>. </para>
+<para>Add the VCI correction to the test function gradients, <formula id="489">$ \partial_i T_A \mathrel{+}= \chi_A \sum_C \eta_{AiC} P_C $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para>The correction is added to the current test function gradients, so it is meant to be applied once after <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a39e8d27ba2d021c46dbc91a2edfa963f" kindref="member">updateShapeFunctions()</ref> (which resets them). <parameterlist kind="param"><parameteritem>
@@ -1121,14 +1121,14 @@
     <detaileddescription>
 <para><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle" kindref="compound">GenericParticle</ref> implements the parts of the <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle" kindref="compound">Particle</ref> interface that do not depend on the physics:<itemizedlist>
 <listitem><para>the geometry of a point particle: a single vertex at the center <formula id="76">$ \boldsymbol{Y}_c $</formula> in the reference intermediate configuration (the last accepted configuration), shape &quot;point&quot;;</para>
-</listitem><listitem><para>the shape functions: <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a39e8d27ba2d021c46dbc91a2edfa963f" kindref="member">updateShapeFunctions()</ref> evaluates the trial functions <formula id="35">$ N_A $</formula> and their gradients <formula id="71">$ \partial N_A / \partial Y_i $</formula> at the center (direct nodal integration); the test functions <formula id="318">$ T_A $</formula>, <formula id="422">$ \partial T_A / \partial Y_i $</formula> start as copies of them (Bubnov-Galerkin) and are changed only by the VCI correction (Petrov-Galerkin). Derived classes (e.g., the SQCNI particles) may replace the gradients by smoothed ones;</para>
+</listitem><listitem><para>the shape functions: <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a39e8d27ba2d021c46dbc91a2edfa963f" kindref="member">updateShapeFunctions()</ref> evaluates the trial functions <formula id="35">$ N_A $</formula> and their gradients <formula id="71">$ \partial N_A / \partial Y_i $</formula> at the center (direct nodal integration); the test functions <formula id="333">$ T_A $</formula>, <formula id="481">$ \partial T_A / \partial Y_i $</formula> start as copies of them (Bubnov-Galerkin) and are changed only by the VCI correction (Petrov-Galerkin). Derived classes (e.g., the SQCNI particles) may replace the gradients by smoothed ones;</para>
 </listitem><listitem><para>the property &quot;VCI order&quot; and the particle contributions to the variationally consistent integration (VCI) of Chen, Hillman and Rüter (2013).</para>
 </listitem></itemizedlist>
 </para>
-<para><bold>VCI.</bold> For the VCI order <formula id="88">$ k $</formula>, the basis <formula id="423">$ \boldsymbol{P}(\boldsymbol{Y}) $</formula> is the complete monomial basis of degree <formula id="424">$ \le k $</formula> in <formula id="425">$ n_{\text{dim}} $</formula> variables (Math::computeMonomialBasis()), with <formula id="426">$ n_C = \binom{k + n_{\text{dim}}}{n_{\text{dim}}} $</formula> entries, evaluated at the particle center. With the particle volume <formula id="427">$ V_Y $</formula> in the reference intermediate configuration as the integration weight, the particle contributes     <formula id="428">\[  \int \partial_i T_A\, P_C \,dV \approx \partial_i T_A\, P_C\, V_Y, \qquad
+<para><bold>VCI.</bold> For the VCI order <formula id="91">$ k $</formula>, the basis <formula id="482">$ \boldsymbol{P}(\boldsymbol{Y}) $</formula> is the complete monomial basis of degree <formula id="483">$ \le k $</formula> in <formula id="484">$ n_{\text{dim}} $</formula> variables (Math::computeMonomialBasis()), with <formula id="485">$ n_C = \binom{k + n_{\text{dim}}}{n_{\text{dim}}} $</formula> entries, evaluated at the particle center. With the particle volume <formula id="486">$ V_Y $</formula> in the reference intermediate configuration as the integration weight, the particle contributes     <formula id="487">\[  \int \partial_i T_A\, P_C \,dV \approx \partial_i T_A\, P_C\, V_Y, \qquad
   \int T_A\, \partial_i P_C \,dV \approx T_A\, \partial_i P_C\, V_Y, \qquad
   M_{ACD} \approx \chi_A\, P_C\, P_D\, V_Y,
-\]</formula> where <formula id="429">$ \chi_A \in \{0, 1\} $</formula> indicates whether the particle center is in the support of kernel function <formula id="1">$ A $</formula>. The correction assigned by <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1ad83d3ce1b30df998ca5561f638d7604b" kindref="member">vci_assignTestFunctionCorrectionTerms()</ref> is <formula id="430">$ \partial_i T_A \mathrel{+}= \chi_A \sum_C \eta_{AiC} P_C $</formula>. The boundary integral depends on the kinematics of the physics and is left to the derived classes.</para>
+\]</formula> where <formula id="488">$ \chi_A \in \{0, 1\} $</formula> indicates whether the particle center is in the support of kernel function <formula id="1">$ A $</formula>. The correction assigned by <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1ad83d3ce1b30df998ca5561f638d7604b" kindref="member">vci_assignTestFunctionCorrectionTerms()</ref> is <formula id="489">$ \partial_i T_A \mathrel{+}= \chi_A \sum_C \eta_{AiC} P_C $</formula>. The boundary integral depends on the kinematics of the physics and is left to the derived classes.</para>
 <para>Derived classes must keep <computeroutput>_centerReferenceIntermediate</computeroutput>, <computeroutput>_volReferenceIntermediate</computeroutput>, <computeroutput>_P</computeroutput> and <computeroutput>_P_Gradient</computeroutput> up to date in <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a7a9a889fbae0e7b252333e5b9736243d" kindref="member">acceptStateAndPosition()</ref>.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
@@ -1193,6 +1193,7 @@
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ace2766e3a4c664f81c72d85e53efef58" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>assignDeactivationStateVar</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1ad946002e3ffb0f2e6c6a885195bf45d0" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>assignMeshfreeKernelFunctions</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a695b0ec37ec3e51e766bb9b12dd38813" prot="public" virt="pure-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>assignStateVars</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aea8e368419683d587475f82fbfe29bfa" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>checkImplicitIncrementIsPossible</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1abf6cf34751b3791f91a25d592ee9cc95" prot="public" virt="pure-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>computeBodyLoad</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a99516fb62c45b198a972e061d4c40227" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>computeBodyLoadExplicit</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a7d46e721a71cf53a8f00b08b0e2724a5" prot="public" virt="pure-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>computeDistributedLoad</name></member>
@@ -1232,7 +1233,6 @@
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a530d8f71283085ede245ef4626a223a1" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>isDeactivated</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a35c14cf5ce1997606ed6f31a52860496" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>numberOfStateVarsWithDeactivation</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a3e0a311f869ebad9df640e91a74c88a8" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>Particle</name></member>
-      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1ae0a2d430f8d5488e27be2773cb06e09e" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>refuseIfDeactivated</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a2f273397ca5e3019269f9dae06dd95d8" prot="public" virt="pure-virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>setInitialCondition</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a373cd53965f7ccdce967e07094732867" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>setProperties</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_generic_particle_1a834578ad98e8767909b63be9a2ef323f" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::GenericParticle</scope><name>setProperty</name></member>
