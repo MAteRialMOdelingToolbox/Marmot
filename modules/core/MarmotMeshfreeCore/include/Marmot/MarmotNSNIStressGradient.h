@@ -189,8 +189,9 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
     Tensor3 carriedOver( const Tensor3& g_n, const Tensor2& dx_dY ) const
     {
       using namespace Marmot::Math::Tensors::FastorIndices;
-      const Tensor2 R = rotationOf< nDim >( dx_dY );
-      return Fastor::einsum< ik, jl, klK, to_ijK >( R, R, g_n );
+      const Tensor2 R     = rotationOf< nDim >( dx_dY );
+      const Tensor3 R_x_g = Fastor::einsum< ik, klK >( R, g_n );
+      return Fastor::einsum< jl, ilK, to_ijK >( R, R_x_g );
     }
 
     /**

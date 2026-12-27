@@ -445,8 +445,10 @@ namespace Marmot::Discretizations::Meshfree {
                                 const Fastor::Tensor< double, nDim, nDim >&       secondMomentsPerJ )
     {
       using namespace Marmot::Math::Tensors::FastorIndices;
-      const Fastor::Tensor< double, nDim, nDim, nDim >
-        momentWeighted = Fastor::einsum< Li, jLM, MK, to_ijK >( dY_dx, secondGradientOfIncrement, secondMomentsPerJ );
+      using Tensor3 = Fastor::Tensor< double, nDim, nDim, nDim >;
+      // the second gradient of the increment with one leg along x, then weighted with the moments
+      const Tensor3 H_x            = Fastor::einsum< Li, jLM, to_ijM >( dY_dx, secondGradientOfIncrement );
+      const Tensor3 momentWeighted = Fastor::einsum< ijM, MK >( H_x, secondMomentsPerJ );
       return Fastor::einsum< ijK, ijK >( momentWeighted, dTau_dY ).toscalar();
     }
 
@@ -490,7 +492,8 @@ namespace Marmot::Discretizations::Meshfree {
                                 StiffnessOfNode< nDim, nDofPerNode >&             ofNode )
     {
       using namespace Marmot::Math::Tensors::FastorIndices;
-      ofNode.addToDisplacementGradientBlocks( -Fastor::einsum< km, ijm, li, to_ljk >( D, dTau_dY, dY_dx ) );
+      const Fastor::Tensor< double, nDim, nDim, nDim > dY_dx_x_dTau_dY = Fastor::einsum< li, ijm >( dY_dx, dTau_dY );
+      ofNode.addToDisplacementGradientBlocks( -Fastor::einsum< ljm, km >( dY_dx_x_dTau_dY, D ) );
     }
 
   } // namespace NSNI

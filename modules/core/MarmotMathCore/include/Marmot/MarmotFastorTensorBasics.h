@@ -147,6 +147,13 @@ namespace Marmot::Math::Tensors {
 
   }   // namespace FastorTensors
 
+  /**
+   * @brief The index names for Fastor::einsum; the names with `to_` set the order of the result.
+   *
+   * @note Contract two tensors per call. With three or more, Fastor chooses from the sizes which pair it contracts
+   * first, and the result can come out in another index order than its type says. With unequal sizes, an output index
+   * does not correct this either.
+   */
   namespace FastorIndices {
     enum IndexTag { i_, j_, k_, l_, m_, n_, o_, p_, A_, B_, I_, J_, K_, L_, M_, N_, P_ };
 
@@ -232,6 +239,8 @@ namespace Marmot::Math::Tensors {
     using ijKL   = Fastor::Index< i_, j_, K_, L_ >;
     using ijK    = Fastor::Index< i_, j_, K_ >;
     using ijL    = Fastor::Index< i_, j_, L_ >;
+    using ijM    = Fastor::Index< i_, j_, M_ >;
+    using ilK    = Fastor::Index< i_, l_, K_ >;
     using ijLm   = Fastor::Index< i_, j_, L_, m_ >;
     using ijk    = Fastor::Index< i_, j_, k_ >;
     using ijkB   = Fastor::Index< i_, j_, k_, B_ >;
@@ -286,6 +295,8 @@ namespace Marmot::Math::Tensors {
     using lB     = Fastor::Index< l_, B_ >;
     using lm     = Fastor::Index< l_, m_ >;
     using li     = Fastor::Index< l_, i_ >;
+    using lj     = Fastor::Index< l_, j_ >;
+    using ljm    = Fastor::Index< l_, j_, m_ >;
     using m      = Fastor::Index< m_ >;
     using mij    = Fastor::Index< m_, i_, j_ >;
     using mK     = Fastor::Index< m_, K_ >;
@@ -354,6 +365,7 @@ namespace Marmot::Math::Tensors {
     using to_kL     = Fastor::OIndex< k_, L_ >;
     using to_ijklmn = Fastor::OIndex< i_, j_, k_, l_, m_, n_ >;
     using to_ijK    = Fastor::OIndex< i_, j_, K_ >;
+    using to_ijM    = Fastor::OIndex< i_, j_, M_ >;
     using to_ljk    = Fastor::OIndex< l_, j_, k_ >;
     using to_lmjk   = Fastor::OIndex< l_, m_, j_, k_ >;
   } // namespace FastorIndices

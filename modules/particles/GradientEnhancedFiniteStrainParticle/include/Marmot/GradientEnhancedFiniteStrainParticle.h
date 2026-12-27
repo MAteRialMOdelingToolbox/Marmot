@@ -1142,7 +1142,8 @@ namespace Marmot::Discretizations::Meshfree {
 
     // displacement rows, displacement columns: the material and the geometric part
     const Tensor< double, nDim, nDim, nDim > material  = einsum< i, ijkl, to_ljk >( dT_A_dx, t.dS_dDeltaF );
-    const Tensor< double, nDim, nDim, nDim > geometric = einsum< k, ij, li, to_ljk >( dT_A_dx, S, dY_dx );
+    const Tensor< double, nDim, nDim >       dY_dx_x_S = einsum< li, ij >( dY_dx, S );
+    const Tensor< double, nDim, nDim, nDim > geometric = einsum< lj, k >( dY_dx_x_S, dT_A_dx );
     ofNode.addToDisplacementGradientBlocks( V0 * ( material - geometric ) );
 
     for ( int K = 0; K < nNonlocal; K++ ) {

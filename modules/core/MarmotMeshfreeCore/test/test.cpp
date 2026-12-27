@@ -1081,7 +1081,8 @@ void testPositivePartOfTheTangentOfNSNI()
   G( 0, 0 )   = 1.0;
   auto energy = [&]( const Tensor2222& C ) {
     using namespace Marmot::Math::Tensors::FastorIndices;
-    return Fastor::einsum< ji, ijkl, kl >( G, C, G ).toscalar();
+    const Tensor22 C_x_G = Fastor::einsum< ijkl, kl >( C, G );
+    return Fastor::einsum< ji, ij >( G, C_x_G ).toscalar();
   };
   throwExceptionOnFailure( energy( softening ) < 0.0 && energy( positive ) >= 0.0, "the positive part dissipates" );
 
