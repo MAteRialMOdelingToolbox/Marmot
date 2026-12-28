@@ -29,7 +29,7 @@
 
 /**
  * @file PerezFougetSubstepperMarkII.h
- * @brief Sub-stepper for implicit return-mapping algorithms (Pérez–Fouget algorithm, Mark II).
+ * @brief Sub-stepper for implicit return-mapping algorithms (Pérez-Foguet algorithm, Mark II).
  */
 
 namespace Marmot::ContinuumMechanics::Algorithms {
@@ -37,8 +37,31 @@ namespace Marmot::ContinuumMechanics::Algorithms {
   /**
    * @brief Sub-stepper for linear-elastic/elastoplastic materials using an implicit return-mapping.
    *
-   * Implements the Pérez–Fouget (CPPM) sub-stepping strategy.  The consistent
-   * algorithmic tangent is assembled incrementally via sub-step contributions.
+   * Implements the Pérez-Foguet (CPPM) sub-stepping strategy: if the return mapping does not converge for the whole
+   * strain increment, the increment is split into subincrements. Their size is controlled by the convergence of the
+   * return mapping, not by an estimate of the integration error (for the latter, see AdaptiveSubstepper). The
+   * consistent algorithmic tangent is assembled from the contributions of the subincrements.
+   *
+   * The substepper only keeps track of the progress, the subincrement size and the tangent. The loop, the stress and
+   * the state variables belong to the material:
+   * @code
+   * while ( !substepper.isFinished() ) {
+   *   const double fraction = substepper.getNextSubstep(); // of the strain increment
+   *
+   *   // return mapping for fraction * dStrain, starting from the last accepted stress and state variables
+   *
+   *   if ( !converged ) {
+   *     if ( !substepper.decreaseSubstepSize() )
+   *       throw StressUpdateFailed( "minimum subincrement size reached" );
+   *     continue; // the last accepted stress and state variables are unchanged: try the smaller size
+   *   }
+   *
+   *   // accept the new stress and state variables
+   *
+   *   substepper.finishSubstep( dXdY ); // or finishElasticSubstep(), if the subincrement is elastic
+   * }
+   * dStress_dStrain = substepper.consistentStiffness();
+   * @endcode
    *
    * @tparam nSizeMatTangent Size of the square material tangent matrix.
    */
@@ -72,11 +95,14 @@ namespace Marmot::ContinuumMechanics::Algorithms {
     double getNextSubstep();
 
     /**
-     * @brief Discard the current subincrement and retry it with a smaller size.
-     * @return false if the smaller size falls below the minimum step size, i.e. the subincrementation has failed;
-     *         true otherwise.
+     * @brief Reject the current subincrement: take back its progress and reduce the size of the next one.
+     *
+     * The substepper does not know the stress and the state variables; the caller restores them to the last accepted
+     * subincrement.
+     * @return false if the reduced size falls below the minimum step size: the subincrementation has failed, and the
+     *         caller must stop. True otherwise: the caller continues with getNextSubstep().
      */
-    bool decreaseSubstepSize();
+    [[nodiscard]] bool decreaseSubstepSize();
 
     /// finish an elastic only subincrement
     void finishElasticSubstep();

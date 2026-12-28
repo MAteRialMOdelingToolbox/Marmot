@@ -28,7 +28,7 @@
 
 /**
  * @file PerezFougetSubstepperExplicitMarkII.h
- * @brief Sub-stepper for semi-explicit return-mapping algorithms (Pérez–Fouget algorithm, Mark II).
+ * @brief Sub-stepper for semi-explicit return-mapping algorithms (Pérez-Foguet algorithm, Mark II).
  */
 
 /// \cond DOXYGEN_SKIP
@@ -44,8 +44,9 @@ namespace Marmot::ContinuumMechanics::Algorithms {
   /**
    * @brief Sub-stepper for linear-elastic/elastoplastic materials using a semi-explicit return-mapping.
    *
-   * Implements the Pérez–Fouget (CPPM) sub-stepping strategy for semi-explicit
-   * (forward-Euler-based) integration schemes.
+   * Implements the Pérez-Foguet (CPPM) sub-stepping strategy for semi-explicit
+   * (forward-Euler-based) integration schemes. It is used in the same loop as the implicit substepper, which is shown
+   * in PerezFougetSubstepperMarkII.h; only finishSubstep() takes a further argument.
    *
    * @tparam nSizeMatTangent Size of the square material tangent matrix.
    */
@@ -67,11 +68,14 @@ namespace Marmot::ContinuumMechanics::Algorithms {
     /// get the next subincrement size
     double getNextSubstep();
     /**
-     * @brief Discard the current subincrement and retry it with a smaller size.
-     * @return false if the smaller size falls below the minimum step size, i.e. the subincrementation has failed;
-     *         true otherwise.
+     * @brief Reject the current subincrement: take back its progress and reduce the size of the next one.
+     *
+     * The substepper does not know the stress and the state variables; the caller restores them to the last accepted
+     * subincrement.
+     * @return false if the reduced size falls below the minimum step size: the subincrementation has failed, and the
+     *         caller must stop. True otherwise: the caller continues with getNextSubstep().
      */
-    bool decreaseSubstepSize();
+    [[nodiscard]] bool decreaseSubstepSize();
 
     /// finish an elastic only subincrement
     void finishElasticSubstep();

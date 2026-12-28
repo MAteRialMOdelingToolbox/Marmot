@@ -28,9 +28,9 @@
 
 /**
  * @file PerezFougetSubstepperTime.h
- * @brief Time-variant variant of the Pérez–Fouget sub-stepper.
+ * @brief Time-variant variant of the Pérez-Foguet sub-stepper.
  *
- * A modified version of the Pérez–Fouget sub-stepper that accounts for a
+ * A modified version of the Pérez-Foguet sub-stepper that accounts for a
  * time-variant elastic stiffness tensor \f$ \mathbb{C}^\mathrm{el}(t_{n+1}) \f$.
  * The algorithmic formulation is unchanged; the only difference is that the
  * current elastic tangent must be supplied when extending the consistent tangent.
@@ -38,11 +38,14 @@
 
 namespace Marmot::ContinuumMechanics::Algorithms {
   /**
-   * @brief Pérez–Fouget sub-stepper with time-dependent elastic stiffness.
+   * @brief Pérez-Foguet sub-stepper with time-dependent elastic stiffness.
    *
    * Compared to @ref PerezFougetSubstepper, this variant does not require the
    * elastic stiffness @c Cel at construction time; instead it is passed
    * explicitly to @c extendConsistentTangent at each sub-step.
+   *
+   * It is used in the loop shown at @ref PerezFougetSubstepper, with @c extendConsistentTangent in place of
+   * @c finishSubstep and @c finishElasticSubstep.
    *
    * @tparam sizeMaterialState  Total size of the material state vector.
    */
@@ -73,11 +76,14 @@ namespace Marmot::ContinuumMechanics::Algorithms {
     /// get the total finished progress of the subincrementation process
     double getFinishedProgress();
     /**
-     * @brief Discard the current subincrement and retry it with a smaller size.
-     * @return false if the smaller size falls below the minimum step size, i.e. the subincrementation has failed;
-     *         true otherwise.
+     * @brief Reject the current subincrement: take back its progress and reduce the size of the next one.
+     *
+     * The substepper does not know the stress and the state variables; the caller restores them to the last accepted
+     * subincrement.
+     * @return false if the reduced size falls below the minimum step size: the subincrementation has failed, and the
+     *         caller must stop. True otherwise: the caller continues with getNextSubstep().
      */
-    bool decreaseSubstepSize();
+    [[nodiscard]] bool decreaseSubstepSize();
 
     /**
      * @brief Accumulate the consistent tangent for an elastic sub-step.
