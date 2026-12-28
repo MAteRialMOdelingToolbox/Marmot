@@ -15,7 +15,9 @@ All notable changes to Marmot are documented in this file. The format follows
   particle rotates little in each of them. In the explicit scheme, the relaxation time is the time a longitudinal wave
   takes through the particle unless the property `NSNI relaxation time` sets it. The implicit scheme refuses a particle
   without this property: the time of a wave is so short against the loading time that the particle would hardly be
-  stabilized.
+  stabilized. The gradient-enhanced particles stabilize the averaging of their nonlocal fields as well, with the linear
+  NSNI term of its gradient, a stiffness without a parameter (`GradientEnhancedFiniteStrainParticleSQCNIxVNSNI`):
+  otherwise a nonlocal field that alternates from particle to particle is not smoothed.
 - `Particle::checkImplicitIncrementIsPossible()` refuses a particle that takes no implicit increment, whatever its size
   is: a deactivated one, or a V-NSNI particle without its relaxation time. A host calls it to tell such a refusal from
   an increment that failed and may succeed with a smaller size.
@@ -23,8 +25,8 @@ All notable changes to Marmot are documented in this file. The format follows
   the method is its template parameter, `NSNI::StoredStressGradient` or `NSNI::ViscousStressGradient`
   (`MarmotNSNIStressGradient.h`). The state variables `NSNI stress gradient` and `NSNI work` are available for output.
   Documentation: the page "Naturally Stabilized Nodal Integration" (Features).
-- `StiffnessVisitor::setSecondGradientsAreDamping()`: a stabilized particle says whether its stabilization is a
-  stiffness or a damping, and `addBoundOfAbsoluteStiffnessTimes()` returns the bounds of the two separately, since they
+- `StiffnessVisitor::setNumberOfDampedRows()`: a stabilized particle says in which rows its stabilization is a damping
+  and not a stiffness, and `addBoundOfAbsoluteStiffnessTimes()` returns the bounds of the two separately, since they
   enter the critical time step differently.
 - The explicit scheme and the deactivation (`Particle::deactivate()`) for all displacement particles but the SDI ones;
   only the NSNI particles had them.

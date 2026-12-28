@@ -893,7 +893,7 @@ namespace {
                                                                                                      1e-3 ) );
   }
 
-  // V-NSNI is a damping, of the displacement alone, also where the tangent of the material has turned negative
+  // V-NSNI is a damping of the displacement, also where the tangent of the material has turned negative
   template < int nDim >
   void checkVNSNI( const std::string& name, const std::string& shape )
   {
@@ -917,6 +917,83 @@ namespace {
       },
       velocities,
       edge / std::sqrt( ( 3500. + 4. / 3. * 1500. ) / matProps[5] ) );
+  }
+
+  // V-NSNI stabilizes the averaging of the nonlocal field too. The additional term is the difference to the SQCNI
+  // particle with the same smoothing domain: none for a linear field, positive work on any other one, nothing on the
+  // displacement; the explicit scheme adds the increments up; a deactivated particle keeps it.
+  template < int nDim >
+  void checkVNSNIStabilizesTheNonlocalAveraging( const std::string& name, const std::string& shape )
+  {
+    constexpr int nBlock = nDim + 1;
+    std::string   nameOfSQCNI( name );
+    nameOfSQCNI.erase( nameOfSQCNI.find( "xVNSNI" ), 6 );
+
+    // a nonlocal field, the value of a node from its index in the grid and its position
+    using Field = std::function< double( int, const Eigen::Map< const Eigen::Matrix< double, nDim, 1 > >& ) >;
+
+    struct Result {
+      Eigen::VectorXd residual;
+      Eigen::VectorXd field; // the nodal increment the residual is for
+    };
+    // the residual of the increments of a nonlocal field alone, together in one implicit increment or one after the
+    // other in the explicit scheme; from a stretched and rotated state, whose smoothing domain is not the undeformed
+    // one
+    const auto residual =
+      [&]( const std::string& particleName, const Field& field, bool isExplicit, bool deactivated ) -> Result {
+      Setup< nDim > s( particleName, vertices( shape ), volume( shape ) );
+      const auto    center = [&]( int A ) {
+        return Eigen::Map< const Eigen::Matrix< double, nDim, 1 > >( s.grid.centers[s.assignedGridIndices[A]].data() );
+      };
+      Eigen::Matrix< double, nDim, nDim > H = Eigen::Matrix< double, nDim, nDim >::Zero();
+      H( 0, 0 )                             = 0.05;
+      H( 0, 1 )                             = -0.08;
+      H( 1, 0 )                             = 0.04;
+      Eigen::VectorXd deformation           = Eigen::VectorXd::Zero( s.nDof() );
+      for ( int A = 0; A < s.nNodes(); A++ )
+        deformation.template segment< nDim >( A * nBlock ) = H * center( A );
+      s.accept( deformation );
+
+      Eigen::VectorXd dQ = Eigen::VectorXd::Zero( s.nDof() );
+      for ( int A = 0; A < s.nNodes(); A++ )
+        dQ( A * nBlock + nDim ) = field( s.assignedGridIndices[A], center( A ) );
+      if ( !isExplicit )
+        return { s.trial( dQ ).first, dQ };
+
+      if ( deactivated )
+        s.particle->deactivate();
+      for ( const double part : { 0.3, 0.7 } ) {
+        const Eigen::VectorXd ofIncrement = part * dQ;
+        s.particle->updatePhysicsExplicit( ofIncrement.data(), 1.0, 1.0 );
+        s.particle->acceptStateAndPosition();
+        s.particle->updateShapeFunctions();
+      }
+      Eigen::VectorXd P = Eigen::VectorXd::Zero( s.nDof() );
+      s.particle->computePhysicsKernelsExplicit( P.data() );
+      return { P, dQ };
+    };
+    const auto additionalTerm = [&]( const Field& field, bool isExplicit, bool deactivated ) -> Result {
+      const Result stabilized = residual( name, field, isExplicit, deactivated );
+      return { stabilized.residual - residual( nameOfSQCNI, field, isExplicit, deactivated ).residual,
+               stabilized.field };
+    };
+
+    const Field linear = []( int, const auto& X ) { return 1e-4 * ( 1.0 + X.sum() ); };
+    const Field any    = []( int g, const auto& ) { return 1e-4 * std::sin( 2.1 * ( g + 1 ) ); };
+
+    const auto [term, field] = additionalTerm( any, false, false );
+    const double largest     = term.cwiseAbs().maxCoeff();
+    throwExceptionOnFailure( term.dot( field ) > 1e-3 * term.norm() * field.norm(),
+                             name + ": the averaging is not stabilized" );
+    throwExceptionOnFailure( additionalTerm( linear, false, false ).residual.cwiseAbs().maxCoeff() < 1e-10 * largest,
+                             name + ": the stabilization of the averaging acts on a linear field" );
+    for ( int i = 0; i < term.size(); i++ )
+      throwExceptionOnFailure( i % nBlock == nDim || term( i ) == 0.0,
+                               name + ": the stabilization of the averaging loads the displacement" );
+    for ( const bool deactivated : { false, true } )
+      throwExceptionOnFailure( ( additionalTerm( any, true, deactivated ).residual - term ).cwiseAbs().maxCoeff() <
+                                 1e-10 * largest,
+                               name + ": the stabilization of the averaging differs in the explicit scheme" );
   }
 
 } // namespace
@@ -1247,8 +1324,8 @@ namespace {
     }
   }
 
-  // A deactivated V-NSNI particle: the stabilization belongs to the stress and goes with it, the nonlocal averaging
-  // stays.
+  // A deactivated V-NSNI particle: the stabilization of the momentum belongs to the stress and goes with it, the
+  // nonlocal averaging stays.
   void testADeactivatedVNSNIParticleKeepsTheNonlocalAveragingAlone( const std::string& name, const std::string& shape )
   {
     constexpr int nDim = 2, nBlock = nDim + 1;
@@ -1399,6 +1476,14 @@ int main()
   for ( const auto& [name, shape] : solid )
     if ( name.find( "xVNSNI" ) != std::string::npos )
       testFunctions.push_back( [name = name, shape = shape]() { checkVNSNI< 3 >( name, shape ); } );
+  for ( const auto& [name, shape] : planeStrain )
+    if ( name.find( "xVNSNI" ) != std::string::npos )
+      testFunctions.push_back(
+        [name = name, shape = shape]() { checkVNSNIStabilizesTheNonlocalAveraging< 2 >( name, shape ); } );
+  for ( const auto& [name, shape] : solid )
+    if ( name.find( "xVNSNI" ) != std::string::npos )
+      testFunctions.push_back(
+        [name = name, shape = shape]() { checkVNSNIStabilizesTheNonlocalAveraging< 3 >( name, shape ); } );
   testFunctions.push_back( testFirstIncrementOfVNSNIIsDeterministic );
   testFunctions.push_back( testParticlesDestroyTheirMaterialPoint );
   testFunctions.push_back( testWrongNumberOfCenterCoordinatesIsRejected );

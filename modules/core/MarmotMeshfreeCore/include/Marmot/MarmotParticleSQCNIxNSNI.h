@@ -59,8 +59,9 @@ namespace Marmot::Discretizations::Meshfree {
    * NSNI::StoredStressGradient (NSNI) or NSNI::ViscousStressGradient (V-NSNI), see MarmotNSNIStressGradient.h. This
    * class integrates it, for every particle family alike: the base class @p SQCNIParticle interpolates the increment,
    * evaluates its material point and assembles the nodes, and calls evaluateStabilization(), internalForceOfNode() and
-   * addStiffnessOfNode() in between. Only the displacement is stabilized; the rows of other fields are those of the
-   * base class.
+   * addStiffnessOfNode() in between. This class stabilizes the displacement only; the rows of other fields are those
+   * of the base class. A derived particle may stabilize them as well
+   * (GradientEnhancedFiniteStrainParticleSQCNIxVNSNI).
    *
    * **Tangent.** It contains the derivatives of the stabilization with respect to the second gradient of the increment
    * and through @f$ \partial\boldsymbol{Y}/\partial\boldsymbol{x} @f$. For NSNI::StoredStressGradient it is
@@ -100,7 +101,17 @@ namespace Marmot::Discretizations::Meshfree {
 
     std::array< Eigen::MatrixXd, nDim > _d2N_dYdY;      ///< `_d2N_dYdY[J](I, B)`, not symmetrized
 
+  protected:
     const Tensor2 _secondMoments_Undeformed = secondMomentsOfUndeformedGeometry(); ///< @f$ \boldsymbol{M}_0 @f$
+
+    /**
+     * @brief The symmetrized second gradient of the trial function of node @p B (NSNI::secondGradientOfNode()).
+     * @param[in] B The node.
+     * @return @f$ \partial^2 N_B / \partial Y_I\, \partial Y_J @f$.
+     */
+    Tensor2 secondGradientOfTrialFunction( int B ) const { return NSNI::secondGradientOfNode< nDim >( _d2N_dYdY, B ); }
+
+  private:
     /// @f$ \boldsymbol{M}^Y / J_Y @f$; the intermediate configuration starts as the undeformed one
     Tensor2 _secondMomentsPerJ = _secondMoments_Undeformed;
 
@@ -132,7 +143,7 @@ namespace Marmot::Discretizations::Meshfree {
     Tensor2 momentWeightedSecondGradientOfTestFunction( int A, const Tensor2& dY_dx ) const
     {
       return NSNI::momentWeightedSecondGradient< nDim >( dY_dx,
-                                                         NSNI::secondGradientOfNode< nDim >( _d2N_dYdY, A ),
+                                                         secondGradientOfTrialFunction( A ),
                                                          _secondMomentsPerJ );
     }
 
@@ -148,7 +159,7 @@ namespace Marmot::Discretizations::Meshfree {
       Tensor3 H( 0.0 );
       for ( int B = 0; B < this->_nNodes; B++ )
         H += Fastor::einsum< i, jk >( Fastor::Tensor< double, nDim >( dQ + nDofPerNode * B ),
-                                      NSNI::secondGradientOfNode< nDim >( _d2N_dYdY, B ) );
+                                      secondGradientOfTrialFunction( B ) );
       return H;
     }
 
@@ -351,7 +362,8 @@ namespace Marmot::Discretizations::Meshfree {
 
     /**
      * @brief The stiffness of a zero increment as the base class describes it, with the stabilization, which the
-     * visitor is told to be a stiffness or a damping. The state variables of the stabilization are put back.
+     * visitor is told to be a stiffness or a damping in the displacement rows (a stiffness in all others). The state
+     * variables of the stabilization are put back.
      * @param[in,out] visitor Receives the stiffness.
      * @param[in] timeNew Time at the end of the zero increment.
      * @param[in] dT Its time increment.
@@ -359,7 +371,7 @@ namespace Marmot::Discretizations::Meshfree {
     void describeStiffness( StiffnessVisitor& visitor, double timeNew, double dT ) override
     {
       const SavedStabilization saved( *this );
-      visitor.setSecondGradientsAreDamping( StressGradient< nDim >::isDamping );
+      visitor.setNumberOfDampedRows( StressGradient< nDim >::isDamping ? nDim : 0 );
       SQCNIParticle::describeStiffness( visitor, timeNew, dT );
     }
 

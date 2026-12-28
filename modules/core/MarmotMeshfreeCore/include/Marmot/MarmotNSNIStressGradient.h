@@ -162,7 +162,7 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
     using Tensor4 = Fastor::Tensor< double, nDim, nDim, nDim, nDim >; ///< fourth-order tensor
 
   public:
-    /// The stabilization is a stiffness, not a damping (StiffnessVisitor::setSecondGradientsAreDamping()).
+    /// The stabilization is a stiffness, not a damping (StiffnessVisitor::setNumberOfDampedRows()).
     static constexpr bool isDamping = false;
 
     /// The number of own state variables: none, the particle keeps the stress gradient.
@@ -242,7 +242,7 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
     using Tensor4 = Fastor::Tensor< double, nDim, nDim, nDim, nDim >; ///< fourth-order tensor
 
   public:
-    /// The stabilization is a damping (StiffnessVisitor::setSecondGradientsAreDamping()).
+    /// The stabilization is a damping (StiffnessVisitor::setNumberOfDampedRows()).
     static constexpr bool isDamping = true;
 
     /// The number of own state variables: @f$ \mathbb{C}^+_n @f$.

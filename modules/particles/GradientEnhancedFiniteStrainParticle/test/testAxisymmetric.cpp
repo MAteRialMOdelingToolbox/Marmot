@@ -601,7 +601,9 @@ namespace {
       Eigen::MatrixXd W  = Eigen::MatrixXd::Zero( n, nBlock == 2 ? 1 : 2 );
       for ( int a = 0; a < n; a++ )
         W( a, a % nBlock < 2 ? 0 : 1 ) = 1.0 + 0.5 * std::sin( 0.7 * a );
-      checkAbsoluteStiffnessBoundAgainstStiffness( type.name, *patch.particles[p], K, W, 1.5 );
+      // the bound adds the parts of the value, the gradient and the second gradient: all three are stiffnesses in the
+      // rows of the nonlocal field of V-NSNI
+      checkAbsoluteStiffnessBoundAgainstStiffness( type.name, *patch.particles[p], K, W, nBlock == 2 ? 1.5 : 1.7 );
       Eigen::VectorXd dQ( n );
       for ( int a = 0; a < n; a++ )
         dQ( a ) = a % nBlock < 2 ? 0.003 * std::sin( 1.3 * a ) : 1e-4;

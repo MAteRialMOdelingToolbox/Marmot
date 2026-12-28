@@ -182,7 +182,7 @@ namespace Marmot::Discretizations::Meshfree {
           if ( withSecondGradientTerm ) {
             const double ofSecondGradients = std::sqrt(
               std::max( 0.0, m.sumOfSecondGradientNorms * h.dot( m.secondGradientMoments * h ) ) );
-            if ( _secondGradientsAreDamping ) // described as C / dT
+            if ( i < _nDampedRows ) // described as C / dT
               _boundOfDamping[c * _nDof + n * A + i] += _dT * ofSecondGradients;
             else
               sum += ofSecondGradients;

@@ -58,8 +58,8 @@ namespace Marmot::Discretizations::Meshfree {
    *   + \sum_{l,m} \frac{\partial \boldsymbol{f}_A}{\partial (\partial^2 \Delta\boldsymbol{q} / \partial Y_l
    *   \partial Y_m)}\, \frac{\partial^2 N_B}{\partial Y_l \partial Y_m} .
    * @f]
-   * The second gradient enters through the stabilization alone, which is a stiffness or a damping
-   * (setSecondGradientsAreDamping()): as a damping, its blocks are @f$ \boldsymbol{C}_{AB} / \Delta t @f$, with a
+   * The second gradient enters through the stabilization alone, which is a stiffness or a damping, row by row
+   * (setNumberOfDampedRows()): as a damping, its blocks are @f$ \boldsymbol{C}_{AB} / \Delta t @f$, with a
    * damping matrix @f$ \boldsymbol{C} @f$ that does not depend on the time increment @f$ \Delta t @f$ the stiffness is
    * described for. A visitor can therefore tell the two apart.
    *
@@ -88,11 +88,12 @@ namespace Marmot::Discretizations::Meshfree {
     virtual ~StiffnessVisitor() = default;
 
     /**
-     * @brief Say what the second-gradient blocks are that the particle describes next: a stiffness (the default), or a
-     * damping over the time increment (see the class). A stabilized particle calls it before visitShapeFunctions().
-     * @param[in] areDamping Whether they are a damping over the time increment.
+     * @brief Say what the second-gradient blocks are that the particle describes next (see the class): a damping over
+     * the time increment in the first rows, the first components of the force of a node, and a stiffness in the others.
+     * All rows are a stiffness by default. A stabilized particle calls it before visitShapeFunctions().
+     * @param[in] nRows The number of rows that are a damping over the time increment.
      */
-    void setSecondGradientsAreDamping( bool areDamping ) { _secondGradientsAreDamping = areDamping; }
+    void setNumberOfDampedRows( int nRows ) { _nDampedRows = nRows; }
 
     /**
      * @brief The shape functions at the evaluation point of the particle, before its nodes.
@@ -126,7 +127,7 @@ namespace Marmot::Discretizations::Meshfree {
                                        const double* df_dIncrementSecondGradient ) = 0;
 
   protected:
-    bool _secondGradientsAreDamping = false; ///< see setSecondGradientsAreDamping()
+    int _nDampedRows = 0; ///< see setNumberOfDampedRows()
   };
 
   /**

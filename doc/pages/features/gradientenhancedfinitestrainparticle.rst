@@ -176,9 +176,9 @@ particle moves with its shape functions linearized about the center, see :doc:`m
      - :math:`\boldsymbol R\,\mathrm{diag}(\boldsymbol R^\mathsf{T}\boldsymbol F_n)`
      - ``SQCNI_RU``
 
-**V-NSNI.** The naturally stabilized nodal integration (``ParticleSQCNIxNSNI``) of the momentum balance, with the
-viscous stress gradient, since the materials of these particles soften. The nonlocal balance is that of the SQCNI
-particle. See :doc:`naturallystabilizednodalintegration`.
+**V-NSNI.** The naturally stabilized nodal integration (``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI``) of the
+momentum balance, with the viscous stress gradient, since the materials of these particles soften, and of the gradient
+term of the nonlocal balance. See :doc:`naturallystabilizednodalintegration`.
 
 Corrections
 ^^^^^^^^^^^
