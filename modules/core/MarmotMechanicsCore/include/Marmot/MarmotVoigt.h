@@ -922,7 +922,7 @@ namespace Marmot::ContinuumMechanics::Invariants::Derivatives {
     if ( Marmot::Math::Tensors::makeReal( rho ) <= 1e-16 )
       return Eigen::Matrix< T, 6, 1 >::Zero();
 
-    Eigen::Matrix< T, 6, 1 > s = Voigt::IDev * stress;
+    Eigen::Matrix< T, 6, 1 > s = Voigt::deviatoricPart( stress );
     // P array results from the derivative of the double contraction s:s in voigt notation
     return T( 1. / rho ) * Voigt::P.array() * s.array();
   }
@@ -972,7 +972,7 @@ namespace Marmot::ContinuumMechanics::Invariants::Derivatives {
   template < typename T >
   Eigen::Matrix< T, 6, 1 > dJ2_dStress( const Eigen::Matrix< T, 6, 1 >& stress )
   {
-    return Voigt::P.array() * ( Voigt::IDev * stress ).array();
+    return Voigt::P.array() * Voigt::deviatoricPart( stress ).array();
   }
 
   /**
@@ -986,7 +986,7 @@ namespace Marmot::ContinuumMechanics::Invariants::Derivatives {
   template < typename T >
   Eigen::Matrix< T, 6, 1 > dJ3_dStress( const Eigen::Matrix< T, 6, 1 >& stress )
   {
-    Eigen::Matrix< T, 6, 1 > s = Voigt::IDev * stress;
+    Eigen::Matrix< T, 6, 1 > s = Voigt::deviatoricPart( stress );
     return ( Voigt::P.array() *
              Voigt::stressToVoigt< T >( Voigt::voigtToStress( s ) * Voigt::voigtToStress( s ) ).array() )
              .matrix() -
