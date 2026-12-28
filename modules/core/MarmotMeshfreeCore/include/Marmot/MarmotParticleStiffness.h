@@ -59,7 +59,7 @@ namespace Marmot::Discretizations::Meshfree {
    *   \partial Y_m)}\, \frac{\partial^2 N_B}{\partial Y_l \partial Y_m} .
    * @f]
    * The second gradient enters through the stabilization alone, which is a stiffness or a damping, row by row
-   * (setNumberOfDampedRows()): as a damping, its blocks are @f$ \boldsymbol{C}_{AB} / \Delta t @f$, with a
+   * (setNumberOfDampedRowsPerNode()): as a damping, its blocks are @f$ \boldsymbol{C}_{AB} / \Delta t @f$, with a
    * damping matrix @f$ \boldsymbol{C} @f$ that does not depend on the time increment @f$ \Delta t @f$ the stiffness is
    * described for. A visitor can therefore tell the two apart.
    *
@@ -89,11 +89,11 @@ namespace Marmot::Discretizations::Meshfree {
 
     /**
      * @brief Say what the second-gradient blocks are that the particle describes next (see the class): a damping over
-     * the time increment in the first rows, the first components of the force of a node, and a stiffness in the others.
-     * All rows are a stiffness by default. A stabilized particle calls it before visitShapeFunctions().
-     * @param[in] nRows The number of rows that are a damping over the time increment.
+     * the time increment in the first rows of every node, the first components of its force, and a stiffness in the
+     * others. All rows are a stiffness by default. A stabilized particle calls it before visitShapeFunctions().
+     * @param[in] nRows The number of rows per node that are a damping over the time increment.
      */
-    void setNumberOfDampedRows( int nRows ) { _nDampedRows = nRows; }
+    void setNumberOfDampedRowsPerNode( int nRows ) { _nDampedRows = nRows; }
 
     /**
      * @brief The shape functions at the evaluation point of the particle, before its nodes.
@@ -127,7 +127,7 @@ namespace Marmot::Discretizations::Meshfree {
                                        const double* df_dIncrementSecondGradient ) = 0;
 
   protected:
-    int _nDampedRows = 0; ///< see setNumberOfDampedRows()
+    int _nDampedRows = 0; ///< see setNumberOfDampedRowsPerNode()
   };
 
   /**

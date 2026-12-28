@@ -25,9 +25,9 @@ All notable changes to Marmot are documented in this file. The format follows
   the method is its template parameter, `NSNI::StoredStressGradient` or `NSNI::ViscousStressGradient`
   (`MarmotNSNIStressGradient.h`). The state variables `NSNI stress gradient` and `NSNI work` are available for output.
   Documentation: the page "Naturally Stabilized Nodal Integration" (Features).
-- `StiffnessVisitor::setNumberOfDampedRows()`: a stabilized particle says in which rows its stabilization is a damping
-  and not a stiffness, and `addBoundOfAbsoluteStiffnessTimes()` returns the bounds of the two separately, since they
-  enter the critical time step differently.
+- `StiffnessVisitor::setNumberOfDampedRowsPerNode()`: a stabilized particle says in which rows its stabilization is a
+  damping and not a stiffness, and `addBoundOfAbsoluteStiffnessTimes()` returns the bounds of the two separately, since
+  they enter the critical time step differently.
 - The explicit scheme and the deactivation (`Particle::deactivate()`) for all displacement particles but the SDI ones;
   only the NSNI particles had them.
 - Interaction parameters that depend on the strain in gradient-enhanced materials: the derivative

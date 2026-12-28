@@ -165,7 +165,7 @@ namespace {
     const Eigen::MatrixXd          W              = Eigen::MatrixXd::Ones( nDof, 1 );
     StiffnessAssembler< nDim >     assembler( K.data() );
     AbsoluteStiffnessBound< nDim > absoluteStiffness( W.data(), 1, bound.data(), boundOfDamping.data(), dT );
-    absoluteStiffness.setNumberOfDampedRows( nDampedRows );
+    absoluteStiffness.setNumberOfDampedRowsPerNode( nDampedRows );
     for ( StiffnessVisitor* visitor : std::vector< StiffnessVisitor* >{ &assembler, &absoluteStiffness } ) {
       visitor->visitShapeFunctions( nDim, n, nNodes, N.data(), dN_dY.data(), d2N_dYdY.data() );
       for ( int A = 0; A < nNodes; A++ )

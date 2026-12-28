@@ -371,7 +371,7 @@ namespace Marmot::Discretizations::Meshfree {
     void describeStiffness( StiffnessVisitor& visitor, double timeNew, double dT ) override
     {
       const SavedStabilization saved( *this );
-      visitor.setNumberOfDampedRows( StressGradient< nDim >::isDamping ? nDim : 0 );
+      visitor.setNumberOfDampedRowsPerNode( StressGradient< nDim >::isDamping ? nDim : 0 );
       SQCNIParticle::describeStiffness( visitor, timeNew, dT );
     }
 

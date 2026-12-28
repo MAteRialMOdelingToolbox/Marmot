@@ -71,7 +71,7 @@ namespace Marmot::Discretizations::Meshfree {
    * parallel, and @f$ 2/\sqrt{3} @f$ times the exact sum (@f$ \pi/(2\sqrt{2}) @f$ in 2D) if their directions are
    * spread evenly. The terms are added by the triangle inequality. They bound the stiffness; the last one, the
    * stabilization, bounds the damping over the time increment in the rows the particle describes as one
-   * (StiffnessVisitor::setNumberOfDampedRows()): the two are kept apart, because the
+   * (StiffnessVisitor::setNumberOfDampedRowsPerNode()): the two are kept apart, because the
    * scheme that integrates them treats them differently. An explicit scheme takes the damping with the velocity of the
    * increment before, and is stable for @f$ \lambda_\mathrm{max}( \Delta t^2 \boldsymbol{M}^{-1}\boldsymbol{K} +
    * 2 \Delta t\, \boldsymbol{M}^{-1}\boldsymbol{C} ) \le 4 @f$. The bound holds for every stiffness of the form of

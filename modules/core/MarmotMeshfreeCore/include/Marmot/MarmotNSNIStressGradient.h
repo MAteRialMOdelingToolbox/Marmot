@@ -54,10 +54,12 @@
  * the end of an increment as
  * @f[
  *   \boldsymbol{g}_{n+1} = \underbrace{\hat{\boldsymbol{g}}( \boldsymbol{g}_n )}_{\text{carriedOver()}} +
- *   \underbrace{\mathbb{A}}_{\text{modulus()}} : \nabla\nabla \Delta\boldsymbol{x} , \qquad
- *   g_{ijK} = \frac{\partial \tau_{ij}}{\partial Y_K} ,
+ *   \underbrace{\mathbb{C}}_{\text{modulus()}} : \boldsymbol{H} , \qquad
+ *   g_{ijK} = \frac{\partial \tau_{ij}}{\partial Y_K} , \qquad
+ *   H_{mMK} = \frac{\partial^2 \Delta u_m}{\partial Y_M\, \partial Y_K} ,
  * @f]
- * and differ in these two terms only:
+ * with the second gradient @f$ \boldsymbol{H} @f$ of the displacement increment and @f$ ( \mathbb{C} : \boldsymbol{H}
+ * )_{ijK} = \mathbb{C}_{ijmM}\, H_{mMK} @f$. They differ in these two terms only:
  *  - StoredStressGradient (NSNI) carries @f$ \boldsymbol{g}_n @f$ over, rotated with the increment. Its modulus is the
  *    tangent of the material.
  *  - ViscousStressGradient (V-NSNI) carries nothing over. Its modulus is @f$ \theta / \Delta t @f$ times the positive
@@ -142,16 +144,15 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
    * @details
    * @f[
    *   \boldsymbol{g}_{n+1} = \Delta\boldsymbol{R}\, \boldsymbol{g}_n\, \Delta\boldsymbol{R}^\mathsf{T} +
-   *   \frac{\partial \boldsymbol{\tau}}{\partial \Delta\boldsymbol{F}} : \nabla\nabla \Delta\boldsymbol{x} ,
+   *   \frac{\partial \boldsymbol{\tau}}{\partial \Delta\boldsymbol{F}} : \boldsymbol{H} ,
    * @f]
    * with the rotation @f$ \Delta\boldsymbol{R} @f$ of the increment (rotationOf()). The stabilization is a stiffness:
    * it stores energy and pushes a zero-energy mode back. The method is made for elastic and hardening materials under
    * monotonic loading. The stored stress gradient does not follow the yield surface: what was stored with the elastic
    * tangent @f$ \mathbb{C}^\mathrm{e} @f$ and is released with the elastoplastic one @f$ \mathbb{C}^\mathrm{ep} @f$
    * returns @f$ \frac{1}{2} \boldsymbol{H} : (\mathbb{C}^\mathrm{e} - \mathbb{C}^\mathrm{ep}) : \boldsymbol{H} @f$
-   * more work than was put in, with @f$ \boldsymbol{H} = \nabla\nabla \Delta\boldsymbol{x} @f$. For softening
-   * materials, and for impact or cyclic loading of materials that yield, use ViscousStressGradient, which stores
-   * nothing.
+   * more work than was put in. For softening materials, and for impact or cyclic loading of materials that yield, use
+   * ViscousStressGradient, which stores nothing.
    *
    * @tparam nDim Spatial dimension.
    */
@@ -162,7 +163,7 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
     using Tensor4 = Fastor::Tensor< double, nDim, nDim, nDim, nDim >; ///< fourth-order tensor
 
   public:
-    /// The stabilization is a stiffness, not a damping (StiffnessVisitor::setNumberOfDampedRows()).
+    /// The stabilization is a stiffness, not a damping (StiffnessVisitor::setNumberOfDampedRowsPerNode()).
     static constexpr bool isDamping = false;
 
     /// The number of own state variables: none, the particle keeps the stress gradient.
@@ -211,7 +212,7 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
    *
    * @details
    * @f[
-   *   \boldsymbol{g}_{n+1} = \frac{\theta}{\Delta t}\, \mathbb{C}^+_n : \nabla\nabla \Delta\boldsymbol{x} ,
+   *   \boldsymbol{g}_{n+1} = \frac{\theta}{\Delta t}\, \mathbb{C}^+_n : \boldsymbol{H} ,
    * @f]
    * with the relaxation time @f$ \theta @f$ and the positive part @f$ \mathbb{C}^+_n @f$ of the tangent of the last
    * accepted state (positivePartOfNextTangent(); before the first increment, of the undeformed material). Nothing is
@@ -242,7 +243,7 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
     using Tensor4 = Fastor::Tensor< double, nDim, nDim, nDim, nDim >; ///< fourth-order tensor
 
   public:
-    /// The stabilization is a damping (StiffnessVisitor::setNumberOfDampedRows()).
+    /// The stabilization is a damping (StiffnessVisitor::setNumberOfDampedRowsPerNode()).
     static constexpr bool isDamping = true;
 
     /// The number of own state variables: @f$ \mathbb{C}^+_n @f$.
