@@ -68,12 +68,9 @@ namespace {
       mat->computeStress( state, dStress_dStrain, dStrain, { 0.0, 1.0 } );
     }
 
-    const double kappa = mat->getStateView( "kappa", stateVars.data() ).stateLocation[0];
-    const double fy    = fy0 + h.HLin * kappa + h.deltaYieldStress * ( 1. - std::exp( -h.delta * kappa ) );
-    // the deviator first: J2 = I1^2 / 3 - I2 of the full stress cancels the hydrostatic part (here ~ 1e3 f_y) and
-    // loses ~ 1e-9 relative accuracy; J2 of the deviator (I1 = 0) does not
-    const Marmot::Math::Vector6d s       = Marmot::ContinuumMechanics::Voigt::IDev * state.stress;
-    const double                 sigmaEq = Marmot::ContinuumMechanics::Invariants::vonMisesEquivalentStress( s );
+    const double kappa   = mat->getStateView( "kappa", stateVars.data() ).stateLocation[0];
+    const double fy      = fy0 + h.HLin * kappa + h.deltaYieldStress * ( 1. - std::exp( -h.delta * kappa ) );
+    const double sigmaEq = Marmot::ContinuumMechanics::Invariants::vonMisesEquivalentStress( state.stress );
 
     throwExceptionOnFailure( kappa > 0 && std::abs( sigmaEq / fy - 1 ) < 1e-10,
                              MakeString()

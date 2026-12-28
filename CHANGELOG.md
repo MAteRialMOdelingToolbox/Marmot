@@ -596,7 +596,8 @@ All notable changes to Marmot are documented in this file. The format follows
 ### Fixed
 - **Results** `J2()`, `J3()` and `J2Strain()` are computed from the deviator (`Voigt::deviatoricPart()`, new). Near the
   hydrostatic axis, the form with I1 and I2 subtracts numbers of the order of the squared mean stress, and its rounding
-  error swamped the invariants. Materials that use them change by rounding.
+  error swamped the invariants. Their derivatives use the same deviator. Materials that use them change by rounding.
+  `J2()` and `J2Strain()` of a NaN stress or strain are NaN; they were 0 before, as if the stress were hydrostatic.
 - The substeppers, which split a strain increment into subincrements when the return mapping does not converge, report
   when the subincrement size falls below the minimum: `decreaseSubstepSize()` of the Pérez-Foguet substeppers
   (`PerezFougetSubstepperMarkII.h`, `PerezFougetSubstepperExplicitMarkII.h`, `PerezFougetSubstepperTime.h`), and

@@ -502,7 +502,7 @@ namespace Marmot::ContinuumMechanics::Voigt {
    * \f[
    *   \boldsymbol{s} = \boldsymbol{\sigma} - \tfrac{1}{3} \operatorname{tr}(\boldsymbol{\sigma}) \boldsymbol{I}
    * \f]
-   * Equal to `IDev * voigt`, but for any scalar type (automatic or complex-step differentiation).
+   * Equal to `IDev * voigt`, written out as the definition.
    * @tparam T Scalar type.
    * @param voigt 6-component stress or strain vector in Voigt notation.
    * @return The deviatoric part in the same Voigt notation.
@@ -618,10 +618,13 @@ namespace Marmot::ContinuumMechanics::Invariants {
   /**
    * @brief Computes the equivalent von Mises strain.
    *
-   * @details Based on the deviatoric strain tensor \f$ e_{ij} \f$:
+   * @details Computed from the strain tensor \f$ \varepsilon_{ij} \f$ as it is passed:
    * \f[
-   *   \varepsilon^\text{(eq)} = \sqrt{\tfrac{2}{3} \, e_{ij} e_{ij}}
+   *   \varepsilon^\text{(eq)} = \sqrt{\tfrac{2}{3} \, \varepsilon_{ij} \varepsilon_{ij}}
    * \f]
+   * The deviatoric part is not taken here. The result is the von Mises equivalent strain only for a strain without a
+   * volumetric part, such as the plastic strain of von Mises plasticity; of any other strain, pass the deviatoric
+   * part (Voigt::deviatoricPart()).
    * @param strain 6-component strain vector in Voigt notation.
    * @return The von Mises equivalent strain.
    */
@@ -808,6 +811,11 @@ namespace Marmot::ContinuumMechanics::Invariants {
    * \f[
    *   J_2 = \tfrac{1}{2} \boldsymbol{s} : \boldsymbol{s} = \tfrac{1}{3} I_1^2 - I_2
    * \f]
+   * In Voigt notation, this expands to:
+   * \f[
+   *   J_2 = \tfrac{1}{2}\left( s_{11}^2 + s_{22}^2 + s_{33}^2 \right) + s_{12}^2 + s_{13}^2 + s_{23}^2
+   * \f]
+   * since each shear component occurs twice in \f$ \boldsymbol{s} : \boldsymbol{s} \f$.
    * It is computed from the deviator, not from \f$ I_1 \f$ and \f$ I_2 \f$: near the hydrostatic axis, the
    * latter form subtracts two numbers of the order of the squared mean stress, and its rounding error swamps
    * \f$ J_2 \f$.
@@ -831,6 +839,11 @@ namespace Marmot::ContinuumMechanics::Invariants {
    *   J^{(\varepsilon)}_2 = \tfrac{1}{2} \boldsymbol{e} : \boldsymbol{e} =
    *     \tfrac{1}{3} \left(I^{(\varepsilon)}_1\right)^2
    *     - I^{(\varepsilon)}_2
+   * \f]
+   * In Voigt notation, with the engineering shear strains \f$ \gamma_{ij} = 2 e_{ij} \f$, this expands to:
+   * \f[
+   *   J^{(\varepsilon)}_2 = \tfrac{1}{2}\left( e_{11}^2 + e_{22}^2 + e_{33}^2 \right)
+   *     + \tfrac{1}{4}\left( \gamma_{12}^2 + \gamma_{13}^2 + \gamma_{23}^2 \right)
    * \f]
    * Computed from the deviator, as J2() is.
    * @param strain 6-component strain vector in Voigt notation.
@@ -937,7 +950,7 @@ namespace Marmot::ContinuumMechanics::Invariants::Derivatives {
     if ( Marmot::Math::Tensors::makeReal( rhoStrain ) <= 1e-16 )
       return Eigen::Matrix< T, 6, 1 >::Zero();
 
-    Eigen::Matrix< T, 6, 1 > e = Voigt::IDev * strain;
+    Eigen::Matrix< T, 6, 1 > e = Voigt::deviatoricPart( strain );
     // P array results from the derivative of the double contraction e:e in voigt notation
     return T( 1. / rhoStrain ) * Voigt::PInv.array() * e.array();
   }
