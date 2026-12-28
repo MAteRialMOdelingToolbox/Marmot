@@ -44,6 +44,9 @@ add_marmot_test("TestYieldSurfaceCombinationManager" "${CURR_TEST_SOURCE_DIR}/Te
 add_marmot_test("TestPerezFougetSubstepper" "${CURR_TEST_SOURCE_DIR}/TestPerezFougetSubstepper.cpp")
 add_marmot_test("TestPerezFougetSubstepperExplicit" "${CURR_TEST_SOURCE_DIR}/TestPerezFougetSubstepperExplicit.cpp")
 
+# Tests for the substeppers with error estimation
+add_marmot_test("TestAdaptiveSubstepper" "${CURR_TEST_SOURCE_DIR}/TestAdaptiveSubstepper.cpp")
+
 # Tests for NewmarkBetaIntegrator
 add_marmot_test("TestNewmarkBetaIntegrator" "${CURR_TEST_SOURCE_DIR}/TestNewmarkBetaIntegrator.cpp")
 

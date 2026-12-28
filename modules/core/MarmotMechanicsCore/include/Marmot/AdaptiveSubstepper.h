@@ -26,6 +26,7 @@
 #pragma once
 #include "Marmot/MarmotJournal.h"
 #include "Marmot/MarmotTypedefs.h"
+#include <algorithm>
 
 /**
  * @file AdaptiveSubstepper.h
@@ -58,7 +59,7 @@ namespace Marmot::ContinuumMechanics::Algorithms {
     /**
      * @brief Construct an AdaptiveSubstepper.
      * @param initialStepSize            Initial sub-step size as a fraction of the total increment (0, 1].
-     * @param minimumStepSize            Minimum allowable sub-step size; triggers a warning if reached.
+     * @param minimumStepSize            Minimum allowable sub-step size; rejecting a sub-step fails below it.
      * @param maxScaleUpFactor           Maximum factor by which the sub-step size may be increased.
      * @param scaleDownFactor            Factor applied to the sub-step size when a sub-step is discarded.
      * @param integrationErrorTolerance  Richardson-extrapolation error threshold for accepting a sub-step.
@@ -87,10 +88,23 @@ namespace Marmot::ContinuumMechanics::Algorithms {
                         const IntegrationStateVector& stateVars );
     /// finish a subincrement with elasticity only
     void finishElasticSubstep( const Marmot::Math::Vector6d& resultStress );
-    /// discard the current subincrement
-    bool discardSubstep();
-    /// repeat the current subincrement with a smaller step
-    bool repeatSubstep( double decrementationFactor );
+    /**
+     * @brief Reject the current subincrement, because its return mapping has not converged, and reduce the size of the
+     * next one by the scale-down factor.
+     *
+     * If only a half step has failed, the result of the full step, which has converged before, is accepted instead.
+     * @return false if the reduced size falls below the minimum step size: the subincrementation has failed, and the
+     *         caller must stop. True otherwise: the caller continues with getConvergedProgress() and getNextSubstep().
+     */
+    [[nodiscard]] bool discardSubstep();
+
+    /**
+     * @brief Reject the current subincrement and scale the size of the next one by a given factor.
+     * @param decrementationFactor Factor applied to the sub-step size.
+     * @return false if the reduced size falls below the minimum step size: the subincrementation has failed, and the
+     *         caller must stop. True otherwise.
+     */
+    [[nodiscard]] bool repeatSubstep( double decrementationFactor );
 
     /// get the last converged state
     void getConvergedProgress( Marmot::Math::Vector6d& stress, IntegrationStateVector& stateVars );
@@ -252,10 +266,7 @@ namespace Marmot::ContinuumMechanics::Algorithms {
 
     currentState = FullStep;
 
-    if ( currentSubstepSize < minimumStepSize )
-      return Marmot::Utilities::Journal::warningToMSG( "UMAT: Substepper: Minimal stepzsize reached" );
-    else
-      return true;
+    return currentSubstepSize >= minimumStepSize;
   }
 
   template < size_t n, size_t nState >
@@ -266,10 +277,7 @@ namespace Marmot::ContinuumMechanics::Algorithms {
 
     currentSubstepSize *= factorNew; // we use the scale factor only here
 
-    if ( currentSubstepSize < minimumStepSize )
-      return Marmot::Utilities::Journal::warningToMSG( "UMAT: Substepper: Minimal stepzsize reached" );
-    else
-      return true;
+    return currentSubstepSize >= minimumStepSize;
   }
 
   template < size_t n, size_t nState >
@@ -324,7 +332,10 @@ namespace Marmot::ContinuumMechanics::Algorithms {
           return splitCurrentSubstep();
         }
         else {
-          return repeatSubstep( scaleFactor );
+          // The size is limited to the minimum, so this is not a failure. (minimumStepSize / currentSubstepSize) *
+          // currentSubstepSize may be smaller than minimumStepSize by rounding, hence the maximum.
+          currentSubstepSize = std::max( scaleFactor * currentSubstepSize, minimumStepSize );
+          return true;
         }
       }
       else {
