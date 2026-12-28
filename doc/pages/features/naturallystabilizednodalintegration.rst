@@ -281,9 +281,10 @@ The property follows those of the SQCNI particle. The state variables follow the
      - :math:`\partial\tau_{ij}/\partial x_k` at the index :math:`k + n_\mathrm{dim}\,(j + n_\mathrm{dim}\,i)`
    * - ``NSNI work``
      - the work of the stabilization forces of the momentum balance, summed over the increments, with the mean of the
-       forces at both ends of an increment; the stabilization of the nonlocal fields is not included. For NSNI it is the energy stored in the stabilization as long as the particle is elastic; once it
-       yields or softens, the energy lost or created by the change of its tangent is included. For V-NSNI it is the
-       energy dissipated by the stabilization.
+       forces at both ends of an increment; the stabilization of the nonlocal fields is not included. For NSNI it is
+       the energy stored in the stabilization as long as the particle is elastic; once it yields or softens, the energy
+       lost or created by the change of its tangent is included. For V-NSNI it is the energy dissipated by the
+       stabilization.
    * - ``NSNI nonlocal second gradient``
      - gradient-enhanced particles only: the accumulated second gradient :math:`\Gamma^K_{IL}` of the nonlocal field
        :math:`K` at the index :math:`L + n_\mathrm{dim}\,(I + n_\mathrm{dim}\,K)`
