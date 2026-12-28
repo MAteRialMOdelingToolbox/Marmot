@@ -1,14 +1,19 @@
 Naturally Stabilized Nodal Integration
 ======================================
 
-A nodally integrated particle evaluates the stress at one point. A deformation whose gradient vanishes there costs no
-energy, and such modes grow. The naturally stabilized nodal integration (NSNI, Hillman and Chen, *An accelerated,
-convergent, and stable nodal integration in Galerkin meshfree methods for linear and nonlinear mechanics*, IJNME 107,
-2016) charges them, with the gradients of the integrand over the particle and without a parameter to tune.
+A nodally integrated particle evaluates the stress at one point. As in an under-integrated finite element with its
+hourglass modes, a deformation whose gradient vanishes at that point causes no stress and is not resisted, so it can
+grow. The gradient does change within the particle, though. The naturally stabilized nodal integration (NSNI, Hillman and
+Chen, *An accelerated, convergent, and stable nodal integration in Galerkin meshfree methods for linear and nonlinear
+mechanics*, IJNME 107, 2016) takes this change into account and thereby resists such a deformation, without a parameter
+to tune.
 
-There is one implementation for all particle families,
-:cpp:class:`Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI`, which extends an SQCNI or SNNI particle
-(:doc:`meshfreeparticles`), and the method is its template parameter:
+The momentum balance is stabilized by one implementation for all particle families,
+:cpp:class:`Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI`. It extends a particle with a stabilized
+quasi-conforming (SQCNI) or a stabilized non-conforming nodal integration (SNNI), see :doc:`meshfreeparticles`. For the
+gradient-enhanced particles,
+:cpp:class:`Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxVNSNI` derives from it and adds
+the stabilization of the nonlocal balance. The method is the template parameter of ``ParticleSQCNIxNSNI``:
 
 .. list-table::
    :header-rows: 1
@@ -60,7 +65,11 @@ with the second moments of the particle domain about its centroid, pushed forwar
 .. math::
 
    \boldsymbol M^Y = \int (\boldsymbol Y - \boldsymbol Y_c)\otimes(\boldsymbol Y - \boldsymbol Y_c)\,dV_Y
-   = J_Y\,\boldsymbol F_n\,\boldsymbol M_0\,\boldsymbol F_n^\mathsf{T} , \qquad J_Y = \det\boldsymbol F_n .
+   = J_Y\,\boldsymbol F_n\,\boldsymbol M_0\,\boldsymbol F_n^\mathsf{T} , \qquad J_Y = \det\boldsymbol F_n , \qquad
+   \boldsymbol M_0 = \int (\boldsymbol X - \boldsymbol X_c)\otimes(\boldsymbol X - \boldsymbol X_c)\,dV_0 .
+
+:math:`\boldsymbol M_0` is an integral over the undeformed particle and contains its volume. The stabilization therefore
+has no factor :math:`V_0`, unlike the force of the SQCNI particle.
 
 The second gradients of the shape functions are smoothed like the first ones, from the gradients at the faces of the
 smoothing domain, and symmetrized,
@@ -76,28 +85,6 @@ them. In the explicit scheme, the expansion of the momentum adds
 
 The stress is expanded in the deformation gradient only: where it depends on a nonlocal field as well, the gradient of
 this field is not included in :math:`\boldsymbol g`.
-
-Nonlocal fields
----------------
-
-The smoothed gradient of a nonlocal field that alternates from particle to particle vanishes as well, so the averaging
-does not smooth it. The gradient-enhanced particles therefore stabilize the balance :math:`\bar N_K - c_K\nabla_X^2\bar
-N_K = L_K` of each nonlocal field, too. The gradients of the field and of the test function are expanded to first order,
-and the product of the two linear terms adds to the residual
-
-.. math::
-
-   r^{\bar N,\mathrm{stab}}_{AK} = c_K\,G^A_{IP}\,M^0_{PL}\,H^K_{IL} , \qquad
-   G^A_{IP} = F_{jI}\,\frac{\partial^2 N_A}{\partial Y_j\,\partial Y_M}\,F_{MP} , \qquad
-   \Delta H^K_{IL} = F_{jI}\,\frac{\partial^2 \Delta\bar N_K}{\partial Y_j\,\partial Y_M}\,F_{ML} .
-
-The balance is linear, so this is the linear NSNI: a stiffness that is symmetric and positive semi-definite, without a
-history of the material and without a parameter. Like the stabilization of the momentum balance, it takes the
-deformation gradient as constant in the particle: the second gradients along :math:`\boldsymbol X` are those along
-:math:`\boldsymbol Y`, mapped, without the gradient of :math:`\boldsymbol F`. It therefore does not act on a field that is
-linear in :math:`\boldsymbol Y`. The implicit scheme takes the increment :math:`\Delta\boldsymbol H^K`, the explicit one the
-sum over the increments, like the rest of the nonlocal balance. The value term and the source :math:`L_K` are not
-expanded. A deactivated particle stays in the averaging, with this term.
 
 The stress gradient
 -------------------
@@ -136,7 +123,7 @@ more work than was put in (the last indices of the two :math:`\boldsymbol H` are
 amount is lost. A monotonic loading has few such cycles, an impact has many. Watch the state ``NSNI work``: a negative
 value means that the stabilization has created energy.
 
-**V-NSNI** stores no stress gradient. It charges the *rate* of the second gradient, with the stiffness of the material
+**V-NSNI** stores no stress gradient. It resists the *rate* of the second gradient, with the stiffness of the material
 over a relaxation time :math:`\theta`,
 
 .. math::
@@ -178,6 +165,65 @@ not the size of the particles, so :math:`\theta` does not change with it.
 The implicit scheme with V-NSNI therefore needs a loading with a known velocity. With an arc length control, the
 pseudo-time nearly stops after the peak load, and the damping acts like a stiff penalty.
 
+Nonlocal fields
+---------------
+
+The balance :math:`\bar N_K - c_K\nabla_X^2\bar N_K = L_K` of a nonlocal field, with the square :math:`c_K` of the
+nonlocal radius, is integrated with a smoothed gradient, too, and this gradient does not see every field. In 1D, take
+the nodal values :math:`+1, -1, +1, \dots` on a uniform grid and a particle centered on a node. The field is zero at both
+faces of the particle, so its smoothed gradient is zero, and the gradient term of the balance does not smooth the field.
+The slopes at the two faces have opposite signs, though, so the smoothed second gradient is not zero: this is what the
+stabilization acts on.
+
+The gradient-enhanced particles therefore stabilize the balance of each nonlocal field as well. The gradients of the
+field and of the test function are expanded to first order, and the product of the two linear terms adds to the residual
+
+.. math::
+
+   r^{\bar N,\mathrm{stab}}_{AK} = c_K\,G^A_{IP}\,M^0_{PL}\,\Gamma^K_{IL} , \qquad
+   G^A_{IP} = F_{n,jI}\,\frac{\partial^2 N_A}{\partial Y_j\,\partial Y_M}\,F_{n,MP} , \qquad
+   \Delta\Gamma^K_{IL} = F_{n,jI}\,\frac{\partial^2 \Delta\bar N_K}{\partial Y_j\,\partial Y_M}\,F_{n,ML} .
+
+Here, :math:`K` is the number of the nonlocal field, not a direction as in :math:`g_{ijK}`. :math:`\boldsymbol G^A` is
+the second gradient of the test function and :math:`\boldsymbol\Gamma^K` that of the field, both along
+:math:`\boldsymbol X`. The first index is the direction of the gradient, the second that of its expansion.
+:math:`M^0_{PL}` are the components of :math:`\boldsymbol M_0`.
+
+Like the stabilization of the momentum balance, the term takes the deformation gradient as constant in the particle: the
+second gradients along :math:`\boldsymbol X` are those along :math:`\boldsymbol Y`, mapped, without the gradient of
+:math:`\boldsymbol F_n`. It therefore does not act on a field that is linear in :math:`\boldsymbol Y`. The implicit scheme
+takes the increment :math:`\Delta\boldsymbol\Gamma^K`, the explicit one the sum over the increments, like the rest of the
+nonlocal balance. The value term and the source :math:`L_K` are not expanded. A deactivated particle stays in the
+averaging, with this term.
+
+**Why a stiffness here and a damping for the momentum balance.** The momentum balance needs a damping because the
+tangent of the material may change between storing and releasing a stress gradient, which can create energy. The averaging
+has no such tangent: its modulus is the coefficient :math:`c_K`. As long as the nonlocal radius is constant, the term is
+the derivative of the quadratic form
+
+.. math::
+
+   \psi_K = \frac{1}{2}\,c_K\,\Gamma^K_{IP}\,M^0_{PL}\,\Gamma^K_{IL} \ge 0
+
+with respect to the nodal values: what is stored is returned, never more, and a stiffness is safe. It is the linear NSNI,
+symmetric, positive semi-definite and without a parameter. A damping would only delay the alternation, not remove it: it
+does not resist an alternating field that no longer changes. The state variable of the term is the accumulated second
+gradient :math:`\boldsymbol\Gamma^K`, a kinematic quantity; no history of the material is stored.
+
+The material interface also allows a nonlocal radius that changes, e.g. with the damage. The term remains positive
+semi-definite in every increment, but :math:`\psi_K` is then no longer returned exactly. If a second gradient builds up
+with the coefficient :math:`c_1` and decays with :math:`c_2`, the difference between the work returned and the work put
+in is
+
+.. math::
+
+   \frac{1}{2}\,(c_2 - c_1)\,\Gamma^K_{IP}\,M^0_{PL}\,\Gamma^K_{IL} \quad\text{(explicit scheme)} , \qquad
+   \frac{1}{2}\,(c_1 - c_2)\,\Gamma^K_{IP}\,M^0_{PL}\,\Gamma^K_{IL} \quad\text{(implicit scheme)} .
+
+The explicit scheme multiplies the total second gradient by the present coefficient, so a growing radius returns too
+much; the implicit scheme sums increments, each with the coefficient of its own, so a shrinking radius does. The
+gradient term of the balance itself has the same coefficient and behaves in the same way.
+
 Tangent
 -------
 
@@ -207,7 +253,7 @@ velocity of the last half step, and is stable for
    + 2\,\Delta t\,\boldsymbol M^{-1}\boldsymbol C \right) \le 4 .
 
 A particle tells the visitor of its stiffness in which rows its stabilization is a damping
-(``StiffnessVisitor::setNumberOfDampedRows``; it is always a stiffness in the rows of the nonlocal fields), and
+(``StiffnessVisitor::setNumberOfDampedRowsPerNode``; it is always a stiffness in the rows of the nonlocal fields), and
 ``addBoundOfAbsoluteStiffnessTimes`` returns the bounds of :math:`\boldsymbol K` and :math:`\boldsymbol C` separately
 (:doc:`meshfreeparticles`). They bound the stiffness of the section above, for NSNI without the omitted derivatives.
 
@@ -234,13 +280,13 @@ The property follows those of the SQCNI particle. The state variables follow the
    * - ``NSNI stress gradient``
      - :math:`\partial\tau_{ij}/\partial x_k` at the index :math:`k + n_\mathrm{dim}\,(j + n_\mathrm{dim}\,i)`
    * - ``NSNI work``
-     - the work of the stabilization forces, summed over the increments, with the mean of the forces at both ends of an
-       increment. For NSNI it is the energy stored in the stabilization as long as the particle is elastic; once it
+     - the work of the stabilization forces of the momentum balance, summed over the increments, with the mean of the
+       forces at both ends of an increment; the stabilization of the nonlocal fields is not included. For NSNI it is the energy stored in the stabilization as long as the particle is elastic; once it
        yields or softens, the energy lost or created by the change of its tangent is included. For V-NSNI it is the
        energy dissipated by the stabilization.
    * - ``NSNI nonlocal second gradient``
-     - gradient-enhanced particles only: :math:`H^K_{IL}` at the index :math:`L + n_\mathrm{dim}\,(I +
-       n_\mathrm{dim}\,K)`
+     - gradient-enhanced particles only: the accumulated second gradient :math:`\Gamma^K_{IL}` of the nonlocal field
+       :math:`K` at the index :math:`L + n_\mathrm{dim}\,(I + n_\mathrm{dim}\,K)`
 
 Adding another stress gradient
 ------------------------------

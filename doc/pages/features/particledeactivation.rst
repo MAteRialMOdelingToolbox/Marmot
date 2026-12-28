@@ -48,7 +48,7 @@ life cycle of a particle") with the same calls, and these do the following.
 
    .. math::
 
-      f^N_{AK} = \left( T_A\,(\bar{N}_K - L_K) + c_K\,\nabla_X T_A \cdot \nabla_X \bar{N}_K \right) V_0 .
+      f^N_{AK} = \left( T_A\,(\bar{N}_K - L_K) + c_K\,\nabla_X T_A \cdot \nabla_X \bar{N}_K \right) V_0 ,
 
    and, for a gradient-enhanced particle with V-NSNI, the stabilization of the averaging
    :math:`r^{\bar N,\mathrm{stab}}_{AK}` (:doc:`naturallystabilizednodalintegration`).
