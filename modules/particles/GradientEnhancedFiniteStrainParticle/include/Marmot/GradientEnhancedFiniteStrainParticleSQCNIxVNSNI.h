@@ -29,7 +29,6 @@
 #include <Eigen/Core>
 #include <algorithm>
 #include <array>
-#include <functional>
 #include <string>
 
 namespace Marmot::Discretizations::Meshfree {
@@ -48,21 +47,24 @@ namespace Marmot::Discretizations::Meshfree {
    * center, and the second-order term of the integral over the particle is kept. It adds to the residual of the
    * nonlocal field @f$ K @f$ of node @f$ A @f$
    * @f[
-   *   r^{\bar{N},\mathrm{stab}}_{AK} = c_K\, G^A_{IP}\, M^0_{PL}\, H^K_{IL} , \qquad
-   *   G^A_{IP} = F_{jI}\, \frac{\partial^2 N_A}{\partial Y_j\, \partial Y_M}\, F_{MP} , \qquad
-   *   \Delta H^K_{IL} = F_{jI}\, \frac{\partial^2 \Delta\bar{N}_K}{\partial Y_j\, \partial Y_M}\, F_{ML} ,
+   *   r^{\bar{N},\mathrm{stab}}_{AK} = c_K\, G^A_{IP}\, M^0_{PL}\, \Gamma^K_{IL} , \qquad
+   *   G^A_{IP} = F_{n,jI}\, \frac{\partial^2 N_A}{\partial Y_j\, \partial Y_M}\, F_{n,MP} , \qquad
+   *   \Delta \Gamma^K_{IL} = F_{n,jI}\, \frac{\partial^2 \Delta\bar{N}_K}{\partial Y_j\, \partial Y_M}\, F_{n,ML} ,
    * @f]
-   * with the square @f$ c_K @f$ of the nonlocal radius, @f$ \boldsymbol{F} = \partial\boldsymbol{Y} /
+   * with the square @f$ c_K @f$ of the nonlocal radius, @f$ \boldsymbol{F}_n = \partial\boldsymbol{Y} /
    * \partial\boldsymbol{X} @f$ and the second moments @f$ \boldsymbol{M}^0 @f$ of the undeformed domain. The first
    * index is the direction of the gradient, the second one that of its expansion. The term is linear in the nonlocal
-   * field, symmetric and positive semi-definite: it has no parameter and no history of the material, and it is a
-   * stiffness, not a damping. The value term and the local driving force of the balance are not expanded. A linear
-   * field is not affected.
+   * field, symmetric and positive semi-definite, and has no parameter. The value term and the local driving force of
+   * the balance are not expanded. A linear field is not affected.
+   *
+   * The term is a stiffness, not a damping: as long as the nonlocal radius is constant, it returns what it has stored
+   * and never more. The page "Naturally Stabilized Nodal Integration" of the documentation shows this, and what
+   * happens if a material changes its nonlocal radius.
    *
    * As the rest of the nonlocal balance, the term is written for the increment in the implicit scheme, @f$
-   * \Delta\boldsymbol{H}^K @f$, and in total form in the explicit one: @f$ \boldsymbol{H}^K @f$ is the state variable
-   * `NSNI nonlocal second gradient`, which adds up over the increments. A deactivated particle (Particle::deactivate())
-   * stays in the averaging, with this term.
+   * \Delta\boldsymbol{\Gamma}^K @f$, and in total form in the explicit one: @f$ \boldsymbol{\Gamma}^K @f$ is the state
+   * variable `NSNI nonlocal second gradient`, which adds up over the increments. A deactivated particle
+   * (Particle::deactivate()) stays in the averaging, with this term.
    *
    * @tparam nDim      Spatial dimension.
    * @tparam nVertices Number of vertices of the particle.
@@ -75,86 +77,98 @@ namespace Marmot::Discretizations::Meshfree {
                                  NSNI::ViscousStressGradient > {
 
     using Parent = ParticleSQCNIxNSNI< GradientEnhancedFiniteStrainParticleSQCNI< nDim, nVertices, nNonlocal, section >,
-                                       NSNI::ViscousStressGradient >; ///< the particle without the additional term
+                                       NSNI::ViscousStressGradient >; ///< stabilizes the momentum balance
     using Tensor2         = Fastor::Tensor< double, nDim, nDim >;     ///< second-order tensor
     using SecondGradients = std::array< Tensor2, nNonlocal >;         ///< a second gradient per nonlocal field
 
     static constexpr int nDofPerNode      = nDim + nNonlocal;         ///< dofs per node of all fields
     static constexpr int nSecondGradients = nNonlocal * nDim * nDim;  ///< components of the second gradients
 
-    /// the name of the state of the second gradients @f$ \boldsymbol{H}^K @f$ of the nonlocal fields
+    /// the name of the state of the second gradients @f$ \boldsymbol{\Gamma}^K @f$ of the nonlocal fields
     static constexpr const char* secondGradientsStateName = "NSNI nonlocal second gradient";
 
-    double* _secondGradients = nullptr; ///< @f$ H^K_{IL} @f$ at the index @f$ L + n_\mathrm{dim} (I + n_\mathrm{dim} K)
-                                        ///< @f$
+    double* _secondGradients = nullptr; ///< @f$ \Gamma^K_{IL} @f$ at the index
+                                        ///< @f$ L + n_\mathrm{dim} (I + n_\mathrm{dim} K) @f$
 
     /**
-     * @brief A second gradient along @f$ \boldsymbol{Y} @f$ mapped to the undeformed configuration, @f$ F_{jI}\,
-     * h_{jM}\, F_{ML} @f$ (see the class).
+     * @brief A second gradient along @f$ \boldsymbol{Y} @f$ mapped to the undeformed configuration, @f$ F_{n,jI}\,
+     * h_{jM}\, F_{n,ML} @f$ (see the class).
      * @param[in] h The symmetric second gradient along @f$ \boldsymbol{Y} @f$.
      * @return The mapped one.
      */
     Tensor2 secondGradientAlongX( const Tensor2& h ) const
     {
-      const Tensor2 F = this->_mp->dY_dX();
-      return Tensor2( Fastor::transpose( F ) % h % F );
+      const Tensor2 F_n = this->_mp->dY_dX();
+      return Tensor2( Fastor::transpose( F_n ) % h % F_n );
     }
 
     /**
-     * @brief The second gradients of the increments of the nonlocal fields, @f$ \Delta\boldsymbol{H}^K @f$.
+     * @brief The second gradient of the test function of node @p A, weighted with the second moments,
+     * @f$ G^A_{IP}\, M^0_{PL} @f$.
+     * @param[in] A The node.
+     * @return The product, which is common to the residual and to the stiffness.
+     */
+    Tensor2 momentWeightedSecondGradientAlongX( int A ) const
+    {
+      return Tensor2( secondGradientAlongX( this->secondGradientOfTrialFunction( A ) ) %
+                      this->_secondMoments_Undeformed );
+    }
+
+    /**
+     * @brief The second gradients of the increments of the nonlocal fields, @f$ \Delta\boldsymbol{\Gamma}^K @f$.
      * @param[in] dQ Increment of the nodal dofs, node by node.
      * @return One per nonlocal field.
      */
     SecondGradients interpolateSecondGradientsOfNonlocalIncrements( const double* dQ ) const
     {
-      SecondGradients dH;
-      dH.fill( Tensor2( 0.0 ) );
+      SecondGradients dGamma;
+      dGamma.fill( Tensor2( 0.0 ) );
       for ( int B = 0; B < this->_nNodes; B++ ) {
         const Tensor2 d2N_B = this->secondGradientOfTrialFunction( B );
         for ( int K = 0; K < nNonlocal; K++ )
-          dH[K] += dQ[nDofPerNode * B + nDim + K] * d2N_B;
+          dGamma[K] += dQ[nDofPerNode * B + nDim + K] * d2N_B;
       }
-      for ( Tensor2& dH_K : dH )
-        dH_K = secondGradientAlongX( dH_K );
-      return dH;
+      for ( Tensor2& dGamma_K : dGamma )
+        dGamma_K = secondGradientAlongX( dGamma_K );
+      return dGamma;
     }
 
     /**
      * @brief Add the second gradients of an increment to the state variable.
-     * @param[in] dH @f$ \Delta\boldsymbol{H}^K @f$.
+     * @param[in] dGamma @f$ \Delta\boldsymbol{\Gamma}^K @f$.
      */
-    void addToState( const SecondGradients& dH )
+    void accumulateSecondGradients( const SecondGradients& dGamma )
     {
       for ( int K = 0; K < nNonlocal; K++ )
-        std::transform( dH[K].data(),
-                        dH[K].data() + nDim * nDim,
-                        _secondGradients + K * nDim * nDim,
-                        _secondGradients + K * nDim * nDim,
-                        std::plus<>() );
+        for ( int I = 0; I < nDim; I++ )
+          for ( int L = 0; L < nDim; L++ )
+            _secondGradients[L + nDim * ( I + nDim * K )] += dGamma[K]( I, L );
     }
 
     /**
-     * @brief Add the term @f$ c_K\, \boldsymbol{G}^A \boldsymbol{M}^0 : \boldsymbol{H}^K @f$ to the residual of every
-     * node.
-     * @param[in] H The second gradients: of the increment (implicit) or the total ones (explicit).
+     * @brief Add the stabilization @f$ c_K\, G^A_{IP}\, M^0_{PL}\, \Gamma^K_{IL} @f$ to the residual of the balance of
+     * every nonlocal field at every node.
+     * @param[in] Gamma The second gradients: of the increment (implicit) or the total ones (explicit).
      * @param[in,out] fInt The residual, node by node.
      */
-    void addForces( const SecondGradients& H, double* fInt ) const
+    void addStabilizationOfNonlocalResidual( const SecondGradients& Gamma, double* fInt ) const
     {
       const auto R = this->_mp->getNonlocalRadius();
       for ( int A = 0; A < this->_nNodes; A++ ) {
-        const Tensor2 G_x_M0 = secondGradientAlongX( this->secondGradientOfTrialFunction( A ) ) %
-                               this->_secondMoments_Undeformed;
-        for ( int K = 0; K < nNonlocal; K++ )
-          fInt[nDofPerNode * A + nDim + K] += R( K ) * R( K ) * Fastor::inner( G_x_M0, H[K] );
+        const Tensor2 G_x_M0 = momentWeightedSecondGradientAlongX( A );
+        for ( int K = 0; K < nNonlocal; K++ ) {
+          const double c_K = R( K ) * R( K );
+          fInt[nDofPerNode * A + nDim + K] += c_K * Fastor::inner( G_x_M0, Gamma[K] );
+        }
       }
     }
 
   protected:
     /**
-     * @brief Add the stiffness of the averaging: that of the base class and of the additional term,
-     * @f$ \partial r_{AK} / \partial (\partial^2 \Delta\bar{N}_K / \partial Y_l\, \partial Y_m) = c_K\, F_{lI}\,
-     * G^A_{IP}\, M^0_{PL}\, F_{mL} @f$, which is exact.
+     * @brief Add the stiffness of the averaging: that of the base class and that of the stabilization,
+     * @f$ \partial r_{AK} / \partial (\partial^2 \Delta\bar{N}_K / \partial Y_l\, \partial Y_m) = c_K\, F_{n,lI}\,
+     * G^A_{IP}\, M^0_{PL}\, F_{n,mL} @f$. It is exact for a nonlocal radius that does not change in the increment; the
+     * material interface provides no derivative of the radius.
      * @param[in] A The node.
      * @param[in,out] ofNode The derivatives; the terms are added.
      */
@@ -162,14 +176,16 @@ namespace Marmot::Discretizations::Meshfree {
     {
       Parent::addStiffnessOfTheNonlocalAveragingOfNode( A, ofNode );
       const auto    R      = this->_mp->getNonlocalRadius();
-      const Tensor2 F      = this->_mp->dY_dX();
-      const Tensor2 G_x_M0 = secondGradientAlongX( this->secondGradientOfTrialFunction( A ) ) %
-                             this->_secondMoments_Undeformed;
-      const Tensor2 dr_dH = F % G_x_M0 % Fastor::transpose( F );
-      for ( int K = 0; K < nNonlocal; K++ )
+      const Tensor2 F_n    = this->_mp->dY_dX();
+      const Tensor2 G_x_M0 = momentWeightedSecondGradientAlongX( A );
+      // with respect to the second gradient along Y, not to Gamma, which is the one along X; still without c_K
+      const Tensor2 dr_dd2N_dYdY = F_n % G_x_M0 % Fastor::transpose( F_n );
+      for ( int K = 0; K < nNonlocal; K++ ) {
+        const double c_K = R( K ) * R( K );
         for ( int l = 0; l < nDim; l++ )
           for ( int m = 0; m < nDim; m++ )
-            ofNode.secondGradientBlock( l * nDim + m )( nDim + K, nDim + K ) += R( K ) * R( K ) * dr_dH( l, m );
+            ofNode.secondGradientBlock( l * nDim + m )( nDim + K, nDim + K ) += c_K * dr_dd2N_dYdY( l, m );
+      }
     }
 
   public:
@@ -217,8 +233,8 @@ namespace Marmot::Discretizations::Meshfree {
     }
 
     /**
-     * @brief Implicit scheme: the residual and the tangent of the base class, whose tangent has the additional term
-     * (addStiffnessOfTheNonlocalAveragingOfNode()), and its residual.
+     * @brief Implicit scheme: the residual and the tangent of the base class, and the stabilization of the nonlocal
+     * residual. Its stiffness is in the tangent already, by addStiffnessOfTheNonlocalAveragingOfNode().
      * @param[in] dQ Increment of the nodal dofs, node by node.
      * @param[in,out] fInt Residual; the contribution is added.
      * @param[in,out] dFInt_ddQ Tangent; the contribution is added.
@@ -228,9 +244,9 @@ namespace Marmot::Discretizations::Meshfree {
     void computePhysicsKernels( const double* dQ, double* fInt, double* dFInt_ddQ, double timeNew, double dT ) override
     {
       Parent::computePhysicsKernels( dQ, fInt, dFInt_ddQ, timeNew, dT );
-      const SecondGradients dH = interpolateSecondGradientsOfNonlocalIncrements( dQ );
-      addForces( dH, fInt );
-      addToState( dH );
+      const SecondGradients dGamma = interpolateSecondGradientsOfNonlocalIncrements( dQ );
+      addStabilizationOfNonlocalResidual( dGamma, fInt );
+      accumulateSecondGradients( dGamma );
     }
 
     /**
@@ -242,20 +258,21 @@ namespace Marmot::Discretizations::Meshfree {
     void updatePhysicsExplicit( const double* dQ, double timeNew, double dT ) override
     {
       Parent::updatePhysicsExplicit( dQ, timeNew, dT );
-      addToState( interpolateSecondGradientsOfNonlocalIncrements( dQ ) );
+      accumulateSecondGradients( interpolateSecondGradientsOfNonlocalIncrements( dQ ) );
     }
 
     /**
-     * @brief Explicit scheme: the internal force of the base class and the additional term in total form.
+     * @brief Explicit scheme: the internal force of the base class and the stabilization of the nonlocal residual in
+     * total form.
      * @param[in,out] fInt Internal force, node by node; the contribution is added.
      */
     void computePhysicsKernelsExplicit( double* fInt ) override
     {
       Parent::computePhysicsKernelsExplicit( fInt );
-      SecondGradients H;
+      SecondGradients Gamma;
       for ( int K = 0; K < nNonlocal; K++ )
-        H[K] = Tensor2( static_cast< const double* >( _secondGradients + K * nDim * nDim ) );
-      addForces( H, fInt );
+        Gamma[K] = Tensor2( static_cast< const double* >( _secondGradients + K * nDim * nDim ) );
+      addStabilizationOfNonlocalResidual( Gamma, fInt );
     }
   };
 
