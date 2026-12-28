@@ -594,6 +594,13 @@ All notable changes to Marmot are documented in this file. The format follows
   only, isotropic). Plane stress is `ReducedStress::planeStressPrescribed` / `planeStressFree`.
 
 ### Fixed
+- **Results** `J2()`, `J3()` and `J2Strain()` are computed from the deviator (`Voigt::deviatoricPart()`, new). Near the
+  hydrostatic axis, the form with I1 and I2 subtracts numbers of the order of the squared mean stress, and its rounding
+  error swamped the invariants. Materials that use them change by rounding.
+- `decreaseSubstepSize()` of the Pérez-Foguet substeppers (`PerezFougetSubstepperMarkII.h`,
+  `PerezFougetSubstepperExplicitMarkII.h`, `PerezFougetSubstepperTime.h`) returns `false` once the minimum step size is
+  undercut. It always returned `true`, so a material could not tell that the subincrementation had failed. The
+  substeppers no longer write to the journal.
 - `FiniteStrainJ2Plasticity`: a zero increment from a plastic state is elastic. Such a state lies on the yield surface
   up to the tolerance of the return mapping, and the check for yielding compared with zero, so round-off chose between
   the elastic and the elastoplastic tangent. At the start of an increment, this could decide whether the increment
