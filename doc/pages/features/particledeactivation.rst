@@ -50,6 +50,9 @@ life cycle of a particle") with the same calls, and these do the following.
 
       f^N_{AK} = \left( T_A\,(\bar{N}_K - L_K) + c_K\,\nabla_X T_A \cdot \nabla_X \bar{N}_K \right) V_0 .
 
+   and, for a gradient-enhanced particle with V-NSNI, the stabilization of the averaging
+   :math:`r^{\bar N,\mathrm{stab}}_{AK}` (:doc:`naturallystabilizednodalintegration`).
+
    The particle thus **stays in the nonlocal averaging**. If it left it, the average over the neighborhood would lose
    its largest source in the increment of the deactivation: the nonlocal field, and with it the damage of a model
    without a history of its own, would fall in the particles around it, which would heal. The source moves with the
@@ -80,7 +83,7 @@ life cycle of a particle") with the same calls, and these do the following.
    Describes no stiffness on the displacement rows, so the bound of the critical time step of the explicit scheme
    (``addBoundOfAbsoluteStiffnessTimes()``) does not see a stiffness of its motion. On the rows of a nonlocal field it
    describes the stiffness of the averaging,
-   :math:`\left( T_A N_B + c_K\,\nabla_X T_A \cdot \nabla_X N_B \right) V_0`.
+   :math:`\left( T_A N_B + c_K\,\nabla_X T_A \cdot \nabla_X N_B \right) V_0`, and that of its stabilization.
 
    With it, a deactivated particle **can limit the time step** of its nonlocal fields, and there is no lower limit. The
    inertia and the damping of a nonlocal field are lumped with :math:`T_A` at the center of the particle, the gradients

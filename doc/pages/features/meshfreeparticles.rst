@@ -217,9 +217,9 @@ evaluation changes, the state variables it was assigned and the response and the
 (:cpp:class:`Marmot::Discretizations::Meshfree::SavedMaterialPoint`), also if the evaluation or the visitor throws: the
 particle is left as it was found. The density the material point keeps is taken once, when it is initialized. The
 particle knows nothing of what the visitor does with its stiffness. The derivatives with respect to the
-second gradient belong to the stabilization alone. The particle tells the visitor beforehand whether they are a
-stiffness (NSNI) or a damping over the time increment, :math:`\boldsymbol{C}/\Delta t` (V-NSNI), see
-:doc:`naturallystabilizednodalintegration`.
+second gradient belong to the stabilization alone. The particle tells the visitor beforehand in which rows of a node
+they are a damping over the time increment, :math:`\boldsymbol{C}/\Delta t` (V-NSNI: the displacement rows), and not a
+stiffness (all rows of NSNI, and those of the nonlocal fields), see :doc:`naturallystabilizednodalintegration`.
 
 **The bound of the absolute stiffness.** An explicit host bounds the critical time step of the particles by the
 Collatz-Wielandt bound of the mass-scaled stiffness, which needs the row sums :math:`|\boldsymbol{K}|\,\boldsymbol{w}`

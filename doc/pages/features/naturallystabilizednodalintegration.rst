@@ -92,10 +92,12 @@ and the product of the two linear terms adds to the residual
    \Delta H^K_{IL} = F_{jI}\,\frac{\partial^2 \Delta\bar N_K}{\partial Y_j\,\partial Y_M}\,F_{ML} .
 
 The balance is linear, so this is the linear NSNI: a stiffness that is symmetric and positive semi-definite, without a
-history of the material and without a parameter. It does not act on a linear field. The implicit scheme takes the
-increment :math:`\Delta\boldsymbol H^K`, the explicit one the sum over the increments, like the rest of the nonlocal
-balance. The value term and the source :math:`L_K` are not expanded. A deactivated particle stays in the averaging, with
-this term.
+history of the material and without a parameter. Like the stabilization of the momentum balance, it takes the
+deformation gradient as constant in the particle: the second gradients along :math:`\boldsymbol X` are those along
+:math:`\boldsymbol Y`, mapped, without the gradient of :math:`\boldsymbol F`. It therefore does not act on a field that is
+linear in :math:`\boldsymbol Y`. The implicit scheme takes the increment :math:`\Delta\boldsymbol H^K`, the explicit one the
+sum over the increments, like the rest of the nonlocal balance. The value term and the source :math:`L_K` are not
+expanded. A deactivated particle stays in the averaging, with this term.
 
 The stress gradient
 -------------------
