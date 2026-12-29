@@ -138,7 +138,7 @@ namespace {
           particles.back()->assignStateVars( stateVars.back().data(), static_cast< int >( stateVars.back().size() ) );
           particles.back()->initializeYourself();
           // a relaxation time of V-NSNI as long as the tests' increments
-          setPropertiesOfVNSNI( *particles.back(), nsniRelaxationTime, 0.0 );
+          setPropertiesOfNSNI( *particles.back(), nsniRelaxationTime, currentTangentOfTheImplicitScheme( type.name ) );
         }
       assignKernels();
     }

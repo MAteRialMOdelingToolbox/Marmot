@@ -62,7 +62,7 @@ namespace Marmot::Materials {
    *
    * Constraints: @f$ K, G, \kappa_0, l > 0 @f$ and @f$ \kappa_f > \kappa_0 @f$.
    *
-   * State variables: @c kappa, the history maximum of the nonlocal field.
+   * State variables: @c kappa, the history maximum of the nonlocal field, and @c omega, the damage @f$ D @f$.
    *
    * The dissipation is cumulative: the incoming ConstitutiveResponse::dissipation is incremented by the energy
    * released by the damage increment, @f$ \psi_0\,\Delta D @f$.

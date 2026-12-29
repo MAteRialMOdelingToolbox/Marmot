@@ -33,12 +33,14 @@
 namespace Marmot::Discretizations::Meshfree {
 
   /**
-   * @class Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxVNSNI
-   * @brief The V-NSNI particle for gradient-enhanced finite-strain materials: a stabilized nodal integration of the
-   * momentum balance and of the averaging of the nonlocal fields.
+   * @class Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxNSNI
+   * @brief A particle for gradient-enhanced finite-strain materials with a naturally stabilized nodal integration of
+   * the momentum balance and of the averaging of the nonlocal fields.
    *
-   * @details The momentum balance is stabilized by ParticleSQCNIxNSNI with NSNI::ViscousStressGradient, since the
-   * materials of these particles soften.
+   * @details The momentum balance is stabilized by ParticleSQCNIxNSNI with the method @p StressGradient. The materials
+   * of these particles soften: NSNI::DegradedStressGradient (DH-NSNI) and NSNI::ViscousStressGradient (V-NSNI) are made
+   * for them. NSNI::SummedStressGradientOfDeformation (NSNI) and NSNI::SummedStressGradientOfAllFields (GE-NSNI) are
+   * not, and fail once the damage localizes; they are here to compare with.
    *
    * **The averaging of the nonlocal fields.** The smoothed gradient of a nonlocal field that alternates from particle
    * to particle vanishes, so the gradient term of its balance does not see it. As in the linear NSNI of Hillman and
@@ -68,15 +70,21 @@ namespace Marmot::Discretizations::Meshfree {
    * @tparam nDim      Spatial dimension.
    * @tparam nVertices Number of vertices of the particle.
    * @tparam nNonlocal Number of nonlocal variables.
+   * @tparam StressGradient The method, a class template of the spatial dimension and of the number of nonlocal fields.
    * @tparam section   The section.
    */
-  template < int nDim, int nVertices, int nNonlocal, Section section = Section::Cartesian >
-  class GradientEnhancedFiniteStrainParticleSQCNIxVNSNI
+  template < int nDim,
+             int nVertices,
+             int nNonlocal,
+             template < int, int >
+             class StressGradient,
+             Section section = Section::Cartesian >
+  class GradientEnhancedFiniteStrainParticleSQCNIxNSNI
     : public ParticleSQCNIxNSNI< GradientEnhancedFiniteStrainParticleSQCNI< nDim, nVertices, nNonlocal, section >,
-                                 NSNI::ViscousStressGradient > {
+                                 StressGradient > {
 
     using Parent = ParticleSQCNIxNSNI< GradientEnhancedFiniteStrainParticleSQCNI< nDim, nVertices, nNonlocal, section >,
-                                       NSNI::ViscousStressGradient >;        ///< stabilizes the momentum balance
+                                       StressGradient >;                     ///< stabilizes the momentum balance
     using Tensor2         = Fastor::Tensor< double, nDim, nDim >;            ///< second-order tensor
     using SecondGradients = Fastor::Tensor< double, nNonlocal, nDim, nDim >; ///< @f$ \Gamma^K_{IL} @f$ at `(K, I, L)`
 

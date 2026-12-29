@@ -174,35 +174,35 @@ Registered particles
      - 2D, quadrilateral
      - rotation and principal stretch
    * - ``DisplacementSQCNIxNSNI/PlaneStrain/Quad``
-     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<2, 4>, NSNI::StoredStressGradient>``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<2, 4>, NSNI::SummedStressGradientOfDeformation<2>>``
      - 2D, quadrilateral
      - SQCNI + NSNI (deformation gradient)
    * - ``DisplacementSQCNIxNSNI/3D/Hexa``
-     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<3, 8>, NSNI::StoredStressGradient>``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<3, 8>, NSNI::SummedStressGradientOfDeformation<3>>``
      - 3D, hexahedron
      - SQCNI + NSNI (deformation gradient)
    * - ``DisplacementSNNIxNSNI/PlaneStrain/Quad``
-     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<2, 4>, NSNI::StoredStressGradient>``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<2, 4>, NSNI::SummedStressGradientOfDeformation<2>>``
      - 2D, quadrilateral
      - SNNI + NSNI (none)
    * - ``DisplacementSNNIxNSNI/3D/Hexa``
-     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<3, 8>, NSNI::StoredStressGradient>``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<3, 8>, NSNI::SummedStressGradientOfDeformation<3>>``
      - 3D, hexahedron
      - SNNI + NSNI (none)
    * - ``DisplacementSQCNI_RxNSNI/PlaneStrain/Quad``
-     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<2, 4>, NSNI::StoredStressGradient>``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<2, 4>, NSNI::SummedStressGradientOfDeformation<2>>``
      - 2D, quadrilateral
      - SQCNI + NSNI (rotation only)
    * - ``DisplacementSQCNI_RxNSNI/3D/Hexa``
-     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<3, 8>, NSNI::StoredStressGradient>``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<3, 8>, NSNI::SummedStressGradientOfDeformation<3>>``
      - 3D, hexahedron
      - SQCNI + NSNI (rotation only)
    * - ``DisplacementSQCNI_RUxNSNI/PlaneStrain/Quad``
-     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<2, 4>, NSNI::StoredStressGradient>``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<2, 4>, NSNI::SummedStressGradientOfDeformation<2>>``
      - 2D, quadrilateral
      - SQCNI + NSNI (rotation and principal stretch)
    * - ``DisplacementSQCNI_RUxNSNI/3D/Hexa``
-     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<3, 8>, NSNI::StoredStressGradient>``
+     - ``ParticleSQCNIxNSNI<DisplacementParticleSQCNI<3, 8>, NSNI::SummedStressGradientOfDeformation<3>>``
      - 3D, hexahedron
      - SQCNI + NSNI (rotation and principal stretch)
    * - ``DisplacementSQCNIxVNSNI/PlaneStrain/Quad``
@@ -310,7 +310,7 @@ The properties are set in this order:
    * - ``NSNI relaxation time``
      - V-NSNI particles only, to be set for the implicit scheme, see :doc:`naturallystabilizednodalintegration`
    * - ``NSNI current tangent``
-     - V-NSNI particles only, 1 or 0, to be set for the implicit scheme, usually to 0, see
+     - NSNI and V-NSNI particles, 1 (default) or 0; to be set for V-NSNI in the implicit scheme, usually to 0; see
        :doc:`naturallystabilizednodalintegration`
 
 State variables

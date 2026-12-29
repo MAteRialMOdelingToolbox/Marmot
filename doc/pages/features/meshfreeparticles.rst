@@ -360,6 +360,11 @@ pattern). The abbreviations denote what the code does:
      - **Naturally stabilized nodal integration**: the second-order term of an expansion of the integrand about the
        particle center stabilizes the nodal integration, with smoothed second derivatives of the shape functions.
        Combined with SQCNI or SNNI smoothing, e.g., ``SQCNIxNSNI``; see :doc:`naturallystabilizednodalintegration`.
+   * - GENSNI
+     - **Gradient-enhanced NSNI** (GE-NSNI): NSNI with the stress expanded in the nonlocal fields as well.
+   * - DHNSNI
+     - **Degraded-history NSNI** (DH-NSNI): NSNI that stores the gradient of the effective stress and applies the current
+       damage to it, for materials that soften by damage; see :doc:`naturallystabilizednodalintegration`.
    * - VNSNI
      - **Viscous NSNI** (V-NSNI): NSNI with a stress gradient that is not stored but viscous, for softening materials
        and for impact or cyclic loading of materials that yield; see :doc:`naturallystabilizednodalintegration`.

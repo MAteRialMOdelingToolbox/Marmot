@@ -184,7 +184,8 @@ void testFactoryAndProperties()
                            static_cast< int >( props.size() ),
                            7 ) );
   throwExceptionOnFailure( mat != nullptr, "factory did not create the material" + where );
-  throwExceptionOnFailure( mat->getNumberOfRequiredStateVars() == 1, "expected one state variable (kappa)" + where );
+  throwExceptionOnFailure( mat->getNumberOfRequiredStateVars() == 2,
+                           "expected two state variables (kappa, omega)" + where );
   throwExceptionOnFailure( checkIfEqual( mat->getDensity( nullptr ), props[5] ), "density" + where );
 
   bool threw = false;

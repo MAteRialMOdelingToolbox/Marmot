@@ -361,6 +361,7 @@ namespace Marmot::Math::Tensors {
     using to_jAkB   = Fastor::OIndex< j_, A_, k_, B_ >;
     using to_ji     = Fastor::OIndex< j_, i_ >;
     using to_jk     = Fastor::OIndex< j_, k_ >;
+    using to_jl     = Fastor::OIndex< j_, l_ >;
     using to_jikL   = Fastor::OIndex< j_, i_, k_, L_ >;
     using to_jikl   = Fastor::OIndex< j_, i_, k_, l_ >;
     using to_jkiB   = Fastor::OIndex< j_, k_, i_, B_ >;

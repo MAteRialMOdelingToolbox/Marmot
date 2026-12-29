@@ -30,7 +30,9 @@
 #include "Marmot/MarmotMeshfreeReproducingKernelApproximation.h"
 #include "Marmot/MarmotMeshfreeReproducingKernelApproximationImplicit.h"
 #include "Marmot/MarmotMonomialBasisFunctions.h"
+#include "Marmot/MarmotNSNIStoredStressGradient.h"
 #include "Marmot/MarmotNSNIStressGradient.h"
+#include "Marmot/MarmotNSNIViscousStressGradient.h"
 #include "Marmot/MarmotParticleDomain.h"
 #include "Marmot/MarmotParticleLibrary.h"
 #include "Marmot/MarmotParticleStiffnessVisitors.h"
@@ -1045,18 +1047,27 @@ namespace {
     return largest;
   }
 
-  // The terms of the stress gradient of an increment with the material tangent and the deformation gradient dx_dY, from
-  // the stress gradient g_n.
-  template < typename StressGradient >
-  NSNI::TermsOfStressGradient< 2 > termsOf( const StressGradient& method,
-                                            double*               state,
-                                            const Tensor2222&     tangent,
-                                            const Tensor22&       dx_dY,
-                                            const Tensor222&      g_n,
-                                            double                dT )
+  // The stress gradient of an increment with the material tangent, the deformation gradient dx_dY and the second
+  // gradient H, from the stress gradient g_n; without stress and
+  // damage.
+  template < typename StressGradient, int nNonlocal = 0 >
+  NSNI::StressGradientOfIncrement< 2, nNonlocal > evaluate( const StressGradient& method,
+                                                            double*               state,
+                                                            const Tensor2222&     tangent,
+                                                            const Tensor22&       dx_dY,
+                                                            const Tensor222&      H,
+                                                            const Tensor222&      g_n,
+                                                            double                dT )
   {
-    const Tensor22 dY_dx = Fastor::inverse( dx_dY );
-    return method.evaluateIncrement( state, { tangent, dx_dY, dY_dx, g_n, dT } );
+    const Tensor22 dY_dx = Fastor::inverse( dx_dY ), tau( 0.0 );
+    return method.evaluateIncrement( state,
+                                     { .tau          = tau,
+                                       .dTau_dDeltaF = tangent,
+                                       .dx_dY        = dx_dY,
+                                       .dY_dx        = dY_dx,
+                                       .H            = H,
+                                       .g_n          = g_n,
+                                       .dT           = dT } );
   }
 
   // the work of a stabilization, as the particle sums it up, for the second gradient H, applied with the first tangent
@@ -1067,13 +1078,10 @@ namespace {
                        const std::array< Tensor2222, 2 >& tangents,
                        const Tensor222&                   H )
   {
-    using namespace Marmot::Math::Tensors::FastorIndices;
-
     double    work = 0.0;
     Tensor222 g( 0.0 ), increment = H;
     for ( const Tensor2222& tangent : tangents ) {
-      const NSNI::TermsOfStressGradient< 2 > terms = termsOf( method, state, tangent, identity(), g, 0.5 );
-      const Tensor222 g_np = terms.carriedOver + Fastor::einsum< ijmM, mMK >( terms.modulus, increment );
+      const Tensor222 g_np = evaluate( method, state, tangent, identity(), increment, g, 0.5 ).g;
       work += NSNI::workOfStabilization< 2 >( Tensor222( 0.5 * ( g + g_np ) ), increment, identity(), identity() );
       g         = g_np;
       increment = -H;
@@ -1117,27 +1125,360 @@ void testPositivePartOfTheTangentOfNSNI()
 
 void testStoredStressGradientOfNSNI()
 {
-  const NSNI::StoredStressGradient< 2 > nsni;
-  const Tensor2222                      C = elasticTangent( 7.0 );
+  using StoredStressGradient = NSNI::SummedStressGradientOfDeformation< 2 >;
+  const StoredStressGradient                             nsni;
+  std::array< double, StoredStressGradient::nStateVars > state{};
+  const Tensor2222                                       C = elasticTangent( 7.0 );
 
   Tensor222 g;
   for ( int a = 0; a < 8; a++ )
     g.data()[a] = 1.0 + a;
-  auto termsAfter = [&]( const Tensor22& dx_dY ) { return termsOf( nsni, nullptr, C, dx_dY, g, 0.5 ); };
-  throwExceptionOnFailure( distance( termsAfter( identity() ).modulus, C ) == 0.0, "the modulus is the tangent" );
-  throwExceptionOnFailure( distance( termsAfter( identity() ).carriedOver, g ) < 1e-14,
-                           "the stress gradient is stored" );
+  auto after = [&]( const Tensor22& dx_dY ) {
+    return evaluate( nsni, state.data(), C, dx_dY, Tensor222( 0.0 ), g, 0.5 );
+  };
+  throwExceptionOnFailure( distance( after( identity() ).modulus, C ) == 0.0, "the modulus is the tangent" );
+  throwExceptionOnFailure( distance( after( identity() ).g, g ) < 1e-14, "the stress gradient is stored" );
 
   // a rotation by 90 degrees and a stretch: e1 -> e2, e2 -> -e1; the stretch does not count
   Tensor22 F( 0.0 );
   F( 1, 0 )               = 1.5;
   F( 0, 1 )               = -0.8;
-  const Tensor222 rotated = termsAfter( F ).carriedOver;
+  const Tensor222 rotated = after( F ).g;
   for ( int K = 0; K < 2; K++ )
     throwExceptionOnFailure( checkIfEqual( rotated( 1, 1, K ), g( 0, 0, K ), 1e-13 ) &&
                                checkIfEqual( rotated( 0, 0, K ), g( 1, 1, K ), 1e-13 ) &&
                                checkIfEqual( rotated( 0, 1, K ), -g( 1, 0, K ), 1e-13 ),
                              "the stored stress gradient rotates with the particle" );
+}
+
+namespace {
+
+  // A material with the damage omega( N ) = 1 - exp( -N ) for a growing nonlocal field N, and a linear elastic
+  // effective stress, at one state of a particle: the deformation is described by the strain-like tensor E, the
+  // gradients in the particle by the second gradient H and the gradient of N.
+  struct StateOfDamagedParticle {
+    Tensor22                    E;
+    Tensor222                   H;
+    double                      N;
+    Fastor::Tensor< double, 2 > dN_dY;
+
+    double integrity() const { return std::exp( -N ); }
+
+    Tensor22 effectiveStress() const
+    {
+      using namespace Marmot::Math::Tensors::FastorIndices;
+      return Fastor::einsum< ijkl, kl >( elasticTangent( 7.0 ), E );
+    }
+
+    // the gradient of ( 1 - omega( N ) ) C : E, by the product rule
+    Tensor222 exactStressGradient() const
+    {
+      using namespace Marmot::Math::Tensors::FastorIndices;
+      return integrity() * Tensor222( Fastor::einsum< ijmM, mMK >( elasticTangent( 7.0 ), H ) -
+                                      Fastor::einsum< ij, L >( effectiveStress(), dN_dY ) );
+    }
+  };
+
+  // The stress gradient of a method along a path of such states, at small strains; the damage grows if N does.
+  template < typename Method >
+  Tensor222 stressGradientAfter( const std::vector< StateOfDamagedParticle >& path )
+  {
+    using Tensor2 = Fastor::Tensor< double, 2 >;
+    Method                                   method;
+    std::array< double, Method::nStateVars > state{};
+    method.initialize( state.data(), { elasticTangent( 7.0 ), identity(), 1.0, 1.0 } );
+
+    StateOfDamagedParticle last{ Tensor22( 0.0 ), Tensor222( 0.0 ), 0.0, Tensor2( 0.0 ) };
+    Tensor222              g( 0.0 );
+    const Tensor22         I = identity();
+    for ( const StateOfDamagedParticle& now : path ) {
+      const Tensor2222 tangent    = now.integrity() * elasticTangent( 7.0 );
+      const Tensor22   tau        = now.integrity() * now.effectiveStress();
+      const Tensor22   dTau_dN    = now.N > last.N ? Tensor22( -tau ) : Tensor22( 0.0 );
+      const Tensor222  H          = now.H - last.H;
+      Tensor2          dDeltaN_dY = now.dN_dY;
+      dDeltaN_dY -= last.dN_dY;
+      const auto result = method.evaluateIncrement( state.data(),
+                                                    { .tau          = tau,
+                                                      .dTau_dDeltaF = tangent,
+                                                      .dx_dY        = I,
+                                                      .dY_dx        = I,
+                                                      .H            = H,
+                                                      .g_n          = g,
+                                                      .dT           = 0.5,
+                                                      .dTau_dN      = { dTau_dN },
+                                                      .dDeltaN_dY   = { dDeltaN_dY },
+                                                      .dN_dY        = { now.dN_dY },
+                                                      .damage       = 1.0 - now.integrity() } );
+      throwExceptionOnFailure( !result.g_withCurrentTangents,
+                               "without held tangents, the stored stress gradient is that of the forces" );
+      g    = result.g;
+      last = now;
+    }
+    return g;
+  }
+} // namespace
+
+void testStoredEffectiveStressGradientRotates()
+{
+  // DH-NSNI, without a second gradient of the increment and without a stress: the stored gradient of the effective
+  // stress rotates with the particle, the damage of 0.25 is applied to it, and it is stored along the current
+  // configuration. The increment is a rotation by 90 degrees after a stretch: x1 = -0.8 Y2, x2 = 1.5 Y1.
+  using Method = NSNI::DegradedStressGradient< 2, 1 >;
+  Method                                   method;
+  std::array< double, Method::nStateVars > state{};
+  method.initialize( state.data(), { elasticTangent( 7.0 ), identity(), 1.0, 1.0 } );
+  Tensor222 gEff_n;
+  for ( int a = 0; a < 8; a++ )
+    gEff_n.data()[a] = state[a] = 1.0 + a;
+
+  Tensor22 F( 0.0 );
+  F( 0, 1 )              = -0.8;
+  F( 1, 0 )              = 1.5;
+  const Tensor22   F_inv = Fastor::inverse( F ), tau( 0.0 );
+  const Tensor222  zero( 0.0 );
+  const Tensor2222 tangent = 0.75 * elasticTangent( 7.0 );
+  const Tensor222  g       = method
+                        .evaluateIncrement( state.data(),
+                                            { .tau          = tau,
+                                              .dTau_dDeltaF = tangent,
+                                              .dx_dY        = F,
+                                              .dY_dx        = F_inv,
+                                              .H            = zero,
+                                              .g_n          = zero,
+                                              .dT           = 0.5,
+                                              .damage       = 0.25 } )
+                        .g;
+
+  const Tensor222 stored( static_cast< const double* >( state.data() ) );
+  // the rotation e1 -> e2, e2 -> -e1 of the two indices of the stress
+  const int    from[2] = { 1, 0 };
+  const double sign[2] = { -1.0, 1.0 };
+  for ( int i = 0; i < 2; i++ )
+    for ( int j = 0; j < 2; j++ ) {
+      const auto rotated = [&]( int K ) { return sign[i] * sign[j] * gEff_n( from[i], from[j], K ); };
+      for ( int K = 0; K < 2; K++ )
+        throwExceptionOnFailure( checkIfEqual( g( i, j, K ), 0.75 * rotated( K ), 1e-13 ),
+                                 "the effective stress gradient rotates with the particle and is degraded" );
+      // Y1 = x2 / 1.5, Y2 = -x1 / 0.8
+      throwExceptionOnFailure( checkIfEqual( stored( i, j, 0 ), -rotated( 1 ) / 0.8, 1e-13 ) &&
+                                 checkIfEqual( stored( i, j, 1 ), rotated( 0 ) / 1.5, 1e-13 ),
+                               "the effective stress gradient is stored along the current configuration" );
+    }
+}
+
+namespace {
+
+  // Two nonlocal fields, without a second gradient of the displacement: the tangents of the first increment are held in
+  // the second evaluation, those of each field with the gradient of this field.
+  template < typename Method >
+  void checkTwoNonlocalFields( const std::string& name )
+  {
+    using namespace Marmot::Math::Tensors::FastorIndices;
+    using Tensor1 = Fastor::Tensor< double, 2 >;
+
+    Tensor22 tau;
+    tau( 0, 0 )        = 3.0;
+    tau( 1, 1 )        = -1.0;
+    tau( 0, 1 )        = 0.5;
+    tau( 1, 0 )        = 0.5;
+    const Tensor22   I = identity();
+    const Tensor222  zero( 0.0 );
+    const Tensor2222 C = elasticTangent( 7.0 );
+    Tensor1          gradientOfFirst, gradientOfSecond;
+    gradientOfFirst( 0 )  = 1.0;
+    gradientOfFirst( 1 )  = -2.0;
+    gradientOfSecond( 0 ) = 0.5;
+    gradientOfSecond( 1 ) = 4.0;
+
+    Method                                         method;
+    std::array< double, Method::nStateVars >       state{};
+    const std::array< double, Method::nStateVars > accepted{};
+    // the stress decreases by the factors r1 and r2 with the two fields
+    auto evaluateWith = [&]( double r1, double r2 ) {
+      state = accepted;
+      return method.evaluateIncrement( state.data(),
+                                       { .tau          = tau,
+                                         .dTau_dDeltaF = C,
+                                         .dx_dY        = I,
+                                         .dY_dx        = I,
+                                         .H            = zero,
+                                         .g_n          = zero,
+                                         .dT           = 0.5,
+                                         .dTau_dN      = { Tensor22( -r1 * tau ), Tensor22( -r2 * tau ) },
+                                         .dDeltaN_dY   = { gradientOfFirst, gradientOfSecond },
+                                         .dN_dY        = { gradientOfFirst, gradientOfSecond } } );
+    };
+    auto expected = [&]( double r1, double r2 ) {
+      const Tensor1 q = r1 * gradientOfFirst + r2 * gradientOfSecond;
+      return Tensor222( -Fastor::einsum< ij, L >( tau, q ) );
+    };
+
+    throwExceptionOnFailure( distance( evaluateWith( 0.2, 0.7 ).g, expected( 0.2, 0.7 ) ) < 1e-14,
+                             name + ": the stress gradient of two nonlocal fields" );
+    method.holdTangentsOfCurrentState( state.data() );
+    const auto held = evaluateWith( 0.4, 0.1 );
+    throwExceptionOnFailure( distance( held.g, expected( 0.2, 0.7 ) ) < 1e-14 &&
+                               distance( held.dg_dNonlocalGradient[0], Tensor22( -0.2 * tau ) ) < 1e-14 &&
+                               distance( held.dg_dNonlocalGradient[1], Tensor22( -0.7 * tau ) ) < 1e-14,
+                             name + ": the held tangents of two nonlocal fields" );
+    throwExceptionOnFailure( held.g_withCurrentTangents &&
+                               distance( *held.g_withCurrentTangents, expected( 0.4, 0.1 ) ) < 1e-14,
+                             name + ": what is stored does not follow from the current tangents of the two fields" );
+  }
+} // namespace
+
+void testTwoNonlocalFields()
+{
+  checkTwoNonlocalFields< NSNI::SummedStressGradientOfAllFields< 2, 2 > >( "GE-NSNI" );
+  checkTwoNonlocalFields< NSNI::DegradedStressGradient< 2, 2 > >( "DH-NSNI" );
+}
+
+void testStressGradientOfADamagedParticle()
+{
+  using NSNI1   = NSNI::SummedStressGradientOfDeformation< 2, 1 >;
+  using GENSNI1 = NSNI::SummedStressGradientOfAllFields< 2, 1 >;
+  using DHNSNI1 = NSNI::DegradedStressGradient< 2, 1 >;
+  using namespace Marmot::Math::Tensors::FastorIndices;
+
+  StateOfDamagedParticle end;
+  end.E         = 0.0;
+  end.E( 0, 0 ) = 0.02;
+  end.E( 1, 0 ) = end.E( 0, 1 ) = -0.01;
+  end.H                         = 0.0;
+  end.H( 0, 0, 0 )              = 0.3;
+  end.H( 1, 1, 1 )              = -0.2;
+  end.N                         = 1.2;
+  end.dN_dY( 0 )                = 4.0;
+  end.dN_dY( 1 )                = -3.0;
+  auto fraction                 = [&]( double deformation, double nonlocalField ) {
+    return StateOfDamagedParticle{ deformation * end.E,
+                                   deformation * end.H,
+                                   nonlocalField * end.N,
+                                   nonlocalField * end.dN_dY };
+  };
+
+  // the first increment, from the undeformed state: the damage is taken with its value at the end by all methods, NSNI
+  // omits the term of the nonlocal field
+  const Tensor222 exact         = end.exactStressGradient();
+  const Tensor222 ofDeformation = end.integrity() * Fastor::einsum< ijmM, mMK >( elasticTangent( 7.0 ), end.H );
+  throwExceptionOnFailure( distance( stressGradientAfter< GENSNI1 >( { end } ), exact ) < 1e-14 &&
+                             distance( stressGradientAfter< DHNSNI1 >( { end } ), exact ) < 1e-14,
+                           "GE-NSNI and DH-NSNI expand the stress in both fields" );
+  throwExceptionOnFailure( distance( stressGradientAfter< NSNI1 >( { end } ), ofDeformation ) < 1e-14 &&
+                             distance( exact, ofDeformation ) > 0.1,
+                           "NSNI expands the stress in the deformation only" );
+
+  // more increments, on a path that damages the deformed particle: DH-NSNI follows the product rule, whatever the path
+  // is; the sums of NSNI and GE-NSNI keep what was added before the damage
+  const std::vector< StateOfDamagedParticle > path = { fraction( 0.5, 0.0 ),
+                                                       fraction( 1.0, 0.3 ),
+                                                       fraction( 1.0, 0.7 ),
+                                                       fraction( 1.0, 1.0 ) };
+  throwExceptionOnFailure( distance( stressGradientAfter< DHNSNI1 >( path ), exact ) < 1e-14,
+                           "DH-NSNI depends on the path of the damage" );
+  throwExceptionOnFailure( distance( stressGradientAfter< GENSNI1 >( path ), exact ) > 0.1 &&
+                             distance( stressGradientAfter< NSNI1 >( path ), exact ) > 0.1,
+                           "NSNI and GE-NSNI follow the damage, so this test tests nothing" );
+
+  // the damage stops growing: the material gives no derivative of the damage any more, and its gradient is omitted
+  std::vector< StateOfDamagedParticle > stopped = path;
+  stopped.push_back( path.back() );
+  throwExceptionOnFailure( distance( stressGradientAfter< DHNSNI1 >( stopped ), ofDeformation ) < 1e-14,
+                           "DH-NSNI: the gradient of a damage that does not grow" );
+
+  // a uniform damage of a deformed particle: the stress gradient of DH-NSNI decreases with the stress, that of the
+  // others does not
+  StateOfDamagedParticle intact = end, damaged = end;
+  intact.N      = 0.0;
+  intact.dN_dY  = 0.0;
+  damaged.dN_dY = 0.0;
+  throwExceptionOnFailure( distance( stressGradientAfter< DHNSNI1 >( { intact, damaged } ), ofDeformation ) < 1e-14,
+                           "DH-NSNI does not degrade the stress gradient" );
+  for ( const Tensor222& g :
+        { stressGradientAfter< NSNI1 >( { intact, damaged } ), stressGradientAfter< GENSNI1 >( { intact, damaged } ) } )
+    throwExceptionOnFailure( distance( g, intact.exactStressGradient() ) < 1e-14,
+                             "NSNI and GE-NSNI degrade the stress gradient, contrary to their description" );
+
+  // a material without any integrity has no stress gradient, and all numbers remain finite
+  StateOfDamagedParticle gone = end;
+  gone.N                      = 1e4;
+  throwExceptionOnFailure( distance( stressGradientAfter< DHNSNI1 >( { end, gone, gone } ), Tensor222( 0.0 ) ) == 0.0,
+                           "DH-NSNI: a fully damaged particle" );
+}
+
+namespace {
+
+  // The tangents that a method with a stored stress gradient takes, by the stiffness c of the material: a state without
+  // stress and damage, in which g = c C : H for the increment from zero.
+  template < typename Method >
+  void checkHeldTangents( const std::string& name )
+  {
+    using namespace Marmot::Math::Tensors::FastorIndices;
+
+    const Tensor2222 C = elasticTangent( 7.0 );
+    Tensor222        H( 0.0 );
+    H( 0, 0, 0 )           = 0.3;
+    const Tensor222 ofUnit = Fastor::einsum< ijmM, mMK >( C, H );
+    const Tensor22  I      = identity();
+    const Tensor222 g_n( 0.0 );
+
+    Method                                         method;
+    const std::array< double, Method::nStateVars > accepted = [&]() {
+      std::array< double, Method::nStateVars > state{};
+      method.initialize( state.data(), { C, I, 1.0, 1.0 } ); // the last accepted state has the stiffness 1
+      return state;
+    }();
+
+    std::array< double, Method::nStateVars > state{};
+    auto                                     check = [&]( double c, double ofForce, const char* what ) {
+      state = accepted; // as the host restores it before every evaluation
+      const Tensor2222 tangent = c * C;
+      const auto       result = evaluate< Method, 1 >( method, state.data(), tangent, I, H, g_n, 0.5 );
+      throwExceptionOnFailure( distance( result.g, Tensor222( ofForce * ofUnit ) ) < 1e-14 &&
+                                 distance( result.modulus, Tensor2222( ofForce * C ) ) < 1e-14,
+                               name + ": the force does not take the tangent " + what );
+      throwExceptionOnFailure( distance( result.g_withCurrentTangents.value_or( result.g ), Tensor222( c * ofUnit ) ) <
+                                 1e-14,
+                               name + ": what is stored does not follow from the current tangent, " + what );
+    };
+
+    throwExceptionOnFailure( method.holdsTangents(), name + ": the tangents are not renewed in passes by default" );
+    check( 0.5, 0.5, "of the current state, without passes" );
+    method.holdTangentsOfAcceptedState();
+    check( 0.5, 1.0, "of the last accepted state in the first pass" );
+    check( 0.3, 1.0, "of the last accepted state in the whole first pass" );
+    method.holdTangentsOfCurrentState( state.data() );
+    check( 0.3, 0.3, "of the state the first pass has found" );
+    check( 0.2, 0.3, "of the first pass in the whole second pass" );
+    method.holdTangentsOfAcceptedState();
+    check( 0.2, 1.0, "of the last accepted state in a repeated increment" );
+    method.holdTangentsOfCurrentState( state.data() );
+    method.releaseTangents();
+    check( 0.4, 0.4, "of the current state after the increment" );
+
+    method.setProperty( NSNI::currentTangentName, 0.0 );
+    throwExceptionOnFailure( !method.holdsTangents(), name + ": the last accepted tangents need no passes" );
+    check( 0.5, 1.0, "of the last accepted state, chosen by the property" );
+    method.setProperty( NSNI::currentTangentName, 1.0 );
+    check( 0.5, 0.5, "of the current state, chosen by the property" );
+
+    bool refused = false;
+    try {
+      method.setProperty( NSNI::currentTangentName, 0.5 );
+    }
+    catch ( const std::invalid_argument& ) {
+      refused = true;
+    }
+    throwExceptionOnFailure( refused, name + ": an invalid value of the property is refused" );
+  }
+} // namespace
+
+void testHeldTangentsOfStoredStressGradients()
+{
+  checkHeldTangents< NSNI::SummedStressGradientOfDeformation< 2, 1 > >( "NSNI" );
+  checkHeldTangents< NSNI::SummedStressGradientOfAllFields< 2, 1 > >( "GE-NSNI" );
+  checkHeldTangents< NSNI::DegradedStressGradient< 2, 1 > >( "DH-NSNI" );
 }
 
 void testViscousStressGradientOfNSNI()
@@ -1164,13 +1505,13 @@ void testViscousStressGradientOfNSNI()
   // the modulus of the next increment, damped with the current tangent (1) or the last accepted one (0); the increment
   // is accepted: every call leaves its tangent in the state
   auto modulusOfNextIncrement = [&]( double currentTangent, const Tensor2222& tangent, const Tensor22& dx_dY ) {
-    vnsni.setProperty( VNSNI::currentTangentName, currentTangent );
-    return termsOf( vnsni, state.data(), tangent, dx_dY, g_n, dT ).modulus;
+    vnsni.setProperty( NSNI::currentTangentName, currentTangent );
+    return evaluate( vnsni, state.data(), tangent, dx_dY, Tensor222( 0.0 ), g_n, dT ).modulus;
   };
   auto expectedModulus = [&]( const Tensor2222& positivePart ) { return Tensor2222( timeOfWave / dT * positivePart ); };
 
   // unless the property is set, the current tangent
-  throwExceptionOnFailure( distance( termsOf( vnsni, state.data(), softening, identity(), g_n, dT ).modulus,
+  throwExceptionOnFailure( distance( evaluate( vnsni, state.data(), softening, identity(), g_n, g_n, dT ).modulus,
                                      expectedModulus( positive ) ) < 1e-13,
                            "the default is the current tangent" );
   vnsni.initialize( state.data(), undeformed );
@@ -1200,11 +1541,13 @@ void testViscousStressGradientOfNSNI()
                            "the modulus refers to the start of the increment" );
 
   for ( const double currentTangent : { 0.0, 1.0 } ) {
-    vnsni.setProperty( VNSNI::currentTangentName, currentTangent );
-    const NSNI::TermsOfStressGradient< 2 > withoutTime = termsOf( vnsni, state.data(), stiff, identity(), g_n, 0.0 );
-    throwExceptionOnFailure( distance( withoutTime.modulus, Tensor2222( 0.0 ) ) == 0.0,
+    vnsni.setProperty( NSNI::currentTangentName, currentTangent );
+    const auto withoutTime = evaluate( vnsni, state.data(), stiff, identity(), Tensor222( 1.0 ), g_n, 0.0 );
+    throwExceptionOnFailure( distance( withoutTime.modulus, Tensor2222( 0.0 ) ) == 0.0 &&
+                               distance( withoutTime.g, Tensor222( 0.0 ) ) == 0.0,
                              "an increment without time is not damped" );
-    throwExceptionOnFailure( distance( withoutTime.carriedOver, Tensor222( 0.0 ) ) == 0.0,
+    const auto withoutDeformation = evaluate( vnsni, state.data(), stiff, identity(), Tensor222( 0.0 ), g_n, dT );
+    throwExceptionOnFailure( distance( withoutDeformation.g, Tensor222( 0.0 ) ) == 0.0,
                              "a viscous stress gradient is not stored" );
   }
 
@@ -1216,7 +1559,7 @@ void testViscousStressGradientOfNSNI()
   ofStatics.initialize( state.data(), undeformed );
   throwExceptionOnFailure( throwsLogicError( [&]() { ofStatics.checkPropertiesOfImplicitScheme(); } ),
                            "the implicit scheme takes the default of the tangent" );
-  ofStatics.setProperty( VNSNI::currentTangentName, 0.0 );
+  ofStatics.setProperty( NSNI::currentTangentName, 0.0 );
   ofStatics.checkPropertiesOfImplicitScheme();
   throwExceptionOnFailure( ofStatics.relaxationTime() == 3.0, "a relaxation time that was set is kept" );
 
@@ -1225,8 +1568,8 @@ void testViscousStressGradientOfNSNI()
           { VNSNI::relaxationTimeName, -1.0 },
           { VNSNI::relaxationTimeName, nan },
           { VNSNI::relaxationTimeName, infinity },
-          { VNSNI::currentTangentName, 0.5 },
-          { VNSNI::currentTangentName, nan },
+          { NSNI::currentTangentName, 0.5 },
+          { NSNI::currentTangentName, nan },
         } ) {
     bool refused = false;
     try {
@@ -1253,12 +1596,17 @@ void testWorkOfACycleOfNSNI()
 
   // NSNI: an elastic cycle is closed; stored elastically and released while the particle yields, more work is returned
   // than was put in; in the opposite order, the same amount is lost
-  NSNI::StoredStressGradient< 2 > nsni;
-  throwExceptionOnFailure( std::abs( workOfACycle( nsni, nullptr, { elastic, elastic }, H ) ) < 1e-14,
+  NSNI::SummedStressGradientOfDeformation< 2 >                                   nsni;
+  std::array< double, NSNI::SummedStressGradientOfDeformation< 2 >::nStateVars > ofNSNI{};
+  throwExceptionOnFailure( std::abs( workOfACycle( nsni, ofNSNI.data(), { elastic, elastic }, H ) ) < 1e-14,
                            "an elastic cycle of NSNI is closed" );
-  throwExceptionOnFailure( checkIfEqual( workOfACycle( nsni, nullptr, { elastic, plastic }, H ), -difference, 1e-14 ),
+  throwExceptionOnFailure( checkIfEqual( workOfACycle( nsni, ofNSNI.data(), { elastic, plastic }, H ),
+                                         -difference,
+                                         1e-14 ),
                            "NSNI returns more work than was put in" );
-  throwExceptionOnFailure( checkIfEqual( workOfACycle( nsni, nullptr, { plastic, elastic }, H ), difference, 1e-14 ),
+  throwExceptionOnFailure( checkIfEqual( workOfACycle( nsni, ofNSNI.data(), { plastic, elastic }, H ),
+                                         difference,
+                                         1e-14 ),
                            "NSNI loses work in the opposite order" );
 
   // V-NSNI stores nothing that it could return: it dissipates in each of these cycles
@@ -1266,7 +1614,7 @@ void testWorkOfACycleOfNSNI()
   VNSNI vnsni;
   vnsni.setProperty( VNSNI::relaxationTimeName, 1.0 );
   for ( const double currentTangent : { 0.0, 1.0 } ) {
-    vnsni.setProperty( VNSNI::currentTangentName, currentTangent );
+    vnsni.setProperty( NSNI::currentTangentName, currentTangent );
     for ( const auto& tangents : { std::array< Tensor2222, 2 >{ elastic, elastic },
                                    std::array< Tensor2222, 2 >{ elastic, plastic },
                                    std::array< Tensor2222, 2 >{ plastic, elastic } } ) {
@@ -1308,7 +1656,7 @@ void testViscousStressGradientDissipatesInLargeIncrements()
     moments( 0, 1 ) = moments( 1, 0 ) = b * c;
 
     using namespace Marmot::Math::Tensors::FastorIndices;
-    const Tensor2222 damping = termsOf( vnsni, state.data(), tangent, dx_dY, Tensor222( 0.0 ), 1.0 ).modulus;
+    const Tensor2222 damping = evaluate( vnsni, state.data(), tangent, dx_dY, H, Tensor222( 0.0 ), 1.0 ).modulus;
     const Tensor22   dY_dx   = Fastor::inverse( dx_dY );
     auto             workOf  = [&]( const Tensor2222& modulus ) {
       return NSNI::workOfStabilization< 2 >( Fastor::einsum< ijmM, mMK >( modulus, H ), H, dY_dx, moments );
@@ -1341,6 +1689,10 @@ int main()
                                                                testStiffnessVisitorsOnAnyDofsPerNode,
                                                                testPositivePartOfTheTangentOfNSNI,
                                                                testStoredStressGradientOfNSNI,
+                                                               testStressGradientOfADamagedParticle,
+                                                               testStoredEffectiveStressGradientRotates,
+                                                               testTwoNonlocalFields,
+                                                               testHeldTangentsOfStoredStressGradients,
                                                                testViscousStressGradientOfNSNI,
                                                                testViscousStressGradientDissipatesInLargeIncrements,
                                                                testWorkOfACycleOfNSNI };

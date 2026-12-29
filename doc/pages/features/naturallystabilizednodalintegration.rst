@@ -12,7 +12,7 @@ The momentum balance is stabilized by one implementation for all particle famili
 :cpp:class:`Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI`. It extends a particle with a stabilized
 quasi-conforming (SQCNI) or a stabilized non-conforming nodal integration (SNNI), see :doc:`meshfreeparticles`. For the
 gradient-enhanced particles,
-:cpp:class:`Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxVNSNI` derives from it and adds
+:cpp:class:`Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxNSNI` derives from it and adds
 the stabilization of the nonlocal balance. The method is the template parameter of ``ParticleSQCNIxNSNI``:
 
 .. list-table::
@@ -25,14 +25,28 @@ the stabilization of the nonlocal balance. The method is the template parameter 
      - Use
    * - **NSNI**
      - ``...xNSNI/...``
-     - stored from increment to increment
-       (:cpp:class:`Marmot::Discretizations::Meshfree::NSNI::StoredStressGradient`): a stiffness
-     - elastic and hardening materials under monotonic loading; displacement particles
+     - stored from increment to increment, from the deformation
+       (:cpp:type:`~Marmot::Discretizations::Meshfree::NSNI::SummedStressGradientOfDeformation`): a stiffness
+     - elastic and hardening materials under monotonic loading
+   * - **GE-NSNI**
+     - ``...xGENSNI/...``
+     - as NSNI, and from the nonlocal fields as well
+       (:cpp:type:`~Marmot::Discretizations::Meshfree::NSNI::SummedStressGradientOfAllFields`): a stiffness
+     - as NSNI, for materials that depend on a nonlocal field without softening
+   * - **DH-NSNI**
+     - ``...xDHNSNI/...``
+     - stored for the effective stress, and degraded with the current damage
+       (:cpp:class:`~Marmot::Discretizations::Meshfree::NSNI::DegradedStressGradient`): a stiffness
+     - materials that soften by damage, with the damage as the state ``omega``
    * - **V-NSNI**
      - ``...xVNSNI/...``
-     - viscous (:cpp:class:`Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient`): a damping
-     - softening materials, and impact or cyclic loading of materials that yield; displacement and gradient-enhanced
-       particles
+     - viscous (:cpp:class:`~Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient`): a damping
+     - softening materials, and impact or cyclic loading of materials that yield
+
+NSNI is the name of the whole family of methods, and of its first member, the one in the first row.
+
+Displacement particles are available with NSNI and V-NSNI, gradient-enhanced particles with all four. With a softening
+material, NSNI and GE-NSNI fail once the deformation localizes (see below); they are available there to compare with.
 
 The force
 ---------
@@ -83,29 +97,26 @@ They vanish in the sum over a linear field, so the stabilization does not affect
 them. In the explicit scheme, the expansion of the momentum adds
 :math:`\rho_0\,(\partial v_i/\partial Y_J)\,(M^Y_{JK}/J_Y)\,(\partial T_A/\partial Y_K)` to the lumped momentum.
 
-The stress is expanded in the deformation gradient only: where it depends on a nonlocal field as well, the gradient of
-this field is not included in :math:`\boldsymbol g`.
+Where the stress depends on nonlocal fields :math:`\bar N_K` as well, its gradient has a part from each of them. GE-NSNI
+and DH-NSNI include it; NSNI and V-NSNI expand the stress in the deformation gradient only.
 
 The stress gradient
 -------------------
 
-What remains is the stress gradient :math:`\boldsymbol g` at the end of the increment. Both methods have the form
+What remains is the stress gradient :math:`\boldsymbol g` at the end of the increment. All methods take it from the
+second gradient of the displacement increment,
 
 .. math::
 
-   g_{ijK} = \hat g_{ijK} + \mathbb C_{ijmM}\,H_{mMK} , \qquad
-   H_{mMK} = \sum_B \Delta q_{Bm}\,\frac{\partial^2 N_B}{\partial Y_M\,\partial Y_K} ,
-
-with the second gradient :math:`\boldsymbol H` of the displacement increment, a part :math:`\hat{\boldsymbol g}` that is
-**carried over** from the last accepted state, and a **modulus** :math:`\mathbb C`.
+   H_{mMK} = \sum_B \Delta q_{Bm}\,\frac{\partial^2 N_B}{\partial Y_M\,\partial Y_K} .
 
 **NSNI** integrates the stress gradient like a hypoelastic stress. It is stored, rotates with the particle and grows by
 the material tangent,
 
 .. math::
 
-   \hat g_{ijK} = \Delta R_{ik}\,g^n_{klK}\,\Delta R_{jl} , \qquad
-   \mathbb C = \frac{\partial\boldsymbol\tau}{\partial\Delta\boldsymbol F} ,
+   g_{ijK} = \Delta R_{ik}\,g^n_{klK}\,\Delta R_{jl}
+   + \frac{\partial\tau_{ij}}{\partial\Delta F_{mM}}\,H_{mMK} ,
 
 with the rotation :math:`\Delta\boldsymbol R` of the polar decomposition of :math:`\Delta\boldsymbol F`. For a linear
 material, it is the gradient of the stress itself, however the deformation is divided into increments.
@@ -123,12 +134,56 @@ more work than was put in (the last indices of the two :math:`\boldsymbol H` are
 amount is lost. A monotonic loading has few such cycles, an impact has many. Watch the state ``NSNI work``: a negative
 value means that the stabilization has created energy.
 
+**GE-NSNI** adds the part of the nonlocal fields to the increment,
+
+.. math::
+
+   g_{ijL} = \Delta R_{ik}\,g^n_{klL}\,\Delta R_{jl}
+   + \frac{\partial\tau_{ij}}{\partial\Delta F_{mM}}\,H_{mML}
+   + \sum_K \frac{\partial\tau_{ij}}{\partial\bar N_K}\,\frac{\partial\Delta\bar N_K}{\partial Y_L} .
+
+Now the increment is the complete derivative of the stress. The sum is still not the gradient of the stress once the
+material is damaged. Take a uniform damage :math:`\omega` that grows in a particle with a stress gradient: the stress
+gradient has to decrease with :math:`1 - \omega`, but neither term of the increment knows the stored one. Both NSNI and
+GE-NSNI keep it. The stabilization then transmits forces across a crack, and a localized deformation is resisted too
+much.
+
+**DH-NSNI**, the *degraded history*, corrects this. The stress of a material that softens by damage is
+:math:`\boldsymbol\tau = (1-\omega)\,\bar{\boldsymbol\tau}`, and the effective stress :math:`\bar{\boldsymbol\tau}` does
+not soften. The gradient of the effective stress is stored, as in NSNI, and the product rule gives that of the stress,
+
+.. math::
+
+   \bar g_{ijL} = \Delta R_{ik}\,\bar g^n_{klL}\,\Delta R_{jl}
+   + \frac{\partial\bar\tau_{ij}}{\partial\Delta F_{mM}}\,H_{mML} , \qquad
+   g_{ijL} = (1-\omega)\,\bar g_{ijL}
+   - \bar\tau_{ij} \sum_K \frac{\partial\omega}{\partial\bar N_K}\,\frac{\partial\bar N_K}{\partial Y_L} .
+
+The damage has its current value, and the last term contains the gradient of the nonlocal field itself, not of its
+increment. Nothing that depends on the damage is therefore added up, and the stress gradient vanishes with the stress.
+The method has no parameter.
+
+The material has to offer its damage as the state ``omega``, and the damage has to depend on the deformation through the
+nonlocal fields only. The usual tangents of a gradient-enhanced material are then sufficient,
+
+.. math::
+
+   \frac{\partial\bar{\boldsymbol\tau}}{\partial\Delta\boldsymbol F} = \frac{1}{1-\omega}\,
+   \frac{\partial\boldsymbol\tau}{\partial\Delta\boldsymbol F} , \qquad
+   \frac{\partial\boldsymbol\tau}{\partial\bar N_K} = -r_K\,\boldsymbol\tau , \qquad
+   r_K = \frac{1}{1-\omega}\,\frac{\partial\omega}{\partial\bar N_K} ,
+
+and the last term of :math:`\boldsymbol g` is :math:`-\boldsymbol\tau \otimes \boldsymbol q` with
+:math:`\boldsymbol q = \sum_K r_K\,\partial\bar N_K/\partial\boldsymbol Y`. While the damage does not grow, the material gives
+:math:`r_K = 0`, and this term is zero. A material without the state ``omega`` is refused. Plasticity is treated as in
+NSNI, with the same limit for cyclic loading.
+
 **V-NSNI** stores no stress gradient. It resists the *rate* of the second gradient, with the stiffness of the material
 over a relaxation time :math:`\theta`,
 
 .. math::
 
-   \hat{\boldsymbol g} = \boldsymbol 0 , \qquad \mathbb C = \frac{\theta}{\Delta t}\,\mathbb C^+ .
+   g_{ijK} = \frac{\theta}{\Delta t}\,\mathbb C^+_{ijmM}\,H_{mMK} .
 
 :math:`\mathbb C^+` is the positive part of the material tangent. To take it, the tangent is referred to the
 configuration of its own state, written as a matrix of the pairs of indices and symmetrized; the negative eigenvalues of
@@ -136,34 +191,27 @@ this matrix are set to zero (``NSNI::positivePartOfCurrentTangent``). The stabil
 stiffness of the material, holds no force in an open crack, and dissipates: its power is a quadratic form of
 :math:`\boldsymbol H` without negative eigenvalues.
 
-The property ``NSNI current tangent`` sets the state of the material tangent:
+The tangent is that of the current state :math:`n+1` or that of the last accepted state :math:`n`, as the property
+``NSNI current tangent`` says (see the next section):
 
-- **1, the current state** :math:`n+1` (default). A damping should take the tangent of the state it acts in, as the
-  stress does. The positive part is taken in the current configuration :math:`\boldsymbol x` and rotates with the
-  particle. Its last index is then referred to the configuration :math:`\boldsymbol Y` at the start of the increment, in
-  which :math:`\boldsymbol H` is measured:
+- **1, the current state.** The positive part is taken in the current configuration :math:`\boldsymbol x` and rotates
+  with the particle. Its last index is then referred to the configuration :math:`\boldsymbol Y` at the start of the
+  increment, in which :math:`\boldsymbol H` is measured:
 
   .. math::
 
      \mathbb C^+_{ijmM} = \mathbb C^{+,n+1}_{ijml}\,\frac{\partial Y_M}{\partial x_l} .
 
-  The stabilization is objective and dissipates, however large the increment is. Use it in the **explicit scheme**:
-  nothing is iterated there, so there is no reason to damp with an older tangent. A particle that loses its stiffness is
-  no longer damped with the stiffness it had before, and where a crack closes, the damping returns at once.
-- **0, the last accepted state** :math:`n`:
+  The stabilization is objective and dissipates, however large the increment is.
+- **0, the last accepted state**:
 
   .. math::
 
      \mathbb C^+_{ijmM} = \mathbb C^{+,n}_{ijmM} .
 
-  Use it in the **implicit scheme**. There, the current state is an iterate of Newton's method. The tangent of a
-  material that yields differs between loading and unloading, so with the current tangent the force jumps when an
-  iterate changes from one to the other, and the method may find no equilibrium. The last accepted tangent does not
-  change during the iteration: the force is linear in :math:`\boldsymbol H`, and its stiffness is exact. This tangent is
-  not rotated with the increment. The stabilization is therefore objective, dissipates and does not depend on the size
-  of the time increments only as long as the particle rotates and deforms little in each of them.
-
-Both values are allowed in both schemes. The implicit scheme refuses a particle for which the property is not set.
+  The force is linear in :math:`\boldsymbol H`, and its stiffness is exact. This tangent is not rotated with the
+  increment. The stabilization is therefore objective, dissipates and does not depend on the size of the time increments
+  only as long as the particle rotates and deforms little in each of them.
 
 The relaxation time is a time scale, not a parameter to calibrate. In the explicit scheme, its default is the time a
 longitudinal wave takes through the particle,
@@ -192,6 +240,59 @@ not the size of the particles, so :math:`\theta` does not change with it.
 
 The implicit scheme with V-NSNI therefore needs a loading with a known velocity. With an arc length control, the
 pseudo-time nearly stops after the peak load, and the damping acts like a stiff penalty.
+
+The material tangent: current or last accepted
+----------------------------------------------
+
+Every stress gradient contains tangents of the material. They should be those of the current state, as the stress is:
+a particle that loses its stiffness is then no longer stabilized with the stiffness it had before. In the explicit
+scheme, nothing stands against it. In the implicit scheme, the current state is an iterate of Newton's method. A material
+that yields or is damaged has different tangents in loading and in unloading. The stress is continuous where one changes
+to the other, but the force of the stabilization jumps, and Newton's method can alternate between the two without finding
+an equilibrium. The property ``NSNI current tangent`` chooses the state:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 38 38
+
+   * - Scheme and property
+     - NSNI, GE-NSNI, DH-NSNI
+     - V-NSNI
+   * - explicit, 1 (default)
+     - current state
+     - current state
+   * - explicit, 0
+     - refused
+     - last accepted state
+   * - implicit, 1
+     - current state, held in passes (default)
+     - current state, in every iterate: Newton's method may not converge
+   * - implicit, 0
+     - last accepted state, no passes; the error is of the order of the increment
+     - last accepted state, no passes; the usual choice
+
+Two cases are refused with a ``std::logic_error``. V-NSNI has no default in the implicit scheme: the property and the
+relaxation time have to be set. A method that stores the stress gradient does not take the property 0 in the explicit
+scheme, where it would have no effect on the forces: they are evaluated after the increment was accepted, with the stress
+gradient that is stored, and this one always follows from the tangents of the current state.
+
+**Passes.** The methods that store the stress gradient *hold* the tangents while Newton's method iterates, and the host
+solves the implicit increment in passes:
+
+1. The first pass holds the tangents of the last accepted state (``Particle::holdTangentsOfAcceptedState()``). The force
+   is then a continuous function of the unknowns. Newton's method iterates until it converges.
+2. The tangents are renewed (``Particle::holdTangentsOfCurrentState()``), and the residual is evaluated again with the
+   same unknowns. If it is still small, the state is in equilibrium with its own tangents, and the increment is
+   accepted.
+3. Otherwise, the next pass starts from this state, with the renewed tangents.
+
+Only the tangents in the stress gradient are held. The stress, the damage and the nonlocal fields are always the current
+ones. A state in equilibrium with its own tangents need not exist, so the host has to limit the number of passes;
+EdelweissFE describes how it does this with its implicit solvers. ``Particle::holdsTangents()`` tells the host whether a
+particle needs the passes, and ``acceptStateAndPosition()`` ends the holding. A host that knows no passes gets the
+tangents of the current state in every evaluation.
+
+V-NSNI does without passes: its force has no history on which the error of the last accepted tangent could add up.
 
 Nonlocal fields
 ---------------
@@ -224,19 +325,19 @@ takes the increment :math:`\Delta\boldsymbol\Gamma^K`, the explicit one the sum 
 nonlocal balance. The value term and the source :math:`L_K` are not expanded. A deactivated particle stays in the
 averaging, with this term.
 
-**Why a stiffness here and a damping for the momentum balance.** The momentum balance needs a damping because the
-tangent of the material may change between storing and releasing a stress gradient, which can create energy. The averaging
-has no such tangent: its modulus is the coefficient :math:`c_K`. As long as the nonlocal radius is constant, the term is
-the derivative of the quadratic form
+**This stabilization is a stiffness for all methods**, also for V-NSNI. A stored stress gradient can create energy,
+because the tangent of the material may change between storing and releasing it. The averaging has no such tangent: its
+modulus is the coefficient :math:`c_K`. As long as the nonlocal radius is constant, the term is the derivative of the
+quadratic form
 
 .. math::
 
    \psi_K = \frac{1}{2}\,c_K\,\Gamma^K_{IP}\,M^0_{PL}\,\Gamma^K_{IL} \ge 0
 
-with respect to the nodal values: what is stored is returned, never more, and a stiffness is safe. It is the linear NSNI,
-symmetric, positive semi-definite and without a parameter. A damping would only delay the alternation, not remove it: it
-does not resist an alternating field that no longer changes. The state variable of the term is the accumulated second
-gradient :math:`\boldsymbol\Gamma^K`, a kinematic quantity; no history of the material is stored.
+with respect to the nodal values: what is stored is returned, never more. It is the linear NSNI, symmetric, positive
+semi-definite and without a parameter. A damping would only delay the alternation, not remove it: it does not resist an
+alternating field that no longer changes. The state variable of the term is the accumulated second gradient
+:math:`\boldsymbol\Gamma^K`, a kinematic quantity; no history of the material is stored.
 
 The material interface also allows a nonlocal radius that changes, e.g. with the damage. The term remains positive
 semi-definite in every increment, but :math:`\psi_K` is then no longer returned exactly. If a second gradient builds up
@@ -255,24 +356,72 @@ gradient term of the balance itself has the same coefficient and behaves in the 
 Tangent
 -------
 
-The stiffness of the stabilization is
+The stiffness of the stabilization with respect to the displacements is
 
 .. math::
 
    \frac{\partial f^\mathrm{stab}_{Aj}}{\partial \Delta q_{Bm}} =
    D_{A,iK}\,\mathbb C_{ijmM}\,\frac{\partial^2 N_B}{\partial Y_M\,\partial Y_K}
-   - \frac{\partial Y_L}{\partial x_i}\,\frac{\partial N_B}{\partial Y_L}\,D_{A,mK}\,g_{ijK} .
+   - \frac{\partial Y_L}{\partial x_i}\,\frac{\partial N_B}{\partial Y_L}\,D_{A,mK}\,g_{ijK}
+   - D_{A,iK}\,q_K\,\frac{\partial\tau_{ij}}{\partial\Delta F_{mM}}\,\frac{\partial N_B}{\partial Y_M} ,
 
-For V-NSNI with the last accepted tangent it is complete, since :math:`\mathbb C^{+,n}` does not change within the
-increment. With the current tangent, the derivative of the modulus
-:math:`\mathbb C^{+,n+1}_{ijml}\,\partial Y_M/\partial x_l` is omitted. For NSNI the stiffness is approximate as well: the derivatives of the material tangent, which the
-material interface does not provide, and of the rotation :math:`\Delta\boldsymbol R` are omitted.
+with the **modulus** :math:`\mathbb C` of the stress gradient,
+
+.. math::
+
+   \frac{\partial g_{ijK}}{\partial H_{mML}} = \mathbb C_{ijmM}\,\delta_{KL} .
+
+The last term belongs to DH-NSNI, whose stress gradient contains the current stress :math:`\boldsymbol\tau` times the
+relative gradient of the damage, :math:`\boldsymbol q = \sum_K r_K\,\partial\bar N_K/\partial\boldsymbol Y`. In an
+axisymmetric particle, this stress also depends on the hoop stretch :math:`\Delta F_{\theta\theta} = 1 + \Delta u_r/\bar r`
+at the radius :math:`\bar r` of the center, which adds
+
+.. math::
+
+   - D_{A,iK}\,q_K\,\frac{\partial\tau_{ij}}{\partial\Delta F_{\theta\theta}}\,\frac{N_B}{\bar r}
+
+to the derivative with respect to the radial displacement. With respect to the nonlocal fields, the stiffness is
+
+.. math::
+
+   \frac{\partial f^\mathrm{stab}_{Aj}}{\partial \Delta\bar N_{BK}} =
+   D_{A,iL}\,\frac{\partial g_{ijL}}{\partial\bar N_K}\,N_B + D_{A,iL}\,S^K_{ij}\,\frac{\partial N_B}{\partial Y_L} ,
+   \qquad
+   \frac{\partial g_{ijL}}{\partial(\partial\bar N_K/\partial Y_M)} = S^K_{ij}\,\delta_{LM} .
+
+.. list-table::
+   :header-rows: 1
+
+   * - Method
+     - :math:`\mathbb C`
+     - :math:`S^K_{ij}`
+     - :math:`\partial g_{ijL}/\partial\bar N_K`
+   * - NSNI
+     - :math:`\partial\boldsymbol\tau/\partial\Delta\boldsymbol F`
+     - 0
+     - 0
+   * - GE-NSNI
+     - :math:`\partial\boldsymbol\tau/\partial\Delta\boldsymbol F`
+     - :math:`\partial\tau_{ij}/\partial\bar N_K`
+     - 0
+   * - DH-NSNI
+     - :math:`(1-\omega)\,\partial\bar{\boldsymbol\tau}/\partial\Delta\boldsymbol F`
+     - :math:`-r_K\,\tau_{ij}`
+     - :math:`-r_K\,g_{ijL}`, with the current :math:`r_K`
+   * - V-NSNI
+     - :math:`(\theta/\Delta t)\,\mathbb C^+`
+     - 0
+     - 0
+
+With fixed tangents, i.e. held ones or those of the last accepted state, the stiffness is complete, except for the
+derivative of the rotation :math:`\Delta\boldsymbol R` of a stored stress gradient, which is omitted. With the current
+tangents, their derivatives are omitted as well, since the material interface does not provide them.
 
 Explicit dynamics
 -----------------
 
-NSNI adds a stiffness :math:`\boldsymbol K^\mathrm{stab}` and V-NSNI a damping :math:`\boldsymbol C`. Both lower the
-critical time step, the damping the more, the larger the second gradients of the shape functions are: choose the support
+The stored stress gradients add their stiffness to that of the particle, :math:`\boldsymbol K`; V-NSNI adds a damping
+:math:`\boldsymbol C`. Both lower the critical time step, the damping the more, the larger the second gradients of the shape functions are: choose the support
 wide enough that a stretched particle keeps its cover of kernel functions. The explicit scheme takes the damping at the
 velocity of the last half step, and is stable for
 
@@ -284,8 +433,7 @@ velocity of the last half step, and is stable for
 A particle tells the visitor of its stiffness in which rows its stabilization is a damping
 (``StiffnessVisitor::setNumberOfDampedRowsPerNode``; it is always a stiffness in the rows of the nonlocal fields), and
 ``addBoundOfAbsoluteStiffnessTimes`` returns the bounds of :math:`\boldsymbol K` and :math:`\boldsymbol C` separately
-(:doc:`meshfreeparticles`). They bound the stiffness of the section above,
-without the omitted derivatives.
+(:doc:`meshfreeparticles`). They bound the stiffness of the section above, without the omitted derivatives.
 
 Both bounds are taken before the increment, at a zero increment from the accepted state. The stiffness, and the damping
 with the current tangent, take the material tangent of this zero increment, since that of the increment itself is not
@@ -307,8 +455,9 @@ Properties and state variables
      - V-NSNI only: the relaxation time :math:`\theta`
      - :math:`h/c` in the explicit scheme; none in the implicit scheme, where it has to be set
    * - ``NSNI current tangent``
-     - V-NSNI only: 1 for the material tangent of the current state, 0 for that of the last accepted state
-     - 1 in the explicit scheme; none in the implicit scheme, where it has to be set, usually to 0
+     - 1 for the material tangents of the current state, 0 for those of the last accepted state (not for a stored stress
+       gradient in the explicit scheme)
+     - 1; for V-NSNI in the implicit scheme none: it has to be set, usually to 0
 
 The properties follow those of the SQCNI particle. ``setProperties()`` sets all of them, so that no default is left.
 The state variables follow them as well:
@@ -322,14 +471,19 @@ The state variables follow them as well:
      - :math:`\partial\tau_{ij}/\partial x_k` at the index :math:`k + n_\mathrm{dim}\,(j + n_\mathrm{dim}\,i)`
    * - ``NSNI work``
      - the work of the stabilization forces of the momentum balance, summed over the increments, with the mean of the
-       forces at both ends of an increment; the stabilization of the nonlocal fields is not included. For NSNI it is
-       the energy stored in the stabilization as long as the particle is elastic; once it yields or softens, the energy
-       lost or created by the change of its tangent is included. For V-NSNI it is the energy dissipated by the
-       stabilization. The mean of the forces is an approximation: the sum may decrease in a single increment in which
+       forces at both ends of an increment; the stabilization of the nonlocal fields is not included. For NSNI and
+       GE-NSNI it is the energy stored in the stabilization as long as the particle is elastic; once it yields or
+       softens, the energy lost or created by the change of its tangent is included. For DH-NSNI, the energy lost with
+       the damage is included. For V-NSNI it is the energy dissipated by the stabilization. The mean of the forces is an approximation: the sum may decrease in a single increment in which
        the motion reverses, although the force at the end of every increment opposes that increment.
    * - ``NSNI tangent``
-     - V-NSNI only: the positive part of the material tangent of the last accepted state, :math:`\mathbb C^{+,n}_{ijmM}`
-       at the index :math:`M + n_\mathrm{dim}\,(m + n_\mathrm{dim}\,(j + n_\mathrm{dim}\,i))`
+     - the material tangents of the last accepted state. NSNI: :math:`\partial\tau_{ij}/\partial\Delta F_{mM}` at the
+       index :math:`M + n_\mathrm{dim}\,(m + n_\mathrm{dim}\,(j + n_\mathrm{dim}\,i))`. GE-NSNI: the same, followed by
+       :math:`\partial\tau_{ij}/\partial\bar N_K` for each nonlocal field. DH-NSNI:
+       :math:`\partial\bar\tau_{ij}/\partial\Delta F_{mM}`, followed by :math:`r_K` for each nonlocal field. V-NSNI: the
+       positive part :math:`\mathbb C^{+,n}_{ijmM}`
+   * - ``NSNI effective stress gradient``
+     - DH-NSNI only: :math:`\partial\bar\tau_{ij}/\partial x_k`, with the index of ``NSNI stress gradient``
    * - ``NSNI nonlocal second gradient``
      - gradient-enhanced particles only: the accumulated second gradient :math:`\Gamma^K_{IL}` of the nonlocal field
        :math:`K` at the index :math:`L + n_\mathrm{dim}\,(I + n_\mathrm{dim}\,K)`
@@ -337,16 +491,31 @@ The state variables follow them as well:
 Adding another stress gradient
 ------------------------------
 
-A method is a class template of the spatial dimension with the members of ``NSNI::StoredStressGradient``. In every
-evaluated increment, the particle calls ``evaluateIncrement()`` with the increment (``NSNI::IncrementOfParticle``: the
-material tangent, the deformation gradient, the stored stress gradient and the time increment), and the method returns
-the two terms of the stress gradient (``NSNI::TermsOfStressGradient``: the part carried over and the modulus).
-``isDamping`` tells which of the two bounds of the time step the modulus belongs to. What a method needs in a later
-increment belongs in state variables, ``nStateVars`` in number, available under the name ``stateName`` and set by
-``initialize()`` (see ``NSNI::ViscousStressGradient``). ``checkPropertiesOfImplicitScheme()`` refuses a particle whose
-properties are not set for the implicit scheme.
-``ParticleSQCNIxNSNI< DisplacementParticleSQCNI< 2, 4 >, NSNI::MyStressGradient >`` is then a particle with it, to be
-registered under a name of its own.
+A method is a class template of the spatial dimension and of the number of nonlocal fields, with the members that the
+concept ``NSNI::StressGradientMethod`` lists. ``NSNI::ViscousStressGradient`` is a short example without a history,
+``NSNI::DegradedStressGradient`` one with a history, held tangents and the damage of the material.
+
+1. Write the class in a header of its own, ``MarmotNSNI...StressGradient.h``. Derive it from ``NSNI::HeldTangents`` if
+   its tangents are to be held in the passes of an implicit increment, otherwise from ``NSNI::NoHeldTangents``.
+2. Say what it is: ``isDamping`` tells to which of the two bounds of the time step its modulus belongs, ``needsDamage``
+   whether the material has to have the state ``omega``.
+3. Compute the stress gradient in ``evaluateIncrement()``. The particle calls it in every evaluated increment with
+   ``NSNI::IncrementOfParticle``: the stress, its tangents, the gradients of the increment, the stored stress gradient,
+   the time increment, the nonlocal fields and the damage.
+4. Return ``NSNI::StressGradientOfIncrement``. Always set ``g`` and ``modulus``. Set the derivatives with respect to the
+   nonlocal fields and ``relativeDamageGradient`` if the equation of the stress gradient contains them, and
+   ``g_withCurrentTangents`` if the forces took other tangents than those of the current state.
+5. Keep what a later increment needs in state variables: ``nStateVars`` is their number, ``initialize()`` sets them, and
+   ``getStateView()`` makes them available by their names.
+6. Name the properties in ``getPropertyNames()`` and take them in ``setProperty()``.
+   ``checkPropertiesOfImplicitScheme()`` and ``checkPropertiesOfExplicitScheme()`` throw a ``std::logic_error`` if the
+   method cannot be used in the scheme with them.
+7. Register the particles with it under names of their own, e.g.
+   ``ParticleSQCNIxNSNI< DisplacementParticleSQCNI< 2, 4 >, NSNI::MyStressGradient< 2 > >``, in
+   ``DisplacementParticleSQCNIxNSNIRegistration.cpp`` and
+   ``GradientEnhancedFiniteStrainParticleSQCNIxNSNIRegistration.cpp``.
+8. Test the class alone (``MarmotMeshfreeCore/test/test.cpp``) and the particles with it (the tests of the two particle
+   modules), in particular the tangent. Add the method to the tables of this page and of the pages of the particles.
 
 Implementation
 --------------
@@ -354,17 +523,33 @@ Implementation
 .. doxygenclass:: Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI
    :allow-dot-graphs:
 
-.. doxygenclass:: Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxVNSNI
+.. doxygenclass:: Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxNSNI
    :allow-dot-graphs:
 
 .. doxygenstruct:: Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle
    :members:
 
-.. doxygenstruct:: Marmot::Discretizations::Meshfree::NSNI::TermsOfStressGradient
+.. doxygenstruct:: Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement
    :members:
 
-.. doxygenclass:: Marmot::Discretizations::Meshfree::NSNI::StoredStressGradient
+.. doxygenconcept:: Marmot::Discretizations::Meshfree::NSNI::StressGradientMethod
+
+.. doxygenclass:: Marmot::Discretizations::Meshfree::NSNI::SummedStressGradient
    :allow-dot-graphs:
+   :members:
+
+.. doxygentypedef:: Marmot::Discretizations::Meshfree::NSNI::SummedStressGradientOfDeformation
+
+.. doxygentypedef:: Marmot::Discretizations::Meshfree::NSNI::SummedStressGradientOfAllFields
+
+.. doxygenclass:: Marmot::Discretizations::Meshfree::NSNI::DegradedStressGradient
+   :allow-dot-graphs:
+   :members:
+
+.. doxygenclass:: Marmot::Discretizations::Meshfree::NSNI::HeldTangents
+   :members:
+
+.. doxygenclass:: Marmot::Discretizations::Meshfree::NSNI::NoHeldTangents
    :members:
 
 .. doxygenclass:: Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient

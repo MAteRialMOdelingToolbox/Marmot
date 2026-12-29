@@ -29,8 +29,8 @@ There are three particle classes:
   shape function gradients;
 - ``GradientEnhancedFiniteStrainParticleSQCNI``: a quadrilateral or hexahedral smoothing domain with smoothed gradients
   (SQCNI / SNNI) and faces for distributed loads;
-- ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI``: the SQCNI particle with the V-NSNI stabilization of the momentum
-  balance and the stabilization of the nonlocal balance (:doc:`naturallystabilizednodalintegration`).
+- ``GradientEnhancedFiniteStrainParticleSQCNIxNSNI``: the SQCNI particle with a naturally stabilized nodal integration of
+  the momentum balance and of the nonlocal balance (:doc:`naturallystabilizednodalintegration`).
 
 Kinematics
 ^^^^^^^^^^
@@ -88,7 +88,7 @@ as in :doc:`gradientenhancedfinitestraincell` and :doc:`gradientenhancedfinitest
 Explicit dynamics
 ^^^^^^^^^^^^^^^^^
 All three particle classes provide the explicit scheme (``updatePhysicsExplicit``, ``computePhysicsKernelsExplicit``
-and the lumped operators), in the order of :ref:`explicit-life-cycle-of-a-particle`; the V-NSNI particle adds its
+and the lumped operators), in the order of :ref:`explicit-life-cycle-of-a-particle`; the NSNI particle adds its
 stabilization to the force and to the momentum (:doc:`naturallystabilizednodalintegration`). The explicit advance of
 every particle evaluates the material with its tangents, not with the stress alone: the stabilization takes its modulus
 from the tangent :math:`\partial\tau/\partial\Delta\boldsymbol F`, and the bound of the critical time step needs the
@@ -135,7 +135,7 @@ Integration schemes
 
 **Point particle.** The gradients :math:`\partial N_B/\partial\boldsymbol Y` are the point values of the meshfree
 approximation at the particle center. The point particle has no faces, so it supports no distributed loads (its
-``computeDistributedLoad`` throws); the SQCNI and V-NSNI particles support ``PRESSURE`` and ``CWFCORRECTION``.
+``computeDistributedLoad`` throws); the SQCNI and NSNI particles support ``PRESSURE`` and ``CWFCORRECTION``.
 
 ``BODYFORCE`` (all gradient-enhanced particles) is a dead load per unit undeformed volume on the displacement field,
 :math:`P_{Ai} \mathrel{-}= T_A\,b_i\,V_0`, with the host's sign convention for external loads; it has no tangent
@@ -177,9 +177,10 @@ particle moves with its shape functions linearized about the center, see :doc:`m
      - :math:`\boldsymbol R\,\mathrm{diag}(\boldsymbol R^\mathsf{T}\boldsymbol F_n)`
      - ``SQCNI_RU``
 
-**V-NSNI.** The naturally stabilized nodal integration (``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI``) of the
-momentum balance, with the viscous stress gradient, since the materials of these particles soften, and of the gradient
-term of the nonlocal balance. See :doc:`naturallystabilizednodalintegration`.
+**NSNI.** The naturally stabilized nodal integration (``GradientEnhancedFiniteStrainParticleSQCNIxNSNI``) of the momentum
+balance and of the gradient term of the nonlocal balance. The method, i.e. the stress gradient of the momentum balance,
+is a template parameter: DH-NSNI or V-NSNI for materials that soften; NSNI and GE-NSNI, which fail with them, to compare
+with. See :doc:`naturallystabilizednodalintegration`.
 
 Corrections
 ^^^^^^^^^^^
@@ -268,42 +269,42 @@ The particles are registered in the ``Marmot::Registry::ParticleFactory``:
      - ``GradientEnhancedFiniteStrainParticleSQCNI<3,8,1>``
      - 3D, Hexa
      - SQCNI (``RotationAndPrincipalStretch``)
-   * - ``GradientEnhancedFiniteStrainSQCNIxVNSNI/PlaneStrain/Quad``
-     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<2,4,1>``
+   * - ``GradientEnhancedFiniteStrainSQCNIx<Method>/PlaneStrain/Quad``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxNSNI<2,4,1,StressGradient>``
      - plane strain, Quad
-     - SQCNI + V-NSNI (``DeformationGradient``)
-   * - ``GradientEnhancedFiniteStrainSQCNIxVNSNI/Axisymmetric/Quad``
-     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<2,4,1,Section::Axisymmetric>``
+     - SQCNI + ``<Method>`` (``DeformationGradient``)
+   * - ``GradientEnhancedFiniteStrainSQCNIx<Method>/Axisymmetric/Quad``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxNSNI<2,4,1,StressGradient,Section::Axisymmetric>``
      - axisymmetric, Quad
-     - SQCNI + V-NSNI over the ring (``DeformationGradient``), see :doc:`axisymmetricparticles`
-   * - ``GradientEnhancedFiniteStrainSNNIxVNSNI/PlaneStrain/Quad``
-     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<2,4,1>``
+     - SQCNI + ``<Method>`` over the ring (``DeformationGradient``), see :doc:`axisymmetricparticles`
+   * - ``GradientEnhancedFiniteStrainSNNIx<Method>/PlaneStrain/Quad``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxNSNI<2,4,1,StressGradient>``
      - plane strain, Quad
-     - SNNI + V-NSNI (``None``)
-   * - ``GradientEnhancedFiniteStrainSQCNI_RxVNSNI/PlaneStrain/Quad``
-     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<2,4,1>``
+     - SNNI + ``<Method>`` (``None``)
+   * - ``GradientEnhancedFiniteStrainSQCNI_Rx<Method>/PlaneStrain/Quad``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxNSNI<2,4,1,StressGradient>``
      - plane strain, Quad
-     - SQCNI + V-NSNI (``RotationOnly``)
-   * - ``GradientEnhancedFiniteStrainSQCNI_RUxVNSNI/PlaneStrain/Quad``
-     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<2,4,1>``
+     - SQCNI + ``<Method>`` (``RotationOnly``)
+   * - ``GradientEnhancedFiniteStrainSQCNI_RUx<Method>/PlaneStrain/Quad``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxNSNI<2,4,1,StressGradient>``
      - plane strain, Quad
-     - SQCNI + V-NSNI (``RotationAndPrincipalStretch``)
-   * - ``GradientEnhancedFiniteStrainSQCNIxVNSNI/3D/Hexa``
-     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<3,8,1>``
+     - SQCNI + ``<Method>`` (``RotationAndPrincipalStretch``)
+   * - ``GradientEnhancedFiniteStrainSQCNIx<Method>/3D/Hexa``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxNSNI<3,8,1,StressGradient>``
      - 3D, Hexa
-     - SQCNI + V-NSNI (``DeformationGradient``)
-   * - ``GradientEnhancedFiniteStrainSNNIxVNSNI/3D/Hexa``
-     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<3,8,1>``
+     - SQCNI + ``<Method>`` (``DeformationGradient``)
+   * - ``GradientEnhancedFiniteStrainSNNIx<Method>/3D/Hexa``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxNSNI<3,8,1,StressGradient>``
      - 3D, Hexa
-     - SNNI + V-NSNI (``None``)
-   * - ``GradientEnhancedFiniteStrainSQCNI_RxVNSNI/3D/Hexa``
-     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<3,8,1>``
+     - SNNI + ``<Method>`` (``None``)
+   * - ``GradientEnhancedFiniteStrainSQCNI_Rx<Method>/3D/Hexa``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxNSNI<3,8,1,StressGradient>``
      - 3D, Hexa
-     - SQCNI + V-NSNI (``RotationOnly``)
-   * - ``GradientEnhancedFiniteStrainSQCNI_RUxVNSNI/3D/Hexa``
-     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<3,8,1>``
+     - SQCNI + ``<Method>`` (``RotationOnly``)
+   * - ``GradientEnhancedFiniteStrainSQCNI_RUx<Method>/3D/Hexa``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxNSNI<3,8,1,StressGradient>``
      - 3D, Hexa
-     - SQCNI + V-NSNI (``RotationAndPrincipalStretch``)
+     - SQCNI + ``<Method>`` (``RotationAndPrincipalStretch``)
    * - ``GradientEnhanced6FiniteStrain/3D/Point``
      - ``GradientEnhancedFiniteStrainParticle<3,6>``
      - 3D, point
@@ -312,10 +313,14 @@ The particles are registered in the ``Marmot::Registry::ParticleFactory``:
      - ``GradientEnhancedFiniteStrainParticleSQCNI<3,8,6>``
      - 3D, Hexa
      - SQCNI (``DeformationGradient``)
-   * - ``GradientEnhanced6FiniteStrainSQCNIxVNSNI/3D/Hexa``
-     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<3,8,6>``
+   * - ``GradientEnhanced6FiniteStrainSQCNIx<Method>/3D/Hexa``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxNSNI<3,8,6,StressGradient>``
      - 3D, Hexa
-     - SQCNI + V-NSNI (``DeformationGradient``)
+     - SQCNI + ``<Method>`` (``DeformationGradient``)
+
+``<Method>`` is ``NSNI``, ``GENSNI``, ``DHNSNI`` or ``VNSNI``, with the class ``StressGradient`` of
+:doc:`naturallystabilizednodalintegration`, e.g. ``GradientEnhancedFiniteStrainSQCNIxDHNSNI/3D/Hexa``. DH-NSNI needs a
+material with the state ``omega``.
 
 The names with ``GradientEnhanced6`` (after the ``G6`` prefix of the finite elements) carry six nonlocal variables, a
 nonlocal strain tensor, for a material such as ``GM7/COROTATIONAL``; they are registered in 3D only, since GM7 is a
@@ -348,13 +353,13 @@ Particle properties (``setProperties`` in this order, or ``setProperty`` by name
      - V-NSNI particles only, see :doc:`naturallystabilizednodalintegration`
      - :math:`h/c` in the explicit scheme; to be set for the implicit scheme
    * - ``NSNI current tangent``
-     - V-NSNI particles only, see :doc:`naturallystabilizednodalintegration`
-     - 1 in the explicit scheme; to be set for the implicit scheme
+     - NSNI particles of every method, 1 or 0, see :doc:`naturallystabilizednodalintegration`
+     - 1; to be set for V-NSNI in the implicit scheme
 
 The state variables are those of the :doc:`gradientenhancedfinitestrainmaterialpoint` (including the material). The
 Quad / Hexa particles append the ``vertex displacements`` of the particle geometry and the ``smoothing vertex
 displacements`` of the smoothing domain (:math:`n_\mathrm{dim}\times n_\mathrm{vertices}` values each, as the
-displacement particles), and the V-NSNI particles the states of their stabilization
+displacement particles), and the NSNI particles the states of their stabilization
 (:doc:`naturallystabilizednodalintegration`); for the point particle, ``vertex displacements`` is the displacement of
 the material point. The material point's density is available from the start, since it is queried at initialization.
 

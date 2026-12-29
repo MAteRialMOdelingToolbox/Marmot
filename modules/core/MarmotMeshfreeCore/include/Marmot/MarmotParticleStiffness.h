@@ -26,6 +26,7 @@
 #pragma once
 
 #include "Marmot/MarmotFastorTensorBasics.h"
+#include "Marmot/MarmotNSNIStressGradient.h"
 #include "Marmot/MarmotParticle.h"
 #include "Marmot/MarmotUtils.h"
 #include <Eigen/Core>
@@ -495,6 +496,75 @@ namespace Marmot::Discretizations::Meshfree {
       using namespace Marmot::Math::Tensors::FastorIndices;
       const Fastor::Tensor< double, nDim, nDim, nDim > dY_dx_x_dTau_dY = Fastor::einsum< li, ijm >( dY_dx, dTau_dY );
       ofNode.addToDisplacementGradientBlocks( -Fastor::einsum< ljm, km >( dY_dx_x_dTau_dY, D ) );
+    }
+
+    /**
+     * @brief Add the derivatives of the stabilization of node @f$ A @f$ that come from the nonlocal fields @f$
+     * \bar{N}_K @f$ in its stress gradient @f$ \boldsymbol{g} @f$ (StressGradientOfIncrement):
+     * @f{align*}{
+     *   \partial f_{Aj} / \partial \Delta\bar{N}_K &= D_{iL}\, \partial g_{ijL} / \partial \Delta\bar{N}_K , &
+     *   \partial f_{Aj} / \partial (\partial \Delta\bar{N}_K / \partial Y_l) &= D_{il}\, S^K_{ij} , &
+     *   \partial f_{Aj} / \partial (\partial \Delta u_k / \partial Y_l) &= -D_{iL}\, q_L\, \partial \tau_{ij} /
+     *   \partial \Delta F_{kl} .
+     * @f}
+     * @tparam nDim        Spatial dimension.
+     * @tparam nNonlocal   Number of nonlocal fields; they follow the displacement in the dofs of a node.
+     * @tparam nDofPerNode Number of degrees of freedom per node.
+     * @param[in] D The moment-weighted second gradient of the test function of the node.
+     * @param[in] stressGradient The stress gradient with its derivatives.
+     * @param[in] dTau_dDeltaF The tangent of the material.
+     * @param[in,out] ofNode The derivatives of the node; the stabilization is added.
+     */
+    template < int nDim, int nNonlocal, int nDofPerNode >
+    void addNonlocalFieldRows( const Fastor::Tensor< double, nDim, nDim >&             D,
+                               const StressGradientOfIncrement< nDim, nNonlocal >&     stressGradient,
+                               const Fastor::Tensor< double, nDim, nDim, nDim, nDim >& dTau_dDeltaF,
+                               StiffnessOfNode< nDim, nDofPerNode >&                   ofNode )
+    {
+      using namespace Marmot::Math::Tensors::FastorIndices;
+      using Tensor1 = Fastor::Tensor< double, nDim >;
+      using Tensor2 = Fastor::Tensor< double, nDim, nDim >;
+      using Vector  = Eigen::Matrix< double, nDim, 1 >;
+      using Matrix  = Eigen::Matrix< double, nDim, nDim, Eigen::RowMajor >;
+
+      for ( int K = 0; K < nNonlocal; K++ ) {
+        const int     column   = nDim + K;
+        const Tensor1 df_dN    = Fastor::einsum< iL, ijL >( D, stressGradient.dg_dNonlocalField[K] );
+        const Tensor2 df_dN_dY = Fastor::einsum< il, ij, to_jl >( D, stressGradient.dg_dNonlocalGradient[K] );
+        ofNode.df_dIncrement.template block< nDim, 1 >( 0, column ) += Eigen::Map< const Vector >( df_dN.data() );
+        for ( int l = 0; l < nDim; l++ )
+          ofNode.gradientBlock( l )
+            .template block< nDim, 1 >( 0, column ) += Eigen::Map< const Matrix >( df_dN_dY.data() ).col( l );
+      }
+
+      const Tensor1 D_x_q = Fastor::einsum< iL, L >( D, stressGradient.relativeDamageGradient );
+      ofNode.addToDisplacementGradientBlocks( -Fastor::einsum< i, ijkl, to_ljk >( D_x_q, dTau_dDeltaF ) );
+    }
+
+    /**
+     * @brief Add the derivative of the stabilization of node @f$ A @f$ of an axisymmetric particle through the hoop
+     * stretch @f$ \Delta F_{\theta\theta} = 1 + \Delta u_r / \bar r @f$ in the stress of its stress gradient,
+     * @f$ \partial f_{Aj} / \partial \Delta u_r = -D_{iL}\, q_L\, \partial \tau_{ij} / \partial \Delta
+     * F_{\theta\theta} / \bar r @f$ (StressGradientOfIncrement::relativeDamageGradient).
+     * @tparam nDofPerNode Number of degrees of freedom per node; the displacement comes first.
+     * @param[in] D The moment-weighted second gradient of the test function of the node.
+     * @param[in] relativeDamageGradient @f$ \boldsymbol{q} @f$.
+     * @param[in] dTau_dDeltaF33 @f$ \partial \tau_{ij} / \partial \Delta F_{\theta\theta} @f$, in-plane @f$ ij @f$.
+     * @param[in] r The radius @f$ \bar r @f$ of the center.
+     * @param[in,out] ofNode The derivatives of the node; the stabilization is added.
+     */
+    template < int nDofPerNode >
+    void addHoopStretchRows( const Fastor::Tensor< double, 2, 2 >& D,
+                             const Fastor::Tensor< double, 2 >&    relativeDamageGradient,
+                             const Fastor::Tensor< double, 2, 2 >& dTau_dDeltaF33,
+                             double                                r,
+                             StiffnessOfNode< 2, nDofPerNode >&    ofNode )
+    {
+      using namespace Marmot::Math::Tensors::FastorIndices;
+      const Fastor::Tensor< double, 2 > D_x_q        = Fastor::einsum< iL, L >( D, relativeDamageGradient );
+      const Fastor::Tensor< double, 2 > df_dDeltaF33 = -Fastor::einsum< i, ij >( D_x_q, dTau_dDeltaF33 );
+      for ( int j = 0; j < 2; j++ )
+        ofNode.df_dIncrement( j, 0 ) += df_dDeltaF33( j ) / r;
     }
 
   } // namespace NSNI

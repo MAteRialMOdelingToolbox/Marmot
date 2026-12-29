@@ -84,12 +84,27 @@ namespace {
     std::vector< int >                                                assignedGridIndices;
     double                                                            volume;
 
+    // a particle that takes implicit increments
     Setup( const std::string&           name,
            const std::vector< double >& vertices,
            double                       volume_,
            std::optional< double >      nsniRelaxationTime         = 1.0,
-           bool                         acceptBeforeInitialization = false,
-           std::optional< double >      nsniCurrentTangent         = 0.0 )
+           bool                         acceptBeforeInitialization = false )
+      : Setup( name,
+               vertices,
+               volume_,
+               nsniRelaxationTime,
+               acceptBeforeInitialization,
+               currentTangentOfTheImplicitScheme( name ) )
+    {
+    }
+
+    Setup( const std::string&           name,
+           const std::vector< double >& vertices,
+           double                       volume_,
+           std::optional< double >      nsniRelaxationTime,
+           bool                         acceptBeforeInitialization,
+           std::optional< double >      nsniCurrentTangent )
       : volume( volume_ )
     {
       particle.reset( Marmot::Registry::ParticleFactory::createParticle( name,
@@ -111,7 +126,7 @@ namespace {
       if ( acceptBeforeInitialization )
         particle->acceptStateAndPosition();
       // a relaxation time of V-NSNI as long as the tests' increments
-      setPropertiesOfVNSNI( *particle, nsniRelaxationTime, nsniCurrentTangent );
+      setPropertiesOfNSNI( *particle, nsniRelaxationTime, nsniCurrentTangent );
       assignKernels();
     }
 
