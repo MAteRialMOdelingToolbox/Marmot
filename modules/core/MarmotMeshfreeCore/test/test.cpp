@@ -156,14 +156,16 @@ namespace {
       h.push_back( random( n, nDim * nDim * n ) );
     }
 
-    // the second gradients are the damping over the time increment
-    const double                   dT = 0.1;
+    // the second gradients are the damping over the time increment in the first rows of a node, a stiffness in the
+    // others
+    constexpr int                  nDampedRows = 3;
+    const double                   dT          = 0.1;
     Eigen::MatrixXd                K = Eigen::MatrixXd::Zero( nDof, nDof ), bound = Eigen::MatrixXd::Zero( nDof, 1 );
     Eigen::MatrixXd                boundOfDamping = bound;
     const Eigen::MatrixXd          W              = Eigen::MatrixXd::Ones( nDof, 1 );
     StiffnessAssembler< nDim >     assembler( K.data() );
     AbsoluteStiffnessBound< nDim > absoluteStiffness( W.data(), 1, bound.data(), boundOfDamping.data(), dT );
-    absoluteStiffness.setSecondGradientsAreDamping( true );
+    absoluteStiffness.setNumberOfDampedRowsPerNode( nDampedRows );
     for ( StiffnessVisitor* visitor : std::vector< StiffnessVisitor* >{ &assembler, &absoluteStiffness } ) {
       visitor->visitShapeFunctions( nDim, n, nNodes, N.data(), dN_dY.data(), d2N_dYdY.data() );
       for ( int A = 0; A < nNodes; A++ )
@@ -176,9 +178,12 @@ namespace {
         Eigen::MatrixXd K_AB = a[A] * N( 0, B );
         for ( int l = 0; l < nDim; l++ )
           K_AB += b[A].middleCols( n * l, n ) * dN_dY( l, B );
-        byHand.block( n * A, n * B, n, n ) = K_AB;
+        Eigen::MatrixXd ofSecondGradients = Eigen::MatrixXd::Zero( n, n );
         for ( int lm = 0; lm < nDim * nDim; lm++ )
-          damping.block( n * A, n * B, n, n ) += dT * h[A].middleCols( n * lm, n ) * d2N_dYdY( lm, B );
+          ofSecondGradients += h[A].middleCols( n * lm, n ) * d2N_dYdY( lm, B );
+        K_AB.bottomRows( n - nDampedRows ) += ofSecondGradients.bottomRows( n - nDampedRows );
+        byHand.block( n * A, n * B, n, n )            = K_AB;
+        damping.block( n * A, n * B, nDampedRows, n ) = dT * ofSecondGradients.topRows( nDampedRows );
       }
     throwExceptionOnFailure( ( K - byHand - damping / dT ).cwiseAbs().maxCoeff() <= 1e-14 * K.cwiseAbs().maxCoeff(),
                              "StiffnessAssembler: the stiffness of 5 dofs per node is not the chain rule" );

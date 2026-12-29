@@ -882,11 +882,13 @@ namespace Marmot::Discretizations::Meshfree {
      *   \frac{\partial f^N_{AK}}{\partial (\partial \Delta\bar{N}_K / \partial Y_l)} \mathrel{+}= V_0\, c_K
      *   \frac{\partial T_A}{\partial X_i} \frac{\partial Y_l}{\partial X_i} .
      * @f]
-     * It is all the stiffness a deactivated particle has (Particle::deactivate()).
+     * It is all the stiffness a deactivated particle has (Particle::deactivate()). Derived particles add their own
+     * terms (e.g. a stabilization of the averaging).
      * @param[in] A The node.
      * @param[in,out] ofNode The derivatives; the terms are added.
      */
-    void addStiffnessOfTheNonlocalAveragingOfNode( int A, StiffnessOfNode< nDim, nDim + nNonlocal >& ofNode ) const;
+    virtual void addStiffnessOfTheNonlocalAveragingOfNode( int                                        A,
+                                                           StiffnessOfNode< nDim, nDim + nNonlocal >& ofNode ) const;
 
     /**
      * @brief Add the hoop terms of the axisymmetric section to the stiffness of node @p A (nothing for the Cartesian

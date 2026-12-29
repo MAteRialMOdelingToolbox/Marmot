@@ -23,21 +23,15 @@
  * ---------------------------------------------------------------------
  */
 #include "Marmot/GradientEnhancedFiniteStrainParticleRegistration.h"
-#include "Marmot/GradientEnhancedFiniteStrainParticleSQCNI.h"
-#include "Marmot/MarmotParticleSQCNIxNSNI.h"
+#include "Marmot/GradientEnhancedFiniteStrainParticleSQCNIxVNSNI.h"
 
 namespace {
   using namespace Marmot::Discretizations::Meshfree;
 
-  // the materials of these particles soften: V-NSNI, whose stress gradient is not stored (NSNI::ViscousStressGradient)
-  template < int nDim, int nVertices, int nNonlocal, Section section = Section::Cartesian >
-  using VNSNI = ParticleSQCNIxNSNI< GradientEnhancedFiniteStrainParticleSQCNI< nDim, nVertices, nNonlocal, section >,
-                                    NSNI::ViscousStressGradient >;
-
-  using PlaneStrain  = VNSNI< 2, 4, 1 >;
-  using Axisymmetric = VNSNI< 2, 4, 1, Section::Axisymmetric >;
-  using Solid        = VNSNI< 3, 8, 1 >;
-  using Solid6       = VNSNI< 3, 8, 6 >;
+  using PlaneStrain  = GradientEnhancedFiniteStrainParticleSQCNIxVNSNI< 2, 4, 1 >;
+  using Axisymmetric = GradientEnhancedFiniteStrainParticleSQCNIxVNSNI< 2, 4, 1, Section::Axisymmetric >;
+  using Solid        = GradientEnhancedFiniteStrainParticleSQCNIxVNSNI< 3, 8, 1 >;
+  using Solid6       = GradientEnhancedFiniteStrainParticleSQCNIxVNSNI< 3, 8, 6 >;
 
   // the axisymmetric particle with the update DeformationGradient only, whose smoothing domains tile the body (see
   // ParticleSectionIntegrals)
