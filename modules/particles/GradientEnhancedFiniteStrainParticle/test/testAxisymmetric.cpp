@@ -138,8 +138,7 @@ namespace {
           particles.back()->assignStateVars( stateVars.back().data(), static_cast< int >( stateVars.back().size() ) );
           particles.back()->initializeYourself();
           // a relaxation time of V-NSNI as long as the tests' increments
-          if ( nsniRelaxationTime && type.name.find( "xVNSNI" ) != std::string::npos )
-            particles.back()->setProperty( "NSNI relaxation time", &*nsniRelaxationTime );
+          setPropertiesOfVNSNI( *particles.back(), nsniRelaxationTime, 0.0 );
         }
       assignKernels();
     }

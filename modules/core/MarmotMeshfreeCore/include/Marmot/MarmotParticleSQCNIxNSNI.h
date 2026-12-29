@@ -66,7 +66,9 @@ namespace Marmot::Discretizations::Meshfree {
    * **Tangent.** It contains the derivatives of the stabilization with respect to the second gradient of the increment
    * and through @f$ \partial\boldsymbol{Y}/\partial\boldsymbol{x} @f$. For NSNI::StoredStressGradient it is
    * approximate: the derivatives of the material tangent (the material interface does not provide them) and of the
-   * rotation of the stored stress gradient are omitted. For NSNI::ViscousStressGradient it is complete.
+   * rotation of the stored stress gradient are omitted. For NSNI::ViscousStressGradient it is complete with the
+   * material tangent of the last accepted state, which is fixed. With that of the current state, the derivative of the
+   * modulus is omitted.
    *
    * **Lumped momentum** (explicit scheme). The expansion adds @f$ \rho_0\, \partial v_i/\partial Y_J\, M^Y_{JK}\,
    * \partial T_A/\partial Y_K / J_Y @f$.
@@ -74,7 +76,7 @@ namespace Marmot::Discretizations::Meshfree {
    * **State variables**, after those of the base class: `NSNI stress gradient`, @f$ \partial \tau_{ij} / \partial x_k
    * @f$ at the index @f$ k + n_\mathrm{dim} (j + n_\mathrm{dim} i) @f$; `NSNI work`, the work of the stabilization
    * forces summed over the increments, with the mean of the forces at both ends of an increment; those of the stress
-   * gradient.
+   * gradient, if it has any (NSNI::ViscousStressGradient::stateName).
    *
    * @tparam SQCNIParticle The particle to stabilize, e.g. DisplacementParticleSQCNI< 2, 4 >. The displacement comes
    * first in the dofs of its nodes.
@@ -97,6 +99,7 @@ namespace Marmot::Discretizations::Meshfree {
     StressGradient< nDim > _method;                     ///< the method
     double*                _stateVars = nullptr;        ///< the nStateVarsOfStabilization state variables
     Tensor3                _dTau_dY   = Tensor3( 0.0 ); ///< @f$ \boldsymbol{g} @f$ at the end of the increment
+    Tensor4                _modulus   = Tensor4( 0.0 ); ///< @f$ \mathbb{C} @f$ of the increment, for the tangent
     Tensor2                _dv_dY     = Tensor2( 0.0 ); ///< velocity gradient of the last explicit increment
 
     std::array< Eigen::MatrixXd, nDim > _d2N_dYdY;      ///< `_d2N_dYdY[J](I, B)`, not symmetrized
@@ -164,8 +167,8 @@ namespace Marmot::Discretizations::Meshfree {
     }
 
     /**
-     * @brief The state variables and the stress gradient of the stabilization, saved, and put back when this goes out
-     * of scope (as SavedMaterialPoint for the material point).
+     * @brief The state variables, the stress gradient and the modulus of the stabilization, saved, and put back when
+     * this goes out of scope (as SavedMaterialPoint for the material point).
      */
     class SavedStabilization {
     public:
@@ -173,6 +176,7 @@ namespace Marmot::Discretizations::Meshfree {
       explicit SavedStabilization( ParticleSQCNIxNSNI& particle )
         : _particle( particle ),
           _dTau_dY( particle._dTau_dY ),
+          _modulus( particle._modulus ),
           _stateVars( particle._stateVars, particle._stateVars + nStateVarsOfStabilization )
       {
       }
@@ -181,6 +185,7 @@ namespace Marmot::Discretizations::Meshfree {
       ~SavedStabilization()
       {
         _particle._dTau_dY = _dTau_dY;
+        _particle._modulus = _modulus;
         std::copy( _stateVars.begin(), _stateVars.end(), _particle._stateVars );
       }
 
@@ -190,6 +195,7 @@ namespace Marmot::Discretizations::Meshfree {
     private:
       ParticleSQCNIxNSNI&         _particle;  ///< the particle
       const Tensor3               _dTau_dY;   ///< its saved stress gradient
+      const Tensor4               _modulus;   ///< its saved modulus
       const std::vector< double > _stateVars; ///< its saved state variables
     };
 
@@ -204,19 +210,20 @@ namespace Marmot::Discretizations::Meshfree {
     {
       using namespace Marmot::Math::Tensors::FastorIndices;
 
-      const Tensor4& dTau_dDeltaF = this->_mp->tangents.dS_dDeltaF;
-      const Tensor2  dx_dY        = this->_mp->dx_dY();
-      const Tensor2  dY_dx        = Fastor::inverse( dx_dY );
-      const Tensor3  H            = interpolateSecondGradientOfIncrement( dQ );
-      Tensor2        I;
+      const Tensor2 dx_dY = this->_mp->dx_dY();
+      const Tensor2 dY_dx = Fastor::inverse( dx_dY );
+      const Tensor3 H     = interpolateSecondGradientOfIncrement( dQ );
+      Tensor2       I;
       I.eye();
 
-      // at the start of the increment, x is Y
+      // the state is d tau / d x of the last accepted state, whose x is the Y of this increment
       const Tensor3 g_n( static_cast< const double* >( stressGradientState() ) );
 
-      _method.startIncrement( stateOfMethod(), dT );
-      _dTau_dY = _method.carriedOver( g_n, dx_dY ) + Fastor::einsum< ijmM, mMK >( _method.modulus( dTau_dDeltaF ), H );
-      _method.finishIncrement( stateOfMethod(), dTau_dDeltaF, dx_dY );
+      // g_{n+1} = carriedOver + modulus : H
+      const NSNI::TermsOfStressGradient< nDim >
+        terms = _method.evaluateIncrement( stateOfMethod(), { this->_mp->tangents.dS_dDeltaF, dx_dY, dY_dx, g_n, dT } );
+      _modulus = terms.modulus;
+      _dTau_dY = terms.carriedOver + Fastor::einsum< ijmM, mMK >( _modulus, H );
 
       work() += 0.5 * ( NSNI::workOfStabilization< nDim >( g_n, H, I, _secondMomentsPerJ ) +
                         NSNI::workOfStabilization< nDim >( _dTau_dY, H, dY_dx, _secondMomentsPerJ ) );
@@ -250,7 +257,7 @@ namespace Marmot::Discretizations::Meshfree {
     {
       SQCNIParticle::addStiffnessOfNode( A, dY_dx, ofNode );
       const Tensor2 D = momentWeightedSecondGradientOfTestFunction( A, dY_dx );
-      NSNI::addSecondGradientRows< nDim >( D, _method.modulus( this->_mp->tangents.dS_dDeltaF ), ofNode );
+      NSNI::addSecondGradientRows< nDim >( D, _modulus, ofNode );
       NSNI::addStressGradientRows< nDim >( D, _dTau_dY, dY_dx, ofNode );
     }
 
@@ -289,7 +296,8 @@ namespace Marmot::Discretizations::Meshfree {
     }
 
     /**
-     * @brief States: `NSNI stress gradient` and `NSNI work` (see the class), otherwise those of the base class.
+     * @brief States: `NSNI stress gradient`, `NSNI work` and that of the method (see the class), otherwise those of the
+     * base class.
      * @param[in] stateName Name of the state.
      * @param[in] qp Evaluation point (not used).
      * @return The view on the state.
@@ -300,6 +308,9 @@ namespace Marmot::Discretizations::Meshfree {
         return { stressGradientState(), nStressGradient };
       if ( stateName == "NSNI work" )
         return { &work(), 1 };
+      if constexpr ( StressGradient< nDim >::nStateVars > 0 )
+        if ( stateName == StressGradient< nDim >::stateName )
+          return { stateOfMethod(), StressGradient< nDim >::nStateVars };
       return SQCNIParticle::getStateView( stateName, qp );
     }
 

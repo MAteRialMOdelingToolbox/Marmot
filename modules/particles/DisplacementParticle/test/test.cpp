@@ -88,7 +88,8 @@ namespace {
            const std::vector< double >& vertices,
            double                       volume_,
            std::optional< double >      nsniRelaxationTime         = 1.0,
-           bool                         acceptBeforeInitialization = false )
+           bool                         acceptBeforeInitialization = false,
+           std::optional< double >      nsniCurrentTangent         = 0.0 )
       : volume( volume_ )
     {
       particle.reset( Marmot::Registry::ParticleFactory::createParticle( name,
@@ -110,8 +111,7 @@ namespace {
       if ( acceptBeforeInitialization )
         particle->acceptStateAndPosition();
       // a relaxation time of V-NSNI as long as the tests' increments
-      if ( nsniRelaxationTime && name.find( "xVNSNI" ) != std::string::npos )
-        particle->setProperty( "NSNI relaxation time", &*nsniRelaxationTime );
+      setPropertiesOfVNSNI( *particle, nsniRelaxationTime, nsniCurrentTangent );
       assignKernels();
     }
 
@@ -796,7 +796,44 @@ namespace {
                                                                             increment( n, 0.01 ) );
   }
 
-  // V-NSNI is a damping, also for a particle that was accepted before it was initialized
+  // A rotation about e3 by an angle that is far from small.
+  Eigen::Matrix2d rotationAboutE3()
+  {
+    return Eigen::Rotation2Dd( 0.5 ).toRotationMatrix();
+  }
+
+  // With the current tangent, the forces of a V-NSNI particle rotate with it, however large the rotation of the
+  // increment is.
+  template < int nDim >
+  void checkVNSNIRotatesWithTheParticle( const std::string& name, const std::string& shape )
+  {
+    const auto force = [&]( const Eigen::Matrix< double, nDim, nDim >& rotation ) {
+      Setup< nDim > s( name, vertices( shape ), volumeArgument( shape ), 1.0, false, 1.0 );
+      s.accept( increment( s.nDof(), 0.03 ) );
+      // the node at Y moves to rotation ( Y + du )
+      Eigen::VectorXd dQ = increment( s.nDof(), 0.05 );
+      for ( int A = 0; A < s.nNodes(); A++ ) {
+        const Eigen::Matrix< double, nDim, 1 > Y = Eigen::Map< const Eigen::Matrix< double, nDim, 1 > >(
+          s.grid.centers[s.assignedGridIndices[A]].data() );
+        const Eigen::Matrix< double, nDim, 1 > du = dQ.segment< nDim >( A * nDim );
+        dQ.segment< nDim >( A * nDim )            = rotation * ( Y + du ) - Y;
+      }
+      return explicitForceAfterIncrement( *s.particle, dQ, 1.0 );
+    };
+
+    Eigen::Matrix< double, nDim, nDim > R = Eigen::Matrix< double, nDim, nDim >::Identity();
+    R.template topLeftCorner< 2, 2 >()    = rotationAboutE3();
+    Eigen::VectorXd rotated               = force( Eigen::Matrix< double, nDim, nDim >::Identity() );
+    for ( int A = 0; A < rotated.size() / nDim; A++ )
+      rotated.segment< nDim >( A * nDim ) = ( R * rotated.segment< nDim >( A * nDim ) ).eval();
+    const double error = ( force( R ) - rotated ).norm() / rotated.norm();
+    throwExceptionOnFailure( error < 1e-10,
+                             Marmot::Utilities::MakeString()
+                               << name << ": the damping does not rotate with the particle, " << error );
+  }
+
+  // V-NSNI is a damping, also for a particle that was accepted before it was initialized; with the current tangent, its
+  // forces rotate with the particle
   template < int nDim >
   void checkVNSNI( const std::string& name, const std::string& shape )
   {
@@ -817,6 +854,19 @@ namespace {
         },
         velocities,
         edge / std::sqrt( ( 3500. + 4. / 3. * 1500. ) / density ) );
+
+    checkVNSNIRotatesWithTheParticle< nDim >( name, shape );
+    checkMaterialTangentOfTheDamping< nDim, Setup< nDim > >(
+      name,
+      [&]( std::optional< double > currentTangent ) {
+        return std::make_unique< Setup< nDim > >( name,
+                                                  vertices( shape ),
+                                                  volumeArgument( shape ),
+                                                  1.0,
+                                                  false,
+                                                  currentTangent );
+      },
+      increment( sizes.nDof(), 0.05 ) );
   }
 
   // NSNI is a stiffness; the forces of a deformed particle, the stored ones included, rotate with it
@@ -834,8 +884,8 @@ namespace {
     checkStabilizationIsAStiffness< Setup< nDim > >( name, makeSetup, increment( s->nDof(), 1e-6 ) );
 
     s->accept( increment( s->nDof(), 0.03 ) );
-    Eigen::Matrix3d R = Eigen::Matrix3d::Identity();
-    R.topLeftCorner< 2, 2 >() << std::cos( 0.5 ), -std::sin( 0.5 ), std::sin( 0.5 ), std::cos( 0.5 );
+    Eigen::Matrix3d R         = Eigen::Matrix3d::Identity();
+    R.topLeftCorner< 2, 2 >() = rotationAboutE3();
     Eigen::VectorXd       rotation( s->nDof() ), rotated( s->nDof() );
     const Eigen::VectorXd P = s->trial( Eigen::VectorXd::Zero( s->nDof() ) ).first;
     for ( int A = 0; A < s->nNodes(); A++ ) {

@@ -10,21 +10,24 @@ All notable changes to Marmot are documented in this file. The format follows
 - V-NSNI, the naturally stabilized nodal integration with a viscous stress gradient, for softening materials and for
   impact or cyclic loading of materials that yield: the particles `Displacement...xVNSNI/...` and
   `GradientEnhanced...FiniteStrain...xVNSNI/...`. The stabilization is a damping: the positive part of the material
-  tangent of the last accepted state, times a relaxation time, on the rate of the second gradient of the displacement.
-  It stores no stress gradient, dissipates and does not depend on the size of the time increments, as long as the
-  particle rotates little in each of them. In the explicit scheme, the relaxation time is the time a longitudinal wave
-  takes through the particle unless the property `NSNI relaxation time` sets it. The implicit scheme refuses a particle
-  without this property: the time of a wave is so short against the loading time that the particle would hardly be
-  stabilized. The gradient-enhanced particles stabilize the averaging of their nonlocal fields as well, with the linear
-  NSNI term of its gradient, a stiffness without a parameter (`GradientEnhancedFiniteStrainParticleSQCNIxVNSNI`):
-  otherwise a nonlocal field that alternates from particle to particle is not smoothed.
+  tangent, times a relaxation time, on the rate of the second gradient of the displacement. The property
+  `NSNI current tangent` sets the state of this tangent: 1, the current state (default, for the explicit scheme), or 0,
+  the last accepted state (for the implicit scheme, whose force would otherwise jump between loading and unloading).
+  The stabilization stores no stress gradient, dissipates and does not depend on the size of the time increments (with
+  the last accepted tangent, as long as the particle rotates and deforms little in each of them). In the explicit
+  scheme, the relaxation time is the time a longitudinal wave takes through the particle unless the property
+  `NSNI relaxation time` sets it. The implicit scheme refuses a particle for which one of these two properties is not
+  set: their defaults are made for the explicit scheme. The gradient-enhanced particles stabilize the averaging of
+  their nonlocal fields as well, with the linear NSNI term of its gradient, a stiffness without a parameter
+  (`GradientEnhancedFiniteStrainParticleSQCNIxVNSNI`): otherwise a nonlocal field that alternates from particle to
+  particle is not smoothed.
 - `Particle::checkImplicitIncrementIsPossible()` refuses a particle that takes no implicit increment, whatever its size
-  is: a deactivated one, or a V-NSNI particle without its relaxation time. A host calls it to tell such a refusal from
-  an increment that failed and may succeed with a smaller size.
+  is: a deactivated one, or a V-NSNI particle without its properties. A host calls it to tell such a refusal from an
+  increment that failed and may succeed with a smaller size.
 - `ParticleSQCNIxNSNI< SQCNIParticle, StressGradient >`: one class stabilizes the SQCNI particles of every family, and
   the method is its template parameter, `NSNI::StoredStressGradient` or `NSNI::ViscousStressGradient`
-  (`MarmotNSNIStressGradient.h`). The state variables `NSNI stress gradient` and `NSNI work` are available for output.
-  Documentation: the page "Naturally Stabilized Nodal Integration" (Features).
+  (`MarmotNSNIStressGradient.h`). The state variables `NSNI stress gradient`, `NSNI work` and `NSNI tangent` are
+  available for output. Documentation: the page "Naturally Stabilized Nodal Integration" (Features).
 - `StiffnessVisitor::setNumberOfDampedRowsPerNode()`: a stabilized particle says in which rows its stabilization is a
   damping and not a stiffness, and `addBoundOfAbsoluteStiffnessTimes()` returns the bounds of the two separately, since
   they enter the critical time step differently.

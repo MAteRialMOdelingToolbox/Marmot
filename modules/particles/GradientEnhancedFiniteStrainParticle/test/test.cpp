@@ -180,7 +180,8 @@ namespace {
            double                       volume,
            const std::string&           materialName       = "GRADIENTENHANCEDCOMPRESSIBLENEOHOOKEDAMAGE",
            const std::vector< double >& materialProperties = matProps,
-           std::optional< double >      nsniRelaxationTime = 1.0 )
+           std::optional< double >      nsniRelaxationTime = 1.0,
+           std::optional< double >      nsniCurrentTangent = 0.0 )
     {
       particle.reset(
         Marmot::Registry::ParticleFactory::createParticle( name,
@@ -196,8 +197,7 @@ namespace {
       particle->assignStateVars( stateVars.data(), static_cast< int >( stateVars.size() ) );
       particle->initializeYourself();
       // a relaxation time of V-NSNI as long as the tests' increments
-      if ( nsniRelaxationTime && name.find( "xVNSNI" ) != std::string::npos )
-        particle->setProperty( "NSNI relaxation time", &*nsniRelaxationTime );
+      setPropertiesOfVNSNI( *particle, nsniRelaxationTime, nsniCurrentTangent );
       assignKernels();
     }
 
@@ -917,6 +917,20 @@ namespace {
       },
       velocities,
       edge / std::sqrt( ( 3500. + 4. / 3. * 1500. ) / matProps[5] ) );
+
+    // in the time 1 the material softens
+    checkMaterialTangentOfTheDamping< nDim, Setup< nDim > >(
+      name,
+      [&]( std::optional< double > currentTangent ) {
+        return std::make_unique< Setup< nDim > >( name,
+                                                  vertices( shape ),
+                                                  volume( shape ),
+                                                  softeningMaterialName,
+                                                  matProps,
+                                                  1.0,
+                                                  currentTangent );
+      },
+      velocities );
   }
 
   // The stabilization of the averaging is measured as the difference between the residuals of the V-NSNI particle and

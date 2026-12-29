@@ -347,6 +347,9 @@ Particle properties (``setProperties`` in this order, or ``setProperty`` by name
    * - ``NSNI relaxation time``
      - V-NSNI particles only, see :doc:`naturallystabilizednodalintegration`
      - :math:`h/c` in the explicit scheme; to be set for the implicit scheme
+   * - ``NSNI current tangent``
+     - V-NSNI particles only, see :doc:`naturallystabilizednodalintegration`
+     - 1 in the explicit scheme; to be set for the implicit scheme
 
 The state variables are those of the :doc:`gradientenhancedfinitestrainmaterialpoint` (including the material). The
 Quad / Hexa particles append the ``vertex displacements`` of the particle geometry and the ``smoothing vertex

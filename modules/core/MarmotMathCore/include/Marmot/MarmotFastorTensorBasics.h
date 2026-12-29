@@ -207,6 +207,7 @@ namespace Marmot::Math::Tensors {
     using MJKL   = Fastor::Index< M_, J_, K_, L_ >;
     using MK     = Fastor::Index< M_, K_ >;
     using ML     = Fastor::Index< M_, L_ >;
+    using Ml     = Fastor::Index< M_, l_ >;
     using MNL    = Fastor::Index< M_, N_, L_ >;
     using MPm    = Fastor::Index< M_, P_, m_ >;
     using Mi     = Fastor::Index< M_, i_ >;
@@ -253,6 +254,7 @@ namespace Marmot::Math::Tensors {
     using klmnop = Fastor::Index< k_, l_, m_, n_, o_, p_ >;
     using ijl    = Fastor::Index< i_, j_, l_ >;
     using ijm    = Fastor::Index< i_, j_, m_ >;
+    using ijml   = Fastor::Index< i_, j_, m_, l_ >;
     using ijmn   = Fastor::Index< i_, j_, m_, n_ >;
     using ijnk   = Fastor::Index< i_, j_, n_, k_ >;
     using ijnm   = Fastor::Index< i_, j_, n_, m_ >;
