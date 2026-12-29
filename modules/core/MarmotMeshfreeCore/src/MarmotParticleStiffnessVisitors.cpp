@@ -151,6 +151,10 @@ namespace Marmot::Discretizations::Meshfree {
     constexpr int n = nDofPerNode;
     using Block     = Eigen::Map< const Eigen::Matrix< double, n, n > >;
     using Rows      = Eigen::Array< double, n, 1 >; // one value per row of the node
+    // The gradient factors of all rows are taken at once, filled up with zero rows to a multiple of four: as many
+    // numbers as a processor commonly takes in one instruction. Without them, e.g. three rows are slower than one by
+    // one.
+    constexpr int nFilledUp = ( n + 3 ) / 4 * 4;
     // block l of a derivative, in the layout of StiffnessVisitor
     const auto block = []( const double* derivative, int l ) { return Block( derivative + n * n * l ); };
 
@@ -159,17 +163,18 @@ namespace Marmot::Discretizations::Meshfree {
     // gradient factor for a nonlocal column, and only the stabilization has second-gradient factors): a zero factor
     // adds zero.
     for ( int k = 0; k < n; k++ ) {
-      const Rows                       a = block( df_dIncrement, 0 ).col( k );
-      Eigen::Matrix< double, n, nDim > b;
+      const Rows a = block( df_dIncrement, 0 ).col( k );
+
+      Eigen::Matrix< double, nFilledUp, nDim > b = Eigen::Matrix< double, nFilledUp, nDim >::Zero();
       for ( int l = 0; l < nDim; l++ )
-        b.col( l ) = block( df_dIncrementGradient, l ).col( k );
-      Eigen::Matrix< double, n, nSym > h = Eigen::Matrix< double, n, nSym >::Zero();
+        b.col( l ).template head< n >() = block( df_dIncrementGradient, l ).col( k );
+      Eigen::Matrix< double, nFilledUp, nSym > h = Eigen::Matrix< double, nFilledUp, nSym >::Zero();
       if ( _withSecondGradients )
         for ( int l = 0, s = 0; l < nDim; l++ )
           for ( int m = l; m < nDim; m++, s++ ) {
-            h.col( s ) = block( df_dIncrementSecondGradient, l * nDim + m ).col( k );
+            h.col( s ).template head< n >() = block( df_dIncrementSecondGradient, l * nDim + m ).col( k );
             if ( m != l )
-              h.col( s ) += block( df_dIncrementSecondGradient, m * nDim + l ).col( k );
+              h.col( s ).template head< n >() += block( df_dIncrementSecondGradient, m * nDim + l ).col( k );
           }
 
       for ( int c = 0; c < _nColumns; c++ ) {
@@ -177,10 +182,11 @@ namespace Marmot::Discretizations::Meshfree {
         if ( !moments.active )
           continue;
         double* boundOfNode = _bound + c * _nDof + n * A;
-        Eigen::Map< Rows >( boundOfNode ) += a.abs() * moments.sumOfValues + moments.ofGradients.boundOfRows( b );
+        Eigen::Map< Rows >( boundOfNode ) += a.abs() * moments.sumOfValues +
+                                             moments.ofGradients.boundOfRows( b ).template head< n >();
         if ( _withSecondGradients ) {
           double*    boundOfDampingOfNode = _boundOfDamping + c * _nDof + n * A;
-          const Rows ofSecondGradients    = moments.ofSecondGradients.boundOfRows( h );
+          const Rows ofSecondGradients    = moments.ofSecondGradients.boundOfRows( h ).template head< n >();
           for ( int i = 0; i < n; i++ )
             if ( i < _nDampedRows ) // described as C / dT
               boundOfDampingOfNode[i] += _dT * ofSecondGradients( i );
