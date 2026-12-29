@@ -24,7 +24,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="51" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="51" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="73" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="73" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -40,7 +40,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="88" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="88" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="117" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="117" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1ac0a26436b31169abc7639672a55602b2" prot="private" static="no" mutable="no">
         <type>const double</type>
@@ -54,7 +54,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="88" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="88" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="117" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="117" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1ad10a18dbbd1a4f928223394dd9d0ddf0" prot="private" static="no" mutable="no">
         <type>const double</type>
@@ -68,7 +68,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="88" column="50" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="88" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="117" column="50" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="117" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1a0a45eecd3ea6dd3d2876e3b95dbd7a1f" prot="private" static="no" mutable="no">
         <type>const double</type>
@@ -82,7 +82,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="88" column="64" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="88" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="117" column="64" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="117" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1a24d982f111a99bac962445d2baae95a9" prot="private" static="no" mutable="no">
         <type>const int</type>
@@ -96,7 +96,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="89" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="89" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="118" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="118" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1a4d3f33d60ff4f48a8e7e79d354dbc5bc" prot="private" static="no" mutable="no">
         <type>double</type>
@@ -110,7 +110,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="91" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="91" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="120" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="120" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1ac1fd1c3b768e21af1e6b01d8bc021d3e" prot="private" static="no" mutable="no">
         <type>double</type>
@@ -124,7 +124,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="92" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="92" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="121" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="121" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1affb724ab257e3436cab97cc6e45b4e07" prot="private" static="no" mutable="no">
         <type>int</type>
@@ -138,7 +138,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="93" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="93" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="122" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="122" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1a2cb3d06d41d0fa7dd2dee369bc4744eb" prot="private" static="no" mutable="no">
         <type>const Marmot::Math::Matrix6d &amp;</type>
@@ -152,7 +152,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="95" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="95" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="124" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="124" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1ac3ce687190c79de889edb392124d35e5" prot="private" static="no" mutable="no">
         <type><ref refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1a152238b04bf2ddbbe0d14317a6c7109d" kindref="member">TangentSizedMatrix</ref></type>
@@ -166,7 +166,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="97" column="24" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="97" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="126" column="24" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="126" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -217,7 +217,7 @@
 <parametername>minimumStepSize</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Minimum allowable sub-step size; triggers a warning if reached. </para>
+<para>Minimum allowable sub-step size; <ref refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1a7032c212920af289a49979ac70dfedd5" kindref="member">decreaseSubstepSize()</ref> fails below it. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -257,7 +257,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="62" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="103" bodyend="122"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="84" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="132" bodyend="151"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1a7404cef5ccb0bccd120c48cfff404f59" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -272,7 +272,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="70" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="125" bodyend="129"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="92" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="154" bodyend="158"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1afd9db301044ccdeb545874db8a8184c4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -287,22 +287,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="73" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="132" bodyend="145"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="95" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="161" bodyend="174"/>
       </memberdef>
-      <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1a7032c212920af289a49979ac70dfedd5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1a7032c212920af289a49979ac70dfedd5" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>bool Marmot::ContinuumMechanics::Algorithms::PerezFougetSubstepper&lt; n &gt;::decreaseSubstepSize</definition>
         <argsstring>()</argsstring>
         <name>decreaseSubstepSize</name>
         <qualifiedname>Marmot::ContinuumMechanics::Algorithms::PerezFougetSubstepper::decreaseSubstepSize</qualifiedname>
         <briefdescription>
-<para>decrease the subincrement size </para>
+<para>Reject the current subincrement: take back its progress and reduce the size of the next one. </para>
         </briefdescription>
         <detaileddescription>
+<para>The substepper does not know the stress and the state variables; the caller restores them to the last accepted subincrement. <simplesect kind="return"><para>false if the reduced size falls below the minimum step size: the subincrementation has failed, and the caller must stop. True otherwise: the caller continues with <ref refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1afd9db301044ccdeb545874db8a8184c4" kindref="member">getNextSubstep()</ref>. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="76" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="148" bodyend="159"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="105" column="11" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="177" bodyend="185"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1a8d0cec9746746ff46f185d48e1401bac" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -317,7 +320,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="79" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="162" bodyend="165"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="108" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="188" bodyend="191"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1a02163cf150b153e1b11e7e33fe1ba779" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -336,7 +339,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="82" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="168" bodyend="177"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="111" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="194" bodyend="203"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1a9f6a4731f36a106c7fc916c5380b60cb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Marmot::Math::Matrix6d</type>
@@ -351,14 +354,31 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="85" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="180" bodyend="183"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="114" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="206" bodyend="209"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>Sub-stepper for linear-elastic/elastoplastic materials using an implicit return-mapping. </para>
     </briefdescription>
     <detaileddescription>
-<para>Implements the Pérez–Fouget (CPPM) sub-stepping strategy. The consistent algorithmic tangent is assembled incrementally via sub-step contributions.</para>
+<para>Implements the Pérez-Foguet (CPPM) sub-stepping strategy: if the return mapping does not converge for the whole strain increment, the increment is split into subincrements. Their size is controlled by the convergence of the return mapping, not by an estimate of the integration error (for the latter, see <ref refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper" kindref="compound">AdaptiveSubstepper</ref>). The consistent algorithmic tangent is assembled from the contributions of the subincrements.</para>
+<para>The substepper only keeps track of the progress, the subincrement size and the tangent. The loop, the stress and the state variables belong to the material: <programlisting><codeline><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(<sp/>!substepper.isFinished()<sp/>)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>fraction<sp/>=<sp/>substepper.getNextSubstep();<sp/></highlight><highlight class="comment">//<sp/>of<sp/>the<sp/>strain<sp/>increment</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>return<sp/>mapping<sp/>for<sp/>fraction<sp/>*<sp/>dStrain,<sp/>starting<sp/>from<sp/>the<sp/>last<sp/>accepted<sp/>stress<sp/>and<sp/>state<sp/>variables</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>!converged<sp/>)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>!substepper.decreaseSubstepSize()<sp/>)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>StressUpdateFailed(<sp/></highlight><highlight class="stringliteral">&quot;minimum<sp/>subincrement<sp/>size<sp/>reached&quot;</highlight><highlight class="normal"><sp/>);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;<sp/></highlight><highlight class="comment">//<sp/>the<sp/>last<sp/>accepted<sp/>stress<sp/>and<sp/>state<sp/>variables<sp/>are<sp/>unchanged:<sp/>try<sp/>the<sp/>smaller<sp/>size</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>accept<sp/>the<sp/>new<sp/>stress<sp/>and<sp/>state<sp/>variables</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>substepper.finishSubstep(<sp/>dXdY<sp/>);<sp/></highlight><highlight class="comment">//<sp/>or<sp/>finishElasticSubstep(),<sp/>if<sp/>the<sp/>subincrement<sp/>is<sp/>elastic</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+<codeline><highlight class="normal">dStress_dStrain<sp/>=<sp/>substepper.consistentStiffness();</highlight></codeline>
+</programlisting></para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>nSizeMatTangent</parametername>
@@ -370,7 +390,7 @@
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="47" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="47" bodyend="98"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" line="69" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h" bodystart="69" bodyend="127"/>
     <listofallmembers>
       <member refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1a2cb3d06d41d0fa7dd2dee369bc4744eb" prot="private" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Algorithms::PerezFougetSubstepper</scope><name>Cel</name></member>
       <member refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1a9f6a4731f36a106c7fc916c5380b60cb" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Algorithms::PerezFougetSubstepper</scope><name>consistentStiffness</name></member>

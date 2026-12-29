@@ -909,6 +909,52 @@
         </inbodydescription>
         <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotVoigt.h" line="479" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotVoigt.h" bodystart="479" bodyend="494"/>
       </memberdef>
+      <memberdef kind="function" id="_marmot_voigt_8h_1acfd5afecf1e2bc9cdc168f5e32915801" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>Eigen::Matrix&lt; T, 6, 1 &gt;</type>
+        <definition>Eigen::Matrix&lt; T, 6, 1 &gt; Marmot::ContinuumMechanics::Voigt::deviatoricPart</definition>
+        <argsstring>(const Eigen::Matrix&lt; T, 6, 1 &gt; &amp;voigt)</argsstring>
+        <name>deviatoricPart</name>
+        <qualifiedname>Marmot::ContinuumMechanics::Voigt::deviatoricPart</qualifiedname>
+        <param>
+          <type>const Eigen::Matrix&lt; T, 6, 1 &gt; &amp;</type>
+          <declname>voigt</declname>
+        </param>
+        <briefdescription>
+<para>Computes the deviatoric part of a stress or strain tensor in Voigt notation. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The mean of the normal components is subtracted from each of them; the shear components are kept, so that the result is the deviatoric part of a stress in Voigt notation, and of a strain with engineering shear components:   <formula id="308">\[  \boldsymbol{s} = \boldsymbol{\sigma} - \tfrac{1}{3} \operatorname{tr}(\boldsymbol{\sigma}) \boldsymbol{I}
+\]</formula> Equal to <computeroutput>IDev * voigt</computeroutput>, written out as the definition. <parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scalar type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>voigt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>6-component stress or strain vector in Voigt notation. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The deviatoric part in the same Voigt notation. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotVoigt.h" line="511" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotVoigt.h" bodystart="511" bodyend="518"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>

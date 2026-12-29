@@ -119,7 +119,7 @@
 <para>Evaluate the Post-Widder formula of order <formula id="23">$k$</formula>. </para>
         </briefdescription>
         <detaileddescription>
-<para>Computes <formula id="446">$\pm \frac{(-k\tau)^k}{(k-1)!} \, f^{(k)}(k\tau)$</formula>, with the derivative of order <formula id="23">$k$</formula> obtained by automatic differentiation.</para>
+<para>Computes <formula id="451">$\pm \frac{(-k\tau)^k}{(k-1)!} \, f^{(k)}(k\tau)$</formula>, with the derivative of order <formula id="23">$k$</formula> obtained by automatic differentiation.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>k</parametername>
@@ -154,7 +154,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>the value of the approximated spectrum at <formula id="447">$\tau$</formula> </para>
+<simplesect kind="return"><para>the value of the approximated spectrum at <formula id="452">$\tau$</formula> </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -184,7 +184,7 @@
 <para>Generate logarithmically spaced relaxation or retardation times. </para>
         </briefdescription>
         <detaileddescription>
-<para>The times are <formula id="448">$\tau_i = \mathrm{min} \cdot \mathrm{spacing}^i$</formula> for <formula id="449">$i = 0, \dots, n-1$</formula>.</para>
+<para>The times are <formula id="453">$\tau_i = \mathrm{min} \cdot \mathrm{spacing}^i$</formula> for <formula id="454">$i = 0, \dots, n-1$</formula>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">n</parametername>
@@ -244,7 +244,7 @@
 <para>Compute the integration factors of the exponential algorithm for a Maxwell or Kelvin unit. </para>
         </briefdescription>
         <detaileddescription>
-<para>With <formula id="450">$x = \Delta t / \tau$</formula> the factors are <formula id="451">$\beta = e^{-x}$</formula> and <formula id="452">$\lambda = (1 - \beta) / x$</formula>. For very small and very large <formula id="453">$x$</formula> the limiting expressions are used (Jirasek and Bazant).</para>
+<para>With <formula id="455">$x = \Delta t / \tau$</formula> the factors are <formula id="456">$\beta = e^{-x}$</formula> and <formula id="457">$\lambda = (1 - \beta) / x$</formula>. For very small and very large <formula id="458">$x$</formula> the limiting expressions are used (Jirasek and Bazant).</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">dT</parametername>

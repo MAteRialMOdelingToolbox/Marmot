@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="126" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="126" bodyend="126"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="140" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="140" bodyend="140"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-type">
@@ -64,7 +64,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="54" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="54" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="55" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="55" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a3a39ed30a7d074c71105f90857472527" prot="public" static="no">
         <type>Eigen::Matrix&lt; double, nIntegrationDependentStateVars, 1 &gt;</type>
@@ -79,7 +79,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="56" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="56" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="57" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="57" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -95,7 +95,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="105" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="105" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="119" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="119" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1aa2fd2c6b1a5be47131ab862b6b92e95e" prot="private" static="no" mutable="no">
         <type>const double</type>
@@ -109,7 +109,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="105" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="105" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="119" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="119" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a3e809c47a6a47b853f4ea3a305ac76df" prot="private" static="no" mutable="no">
         <type>const double</type>
@@ -123,7 +123,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="105" column="50" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="105" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="119" column="50" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="119" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a42ce1ff9b1979fa91b76e385f73c3f5b" prot="private" static="no" mutable="no">
         <type>const double</type>
@@ -137,7 +137,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="105" column="67" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="105" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="119" column="67" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="119" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a92cbd0536fd2994e5c0916f3d630e6bb" prot="private" static="no" mutable="no">
         <type>const double</type>
@@ -151,7 +151,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="105" column="83" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="105" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="119" column="83" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="119" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1accdeb417be14116fbb6fa8d9504855a4" prot="private" static="no" mutable="no">
         <type>const int</type>
@@ -165,7 +165,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="106" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="106" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="120" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="120" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1aba67085c80e9cef602fd2e1fb0181c0f" prot="private" static="no" mutable="no">
         <type>const bool</type>
@@ -179,7 +179,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="107" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="107" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="121" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="121" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1aaa83ccb0592639adcc4f9329d95c3169" prot="private" static="no" mutable="no">
         <type>double</type>
@@ -193,7 +193,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="109" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="109" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="123" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="123" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1ab4f6d42d162621ffd1610ae5cc3d7729" prot="private" static="no" mutable="no">
         <type>double</type>
@@ -207,7 +207,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="110" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="110" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="124" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="124" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1ae3e8a46235b6a1337a2747c0293a765a" prot="private" static="no" mutable="no">
         <type>int</type>
@@ -221,7 +221,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="111" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="111" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="125" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="125" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a8014c8d049f0d1fa6d2c66bbf4c723df" prot="private" static="no" mutable="no">
         <type>int</type>
@@ -235,7 +235,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="112" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="112" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="126" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="126" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a40b6401abdba9edd0e8b83b2d71d7542" prot="private" static="no" mutable="no">
         <type>Marmot::Math::Vector6d</type>
@@ -250,7 +250,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="115" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="115" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="129" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="129" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1ab303e334a92405d9b2d802f0243aeaab" prot="private" static="no" mutable="no">
         <type><ref refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a3a39ed30a7d074c71105f90857472527" kindref="member">IntegrationStateVector</ref></type>
@@ -264,7 +264,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="116" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="116" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="130" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="130" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a7b0b0fe8b56398f33b5d8a1a8984eeff" prot="private" static="no" mutable="no">
         <type><ref refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a784a53e75fb895c96eb453096d8cf512" kindref="member">TangentSizedMatrix</ref></type>
@@ -278,7 +278,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="117" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="117" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="131" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="131" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1aefb9f51b9f15fb72d63fd16ada37040d" prot="private" static="no" mutable="no">
         <type>Marmot::Math::Vector6d</type>
@@ -292,7 +292,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="120" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="120" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="134" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="134" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a36573acce1e4c74dadd4f43d03159f74" prot="private" static="no" mutable="no">
         <type>Marmot::Math::Vector6d</type>
@@ -306,7 +306,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="120" column="51" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="120" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="134" column="51" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="134" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a98224600c7094f2a51c409c46900aa41" prot="private" static="no" mutable="no">
         <type><ref refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a3a39ed30a7d074c71105f90857472527" kindref="member">IntegrationStateVector</ref></type>
@@ -320,7 +320,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="121" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="121" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="135" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="135" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1ac5345d74b2787c5b39c998ce5037e439" prot="private" static="no" mutable="no">
         <type><ref refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a3a39ed30a7d074c71105f90857472527" kindref="member">IntegrationStateVector</ref></type>
@@ -334,7 +334,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="121" column="50" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="121" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="135" column="50" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="135" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a164ee5b4d9d392c05f7a3c4c113bfb9a" prot="private" static="no" mutable="no">
         <type><ref refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a784a53e75fb895c96eb453096d8cf512" kindref="member">TangentSizedMatrix</ref></type>
@@ -348,7 +348,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="122" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="122" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="136" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="136" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1adf105b55f0e5e0de74368397f6ed8280" prot="private" static="no" mutable="no">
         <type><ref refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a784a53e75fb895c96eb453096d8cf512" kindref="member">TangentSizedMatrix</ref></type>
@@ -362,7 +362,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="122" column="62" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="122" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="136" column="62" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="136" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a72d6201f1a1a9119863abdc5308dfbf7" prot="private" static="no" mutable="no">
         <type><ref refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a784a53e75fb895c96eb453096d8cf512" kindref="member">TangentSizedMatrix</ref></type>
@@ -376,7 +376,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="124" column="24" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="124" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="138" column="24" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="138" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1ae536252489b9d9a6f7c05e0ae186da43" prot="private" static="no" mutable="no">
         <type>SubsteppingState</type>
@@ -390,7 +390,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="127" column="22" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="127" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="141" column="22" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="141" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -445,7 +445,7 @@
 <parametername>minimumStepSize</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Minimum allowable sub-step size; triggers a warning if reached. </para>
+<para>Minimum allowable sub-step size; rejecting a sub-step fails below it. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -493,7 +493,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="68" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="136" bodyend="170"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="69" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="150" bodyend="184"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a2cfaf4c2ce7d9cf03b3ddaee56ce463b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -516,7 +516,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="77" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="173" bodyend="178"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="78" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="187" bodyend="192"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a7259fcfbe3c6e6ac1ab904eff8cd5697" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -531,7 +531,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="79" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="181" bodyend="184"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="80" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="195" bodyend="198"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a8f858c5270df477c7ac4a411969a8fb7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -546,7 +546,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="81" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="187" bodyend="208"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="82" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="201" bodyend="222"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a5a65ee634aef332a449975c97409cc21" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -561,7 +561,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="83" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="423" bodyend="426"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="84" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="434" bodyend="437"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a341bcf3e6d3bb7a6f6b52de82ad29bcf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -588,7 +588,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="85" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="276" bodyend="350"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="86" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="284" bodyend="361"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a3cd5a6220708c505f2e5b0d67e578106" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -607,24 +607,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="89" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="353" bodyend="379"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="90" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="364" bodyend="390"/>
       </memberdef>
-      <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1ac4cb93e244f55adcd749d1f517ceda63" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1ac4cb93e244f55adcd749d1f517ceda63" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>bool Marmot::ContinuumMechanics::Algorithms::AdaptiveSubstepper&lt; n, nState &gt;::discardSubstep</definition>
         <argsstring>()</argsstring>
         <name>discardSubstep</name>
         <qualifiedname>Marmot::ContinuumMechanics::Algorithms::AdaptiveSubstepper::discardSubstep</qualifiedname>
         <briefdescription>
-<para>discard the current subincrement </para>
+<para>Reject the current subincrement, because its return mapping has not converged, and reduce the size of the next one by the scale-down factor. </para>
         </briefdescription>
         <detaileddescription>
+<para>If only a half step has failed, the result of the full step, which has converged before, is accepted instead. <simplesect kind="return"><para>false if the reduced size falls below the minimum step size: the subincrementation has failed, and the caller must stop. True otherwise: the caller continues with <ref refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a1de02648b2107ef7137e831bfe0a42ed" kindref="member">getConvergedProgress()</ref> and <ref refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a8f858c5270df477c7ac4a411969a8fb7" kindref="member">getNextSubstep()</ref>. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="91" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="233" bodyend="259"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="99" column="11" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="247" bodyend="270"/>
       </memberdef>
-      <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1ac4e643a31c99176bcc66e32ece40b976" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1ac4e643a31c99176bcc66e32ece40b976" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>bool Marmot::ContinuumMechanics::Algorithms::AdaptiveSubstepper&lt; n, nState &gt;::repeatSubstep</definition>
         <argsstring>(double decrementationFactor)</argsstring>
@@ -635,13 +638,25 @@
           <declname>decrementationFactor</declname>
         </param>
         <briefdescription>
-<para>repeat the current subincrement with a smaller step </para>
+<para>Reject the current subincrement and scale the size of the next one by a given factor. </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>decrementationFactor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Factor applied to the sub-step size. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>false if the reduced size falls below the minimum step size: the subincrementation has failed, and the caller must stop. True otherwise. </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="93" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="262" bodyend="273"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="107" column="11" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="273" bodyend="281"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a1de02648b2107ef7137e831bfe0a42ed" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -664,7 +679,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="96" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="210" bodyend="230"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="110" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="224" bodyend="244"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1aa143269a473ed518349ec999e423f0bb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Marmot::Math::Matrix6d</type>
@@ -679,7 +694,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="98" column="28"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="112" column="28"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a8766730dcffb12d0e51ec2f8efcecde6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -706,7 +721,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="100" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="382" bodyend="389"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="114" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="393" bodyend="400"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -722,7 +737,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="129" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="392" bodyend="402"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="143" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="403" bodyend="413"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a4004e279247b96be5a3fe97e834b4f6e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -736,7 +751,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="130" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="405" bodyend="421"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="144" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="416" bodyend="432"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -763,7 +778,7 @@
 </parameterlist>
 Reference: Matthias Neuner (2016), developed within the DK-CIM collaboration. </para>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="51" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="51" bodyend="131"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" line="52" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h" bodystart="52" bodyend="145"/>
     <listofallmembers>
       <member refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a822d87234d7499c80d7c75c33e8a1039" prot="private" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Algorithms::AdaptiveSubstepper</scope><name>acceptSubstepWithFullStepOnly</name></member>
       <member refid="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1ad1930fbfc17ab81eebc4bbd3ac89abd0" prot="public" virt="non-virtual"><scope>Marmot::ContinuumMechanics::Algorithms::AdaptiveSubstepper</scope><name>AdaptiveSubstepper</name></member>

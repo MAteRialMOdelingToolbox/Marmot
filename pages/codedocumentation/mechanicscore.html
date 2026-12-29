@@ -902,6 +902,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I00EN6Marmot18ContinuumMechanics5Voigt16voigtToStiffnessE21FourthOrderTensorTypeRK15VoigtMatrixType"><code class="docutils literal notranslate"><span class="pre">voigtToStiffness()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I_iEN6Marmot18ContinuumMechanics5Voigt21stressMatrixFromVoigtEN5Eigen6MatrixId4nDim4nDimEERKN5Eigen6MatrixIdF12VOIGTFROMDIM4nDimEXL1EEEE"><code class="docutils literal notranslate"><span class="pre">stressMatrixFromVoigt()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4I_iEN6Marmot18ContinuumMechanics5Voigt21voigtFromStrainMatrixEN5Eigen6MatrixIdF12VOIGTFROMDIM4nDimEXL1EEEERKN5Eigen6MatrixId4nDim4nDimEE"><code class="docutils literal notranslate"><span class="pre">voigtFromStrainMatrix()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4I0EN6Marmot18ContinuumMechanics5Voigt14deviatoricPartEN5Eigen6MatrixI1TXL6EEXL1EEEERKN5Eigen6MatrixI1TXL6EEXL1EEEE"><code class="docutils literal notranslate"><span class="pre">deviatoricPart()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot18ContinuumMechanics5Voigt19IndicesToVoigtIndexE"><code class="docutils literal notranslate"><span class="pre">IndicesToVoigtIndex</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot18ContinuumMechanics5Voigt1PE"><code class="docutils literal notranslate"><span class="pre">P</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6Marmot18ContinuumMechanics5Voigt4PInvE"><code class="docutils literal notranslate"><span class="pre">PInv</span></code></a></li>
@@ -1033,7 +1034,7 @@ Reference: Matthias Neuner (2016), developed within the DK-CIM collaboration. </
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>initialStepSize</strong> – Initial sub-step size as a fraction of the total increment (0, 1]. </p></li>
-<li><p><strong>minimumStepSize</strong> – Minimum allowable sub-step size; triggers a warning if reached. </p></li>
+<li><p><strong>minimumStepSize</strong> – Minimum allowable sub-step size; rejecting a sub-step fails below it. </p></li>
 <li><p><strong>maxScaleUpFactor</strong> – Maximum factor by which the sub-step size may be increased. </p></li>
 <li><p><strong>scaleDownFactor</strong> – Factor applied to the sub-step size when a sub-step is discarded. </p></li>
 <li><p><strong>integrationErrorTolerance</strong> – Richardson-extrapolation error threshold for accepting a sub-step. </p></li>
@@ -1083,13 +1084,27 @@ Reference: Matthias Neuner (2016), developed within the DK-CIM collaboration. </
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot18ContinuumMechanics10Algorithms18AdaptiveSubstepper14discardSubstepEv">
 <span id="_CPPv3N6Marmot18ContinuumMechanics10Algorithms18AdaptiveSubstepper14discardSubstepEv"></span><span id="_CPPv2N6Marmot18ContinuumMechanics10Algorithms18AdaptiveSubstepper14discardSubstepEv"></span><span id="Marmot::ContinuumMechanics::Algorithms::AdaptiveSubstepper::discardSubstep"></span><span class="target" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1ac4cb93e244f55adcd749d1f517ceda63"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">discardSubstep</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot18ContinuumMechanics10Algorithms18AdaptiveSubstepper14discardSubstepEv" title="Link to this definition"></a><br /></dt>
-<dd><p>discard the current subincrement </p>
+<dd><p>Reject the current subincrement, because its return mapping has not converged, and reduce the size of the next one by the scale-down factor. </p>
+<p>If only a half step has failed, the result of the full step, which has converged before, is accepted instead. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>false if the reduced size falls below the minimum step size: the subincrementation has failed, and the caller must stop. True otherwise: the caller continues with <a class="reference internal" href="#class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a1de02648b2107ef7137e831bfe0a42ed"><span class="std std-ref">getConvergedProgress()</span></a> and <a class="reference internal" href="#class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1a8f858c5270df477c7ac4a411969a8fb7"><span class="std std-ref">getNextSubstep()</span></a>. </p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot18ContinuumMechanics10Algorithms18AdaptiveSubstepper13repeatSubstepEd">
 <span id="_CPPv3N6Marmot18ContinuumMechanics10Algorithms18AdaptiveSubstepper13repeatSubstepEd"></span><span id="_CPPv2N6Marmot18ContinuumMechanics10Algorithms18AdaptiveSubstepper13repeatSubstepEd"></span><span id="Marmot::ContinuumMechanics::Algorithms::AdaptiveSubstepper::repeatSubstep__double"></span><span class="target" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_1ac4e643a31c99176bcc66e32ece40b976"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">repeatSubstep</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">decrementationFactor</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot18ContinuumMechanics10Algorithms18AdaptiveSubstepper13repeatSubstepEd" title="Link to this definition"></a><br /></dt>
-<dd><p>repeat the current subincrement with a smaller step </p>
+<dd><p>Reject the current subincrement and scale the size of the next one by a given factor. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>decrementationFactor</strong> – Factor applied to the sub-step size. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>false if the reduced size falls below the minimum step size: the subincrementation has failed, and the caller must stop. True otherwise. </p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -1312,7 +1327,7 @@ Reference: Matthias Neuner (2016), developed within the DK-CIM collaboration. </
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>initialStepSize</strong> – Initial sub-step size as a fraction of the total increment (0, 1]. </p></li>
-<li><p><strong>minimumStepSize</strong> – Minimum allowable sub-step size; triggers a warning if reached. </p></li>
+<li><p><strong>minimumStepSize</strong> – Minimum allowable sub-step size; rejecting a sub-step fails below it. </p></li>
 <li><p><strong>maxScaleUpFactor</strong> – Maximum factor by which the sub-step size may be increased. </p></li>
 <li><p><strong>scaleDownFactor</strong> – Factor applied to the sub-step size when a sub-step is discarded. </p></li>
 <li><p><strong>integrationErrorTolerance</strong> – Richardson-extrapolation error threshold for accepting a sub-step. </p></li>
@@ -1368,13 +1383,27 @@ Reference: Matthias Neuner (2016), developed within the DK-CIM collaboration. </
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot18ContinuumMechanics10Algorithms26AdaptiveSubstepperExplicit14discardSubstepEv">
 <span id="_CPPv3N6Marmot18ContinuumMechanics10Algorithms26AdaptiveSubstepperExplicit14discardSubstepEv"></span><span id="_CPPv2N6Marmot18ContinuumMechanics10Algorithms26AdaptiveSubstepperExplicit14discardSubstepEv"></span><span id="Marmot::ContinuumMechanics::Algorithms::AdaptiveSubstepperExplicit::discardSubstep"></span><span class="target" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_explicit_1afa6f5c36c3ecd53bbb4bb3a2568d3b0e"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">discardSubstep</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot18ContinuumMechanics10Algorithms26AdaptiveSubstepperExplicit14discardSubstepEv" title="Link to this definition"></a><br /></dt>
-<dd><p>discard the current subincrement </p>
+<dd><p>Reject the current subincrement, because its return mapping has not converged, and reduce the size of the next one by the scale-down factor. </p>
+<p>If only a half step has failed, the result of the full step, which has converged before, is accepted instead. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>false if the reduced size falls below the minimum step size: the subincrementation has failed, and the caller must stop. True otherwise: the caller continues with <a class="reference internal" href="#class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_explicit_1ab709800b8a608529cf8bf79c24aa9021"><span class="std std-ref">getConvergedProgress()</span></a> and <a class="reference internal" href="#class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_explicit_1abc6bfd5f5cb5b9e806804359db16eebf"><span class="std std-ref">getNextSubstep()</span></a>. </p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot18ContinuumMechanics10Algorithms26AdaptiveSubstepperExplicit13repeatSubstepEd">
 <span id="_CPPv3N6Marmot18ContinuumMechanics10Algorithms26AdaptiveSubstepperExplicit13repeatSubstepEd"></span><span id="_CPPv2N6Marmot18ContinuumMechanics10Algorithms26AdaptiveSubstepperExplicit13repeatSubstepEd"></span><span id="Marmot::ContinuumMechanics::Algorithms::AdaptiveSubstepperExplicit::repeatSubstep__double"></span><span class="target" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper_explicit_1a18fa787e9afa2f7bd9e997ba27cb7b6a"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">repeatSubstep</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">decrementationFactor</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot18ContinuumMechanics10Algorithms26AdaptiveSubstepperExplicit13repeatSubstepEd" title="Link to this definition"></a><br /></dt>
-<dd><p>repeat the current subincrement with a smaller step </p>
+<dd><p>Reject the current subincrement and scale the size of the next one by a given factor. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>decrementationFactor</strong> – Factor applied to the sub-step size. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>false if the reduced size falls below the minimum step size: the subincrementation has failed, and the caller must stop. True otherwise. </p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -3908,7 +3937,26 @@ n_{qp} \)</span>. </p></li>
 <dd><div class="docutils container">
 <em>#include &lt;<a class="reference internal" href="#_perez_fouget_substepper_mark_i_i_8h"><span class="std std-ref">PerezFougetSubstepperMarkII.h</span></a>&gt;</em></div>
 <p>Sub-stepper for linear-elastic/elastoplastic materials using an implicit return-mapping. </p>
-<p>Implements the Pérez–Fouget (CPPM) sub-stepping strategy. The consistent algorithmic tangent is assembled incrementally via sub-step contributions.</p>
+<p>Implements the Pérez-Foguet (CPPM) sub-stepping strategy: if the return mapping does not converge for the whole strain increment, the increment is split into subincrements. Their size is controlled by the convergence of the return mapping, not by an estimate of the integration error (for the latter, see <a class="reference internal" href="#class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_adaptive_substepper"><span class="std std-ref">AdaptiveSubstepper</span></a>). The consistent algorithmic tangent is assembled from the contributions of the subincrements.</p>
+<p>The substepper only keeps track of the progress, the subincrement size and the tangent. The loop, the stress and the state variables belong to the material: <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>while ( !substepper.isFinished() ) {
+const double fraction = substepper.getNextSubstep(); // of the strain increment
+
+// return mapping for fraction * dStrain, starting from the last accepted stress and state variables
+
+if ( !converged ) {
+if ( !substepper.decreaseSubstepSize() )
+throw StressUpdateFailed( "minimum subincrement size reached" );
+continue; // the last accepted stress and state variables are unchanged: try the smaller size
+  }
+
+// accept the new stress and state variables
+
+  substepper.finishSubstep( dXdY ); // or finishElasticSubstep(), if the subincrement is elastic
+}
+dStress_dStrain = substepper.consistentStiffness();
+</pre></div>
+</div>
+</p>
 <dl class="field-list simple">
 <dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>nSizeMatTangent</strong> – Size of the square material tangent matrix. </p>
@@ -3933,7 +3981,7 @@ n_{qp} \)</span>. </p></li>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>initialStepSize</strong> – Initial sub-step size as a fraction of the total increment (0, 1]. </p></li>
-<li><p><strong>minimumStepSize</strong> – Minimum allowable sub-step size; triggers a warning if reached. </p></li>
+<li><p><strong>minimumStepSize</strong> – Minimum allowable sub-step size; <a class="reference internal" href="#class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1a7032c212920af289a49979ac70dfedd5"><span class="std std-ref">decreaseSubstepSize()</span></a> fails below it. </p></li>
 <li><p><strong>scaleUpFactor</strong> – Factor by which the sub-step size is increased after <code class="docutils literal notranslate"><span class="pre">nPassesToIncrease</span></code> successes. </p></li>
 <li><p><strong>scaleDownFactor</strong> – Factor applied to the sub-step size when convergence fails. </p></li>
 <li><p><strong>nPassesToIncrease</strong> – Number of successful sub-steps before the step size may be increased. </p></li>
@@ -3958,7 +4006,13 @@ n_{qp} \)</span>. </p></li>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot18ContinuumMechanics10Algorithms21PerezFougetSubstepper19decreaseSubstepSizeEv">
 <span id="_CPPv3N6Marmot18ContinuumMechanics10Algorithms21PerezFougetSubstepper19decreaseSubstepSizeEv"></span><span id="_CPPv2N6Marmot18ContinuumMechanics10Algorithms21PerezFougetSubstepper19decreaseSubstepSizeEv"></span><span id="Marmot::ContinuumMechanics::Algorithms::PerezFougetSubstepper::decreaseSubstepSize"></span><span class="target" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1a7032c212920af289a49979ac70dfedd5"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">decreaseSubstepSize</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot18ContinuumMechanics10Algorithms21PerezFougetSubstepper19decreaseSubstepSizeEv" title="Link to this definition"></a><br /></dt>
-<dd><p>decrease the subincrement size </p>
+<dd><p>Reject the current subincrement: take back its progress and reduce the size of the next one. </p>
+<p>The substepper does not know the stress and the state variables; the caller restores them to the last accepted subincrement. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>false if the reduced size falls below the minimum step size: the subincrementation has failed, and the caller must stop. True otherwise: the caller continues with <a class="reference internal" href="#class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_1afd9db301044ccdeb545874db8a8184c4"><span class="std std-ref">getNextSubstep()</span></a>. </p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -4040,8 +4094,9 @@ n_{qp} \)</span>. </p></li>
 <span id="_CPPv3I_iEN6Marmot18ContinuumMechanics10Algorithms25PerezFougetSubstepperTimeE"></span><span id="_CPPv2I_iEN6Marmot18ContinuumMechanics10Algorithms25PerezFougetSubstepperTimeE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sizeMaterialState</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_time"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PerezFougetSubstepperTime</span></span></span><a class="headerlink" href="#_CPPv4I_iEN6Marmot18ContinuumMechanics10Algorithms25PerezFougetSubstepperTimeE" title="Link to this definition"></a><br /></dt>
 <dd><div class="docutils container">
 <em>#include &lt;<a class="reference internal" href="#_perez_fouget_substepper_time_8h"><span class="std std-ref">PerezFougetSubstepperTime.h</span></a>&gt;</em></div>
-<p>Pérez–Fouget sub-stepper with time-dependent elastic stiffness. </p>
+<p>Pérez-Foguet sub-stepper with time-dependent elastic stiffness. </p>
 <p>Compared to <a class="reference internal" href="#class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper"><span class="std std-ref">PerezFougetSubstepper</span></a>, this variant does not require the elastic stiffness <code class="docutils literal notranslate"><span class="pre">Cel</span></code> at construction time; instead it is passed explicitly to <code class="docutils literal notranslate"><span class="pre">extendConsistentTangent</span></code> at each sub-step.</p>
+<p>It is used in the loop shown at <a class="reference internal" href="#class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper"><span class="std std-ref">PerezFougetSubstepper</span></a>, with <code class="docutils literal notranslate"><span class="pre">extendConsistentTangent</span></code> in place of <code class="docutils literal notranslate"><span class="pre">finishSubstep</span></code> and <code class="docutils literal notranslate"><span class="pre">finishElasticSubstep</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>sizeMaterialState</strong> – Total size of the material state vector. </p>
@@ -4066,7 +4121,7 @@ n_{qp} \)</span>. </p></li>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>initialStepSize</strong> – Initial sub-step size as a fraction of the total increment (0, 1]. </p></li>
-<li><p><strong>minimumStepSize</strong> – Minimum allowable sub-step size; triggers a warning if reached. </p></li>
+<li><p><strong>minimumStepSize</strong> – Minimum allowable sub-step size; <a class="reference internal" href="#class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_time_1ad0f95f59ee073eb7f4756ca98ebc9275"><span class="std std-ref">decreaseSubstepSize()</span></a> fails below it. </p></li>
 <li><p><strong>scaleUpFactor</strong> – Factor by which the sub-step size is increased after <code class="docutils literal notranslate"><span class="pre">nPassesToIncrease</span></code> successes. </p></li>
 <li><p><strong>scaleDownFactor</strong> – Factor applied to the sub-step size when convergence fails. </p></li>
 <li><p><strong>nPassesToIncrease</strong> – Number of successful sub-steps before the step size may be increased. </p></li>
@@ -4096,7 +4151,13 @@ n_{qp} \)</span>. </p></li>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot18ContinuumMechanics10Algorithms25PerezFougetSubstepperTime19decreaseSubstepSizeEv">
 <span id="_CPPv3N6Marmot18ContinuumMechanics10Algorithms25PerezFougetSubstepperTime19decreaseSubstepSizeEv"></span><span id="_CPPv2N6Marmot18ContinuumMechanics10Algorithms25PerezFougetSubstepperTime19decreaseSubstepSizeEv"></span><span id="Marmot::ContinuumMechanics::Algorithms::PerezFougetSubstepperTime::decreaseSubstepSize"></span><span class="target" id="class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_time_1ad0f95f59ee073eb7f4756ca98ebc9275"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">decreaseSubstepSize</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot18ContinuumMechanics10Algorithms25PerezFougetSubstepperTime19decreaseSubstepSizeEv" title="Link to this definition"></a><br /></dt>
-<dd><p>decrease the next subincrement </p>
+<dd><p>Reject the current subincrement: take back its progress and reduce the size of the next one. </p>
+<p>The substepper does not know the stress and the state variables; the caller restores them to the last accepted subincrement. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>false if the reduced size falls below the minimum step size: the subincrementation has failed, and the caller must stop. True otherwise: the caller continues with <a class="reference internal" href="#class_marmot_1_1_continuum_mechanics_1_1_algorithms_1_1_perez_fouget_substepper_time_1a50a9fa25cd97c407724e989f516e58f9"><span class="std std-ref">getNextSubstep()</span></a>. </p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -6420,10 +6481,10 @@ The material properties are [E, nu, h, properties of the base material…]. Both
 <dt class="sig sig-object cpp" id="_CPPv4N6Marmot18ContinuumMechanics10Invariants24vonMisesEquivalentStrainERKN6Marmot4Math8Vector6dE">
 <span id="_CPPv3N6Marmot18ContinuumMechanics10Invariants24vonMisesEquivalentStrainERKN6Marmot4Math8Vector6dE"></span><span id="_CPPv2N6Marmot18ContinuumMechanics10Invariants24vonMisesEquivalentStrainERKN6Marmot4Math8Vector6dE"></span><span id="Marmot::ContinuumMechanics::Invariants::vonMisesEquivalentStrain__Marmot::Math::Vector6dCR"></span><span class="target" id="_marmot_voigt_8h_1af4423832d92663175b432e65acb004f8"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">vonMisesEquivalentStrain</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="mathcore.html#_CPPv4N6Marmot4MathE" title="Marmot::Math"><span class="n"><span class="pre">Math</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="mathcore.html#_CPPv4N6Marmot4Math8Vector6dE" title="Marmot::Math::Vector6d"><span class="n"><span class="pre">Vector6d</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">strain</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot18ContinuumMechanics10Invariants24vonMisesEquivalentStrainERKN6Marmot4Math8Vector6dE" title="Link to this definition"></a><br /></dt>
 <dd><p>Computes the equivalent von Mises strain. </p>
-<p>Based on the deviatoric strain tensor <span class="math notranslate nohighlight">\( e_{ij} \)</span>:   <div class="math notranslate nohighlight">
-\[  \varepsilon^\text{(eq)} = \sqrt{\tfrac{2}{3} \, e_{ij} e_{ij}}
+<p>Computed from the strain tensor <span class="math notranslate nohighlight">\( \varepsilon_{ij} \)</span> as it is passed:   <div class="math notranslate nohighlight">
+\[  \varepsilon^\text{(eq)} = \sqrt{\tfrac{2}{3} \, \varepsilon_{ij} \varepsilon_{ij}}
 \]</div>
- </p>
+ The deviatoric part is not taken here. The result is the von Mises equivalent strain only for a strain without a volumetric part, such as the plastic strain of von Mises plasticity; of any other strain, pass the deviatoric part (Voigt::deviatoricPart()). </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>strain</strong> – 6-component strain vector in Voigt notation. </p>
@@ -6645,9 +6706,12 @@ The material properties are [E, nu, h, properties of the base material…]. Both
 <span id="_CPPv3I0EN6Marmot18ContinuumMechanics10Invariants2J2ERKN5Eigen6MatrixI1TXL6EEXL1EEEE"></span><span id="_CPPv2I0EN6Marmot18ContinuumMechanics10Invariants2J2ERKN5Eigen6MatrixI1TX6EX1EEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="_marmot_voigt_8h_1a1311721d49d201ff80fa5d8e02618054"></span><a class="reference internal" href="#_CPPv4I0EN6Marmot18ContinuumMechanics10Invariants2J2E1TRKN5Eigen6MatrixI1TXL6EEXL1EEEE" title="Marmot::ContinuumMechanics::Invariants::J2::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">J2</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN6Marmot18ContinuumMechanics10Invariants2J2E1TRKN5Eigen6MatrixI1TXL6EEXL1EEEE" title="Marmot::ContinuumMechanics::Invariants::J2::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">6</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">stress</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN6Marmot18ContinuumMechanics10Invariants2J2E1TRKN5Eigen6MatrixI1TXL6EEXL1EEEE" title="Link to this definition"></a><br /></dt>
 <dd><p>Computes the second invariant <span class="math notranslate nohighlight">\( J_2 \)</span> of the deviatoric stress tensor. </p>
 <p>For the deviatoric stress tensor <span class="math notranslate nohighlight">\( \boldsymbol{s} \)</span>:   <div class="math notranslate nohighlight">
-\[  J_2 = \tfrac{1}{3} I_1^2 - I_2
+\[  J_2 = \tfrac{1}{2} \boldsymbol{s} : \boldsymbol{s} = \tfrac{1}{3} I_1^2 - I_2
 \]</div>
- </p>
+ In Voigt notation, this expands to:   <div class="math notranslate nohighlight">
+\[  J_2 = \tfrac{1}{2}\left( s_{11}^2 + s_{22}^2 + s_{33}^2 \right) + s_{12}^2 + s_{13}^2 + s_{23}^2
+\]</div>
+ since each shear component occurs twice in <span class="math notranslate nohighlight">\( \boldsymbol{s} : \boldsymbol{s} \)</span>. It is computed from the deviator, not from <span class="math notranslate nohighlight">\( I_1 \)</span> and <span class="math notranslate nohighlight">\( I_2 \)</span>: near the hydrostatic axis, the latter form subtracts two numbers of the order of the squared mean stress, and its rounding error swamps <span class="math notranslate nohighlight">\( J_2 \)</span>. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>T</strong> – Scalar type (e.g., double, float). </p>
@@ -6656,7 +6720,7 @@ The material properties are [E, nu, h, properties of the base material…]. Both
 <dd class="field-even"><p><strong>stress</strong> – 6-component stress vector in Voigt notation. </p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Value of the second deviatoric invariant <span class="math notranslate nohighlight">\( J_2 \)</span> (clamped to non-negative). </p>
+<dd class="field-odd"><p>Value of the second deviatoric invariant <span class="math notranslate nohighlight">\( J_2 \)</span>. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -6666,11 +6730,15 @@ The material properties are [E, nu, h, properties of the base material…]. Both
 <span id="_CPPv3N6Marmot18ContinuumMechanics10Invariants8J2StrainERKN6Marmot4Math8Vector6dE"></span><span id="_CPPv2N6Marmot18ContinuumMechanics10Invariants8J2StrainERKN6Marmot4Math8Vector6dE"></span><span id="Marmot::ContinuumMechanics::Invariants::J2Strain__Marmot::Math::Vector6dCR"></span><span class="target" id="_marmot_voigt_8h_1a04892908c47e33d476ba6754fefcda80"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">J2Strain</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="mathcore.html#_CPPv4N6Marmot4MathE" title="Marmot::Math"><span class="n"><span class="pre">Math</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="mathcore.html#_CPPv4N6Marmot4Math8Vector6dE" title="Marmot::Math::Vector6d"><span class="n"><span class="pre">Vector6d</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">strain</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N6Marmot18ContinuumMechanics10Invariants8J2StrainERKN6Marmot4Math8Vector6dE" title="Link to this definition"></a><br /></dt>
 <dd><p>Computes the second invariant <span class="math notranslate nohighlight">\( J^{(\varepsilon)}_2 \)</span> of the deviatoric strain tensor. </p>
 <p>For the deviatoric strain tensor <span class="math notranslate nohighlight">\( \boldsymbol{e} \)</span>:     <div class="math notranslate nohighlight">
-\[  J^{(\varepsilon)}_2 =
+\[  J^{(\varepsilon)}_2 = \tfrac{1}{2} \boldsymbol{e} : \boldsymbol{e} =
     \tfrac{1}{3} \left(I^{(\varepsilon)}_1\right)^2
     - I^{(\varepsilon)}_2
 \]</div>
- </p>
+ In Voigt notation, with the engineering shear strains <span class="math notranslate nohighlight">\( \gamma_{ij} = 2 e_{ij} \)</span>, this expands to:    <div class="math notranslate nohighlight">
+\[  J^{(\varepsilon)}_2 = \tfrac{1}{2}\left( e_{11}^2 + e_{22}^2 + e_{33}^2 \right)
+    + \tfrac{1}{4}\left( \gamma_{12}^2 + \gamma_{13}^2 + \gamma_{23}^2 \right)
+\]</div>
+ Computed from the deviator, as J2() is. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>strain</strong> – 6-component strain vector in Voigt notation. </p>
@@ -6686,9 +6754,9 @@ The material properties are [E, nu, h, properties of the base material…]. Both
 <span id="_CPPv3I0EN6Marmot18ContinuumMechanics10Invariants2J3ERKN5Eigen6MatrixI1TXL6EEXL1EEEE"></span><span id="_CPPv2I0EN6Marmot18ContinuumMechanics10Invariants2J3ERKN5Eigen6MatrixI1TX6EX1EEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="_marmot_voigt_8h_1ab88a2aac8b0b7dd8a948b74cddff2c0e"></span><a class="reference internal" href="#_CPPv4I0EN6Marmot18ContinuumMechanics10Invariants2J3E1TRKN5Eigen6MatrixI1TXL6EEXL1EEEE" title="Marmot::ContinuumMechanics::Invariants::J3::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">J3</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN6Marmot18ContinuumMechanics10Invariants2J3E1TRKN5Eigen6MatrixI1TXL6EEXL1EEEE" title="Marmot::ContinuumMechanics::Invariants::J3::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">6</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">stress</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN6Marmot18ContinuumMechanics10Invariants2J3E1TRKN5Eigen6MatrixI1TXL6EEXL1EEEE" title="Link to this definition"></a><br /></dt>
 <dd><p>Computes the third invariant <span class="math notranslate nohighlight">\( J_3 \)</span> of the deviatoric stress tensor. </p>
 <p>For the deviatoric stress tensor <span class="math notranslate nohighlight">\( \boldsymbol{s} \)</span>:   <div class="math notranslate nohighlight">
-\[  J_3 = \tfrac{2}{27} I_1^3 - \tfrac{1}{3} I_1 I_2 + I_3
+\[  J_3 = \det( \boldsymbol{s} ) = \tfrac{2}{27} I_1^3 - \tfrac{1}{3} I_1 I_2 + I_3
 \]</div>
- </p>
+ It is computed as the determinant of the deviator, for the reason given at J2(). </p>
 <dl class="field-list simple">
 <dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>T</strong> – Scalar type (e.g., double, float). </p>
@@ -8696,6 +8764,27 @@ k}}{E_\mu}C^\nu_{ijkl}\Delta\sigma_{kl}+\beta^{\mu ,k}\varepsilon^{ev,\mu, k}_{i
 </dl>
 </dd></dl>
 
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN6Marmot18ContinuumMechanics5Voigt14deviatoricPartEN5Eigen6MatrixI1TXL6EEXL1EEEERKN5Eigen6MatrixI1TXL6EEXL1EEEE">
+<span id="_CPPv3I0EN6Marmot18ContinuumMechanics5Voigt14deviatoricPartERKN5Eigen6MatrixI1TXL6EEXL1EEEE"></span><span id="_CPPv2I0EN6Marmot18ContinuumMechanics5Voigt14deviatoricPartERKN5Eigen6MatrixI1TX6EX1EEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="_marmot_voigt_8h_1acfd5afecf1e2bc9cdc168f5e32915801"></span><a class="reference internal" href="mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN6Marmot18ContinuumMechanics5Voigt14deviatoricPartEN5Eigen6MatrixI1TXL6EEXL1EEEERKN5Eigen6MatrixI1TXL6EEXL1EEEE" title="Marmot::ContinuumMechanics::Voigt::deviatoricPart::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">6</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deviatoricPart</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="mathcore.html#_CPPv45Eigen" title="Eigen"><span class="n"><span class="pre">Eigen</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Matrix</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN6Marmot18ContinuumMechanics5Voigt14deviatoricPartEN5Eigen6MatrixI1TXL6EEXL1EEEERKN5Eigen6MatrixI1TXL6EEXL1EEEE" title="Marmot::ContinuumMechanics::Voigt::deviatoricPart::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">6</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">voigt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN6Marmot18ContinuumMechanics5Voigt14deviatoricPartEN5Eigen6MatrixI1TXL6EEXL1EEEERKN5Eigen6MatrixI1TXL6EEXL1EEEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Computes the deviatoric part of a stress or strain tensor in Voigt notation. </p>
+<p>The mean of the normal components is subtracted from each of them; the shear components are kept, so that the result is the deviatoric part of a stress in Voigt notation, and of a strain with engineering shear components:   <div class="math notranslate nohighlight">
+\[  \boldsymbol{s} = \boldsymbol{\sigma} - \tfrac{1}{3} \operatorname{tr}(\boldsymbol{\sigma}) \boldsymbol{I}
+\]</div>
+ Equal to <code class="docutils literal notranslate"><span class="pre">IDev</span> <span class="pre">*</span> <span class="pre">voigt</span></code>, written out as the definition. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>T</strong> – Scalar type. </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>voigt</strong> – 6-component stress or strain vector in Voigt notation. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The deviatoric part in the same Voigt notation. </p>
+</dd>
+</dl>
+</dd></dl>
+
 </div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-variables">Variables</p>
@@ -9362,17 +9451,21 @@ The transformation convention used is:  <span class="math notranslate nohighligh
 <em>#include “Marmot/MarmotJournal.h”</em></div>
 <div class="docutils container">
 <em>#include “Marmot/MarmotTypedefs.h”</em></div>
+<div class="docutils container">
+<em>#include &lt;algorithm&gt;</em></div>
 <p>Include dependency graph for AdaptiveSubstepper.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-21e743060f8831807db9035dfa54b3e5f0a551e8.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-8ad4cfbe4287947573aff11b0afac37f1f30c30e.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
     &quot;1&quot; [label=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h&quot; tooltip=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepper.h&quot; fillcolor=&quot;#BFBFBF&quot;]
     &quot;2&quot; [label=&quot;Marmot/MarmotJournal.h&quot; tooltip=&quot;Marmot/MarmotJournal.h&quot;]
     &quot;3&quot; [label=&quot;Marmot/MarmotTypedefs.h&quot; tooltip=&quot;Marmot/MarmotTypedefs.h&quot;]
+    &quot;4&quot; [label=&quot;algorithm&quot; tooltip=&quot;algorithm&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -9386,17 +9479,21 @@ The transformation convention used is:  <span class="math notranslate nohighligh
 <em>#include “Marmot/MarmotJournal.h”</em></div>
 <div class="docutils container">
 <em>#include “Marmot/MarmotTypedefs.h”</em></div>
+<div class="docutils container">
+<em>#include &lt;algorithm&gt;</em></div>
 <p>Include dependency graph for AdaptiveSubstepperExplicit.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-c0048fb5c1600e0d00820a80c4d143bb3ebd7364.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-ae3be3b6170c56617cea0830e10eb70b66d285bf.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
     &quot;1&quot; [label=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepperExplicit.h&quot; tooltip=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/AdaptiveSubstepperExplicit.h&quot; fillcolor=&quot;#BFBFBF&quot;]
     &quot;2&quot; [label=&quot;Marmot/MarmotJournal.h&quot; tooltip=&quot;Marmot/MarmotJournal.h&quot;]
     &quot;3&quot; [label=&quot;Marmot/MarmotTypedefs.h&quot; tooltip=&quot;Marmot/MarmotTypedefs.h&quot;]
+    &quot;4&quot; [label=&quot;algorithm&quot; tooltip=&quot;algorithm&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
+    &quot;1&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
@@ -10843,52 +10940,44 @@ The transformation convention used is:  <span class="math notranslate nohighligh
 <dt class="sig sig-object cpp">
 <span class="target" id="_perez_fouget_substepper_explicit_mark_i_i_8h"></span><em><span class="pre">file</span></em> <span class="sig-name descname"><span class="pre">PerezFougetSubstepperExplicitMarkII.h</span></span></dt>
 <dd><div class="docutils container">
-<em>#include “Marmot/MarmotJournal.h”</em></div>
-<div class="docutils container">
 <em>#include “Marmot/MarmotTypedefs.h”</em></div>
 <p>Include dependency graph for PerezFougetSubstepperExplicitMarkII.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-0076d2a013b6b566ae4c0c40002a9285d5f37cad.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-0988fa5e74382374e2106194f5f49b30cfde77f4.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
     &quot;1&quot; [label=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperExplicitMarkII.h&quot; tooltip=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperExplicitMarkII.h&quot; fillcolor=&quot;#BFBFBF&quot;]
-    &quot;2&quot; [label=&quot;Marmot/MarmotJournal.h&quot; tooltip=&quot;Marmot/MarmotJournal.h&quot;]
-    &quot;3&quot; [label=&quot;Marmot/MarmotTypedefs.h&quot; tooltip=&quot;Marmot/MarmotTypedefs.h&quot;]
+    &quot;2&quot; [label=&quot;Marmot/MarmotTypedefs.h&quot; tooltip=&quot;Marmot/MarmotTypedefs.h&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
-<p>Sub-stepper for semi-explicit return-mapping algorithms (Pérez–Fouget algorithm, Mark II). </p>
+<p>Sub-stepper for semi-explicit return-mapping algorithms (Pérez-Foguet algorithm, Mark II). </p>
 </dd></dl>
 
 <dl>
 <dt class="sig sig-object cpp">
 <span class="target" id="_perez_fouget_substepper_mark_i_i_8h"></span><em><span class="pre">file</span></em> <span class="sig-name descname"><span class="pre">PerezFougetSubstepperMarkII.h</span></span></dt>
 <dd><div class="docutils container">
-<em>#include “Marmot/MarmotJournal.h”</em></div>
-<div class="docutils container">
 <em>#include “Marmot/MarmotMath.h”</em></div>
 <div class="docutils container">
 <em>#include “Marmot/MarmotTypedefs.h”</em></div>
 <p>Include dependency graph for PerezFougetSubstepperMarkII.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-244db26a1fb6d42059d7b96ac6d120141eb24e05.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-4a7705a82993193333084db4affd4261e6a9b1f2.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
     &quot;1&quot; [label=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h&quot; tooltip=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperMarkII.h&quot; fillcolor=&quot;#BFBFBF&quot;]
-    &quot;2&quot; [label=&quot;Marmot/MarmotJournal.h&quot; tooltip=&quot;Marmot/MarmotJournal.h&quot;]
-    &quot;3&quot; [label=&quot;Marmot/MarmotMath.h&quot; tooltip=&quot;Marmot/MarmotMath.h&quot;]
-    &quot;4&quot; [label=&quot;Marmot/MarmotTypedefs.h&quot; tooltip=&quot;Marmot/MarmotTypedefs.h&quot;]
+    &quot;2&quot; [label=&quot;Marmot/MarmotMath.h&quot; tooltip=&quot;Marmot/MarmotMath.h&quot;]
+    &quot;3&quot; [label=&quot;Marmot/MarmotTypedefs.h&quot; tooltip=&quot;Marmot/MarmotTypedefs.h&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
     &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
-<p>Sub-stepper for implicit return-mapping algorithms (Pérez–Fouget algorithm, Mark II). </p>
+<p>Sub-stepper for implicit return-mapping algorithms (Pérez-Foguet algorithm, Mark II). </p>
 </dd></dl>
 
 <dl>
@@ -10896,24 +10985,20 @@ The transformation convention used is:  <span class="math notranslate nohighligh
 <span class="target" id="_perez_fouget_substepper_time_8h"></span><em><span class="pre">file</span></em> <span class="sig-name descname"><span class="pre">PerezFougetSubstepperTime.h</span></span></dt>
 <dd><div class="docutils container">
 <em>#include “Marmot/MarmotTypedefs.h”</em></div>
-<div class="docutils container">
-<em>#include “Marmot/MarmotJournal.h”</em></div>
 <p>Include dependency graph for PerezFougetSubstepperTime.h:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-8fb41f9bda4fd933eb7c6bfe76d93ddfb92a7818.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-c1bb7be782a4cd110c203de282a23304fff75ad9.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
     &quot;1&quot; [label=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperTime.h&quot; tooltip=&quot;/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/PerezFougetSubstepperTime.h&quot; fillcolor=&quot;#BFBFBF&quot;]
-    &quot;3&quot; [label=&quot;Marmot/MarmotJournal.h&quot; tooltip=&quot;Marmot/MarmotJournal.h&quot;]
     &quot;2&quot; [label=&quot;Marmot/MarmotTypedefs.h&quot; tooltip=&quot;Marmot/MarmotTypedefs.h&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;include&quot;]
-    &quot;1&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;include&quot;]
 }" class="graphviz" /></div>
 </div>
 </figure>
-<p>Time-variant variant of the Pérez–Fouget sub-stepper. </p>
-<p>A modified version of the Pérez–Fouget sub-stepper that accounts for a time-variant elastic stiffness tensor <span class="math notranslate nohighlight">\( \mathbb{C}^\mathrm{el}(t_{n+1}) \)</span>. The algorithmic formulation is unchanged; the only difference is that the current elastic tangent must be supplied when extending the consistent tangent. </p>
+<p>Time-variant variant of the Pérez-Foguet sub-stepper. </p>
+<p>A modified version of the Pérez-Foguet sub-stepper that accounts for a time-variant elastic stiffness tensor <span class="math notranslate nohighlight">\( \mathbb{C}^\mathrm{el}(t_{n+1}) \)</span>. The algorithmic formulation is unchanged; the only difference is that the current elastic tangent must be supplied when extending the consistent tangent. </p>
 </dd></dl>
 
 <dl>

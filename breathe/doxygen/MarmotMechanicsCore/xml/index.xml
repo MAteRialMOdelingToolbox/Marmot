@@ -801,6 +801,7 @@
     <member refid="_marmot_voigt_8h_1a29b1737c112dc30aaec9e868504c2219" kind="function"><name>voigtToStiffness</name></member>
     <member refid="_marmot_voigt_8h_1adce683a5dd69af87b24130522e6a2352" kind="function"><name>stressMatrixFromVoigt</name></member>
     <member refid="_marmot_voigt_8h_1a8475b652c57e19040441472c6044e15a" kind="function"><name>voigtFromStrainMatrix</name></member>
+    <member refid="_marmot_voigt_8h_1acfd5afecf1e2bc9cdc168f5e32915801" kind="function"><name>deviatoricPart</name></member>
   </compound>
   <compound refid="namespace_marmot_1_1_continuum_mechanics_1_1_voigt_1_1_transformations" kind="namespace"><name>Marmot::ContinuumMechanics::Voigt::Transformations</name>
     <member refid="_marmot_voigt_8h_1a9ad31aa8d2f58bddb44abddfe11df69d" kind="function"><name>transformationMatrixStrainVoigt</name></member>

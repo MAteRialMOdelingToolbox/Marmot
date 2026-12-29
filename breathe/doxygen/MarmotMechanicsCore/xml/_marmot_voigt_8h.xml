@@ -393,265 +393,270 @@
 <codeline lineno="493"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&lt;&lt;<sp/>__PRETTY_FUNCTION__<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;:<sp/>invalid<sp/>dimension<sp/>specified&quot;</highlight><highlight class="normal"><sp/>);</highlight></codeline>
 <codeline lineno="494"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
 <codeline lineno="495"><highlight class="normal"></highlight></codeline>
-<codeline lineno="496"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Marmot::ContinuumMechanics::Voigt</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="497"><highlight class="normal"></highlight></codeline>
-<codeline lineno="498"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">Marmot::ContinuumMechanics::Invariants<sp/>{</highlight></codeline>
-<codeline lineno="499"><highlight class="normal"></highlight></codeline>
-<codeline lineno="513"><highlight class="normal"><sp/><sp/>Eigen::Vector3d<sp/>principalStrains(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
-<codeline lineno="514"><highlight class="normal"></highlight></codeline>
-<codeline lineno="528"><highlight class="normal"><sp/><sp/>Eigen::Vector3d<sp/>principalStresses(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="529"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>principal<sp/>strains<sp/>calculated<sp/>from<sp/>haigh<sp/>westergaard<sp/>strains<sp/>(<sp/>sorted<sp/>--&gt;<sp/>e1<sp/>&gt;<sp/>e2<sp/>&gt;<sp/>e3<sp/>)</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="530"><highlight class="normal"></highlight></codeline>
-<codeline lineno="562"><highlight class="normal"><sp/><sp/>Eigen::Vector3d<sp/>sortedPrincipalStrains(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
-<codeline lineno="563"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>principal<sp/>stressDirections<sp/>calculated<sp/>by<sp/>solving<sp/>eigenvalue<sp/>problem<sp/>(<sp/>!NOT<sp/>sorted!<sp/>)</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="564"><highlight class="normal"></highlight></codeline>
-<codeline lineno="578"><highlight class="normal"><sp/><sp/>Eigen::Matrix3d<sp/>principalStressesDirections(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="579"><highlight class="normal"></highlight></codeline>
-<codeline lineno="592"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>vonMisesEquivalentStress(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="593"><highlight class="normal"></highlight></codeline>
-<codeline lineno="604"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>vonMisesEquivalentStrain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
-<codeline lineno="605"><highlight class="normal"></highlight></codeline>
-<codeline lineno="617"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
-<codeline lineno="618"><highlight class="normal"><sp/><sp/>T<sp/>normStrain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>strain<sp/>)</highlight></codeline>
-<codeline lineno="619"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="620"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ContinuumMechanics::Voigt::voigtToStrain(<sp/>strain<sp/>).norm();</highlight></codeline>
-<codeline lineno="621"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="622"><highlight class="normal"></highlight></codeline>
-<codeline lineno="633"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>normStress(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="634"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Trace<sp/>of<sp/>compressive<sp/>strains</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="635"><highlight class="normal"></highlight></codeline>
-<codeline lineno="649"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>StrainVolumetricNegative(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
-<codeline lineno="650"><highlight class="normal"></highlight></codeline>
-<codeline lineno="667"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
-<codeline lineno="668"><highlight class="normal"><sp/><sp/>T<sp/>I1(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
-<codeline lineno="669"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="670"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>stress(<sp/>0<sp/>)<sp/>+<sp/>stress(<sp/>1<sp/>)<sp/>+<sp/>stress(<sp/>2<sp/>);</highlight></codeline>
-<codeline lineno="671"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="672"><highlight class="normal"></highlight></codeline>
-<codeline lineno="689"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>I1Strain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);<sp/></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="690"><highlight class="normal"></highlight></codeline>
-<codeline lineno="713"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
-<codeline lineno="714"><highlight class="normal"><sp/><sp/>T<sp/>I2(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
-<codeline lineno="715"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="716"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>s<sp/>=<sp/>stress;</highlight></codeline>
-<codeline lineno="717"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>s(<sp/>0<sp/>)<sp/>*<sp/>s(<sp/>1<sp/>)<sp/>+<sp/>s(<sp/>1<sp/>)<sp/>*<sp/>s(<sp/>2<sp/>)<sp/>+<sp/>s(<sp/>2<sp/>)<sp/>*<sp/>s(<sp/>0<sp/>)<sp/>-<sp/>s(<sp/>3<sp/>)<sp/>*<sp/>s(<sp/>3<sp/>)<sp/>-<sp/>s(<sp/>4<sp/>)<sp/>*<sp/>s(<sp/>4<sp/>)<sp/>-<sp/>s(<sp/>5<sp/>)<sp/>*<sp/>s(<sp/>5<sp/>);</highlight></codeline>
-<codeline lineno="718"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="719"><highlight class="normal"></highlight></codeline>
-<codeline lineno="738"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>I2Strain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
-<codeline lineno="739"><highlight class="normal"></highlight></codeline>
-<codeline lineno="760"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
-<codeline lineno="761"><highlight class="normal"><sp/><sp/>T<sp/>I3(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
-<codeline lineno="762"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="763"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>s<sp/>=<sp/>stress;</highlight></codeline>
-<codeline lineno="764"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>s(<sp/>0<sp/>)<sp/>*<sp/>s(<sp/>1<sp/>)<sp/>*<sp/>s(<sp/>2<sp/>)<sp/>+<sp/>2.<sp/>*<sp/>s(<sp/>3<sp/>)<sp/>*<sp/>s(<sp/>4<sp/>)<sp/>*<sp/>s(<sp/>5<sp/>)<sp/>-<sp/>s(<sp/>0<sp/>)<sp/>*<sp/>s(<sp/>5<sp/>)<sp/>*<sp/>s(<sp/>5<sp/>)<sp/>-</highlight></codeline>
-<codeline lineno="765"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s(<sp/>1<sp/>)<sp/>*<sp/>s(<sp/>4<sp/>)<sp/>*<sp/>s(<sp/>4<sp/>)<sp/>-<sp/>s(<sp/>2<sp/>)<sp/>*<sp/>s(<sp/>3<sp/>)<sp/>*<sp/>s(<sp/>3<sp/>);</highlight></codeline>
-<codeline lineno="766"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="767"><highlight class="normal"></highlight></codeline>
-<codeline lineno="778"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>I3Strain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
-<codeline lineno="779"><highlight class="normal"></highlight></codeline>
-<codeline lineno="791"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
-<codeline lineno="792"><highlight class="normal"><sp/><sp/>T<sp/>J2(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
-<codeline lineno="793"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="794"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>I1_<sp/>=<sp/>I1(<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="795"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>I2_<sp/>=<sp/>I2(<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="796"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>res<sp/>=<sp/>(<sp/>1.<sp/>/<sp/>3<sp/>)<sp/>*<sp/>I1_<sp/>*<sp/>I1_<sp/>-<sp/>I2_;</highlight></codeline>
-<codeline lineno="797"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Marmot::Math::Tensors::makeReal(<sp/>res<sp/>)<sp/>&gt;=<sp/>0<sp/>?<sp/>res<sp/>:<sp/>T(<sp/>0.0<sp/>);</highlight></codeline>
-<codeline lineno="798"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="799"><highlight class="normal"></highlight></codeline>
-<codeline lineno="812"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>J2Strain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
-<codeline lineno="813"><highlight class="normal"></highlight></codeline>
-<codeline lineno="825"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
-<codeline lineno="826"><highlight class="normal"><sp/><sp/>T<sp/>J3(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
-<codeline lineno="827"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="828"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>I1_<sp/>=<sp/>I1(<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="829"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>I2_<sp/>=<sp/>I2(<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="830"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>I3_<sp/>=<sp/>I3(<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="831"><highlight class="normal"></highlight></codeline>
-<codeline lineno="832"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(<sp/>2.<sp/>/<sp/>27<sp/>)<sp/>*<sp/>pow(<sp/>I1_,<sp/>3<sp/>)<sp/>-<sp/>(<sp/>1.<sp/>/<sp/>3<sp/>)<sp/>*<sp/>I1_<sp/>*<sp/>I2_<sp/>+<sp/>I3_;</highlight></codeline>
-<codeline lineno="833"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="834"><highlight class="normal"></highlight></codeline>
-<codeline lineno="847"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>J3Strain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
-<codeline lineno="848"><highlight class="normal"></highlight></codeline>
-<codeline lineno="861"><highlight class="normal"><sp/><sp/>std::pair&lt;<sp/>Eigen::Vector3d,<sp/>Eigen::Matrix&lt;<sp/>double,<sp/>3,<sp/>6<sp/>&gt;<sp/>&gt;<sp/>principalValuesAndDerivatives(</highlight></codeline>
-<codeline lineno="862"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>double,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>S<sp/>);</highlight></codeline>
-<codeline lineno="863"><highlight class="normal"></highlight></codeline>
-<codeline lineno="864"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Marmot::ContinuumMechanics::Invariants</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="865"><highlight class="normal"></highlight></codeline>
-<codeline lineno="866"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">Marmot::ContinuumMechanics::Invariants::Derivatives<sp/>{</highlight></codeline>
-<codeline lineno="867"><highlight class="normal"></highlight></codeline>
-<codeline lineno="868"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>derivatives<sp/>of<sp/>Haigh<sp/>Westergaard<sp/>stresses<sp/>with<sp/>respect<sp/>to<sp/>cauchy<sp/>stress<sp/>in<sp/>eng.<sp/>notation</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="869"><highlight class="normal"></highlight></codeline>
-<codeline lineno="879"><highlight class="normal"><sp/><sp/>Marmot::Math::Vector6d<sp/>dStressMean_dStress();</highlight></codeline>
-<codeline lineno="880"><highlight class="normal"></highlight></codeline>
-<codeline lineno="895"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
-<codeline lineno="896"><highlight class="normal"><sp/><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>dRho_dStress(<sp/>T<sp/>rho,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
-<codeline lineno="897"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="898"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>Marmot::Math::Tensors::makeReal(<sp/>rho<sp/>)<sp/>&lt;=<sp/>1e-16<sp/>)</highlight></codeline>
-<codeline lineno="899"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;::Zero();</highlight></codeline>
+<codeline lineno="510"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
+<codeline lineno="511"><highlight class="normal"><sp/><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>deviatoricPart(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>voigt<sp/>)</highlight></codeline>
+<codeline lineno="512"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="513"><highlight class="normal"><sp/><sp/><sp/><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>deviator<sp/>=<sp/>voigt;</highlight></codeline>
+<codeline lineno="514"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>mean<sp/><sp/><sp/><sp/><sp/>=<sp/>(<sp/>voigt(<sp/>0<sp/>)<sp/>+<sp/>voigt(<sp/>1<sp/>)<sp/>+<sp/>voigt(<sp/>2<sp/>)<sp/>)<sp/>/<sp/>3.;</highlight></codeline>
+<codeline lineno="515"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>3;<sp/>i++<sp/>)</highlight></codeline>
+<codeline lineno="516"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>deviator(<sp/>i<sp/>)<sp/>-=<sp/>mean;</highlight></codeline>
+<codeline lineno="517"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>deviator;</highlight></codeline>
+<codeline lineno="518"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="519"><highlight class="normal"></highlight></codeline>
+<codeline lineno="520"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Marmot::ContinuumMechanics::Voigt</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="521"><highlight class="normal"></highlight></codeline>
+<codeline lineno="522"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">Marmot::ContinuumMechanics::Invariants<sp/>{</highlight></codeline>
+<codeline lineno="523"><highlight class="normal"></highlight></codeline>
+<codeline lineno="537"><highlight class="normal"><sp/><sp/>Eigen::Vector3d<sp/>principalStrains(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
+<codeline lineno="538"><highlight class="normal"></highlight></codeline>
+<codeline lineno="552"><highlight class="normal"><sp/><sp/>Eigen::Vector3d<sp/>principalStresses(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="553"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>principal<sp/>strains<sp/>calculated<sp/>from<sp/>haigh<sp/>westergaard<sp/>strains<sp/>(<sp/>sorted<sp/>--&gt;<sp/>e1<sp/>&gt;<sp/>e2<sp/>&gt;<sp/>e3<sp/>)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="554"><highlight class="normal"></highlight></codeline>
+<codeline lineno="586"><highlight class="normal"><sp/><sp/>Eigen::Vector3d<sp/>sortedPrincipalStrains(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
+<codeline lineno="587"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>principal<sp/>stressDirections<sp/>calculated<sp/>by<sp/>solving<sp/>eigenvalue<sp/>problem<sp/>(<sp/>!NOT<sp/>sorted!<sp/>)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="588"><highlight class="normal"></highlight></codeline>
+<codeline lineno="602"><highlight class="normal"><sp/><sp/>Eigen::Matrix3d<sp/>principalStressesDirections(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="603"><highlight class="normal"></highlight></codeline>
+<codeline lineno="616"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>vonMisesEquivalentStress(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="617"><highlight class="normal"></highlight></codeline>
+<codeline lineno="631"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>vonMisesEquivalentStrain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
+<codeline lineno="632"><highlight class="normal"></highlight></codeline>
+<codeline lineno="644"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
+<codeline lineno="645"><highlight class="normal"><sp/><sp/>T<sp/>normStrain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>strain<sp/>)</highlight></codeline>
+<codeline lineno="646"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="647"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ContinuumMechanics::Voigt::voigtToStrain(<sp/>strain<sp/>).norm();</highlight></codeline>
+<codeline lineno="648"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="649"><highlight class="normal"></highlight></codeline>
+<codeline lineno="660"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>normStress(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="661"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Trace<sp/>of<sp/>compressive<sp/>strains</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="662"><highlight class="normal"></highlight></codeline>
+<codeline lineno="676"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>StrainVolumetricNegative(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
+<codeline lineno="677"><highlight class="normal"></highlight></codeline>
+<codeline lineno="694"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
+<codeline lineno="695"><highlight class="normal"><sp/><sp/>T<sp/>I1(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
+<codeline lineno="696"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="697"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>stress(<sp/>0<sp/>)<sp/>+<sp/>stress(<sp/>1<sp/>)<sp/>+<sp/>stress(<sp/>2<sp/>);</highlight></codeline>
+<codeline lineno="698"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="699"><highlight class="normal"></highlight></codeline>
+<codeline lineno="716"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>I1Strain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);<sp/></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="717"><highlight class="normal"></highlight></codeline>
+<codeline lineno="740"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
+<codeline lineno="741"><highlight class="normal"><sp/><sp/>T<sp/>I2(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
+<codeline lineno="742"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="743"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>s<sp/>=<sp/>stress;</highlight></codeline>
+<codeline lineno="744"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>s(<sp/>0<sp/>)<sp/>*<sp/>s(<sp/>1<sp/>)<sp/>+<sp/>s(<sp/>1<sp/>)<sp/>*<sp/>s(<sp/>2<sp/>)<sp/>+<sp/>s(<sp/>2<sp/>)<sp/>*<sp/>s(<sp/>0<sp/>)<sp/>-<sp/>s(<sp/>3<sp/>)<sp/>*<sp/>s(<sp/>3<sp/>)<sp/>-<sp/>s(<sp/>4<sp/>)<sp/>*<sp/>s(<sp/>4<sp/>)<sp/>-<sp/>s(<sp/>5<sp/>)<sp/>*<sp/>s(<sp/>5<sp/>);</highlight></codeline>
+<codeline lineno="745"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="746"><highlight class="normal"></highlight></codeline>
+<codeline lineno="765"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>I2Strain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
+<codeline lineno="766"><highlight class="normal"></highlight></codeline>
+<codeline lineno="787"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
+<codeline lineno="788"><highlight class="normal"><sp/><sp/>T<sp/>I3(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
+<codeline lineno="789"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="790"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>s<sp/>=<sp/>stress;</highlight></codeline>
+<codeline lineno="791"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>s(<sp/>0<sp/>)<sp/>*<sp/>s(<sp/>1<sp/>)<sp/>*<sp/>s(<sp/>2<sp/>)<sp/>+<sp/>2.<sp/>*<sp/>s(<sp/>3<sp/>)<sp/>*<sp/>s(<sp/>4<sp/>)<sp/>*<sp/>s(<sp/>5<sp/>)<sp/>-<sp/>s(<sp/>0<sp/>)<sp/>*<sp/>s(<sp/>5<sp/>)<sp/>*<sp/>s(<sp/>5<sp/>)<sp/>-</highlight></codeline>
+<codeline lineno="792"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s(<sp/>1<sp/>)<sp/>*<sp/>s(<sp/>4<sp/>)<sp/>*<sp/>s(<sp/>4<sp/>)<sp/>-<sp/>s(<sp/>2<sp/>)<sp/>*<sp/>s(<sp/>3<sp/>)<sp/>*<sp/>s(<sp/>3<sp/>);</highlight></codeline>
+<codeline lineno="793"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="794"><highlight class="normal"></highlight></codeline>
+<codeline lineno="805"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>I3Strain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
+<codeline lineno="806"><highlight class="normal"></highlight></codeline>
+<codeline lineno="826"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
+<codeline lineno="827"><highlight class="normal"><sp/><sp/>T<sp/>J2(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
+<codeline lineno="828"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="829"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>s<sp/>=<sp/>Voigt::deviatoricPart(<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="830"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0.5<sp/>*<sp/>(<sp/>s(<sp/>0<sp/>)<sp/>*<sp/>s(<sp/>0<sp/>)<sp/>+<sp/>s(<sp/>1<sp/>)<sp/>*<sp/>s(<sp/>1<sp/>)<sp/>+<sp/>s(<sp/>2<sp/>)<sp/>*<sp/>s(<sp/>2<sp/>)<sp/>)<sp/>+<sp/>s(<sp/>3<sp/>)<sp/>*<sp/>s(<sp/>3<sp/>)<sp/>+<sp/>s(<sp/>4<sp/>)<sp/>*<sp/>s(<sp/>4<sp/>)<sp/>+</highlight></codeline>
+<codeline lineno="831"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s(<sp/>5<sp/>)<sp/>*<sp/>s(<sp/>5<sp/>);</highlight></codeline>
+<codeline lineno="832"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="833"><highlight class="normal"></highlight></codeline>
+<codeline lineno="852"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>J2Strain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
+<codeline lineno="853"><highlight class="normal"></highlight></codeline>
+<codeline lineno="866"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
+<codeline lineno="867"><highlight class="normal"><sp/><sp/>T<sp/>J3(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
+<codeline lineno="868"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="869"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>I3(<sp/>Voigt::deviatoricPart(<sp/>stress<sp/>)<sp/>);</highlight></codeline>
+<codeline lineno="870"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="871"><highlight class="normal"></highlight></codeline>
+<codeline lineno="884"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>J3Strain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
+<codeline lineno="885"><highlight class="normal"></highlight></codeline>
+<codeline lineno="898"><highlight class="normal"><sp/><sp/>std::pair&lt;<sp/>Eigen::Vector3d,<sp/>Eigen::Matrix&lt;<sp/>double,<sp/>3,<sp/>6<sp/>&gt;<sp/>&gt;<sp/>principalValuesAndDerivatives(</highlight></codeline>
+<codeline lineno="899"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>double,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>S<sp/>);</highlight></codeline>
 <codeline lineno="900"><highlight class="normal"></highlight></codeline>
-<codeline lineno="901"><highlight class="normal"><sp/><sp/><sp/><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>s<sp/>=<sp/>Voigt::IDev<sp/>*<sp/>stress;</highlight></codeline>
-<codeline lineno="902"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>P<sp/>array<sp/>results<sp/>from<sp/>the<sp/>derivative<sp/>of<sp/>the<sp/>double<sp/>contraction<sp/>s:s<sp/>in<sp/>voigt<sp/>notation</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="903"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>T(<sp/>1.<sp/>/<sp/>rho<sp/>)<sp/>*<sp/>Voigt::P.array()<sp/>*<sp/>s.array();</highlight></codeline>
-<codeline lineno="904"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="910"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
-<codeline lineno="911"><highlight class="normal"><sp/><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>dRhoStrain_dStrain(<sp/>T<sp/>rhoStrain,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>strain<sp/>)</highlight></codeline>
-<codeline lineno="912"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="913"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>Marmot::Math::Tensors::makeReal(<sp/>rhoStrain<sp/>)<sp/>&lt;=<sp/>1e-16<sp/>)</highlight></codeline>
-<codeline lineno="914"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;::Zero();</highlight></codeline>
-<codeline lineno="915"><highlight class="normal"></highlight></codeline>
-<codeline lineno="916"><highlight class="normal"><sp/><sp/><sp/><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>e<sp/>=<sp/>Voigt::IDev<sp/>*<sp/>strain;</highlight></codeline>
-<codeline lineno="917"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>P<sp/>array<sp/>results<sp/>from<sp/>the<sp/>derivative<sp/>of<sp/>the<sp/>double<sp/>contraction<sp/>e:e<sp/>in<sp/>voigt<sp/>notation</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="918"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>T(<sp/>1.<sp/>/<sp/>rhoStrain<sp/>)<sp/>*<sp/>Voigt::PInv.array()<sp/>*<sp/>e.array();</highlight></codeline>
-<codeline lineno="919"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="920"><highlight class="normal"></highlight></codeline>
-<codeline lineno="927"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
-<codeline lineno="928"><highlight class="normal"><sp/><sp/>T<sp/>dTheta_dJ2(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="929"><highlight class="normal"></highlight></codeline>
-<codeline lineno="937"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
-<codeline lineno="938"><highlight class="normal"><sp/><sp/>T<sp/>dTheta_dJ3(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="939"><highlight class="normal"></highlight></codeline>
-<codeline lineno="948"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
-<codeline lineno="949"><highlight class="normal"><sp/><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>dJ2_dStress(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
-<codeline lineno="950"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="951"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Voigt::P.array()<sp/>*<sp/>(<sp/>Voigt::IDev<sp/>*<sp/>stress<sp/>).array();</highlight></codeline>
-<codeline lineno="952"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="953"><highlight class="normal"></highlight></codeline>
-<codeline lineno="962"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
-<codeline lineno="963"><highlight class="normal"><sp/><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>dJ3_dStress(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
-<codeline lineno="964"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="965"><highlight class="normal"><sp/><sp/><sp/><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>s<sp/>=<sp/>Voigt::IDev<sp/>*<sp/>stress;</highlight></codeline>
-<codeline lineno="966"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(<sp/>Voigt::P.array()<sp/>*</highlight></codeline>
-<codeline lineno="967"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Voigt::stressToVoigt&lt;<sp/>T<sp/>&gt;(<sp/>Voigt::voigtToStress(<sp/>s<sp/>)<sp/>*<sp/>Voigt::voigtToStress(<sp/>s<sp/>)<sp/>).array()<sp/>)</highlight></codeline>
-<codeline lineno="968"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.matrix()<sp/>-</highlight></codeline>
-<codeline lineno="969"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>2.<sp/>/<sp/>3.<sp/>*<sp/>Invariants::J2(<sp/>stress<sp/>)<sp/>*<sp/>Voigt::I;</highlight></codeline>
-<codeline lineno="970"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="971"><highlight class="normal"></highlight></codeline>
-<codeline lineno="981"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
-<codeline lineno="982"><highlight class="normal"><sp/><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>dTheta_dStress(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
-<codeline lineno="983"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="984"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>dThetadJ2<sp/>=<sp/>dTheta_dJ2(<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="985"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>dThetadJ3<sp/>=<sp/>dTheta_dJ3(<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="986"><highlight class="normal"></highlight></codeline>
-<codeline lineno="987"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>Math::isNaN(<sp/>dThetadJ2<sp/>)<sp/>||<sp/>Math::isNaN(<sp/>dThetadJ3<sp/>)<sp/>)</highlight></codeline>
-<codeline lineno="988"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;::Zero();</highlight></codeline>
-<codeline lineno="989"><highlight class="normal"></highlight></codeline>
-<codeline lineno="990"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>dThetadJ2<sp/>*<sp/>dJ2_dStress(<sp/>stress<sp/>)<sp/>+<sp/>dThetadJ3<sp/>*<sp/>dJ3_dStress(<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="991"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="992"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1001"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>dThetaStrain_dJ2Strain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
-<codeline lineno="1002"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1011"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>dThetaStrain_dJ3Strain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
-<codeline lineno="1012"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1022"><highlight class="normal"><sp/><sp/>Marmot::Math::Vector6d<sp/>dJ2Strain_dStrain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
+<codeline lineno="901"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Marmot::ContinuumMechanics::Invariants</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="902"><highlight class="normal"></highlight></codeline>
+<codeline lineno="903"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">Marmot::ContinuumMechanics::Invariants::Derivatives<sp/>{</highlight></codeline>
+<codeline lineno="904"><highlight class="normal"></highlight></codeline>
+<codeline lineno="905"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>derivatives<sp/>of<sp/>Haigh<sp/>Westergaard<sp/>stresses<sp/>with<sp/>respect<sp/>to<sp/>cauchy<sp/>stress<sp/>in<sp/>eng.<sp/>notation</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="906"><highlight class="normal"></highlight></codeline>
+<codeline lineno="916"><highlight class="normal"><sp/><sp/>Marmot::Math::Vector6d<sp/>dStressMean_dStress();</highlight></codeline>
+<codeline lineno="917"><highlight class="normal"></highlight></codeline>
+<codeline lineno="932"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
+<codeline lineno="933"><highlight class="normal"><sp/><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>dRho_dStress(<sp/>T<sp/>rho,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
+<codeline lineno="934"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="935"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>Marmot::Math::Tensors::makeReal(<sp/>rho<sp/>)<sp/>&lt;=<sp/>1e-16<sp/>)</highlight></codeline>
+<codeline lineno="936"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;::Zero();</highlight></codeline>
+<codeline lineno="937"><highlight class="normal"></highlight></codeline>
+<codeline lineno="938"><highlight class="normal"><sp/><sp/><sp/><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>s<sp/>=<sp/>Voigt::deviatoricPart(<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="939"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>P<sp/>array<sp/>results<sp/>from<sp/>the<sp/>derivative<sp/>of<sp/>the<sp/>double<sp/>contraction<sp/>s:s<sp/>in<sp/>voigt<sp/>notation</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="940"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>T(<sp/>1.<sp/>/<sp/>rho<sp/>)<sp/>*<sp/>Voigt::P.array()<sp/>*<sp/>s.array();</highlight></codeline>
+<codeline lineno="941"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="947"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
+<codeline lineno="948"><highlight class="normal"><sp/><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>dRhoStrain_dStrain(<sp/>T<sp/>rhoStrain,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>strain<sp/>)</highlight></codeline>
+<codeline lineno="949"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="950"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>Marmot::Math::Tensors::makeReal(<sp/>rhoStrain<sp/>)<sp/>&lt;=<sp/>1e-16<sp/>)</highlight></codeline>
+<codeline lineno="951"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;::Zero();</highlight></codeline>
+<codeline lineno="952"><highlight class="normal"></highlight></codeline>
+<codeline lineno="953"><highlight class="normal"><sp/><sp/><sp/><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>e<sp/>=<sp/>Voigt::deviatoricPart(<sp/>strain<sp/>);</highlight></codeline>
+<codeline lineno="954"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>P<sp/>array<sp/>results<sp/>from<sp/>the<sp/>derivative<sp/>of<sp/>the<sp/>double<sp/>contraction<sp/>e:e<sp/>in<sp/>voigt<sp/>notation</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="955"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>T(<sp/>1.<sp/>/<sp/>rhoStrain<sp/>)<sp/>*<sp/>Voigt::PInv.array()<sp/>*<sp/>e.array();</highlight></codeline>
+<codeline lineno="956"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="957"><highlight class="normal"></highlight></codeline>
+<codeline lineno="964"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
+<codeline lineno="965"><highlight class="normal"><sp/><sp/>T<sp/>dTheta_dJ2(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="966"><highlight class="normal"></highlight></codeline>
+<codeline lineno="974"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
+<codeline lineno="975"><highlight class="normal"><sp/><sp/>T<sp/>dTheta_dJ3(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="976"><highlight class="normal"></highlight></codeline>
+<codeline lineno="985"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
+<codeline lineno="986"><highlight class="normal"><sp/><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>dJ2_dStress(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
+<codeline lineno="987"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="988"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Voigt::P.array()<sp/>*<sp/>Voigt::deviatoricPart(<sp/>stress<sp/>).array();</highlight></codeline>
+<codeline lineno="989"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="990"><highlight class="normal"></highlight></codeline>
+<codeline lineno="999"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
+<codeline lineno="1000"><highlight class="normal"><sp/><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>dJ3_dStress(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
+<codeline lineno="1001"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="1002"><highlight class="normal"><sp/><sp/><sp/><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>s<sp/>=<sp/>Voigt::deviatoricPart(<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="1003"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(<sp/>Voigt::P.array()<sp/>*</highlight></codeline>
+<codeline lineno="1004"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Voigt::stressToVoigt&lt;<sp/>T<sp/>&gt;(<sp/>Voigt::voigtToStress(<sp/>s<sp/>)<sp/>*<sp/>Voigt::voigtToStress(<sp/>s<sp/>)<sp/>).array()<sp/>)</highlight></codeline>
+<codeline lineno="1005"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.matrix()<sp/>-</highlight></codeline>
+<codeline lineno="1006"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>2.<sp/>/<sp/>3.<sp/>*<sp/>Invariants::J2(<sp/>stress<sp/>)<sp/>*<sp/>Voigt::I;</highlight></codeline>
+<codeline lineno="1007"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="1008"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1018"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
+<codeline lineno="1019"><highlight class="normal"><sp/><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;<sp/>dTheta_dStress(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
+<codeline lineno="1020"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="1021"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>dThetadJ2<sp/>=<sp/>dTheta_dJ2(<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="1022"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>dThetadJ3<sp/>=<sp/>dTheta_dJ3(<sp/>stress<sp/>);</highlight></codeline>
 <codeline lineno="1023"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1033"><highlight class="normal"><sp/><sp/>Marmot::Math::Vector6d<sp/>dJ3Strain_dStrain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
-<codeline lineno="1034"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1044"><highlight class="normal"><sp/><sp/>Marmot::Math::Vector6d<sp/>dThetaStrain_dStrain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
-<codeline lineno="1045"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1046"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>derivatives<sp/>of<sp/>principalStess<sp/>with<sp/>respect<sp/>to<sp/>stress</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="1047"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1057"><highlight class="normal"><sp/><sp/>Marmot::Math::Matrix36<sp/>dStressPrincipals_dStress(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="1058"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1059"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>derivatives<sp/>of<sp/>plastic<sp/>strains<sp/>with<sp/>respect<sp/>to<sp/>strains</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="1024"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>Math::isNaN(<sp/>dThetadJ2<sp/>)<sp/>||<sp/>Math::isNaN(<sp/>dThetadJ3<sp/>)<sp/>)</highlight></codeline>
+<codeline lineno="1025"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;::Zero();</highlight></codeline>
+<codeline lineno="1026"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1027"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>dThetadJ2<sp/>*<sp/>dJ2_dStress(<sp/>stress<sp/>)<sp/>+<sp/>dThetadJ3<sp/>*<sp/>dJ3_dStress(<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="1028"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="1029"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1038"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>dThetaStrain_dJ2Strain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
+<codeline lineno="1039"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1048"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>dThetaStrain_dJ3Strain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
+<codeline lineno="1049"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1059"><highlight class="normal"><sp/><sp/>Marmot::Math::Vector6d<sp/>dJ2Strain_dStrain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
 <codeline lineno="1060"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1072"><highlight class="normal"><sp/><sp/>Eigen::Vector3d<sp/>dStrainVolumetricNegative_dStrainPrincipal(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
-<codeline lineno="1073"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1091"><highlight class="normal"><sp/><sp/>Marmot::Math::Matrix6d<sp/>dEp_dE(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix6d&amp;<sp/>CelInv,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix6d&amp;<sp/>Cep<sp/>);</highlight></codeline>
-<codeline lineno="1092"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1103"><highlight class="normal"><sp/><sp/>Marmot::Math::RowVector6d<sp/>dDeltaEpv_dE(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix6d&amp;<sp/>CelInv,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix6d&amp;<sp/>Cep<sp/>);</highlight></codeline>
-<codeline lineno="1104"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1114"><highlight class="normal"><sp/><sp/>Marmot::Math::Matrix36<sp/>dSortedStrainPrincipal_dStrain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>dEp<sp/>);</highlight></codeline>
-<codeline lineno="1115"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1130"><highlight class="normal"><sp/><sp/>Marmot::Math::RowVector6d<sp/>dDeltaEpvneg_dE(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>dEp,</highlight></codeline>
-<codeline lineno="1131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix6d&amp;<sp/>CelInv,</highlight></codeline>
-<codeline lineno="1132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix6d&amp;<sp/>Cep<sp/>);</highlight></codeline>
-<codeline lineno="1133"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1134"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Marmot::ContinuumMechanics::Invariants::Derivatives</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="1135"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1136"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">Marmot::ContinuumMechanics::Voigt::Transformations<sp/>{</highlight></codeline>
-<codeline lineno="1137"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1159"><highlight class="normal"><sp/><sp/>Marmot::Math::Matrix6d<sp/>transformationMatrixStrainVoigt(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix3d&amp;<sp/>transformedCoordinateSystem<sp/>);</highlight></codeline>
-<codeline lineno="1160"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1176"><highlight class="normal"><sp/><sp/>Marmot::Math::Matrix6d<sp/>transformationMatrixStressVoigt(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix3d&amp;<sp/>transformedCoordinateSystem<sp/>);</highlight></codeline>
-<codeline lineno="1177"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1194"><highlight class="normal"><sp/><sp/>Marmot::Math::Matrix36d<sp/>projectVoigtStressToPlane(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector3d&amp;<sp/>normalVector<sp/>);</highlight></codeline>
-<codeline lineno="1195"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1204"><highlight class="normal"><sp/><sp/>Marmot::Math::Matrix36d<sp/>projectVoigtStrainToPlane(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector3d&amp;<sp/>normalVector<sp/>);</highlight></codeline>
-<codeline lineno="1205"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1218"><highlight class="normal"><sp/><sp/>Marmot::Math::Vector6d<sp/>rotateVoigtStress(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix3d&amp;<sp/>Q,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="1219"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1229"><highlight class="normal"><sp/><sp/>Marmot::Math::Vector6d<sp/>transformStressToLocalSystem(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress,</highlight></codeline>
-<codeline lineno="1230"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix3d&amp;<sp/>transformedCoordinateSystem<sp/>);</highlight></codeline>
-<codeline lineno="1231"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1241"><highlight class="normal"><sp/><sp/>Marmot::Math::Vector6d<sp/>transformStrainToLocalSystem(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress,</highlight></codeline>
-<codeline lineno="1242"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix3d&amp;<sp/>transformedCoordinateSystem<sp/>);</highlight></codeline>
-<codeline lineno="1243"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1253"><highlight class="normal"><sp/><sp/>Marmot::Math::Vector6d<sp/>transformStressToGlobalSystem(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress,</highlight></codeline>
-<codeline lineno="1254"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix3d&amp;<sp/>transformedCoordinateSystem<sp/>);</highlight></codeline>
-<codeline lineno="1255"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1265"><highlight class="normal"><sp/><sp/>Marmot::Math::Vector6d<sp/>transformStrainToGlobalSystem(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress,</highlight></codeline>
-<codeline lineno="1266"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix3d&amp;<sp/>transformedCoordinateSystem<sp/>);</highlight></codeline>
-<codeline lineno="1267"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1277"><highlight class="normal"><sp/><sp/>Marmot::Math::Matrix6d<sp/>transformStiffnessToGlobalSystem(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix6d&amp;<sp/>stiffness,</highlight></codeline>
-<codeline lineno="1278"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix3d&amp;<sp/>transformedCoordinateSystem<sp/>);</highlight></codeline>
-<codeline lineno="1279"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1280"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Marmot::ContinuumMechanics::Voigt::Transformations</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="1281"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1282"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_haigh_westergaard_8h" kindref="compound">Marmot/HaighWestergaard.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="1283"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1284"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">Marmot::ContinuumMechanics::Invariants::Derivatives<sp/>{</highlight></codeline>
-<codeline lineno="1285"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1286"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
-<codeline lineno="1287"><highlight class="normal"><sp/><sp/>T<sp/>dTheta_dJ2(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
-<codeline lineno="1288"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="1289"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>J2_<sp/>=<sp/>Invariants::J2(<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="1290"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>J3_<sp/>=<sp/>Invariants::J3(<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="1291"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1292"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>Math::Tensors::makeReal(<sp/>J2_<sp/>)<sp/>&lt;<sp/>1e-12<sp/>)<sp/>{</highlight></codeline>
-<codeline lineno="1293"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Hydrostatic<sp/>axis<sp/>regularization</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="1294"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>T(<sp/>0.0<sp/>);</highlight></codeline>
-<codeline lineno="1295"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="1296"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1297"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">HaighWestergaardCoordinates<sp/>=<sp/>ContinuumMechanics::Invariants::HaighWestergaard::HaighWestergaardCoordinates&lt;</highlight></codeline>
-<codeline lineno="1298"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>T<sp/>&gt;;</highlight></codeline>
-<codeline lineno="1299"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>HaighWestergaardCoordinates<sp/>hw<sp/>=<sp/>ContinuumMechanics::Invariants::HaighWestergaard::haighWestergaard(<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="1300"><highlight class="normal"><sp/><sp/><sp/><sp/>T<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>theta<sp/>=<sp/>hw.theta;</highlight></codeline>
-<codeline lineno="1301"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1302"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>threshold<sp/>=<sp/>1e-10;</highlight></codeline>
-<codeline lineno="1303"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>Math::Tensors::makeReal(<sp/>theta<sp/>)<sp/>&lt;=<sp/>threshold<sp/>)</highlight></codeline>
-<codeline lineno="1304"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>theta<sp/>=<sp/>T(<sp/>threshold<sp/>);</highlight></codeline>
-<codeline lineno="1305"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>Math::Tensors::makeReal(<sp/>theta<sp/>)<sp/>&gt;=<sp/>Math::Constants::Pi<sp/>/<sp/>3.<sp/>-<sp/>threshold<sp/>)</highlight></codeline>
-<codeline lineno="1306"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>theta<sp/>=<sp/>T(<sp/>Math::Constants::Pi<sp/>/<sp/>3.<sp/>-<sp/>threshold<sp/>);</highlight></codeline>
-<codeline lineno="1307"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1308"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>dThetadJ2<sp/>=<sp/>3<sp/>*<sp/>Math::Constants::sqrt3<sp/>/<sp/>4<sp/>*<sp/>J3_<sp/>/<sp/>(<sp/>pow(<sp/>J2_,<sp/>2.5<sp/>)<sp/>*<sp/>sin(<sp/>3.<sp/>*<sp/>theta<sp/>)<sp/>);</highlight></codeline>
-<codeline lineno="1309"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>dThetadJ2;</highlight></codeline>
-<codeline lineno="1310"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="1311"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1312"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
-<codeline lineno="1313"><highlight class="normal"><sp/><sp/>T<sp/>dTheta_dJ3(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
-<codeline lineno="1314"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
-<codeline lineno="1315"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>J2_<sp/>=<sp/>Invariants::J2(<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="1070"><highlight class="normal"><sp/><sp/>Marmot::Math::Vector6d<sp/>dJ3Strain_dStrain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
+<codeline lineno="1071"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1081"><highlight class="normal"><sp/><sp/>Marmot::Math::Vector6d<sp/>dThetaStrain_dStrain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
+<codeline lineno="1082"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1083"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>derivatives<sp/>of<sp/>principalStess<sp/>with<sp/>respect<sp/>to<sp/>stress</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="1084"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1094"><highlight class="normal"><sp/><sp/>Marmot::Math::Matrix36<sp/>dStressPrincipals_dStress(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="1095"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1096"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>derivatives<sp/>of<sp/>plastic<sp/>strains<sp/>with<sp/>respect<sp/>to<sp/>strains</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="1097"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1109"><highlight class="normal"><sp/><sp/>Eigen::Vector3d<sp/>dStrainVolumetricNegative_dStrainPrincipal(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>strain<sp/>);</highlight></codeline>
+<codeline lineno="1110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1128"><highlight class="normal"><sp/><sp/>Marmot::Math::Matrix6d<sp/>dEp_dE(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix6d&amp;<sp/>CelInv,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix6d&amp;<sp/>Cep<sp/>);</highlight></codeline>
+<codeline lineno="1129"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1140"><highlight class="normal"><sp/><sp/>Marmot::Math::RowVector6d<sp/>dDeltaEpv_dE(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix6d&amp;<sp/>CelInv,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix6d&amp;<sp/>Cep<sp/>);</highlight></codeline>
+<codeline lineno="1141"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1151"><highlight class="normal"><sp/><sp/>Marmot::Math::Matrix36<sp/>dSortedStrainPrincipal_dStrain(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>dEp<sp/>);</highlight></codeline>
+<codeline lineno="1152"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1167"><highlight class="normal"><sp/><sp/>Marmot::Math::RowVector6d<sp/>dDeltaEpvneg_dE(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>dEp,</highlight></codeline>
+<codeline lineno="1168"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix6d&amp;<sp/>CelInv,</highlight></codeline>
+<codeline lineno="1169"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix6d&amp;<sp/>Cep<sp/>);</highlight></codeline>
+<codeline lineno="1170"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1171"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Marmot::ContinuumMechanics::Invariants::Derivatives</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="1172"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1173"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">Marmot::ContinuumMechanics::Voigt::Transformations<sp/>{</highlight></codeline>
+<codeline lineno="1174"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1196"><highlight class="normal"><sp/><sp/>Marmot::Math::Matrix6d<sp/>transformationMatrixStrainVoigt(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix3d&amp;<sp/>transformedCoordinateSystem<sp/>);</highlight></codeline>
+<codeline lineno="1197"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1213"><highlight class="normal"><sp/><sp/>Marmot::Math::Matrix6d<sp/>transformationMatrixStressVoigt(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix3d&amp;<sp/>transformedCoordinateSystem<sp/>);</highlight></codeline>
+<codeline lineno="1214"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1231"><highlight class="normal"><sp/><sp/>Marmot::Math::Matrix36d<sp/>projectVoigtStressToPlane(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector3d&amp;<sp/>normalVector<sp/>);</highlight></codeline>
+<codeline lineno="1232"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1241"><highlight class="normal"><sp/><sp/>Marmot::Math::Matrix36d<sp/>projectVoigtStrainToPlane(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector3d&amp;<sp/>normalVector<sp/>);</highlight></codeline>
+<codeline lineno="1242"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1255"><highlight class="normal"><sp/><sp/>Marmot::Math::Vector6d<sp/>rotateVoigtStress(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix3d&amp;<sp/>Q,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="1256"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1266"><highlight class="normal"><sp/><sp/>Marmot::Math::Vector6d<sp/>transformStressToLocalSystem(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress,</highlight></codeline>
+<codeline lineno="1267"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix3d&amp;<sp/>transformedCoordinateSystem<sp/>);</highlight></codeline>
+<codeline lineno="1268"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1278"><highlight class="normal"><sp/><sp/>Marmot::Math::Vector6d<sp/>transformStrainToLocalSystem(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress,</highlight></codeline>
+<codeline lineno="1279"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix3d&amp;<sp/>transformedCoordinateSystem<sp/>);</highlight></codeline>
+<codeline lineno="1280"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1290"><highlight class="normal"><sp/><sp/>Marmot::Math::Vector6d<sp/>transformStressToGlobalSystem(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress,</highlight></codeline>
+<codeline lineno="1291"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix3d&amp;<sp/>transformedCoordinateSystem<sp/>);</highlight></codeline>
+<codeline lineno="1292"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1302"><highlight class="normal"><sp/><sp/>Marmot::Math::Vector6d<sp/>transformStrainToGlobalSystem(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Vector6d&amp;<sp/>stress,</highlight></codeline>
+<codeline lineno="1303"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix3d&amp;<sp/>transformedCoordinateSystem<sp/>);</highlight></codeline>
+<codeline lineno="1304"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1314"><highlight class="normal"><sp/><sp/>Marmot::Math::Matrix6d<sp/>transformStiffnessToGlobalSystem(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix6d&amp;<sp/>stiffness,</highlight></codeline>
+<codeline lineno="1315"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Marmot::Math::Matrix3d&amp;<sp/>transformedCoordinateSystem<sp/>);</highlight></codeline>
 <codeline lineno="1316"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1317"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>Math::Tensors::makeReal(<sp/>J2_<sp/>)<sp/>&lt;<sp/>1e-12<sp/>)<sp/>{</highlight></codeline>
-<codeline lineno="1318"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Hydrostatic<sp/>axis<sp/>regularization</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="1319"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>T(<sp/>0.0<sp/>);</highlight></codeline>
-<codeline lineno="1320"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="1321"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1322"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">HaighWestergaardCoordinates<sp/>=<sp/>ContinuumMechanics::Invariants::HaighWestergaard::HaighWestergaardCoordinates&lt;</highlight></codeline>
-<codeline lineno="1323"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>T<sp/>&gt;;</highlight></codeline>
-<codeline lineno="1324"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>HaighWestergaardCoordinates<sp/>hw<sp/>=<sp/>ContinuumMechanics::Invariants::HaighWestergaard::haighWestergaard(<sp/>stress<sp/>);</highlight></codeline>
-<codeline lineno="1325"><highlight class="normal"><sp/><sp/><sp/><sp/>T<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>theta<sp/>=<sp/>hw.theta;</highlight></codeline>
-<codeline lineno="1326"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1327"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>threshold<sp/>=<sp/>1e-10;</highlight></codeline>
-<codeline lineno="1328"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>Math::Tensors::makeReal(<sp/>theta<sp/>)<sp/>&lt;=<sp/>threshold<sp/>)</highlight></codeline>
-<codeline lineno="1329"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>theta<sp/>=<sp/>T(<sp/>threshold<sp/>);</highlight></codeline>
-<codeline lineno="1330"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>Math::Tensors::makeReal(<sp/>theta<sp/>)<sp/>&gt;=<sp/>Math::Constants::Pi<sp/>/<sp/>3.<sp/>-<sp/>threshold<sp/>)</highlight></codeline>
-<codeline lineno="1331"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>theta<sp/>=<sp/>T(<sp/>Math::Constants::Pi<sp/>/<sp/>3.<sp/>-<sp/>threshold<sp/>);</highlight></codeline>
-<codeline lineno="1332"><highlight class="normal"></highlight></codeline>
-<codeline lineno="1333"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>dThetadJ3<sp/>=<sp/>-Math::Constants::sqrt3<sp/>/<sp/>2.<sp/>*<sp/>1.<sp/>/<sp/>(<sp/>pow(<sp/>J2_,<sp/>1.5<sp/>)<sp/>*<sp/>sin(<sp/>3.<sp/>*<sp/>theta<sp/>)<sp/>);</highlight></codeline>
-<codeline lineno="1334"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>dThetadJ3;</highlight></codeline>
-<codeline lineno="1335"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
-<codeline lineno="1336"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Marmot::ContinuumMechanics::Invariants::Derivatives</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="1317"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Marmot::ContinuumMechanics::Voigt::Transformations</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="1318"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1319"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_haigh_westergaard_8h" kindref="compound">Marmot/HaighWestergaard.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="1320"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1321"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">Marmot::ContinuumMechanics::Invariants::Derivatives<sp/>{</highlight></codeline>
+<codeline lineno="1322"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1323"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
+<codeline lineno="1324"><highlight class="normal"><sp/><sp/>T<sp/>dTheta_dJ2(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
+<codeline lineno="1325"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="1326"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>J2_<sp/>=<sp/>Invariants::J2(<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="1327"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>J3_<sp/>=<sp/>Invariants::J3(<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="1328"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1329"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>Math::Tensors::makeReal(<sp/>J2_<sp/>)<sp/>&lt;<sp/>1e-12<sp/>)<sp/>{</highlight></codeline>
+<codeline lineno="1330"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Hydrostatic<sp/>axis<sp/>regularization</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="1331"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>T(<sp/>0.0<sp/>);</highlight></codeline>
+<codeline lineno="1332"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="1333"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1334"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">HaighWestergaardCoordinates<sp/>=<sp/>ContinuumMechanics::Invariants::HaighWestergaard::HaighWestergaardCoordinates&lt;</highlight></codeline>
+<codeline lineno="1335"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>T<sp/>&gt;;</highlight></codeline>
+<codeline lineno="1336"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>HaighWestergaardCoordinates<sp/>hw<sp/>=<sp/>ContinuumMechanics::Invariants::HaighWestergaard::haighWestergaard(<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="1337"><highlight class="normal"><sp/><sp/><sp/><sp/>T<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>theta<sp/>=<sp/>hw.theta;</highlight></codeline>
+<codeline lineno="1338"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1339"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>threshold<sp/>=<sp/>1e-10;</highlight></codeline>
+<codeline lineno="1340"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>Math::Tensors::makeReal(<sp/>theta<sp/>)<sp/>&lt;=<sp/>threshold<sp/>)</highlight></codeline>
+<codeline lineno="1341"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>theta<sp/>=<sp/>T(<sp/>threshold<sp/>);</highlight></codeline>
+<codeline lineno="1342"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>Math::Tensors::makeReal(<sp/>theta<sp/>)<sp/>&gt;=<sp/>Math::Constants::Pi<sp/>/<sp/>3.<sp/>-<sp/>threshold<sp/>)</highlight></codeline>
+<codeline lineno="1343"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>theta<sp/>=<sp/>T(<sp/>Math::Constants::Pi<sp/>/<sp/>3.<sp/>-<sp/>threshold<sp/>);</highlight></codeline>
+<codeline lineno="1344"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1345"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>dThetadJ2<sp/>=<sp/>3<sp/>*<sp/>Math::Constants::sqrt3<sp/>/<sp/>4<sp/>*<sp/>J3_<sp/>/<sp/>(<sp/>pow(<sp/>J2_,<sp/>2.5<sp/>)<sp/>*<sp/>sin(<sp/>3.<sp/>*<sp/>theta<sp/>)<sp/>);</highlight></codeline>
+<codeline lineno="1346"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>dThetadJ2;</highlight></codeline>
+<codeline lineno="1347"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="1348"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1349"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T<sp/>&gt;</highlight></codeline>
+<codeline lineno="1350"><highlight class="normal"><sp/><sp/>T<sp/>dTheta_dJ3(<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Eigen::Matrix&lt;<sp/>T,<sp/>6,<sp/>1<sp/>&gt;&amp;<sp/>stress<sp/>)</highlight></codeline>
+<codeline lineno="1351"><highlight class="normal"><sp/><sp/>{</highlight></codeline>
+<codeline lineno="1352"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>J2_<sp/>=<sp/>Invariants::J2(<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="1353"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1354"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>Math::Tensors::makeReal(<sp/>J2_<sp/>)<sp/>&lt;<sp/>1e-12<sp/>)<sp/>{</highlight></codeline>
+<codeline lineno="1355"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Hydrostatic<sp/>axis<sp/>regularization</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="1356"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>T(<sp/>0.0<sp/>);</highlight></codeline>
+<codeline lineno="1357"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="1358"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1359"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">HaighWestergaardCoordinates<sp/>=<sp/>ContinuumMechanics::Invariants::HaighWestergaard::HaighWestergaardCoordinates&lt;</highlight></codeline>
+<codeline lineno="1360"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>T<sp/>&gt;;</highlight></codeline>
+<codeline lineno="1361"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>HaighWestergaardCoordinates<sp/>hw<sp/>=<sp/>ContinuumMechanics::Invariants::HaighWestergaard::haighWestergaard(<sp/>stress<sp/>);</highlight></codeline>
+<codeline lineno="1362"><highlight class="normal"><sp/><sp/><sp/><sp/>T<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>theta<sp/>=<sp/>hw.theta;</highlight></codeline>
+<codeline lineno="1363"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1364"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>threshold<sp/>=<sp/>1e-10;</highlight></codeline>
+<codeline lineno="1365"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>Math::Tensors::makeReal(<sp/>theta<sp/>)<sp/>&lt;=<sp/>threshold<sp/>)</highlight></codeline>
+<codeline lineno="1366"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>theta<sp/>=<sp/>T(<sp/>threshold<sp/>);</highlight></codeline>
+<codeline lineno="1367"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>Math::Tensors::makeReal(<sp/>theta<sp/>)<sp/>&gt;=<sp/>Math::Constants::Pi<sp/>/<sp/>3.<sp/>-<sp/>threshold<sp/>)</highlight></codeline>
+<codeline lineno="1368"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>theta<sp/>=<sp/>T(<sp/>Math::Constants::Pi<sp/>/<sp/>3.<sp/>-<sp/>threshold<sp/>);</highlight></codeline>
+<codeline lineno="1369"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1370"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>T<sp/>dThetadJ3<sp/>=<sp/>-Math::Constants::sqrt3<sp/>/<sp/>2.<sp/>*<sp/>1.<sp/>/<sp/>(<sp/>pow(<sp/>J2_,<sp/>1.5<sp/>)<sp/>*<sp/>sin(<sp/>3.<sp/>*<sp/>theta<sp/>)<sp/>);</highlight></codeline>
+<codeline lineno="1371"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>dThetadJ3;</highlight></codeline>
+<codeline lineno="1372"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="1373"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Marmot::ContinuumMechanics::Invariants::Derivatives</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMechanicsCore/include/Marmot/MarmotVoigt.h"/>
   </compounddef>
