@@ -307,8 +307,11 @@ strain. Its second gradients of the shape functions are smoothed over the ring l
 \[\hat N_{A,IJ} = \frac{2\pi}{|\Omega_s|}\Bigl(\oint r\,N_{A,I}\,n_J\,ds - \delta_{Jr}\oint N_A\,n_I\,ds\Bigr)\]</div>
 <p>(symmetrized; <span class="math notranslate nohighlight">\(\int N_{A,I}\,dA = \oint N_A\,n_I\,ds\)</span>), with the Gauss points of the faces. For
 a linear field both terms cancel (<span class="math notranslate nohighlight">\(\oint r\,n_J\,ds = \delta_{Jr}A\)</span>), so that the stabilization vanishes in the
-patch test, as in plane strain. The stabilization charges the second gradient of the in-plane displacement, which
+patch test, as in plane strain. The stabilization acts on the second gradient of the in-plane displacement, which
 carries every oscillating mode of the nodal integration.</p>
+<p>The stabilization of the nonlocal balance is that of the plane particles too, with the ring second moments
+<span class="math notranslate nohighlight">\(\boldsymbol M_0\)</span>. The gradient of a scalar field has no hoop component, so nothing is missing for the ring; the
+terms with the first moment are left out for the same reason as above.</p>
 </section>
 <section id="loads-and-corrections">
 <h2>Loads and corrections<a class="headerlink" href="#loads-and-corrections" title="Link to this heading"></a></h2>

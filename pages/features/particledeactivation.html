@@ -147,7 +147,9 @@ it cannot turn inside out.</p>
 stabilization. On the rows of a nonlocal field it adds what an active particle adds, with the local field it had at
 the deactivation,</p>
 <div class="math notranslate nohighlight">
-\[f^N_{AK} = \left( T_A\,(\bar{N}_K - L_K) + c_K\,\nabla_X T_A \cdot \nabla_X \bar{N}_K \right) V_0 .\]</div>
+\[f^N_{AK} = \left( T_A\,(\bar{N}_K - L_K) + c_K\,\nabla_X T_A \cdot \nabla_X \bar{N}_K \right) V_0 ,\]</div>
+<p>and, for a gradient-enhanced particle with V-NSNI, the stabilization of the averaging
+<span class="math notranslate nohighlight">\(r^{\bar N,\mathrm{stab}}_{AK}\)</span> (<a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a>).</p>
 <p>The particle thus <strong>stays in the nonlocal averaging</strong>. If it left it, the average over the neighborhood would lose
 its largest source in the increment of the deactivation: the nonlocal field, and with it the damage of a model
 without a history of its own, would fall in the particles around it, which would heal. The source moves with the
@@ -173,7 +175,7 @@ after its update, the momentum still has the rates of that increment, which the 
 <dt><code class="docutils literal notranslate"><span class="pre">describeStiffness(visitor,</span> <span class="pre">timeNew,</span> <span class="pre">dT)</span></code></dt><dd><p>Describes no stiffness on the displacement rows, so the bound of the critical time step of the explicit scheme
 (<code class="docutils literal notranslate"><span class="pre">addBoundOfAbsoluteStiffnessTimes()</span></code>) does not see a stiffness of its motion. On the rows of a nonlocal field it
 describes the stiffness of the averaging,
-<span class="math notranslate nohighlight">\(\left( T_A N_B + c_K\,\nabla_X T_A \cdot \nabla_X N_B \right) V_0\)</span>.</p>
+<span class="math notranslate nohighlight">\(\left( T_A N_B + c_K\,\nabla_X T_A \cdot \nabla_X N_B \right) V_0\)</span>, and that of its stabilization.</p>
 <p>With it, a deactivated particle <strong>can limit the time step</strong> of its nonlocal fields, and there is no lower limit. The
 inertia and the damping of a nonlocal field are lumped with <span class="math notranslate nohighlight">\(T_A\)</span> at the center of the particle, the gradients
 are smoothed over its faces. A strongly stretched particle reaches nodes with its faces at which <span class="math notranslate nohighlight">\(T_A\)</span> at its

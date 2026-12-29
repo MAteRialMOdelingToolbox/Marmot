@@ -29,7 +29,8 @@ There are three particle classes:
   shape function gradients;
 - ``GradientEnhancedFiniteStrainParticleSQCNI``: a quadrilateral or hexahedral smoothing domain with smoothed gradients
   (SQCNI / SNNI) and faces for distributed loads;
-- ``ParticleSQCNIxNSNI``: the SQCNI particle with the V-NSNI stabilization (:doc:`naturallystabilizednodalintegration`).
+- ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI``: the SQCNI particle with the V-NSNI stabilization of the momentum
+  balance and the stabilization of the nonlocal balance (:doc:`naturallystabilizednodalintegration`).
 
 Kinematics
 ^^^^^^^^^^
@@ -176,9 +177,9 @@ particle moves with its shape functions linearized about the center, see :doc:`m
      - :math:`\boldsymbol R\,\mathrm{diag}(\boldsymbol R^\mathsf{T}\boldsymbol F_n)`
      - ``SQCNI_RU``
 
-**V-NSNI.** The naturally stabilized nodal integration (``ParticleSQCNIxNSNI``) of the momentum balance, with the
-viscous stress gradient, since the materials of these particles soften. The nonlocal balance is that of the SQCNI
-particle. See :doc:`naturallystabilizednodalintegration`.
+**V-NSNI.** The naturally stabilized nodal integration (``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI``) of the
+momentum balance, with the viscous stress gradient, since the materials of these particles soften, and of the gradient
+term of the nonlocal balance. See :doc:`naturallystabilizednodalintegration`.
 
 Corrections
 ^^^^^^^^^^^
@@ -268,40 +269,39 @@ The particles are registered in the ``Marmot::Registry::ParticleFactory``:
      - 3D, Hexa
      - SQCNI (``RotationAndPrincipalStretch``)
    * - ``GradientEnhancedFiniteStrainSQCNIxVNSNI/PlaneStrain/Quad``
-     - ``ParticleSQCNIxNSNI<GradientEnhancedFiniteStrainParticleSQCNI<2,4,1>, NSNI::ViscousStressGradient>``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<2,4,1>``
      - plane strain, Quad
      - SQCNI + V-NSNI (``DeformationGradient``)
    * - ``GradientEnhancedFiniteStrainSQCNIxVNSNI/Axisymmetric/Quad``
-     - ``ParticleSQCNIxNSNI<GradientEnhancedFiniteStrainParticleSQCNI<2,4,1,Section::Axisymmetric>,
-       NSNI::ViscousStressGradient>``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<2,4,1,Section::Axisymmetric>``
      - axisymmetric, Quad
      - SQCNI + V-NSNI over the ring (``DeformationGradient``), see :doc:`axisymmetricparticles`
    * - ``GradientEnhancedFiniteStrainSNNIxVNSNI/PlaneStrain/Quad``
-     - ``ParticleSQCNIxNSNI<GradientEnhancedFiniteStrainParticleSQCNI<2,4,1>, NSNI::ViscousStressGradient>``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<2,4,1>``
      - plane strain, Quad
      - SNNI + V-NSNI (``None``)
    * - ``GradientEnhancedFiniteStrainSQCNI_RxVNSNI/PlaneStrain/Quad``
-     - ``ParticleSQCNIxNSNI<GradientEnhancedFiniteStrainParticleSQCNI<2,4,1>, NSNI::ViscousStressGradient>``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<2,4,1>``
      - plane strain, Quad
      - SQCNI + V-NSNI (``RotationOnly``)
    * - ``GradientEnhancedFiniteStrainSQCNI_RUxVNSNI/PlaneStrain/Quad``
-     - ``ParticleSQCNIxNSNI<GradientEnhancedFiniteStrainParticleSQCNI<2,4,1>, NSNI::ViscousStressGradient>``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<2,4,1>``
      - plane strain, Quad
      - SQCNI + V-NSNI (``RotationAndPrincipalStretch``)
    * - ``GradientEnhancedFiniteStrainSQCNIxVNSNI/3D/Hexa``
-     - ``ParticleSQCNIxNSNI<GradientEnhancedFiniteStrainParticleSQCNI<3,8,1>, NSNI::ViscousStressGradient>``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<3,8,1>``
      - 3D, Hexa
      - SQCNI + V-NSNI (``DeformationGradient``)
    * - ``GradientEnhancedFiniteStrainSNNIxVNSNI/3D/Hexa``
-     - ``ParticleSQCNIxNSNI<GradientEnhancedFiniteStrainParticleSQCNI<3,8,1>, NSNI::ViscousStressGradient>``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<3,8,1>``
      - 3D, Hexa
      - SNNI + V-NSNI (``None``)
    * - ``GradientEnhancedFiniteStrainSQCNI_RxVNSNI/3D/Hexa``
-     - ``ParticleSQCNIxNSNI<GradientEnhancedFiniteStrainParticleSQCNI<3,8,1>, NSNI::ViscousStressGradient>``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<3,8,1>``
      - 3D, Hexa
      - SQCNI + V-NSNI (``RotationOnly``)
    * - ``GradientEnhancedFiniteStrainSQCNI_RUxVNSNI/3D/Hexa``
-     - ``ParticleSQCNIxNSNI<GradientEnhancedFiniteStrainParticleSQCNI<3,8,1>, NSNI::ViscousStressGradient>``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<3,8,1>``
      - 3D, Hexa
      - SQCNI + V-NSNI (``RotationAndPrincipalStretch``)
    * - ``GradientEnhanced6FiniteStrain/3D/Point``
@@ -313,7 +313,7 @@ The particles are registered in the ``Marmot::Registry::ParticleFactory``:
      - 3D, Hexa
      - SQCNI (``DeformationGradient``)
    * - ``GradientEnhanced6FiniteStrainSQCNIxVNSNI/3D/Hexa``
-     - ``ParticleSQCNIxNSNI<GradientEnhancedFiniteStrainParticleSQCNI<3,8,6>, NSNI::ViscousStressGradient>``
+     - ``GradientEnhancedFiniteStrainParticleSQCNIxVNSNI<3,8,6>``
      - 3D, Hexa
      - SQCNI + V-NSNI (``DeformationGradient``)
 

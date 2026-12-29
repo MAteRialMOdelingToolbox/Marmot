@@ -64,7 +64,7 @@ dA / V $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="382" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="382" bodyend="390"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="383" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="383" bodyend="391"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a4df70b2bb0eca419d29d2d437aab1bf7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -123,7 +123,7 @@ dA / V $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="400" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="400" bodyend="408"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="401" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="401" bodyend="409"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1ab125dbdc87cff95b69b05f39401a6338" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -194,7 +194,7 @@ dA / V $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="420" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="420" bodyend="428"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="421" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="421" bodyend="429"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1acbe3183e31a63bd35b42922115f4ee47" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -279,7 +279,7 @@ $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="442" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="442" bodyend="453"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="443" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="443" bodyend="454"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a8e1beab69c1f1c1ba84970085d798841" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -362,7 +362,7 @@ $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="468" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="468" bodyend="474"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="469" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="469" bodyend="475"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1af92bab9e5a50592c3a238658d75376f5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -457,7 +457,7 @@ $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="489" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="489" bodyend="497"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="490" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="490" bodyend="498"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a96532c211d3b639165048bfd540da150" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -477,7 +477,7 @@ $</formula>. </para>
           <declname>F</declname>
         </param>
         <briefdescription>
-<para>The rotation of the polar decomposition, <formula id="396">$ \boldsymbol{F} = \boldsymbol{R}\,\boldsymbol{U} $</formula>. </para>
+<para>The rotation of the polar decomposition, <formula id="397">$ \boldsymbol{F} = \boldsymbol{R}\,\boldsymbol{U} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -498,13 +498,13 @@ $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><formula id="397">$ \boldsymbol{R} $</formula>. </para>
+<simplesect kind="return"><para><formula id="398">$ \boldsymbol{R} $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="95" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="95" bodyend="101"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="97" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="97" bodyend="103"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1af33b247758a489395eb66e7b516ee160" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -531,9 +531,9 @@ $</formula>. </para>
 <para>The tangent with respect to the next increment, and of it the part that dissipates. </para>
         </briefdescription>
         <detaileddescription>
-<para>The next increment starts from the configuration at the end of this one,  <formula id="398">$ \Delta\boldsymbol{F}&apos; =
-\boldsymbol{I} $</formula>: with respect to it, the tangent is  <formula id="399">$ \partial \tau_{ij} / \partial \Delta F&apos;_{mL} = \partial
-\tau_{ij} / \partial \Delta F_{mM}\, \Delta F_{LM} $</formula>. A damping with this modulus has the power  <formula id="400">$\dot{H}_{jiK}\, M_{KL}\, \partial \tau_{ij} / \partial \Delta F&apos;_{mM}\, \dot{H}_{mML} $</formula>, a quadratic form of the second gradient of the velocity <formula id="401">$ \dot{\boldsymbol{H}} $</formula>. It is not negative for the tangent whose symmetric part, as a matrix of the pairs <formula id="402">$ (j, i) $</formula> and <formula id="403">$ (m, M) $</formula>, has no negative eigenvalues: this function sets them to zero. A softening material has some; a stable material with a symmetric tangent has none and keeps it. <parameterlist kind="templateparam"><parameteritem>
+<para>The next increment starts from the configuration at the end of this one,  <formula id="399">$ \Delta\boldsymbol{F}&apos; =
+\boldsymbol{I} $</formula>: with respect to it, the tangent is  <formula id="400">$ \partial \tau_{ij} / \partial \Delta F&apos;_{mL} = \partial
+\tau_{ij} / \partial \Delta F_{mM}\, \Delta F_{LM} $</formula>. A damping with this modulus has the power  <formula id="401">$\dot{H}_{jiK}\, M_{KL}\, \partial \tau_{ij} / \partial \Delta F&apos;_{mM}\, \dot{H}_{mML} $</formula>, a quadratic form of the second gradient of the velocity <formula id="402">$ \dot{\boldsymbol{H}} $</formula>. It is not negative for the tangent whose symmetric part, as a matrix of the pairs <formula id="403">$ (j, i) $</formula> and <formula id="404">$ (m, M) $</formula>, has no negative eigenvalues: this function sets them to zero. A softening material has some; a stable material with a symmetric tangent has none and keeps it. <parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>nDim</parametername>
 </parameternamelist>
@@ -565,7 +565,7 @@ $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="119" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="119" bodyend="136"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="121" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="121" bodyend="138"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -578,6 +578,6 @@ $</formula>. </para>
 \]</formula> the second moments <formula id="101">$ \boldsymbol{M}^Y $</formula> of the particle domain and  <formula id="102">$ J_Y = \det \partial\boldsymbol{Y} /
 \partial\boldsymbol{X} $</formula>. The second gradients of the shape functions are the smoothed ones of the particle domain, <formula id="103">$ \partial^2 N_B / \partial Y_I \partial Y_J $</formula> from the face sums <computeroutput>d2N_dYdY[J](I, B)</computeroutput> of <formula id="104">$ \partial N_B / \partial Y_I\, n_J\, dA / V $</formula>, symmetrized. </para>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="371" column="3"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="372" column="3"/>
   </compounddef>
 </doxygen>
