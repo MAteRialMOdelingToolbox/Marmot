@@ -87,7 +87,8 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
    * "NSNI current tangent" is set by the user:
    *  - 1 (default): the tangents of the current state.
    *  - 0: those of the last accepted state, for the whole increment. For the implicit scheme only: the explicit one
-   *    evaluates the forces after the increment was accepted, with the stress gradient that is stored.
+   *    evaluates the forces after the increment was accepted, with the stress gradient that is stored. The tangents are
+   *    taken as they are, without the rotation and the deformation since then, so the increments have to be small.
    *
    * "NSNI held tangent" is set by a solver that works in passes, while an increment is solved. The tangents are then
    * *held*, whatever the current state is. The solver renews them from time to time until they are those of the state
@@ -111,8 +112,10 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
      * @brief Set a property.
      * @param[in] name Its name.
      * @param[in] value Its value, see the class.
-     * @param[in] state The state variables of the method, after the last evaluation.
+     * @param[in] state The state variables of the method, after the last evaluation; a null pointer if they have not
+     * been assigned yet.
      * @throws std::invalid_argument for a value that is not listed there.
+     * @throws std::logic_error if the tangents of the state evaluated last are to be held, but there is no such state.
      */
     void setProperty( const std::string& name, double value, const double* state )
     {
@@ -124,6 +127,10 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
         throw std::invalid_argument( Marmot::Utilities::MakeString()
                                      << __PRETTY_FUNCTION__ << ": the property \"" << heldTangentName
                                      << "\" must be 0, 1 or 2, but is " << value );
+      if ( value == 2.0 && !state )
+        throw std::logic_error( Marmot::Utilities::MakeString()
+                                << __PRETTY_FUNCTION__ << ": the property \"" << heldTangentName
+                                << "\" = 2 needs a state that was evaluated, but no state variables are assigned" );
       _holdsAcceptedState = value == 1.0;
       _held               = value == 2.0 ? std::optional< Tangents >( readTangents( state ) ) : std::nullopt;
     }

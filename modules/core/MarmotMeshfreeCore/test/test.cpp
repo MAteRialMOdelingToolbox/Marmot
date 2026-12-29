@@ -1463,6 +1463,15 @@ namespace {
     method.setProperty( NSNI::currentTangentName, 1.0, state.data() );
     check( 0.5, 0.5, "of the current state, chosen by the property" );
 
+    bool refusedWithoutState = false;
+    try {
+      method.setProperty( NSNI::heldTangentName, 2.0, nullptr );
+    }
+    catch ( const std::logic_error& ) {
+      refusedWithoutState = true;
+    }
+    throwExceptionOnFailure( refusedWithoutState, name + ": the tangents of a state that does not exist are held" );
+
     for ( const std::string& property : Method::getPropertyNames() ) {
       bool refused = false;
       try {

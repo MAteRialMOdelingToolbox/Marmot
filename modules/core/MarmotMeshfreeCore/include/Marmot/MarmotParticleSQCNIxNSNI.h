@@ -413,7 +413,7 @@ namespace Marmot::Discretizations::Meshfree {
     {
       const std::vector< std::string > ofMethod = Method::getPropertyNames();
       if ( std::find( ofMethod.begin(), ofMethod.end(), propertyName ) != ofMethod.end() )
-        _method.setProperty( propertyName, property[0], stateOfMethod() );
+        _method.setProperty( propertyName, property[0], _stateVars ? stateOfMethod() : nullptr );
       else
         SQCNIParticle::setProperty( propertyName, property );
     }

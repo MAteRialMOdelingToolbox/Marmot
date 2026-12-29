@@ -201,11 +201,30 @@ namespace {
                                << name << ": the work of the cycle is " << work() << ", expected " << expected );
   }
 
+  // GM7/COROTATIONAL, a material with six nonlocal fields (its properties: test.cpp)
+  const std::vector< double > gm7Props =
+    { 2.5e4, 0.18, 1.5e-4, 110, 30, 100, 1e-4, 25.0, 1.0, 4.0, 36.0, 4.0, 0.4, 1.0, 2.4e-9, 3e-4, 2.25e-8 };
+
+  // The tangent with held tangents as in checkTangentWithHeldTangents(), with six nonlocal fields: each has its own
+  // columns, and with GE-NSNI, its own part of the stress gradient.
+  void checkTangentWithSixNonlocalFields( const std::string& method )
+  {
+    const std::string     name = "GradientEnhanced6FiniteStrainSQCNIx" + method + "/3D/Hexa";
+    Setup< 3, 6 >         s( name, vertices( "Hexa" ), volume( "Hexa" ), "GM7/COROTATIONAL", gm7Props, 1.0, 1.0 );
+    const Eigen::VectorXd previous = increment< 3, 6 >( s.nNodes(), 2.4e-3, 2.4e-3 );
+    const Eigen::VectorXd dQ       = increment< 3, 6 >( s.nNodes(), 2e-3, 2e-3 );
+    s.holdTangentsOf( previous );
+    const auto numK = numericalTangentAlong( [&]( const Eigen::VectorXd& q ) { return s.trial( q ).first; },
+                                             dQ,
+                                             []( int j ) { return j % 9 >= 3; },
+                                             1e-6,
+                                             1e-6 );
+    checkTangent( name + ", held tangents", s.trial( dQ ).second, numK );
+  }
+
   // The first gradient-enhanced material without the state `omega`: DH-NSNI refuses it, the others do not need it.
   void testMaterialWithoutDamageState()
   {
-    const std::vector< double > gm7Props =
-      { 2.5e4, 0.18, 1.5e-4, 110, 30, 100, 1e-4, 25.0, 1.0, 4.0, 36.0, 4.0, 0.4, 1.0, 2.4e-9, 3e-4, 2.25e-8 };
     auto make = [&]( const std::string& method ) {
       Setup< 3, 6 >( "GradientEnhanced6FiniteStrainSQCNIx" + method + "/3D/Hexa",
                      vertices( "Hexa" ),
@@ -231,6 +250,8 @@ namespace {
 int main()
 {
   std::vector< std::function< void() > > testFunctions = { testMaterialWithoutDamageState };
+  for ( const std::string method : { "NSNI", "GENSNI" } )
+    testFunctions.push_back( [=]() { checkTangentWithSixNonlocalFields( method ); } );
   for ( const std::string method : { "NSNI", "GENSNI", "DHNSNI" } ) {
     const std::string planeStrain  = "GradientEnhancedFiniteStrainSQCNIx" + method + "/PlaneStrain/Quad";
     const std::string solid        = "GradientEnhancedFiniteStrainSQCNI_Rx" + method + "/3D/Hexa";

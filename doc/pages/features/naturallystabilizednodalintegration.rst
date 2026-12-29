@@ -175,7 +175,8 @@ nonlocal fields only. The usual tangents of a gradient-enhanced material are the
 
 and the last term of :math:`\boldsymbol g` is :math:`-\boldsymbol\tau \otimes \boldsymbol q` with
 :math:`\boldsymbol q = \sum_K r_K\,\partial\bar N_K/\partial\boldsymbol Y`. While the damage does not grow, the material gives
-:math:`r_K = 0`, and this term is zero. A material without the state ``omega`` is refused. Plasticity is treated as in
+:math:`r_K = 0`, and the gradient of the damage it has reached is omitted: the term vanishes, and the stress gradient
+jumps where the damage starts or stops growing. A material without the state ``omega`` is refused. Plasticity is treated as in
 NSNI, with the same limit for cyclic loading.
 
 **V-NSNI** stores no stress gradient. It resists the *rate* of the second gradient, with the stiffness of the material
@@ -268,7 +269,7 @@ an equilibrium. The property ``NSNI current tangent`` chooses the state:
      - current state (default); in a softening material, solve in passes (see below)
      - current state, in every iterate: Newton's method may not converge
    * - implicit, 0
-     - last accepted state; the error is of the order of the increment
+     - last accepted state; the error is of the order of the increments (see below)
      - last accepted state; the usual choice
 
 Two cases are refused with a ``std::logic_error``. V-NSNI has no default in the implicit scheme: the property and the
@@ -276,12 +277,18 @@ relaxation time have to be set. A method that stores the stress gradient does no
 scheme, where it would have no effect on the forces: they are evaluated after the increment was accepted, with the stress
 gradient that is stored, and this one always follows from the tangents of the current state.
 
+The tangents of the last accepted state are taken as they are. They are not rotated with the increment, and their last
+index refers to the configuration at the start of the increment before. As with V-NSNI, the stabilization is therefore
+objective, and does not depend on the size of the increments, only as long as the particle rotates and deforms little in
+each of them. The tangents of the current state have no such limit.
+
 **Passes.** With NSNI, GE-NSNI and DH-NSNI, an implicit increment can be solved in passes. A solver that does this sets
 the property ``NSNI held tangent`` of the particles, which then *hold* the tangents in the stress gradient, whatever the
 current state is:
 
 1. The first pass holds the tangents of the last accepted state (``NSNI held tangent`` = 1). The force is then a
    continuous function of the unknowns. Newton's method iterates until it converges.
+   This pass only finds a state to start from; the tangents of the last accepted state do not enter the result.
 2. The tangents of the state found are taken (``NSNI held tangent`` = 2), and Newton's method goes on with them. If the
    next iterate is converged at once, the state is in equilibrium with its own tangents, and the increment is accepted.
 3. Otherwise, this iterate is the first one of the next pass.
@@ -516,7 +523,7 @@ concept ``NSNI::StressGradientMethod`` lists. ``NSNI::ViscousStressGradient`` is
    ``checkPropertiesOfImplicitScheme()`` and ``checkPropertiesOfExplicitScheme()`` throw a ``std::logic_error`` if the
    method cannot be used in the scheme with them.
 7. Register the particles with it under names of their own, e.g.
-   ``ParticleSQCNIxNSNI< DisplacementParticleSQCNI< 2, 4 >, NSNI::MyStressGradient< 2 > >``, in
+   ``ParticleSQCNIxNSNI< DisplacementParticleSQCNI< 2, 4 >, NSNI::MyStressGradient >``, in
    ``DisplacementParticleSQCNIxNSNIRegistration.cpp`` and
    ``GradientEnhancedFiniteStrainParticleSQCNIxNSNIRegistration.cpp``.
 8. Test the class alone (``MarmotMeshfreeCore/test/test.cpp``) and the particles with it (the tests of the two particle
