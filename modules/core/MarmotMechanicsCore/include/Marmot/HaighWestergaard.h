@@ -97,8 +97,7 @@ namespace Marmot::ContinuumMechanics::Invariants::HaighWestergaard {
     // threshold, skip sqrt() entirely and construct an exact zero of the correct type instead
     // -- mirroring dRho_dStress()'s existing "rho <= 1e-16" near-origin convention exactly
     // (rho = sqrt(2*J2) <= 1e-16  <=>  J2 <= 5e-33) -- rather than letting sqrt() propagate a
-    // NaN derivative. This also absorbs J2 rounding to a tiny negative value for
-    // near-hydrostatic states.
+    // NaN derivative.
     hw.rho = Marmot::Math::Tensors::makeReal( J2_ ) <= 5e-33 ? T( 0. ) : sqrt( 2. * J2_ );
 
     if ( Marmot::Math::Tensors::makeReal( hw.rho ) != 0 ) {

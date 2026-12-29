@@ -28,9 +28,8 @@ namespace Marmot::Utilities {
 
   bool Journal::notificationToMSG( const std::string& message )
   {
-    // A newline, deliberately NOT a flush: notifications come in bulk -- the substeppers emit one
-    // per rejected substep, per quadrature point per increment -- and only WARNINGS need to survive
-    // an abnormal termination.
+    // A newline, deliberately NOT a flush: notifications may come in bulk (per quadrature point and
+    // increment), and only WARNINGS need to survive an abnormal termination.
     getInstance().output << message << '\n';
     return true;
   }

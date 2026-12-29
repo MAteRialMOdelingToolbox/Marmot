@@ -215,7 +215,7 @@ namespace Marmot::ContinuumMechanics::Invariants {
 
   double vonMisesEquivalentStrain( const Marmot::Math::Vector6d& strain )
   {
-    // e_eq = sqrt( 2/3 * e_ij * e_ij )
+    // e_eq = sqrt( 2/3 * e_ij * e_ij ) of the strain as passed, without taking its deviatoric part
     const Marmot::Math::Vector6d& e = strain;
     return std::sqrt( 2. / 3. * ( e( 0 ) * e( 0 ) + e( 1 ) * e( 1 ) + e( 2 ) * e( 2 ) ) +
                       1. / 3. * ( e( 3 ) * e( 3 ) + e( 4 ) * e( 4 ) + e( 5 ) * e( 5 ) ) );
@@ -256,13 +256,13 @@ namespace Marmot::ContinuumMechanics::Invariants {
 
   double J2Strain( const Marmot::Math::Vector6d& strain )
   {
-    const double res = 1. / 3. * std::pow( I1( strain ), 2. ) - I2Strain( strain );
-    return res > 0 ? res : 0;
+    const Marmot::Math::Vector6d e = deviatoricPart( strain );
+    return 0.5 * e.head( 3 ).squaredNorm() + 0.25 * e.tail( 3 ).squaredNorm();
   }
 
   double J3Strain( const Marmot::Math::Vector6d& strain ) // determinant of the deviatoric strain tensor
   {
-    return voigtToStrain< double >( IDev * strain ).determinant();
+    return voigtToStrain< double >( deviatoricPart( strain ) ).determinant();
   }
 
 } // namespace Marmot::ContinuumMechanics::Invariants
@@ -304,12 +304,12 @@ namespace Marmot::ContinuumMechanics::Invariants::Derivatives {
 
   Marmot::Math::Vector6d dJ2Strain_dStrain( const Marmot::Math::Vector6d& strain )
   {
-    return PInv.array() * ( IDev * strain ).array();
+    return PInv.array() * deviatoricPart( strain ).array();
   }
 
   Marmot::Math::Vector6d dJ3Strain_dStrain( const Marmot::Math::Vector6d& strain )
   {
-    Marmot::Math::Vector6d e = IDev * strain;
+    Marmot::Math::Vector6d e = deviatoricPart( strain );
     return ( PInv.array() * strainToVoigt( voigtToStrain( e ) * voigtToStrain( e ) ).array() ).matrix() -
            2. / 3. * J2Strain( strain ) * I;
   }

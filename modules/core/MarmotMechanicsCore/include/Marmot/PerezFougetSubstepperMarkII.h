@@ -24,13 +24,12 @@
  */
 
 #pragma once
-#include "Marmot/MarmotJournal.h"
 #include "Marmot/MarmotMath.h"
 #include "Marmot/MarmotTypedefs.h"
 
 /**
  * @file PerezFougetSubstepperMarkII.h
- * @brief Sub-stepper for implicit return-mapping algorithms (Pérez–Fouget algorithm, Mark II).
+ * @brief Sub-stepper for implicit return-mapping algorithms (Pérez-Foguet algorithm, Mark II).
  */
 
 namespace Marmot::ContinuumMechanics::Algorithms {
@@ -38,8 +37,31 @@ namespace Marmot::ContinuumMechanics::Algorithms {
   /**
    * @brief Sub-stepper for linear-elastic/elastoplastic materials using an implicit return-mapping.
    *
-   * Implements the Pérez–Fouget (CPPM) sub-stepping strategy.  The consistent
-   * algorithmic tangent is assembled incrementally via sub-step contributions.
+   * Implements the Pérez-Foguet (CPPM) sub-stepping strategy: if the return mapping does not converge for the whole
+   * strain increment, the increment is split into subincrements. Their size is controlled by the convergence of the
+   * return mapping, not by an estimate of the integration error (for the latter, see AdaptiveSubstepper). The
+   * consistent algorithmic tangent is assembled from the contributions of the subincrements.
+   *
+   * The substepper only keeps track of the progress, the subincrement size and the tangent. The loop, the stress and
+   * the state variables belong to the material:
+   * @code
+   * while ( !substepper.isFinished() ) {
+   *   const double fraction = substepper.getNextSubstep(); // of the strain increment
+   *
+   *   // return mapping for fraction * dStrain, starting from the last accepted stress and state variables
+   *
+   *   if ( !converged ) {
+   *     if ( !substepper.decreaseSubstepSize() )
+   *       throw StressUpdateFailed( "minimum subincrement size reached" );
+   *     continue; // the last accepted stress and state variables are unchanged: try the smaller size
+   *   }
+   *
+   *   // accept the new stress and state variables
+   *
+   *   substepper.finishSubstep( dXdY ); // or finishElasticSubstep(), if the subincrement is elastic
+   * }
+   * dStress_dStrain = substepper.consistentStiffness();
+   * @endcode
    *
    * @tparam nSizeMatTangent Size of the square material tangent matrix.
    */
@@ -53,7 +75,7 @@ namespace Marmot::ContinuumMechanics::Algorithms {
     /**
      * @brief Construct a PerezFougetSubstepper.
      * @param initialStepSize   Initial sub-step size as a fraction of the total increment (0, 1].
-     * @param minimumStepSize   Minimum allowable sub-step size; triggers a warning if reached.
+     * @param minimumStepSize   Minimum allowable sub-step size; decreaseSubstepSize() fails below it.
      * @param scaleUpFactor     Factor by which the sub-step size is increased after @p nPassesToIncrease successes.
      * @param scaleDownFactor   Factor applied to the sub-step size when convergence fails.
      * @param nPassesToIncrease Number of successful sub-steps before the step size may be increased.
@@ -72,8 +94,15 @@ namespace Marmot::ContinuumMechanics::Algorithms {
     /// get the next subincrement size
     double getNextSubstep();
 
-    /// decrease the subincrement size
-    bool decreaseSubstepSize();
+    /**
+     * @brief Reject the current subincrement: take back its progress and reduce the size of the next one.
+     *
+     * The substepper does not know the stress and the state variables; the caller restores them to the last accepted
+     * subincrement.
+     * @return false if the reduced size falls below the minimum step size: the subincrementation has failed, and the
+     *         caller must stop. True otherwise: the caller continues with getNextSubstep().
+     */
+    [[nodiscard]] bool decreaseSubstepSize();
 
     /// finish an elastic only subincrement
     void finishElasticSubstep();
@@ -152,10 +181,7 @@ namespace Marmot::ContinuumMechanics::Algorithms {
 
     currentSubstepSize *= scaleDownFactor;
 
-    if ( currentSubstepSize < minimumStepSize )
-      return Marmot::Utilities::Journal::warningToMSG( "UMAT: Substepper: Minimal step size reached" );
-    else
-      return Marmot::Utilities::Journal::notificationToMSG( "UMAT: Substepper: Decreasing stepsize" );
+    return currentSubstepSize >= minimumStepSize;
   }
 
   template < int n >

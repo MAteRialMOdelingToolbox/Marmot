@@ -28,9 +28,9 @@
 
 /**
  * @file PerezFougetSubstepperTime.h
- * @brief Time-variant variant of the Pérez–Fouget sub-stepper.
+ * @brief Time-variant variant of the Pérez-Foguet sub-stepper.
  *
- * A modified version of the Pérez–Fouget sub-stepper that accounts for a
+ * A modified version of the Pérez-Foguet sub-stepper that accounts for a
  * time-variant elastic stiffness tensor \f$ \mathbb{C}^\mathrm{el}(t_{n+1}) \f$.
  * The algorithmic formulation is unchanged; the only difference is that the
  * current elastic tangent must be supplied when extending the consistent tangent.
@@ -38,11 +38,14 @@
 
 namespace Marmot::ContinuumMechanics::Algorithms {
   /**
-   * @brief Pérez–Fouget sub-stepper with time-dependent elastic stiffness.
+   * @brief Pérez-Foguet sub-stepper with time-dependent elastic stiffness.
    *
    * Compared to @ref PerezFougetSubstepper, this variant does not require the
    * elastic stiffness @c Cel at construction time; instead it is passed
    * explicitly to @c extendConsistentTangent at each sub-step.
+   *
+   * It is used in the loop shown at @ref PerezFougetSubstepper, with @c extendConsistentTangent in place of
+   * @c finishSubstep and @c finishElasticSubstep.
    *
    * @tparam sizeMaterialState  Total size of the material state vector.
    */
@@ -56,7 +59,7 @@ namespace Marmot::ContinuumMechanics::Algorithms {
     /**
      * @brief Construct a PerezFougetSubstepperTime.
      * @param initialStepSize   Initial sub-step size as a fraction of the total increment (0, 1].
-     * @param minimumStepSize   Minimum allowable sub-step size; triggers a warning if reached.
+     * @param minimumStepSize   Minimum allowable sub-step size; decreaseSubstepSize() fails below it.
      * @param scaleUpFactor     Factor by which the sub-step size is increased after @p nPassesToIncrease successes.
      * @param scaleDownFactor   Factor applied to the sub-step size when convergence fails.
      * @param nPassesToIncrease Number of successful sub-steps before the step size may be increased.
@@ -72,8 +75,15 @@ namespace Marmot::ContinuumMechanics::Algorithms {
     double getNextSubstep();
     /// get the total finished progress of the subincrementation process
     double getFinishedProgress();
-    /// decrease the next subincrement
-    bool decreaseSubstepSize();
+    /**
+     * @brief Reject the current subincrement: take back its progress and reduce the size of the next one.
+     *
+     * The substepper does not know the stress and the state variables; the caller restores them to the last accepted
+     * subincrement.
+     * @return false if the reduced size falls below the minimum step size: the subincrementation has failed, and the
+     *         caller must stop. True otherwise: the caller continues with getNextSubstep().
+     */
+    [[nodiscard]] bool decreaseSubstepSize();
 
     /**
      * @brief Accumulate the consistent tangent for an elastic sub-step.
@@ -106,8 +116,6 @@ namespace Marmot::ContinuumMechanics::Algorithms {
     TangentSizedMatrix consistentTangent;
   };
 } // namespace Marmot::ContinuumMechanics::Algorithms
-
-#include "Marmot/MarmotJournal.h"
 
 namespace Marmot::ContinuumMechanics::Algorithms {
   template < int s >
@@ -166,10 +174,7 @@ namespace Marmot::ContinuumMechanics::Algorithms {
 
     currentSubstepSize *= scaleDownFactor;
 
-    if ( currentSubstepSize < minimumStepSize )
-      return Marmot::Utilities::Journal::warningToMSG( "UMAT: Substepper: Minimal stepzsize reached" );
-    else
-      return Marmot::Utilities::Journal::notificationToMSG( "UMAT: Substepper: Decreasing stepsize" );
+    return currentSubstepSize >= minimumStepSize;
   }
 
   template < int s >

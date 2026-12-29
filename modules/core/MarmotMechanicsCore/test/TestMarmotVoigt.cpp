@@ -7,6 +7,8 @@
 #include "Marmot/MarmotVoigt.h"
 #include <algorithm>
 #include <cmath>
+#include <limits>
+#include <tuple>
 
 using namespace Marmot::Testing;
 
@@ -179,6 +181,40 @@ void testJ3Strain()
                                            1. / 3 * Marmot::ContinuumMechanics::Invariants::I1( strain ) *
                                              Marmot::ContinuumMechanics::Invariants::I2Strain( strain ) +
                                            1 * Marmot::ContinuumMechanics::Invariants::I3Strain( strain ) ),
+                           Marmot::Utilities::MakeString() << __PRETTY_FUNCTION__ << " failed" );
+}
+
+/* Far along the hydrostatic axis, the deviatoric invariants must keep the accuracy of the deviator: a mean stress
+ * of about -2.2e5 added to a deviator with J2 = 84 and J3 = 196 changes them only by the rounding of the stress
+ * components (at most about 1e-11 relative). The forms I1^2/3 - I2 and 2/27 I1^3 - 1/3 I1 I2 + I3 subtract numbers of
+ * the order of 1e11 and 1e16, and are off by about 4e-7 and 3e-2 relative.
+ */
+void testDeviatoricInvariantsNearTheHydrostaticAxis()
+{
+  const double                 meanStress = -1.0e5 * std::sqrt( 5.0 );
+  const Marmot::Math::Vector6d deviator   = { 1, 2, -3, 4, 5, 6 };
+  const Marmot::Math::Vector6d stress     = deviator + meanStress * Voigt::I;
+
+  // the same deviator as a strain with engineering shear components
+  Marmot::Math::Vector6d strain = stress;
+  strain.tail( 3 ) *= 2.0;
+
+  const double J2Exact = 84.0, J3Exact = 196.0, tolerance = 1e-10;
+  for ( const auto& [name, value, exact] : { std::tuple{ "J2", J2( stress ), J2Exact },
+                                             std::tuple{ "J3", J3( stress ), J3Exact },
+                                             std::tuple{ "J2Strain", J2Strain( strain ), J2Exact },
+                                             std::tuple{ "J3Strain", J3Strain( strain ), J3Exact } } )
+    throwExceptionOnFailure( std::abs( value - exact ) <= tolerance * exact,
+                             Marmot::Utilities::MakeString()
+                               << __PRETTY_FUNCTION__ << ": " << name << " = " << value << " instead of " << exact );
+}
+
+/* A stress that is not a number must not look like a hydrostatic stress, with J2 = 0. */
+void testDeviatoricInvariantsOfNaN()
+{
+  Marmot::Math::Vector6d stress = { 1, 2, 3, 4, 5, 6 };
+  stress( 0 )                   = std::numeric_limits< double >::quiet_NaN();
+  throwExceptionOnFailure( std::isnan( J2( stress ) ) && std::isnan( J2Strain( stress ) ) && std::isnan( J3( stress ) ),
                            Marmot::Utilities::MakeString() << __PRETTY_FUNCTION__ << " failed" );
 }
 
@@ -1054,6 +1090,8 @@ int main()
                                                        testJ2,
                                                        testJ3,
                                                        testJ3Strain,
+                                                       testDeviatoricInvariantsNearTheHydrostaticAxis,
+                                                       testDeviatoricInvariantsOfNaN,
                                                        test_dStressMean_dStress,
                                                        test_dRho_dStress,
                                                        test_dRhoStrain_dStrain,

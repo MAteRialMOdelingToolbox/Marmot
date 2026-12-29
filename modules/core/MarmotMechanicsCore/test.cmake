@@ -40,6 +40,13 @@ add_marmot_test("TestMenetreyWillam" "${CURR_TEST_SOURCE_DIR}/TestMenetreyWillam
 # Tests for YieldSurfaceCombinatioNmanager
 add_marmot_test("TestYieldSurfaceCombinationManager" "${CURR_TEST_SOURCE_DIR}/TestYieldSurfaceCombinationManager.cpp")
 
+# Tests for the Perez-Foguet substeppers (the explicit Mark II one shares the class name of the implicit one)
+add_marmot_test("TestPerezFougetSubstepper" "${CURR_TEST_SOURCE_DIR}/TestPerezFougetSubstepper.cpp")
+add_marmot_test("TestPerezFougetSubstepperExplicit" "${CURR_TEST_SOURCE_DIR}/TestPerezFougetSubstepperExplicit.cpp")
+
+# Tests for the substeppers with error estimation
+add_marmot_test("TestAdaptiveSubstepper" "${CURR_TEST_SOURCE_DIR}/TestAdaptiveSubstepper.cpp")
+
 # Tests for NewmarkBetaIntegrator
 add_marmot_test("TestNewmarkBetaIntegrator" "${CURR_TEST_SOURCE_DIR}/TestNewmarkBetaIntegrator.cpp")
 
