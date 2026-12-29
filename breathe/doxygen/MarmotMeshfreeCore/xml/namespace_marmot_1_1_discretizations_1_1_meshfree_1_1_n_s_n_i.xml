@@ -3,6 +3,8 @@
   <compounddef id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kind="namespace" language="C++">
     <compoundname>Marmot::Discretizations::Meshfree::NSNI</compoundname>
     <innerclass refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_undeformed_particle" prot="public">Marmot::Discretizations::Meshfree::NSNI::UndeformedParticle</innerclass>
+    <innerclass refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_increment_of_particle" prot="public">Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle</innerclass>
+    <innerclass refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_terms_of_stress_gradient" prot="public">Marmot::Discretizations::Meshfree::NSNI::TermsOfStressGradient</innerclass>
     <innerclass refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stored_stress_gradient" prot="public">Marmot::Discretizations::Meshfree::NSNI::StoredStressGradient</innerclass>
     <innerclass refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient" prot="public">Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</innerclass>
     <sectiondef kind="func">
@@ -477,7 +479,7 @@ $</formula>. </para>
           <declname>F</declname>
         </param>
         <briefdescription>
-<para>The rotation of the polar decomposition, <formula id="397">$ \boldsymbol{F} = \boldsymbol{R}\,\boldsymbol{U} $</formula>. </para>
+<para>The rotation of the polar decomposition, <formula id="399">$ \boldsymbol{F} = \boldsymbol{R}\,\boldsymbol{U} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -498,15 +500,15 @@ $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><formula id="398">$ \boldsymbol{R} $</formula>. </para>
+<simplesect kind="return"><para><formula id="400">$ \boldsymbol{R} $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="97" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="97" bodyend="103"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="132" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="132" bodyend="138"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1af33b247758a489395eb66e7b516ee160" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a817ee89d935e3fe5f1c9eb9269d5dd52" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>int</type>
@@ -515,10 +517,10 @@ $</formula>. </para>
           </param>
         </templateparamlist>
         <type>Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt;</type>
-        <definition>Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt; Marmot::Discretizations::Meshfree::NSNI::positivePartOfNextTangent</definition>
+        <definition>Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt; Marmot::Discretizations::Meshfree::NSNI::positivePartOfCurrentTangent</definition>
         <argsstring>(const Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt; &amp;dTau_dDeltaF, const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;dx_dY)</argsstring>
-        <name>positivePartOfNextTangent</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::positivePartOfNextTangent</qualifiedname>
+        <name>positivePartOfCurrentTangent</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::positivePartOfCurrentTangent</qualifiedname>
         <param>
           <type>const Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt; &amp;</type>
           <declname>dTau_dDeltaF</declname>
@@ -528,12 +530,11 @@ $</formula>. </para>
           <declname>dx_dY</declname>
         </param>
         <briefdescription>
-<para>The tangent with respect to the next increment, and of it the part that dissipates. </para>
+<para>The positive part of the material tangent, in the current configuration: the part that dissipates. </para>
         </briefdescription>
         <detaileddescription>
-<para>The next increment starts from the configuration at the end of this one,  <formula id="399">$ \Delta\boldsymbol{F}&apos; =
-\boldsymbol{I} $</formula>: with respect to it, the tangent is  <formula id="400">$ \partial \tau_{ij} / \partial \Delta F&apos;_{mL} = \partial
-\tau_{ij} / \partial \Delta F_{mM}\, \Delta F_{LM} $</formula>. A damping with this modulus has the power  <formula id="401">$\dot{H}_{jiK}\, M_{KL}\, \partial \tau_{ij} / \partial \Delta F&apos;_{mM}\, \dot{H}_{mML} $</formula>, a quadratic form of the second gradient of the velocity <formula id="402">$ \dot{\boldsymbol{H}} $</formula>. It is not negative for the tangent whose symmetric part, as a matrix of the pairs <formula id="403">$ (j, i) $</formula> and <formula id="404">$ (m, M) $</formula>, has no negative eigenvalues: this function sets them to zero. A softening material has some; a stable material with a symmetric tangent has none and keeps it. <parameterlist kind="templateparam"><parameteritem>
+<para>The material gives its tangent with respect to the increment <formula id="346">$ \Delta\boldsymbol{F} $</formula> from the last accepted configuration. With respect to a further increment <formula id="401">$ \Delta\boldsymbol{F}&apos; $</formula> from the current one, it is  <formula id="402">$ \partial \tau_{ij} / \partial \Delta F&apos;_{mL} = \partial \tau_{ij} / \partial \Delta F_{mM}\, \Delta F_{LM}
+$</formula>. A damping with this modulus has the power  <formula id="403">$\dot{H}_{jiK}\, M_{KL}\, \partial \tau_{ij} / \partial \Delta F&apos;_{mM}\, \dot{H}_{mML} $</formula>, a quadratic form of the second gradient of the velocity <formula id="404">$ \dot{\boldsymbol{H}} $</formula>. It is not negative for the tangent whose symmetric part, as a matrix of the pairs <formula id="405">$ (j, i) $</formula> and <formula id="406">$ (m, M) $</formula>, has no negative eigenvalues: this function sets them to zero. A softening material has some; a stable material with a symmetric tangent has none and keeps it. <parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>nDim</parametername>
 </parameternamelist>
@@ -547,7 +548,7 @@ $</formula>. </para>
 <parametername direction="in">dTau_dDeltaF</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The tangent of the material in this increment. </para>
+<para>The tangent of the material in the current state. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -555,7 +556,7 @@ $</formula>. </para>
 <parametername direction="in">dx_dY</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The motion of the particle in this increment, <formula id="346">$ \Delta\boldsymbol{F} $</formula>. </para>
+<para>The deformation gradient of the increment, <formula id="346">$ \Delta\boldsymbol{F} $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -565,7 +566,7 @@ $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="121" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="121" bodyend="138"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="157" column="18" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="157" bodyend="174"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

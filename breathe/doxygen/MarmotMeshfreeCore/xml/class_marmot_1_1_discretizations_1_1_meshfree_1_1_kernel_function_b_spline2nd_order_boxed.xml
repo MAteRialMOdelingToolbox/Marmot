@@ -224,7 +224,7 @@
 <para>Evaluate the one-dimensional B-spline <formula id="226">$ w(r) $</formula> and, if asked for, its derivative <formula id="227">$ \mathrm{d}w / \mathrm{d}r $</formula>, which shares <formula id="27">$ z $</formula> with it: </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="432">\[  \frac{\mathrm{d}w}{\mathrm{d}r} = \frac{\operatorname{sign}(r)}{a} \begin{cases} -4 z, &amp; z \le \tfrac{1}{2},
+<para><formula id="444">\[  \frac{\mathrm{d}w}{\mathrm{d}r} = \frac{\operatorname{sign}(r)}{a} \begin{cases} -4 z, &amp; z \le \tfrac{1}{2},
   \\ -4 (1 - z), &amp; \tfrac{1}{2} &lt; z \le 1, \\ 0, &amp; z &gt; 1. \end{cases}
 \]</formula> <parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -380,11 +380,11 @@
     </briefdescription>
     <detaileddescription>
 <para>The kernel of node <formula id="1">$ A $</formula> with center <formula id="2">$ \boldsymbol{x}_A $</formula> and support radius <formula id="17">$ a $</formula> is the tensor product of one-dimensional 2nd order (quadratic) B-splines <formula id="213">$ w $</formula> in each coordinate direction,   <formula id="214">\[  \phi_A(\boldsymbol{x}) = \prod_{i=1}^{d} w\left( x_i - x_{A,i} \right),
-\]</formula> with      <formula id="428">\[  w(r) = \begin{cases} 1 - 2 z^2, &amp; 0 \le z \le \tfrac{1}{2}, \\
+\]</formula> with      <formula id="440">\[  w(r) = \begin{cases} 1 - 2 z^2, &amp; 0 \le z \le \tfrac{1}{2}, \\
                        2 (1 - z)^2, &amp; \tfrac{1}{2} &lt; z \le 1, \\
                        0, &amp; z &gt; 1, \end{cases}
   \qquad z = \frac{|r|}{a}.
-\]</formula> <formula id="213">$ w $</formula> is the quadratic B-spline on the knots <formula id="429">$ \{-a, -a/2, a/2, a\} $</formula>, scaled to <formula id="430">$ w(0) = 1 $</formula>; it is <formula id="431">$ C^1 $</formula>-continuous, so the kernel and the resulting reproducing kernel shape functions are <formula id="431">$ C^1 $</formula>.</para>
+\]</formula> <formula id="213">$ w $</formula> is the quadratic B-spline on the knots <formula id="441">$ \{-a, -a/2, a/2, a\} $</formula>, scaled to <formula id="442">$ w(0) = 1 $</formula>; it is <formula id="443">$ C^1 $</formula>-continuous, so the kernel and the resulting reproducing kernel shape functions are <formula id="443">$ C^1 $</formula>.</para>
 <para>The support is the open box <formula id="220">$ |x_i - x_{A,i}| &lt; a $</formula>, <formula id="221">$ i = 1, \dots, d $</formula> (hence &quot;boxed&quot;); its bounding box is <formula id="222">$ [\boldsymbol{x}_A - a, \boldsymbol{x}_A + a] $</formula>. The support radius <formula id="17">$ a $</formula> is the half edge length of the box, identical in all directions, and the kernel is not normalized (the reproducing kernel correction removes any constant scaling of the kernel).</para>
 <para><simplesect kind="note"><para>The kernel does not own its center coordinates: it stores the pointer passed to the constructor, and <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_kernel_function_b_spline2nd_order_boxed_1a33aa45f04c0f1d38a74d101efb434bd0" kindref="member">moveTo()</ref> writes the new center through this pointer. The pointed-to storage must outlive the kernel. </para>
 </simplesect>

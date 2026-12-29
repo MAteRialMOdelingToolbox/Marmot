@@ -29,7 +29,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="89" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="89" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="91" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="91" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a0daf2dfbe01a12867e6403258e3c25e2" prot="private" static="no">
         <type>Fastor::Tensor&lt; double, nDim, nDim, nDim &gt;</type>
@@ -44,7 +44,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="90" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="90" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="92" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="92" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1ad8fc8ef2b156d2485cbdd927f0e0f1b5" prot="private" static="no">
         <type>Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt;</type>
@@ -59,7 +59,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="91" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="91" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="93" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="93" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-attrib">
@@ -77,7 +77,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="86" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="86" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="88" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="88" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a97724945a654371d91008c06a5f7c73e" prot="private" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
@@ -93,7 +93,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="87" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="87" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="89" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="89" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a6c3c93f45ed189c49c32f91cde7e0776" prot="private" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
@@ -109,7 +109,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="93" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="93" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="95" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="95" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1abdce90ec00f8fa0b4596bdcfa3016961" prot="private" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
@@ -125,7 +125,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="95" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="95" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="97" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="97" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -142,7 +142,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="97" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="97" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="99" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="99" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a58e0bb6f2f0b7d645c495cc5bd45ce1e" prot="private" static="no" mutable="no">
         <type>double *</type>
@@ -158,7 +158,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="98" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="98" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="100" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="100" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1accba4b31b76a913706fc75f557041ff1" prot="private" static="no" mutable="no">
         <type>Tensor3</type>
@@ -174,7 +174,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="99" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="99" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="101" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="101" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a44f8c1bfc704f4e39ac5cd832a82556b" prot="private" static="no" mutable="no">
+        <type>Tensor4</type>
+        <definition>Tensor4 Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; SQCNIParticle, StressGradient &gt;::_modulus</definition>
+        <argsstring></argsstring>
+        <name>_modulus</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI::_modulus</qualifiedname>
+        <initializer>= Tensor4( 0.0 )</initializer>
+        <briefdescription>
+<para><formula id="434">$ \mathbb{C} $</formula> of the increment, for the tangent </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="102" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="102" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a9bd9e1dc630a853945a112b041c4d1e2" prot="private" static="no" mutable="no">
         <type>Tensor2</type>
@@ -190,7 +206,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="100" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="100" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="103" column="28" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="103" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1ab8078568bcabd58b33103a7ec4ab19c9" prot="private" static="no" mutable="no">
         <type>std::array&lt; Eigen::MatrixXd, nDim &gt;</type>
@@ -205,7 +221,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="102" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="102" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="105" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="105" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a54780e49bc273a9f3d9534041474c454" prot="private" static="no" mutable="no">
         <type>Tensor2</type>
@@ -221,7 +237,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="116" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="116" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="119" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="119" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-attrib">
@@ -233,13 +249,13 @@
         <qualifiedname>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI::_secondMoments_Undeformed</qualifiedname>
         <initializer>= secondMomentsOfUndeformedGeometry()</initializer>
         <briefdescription>
-<para><formula id="423">$ \boldsymbol{M}_0 $</formula> </para>
+<para><formula id="427">$ \boldsymbol{M}_0 $</formula> </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="105" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="105" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="108" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="108" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -266,13 +282,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><formula id="440">$ \partial^2 N_B / \partial Y_I\, \partial Y_J $</formula>. </para>
+<simplesect kind="return"><para><formula id="452">$ \partial^2 N_B / \partial Y_I\, \partial Y_J $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="112" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="112" bodyend="112"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="115" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="115" bodyend="115"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a361e87d94ef752d33817b3e7cc7ad497" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -289,7 +305,7 @@
           <declname>dT</declname>
         </param>
         <briefdescription>
-<para>The stress gradient at the end of the increment, <formula id="444">$ \boldsymbol{g}_{n+1} $</formula>, and the work of the stabilization, from the state variables of the last accepted state; they are replaced by those at the end. </para>
+<para>The stress gradient at the end of the increment, <formula id="456">$ \boldsymbol{g}_{n+1} $</formula>, and the work of the stabilization, from the state variables of the last accepted state; they are replaced by those at the end. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -313,7 +329,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="203" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="203" bodyend="226"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="209" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="209" bodyend="233"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1acc342c8202052f20276bca3664e1c7d3" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Fastor::Tensor&lt; double, nDim &gt;</type>
@@ -330,7 +346,7 @@
           <declname>dY_dx</declname>
         </param>
         <briefdescription>
-<para>The internal force of node <computeroutput>A:</computeroutput> that of the base class and <formula id="442">$ D_{iK}\, g_{ijK} $</formula>. </para>
+<para>The internal force of node <computeroutput>A:</computeroutput> that of the base class and <formula id="454">$ D_{iK}\, g_{ijK} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -356,7 +372,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="234" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="234" bodyend="239"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="241" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="241" bodyend="246"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a211bac35f4e30ff3dd101df2f3ac490e" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -409,7 +425,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="249" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="249" bodyend="255"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="256" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="256" bodyend="262"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a532c74f6057ff5c01071574a9b4b33ef" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Eigen::MatrixXd</type>
@@ -427,7 +443,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="259" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="259" bodyend="262"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="266" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="266" bodyend="269"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a29a741ac0d8010e699f813d30b6aaf8a" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::array&lt; Eigen::MatrixXd, nDim &gt; *</type>
@@ -445,7 +461,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="265" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="265" bodyend="265"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="272" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="272" bodyend="272"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -465,7 +481,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="119" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="119" bodyend="124"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="122" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="122" bodyend="127"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a61f5bb52c7512d9becbf19d4cc0448ae" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>double *</type>
@@ -483,7 +499,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="127" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="127" bodyend="127"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="130" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="130" bodyend="130"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a61b6549a99127f0e99972b6d46d97fb7" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>double &amp;</type>
@@ -501,7 +517,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="130" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="130" bodyend="130"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="133" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="133" bodyend="133"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a865626c737158aaa9ab7c69886ce727a" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>double *</type>
@@ -519,7 +535,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="133" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="133" bodyend="133"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="136" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="136" bodyend="136"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a3727978dcd63fca6d11e52dfad745d94" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Tensor2</type>
@@ -536,9 +552,9 @@
           <declname>dY_dx</declname>
         </param>
         <briefdescription>
-<para>The moment-weighted second gradient   <formula id="441">$ D_{iK} = \partial^2 T_A / \partial x_i \partial Y_L\; M^Y_{LK} /
+<para>The moment-weighted second gradient   <formula id="453">$ D_{iK} = \partial^2 T_A / \partial x_i \partial Y_L\; M^Y_{LK} /
 J_Y
-$</formula> of the test function of node <computeroutput>A:</computeroutput> its force is <formula id="442">$ D_{iK}\, g_{ijK} $</formula>. </para>
+$</formula> of the test function of node <computeroutput>A:</computeroutput> its force is <formula id="454">$ D_{iK}\, g_{ijK} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -564,7 +580,7 @@ $</formula> of the test function of node <computeroutput>A:</computeroutput> its
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="143" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="143" bodyend="148"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="146" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="146" bodyend="151"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a355c6db40ddef1b5afe7ab54497f0db1" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Tensor3</type>
@@ -577,7 +593,7 @@ $</formula> of the test function of node <computeroutput>A:</computeroutput> its
           <declname>dQ</declname>
         </param>
         <briefdescription>
-<para>The second gradient of the displacement increment,  <formula id="443">$ H_{iJK} = \Delta q_{Bi}\, \partial^2 N_B / \partial
+<para>The second gradient of the displacement increment,  <formula id="455">$ H_{iJK} = \Delta q_{Bi}\, \partial^2 N_B / \partial
 Y_J \partial Y_K $</formula>. </para>
         </briefdescription>
         <detaileddescription>
@@ -596,7 +612,7 @@ Y_J \partial Y_K $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="156" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="156" bodyend="164"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="159" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="159" bodyend="167"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -616,7 +632,7 @@ Y_J \partial Y_K $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="274" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="274" bodyend="277"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="281" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="281" bodyend="284"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1ae601387d51542436a5e390cda430730f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -657,7 +673,7 @@ Y_J \partial Y_K $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="284" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="284" bodyend="289"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="291" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="291" bodyend="296"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a3fefa12b5804fed711cd4009cc8d5c38" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Marmot::Utilities::StateView</type>
@@ -674,7 +690,7 @@ Y_J \partial Y_K $</formula>. </para>
           <declname>qp</declname>
         </param>
         <briefdescription>
-<para>States: <computeroutput><ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kindref="compound">NSNI</ref> stress gradient</computeroutput> and <computeroutput><ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kindref="compound">NSNI</ref> work</computeroutput> (see the class), otherwise those of the base class. </para>
+<para>States: <computeroutput><ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kindref="compound">NSNI</ref> stress gradient</computeroutput>, <computeroutput><ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kindref="compound">NSNI</ref> work</computeroutput> and that of the method (see the class), otherwise those of the base class. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -700,7 +716,7 @@ Y_J \partial Y_K $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="297" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="297" bodyend="304"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="305" column="34" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="305" bodyend="315"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a9a534c8aa7c19419bb76ce9076086f69" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -715,7 +731,7 @@ Y_J \partial Y_K $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="310" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="310" bodyend="324"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="321" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="321" bodyend="335"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a06d6c2749fd8c2f0b31ce1be9bbeef9e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -756,7 +772,7 @@ Y_J \partial Y_K $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="331" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="331" bodyend="338"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="342" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="342" bodyend="349"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a146eb0e8d9bef530284d8d6fded72609" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
@@ -774,7 +790,7 @@ Y_J \partial Y_K $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="344" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="344" bodyend="350"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="355" column="17" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="355" bodyend="361"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a503389e43c7674233d94d97a08346524" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -799,7 +815,7 @@ Y_J \partial Y_K $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="357" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="357" bodyend="361"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="368" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="368" bodyend="372"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a140948128053e7f825eed1b131d44eb4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -852,7 +868,7 @@ Y_J \partial Y_K $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="371" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="371" bodyend="376"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="382" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="382" bodyend="387"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a45d5076fafb0daf4e2216b1b07e636a6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -867,7 +883,7 @@ Y_J \partial Y_K $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="383" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="383" bodyend="389"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="394" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="394" bodyend="400"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1ac99d1dffb12b2a2dfbe2c0338aaf18f1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -920,7 +936,7 @@ Y_J \partial Y_K $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="398" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="398" bodyend="409"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="409" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="409" bodyend="420"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a2e051ae6673b8da3409b7d9b31ebcbf4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -949,24 +965,24 @@ Y_J \partial Y_K $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="416" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="416" bodyend="427"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="427" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="427" bodyend="438"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>An SQCNI (or SNNI) particle with a naturally stabilized nodal integration of its momentum balance. </para>
     </briefdescription>
     <detaileddescription>
-<para>Nodal integration evaluates the stress at one point per particle and does not see deformations whose gradient vanishes there. The stabilization expands the integrand of the internal force about the particle center, and keeps the second-order term of the integral over the particle. It adds to the internal force of node <formula id="1">$ A $</formula> of the SQCNI particle    <formula id="433">\[  f^\mathrm{stab}_{Aj} = \frac{\partial^2 T_A}{\partial x_i\, \partial Y_L}\, \frac{M^Y_{LK}}{J_Y}\, g_{ijK} ,
+<para>Nodal integration evaluates the stress at one point per particle and does not see deformations whose gradient vanishes there. The stabilization expands the integrand of the internal force about the particle center, and keeps the second-order term of the integral over the particle. It adds to the internal force of node <formula id="1">$ A $</formula> of the SQCNI particle    <formula id="445">\[  f^\mathrm{stab}_{Aj} = \frac{\partial^2 T_A}{\partial x_i\, \partial Y_L}\, \frac{M^Y_{LK}}{J_Y}\, g_{ijK} ,
   \qquad g_{ijK} = \frac{\partial \tau_{ij}}{\partial Y_K} ,
-\]</formula> with the second moments   <formula id="434">$ \boldsymbol{M}^Y = J_Y\, \boldsymbol{F}_n\, \boldsymbol{M}_0\,
+\]</formula> with the second moments   <formula id="446">$ \boldsymbol{M}^Y = J_Y\, \boldsymbol{F}_n\, \boldsymbol{M}_0\,
 \boldsymbol{F}_n^\mathsf{T}
-$</formula> of the particle domain about its center and <formula id="435">$ J_Y = \det\boldsymbol{F}_n $</formula>. The second gradients of the shape functions are smoothed like the first ones, from the gradients at the faces of the smoothing domain (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_section_integrals_1a503ca4dcf480f157155fb6da5f9d5082" kindref="member">ParticleSectionIntegrals::smoothShapeFunctionGradients()</ref>), and symmetrized. The test functions take the second gradients of the trial functions, which VCI does not correct.</para>
+$</formula> of the particle domain about its center and <formula id="447">$ J_Y = \det\boldsymbol{F}_n $</formula>. The second gradients of the shape functions are smoothed like the first ones, from the gradients at the faces of the smoothing domain (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_section_integrals_1a503ca4dcf480f157155fb6da5f9d5082" kindref="member">ParticleSectionIntegrals::smoothShapeFunctionGradients()</ref>), and symmetrized. The test functions take the second gradients of the trial functions, which VCI does not correct.</para>
 <para><bold>The method is the stress gradient</bold> <formula id="126">$ \boldsymbol{g} $</formula>, the template parameter <computeroutput>StressGradient:</computeroutput> <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stored_stress_gradient" kindref="compound">NSNI::StoredStressGradient</ref> (<ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kindref="compound">NSNI</ref>) or <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient" kindref="compound">NSNI::ViscousStressGradient</ref> (V-NSNI), see <ref refid="_marmot_n_s_n_i_stress_gradient_8h" kindref="compound">MarmotNSNIStressGradient.h</ref>. This class integrates it, for every particle family alike: the base class <computeroutput>SQCNIParticle</computeroutput> interpolates the increment, evaluates its material point and assembles the nodes, and calls <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a361e87d94ef752d33817b3e7cc7ad497" kindref="member">evaluateStabilization()</ref>, <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1acc342c8202052f20276bca3664e1c7d3" kindref="member">internalForceOfNode()</ref> and <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a211bac35f4e30ff3dd101df2f3ac490e" kindref="member">addStiffnessOfNode()</ref> in between. This class stabilizes the displacement only; the rows of other fields are those of the base class. A derived particle may stabilize them as well (GradientEnhancedFiniteStrainParticleSQCNIxVNSNI).</para>
-<para><bold>Tangent.</bold> It contains the derivatives of the stabilization with respect to the second gradient of the increment and through <formula id="436">$ \partial\boldsymbol{Y}/\partial\boldsymbol{x} $</formula>. For <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stored_stress_gradient" kindref="compound">NSNI::StoredStressGradient</ref> it is approximate: the derivatives of the material tangent (the material interface does not provide them) and of the rotation of the stored stress gradient are omitted. For <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient" kindref="compound">NSNI::ViscousStressGradient</ref> it is complete.</para>
-<para><bold>Lumped momentum</bold> (explicit scheme). The expansion adds  <formula id="437">$ \rho_0\, \partial v_i/\partial Y_J\, M^Y_{JK}\,
+<para><bold>Tangent.</bold> It contains the derivatives of the stabilization with respect to the second gradient of the increment and through <formula id="448">$ \partial\boldsymbol{Y}/\partial\boldsymbol{x} $</formula>. For <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stored_stress_gradient" kindref="compound">NSNI::StoredStressGradient</ref> it is approximate: the derivatives of the material tangent (the material interface does not provide them) and of the rotation of the stored stress gradient are omitted. For <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient" kindref="compound">NSNI::ViscousStressGradient</ref> it is complete with the material tangent of the last accepted state, which is fixed. With that of the current state, the derivative of the modulus is omitted.</para>
+<para><bold>Lumped momentum</bold> (explicit scheme). The expansion adds  <formula id="449">$ \rho_0\, \partial v_i/\partial Y_J\, M^Y_{JK}\,
 \partial T_A/\partial Y_K / J_Y $</formula>.</para>
-<para><bold>State variables</bold>, after those of the base class: <computeroutput><ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kindref="compound">NSNI</ref> stress gradient</computeroutput>,  <formula id="438">$ \partial \tau_{ij} / \partial x_k
-$</formula> at the index <formula id="439">$ k + n_\mathrm{dim} (j + n_\mathrm{dim} i) $</formula>; <computeroutput><ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kindref="compound">NSNI</ref> work</computeroutput>, the work of the stabilization forces summed over the increments, with the mean of the forces at both ends of an increment; those of the stress gradient.</para>
+<para><bold>State variables</bold>, after those of the base class: <computeroutput><ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kindref="compound">NSNI</ref> stress gradient</computeroutput>,  <formula id="450">$ \partial \tau_{ij} / \partial x_k
+$</formula> at the index <formula id="451">$ k + n_\mathrm{dim} (j + n_\mathrm{dim} i) $</formula>; <computeroutput><ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kindref="compound">NSNI</ref> work</computeroutput>, the work of the stabilization forces summed over the increments, with the mean of the forces at both ends of an increment; those of the stress gradient, if it has any (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1aeeb6da04abc583cf1e44eb7b42c28602" kindref="member">NSNI::ViscousStressGradient::stateName</ref>).</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>SQCNIParticle</parametername>
@@ -1008,12 +1024,13 @@ $</formula> at the index <formula id="439">$ k + n_\mathrm{dim} (j + n_\mathrm{d
         <label>SQCNIParticle</label>
       </node>
     </collaborationgraph>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="84" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="84" bodyend="428"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" line="86" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" bodystart="86" bodyend="439"/>
     <listofallmembers>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1ab8078568bcabd58b33103a7ec4ab19c9" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI</scope><name>_d2N_dYdY</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1accba4b31b76a913706fc75f557041ff1" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI</scope><name>_dTau_dY</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a9bd9e1dc630a853945a112b041c4d1e2" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI</scope><name>_dv_dY</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a51e4cfe98e2a7c580c37c589741db0ec" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI</scope><name>_method</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a44f8c1bfc704f4e39ac5cd832a82556b" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI</scope><name>_modulus</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1aceea57ff0003b2250ffed88175caa3a7" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI</scope><name>_secondMoments_Undeformed</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a54780e49bc273a9f3d9534041474c454" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI</scope><name>_secondMomentsPerJ</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a58e0bb6f2f0b7d645c495cc5bd45ce1e" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI</scope><name>_stateVars</name></member>

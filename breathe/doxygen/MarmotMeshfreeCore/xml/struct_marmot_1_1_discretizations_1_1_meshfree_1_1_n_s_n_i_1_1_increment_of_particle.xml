@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_increment_of_particle" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle</compoundname>
+    <includes refid="_marmot_n_s_n_i_stress_gradient_8h" local="no">MarmotNSNIStressGradient.h</includes>
+    <templateparamlist>
+      <param>
+        <type>int</type>
+        <declname>nDim</declname>
+        <defname>nDim</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_increment_of_particle_1ab02490d518940baf866e4c9395f09433" prot="public" static="no" mutable="no">
+        <type>const Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt; &amp;</type>
+        <definition>const Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt;&amp; Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle&lt; nDim &gt;::dTau_dDeltaF</definition>
+        <argsstring></argsstring>
+        <name>dTau_dDeltaF</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle::dTau_dDeltaF</qualifiedname>
+        <briefdescription>
+<para>The tangent of the material in the current state, <formula id="430">$ \partial \tau_{ij} / \partial \Delta F_{mM} $</formula>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="100" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="100" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_increment_of_particle_1ad8ab8d709e88e210dd79c7560e459e9a" prot="public" static="no" mutable="no">
+        <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
+        <definition>const Fastor::Tensor&lt; double, nDim, nDim &gt;&amp; Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle&lt; nDim &gt;::dx_dY</definition>
+        <argsstring></argsstring>
+        <name>dx_dY</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle::dx_dY</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>The deformation gradient of the increment,  <formula id="431">$ \Delta\boldsymbol{F} = \partial \boldsymbol{x} / \partial
+\boldsymbol{Y} $</formula>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="103" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="103" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_increment_of_particle_1ae831ef2d1ecb753818c5049d11532f8a" prot="public" static="no" mutable="no">
+        <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
+        <definition>const Fastor::Tensor&lt; double, nDim, nDim &gt;&amp; Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle&lt; nDim &gt;::dY_dx</definition>
+        <argsstring></argsstring>
+        <name>dY_dx</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle::dY_dx</qualifiedname>
+        <briefdescription>
+<para>Its inverse, <formula id="432">$ \partial \boldsymbol{Y} / \partial \boldsymbol{x} $</formula>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="105" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="105" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_increment_of_particle_1ad73d0ce61e14f733c5619c03a4f855e2" prot="public" static="no" mutable="no">
+        <type>const Fastor::Tensor&lt; double, nDim, nDim, nDim &gt; &amp;</type>
+        <definition>const Fastor::Tensor&lt; double, nDim, nDim, nDim &gt;&amp; Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle&lt; nDim &gt;::g_n</definition>
+        <argsstring></argsstring>
+        <name>g_n</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle::g_n</qualifiedname>
+        <briefdescription>
+<para>The stress gradient of the last accepted state, <formula id="395">$ \boldsymbol{g}_n $</formula>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="107" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="107" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_increment_of_particle_1a7f7dd4ee99ecbe60c7e7d26fcd623599" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle&lt; nDim &gt;::dT</definition>
+        <argsstring></argsstring>
+        <name>dT</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle::dT</qualifiedname>
+        <briefdescription>
+<para>the time increment <formula id="84">$ \Delta t $</formula> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="108" column="55" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="108" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>What a stress gradient may take from an increment of the particle, from the last accepted configuration  <formula id="397">$\boldsymbol{Y} $</formula> to the current one <formula id="5">$ \boldsymbol{x} $</formula>. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>nDim</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Spatial dimension. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="98" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="98" bodyend="109"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_increment_of_particle_1a7f7dd4ee99ecbe60c7e7d26fcd623599" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle</scope><name>dT</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_increment_of_particle_1ab02490d518940baf866e4c9395f09433" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle</scope><name>dTau_dDeltaF</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_increment_of_particle_1ad8ab8d709e88e210dd79c7560e459e9a" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle</scope><name>dx_dY</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_increment_of_particle_1ae831ef2d1ecb753818c5049d11532f8a" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle</scope><name>dY_dx</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_increment_of_particle_1ad73d0ce61e14f733c5619c03a4f855e2" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle</scope><name>g_n</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

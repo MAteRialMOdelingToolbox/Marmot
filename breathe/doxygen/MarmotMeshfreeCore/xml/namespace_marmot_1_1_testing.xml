@@ -3,6 +3,114 @@
   <compounddef id="namespace_marmot_1_1_testing" kind="namespace" language="C++">
     <compoundname>Marmot::Testing</compoundname>
     <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_marmot_1_1_testing_1abf31479a3e97598e72f6429be37dd75f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Marmot::Testing::setPropertiesOfVNSNI</definition>
+        <argsstring>(Marmot::Discretizations::Meshfree::Particle &amp;particle, const std::optional&lt; double &gt; &amp;relaxationTime, const std::optional&lt; double &gt; &amp;currentTangent)</argsstring>
+        <name>setPropertiesOfVNSNI</name>
+        <qualifiedname>Marmot::Testing::setPropertiesOfVNSNI</qualifiedname>
+        <param>
+          <type><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle" kindref="compound">Marmot::Discretizations::Meshfree::Particle</ref> &amp;</type>
+          <declname>particle</declname>
+        </param>
+        <param>
+          <type>const std::optional&lt; double &gt; &amp;</type>
+          <declname>relaxationTime</declname>
+        </param>
+        <param>
+          <type>const std::optional&lt; double &gt; &amp;</type>
+          <declname>currentTangent</declname>
+        </param>
+        <briefdescription>
+<para>Set the properties of the damping of a V-NSNI particle (NSNI::ViscousStressGradient); nothing for a particle without them. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">particle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The particle. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">relaxationTime</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>&quot;NSNI relaxation time&quot; (none: not set). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">currentTangent</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>&quot;NSNI current tangent&quot; (none: not set). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="54" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="54" bodyend="64"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_testing_1ac09b356099bd8e7eb092df550434a3c7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Eigen::VectorXd</type>
+        <definition>Eigen::VectorXd Marmot::Testing::explicitForceAfterIncrement</definition>
+        <argsstring>(Marmot::Discretizations::Meshfree::Particle &amp;particle, const Eigen::VectorXd &amp;dQ, double dT)</argsstring>
+        <name>explicitForceAfterIncrement</name>
+        <qualifiedname>Marmot::Testing::explicitForceAfterIncrement</qualifiedname>
+        <param>
+          <type><ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle" kindref="compound">Marmot::Discretizations::Meshfree::Particle</ref> &amp;</type>
+          <declname>particle</declname>
+        </param>
+        <param>
+          <type>const Eigen::VectorXd &amp;</type>
+          <declname>dQ</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>dT</declname>
+        </param>
+        <briefdescription>
+<para>The explicit internal force after an increment of a particle, which is not accepted. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">particle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The particle. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">dQ</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The increment of its nodes, node-wise. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">dT</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The time increment, also the time at its end. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The force. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="73" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="73" bodyend="81"/>
+      </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_testing_1aada80ec024a9dbc01b7b9f2984799b1a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
         <definition>void Marmot::Testing::checkAbsoluteStiffnessBoundAgainstStiffness</definition>
@@ -88,7 +196,7 @@ $</formula> of a particle, the damping <formula id="83">$ \boldsymbol{C} $</form
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="62" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="62" bodyend="108"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="98" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="98" bodyend="144"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_testing_1a57ec44fe06d2e3ca4d4a06414d39d78b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -133,7 +241,7 @@ $</formula> of a particle, the damping <formula id="83">$ \boldsymbol{C} $</form
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="117" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="117" bodyend="126"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="153" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="153" bodyend="162"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_testing_1a65992faf240035084ada1fe908d3118f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -233,7 +341,7 @@ $</formula> of a particle, the damping <formula id="83">$ \boldsymbol{C} $</form
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="159" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="159" bodyend="318"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="195" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="195" bodyend="354"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_testing_1a8f50a0545fe812663c78ba08fb5e50f1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -307,7 +415,7 @@ $</formula> of a particle, the damping <formula id="83">$ \boldsymbol{C} $</form
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="333" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="333" bodyend="389"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="369" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="369" bodyend="425"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_testing_1a0b08cdac780fdfcc7b2673706116c8cd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -393,7 +501,7 @@ $</formula> of a particle, the damping <formula id="83">$ \boldsymbol{C} $</form
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="407" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="407" bodyend="442"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="443" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="443" bodyend="478"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_testing_1a6ed55f3fc084f93da60a1515204c33b1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -479,7 +587,92 @@ $</formula> of a particle, the damping <formula id="83">$ \boldsymbol{C} $</form
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="463" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="463" bodyend="529"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="499" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="499" bodyend="562"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_testing_1ab1e1032409c83c2a515c90a3698968d7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>nDim</declname>
+            <defname>nDim</defname>
+          </param>
+          <param>
+            <type>typename Setup</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void Marmot::Testing::checkMaterialTangentOfTheDamping</definition>
+        <argsstring>(const std::string &amp;name, const std::function&lt; std::unique_ptr&lt; Setup &gt;(std::optional&lt; double &gt;) &gt; &amp;makeSetup, const Eigen::VectorXd &amp;dQ)</argsstring>
+        <name>checkMaterialTangentOfTheDamping</name>
+        <qualifiedname>Marmot::Testing::checkMaterialTangentOfTheDamping</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>const std::function&lt; std::unique_ptr&lt; Setup &gt;(std::optional&lt; double &gt;) &gt; &amp;</type>
+          <declname>makeSetup</declname>
+        </param>
+        <param>
+          <type>const Eigen::VectorXd &amp;</type>
+          <declname>dQ</declname>
+        </param>
+        <briefdescription>
+<para>Check the material tangent that damps a V-NSNI particle (NSNI::ViscousStressGradient), for a finite increment of the undeformed particle that changes the tangent of its material. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>With the property &quot;NSNI current tangent&quot; set to<itemizedlist>
+<listitem><para>1: the force and the damping that bounds the critical time step do not depend on the tangent of the last accepted state; the implicit force is the explicit one.</para>
+</listitem><listitem><para>0: the bound follows the tangent of the last accepted state. The force is another one, and is the same as soon as this tangent is replaced by that of the current state.</para>
+</listitem></itemizedlist>
+</para>
+<para>Not set, the explicit scheme takes the current tangent, and the implicit scheme refuses the particle. <parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>nDim</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Spatial dimension. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Setup</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>See <ref refid="namespace_marmot_1_1_testing_1a6ed55f3fc084f93da60a1515204c33b1" kindref="member">checkStabilizationIsADamping()</ref>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Name of the particle, for the messages. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">makeSetup</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A new, undeformed particle with the given value of the property (none: not set). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">dQ</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Nodal increments. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="581" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="581" bodyend="652"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_testing_1a504d745220f576e265b4d944751714b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -546,7 +739,7 @@ $</formula> of a particle, the damping <formula id="83">$ \boldsymbol{C} $</form
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="541" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="541" bodyend="572"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="664" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="664" bodyend="695"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_terms_of_stress_gradient" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::Discretizations::Meshfree::NSNI::TermsOfStressGradient</compoundname>
+    <includes refid="_marmot_n_s_n_i_stress_gradient_8h" local="no">MarmotNSNIStressGradient.h</includes>
+    <templateparamlist>
+      <param>
+        <type>int</type>
+        <declname>nDim</declname>
+        <defname>nDim</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_terms_of_stress_gradient_1a7200f4934ca3b503de9fa264ee24cd70" prot="public" static="no" mutable="no">
+        <type>Fastor::Tensor&lt; double, nDim, nDim, nDim &gt;</type>
+        <definition>Fastor::Tensor&lt; double, nDim, nDim, nDim &gt; Marmot::Discretizations::Meshfree::NSNI::TermsOfStressGradient&lt; nDim &gt;::carriedOver</definition>
+        <argsstring></argsstring>
+        <name>carriedOver</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::TermsOfStressGradient::carriedOver</qualifiedname>
+        <briefdescription>
+<para><formula id="433">$ \hat{\boldsymbol{g}} $</formula>, what is left of the stress gradient of the last accepted state. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="119" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="119" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_terms_of_stress_gradient_1a149ca3edfb83d8092dd08942d909da6a" prot="public" static="no" mutable="no">
+        <type>Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt;</type>
+        <definition>Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt; Marmot::Discretizations::Meshfree::NSNI::TermsOfStressGradient&lt; nDim &gt;::modulus</definition>
+        <argsstring></argsstring>
+        <name>modulus</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::TermsOfStressGradient::modulus</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><formula id="434">$ \mathbb{C} $</formula>, the derivative of the stress gradient with respect to the second gradient  <formula id="435">$ \boldsymbol{H}
+$</formula> of the displacement increment. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="122" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="122" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The two terms of the stress gradient at the end of an increment,  <formula id="398">$ \boldsymbol{g}_{n+1} =
+\hat{\boldsymbol{g}} + \mathbb{C} : \boldsymbol{H} $</formula>. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>nDim</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Spatial dimension. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="117" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="117" bodyend="123"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_terms_of_stress_gradient_1a7200f4934ca3b503de9fa264ee24cd70" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::TermsOfStressGradient</scope><name>carriedOver</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_terms_of_stress_gradient_1a149ca3edfb83d8092dd08942d909da6a" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::TermsOfStressGradient</scope><name>modulus</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -24,7 +24,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="241" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="241" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="272" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="272" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a59884b664422c473bf60fffd1955253a" prot="private" static="no">
         <type>Fastor::Tensor&lt; double, nDim, nDim, nDim &gt;</type>
@@ -39,7 +39,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="242" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="242" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="273" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="273" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a8fbcea35f8fe5a80ae98703420db0940" prot="private" static="no">
         <type>Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt;</type>
@@ -54,7 +54,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="243" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="243" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="274" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="274" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
@@ -72,7 +72,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="247" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="247" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="278" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="278" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a8ef438993322a17d711cf300c80d2381" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
@@ -82,13 +82,29 @@
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient::nStateVars</qualifiedname>
         <initializer>= nDim * nDim * nDim * nDim</initializer>
         <briefdescription>
-<para>The number of own state variables: <formula id="412">$ \mathbb{C}^+_n $</formula>. </para>
+<para>The number of own state variables: <formula id="437">$ \mathbb{C}^{+,n} $</formula>, the positive part at the last accepted state. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="250" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="250" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="281" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="281" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1aeeb6da04abc583cf1e44eb7b42c28602" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient&lt; nDim &gt;::stateName</definition>
+        <argsstring></argsstring>
+        <name>stateName</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient::stateName</qualifiedname>
+        <initializer>= &quot;NSNI tangent&quot;</initializer>
+        <briefdescription>
+<para>Name of this state (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1a2d270d98f07b9888e1aa7cd29f0262a5" kindref="member">Particle::getStateView()</ref>). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="284" column="37" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="284" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1ae614dc1eefda56ea03304178313076cc" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -104,7 +120,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="253" column="37" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="253" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="287" column="37" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="287" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a919214e87ff588914c8aa0ad54c5f5a0" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient&lt; nDim &gt;::currentTangentName</definition>
+        <argsstring></argsstring>
+        <name>currentTangentName</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient::currentTangentName</qualifiedname>
+        <initializer>= &quot;NSNI current tangent&quot;</initializer>
+        <briefdescription>
+<para>Name of the property that chooses the material tangent. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="290" column="37" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="290" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -121,7 +153,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="344" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="344" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="398" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="398" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a5d48e39e67502b4647e2b0a2408cd8a0" prot="private" static="no" mutable="no">
+        <type>std::optional&lt; bool &gt;</type>
+        <definition>std::optional&lt; bool &gt; Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient&lt; nDim &gt;::_takesCurrentTangent</definition>
+        <argsstring></argsstring>
+        <name>_takesCurrentTangent</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient::_takesCurrentTangent</qualifiedname>
+        <briefdescription>
+<para>the state of the material tangent, if it was set </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="399" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="399" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a47b9bc2349b098f9405c0f9db4e78499" prot="private" static="no" mutable="no">
         <type>double</type>
@@ -137,23 +184,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="345" column="29" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="345" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a5b4d3177e7e0539c0b230fbde0c1ceb9" prot="private" static="no" mutable="no">
-        <type>Tensor4</type>
-        <definition>Tensor4 Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient&lt; nDim &gt;::_modulus</definition>
-        <argsstring></argsstring>
-        <name>_modulus</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient::_modulus</qualifiedname>
-        <initializer>= Tensor4( 0.0 )</initializer>
-        <briefdescription>
-<para>the modulus of the increment </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="346" column="29" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="346" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="400" column="29" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="400" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -167,20 +198,20 @@
 <para>Names of the properties. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>&quot;NSNI relaxation time&quot;. </para>
+<para><simplesect kind="return"><para>&quot;NSNI relaxation time&quot; and &quot;NSNI current tangent&quot;. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="256" column="24" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="256" bodyend="256"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="293" column="24" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="293" bodyend="293"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a7a46147d8d753dbbd998090ccc35bd98" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a0295bc80a668165ca131d6620069d205" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
         <definition>void Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient&lt; nDim &gt;::setProperty</definition>
-        <argsstring>(const std::string &amp;name, double relaxationTime)</argsstring>
+        <argsstring>(const std::string &amp;name, double value)</argsstring>
         <name>setProperty</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient::setProperty</qualifiedname>
         <param>
@@ -189,10 +220,10 @@
         </param>
         <param>
           <type>double</type>
-          <declname>relaxationTime</declname>
+          <declname>value</declname>
         </param>
         <briefdescription>
-<para>Set the relaxation time; from then on, the one derived from the particle is not used. </para>
+<para>Set a property. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -205,10 +236,10 @@
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername direction="in">relaxationTime</parametername>
+<parametername direction="in">value</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The relaxation time <formula id="411">$ \theta $</formula>; 0 switches the stabilization off. </para>
+<para>&quot;NSNI relaxation time&quot;: the relaxation time <formula id="413">$ \theta $</formula>; 0 switches the stabilization off, and the time derived from the particle is not used any more. &quot;NSNI current tangent&quot;: 1 for the material tangent of the current state, 0 for that of the last accepted state. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -217,7 +248,7 @@
 <parametername>std::invalid_argument</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>for a negative or not finite time. </para>
+<para>for a negative or not finite time, or a choice of the tangent that is neither 0 nor 1. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -225,7 +256,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="264" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="264" bodyend="271"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="304" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="304" bodyend="319"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1adf03529afe3d77199fd54188a19aa76a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -234,7 +265,7 @@
         <name>checkPropertiesOfImplicitScheme</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient::checkPropertiesOfImplicitScheme</qualifiedname>
         <briefdescription>
-<para>Check the properties before an evaluation in the implicit scheme, which needs a relaxation time on the time scale of the loading (see the class). </para>
+<para>Check that the properties were set, before an evaluation in the implicit scheme: their defaults are made for the explicit one (see the class). </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="exception"><parameteritem>
@@ -242,7 +273,7 @@
 <parametername>std::logic_error</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>if the relaxation time was not set. </para>
+<para>if one of the properties was not set. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -250,7 +281,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="278" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="278" bodyend="288"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="326" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="326" bodyend="343"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a3d23621283b147ef479662f25d44d064" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -291,7 +322,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="296" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="296" bodyend="308"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="351" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="351" bodyend="364"/>
       </memberdef>
       <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a43bede3677e5068e4fe6a8eed4782676" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>double</type>
@@ -300,7 +331,7 @@
         <name>relaxationTime</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient::relaxationTime</qualifiedname>
         <briefdescription>
-<para>The relaxation time <formula id="411">$ \theta $</formula>. </para>
+<para>The relaxation time <formula id="413">$ \theta $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><simplesect kind="return"><para>The time that was set, otherwise <formula id="266">$ h / c $</formula>. </para>
@@ -309,157 +340,69 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="311" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="311" bodyend="311"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="367" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="367" bodyend="367"/>
       </memberdef>
-      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1ac9d4093b6bd05dcc6d5af6dd08e6c7a2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>void</type>
-        <definition>void Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient&lt; nDim &gt;::startIncrement</definition>
-        <argsstring>(const double *state, double dT)</argsstring>
-        <name>startIncrement</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient::startIncrement</qualifiedname>
-        <param>
-          <type>const double *</type>
-          <declname>state</declname>
-        </param>
-        <param>
-          <type>double</type>
-          <declname>dT</declname>
-        </param>
-        <briefdescription>
-<para>Start an increment: form its modulus <formula id="427">$ \theta / \Delta t\; \mathbb{C}^+_n $</formula>, zero for an increment without time, which has no rate. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername direction="in">state</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The nStateVars state variables of the last accepted state. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">dT</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The time increment. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="319" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="319" bodyend="322"/>
-      </memberdef>
-      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a9dbcc2bd0a5b9f7d188a2f3957bb53b1" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>Tensor3</type>
-        <definition>Tensor3 Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient&lt; nDim &gt;::carriedOver</definition>
-        <argsstring>(const Tensor3 &amp;, const Tensor2 &amp;) const</argsstring>
-        <name>carriedOver</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient::carriedOver</qualifiedname>
-        <param>
-          <type>const Tensor3 &amp;</type>
-        </param>
-        <param>
-          <type>const Tensor2 &amp;</type>
-        </param>
-        <briefdescription>
-<para>The part of the stress gradient of the last accepted state that is still there. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>None of it. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="325" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="325" bodyend="325"/>
-      </memberdef>
-      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a0e7f5bb757860f3cfbf4007db39750b2" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const Tensor4 &amp;</type>
-        <definition>const Tensor4 &amp; Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient&lt; nDim &gt;::modulus</definition>
-        <argsstring>(const Tensor4 &amp;) const</argsstring>
-        <name>modulus</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient::modulus</qualifiedname>
-        <param>
-          <type>const Tensor4 &amp;</type>
-        </param>
-        <briefdescription>
-<para>The derivative of the stress gradient with respect to the second gradient of the increment. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para><formula id="427">$ \theta / \Delta t\; \mathbb{C}^+_n $</formula>, whatever the tangent of the material in the increment is. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="329" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="329" bodyend="329"/>
-      </memberdef>
-      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1acd811c125fcd46f313315d1261ed46fb" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>void</type>
-        <definition>void Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient&lt; nDim &gt;::finishIncrement</definition>
-        <argsstring>(double *state, const Tensor4 &amp;dTau_dDeltaF, const Tensor2 &amp;dx_dY) const</argsstring>
-        <name>finishIncrement</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient::finishIncrement</qualifiedname>
+      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1ae70f3ed651511eba6f095bffe69b0dd9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_terms_of_stress_gradient" kindref="compound">TermsOfStressGradient</ref>&lt; nDim &gt;</type>
+        <definition>TermsOfStressGradient&lt; nDim &gt; Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient&lt; nDim &gt;::evaluateIncrement</definition>
+        <argsstring>(double *state, const IncrementOfParticle&lt; nDim &gt; &amp;increment) const</argsstring>
+        <name>evaluateIncrement</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient::evaluateIncrement</qualifiedname>
         <param>
           <type>double *</type>
           <declname>state</declname>
         </param>
         <param>
-          <type>const Tensor4 &amp;</type>
-          <declname>dTau_dDeltaF</declname>
-        </param>
-        <param>
-          <type>const Tensor2 &amp;</type>
-          <declname>dx_dY</declname>
+          <type>const <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_increment_of_particle" kindref="compound">IncrementOfParticle</ref>&lt; nDim &gt; &amp;</type>
+          <declname>increment</declname>
         </param>
         <briefdescription>
-<para>Finish an increment: keep the positive part of its tangent for the next one. </para>
+<para>The terms of the stress gradient: nothing is carried over, and the modulus is  <formula id="438">$ \theta / \Delta t\;
+\mathbb{C}^+ $</formula>, with the material tangent that is set (see the class). An increment without time has no rate, and is not damped. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername direction="out">state</parametername>
+<parametername direction="inout">state</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The nStateVars state variables. </para>
+<para>The nStateVars state variables: <formula id="437">$ \mathbb{C}^{+,n} $</formula>, replaced by  <formula id="439">$\mathbb{C}^{+,n+1} $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername direction="in">dTau_dDeltaF</parametername>
+<parametername direction="in">increment</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The tangent of the material in the increment. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">dx_dY</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The motion of the particle in the increment. </para>
+<para>The increment. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
+<simplesect kind="return"><para>The two terms. </para>
+</simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="337" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="337" bodyend="341"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="378" column="27" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="378" bodyend="395"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>V-NSNI, a stress gradient that follows the rate of the deformation: the stabilization is a damping. </para>
     </briefdescription>
     <detaileddescription>
-<para><formula id="410">\[  \boldsymbol{g}_{n+1} = \frac{\theta}{\Delta t}\, \mathbb{C}^+_n : \boldsymbol{H} ,
-\]</formula> with the relaxation time <formula id="411">$ \theta $</formula> and the positive part <formula id="412">$ \mathbb{C}^+_n $</formula> of the tangent of the last accepted state (<ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1af33b247758a489395eb66e7b516ee160" kindref="member">positivePartOfNextTangent()</ref>; before the first increment, of the undeformed material). Nothing is stored: the stabilization slows a zero-energy mode down, takes energy from it and does not give it back, also when the material softens. <formula id="412">$ \mathbb{C}^+_n $</formula> is fixed during an increment, so the force is linear in the second gradient of the increment. It also keeps the orientation of the last accepted state: the stabilization is objective and independent of the size of the increments as long as the particle rotates little in each of them.</para>
-<para><bold>The relaxation time.</bold> In the explicit scheme, <formula id="413">$ \theta = h / c $</formula> unless it is set, the time a wave takes through the particle: the periods of the zero-energy modes are of this order, so they decay within a few such times for any particle size. The size <formula id="414">$ h = \sqrt{12\, \mathrm{tr}\boldsymbol{M}_0 / (n_\mathrm{dim} V_0)} $</formula> (the edge of a square or a cube) follows from the second moments, the wave speed  <formula id="415">$ c = \sqrt{\max_k (\partial
+<para><formula id="412">\[  \boldsymbol{g}_{n+1} = \frac{\theta}{\Delta t}\, \mathbb{C}^+ : \boldsymbol{H} ,
+\]</formula> with the relaxation time <formula id="413">$ \theta $</formula> and the positive part <formula id="414">$ \mathbb{C}^+ $</formula> of the tangent of the material (<ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a817ee89d935e3fe5f1c9eb9269d5dd52" kindref="member">positivePartOfCurrentTangent()</ref>). Nothing is stored: the stabilization slows a zero-energy mode down, takes energy from it and does not give it back, also when the material softens.</para>
+<para><bold>The material tangent.</bold> The property &quot;NSNI current tangent&quot; sets the state it is taken of:<itemizedlist>
+<listitem><para>1 (default), for the explicit scheme: the current state,  <formula id="415">$ \mathbb{C}^+_{ijmM} =
+   \mathbb{C}^{+,n+1}_{ijml}\, \partial Y_M / \partial x_l $</formula>.</para>
+</listitem><listitem><para>0, for the implicit scheme: the last accepted state, <formula id="416">$ \mathbb{C}^+ = \mathbb{C}^{+,n} $</formula> (before the first increment, the undeformed particle). It does not change while Newton&apos;s method iterates.</para>
+</listitem></itemizedlist>
+</para>
+<para>The reasons are on the page &quot;Naturally Stabilized Nodal Integration&quot;. The implicit scheme has no default: the property has to be set (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1adf03529afe3d77199fd54188a19aa76a" kindref="member">checkPropertiesOfImplicitScheme()</ref>).</para>
+<para><bold>The relaxation time.</bold> In the explicit scheme, <formula id="417">$ \theta = h / c $</formula> unless it is set, the time a wave takes through the particle: the periods of the zero-energy modes are of this order, so they decay within a few such times for any particle size. The size <formula id="418">$ h = \sqrt{12\, \mathrm{tr}\boldsymbol{M}_0 / (n_\mathrm{dim} V_0)} $</formula> (the edge of a square or a cube) follows from the second moments, the wave speed  <formula id="419">$ c = \sqrt{\max_k (\partial
 \tau_{kk} / \partial \Delta F_{kk}) / \rho_0} $</formula> from the undeformed tangent.</para>
-<para>The implicit scheme is for loadings that are slow against this time, and with <formula id="413">$ \theta = h / c $</formula> a particle would hardly be stabilized. There, the relaxation time has to be set (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1adf03529afe3d77199fd54188a19aa76a" kindref="member">checkPropertiesOfImplicitScheme()</ref>), in the time unit of the analysis: <formula id="416">$ \theta = \kappa\, (f / E)\, \ell / v $</formula> with <formula id="417">$ \kappa \approx 1 $</formula>, the strength <formula id="305">$ f $</formula>, Young&apos;s modulus <formula id="418">$ E $</formula>, the velocity <formula id="419">$ v $</formula> of the loading and the width <formula id="420">$ \ell $</formula> of the zone in which the deformation localizes. The localized deformation strains this zone at the rate  <formula id="421">$ v / \ell
+<para>The implicit scheme is for loadings that are slow against this time, and with <formula id="417">$ \theta = h / c $</formula> a particle would hardly be stabilized. There, the relaxation time has to be set (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1adf03529afe3d77199fd54188a19aa76a" kindref="member">checkPropertiesOfImplicitScheme()</ref>), in the time unit of the analysis: <formula id="420">$ \theta = \kappa\, (f / E)\, \ell / v $</formula> with <formula id="421">$ \kappa \approx 1 $</formula>, the strength <formula id="305">$ f $</formula>, Young&apos;s modulus <formula id="422">$ E $</formula>, the velocity <formula id="423">$ v $</formula> of the loading and the width <formula id="424">$ \ell $</formula> of the zone in which the deformation localizes. The localized deformation strains this zone at the rate  <formula id="425">$ v / \ell
 $</formula>, and a pattern that grows at the same rate causes a stress of the order of <formula id="305">$ f $</formula>.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
@@ -472,23 +415,22 @@ $</formula>, and a pattern that grows at the same rate causes a stress of the or
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="240" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="240" bodyend="347"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="271" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="271" bodyend="401"/>
     <listofallmembers>
-      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a5b4d3177e7e0539c0b230fbde0c1ceb9" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>_modulus</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1abcac878f1f73c65e9d87a2f227d2e273" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>_relaxationTime</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a5d48e39e67502b4647e2b0a2408cd8a0" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>_takesCurrentTangent</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a47b9bc2349b098f9405c0f9db4e78499" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>_timeOfWave</name></member>
-      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a9dbcc2bd0a5b9f7d188a2f3957bb53b1" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>carriedOver</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1adf03529afe3d77199fd54188a19aa76a" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>checkPropertiesOfImplicitScheme</name></member>
-      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1acd811c125fcd46f313315d1261ed46fb" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>finishIncrement</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a919214e87ff588914c8aa0ad54c5f5a0" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>currentTangentName</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1ae70f3ed651511eba6f095bffe69b0dd9" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>evaluateIncrement</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a9854e090336697e5ba47f9fe3618f421" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>getPropertyNames</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a3d23621283b147ef479662f25d44d064" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>initialize</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a2aa830dbde0d02385b235c5e4bc1ed8d" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>isDamping</name></member>
-      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a0e7f5bb757860f3cfbf4007db39750b2" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>modulus</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a8ef438993322a17d711cf300c80d2381" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>nStateVars</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a43bede3677e5068e4fe6a8eed4782676" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>relaxationTime</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1ae614dc1eefda56ea03304178313076cc" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>relaxationTimeName</name></member>
-      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a7a46147d8d753dbbd998090ccc35bd98" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>setProperty</name></member>
-      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1ac9d4093b6bd05dcc6d5af6dd08e6c7a2" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>startIncrement</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a0295bc80a668165ca131d6620069d205" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>setProperty</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1aeeb6da04abc583cf1e44eb7b42c28602" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>stateName</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1ad39fe5749a229d300a46ab46c832a315" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>Tensor2</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a59884b664422c473bf60fffd1955253a" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>Tensor3</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a8fbcea35f8fe5a80ae98703420db0940" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient</scope><name>Tensor4</name></member>
