@@ -5,6 +5,7 @@
 #include "Marmot/MarmotMaterialGradientEnhancedFiniteStrainFactory.h"
 #include "Marmot/MarmotMath.h"
 #include "Marmot/MarmotTesting.h"
+#include "Marmot/MarmotTestingFiniteStrain.h"
 #include <Eigen/Dense>
 #include <array>
 #include <cmath>
@@ -713,6 +714,27 @@ void testOnlyStressUpdateFailedEscapes()
   }
 }
 
+// the turbokreisel: a superposed rigid rotation that grows along a non-proportional path, with damage and plastic
+// flow evolving and unloading
+void testFrameIndifference()
+{
+  const auto props = properties( 5., 30., 10., 100., 0.05, 0.5 );
+  std::unique_ptr< Marmot::Materials::MaterialGradientEnhancedFiniteStrain< 1 > > material(
+    Marmot::Registry::MaterialGradientEnhancedFiniteStrainFactory<
+      1 >::createMaterial( "GRADIENTENHANCEDFINITESTRAINDRUCKERPRAGER",
+                           props.data(),
+                           static_cast< int >( props.size() ),
+                           1 ) );
+  throwExceptionOnFailure( Marmot::Testing::spinTurbokreisel< 1 >( *material,
+                                                                   Marmot::Testing::turbokreiselDeformationPath( 0.05 ),
+                                                                   Marmot::Testing::turbokreiselNonlocalPath< 1 >(
+                                                                     2e-2 ),
+                                                                   1.0 / 20,
+                                                                   1e-11,
+                                                                   1e-10 ),
+                           "the material is not frame-indifferent in " + std::string( __PRETTY_FUNCTION__ ) );
+}
+
 int main()
 {
   auto testFunctions = std::vector< std::function< void() > >{ testElasticRangeIsCompressibleNeoHooke,
@@ -730,7 +752,8 @@ int main()
                                                                testNoGapBetweenApexAndCone,
                                                                testConeWithAVanishingDeviator,
                                                                testApexReturnIsObjective,
-                                                               testOnlyStressUpdateFailedEscapes };
+                                                               testOnlyStressUpdateFailedEscapes,
+                                                               testFrameIndifference };
   executeTestsAndCollectExceptions( testFunctions );
   return 0;
 }

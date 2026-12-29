@@ -4,6 +4,7 @@
 #include "Marmot/MarmotMaterialGradientEnhancedCorotational.h"
 #include "Marmot/MarmotMaterialGradientEnhancedFiniteStrainFactory.h"
 #include "Marmot/MarmotTesting.h"
+#include "Marmot/MarmotTestingFiniteStrain.h"
 #include "Marmot/MarmotVoigt.h"
 #include <Eigen/Eigenvalues>
 #include <array>
@@ -370,6 +371,20 @@ void testAnInvertedMaterialPointIsRefused()
   throwExceptionOnFailure( toEigen( sound.response.tau ).norm() > 0.0, "a sound point has a stress" + where );
 }
 
+// the turbokreisel: a superposed rigid rotation that grows along a non-proportional path, with damage evolving
+void testFrameIndifference()
+{
+  const auto material = createCorotationalGM7();
+  throwExceptionOnFailure( Marmot::Testing::spinTurbokreisel< 6 >( *material,
+                                                                   Marmot::Testing::turbokreiselDeformationPath( 3e-3 ),
+                                                                   Marmot::Testing::turbokreiselNonlocalPath< 6 >(
+                                                                     1e-3 ),
+                                                                   20.0 / 20,
+                                                                   1e-11,
+                                                                   1e-10 ),
+                           "the material is not frame-indifferent in " + std::string( __PRETTY_FUNCTION__ ) );
+}
+
 int main()
 {
   auto tests = std::vector< std::function< void() > >{ testSpectralDerivative,
@@ -377,7 +392,8 @@ int main()
                                                        testPureStretchIsSmallStrainGM7,
                                                        testConsistentTangent,
                                                        testForwardedProperties,
-                                                       testAnInvertedMaterialPointIsRefused };
+                                                       testAnInvertedMaterialPointIsRefused,
+                                                       testFrameIndifference };
   executeTestsAndCollectExceptions( tests );
   return 0;
 }
