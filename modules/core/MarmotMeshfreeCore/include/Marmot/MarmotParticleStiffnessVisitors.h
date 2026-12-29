@@ -145,7 +145,7 @@ namespace Marmot::Discretizations::Meshfree {
   private:
     /**
      * @brief Add the bound of the rows of node @p A (see visitStiffnessOfNode()), with the number of dofs per node
-     * known at compile time: the derivatives are read as typed blocks, and the loops over the components unrolled.
+     * known at compile time: the derivatives are read as typed blocks, and all rows of the node are taken at once.
      * @tparam nDofPerNode The number of dofs per node.
      * @param[in] A The node.
      * @param[in] df_dIncrement The derivative of its force with respect to the interpolated increment.
@@ -158,32 +158,69 @@ namespace Marmot::Discretizations::Meshfree {
                                const double* df_dIncrementGradient,
                                const double* df_dIncrementSecondGradient );
 
-    /// @brief The weighted moments of the shape functions for one column and one component of the nodes.
-    struct Moments {
-      bool   active             = false; ///< some weight of the column and component is positive
-      double sumOfValues        = 0.0;   ///< @f$ \sum_B w_B |N_B| @f$
-      double sumOfGradientNorms = 0.0;   ///< @f$ \sum_B w_B \|\boldsymbol{g}_B\| @f$
+    /**
+     * @brief The weighted moments of the gradients @f$ \boldsymbol{g}_B @f$ of the nodes (or of the symmetric
+     * components of their second gradients): what the Cauchy-Schwarz inequality needs of them.
+     * @tparam nComponents The number of components of a gradient.
+     */
+    template < int nComponents >
+    struct MomentsOfGradients {
+      double sumOfNorms = 0.0; ///< @f$ \sum_B w_B \|\boldsymbol{g}_B\| @f$
       /// @f$ \sum_B w_B \boldsymbol{g}_B \boldsymbol{g}_B^T / \|\boldsymbol{g}_B\| @f$
-      Eigen::Matrix< double, nDim, nDim > gradientMoments          = Eigen::Matrix< double, nDim, nDim >::Zero();
-      double                              sumOfSecondGradientNorms = 0.0; ///< the same for the second gradients
-      /// the same for the symmetric components of the second gradients
-      Eigen::Matrix< double, nSym, nSym > secondGradientMoments = Eigen::Matrix< double, nSym, nSym >::Zero();
+      Eigen::Matrix< double, nComponents, nComponents >
+        sumOfOuterProducts = Eigen::Matrix< double, nComponents, nComponents >::Zero();
+
+      /**
+       * @brief The moments of a single node with a weight of one.
+       * @param[in] g The gradient of the node; a zero gradient has zero moments.
+       * @return The moments.
+       */
+      static MomentsOfGradients ofNode( const Eigen::Matrix< double, nComponents, 1 >& g )
+      {
+        MomentsOfGradients moments;
+        moments.sumOfNorms = g.norm();
+        if ( moments.sumOfNorms != 0.0 )
+          moments.sumOfOuterProducts = ( g / moments.sumOfNorms ) * g.transpose();
+        return moments;
+      }
+
+      /**
+       * @brief Add the moments of a node with its weight.
+       * @param[in] w The weight of the node.
+       * @param[in] node The moments of the node with a weight of one (ofNode()).
+       */
+      void add( double w, const MomentsOfGradients& node )
+      {
+        sumOfNorms += w * node.sumOfNorms;
+        sumOfOuterProducts += w * node.sumOfOuterProducts;
+      }
+
+      /**
+       * @brief The bound @f$ \sqrt{ \sum_B w_B \|\boldsymbol{g}_B\| \; \boldsymbol{b}^T ( \sum_B w_B \boldsymbol{g}_B
+       * \boldsymbol{g}_B^T / \|\boldsymbol{g}_B\| ) \boldsymbol{b} } @f$ of @f$ \sum_B w_B |\boldsymbol{b} \cdot
+       * \boldsymbol{g}_B| @f$ for all rows of a node at once.
+       * @details Round-off may leave the square of a vanishing bound slightly negative: it is taken as zero. A factor
+       * that is not a number stays one, so that the host notices the broken stiffness.
+       * @tparam nRows The number of rows.
+       * @param[in] factors The gradient factors, row @f$ i @f$ the @f$ \boldsymbol{b}^T @f$ of row @f$ i @f$.
+       * @return The bounds, one per row.
+       */
+      template < int nRows >
+      Eigen::Array< double, nRows, 1 > boundOfRows( const Eigen::Matrix< double, nRows, nComponents >& factors ) const
+      {
+        const Eigen::Array< double, nRows, 1 >
+          squares = sumOfNorms * ( factors * sumOfOuterProducts ).cwiseProduct( factors ).rowwise().sum();
+        return squares.template max< Eigen::PropagateNaN >( 0.0 ).sqrt();
+      }
     };
 
-    /**
-     * @brief Add the moments of one node: @f$ w \|\boldsymbol{g}\| @f$ and @f$ w\, \boldsymbol{g}
-     * \boldsymbol{g}^T / \|\boldsymbol{g}\| @f$ (nothing for @f$ \boldsymbol{g} = \boldsymbol{0} @f$).
-     * @tparam n The size of @p g.
-     * @param[in] g The gradient (or the symmetric components of the second gradient) of the node.
-     * @param[in] w The weight of the node.
-     * @param[in,out] sumOfNorms The sum of the weighted norms.
-     * @param[in,out] moments The sum of the weighted outer products.
-     */
-    template < int n >
-    static void addMoments( const Eigen::Matrix< double, n, 1 >& g,
-                            double                               w,
-                            double&                              sumOfNorms,
-                            Eigen::Matrix< double, n, n >&       moments );
+    /// @brief The weighted moments of the shape functions for one column and one component of the nodes.
+    struct Moments {
+      bool                       active      = false; ///< some weight of the column and component is positive
+      double                     sumOfValues = 0.0;   ///< @f$ \sum_B w_B |N_B| @f$
+      MomentsOfGradients< nDim > ofGradients;         ///< those of the gradients
+      MomentsOfGradients< nSym > ofSecondGradients;   ///< those of the symmetric components of the second gradients
+    };
 
     /**
      * @brief The independent components @f$ (l, m), l \le m @f$ of a symmetric second gradient.

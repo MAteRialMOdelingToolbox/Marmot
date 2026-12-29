@@ -249,7 +249,9 @@ gradient term is the Cauchy-Schwarz inequality over the nodes, which keeps the d
 for parallel gradients and
 :math:`2/\sqrt{3}` of the exact sum for gradients spread evenly in 3D (:math:`\pi/(2\sqrt{2})` in 2D). The terms are
 added by the triangle inequality, so the bounds never lie below the exact values, for symmetric and unsymmetric
-stiffnesses alike.
+stiffnesses alike. The norm and the outer product of a gradient belong to the node alone; only the weights differ
+between the columns and the components, so both are computed once per node. A stiffness that is not a number gives a
+bound that is not a number, for the host to notice.
 
 The particle domain
 -------------------

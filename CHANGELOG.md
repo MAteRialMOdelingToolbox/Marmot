@@ -409,6 +409,11 @@ All notable changes to Marmot are documented in this file. The format follows
 - Faster reproducing kernel shape functions, with bitwise identical results: the kernels give value and gradient from
   one evaluation, the basis of every covering kernel is evaluated once per point (it was evaluated for the moment
   matrix and again for the shape functions), and the moment matrix is summed in local matrices.
+- Faster bound of the absolute stiffness of a particle for the critical time step of an explicit host
+  (`AbsoluteStiffnessBound`, `addBoundOfAbsoluteStiffnessTimes()`): the norm and the outer product of the gradients of a
+  node are computed once per node, not again for every column of weights and every component, and all rows of a node are
+  bounded at once. Results agree to round-off. A stiffness that is not a number now gives a bound that is not a number;
+  so far, one in a gradient or second-gradient factor was taken as zero, and the host did not notice it.
 - **Breaking:** Automatic differentiation no longer uses autodiff. Marmot code uses the vocabulary of
   `Marmot/MarmotAutomaticDifferentiationTypes.h` in `Math::Differentiation::Automatic`:
   `dual`, `dual2nd`, `dual3rd`, `HyperDual< order >` (was `autodiff::HigherOrderDual< order, double >`),

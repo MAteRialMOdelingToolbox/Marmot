@@ -109,25 +109,27 @@ namespace Marmot::Discretizations::Meshfree {
     _withSecondGradients = d2N_dYdY != nullptr;
     _moments.assign( _nColumns * nDofPerNode, Moments() );
 
-    for ( int c = 0; c < _nColumns; c++ )
-      for ( int k = 0; k < nDofPerNode; k++ ) {
-        Moments& m = _moments[c * nDofPerNode + k];
-        for ( int B = 0; B < nNodes; B++ ) {
+    // The moments of a node with a weight of one belong to the node alone: they are computed once, and every column and
+    // component adds them with its own weight.
+    for ( int B = 0; B < nNodes; B++ ) {
+      const auto gradient = MomentsOfGradients< nDim >::ofNode(
+        Eigen::Map< const Eigen::Matrix< double, nDim, 1 > >( dN_dY + nDim * B ) );
+      MomentsOfGradients< nSym > secondGradient;
+      if ( _withSecondGradients )
+        secondGradient = MomentsOfGradients< nSym >::ofNode( symmetricComponents( d2N_dYdY + nDim * nDim * B ) );
+      for ( int c = 0; c < _nColumns; c++ )
+        for ( int k = 0; k < nDofPerNode; k++ ) {
           const double w_B = _columnWeights[c * _nDof + nDofPerNode * B + k];
           if ( w_B == 0.0 )
             continue;
-          m.active = true;
+          Moments& m = _moments[c * nDofPerNode + k];
+          m.active   = true;
           m.sumOfValues += w_B * std::abs( N[B] );
-          const Eigen::Matrix< double, nDim, 1 > g_B = Eigen::Map< const Eigen::Matrix< double, nDim, 1 > >( dN_dY +
-                                                                                                             nDim * B );
-          addMoments( g_B, w_B, m.sumOfGradientNorms, m.gradientMoments );
+          m.ofGradients.add( w_B, gradient );
           if ( _withSecondGradients )
-            addMoments( symmetricComponents( d2N_dYdY + nDim * nDim * B ),
-                        w_B,
-                        m.sumOfSecondGradientNorms,
-                        m.secondGradientMoments );
+            m.ofSecondGradients.add( w_B, secondGradient );
         }
-      }
+    }
   }
 
   template < int nDim >
@@ -148,62 +150,45 @@ namespace Marmot::Discretizations::Meshfree {
   {
     constexpr int n = nDofPerNode;
     using Block     = Eigen::Map< const Eigen::Matrix< double, n, n > >;
+    using Rows      = Eigen::Array< double, n, 1 >; // one value per row of the node
     // block l of a derivative, in the layout of StiffnessVisitor
     const auto block = []( const double* derivative, int l ) { return Block( derivative + n * n * l ); };
 
-    for ( int i = 0; i < n; i++ )
-      for ( int k = 0; k < n; k++ ) {
-        const double                     a = block( df_dIncrement, 0 )( i, k );
-        Eigen::Matrix< double, nDim, 1 > b;
-        for ( int l = 0; l < nDim; l++ )
-          b( l ) = block( df_dIncrementGradient, l )( i, k );
-        Eigen::Matrix< double, nSym, 1 > h = Eigen::Matrix< double, nSym, 1 >::Zero();
-        if ( _withSecondGradients )
-          for ( int l = 0, s = 0; l < nDim; l++ )
-            for ( int m = l; m < nDim; m++, s++ )
-              h( s ) = block( df_dIncrementSecondGradient, l * nDim + m )( i, k ) +
-                       ( m != l ? block( df_dIncrementSecondGradient, m * nDim + l )( i, k ) : 0.0 );
-
-        // Most factors of a node's rows are structurally zero (e.g. a displacement row has no gradient factor for a
-        // nonlocal column, and only the stabilization has second-gradient factors): a zero factor adds nothing.
-        const bool withValueTerm          = a != 0.0;
-        const bool withGradientTerm       = ( b.array() != 0.0 ).any();
-        const bool withSecondGradientTerm = ( h.array() != 0.0 ).any();
-        if ( !withValueTerm && !withGradientTerm && !withSecondGradientTerm )
-          continue;
-
-        for ( int c = 0; c < _nColumns; c++ ) {
-          const Moments& m = _moments[c * n + k];
-          if ( !m.active )
-            continue;
-          double sum = std::abs( a ) * m.sumOfValues;
-          if ( withGradientTerm )
-            sum += std::sqrt( std::max( 0.0, m.sumOfGradientNorms * b.dot( m.gradientMoments * b ) ) );
-          if ( withSecondGradientTerm ) {
-            const double ofSecondGradients = std::sqrt(
-              std::max( 0.0, m.sumOfSecondGradientNorms * h.dot( m.secondGradientMoments * h ) ) );
-            if ( i < _nDampedRows ) // described as C / dT
-              _boundOfDamping[c * _nDof + n * A + i] += _dT * ofSecondGradients;
-            else
-              sum += ofSecondGradients;
+    // All rows of the node at once, column component by column component: row i of a, b and h holds the factors of row
+    // i, i.e. they are column k of the blocks. Most factors are structurally zero (e.g. a displacement row has no
+    // gradient factor for a nonlocal column, and only the stabilization has second-gradient factors): a zero factor
+    // adds zero.
+    for ( int k = 0; k < n; k++ ) {
+      const Rows                       a = block( df_dIncrement, 0 ).col( k );
+      Eigen::Matrix< double, n, nDim > b;
+      for ( int l = 0; l < nDim; l++ )
+        b.col( l ) = block( df_dIncrementGradient, l ).col( k );
+      Eigen::Matrix< double, n, nSym > h = Eigen::Matrix< double, n, nSym >::Zero();
+      if ( _withSecondGradients )
+        for ( int l = 0, s = 0; l < nDim; l++ )
+          for ( int m = l; m < nDim; m++, s++ ) {
+            h.col( s ) = block( df_dIncrementSecondGradient, l * nDim + m ).col( k );
+            if ( m != l )
+              h.col( s ) += block( df_dIncrementSecondGradient, m * nDim + l ).col( k );
           }
-          _bound[c * _nDof + n * A + i] += sum;
+
+      for ( int c = 0; c < _nColumns; c++ ) {
+        const Moments& moments = _moments[c * n + k];
+        if ( !moments.active )
+          continue;
+        double* boundOfNode = _bound + c * _nDof + n * A;
+        Eigen::Map< Rows >( boundOfNode ) += a.abs() * moments.sumOfValues + moments.ofGradients.boundOfRows( b );
+        if ( _withSecondGradients ) {
+          double*    boundOfDampingOfNode = _boundOfDamping + c * _nDof + n * A;
+          const Rows ofSecondGradients    = moments.ofSecondGradients.boundOfRows( h );
+          for ( int i = 0; i < n; i++ )
+            if ( i < _nDampedRows ) // described as C / dT
+              boundOfDampingOfNode[i] += _dT * ofSecondGradients( i );
+            else
+              boundOfNode[i] += ofSecondGradients( i );
         }
       }
-  }
-
-  template < int nDim >
-  template < int n >
-  void AbsoluteStiffnessBound< nDim >::addMoments( const Eigen::Matrix< double, n, 1 >& g,
-                                                   double                               w,
-                                                   double&                              sumOfNorms,
-                                                   Eigen::Matrix< double, n, n >&       moments )
-  {
-    const double norm = g.norm();
-    if ( norm == 0.0 )
-      return;
-    sumOfNorms += w * norm;
-    moments += ( w / norm ) * g * g.transpose();
+    }
   }
 
   template < int nDim >
