@@ -48,12 +48,6 @@ namespace Marmot::Discretizations::Meshfree {
                   ///< @f$ (r, z) = (Y_1, Y_2) @f$
   };
 
-  /// @brief The time integration scheme that evaluates an increment of a particle.
-  enum class TimeIntegrationScheme {
-    Implicit, ///< Particle::computePhysicsKernels(): the increment is an iterate of Newton's method
-    Explicit, ///< Particle::updatePhysicsExplicit(): the increment is known, and nothing is iterated
-  };
-
   /**
    * @brief The center of a particle in the undeformed configuration, read only after its size has been checked.
    * @details For the member initializer lists of the particles, which must not read a short array.
@@ -523,25 +517,22 @@ namespace Marmot::Discretizations::Meshfree {
      * @brief Describe the stiffness of the particle to a visitor, node by node: the shape functions at its evaluation
      * point, then for every node the derivatives of its force with respect to the increment the particle interpolates
      * (see StiffnessVisitor).
-     * @details The stiffness is the tangent of the internal force of the given scheme at a zero increment, without the
-     * inertia: the material point is evaluated with the configuration of the last acceptStateAndPosition() and the
-     * working copy of the state. The scheme matters for a stabilization that is a damping only (V-NSNI): each scheme
-     * damps with another material tangent (NSNI::ViscousStressGradient). It is the stiffness of an accepted state after
-     * acceptStateAndPosition(), where an explicit host asks for it (in the middle of an increment, the working copy
-     * holds the advanced state, and the stiffness describes neither). Wherever it is called, the particle is left as it
-     * was found (state variables, and the response and the tangents the material point keeps). The default throws: a
-     * particle that does not describe its stiffness refuses a host that needs it, e.g. for the bound of the critical
-     * time step of an explicit scheme (addBoundOfAbsoluteStiffnessTimes() in MarmotParticleStiffnessVisitors.h). A
-     * deactivated particle (deactivate()) describes the stiffness of the averaging of its nonlocal fields only.
+     * @details The stiffness is the tangent of computePhysicsKernels() at a zero increment, without the inertia: the
+     * material point is evaluated with the configuration of the last acceptStateAndPosition() and the working copy of
+     * the state. It is the stiffness of an accepted state after acceptStateAndPosition(), where an explicit host asks
+     * for it (in the middle of an increment, the working copy holds the advanced state, and the stiffness describes
+     * neither). Wherever it is called, the particle is left as it was found (state variables, and the response and the
+     * tangents the material point keeps). The default throws: a particle that does not describe its stiffness refuses
+     * a host that needs it, e.g. for the bound of the critical time step of an explicit scheme
+     * (addBoundOfAbsoluteStiffnessTimes() in MarmotParticleStiffnessVisitors.h). A deactivated particle (deactivate())
+     * describes the stiffness of the averaging of its nonlocal fields only.
      * @param[in,out] visitor The visitor.
      * @param[in] timeNew The time of the zero increment the material point is evaluated with.
      * @param[in] dT The time increment of the zero increment.
-     * @param[in] scheme The scheme whose internal force it is.
      */
-    virtual void describeStiffness( [[maybe_unused]] StiffnessVisitor&     visitor,
-                                    [[maybe_unused]] double                timeNew,
-                                    [[maybe_unused]] double                dT,
-                                    [[maybe_unused]] TimeIntegrationScheme scheme )
+    virtual void describeStiffness( [[maybe_unused]] StiffnessVisitor& visitor,
+                                    [[maybe_unused]] double            timeNew,
+                                    [[maybe_unused]] double            dT )
     {
       throw std::runtime_error( "Particle::describeStiffness: not implemented for this particle." );
     };

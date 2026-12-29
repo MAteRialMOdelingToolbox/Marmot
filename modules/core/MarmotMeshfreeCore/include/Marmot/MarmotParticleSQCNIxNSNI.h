@@ -66,8 +66,9 @@ namespace Marmot::Discretizations::Meshfree {
    * **Tangent.** It contains the derivatives of the stabilization with respect to the second gradient of the increment
    * and through @f$ \partial\boldsymbol{Y}/\partial\boldsymbol{x} @f$. For NSNI::StoredStressGradient it is
    * approximate: the derivatives of the material tangent (the material interface does not provide them) and of the
-   * rotation of the stored stress gradient are omitted. For NSNI::ViscousStressGradient it is complete:
-   * the material tangent it damps with is fixed in the implicit scheme.
+   * rotation of the stored stress gradient are omitted. For NSNI::ViscousStressGradient it is complete with the
+   * material tangent of the last accepted state, which is fixed. With that of the current state, the derivative of the
+   * modulus is omitted.
    *
    * **Lumped momentum** (explicit scheme). The expansion adds @f$ \rho_0\, \partial v_i/\partial Y_J\, M^Y_{JK}\,
    * \partial T_A/\partial Y_K / J_Y @f$.
@@ -204,9 +205,8 @@ namespace Marmot::Discretizations::Meshfree {
      * stabilization, from the state variables of the last accepted state; they are replaced by those at the end.
      * @param[in] dQ Increment of the nodal dofs, node by node.
      * @param[in] dT Time increment.
-     * @param[in] scheme The scheme that evaluates the increment.
      */
-    void evaluateStabilization( const double* dQ, double dT, TimeIntegrationScheme scheme ) override
+    void evaluateStabilization( const double* dQ, double dT ) override
     {
       using namespace Marmot::Math::Tensors::FastorIndices;
 
@@ -221,8 +221,7 @@ namespace Marmot::Discretizations::Meshfree {
 
       // g_{n+1} = carriedOver + modulus : H
       const NSNI::TermsOfStressGradient< nDim >
-        terms  = _method.evaluateIncrement( stateOfMethod(),
-                                            { this->_mp->tangents.dS_dDeltaF, dx_dY, dY_dx, g_n, dT, scheme } );
+        terms = _method.evaluateIncrement( stateOfMethod(), { this->_mp->tangents.dS_dDeltaF, dx_dY, dY_dx, g_n, dT } );
       _modulus = terms.modulus;
       _dTau_dY = terms.carriedOver + Fastor::einsum< ijmM, mMK >( _modulus, H );
 
@@ -379,16 +378,12 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in,out] visitor Receives the stiffness.
      * @param[in] timeNew Time at the end of the zero increment.
      * @param[in] dT Its time increment.
-     * @param[in] scheme The scheme, which chooses the material tangent of the damping (NSNI::ViscousStressGradient).
      */
-    void describeStiffness( StiffnessVisitor&     visitor,
-                            double                timeNew,
-                            double                dT,
-                            TimeIntegrationScheme scheme ) override
+    void describeStiffness( StiffnessVisitor& visitor, double timeNew, double dT ) override
     {
       const SavedStabilization saved( *this );
       visitor.setNumberOfDampedRowsPerNode( StressGradient< nDim >::isDamping ? nDim : 0 );
-      SQCNIParticle::describeStiffness( visitor, timeNew, dT, scheme );
+      SQCNIParticle::describeStiffness( visitor, timeNew, dT );
     }
 
     /**

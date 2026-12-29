@@ -79,7 +79,7 @@ life cycle of a particle") with the same calls, and these do the following.
    from the first increment the particle takes while deactivated: in the increment in which the host deactivates it,
    after its update, the momentum still has the rates of that increment, which the particle took while active.
 
-``describeStiffness(visitor, timeNew, dT, scheme)``
+``describeStiffness(visitor, timeNew, dT)``
    Describes no stiffness on the displacement rows, so the bound of the critical time step of the explicit scheme
    (``addBoundOfAbsoluteStiffnessTimes()``) does not see a stiffness of its motion. On the rows of a nonlocal field it
    describes the stiffness of the averaging,

@@ -26,7 +26,6 @@
 
 #include "Marmot/MarmotFastorTensorBasics.h"
 #include "Marmot/MarmotJournal.h"
-#include "Marmot/MarmotParticle.h"
 #include "Marmot/MarmotUtils.h"
 #include <Eigen/Eigenvalues>
 #include <Eigen/SVD>
@@ -106,8 +105,7 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
     const Fastor::Tensor< double, nDim, nDim >& dY_dx;
     /// The stress gradient of the last accepted state, @f$ \boldsymbol{g}_n @f$.
     const Fastor::Tensor< double, nDim, nDim, nDim >& g_n;
-    double                                            dT;     ///< the time increment @f$ \Delta t @f$
-    TimeIntegrationScheme                             scheme; ///< the scheme that evaluates the increment
+    double                                            dT; ///< the time increment @f$ \Delta t @f$
   };
 
   /**
@@ -218,7 +216,7 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
 
     /**
      * @brief The terms of the stress gradient: the stored one, rotated with the increment, @f$ \Delta R_{ik}\, \Delta
-     * R_{jl}\, g_{klK} @f$, and the tangent of the material as the modulus, in both schemes.
+     * R_{jl}\, g_{klK} @f$, and the tangent of the material as the modulus.
      * @param[in] state Not used: the method has no state variables of its own.
      * @param[in] increment The increment.
      * @return The two terms.
@@ -245,12 +243,14 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
    * (positivePartOfCurrentTangent()). Nothing is stored: the stabilization slows a zero-energy mode down, takes energy
    * from it and does not give it back, also when the material softens.
    *
-   * **The material tangent of each scheme.** The explicit scheme damps with that of the current state, the implicit
-   * scheme with that of the last accepted state, which does not change while Newton's method iterates:
-   *  - explicit: @f$ \mathbb{C}^+_{ijmM} = \mathbb{C}^{+,n+1}_{ijml}\, \partial Y_M / \partial x_l @f$ ,
-   *  - implicit: @f$ \mathbb{C}^+ = \mathbb{C}^{+,n} @f$ , before the first increment that of the undeformed particle.
+   * **The material tangent.** The property "NSNI current tangent" sets the state it is taken of:
+   *  - 1 (default), for the explicit scheme: the current state, @f$ \mathbb{C}^+_{ijmM} =
+   *    \mathbb{C}^{+,n+1}_{ijml}\, \partial Y_M / \partial x_l @f$.
+   *  - 0, for the implicit scheme: the last accepted state, @f$ \mathbb{C}^+ = \mathbb{C}^{+,n} @f$ (before the first
+   *    increment, the undeformed particle). It does not change while Newton's method iterates.
    *
-   * The reasons are on the page "Naturally Stabilized Nodal Integration".
+   * The reasons are on the page "Naturally Stabilized Nodal Integration". The implicit scheme has no default: the
+   * property has to be set (checkPropertiesOfImplicitScheme()).
    *
    * **The relaxation time.** In the explicit scheme, @f$ \theta = h / c @f$ unless it is set, the time a wave takes
    * through the particle: the periods of the zero-energy modes are of this order, so they decay within a few such times
@@ -286,32 +286,46 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
     /// Name of the property that sets the relaxation time.
     inline static const std::string relaxationTimeName = "NSNI relaxation time";
 
-    /// @brief Names of the properties. @return "NSNI relaxation time".
-    static std::vector< std::string > getPropertyNames() { return { relaxationTimeName }; }
+    /// Name of the property that chooses the material tangent.
+    inline static const std::string currentTangentName = "NSNI current tangent";
+
+    /// @brief Names of the properties. @return "NSNI relaxation time" and "NSNI current tangent".
+    static std::vector< std::string > getPropertyNames() { return { relaxationTimeName, currentTangentName }; }
 
     /**
-     * @brief Set the relaxation time; from then on, the one derived from the particle is not used.
+     * @brief Set a property.
      * @param[in] name The name of the property.
-     * @param[in] relaxationTime The relaxation time @f$ \theta @f$; 0 switches the stabilization off.
-     * @throws std::invalid_argument for a negative or not finite time.
+     * @param[in] value "NSNI relaxation time": the relaxation time @f$ \theta @f$; 0 switches the stabilization off,
+     * and the time derived from the particle is not used any more. "NSNI current tangent": 1 for the material tangent
+     * of the current state, 0 for that of the last accepted state.
+     * @throws std::invalid_argument for a negative or not finite time, or a choice of the tangent that is neither 0 nor
+     * 1.
      */
-    void setProperty( const std::string& name, double relaxationTime )
+    void setProperty( const std::string& name, double value )
     {
-      if ( !( relaxationTime >= 0.0 ) || !std::isfinite( relaxationTime ) )
+      if ( name == currentTangentName ) {
+        if ( value != 0.0 && value != 1.0 )
+          throw std::invalid_argument( Marmot::Utilities::MakeString()
+                                       << __PRETTY_FUNCTION__ << ": the property \"" << name
+                                       << "\" must be 0 or 1, but is " << value );
+        _takesCurrentTangent = value == 1.0;
+        return;
+      }
+      if ( !( value >= 0.0 ) || !std::isfinite( value ) )
         throw std::invalid_argument( Marmot::Utilities::MakeString()
                                      << __PRETTY_FUNCTION__ << ": the property \"" << name
-                                     << "\" must be finite and not negative, but is " << relaxationTime );
-      _relaxationTime = relaxationTime;
+                                     << "\" must be finite and not negative, but is " << value );
+      _relaxationTime = value;
     }
 
     /**
-     * @brief Check the properties before an evaluation in the implicit scheme, which needs a relaxation time on the
-     * time scale of the loading (see the class).
-     * @throws std::logic_error if the relaxation time was not set.
+     * @brief Check that the properties were set, before an evaluation in the implicit scheme: their defaults are made
+     * for the explicit one (see the class).
+     * @throws std::logic_error if one of the properties was not set.
      */
     void checkPropertiesOfImplicitScheme() const
     {
-      if ( !_relaxationTime )
+      if ( !_relaxationTime.has_value() )
         throw std::logic_error(
           Marmot::Utilities::MakeString()
           << "set the property \"" << relaxationTimeName
@@ -319,6 +333,13 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
              "deformation localizes / loading velocity. Its default, the time of a wave through the particle, is made "
              "for the explicit scheme: it is so short against the loading time of an implicit analysis that the "
              "particles would hardly be stabilized" );
+      if ( !_takesCurrentTangent.has_value() )
+        throw std::logic_error(
+          Marmot::Utilities::MakeString()
+          << "set the property \"" << currentTangentName
+          << "\" of the V-NSNI particles, in an implicit analysis usually to 0, the material tangent of the last "
+             "accepted state. Its default, that of the current state, is made for the explicit scheme: with it, the "
+             "force jumps between loading and unloading, and Newton's method may not converge" );
     }
 
     /**
@@ -347,7 +368,7 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
 
     /**
      * @brief The terms of the stress gradient: nothing is carried over, and the modulus is @f$ \theta / \Delta t\;
-     * \mathbb{C}^+ @f$, with the material tangent of the scheme (see the class). An increment without time has no rate,
+     * \mathbb{C}^+ @f$, with the material tangent that is set (see the class). An increment without time has no rate,
      * and is not damped.
      * @param[in,out] state The nStateVars state variables: @f$ \mathbb{C}^{+,n} @f$, replaced by @f$
      * \mathbb{C}^{+,n+1} @f$.
@@ -360,28 +381,23 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
 
       const Tensor4 positivePart_n( static_cast< const double* >( state ) );
       const Tensor4 positivePart_np = positivePartOfCurrentTangent< nDim >( increment.dTau_dDeltaF, increment.dx_dY );
-      // for the next increment; the explicit scheme does not read it, but an implicit step may follow
-      std::copy_n( positivePart_np.data(), nStateVars, state );
+      std::copy_n( positivePart_np.data(), nStateVars, state ); // for the next increment
 
-      Tensor4 modulus( 0.0 );
-      if ( increment.dT > 0.0 )
-        switch ( increment.scheme ) { // without a default: the compiler warns about a scheme that is missing here
-        case TimeIntegrationScheme::Implicit:
-          // C_ijmM = theta / dT C^{+,n}_ijmM
-          modulus = relaxationTime() / increment.dT * positivePart_n;
-          break;
-        case TimeIntegrationScheme::Explicit:
-          // C_ijmM = theta / dT C^{+,n+1}_ijml dY_M / dx_l
-          modulus = relaxationTime() / increment.dT *
-                    Fastor::einsum< ijml, Ml, to_ijmM >( positivePart_np, increment.dY_dx );
-          break;
-        }
-      return { Tensor3( 0.0 ), modulus };
+      if ( increment.dT <= 0.0 )
+        return { Tensor3( 0.0 ), Tensor4( 0.0 ) };
+
+      const double theta_dT = relaxationTime() / increment.dT;
+      if ( _takesCurrentTangent.value_or( true ) )
+        // C_ijmM = theta / dT C^{+,n+1}_ijml dY_M / dx_l
+        return { Tensor3( 0.0 ), theta_dT * Fastor::einsum< ijml, Ml, to_ijmM >( positivePart_np, increment.dY_dx ) };
+      // C_ijmM = theta / dT C^{+,n}_ijmM
+      return { Tensor3( 0.0 ), theta_dT * positivePart_n };
     }
 
   private:
-    std::optional< double > _relaxationTime;   ///< the relaxation time, if it was set
-    double                  _timeOfWave = 0.0; ///< @f$ h / c @f$, from initialize()
+    std::optional< double > _relaxationTime;      ///< the relaxation time, if it was set
+    std::optional< bool >   _takesCurrentTangent; ///< the state of the material tangent, if it was set
+    double                  _timeOfWave = 0.0;    ///< @f$ h / c @f$, from initialize()
   };
 
 } // namespace Marmot::Discretizations::Meshfree::NSNI

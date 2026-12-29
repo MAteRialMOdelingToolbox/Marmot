@@ -309,6 +309,9 @@ The properties are set in this order:
      - Newmark parameter :math:`\gamma`
    * - ``NSNI relaxation time``
      - V-NSNI particles only, to be set for the implicit scheme, see :doc:`naturallystabilizednodalintegration`
+   * - ``NSNI current tangent``
+     - V-NSNI particles only, 1 or 0, to be set for the implicit scheme, usually to 0, see
+       :doc:`naturallystabilizednodalintegration`
 
 State variables
 ---------------

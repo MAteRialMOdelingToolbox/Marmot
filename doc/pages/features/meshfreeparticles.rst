@@ -219,7 +219,6 @@ particle is left as it was found. The density the material point keeps is taken 
 particle knows nothing of what the visitor does with its stiffness. The derivatives with respect to the
 second gradient belong to the stabilization alone, and the particle tells the visitor beforehand what they are in which
 rows of a node. For V-NSNI, the displacement rows are a damping over the time increment, :math:`\boldsymbol{C}/\Delta t`.
-Each scheme damps with another material tangent, so ``describeStiffness`` takes the scheme whose internal force is meant.
 The rows of the nonlocal fields, and all rows of NSNI, are a stiffness. See :doc:`naturallystabilizednodalintegration`.
 
 **The bound of the absolute stiffness.** An explicit host bounds the critical time step of the particles by the

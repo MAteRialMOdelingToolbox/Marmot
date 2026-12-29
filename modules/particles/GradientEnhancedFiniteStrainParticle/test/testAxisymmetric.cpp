@@ -138,8 +138,7 @@ namespace {
           particles.back()->assignStateVars( stateVars.back().data(), static_cast< int >( stateVars.back().size() ) );
           particles.back()->initializeYourself();
           // a relaxation time of V-NSNI as long as the tests' increments
-          if ( nsniRelaxationTime && type.name.find( "xVNSNI" ) != std::string::npos )
-            particles.back()->setProperty( "NSNI relaxation time", &*nsniRelaxationTime );
+          setPropertiesOfVNSNI( *particles.back(), nsniRelaxationTime, 0.0 );
         }
       assignKernels();
     }
@@ -622,7 +621,7 @@ namespace {
       Eigen::VectorXd m = Eigen::VectorXd::Zero( n ), w = Eigen::VectorXd::Zero( n ), b = Eigen::VectorXd::Zero( n );
       for ( int a = 0; a < n; a++ )
         w( a ) = a % nBlock < 2 ? 1.0 : 0.0;
-      assembleStiffness( *patch.particles[p], k.data(), 1.0, 1.0, TimeIntegrationScheme::Explicit );
+      assembleStiffness( *patch.particles[p], k.data(), 1.0, 1.0 );
       patch.particles[p]->computeLumpedInertia( m.data() );
       // the stiffness over a unit time increment, with the damping of the stabilization
       addBoundOfAbsoluteStiffnessTimes( *patch.particles[p], w.data(), 1, b.data(), b.data(), 1.0, 1.0 );

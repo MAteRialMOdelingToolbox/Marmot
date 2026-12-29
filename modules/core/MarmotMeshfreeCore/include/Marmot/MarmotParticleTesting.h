@@ -45,6 +45,25 @@
 namespace Marmot::Testing {
 
   /**
+   * @brief Set the properties of the damping of a V-NSNI particle (NSNI::ViscousStressGradient); nothing for a particle
+   * without them.
+   * @param[in,out] particle The particle.
+   * @param[in] relaxationTime "NSNI relaxation time" (none: not set).
+   * @param[in] currentTangent "NSNI current tangent" (none: not set).
+   */
+  inline void setPropertiesOfVNSNI( Marmot::Discretizations::Meshfree::Particle& particle,
+                                    const std::optional< double >&               relaxationTime,
+                                    const std::optional< double >&               currentTangent )
+  {
+    for ( const std::string& name : particle.getPropertyNames() ) {
+      if ( name == "NSNI relaxation time" && relaxationTime )
+        particle.setProperty( name, &*relaxationTime );
+      if ( name == "NSNI current tangent" && currentTangent )
+        particle.setProperty( name, &*currentTangent );
+    }
+  }
+
+  /**
    * @brief The explicit internal force after an increment of a particle, which is not accepted.
    * @param[in,out] particle The particle.
    * @param[in] dQ The increment of its nodes, node-wise.
@@ -67,12 +86,11 @@ namespace Marmot::Testing {
    * (Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes()) against the stiffness it
    * describes for two time increments, @f$ \boldsymbol{K} + \boldsymbol{C} / \Delta t @f$: the bounds never lie below
    * the exact values, and the largest entry of each column of the bound of @f$ |\boldsymbol{K} + \boldsymbol{C}| @f$
-   * (what the Collatz-Wielandt bound takes) is at most @p maxOverestimate times the exact one. These are matrices of
-   * the explicit scheme. For the implicit scheme, the stiffness the particle describes, assembled
-   * (Marmot::Discretizations::Meshfree::assembleStiffness()), is @p K.
+   * (what the Collatz-Wielandt bound takes) is at most @p maxOverestimate times the exact one. The stiffness the
+   * particle describes, assembled (Marmot::Discretizations::Meshfree::assembleStiffness()), is @p K.
    * @param name The name of the particle, for the messages.
    * @param particle The particle, at the state of @p K.
-   * @param K The tangent of computePhysicsKernels() at a zero increment of unit time, column-major, nDof x nDof.
+   * @param K The stiffness of the particle at a zero increment of unit time, column-major, nDof x nDof.
    * @param W The nonnegative weights, nDof x nColumns.
    * @param maxOverestimate The largest admissible ratio of the largest entries of a column.
    * @throws std::runtime_error (throwExceptionOnFailure()) if the bound fails either check.
@@ -83,16 +101,6 @@ namespace Marmot::Testing {
                                                            const Eigen::MatrixXd&                       W,
                                                            double maxOverestimate )
   {
-    using Marmot::Discretizations::Meshfree::TimeIntegrationScheme;
-    auto stiffnessOver = [&]( double dT, TimeIntegrationScheme scheme ) {
-      Eigen::MatrixXd assembled = Eigen::MatrixXd::Zero( K.rows(), K.cols() );
-      Marmot::Discretizations::Meshfree::assembleStiffness( particle, assembled.data(), 1.0, dT, scheme );
-      return assembled;
-    };
-    const Eigen::MatrixXd ofImplicit = stiffnessOver( 1.0, TimeIntegrationScheme::Implicit );
-    throwExceptionOnFailure( ( ofImplicit - K ).cwiseAbs().maxCoeff() <= 1e-13 * K.cwiseAbs().maxCoeff(),
-                             name + ": the assembled stiffness is not the tangent of a zero implicit increment" );
-
     const int       nColumns       = static_cast< int >( W.cols() );
     Eigen::MatrixXd bound          = Eigen::MatrixXd::Zero( W.rows(), nColumns );
     Eigen::MatrixXd boundOfDamping = bound;
@@ -104,16 +112,21 @@ namespace Marmot::Testing {
                                                                          1.0,
                                                                          1.0 );
 
-    // K + C over the unit time, K + C / 2 over twice the time
-    const Eigen::MatrixXd overUnitTime = stiffnessOver( 1.0, TimeIntegrationScheme::Explicit );
-    const Eigen::MatrixXd overTwice    = stiffnessOver( 2.0, TimeIntegrationScheme::Explicit );
-    const Eigen::MatrixXd ofStiffness  = ( 2.0 * overTwice - overUnitTime ).cwiseAbs() * W;
-    const Eigen::MatrixXd ofDamping    = ( 2.0 * ( overUnitTime - overTwice ) ).cwiseAbs() * W;
-    const bool            isDamped     = name.find( "xVNSNI" ) != std::string::npos;
+    Eigen::MatrixXd assembled = Eigen::MatrixXd::Zero( K.rows(), K.cols() );
+    Marmot::Discretizations::Meshfree::assembleStiffness( particle, assembled.data(), 1.0, 1.0 );
+    throwExceptionOnFailure( ( assembled - K ).cwiseAbs().maxCoeff() <= 1e-13 * K.cwiseAbs().maxCoeff(),
+                             name + ": the assembled stiffness is not the tangent of a zero increment" );
+
+    // K + C / 2, over twice the time
+    Eigen::MatrixXd overTwice = Eigen::MatrixXd::Zero( K.rows(), K.cols() );
+    Marmot::Discretizations::Meshfree::assembleStiffness( particle, overTwice.data(), 1.0, 2.0 );
+    const Eigen::MatrixXd ofStiffness = ( 2.0 * overTwice - K ).cwiseAbs() * W;
+    const Eigen::MatrixXd ofDamping   = ( 2.0 * ( K - overTwice ) ).cwiseAbs() * W;
+    const bool            isDamped    = name.find( "xVNSNI" ) != std::string::npos;
     throwExceptionOnFailure( isDamped ? boundOfDamping.maxCoeff() > 0.0 : boundOfDamping.cwiseAbs().maxCoeff() == 0.0,
                              name + ": a particle has a damping if and only if its stabilization is one" );
 
-    const Eigen::MatrixXd exact = overUnitTime.cwiseAbs() * W;
+    const Eigen::MatrixXd exact = K.cwiseAbs() * W;
     for ( int c = 0; c < nColumns; c++ ) {
       const double largest = exact.col( c ).maxCoeff();
       throwExceptionOnFailure( ( bound.col( c ) - ofStiffness.col( c ) ).minCoeff() >= -1e-12 * largest,
@@ -265,12 +278,7 @@ namespace Marmot::Testing {
     // its residual has changed by its stiffness times the increment: it follows the other fields and their gradients,
     // its source stays, and it describes the stiffness it has
     Eigen::MatrixXd stiffness = Eigen::MatrixXd::Zero( nDof, nDof );
-    Marmot::Discretizations::Meshfree::
-      assembleStiffness( particle,
-                         stiffness.data(),
-                         dT,
-                         dT,
-                         Marmot::Discretizations::Meshfree::TimeIntegrationScheme::Explicit );
+    Marmot::Discretizations::Meshfree::assembleStiffness( particle, stiffness.data(), dT, dT );
     const Eigen::VectorXd expectedForce = forceBefore + stiffness * increment;
     throwExceptionOnFailure( ( force - expectedForce ).cwiseAbs().maxCoeff() <=
                                1e-10 *
@@ -405,10 +413,7 @@ namespace Marmot::Testing {
     } throwing;
     bool thrown = false;
     try {
-      particle.describeStiffness( throwing,
-                                  1.0,
-                                  1.0,
-                                  Marmot::Discretizations::Meshfree::TimeIntegrationScheme::Explicit );
+      particle.describeStiffness( throwing, 1.0, 1.0 );
     }
     catch ( const std::runtime_error& ) {
       thrown = true;
@@ -476,7 +481,7 @@ namespace Marmot::Testing {
    * @brief Check the stabilization of a V-NSNI particle (NSNI::ViscousStressGradient), a damping.
    * @details At given nodal velocities:
    *  - the force does not depend on the size of the time increment, and is the same in the implicit and in the explicit
-   *    scheme as long as the tangent of the material does not change;
+   *    scheme;
    *  - without a relaxation time, the explicit scheme takes @f$ h / c @f$, and the implicit scheme refuses the
    * particle;
    *  - the state `NSNI work` is the work of the mean of the forces at both ends of the increments, and positive;
@@ -557,23 +562,26 @@ namespace Marmot::Testing {
   }
 
   /**
-   * @brief Check that each scheme damps a V-NSNI particle with its own material tangent (NSNI::ViscousStressGradient),
-   * for a finite increment of the undeformed particle that changes the tangent of its material.
-   * @details
-   *  - The explicit force and the damping that bounds the critical time step do not depend on the tangent of the last
-   * accepted state.
-   *  - The implicit force is another one, and is the explicit one as soon as the tangent of the current state is put in
-   * the place of that of the last accepted state.
+   * @brief Check the material tangent that damps a V-NSNI particle (NSNI::ViscousStressGradient), for a finite
+   * increment of the undeformed particle that changes the tangent of its material.
+   * @details With the property "NSNI current tangent" set to
+   *  - 1: the force and the damping that bounds the critical time step do not depend on the tangent of the last
+   *    accepted state; the implicit force is the explicit one.
+   *  - 0: the bound follows the tangent of the last accepted state. The force is another one, and is the same as
+   *    soon as this tangent is replaced by that of the current state.
+   *
+   * Not set, the explicit scheme takes the current tangent, and the implicit scheme refuses the particle.
    * @tparam nDim Spatial dimension.
    * @tparam Setup See checkStabilizationIsADamping().
    * @param[in] name Name of the particle, for the messages.
-   * @param[in] makeSetup A new, undeformed particle.
+   * @param[in] makeSetup A new, undeformed particle with the given value of the property (none: not set).
    * @param[in] dQ Nodal increments.
    */
   template < int nDim, typename Setup >
-  void checkEachSchemeDampsWithItsMaterialTangent( const std::string&                                 name,
-                                                   const std::function< std::unique_ptr< Setup >() >& makeSetup,
-                                                   const Eigen::VectorXd&                             dQ )
+  void checkMaterialTangentOfTheDamping(
+    const std::string&                                                          name,
+    const std::function< std::unique_ptr< Setup >( std::optional< double > ) >& makeSetup,
+    const Eigen::VectorXd&                                                      dQ )
   {
     using Tangent  = Eigen::Matrix< double, nDim * nDim * nDim, nDim, Eigen::RowMajor >; // C_ijmM at ( ijm, M )
     using Tangents = Eigen::Map< Tangent >;
@@ -594,38 +602,52 @@ namespace Marmot::Testing {
       return ofDamping;
     };
 
-    // the explicit scheme does not read the tangent of the last accepted state: without it, nothing changes
-    const std::unique_ptr< Setup > ofExplicit = makeSetup(), withZeroAcceptedTangent = makeSetup();
+    // damped with the current tangent: without the tangent of the last accepted state, nothing changes
+    const std::unique_ptr< Setup > withCurrent = makeSetup( 1.0 ), withZeroAcceptedTangent = makeSetup( 1.0 );
     acceptedTangent( *withZeroAcceptedTangent ).setZero();
-    const Eigen::VectorXd damping = boundOfDamping( *ofExplicit );
+    const Eigen::VectorXd damping = boundOfDamping( *withCurrent );
     throwExceptionOnFailure( damping.maxCoeff() > 0.0, name + ": the particle has no damping" );
     throwExceptionOnFailure( boundOfDamping( *withZeroAcceptedTangent ) == damping,
                              name + ": the bound of the damping depends on the tangent of the last accepted state" );
-    const Eigen::VectorXd explicitForce = explicitForceAfterIncrement( *ofExplicit->particle, dQ, 1.0 );
-    throwExceptionOnFailure( explicitForceAfterIncrement( *withZeroAcceptedTangent->particle, dQ, 1.0 ) ==
-                               explicitForce,
-                             name + ": the explicit damping depends on the tangent of the last accepted state" );
+    const Eigen::VectorXd force = explicitForceAfterIncrement( *withCurrent->particle, dQ, 1.0 );
+    throwExceptionOnFailure( explicitForceAfterIncrement( *withZeroAcceptedTangent->particle, dQ, 1.0 ) == force,
+                             name + ": the damping depends on the tangent of the last accepted state" );
+    throwExceptionOnFailure( ( makeSetup( 1.0 )->trial( dQ ).first - force ).norm() < 1e-10 * force.norm(),
+                             name + ": the implicit damping with the current tangent is not the explicit one" );
 
-    // the tangent of the current state: the explicit increment has left it in the state variables. Its last index is
+    const std::unique_ptr< Setup > byDefault = makeSetup( std::nullopt );
+    throwExceptionOnFailure( throwsLogicError( [&]() { byDefault->trial( dQ ); } ),
+                             name + ": the implicit scheme takes a particle without the choice of the tangent" );
+    throwExceptionOnFailure( explicitForceAfterIncrement( *byDefault->particle, dQ, 1.0 ) == force,
+                             name + ": the default is not the current tangent" );
+
+    // the tangent of the current state: the increment has left it in the state variables. Its last index is
     // referred to the start of the increment, C_ijml dY_M / dx_l; the particle was undeformed, so its deformation
     // gradient is that of the increment
-    ofExplicit->particle->acceptStateAndPosition();
-    const Marmot::Utilities::StateView F = ofExplicit->particle->getStateView( "deformation gradient", 0 );
+    withCurrent->particle->acceptStateAndPosition();
+    const Marmot::Utilities::StateView F = withCurrent->particle->getStateView( "deformation gradient", 0 );
     throwExceptionOnFailure( F.stateSize == 9, name + ": the deformation gradient is not a 3 x 3 state" );
     const Eigen::Matrix3d dx_dY = Eigen::Map< const Eigen::Matrix< double, 3, 3, Eigen::RowMajor > >( F.stateLocation );
     const Eigen::Matrix< double, nDim, nDim > dY_dx          = dx_dY.topLeftCorner( nDim, nDim ).inverse();
-    const Tangent                             currentTangent = acceptedTangent( *ofExplicit ) * dY_dx.transpose();
+    const Tangent                             currentTangent = acceptedTangent( *withCurrent ) * dY_dx.transpose();
 
-    const std::unique_ptr< Setup > ofImplicit = makeSetup();
-    throwExceptionOnFailure( ( currentTangent - acceptedTangent( *ofImplicit ) ).norm() > 1e-3 * currentTangent.norm(),
+    const std::unique_ptr< Setup > withLastAccepted = makeSetup( 0.0 );
+    const std::unique_ptr< Setup > undamped         = makeSetup( 0.0 );
+    acceptedTangent( *undamped ).setZero();
+    throwExceptionOnFailure( boundOfDamping( *withLastAccepted ).maxCoeff() > 0.0 &&
+                               boundOfDamping( *undamped ).maxCoeff() == 0.0,
+                             name +
+                               ": the bound of the damping does not follow the tangent of the last accepted state" );
+    throwExceptionOnFailure( ( currentTangent - acceptedTangent( *withLastAccepted ) ).norm() >
+                               1e-3 * currentTangent.norm(),
                              name + ": the increment does not change the tangent, so this check tests nothing" );
-    throwExceptionOnFailure( ( ofImplicit->trial( dQ ).first - explicitForce ).norm() > 1e-6 * explicitForce.norm(),
-                             name + ": the implicit scheme does not damp with the tangent of the last accepted state" );
-    acceptedTangent( *ofImplicit ) = currentTangent;
-    const double error             = ( ofImplicit->trial( dQ ).first - explicitForce ).norm() / explicitForce.norm();
+    throwExceptionOnFailure( ( withLastAccepted->trial( dQ ).first - force ).norm() > 1e-6 * force.norm(),
+                             name + ": the particle is not damped with the tangent of the last accepted state" );
+    acceptedTangent( *withLastAccepted ) = currentTangent;
+    const double error                   = ( withLastAccepted->trial( dQ ).first - force ).norm() / force.norm();
     throwExceptionOnFailure( error < 1e-10,
                              Marmot::Utilities::MakeString()
-                               << name << ": the explicit scheme does not damp with the tangent of the current state, "
+                               << name << ": the particle is not damped with the tangent of the current state, "
                                << error );
   }
 

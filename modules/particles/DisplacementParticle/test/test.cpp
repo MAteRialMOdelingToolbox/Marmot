@@ -88,7 +88,8 @@ namespace {
            const std::vector< double >& vertices,
            double                       volume_,
            std::optional< double >      nsniRelaxationTime         = 1.0,
-           bool                         acceptBeforeInitialization = false )
+           bool                         acceptBeforeInitialization = false,
+           std::optional< double >      nsniCurrentTangent         = 0.0 )
       : volume( volume_ )
     {
       particle.reset( Marmot::Registry::ParticleFactory::createParticle( name,
@@ -110,8 +111,7 @@ namespace {
       if ( acceptBeforeInitialization )
         particle->acceptStateAndPosition();
       // a relaxation time of V-NSNI as long as the tests' increments
-      if ( nsniRelaxationTime && name.find( "xVNSNI" ) != std::string::npos )
-        particle->setProperty( "NSNI relaxation time", &*nsniRelaxationTime );
+      setPropertiesOfVNSNI( *particle, nsniRelaxationTime, nsniCurrentTangent );
       assignKernels();
     }
 
@@ -665,14 +665,14 @@ namespace {
       }
     }
 
-    // the explicit internal force (of all but the SDI particles) is the quasi-static implicit one; V-NSNI damps with
-    // another tangent in the explicit scheme (checkEachSchemeDampsWithItsMaterialTangent()), so its damping is switched
-    // off here
+    // the explicit internal force (of all but the SDI particles) is the quasi-static implicit one
     if ( name.find( "SDI" ) == std::string::npos ) {
-      Setup< nDim >         s( name, v, V, 0.0 );
+      Setup< nDim >         s( name, v, V );
       const Eigen::VectorXd dQ        = increment( s.nDof(), 0.03 );
       const Eigen::VectorXd P         = s.trial( dQ ).first;
-      const Eigen::VectorXd PExplicit = explicitForceAfterIncrement( *s.particle, dQ, 1.0 );
+      Eigen::VectorXd       PExplicit = Eigen::VectorXd::Zero( s.nDof() );
+      s.particle->updatePhysicsExplicit( dQ.data(), 1.0, 1.0 );
+      s.particle->computePhysicsKernelsExplicit( PExplicit.data() );
       throwExceptionOnFailure( ( P - PExplicit ).norm() < 1e-10 * P.norm(),
                                Marmot::Utilities::MakeString()
                                  << name << ": explicit internal force differs from the implicit one, "
@@ -802,12 +802,13 @@ namespace {
     return Eigen::Rotation2Dd( 0.5 ).toRotationMatrix();
   }
 
-  // The explicit forces of a V-NSNI particle rotate with it, however large the rotation of the increment is.
+  // With the current tangent, the forces of a V-NSNI particle rotate with it, however large the rotation of the
+  // increment is.
   template < int nDim >
-  void checkExplicitVNSNIRotatesWithTheParticle( const std::string& name, const std::string& shape )
+  void checkVNSNIRotatesWithTheParticle( const std::string& name, const std::string& shape )
   {
-    const auto explicitForce = [&]( const Eigen::Matrix< double, nDim, nDim >& rotation ) {
-      Setup< nDim > s( name, vertices( shape ), volumeArgument( shape ), 1.0 );
+    const auto force = [&]( const Eigen::Matrix< double, nDim, nDim >& rotation ) {
+      Setup< nDim > s( name, vertices( shape ), volumeArgument( shape ), 1.0, false, 1.0 );
       s.accept( increment( s.nDof(), 0.03 ) );
       // the node at Y moves to rotation ( Y + du )
       Eigen::VectorXd dQ = increment( s.nDof(), 0.05 );
@@ -822,17 +823,17 @@ namespace {
 
     Eigen::Matrix< double, nDim, nDim > R = Eigen::Matrix< double, nDim, nDim >::Identity();
     R.template topLeftCorner< 2, 2 >()    = rotationAboutE3();
-    Eigen::VectorXd rotated               = explicitForce( Eigen::Matrix< double, nDim, nDim >::Identity() );
+    Eigen::VectorXd rotated               = force( Eigen::Matrix< double, nDim, nDim >::Identity() );
     for ( int A = 0; A < rotated.size() / nDim; A++ )
       rotated.segment< nDim >( A * nDim ) = ( R * rotated.segment< nDim >( A * nDim ) ).eval();
-    const double error = ( explicitForce( R ) - rotated ).norm() / rotated.norm();
+    const double error = ( force( R ) - rotated ).norm() / rotated.norm();
     throwExceptionOnFailure( error < 1e-10,
                              Marmot::Utilities::MakeString()
-                               << name << ": the explicit damping does not rotate with the particle, " << error );
+                               << name << ": the damping does not rotate with the particle, " << error );
   }
 
-  // V-NSNI is a damping, also for a particle that was accepted before it was initialized; the explicit forces rotate
-  // with the particle, and each scheme damps with its own material tangent
+  // V-NSNI is a damping, also for a particle that was accepted before it was initialized; with the current tangent, its
+  // forces rotate with the particle
   template < int nDim >
   void checkVNSNI( const std::string& name, const std::string& shape )
   {
@@ -854,10 +855,17 @@ namespace {
         velocities,
         edge / std::sqrt( ( 3500. + 4. / 3. * 1500. ) / density ) );
 
-    checkExplicitVNSNIRotatesWithTheParticle< nDim >( name, shape );
-    checkEachSchemeDampsWithItsMaterialTangent< nDim, Setup< nDim > >(
+    checkVNSNIRotatesWithTheParticle< nDim >( name, shape );
+    checkMaterialTangentOfTheDamping< nDim, Setup< nDim > >(
       name,
-      [&]() { return std::make_unique< Setup< nDim > >( name, vertices( shape ), volumeArgument( shape ), 1.0 ); },
+      [&]( std::optional< double > currentTangent ) {
+        return std::make_unique< Setup< nDim > >( name,
+                                                  vertices( shape ),
+                                                  volumeArgument( shape ),
+                                                  1.0,
+                                                  false,
+                                                  currentTangent );
+      },
       increment( sizes.nDof(), 0.05 ) );
   }
 

@@ -589,12 +589,8 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in,out] visitor The visitor.
      * @param[in] timeNew The time of the zero increment.
      * @param[in] dT The time increment of the zero increment.
-     * @param[in] scheme The scheme whose internal force it is.
      */
-    void describeStiffness( StiffnessVisitor&     visitor,
-                            double                timeNew,
-                            double                dT,
-                            TimeIntegrationScheme scheme ) override;
+    void describeStiffness( StiffnessVisitor& visitor, double timeNew, double dT ) override;
 
     /**
      * @brief Access a state variable.
@@ -792,13 +788,8 @@ namespace Marmot::Discretizations::Meshfree {
      * for a deactivated particle (Particle::deactivate()). A particle without a stabilization does nothing.
      * @param[in] dQ Increment of the nodal dofs, node by node.
      * @param[in] dT Time increment.
-     * @param[in] scheme The scheme that evaluates the increment.
      */
-    virtual void evaluateStabilization( [[maybe_unused]] const double*         dQ,
-                                        [[maybe_unused]] double                dT,
-                                        [[maybe_unused]] TimeIntegrationScheme scheme )
-    {
-    }
+    virtual void evaluateStabilization( [[maybe_unused]] const double* dQ, [[maybe_unused]] double dT ) {}
 
     /**
      * @brief Evaluate the material point at the current state: a zero increment (evaluateMaterialPoint()).
@@ -1024,7 +1015,7 @@ namespace Marmot::Discretizations::Meshfree {
     std::array< Tensor< double, nDim >, nNonlocal > dn_dY;
     interpolateIncrement( dQ, du, du_dY, dn, dn_dY );
     evaluateMaterialPoint( du, du_dY, dn, dn_dY, timeNew, dT );
-    evaluateStabilization( dQ, dT, TimeIntegrationScheme::Implicit );
+    evaluateStabilization( dQ, dT );
 
     const double density0 = _mp->getDensityUndeformed();
 
@@ -1231,11 +1222,9 @@ namespace Marmot::Discretizations::Meshfree {
   }
 
   template < int nDim, int nNonlocal, Section section >
-  void GradientEnhancedFiniteStrainParticle< nDim, nNonlocal, section >::describeStiffness(
-    StiffnessVisitor&     visitor,
-    double                timeNew,
-    double                dT,
-    TimeIntegrationScheme scheme )
+  void GradientEnhancedFiniteStrainParticle< nDim, nNonlocal, section >::describeStiffness( StiffnessVisitor& visitor,
+                                                                                            double            timeNew,
+                                                                                            double            dT )
   {
     if ( isDeactivated() ) {
       describeStiffnessNodeByNode< nDim, nDim + nNonlocal >( visitor,
@@ -1253,7 +1242,7 @@ namespace Marmot::Discretizations::Meshfree {
     const SavedMaterialPoint saved( *_mp );
 
     evaluateMaterialPointAtCurrentState( timeNew, dT );
-    evaluateStabilization( std::vector< double >( nDofPerNode * _nNodes, 0.0 ).data(), dT, scheme );
+    evaluateStabilization( std::vector< double >( nDofPerNode * _nNodes, 0.0 ).data(), dT );
 
     const Fastor::Tensor< double, nDim, nDim > dY_dx = inv( _mp->dx_dY() );
     describeStiffnessNodeByNode< nDim, nDim + nNonlocal >( visitor,
@@ -1343,7 +1332,7 @@ namespace Marmot::Discretizations::Meshfree {
     interpolateIncrement( dQ, du, du_dY, dn, dn_dY );
     evaluateMaterialPoint( du, du_dY, dn, dn_dY, timeNew, dT );
     if ( !isDeactivated() )
-      evaluateStabilization( dQ, dT, TimeIntegrationScheme::Explicit );
+      evaluateStabilization( dQ, dT );
 
     // a zero-length increment (the start of a step) leaves the rates as they are
     if ( dT <= 0.0 )
