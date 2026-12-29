@@ -69,7 +69,7 @@ namespace Marmot::Discretizations::Meshfree {
    * through @f$ \partial\boldsymbol{Y}/\partial\boldsymbol{x} @f$, and those the stress gradient gives for the nonlocal
    * fields. The derivatives of the tangents of the material in the stress gradient are omitted, since the material
    * interface does not provide them. Nothing is omitted there if these tangents are fixed: those of the last accepted
-   * state, or held ones (holdsTangents()). The derivative of the rotation of a stored stress gradient is always
+   * state, or held ones (NSNI::HeldTangents). The derivative of the rotation of a stored stress gradient is always
    * omitted.
    *
    * **Lumped momentum** (explicit scheme). The expansion adds @f$ \rho_0\, \partial v_i/\partial Y_J\, M^Y_{JK}\,
@@ -413,7 +413,7 @@ namespace Marmot::Discretizations::Meshfree {
     {
       const std::vector< std::string > ofMethod = Method::getPropertyNames();
       if ( std::find( ofMethod.begin(), ofMethod.end(), propertyName ) != ofMethod.end() )
-        _method.setProperty( propertyName, property[0] );
+        _method.setProperty( propertyName, property[0], stateOfMethod() );
       else
         SQCNIParticle::setProperty( propertyName, property );
     }
@@ -440,15 +440,6 @@ namespace Marmot::Discretizations::Meshfree {
       SQCNIParticle::checkImplicitIncrementIsPossible();
       _method.checkPropertiesOfImplicitScheme();
     }
-
-    /// @brief See Particle::holdsTangents(). @return What the method says.
-    bool holdsTangents() const override { return _method.holdsTangents(); }
-
-    /// @brief See Particle::holdTangentsOfAcceptedState().
-    void holdTangentsOfAcceptedState() override { _method.holdTangentsOfAcceptedState(); }
-
-    /// @brief See Particle::holdTangentsOfCurrentState().
-    void holdTangentsOfCurrentState() override { _method.holdTangentsOfCurrentState( stateOfMethod() ); }
 
     /**
      * @brief The stiffness of a zero increment as the base class describes it, with the stabilization, which the

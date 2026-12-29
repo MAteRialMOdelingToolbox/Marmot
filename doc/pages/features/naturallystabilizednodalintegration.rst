@@ -265,32 +265,31 @@ an equilibrium. The property ``NSNI current tangent`` chooses the state:
      - refused
      - last accepted state
    * - implicit, 1
-     - current state, held in passes (default)
+     - current state (default); in a softening material, solve in passes (see below)
      - current state, in every iterate: Newton's method may not converge
    * - implicit, 0
-     - last accepted state, no passes; the error is of the order of the increment
-     - last accepted state, no passes; the usual choice
+     - last accepted state; the error is of the order of the increment
+     - last accepted state; the usual choice
 
 Two cases are refused with a ``std::logic_error``. V-NSNI has no default in the implicit scheme: the property and the
 relaxation time have to be set. A method that stores the stress gradient does not take the property 0 in the explicit
 scheme, where it would have no effect on the forces: they are evaluated after the increment was accepted, with the stress
 gradient that is stored, and this one always follows from the tangents of the current state.
 
-**Passes.** The methods that store the stress gradient *hold* the tangents while Newton's method iterates, and the host
-solves the implicit increment in passes:
+**Passes.** With NSNI, GE-NSNI and DH-NSNI, an implicit increment can be solved in passes. A solver that does this sets
+the property ``NSNI held tangent`` of the particles, which then *hold* the tangents in the stress gradient, whatever the
+current state is:
 
-1. The first pass holds the tangents of the last accepted state (``Particle::holdTangentsOfAcceptedState()``). The force
-   is then a continuous function of the unknowns. Newton's method iterates until it converges.
-2. The tangents are renewed (``Particle::holdTangentsOfCurrentState()``), and the residual is evaluated again with the
-   same unknowns. If it is still small, the state is in equilibrium with its own tangents, and the increment is
-   accepted.
+1. The first pass holds the tangents of the last accepted state (``NSNI held tangent`` = 1). The force is then a
+   continuous function of the unknowns. Newton's method iterates until it converges.
+2. The tangents of the state found are taken (``NSNI held tangent`` = 2), and the residual is checked again with them. If
+   it is still small, the state is in equilibrium with its own tangents, and the increment is accepted.
 3. Otherwise, the next pass starts from this state, with the renewed tangents.
 
 Only the tangents in the stress gradient are held. The stress, the damage and the nonlocal fields are always the current
-ones. A state in equilibrium with its own tangents need not exist, so the host has to limit the number of passes;
-EdelweissFE describes how it does this with its implicit solvers. ``Particle::holdsTangents()`` tells the host whether a
-particle needs the passes, and ``acceptStateAndPosition()`` ends the holding. A host that knows no passes gets the
-tangents of the current state in every evaluation.
+ones. A state in equilibrium with its own tangents need not exist, so the solver has to limit the number of passes. The
+end of the increment ends the holding. EdelweissMeshfree has such a solver. With any other one, no tangents are held, and
+the particles take those that ``NSNI current tangent`` chooses in every evaluation.
 
 V-NSNI does without passes: its force has no history on which the error of the last accepted tangent could add up.
 
@@ -458,6 +457,11 @@ Properties and state variables
      - 1 for the material tangents of the current state, 0 for those of the last accepted state (not for a stored stress
        gradient in the explicit scheme)
      - 1; for V-NSNI in the implicit scheme none: it has to be set, usually to 0
+   * - ``NSNI held tangent``
+     - NSNI, GE-NSNI and DH-NSNI only, set by a solver that works in passes, not by the user: the material tangents that
+       are held until the end of the increment, 1 for those of the last accepted state, 2 for those of the state
+       evaluated last, 0 for none
+     - 0
 
 The properties follow those of the SQCNI particle. ``setProperties()`` sets all of them, so that no default is left.
 The state variables follow them as well:
@@ -496,7 +500,7 @@ concept ``NSNI::StressGradientMethod`` lists. ``NSNI::ViscousStressGradient`` is
 ``NSNI::DegradedStressGradient`` one with a history, held tangents and the damage of the material.
 
 1. Write the class in a header of its own, ``MarmotNSNI...StressGradient.h``. Derive it from ``NSNI::HeldTangents`` if
-   its tangents are to be held in the passes of an implicit increment, otherwise from ``NSNI::NoHeldTangents``.
+   an implicit increment is to be solved in passes with it.
 2. Say what it is: ``isDamping`` tells to which of the two bounds of the time step its modulus belongs, ``needsDamage``
    whether the material has to have the state ``omega``.
 3. Compute the stress gradient in ``evaluateIncrement()``. The particle calls it in every evaluated increment with
@@ -547,9 +551,6 @@ Implementation
    :members:
 
 .. doxygenclass:: Marmot::Discretizations::Meshfree::NSNI::HeldTangents
-   :members:
-
-.. doxygenclass:: Marmot::Discretizations::Meshfree::NSNI::NoHeldTangents
    :members:
 
 .. doxygenclass:: Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient

@@ -1316,7 +1316,7 @@ namespace {
 
     throwExceptionOnFailure( distance( evaluateWith( 0.2, 0.7 ).g, expected( 0.2, 0.7 ) ) < 1e-14,
                              name + ": the stress gradient of two nonlocal fields" );
-    method.holdTangentsOfCurrentState( state.data() );
+    method.setProperty( NSNI::heldTangentName, 2.0, state.data() );
     const auto held = evaluateWith( 0.4, 0.1 );
     throwExceptionOnFailure( distance( held.g, expected( 0.2, 0.7 ) ) < 1e-14 &&
                                distance( held.dg_dNonlocalGradient[0], Tensor22( -0.2 * tau ) ) < 1e-14 &&
@@ -1443,34 +1443,37 @@ namespace {
                                name + ": what is stored does not follow from the current tangent, " + what );
     };
 
-    throwExceptionOnFailure( method.holdsTangents(), name + ": the tangents are not renewed in passes by default" );
     check( 0.5, 0.5, "of the current state, without passes" );
-    method.holdTangentsOfAcceptedState();
+    method.setProperty( NSNI::heldTangentName, 1.0, state.data() );
     check( 0.5, 1.0, "of the last accepted state in the first pass" );
     check( 0.3, 1.0, "of the last accepted state in the whole first pass" );
-    method.holdTangentsOfCurrentState( state.data() );
+    method.setProperty( NSNI::heldTangentName, 2.0, state.data() );
     check( 0.3, 0.3, "of the state the first pass has found" );
     check( 0.2, 0.3, "of the first pass in the whole second pass" );
-    method.holdTangentsOfAcceptedState();
+    method.setProperty( NSNI::heldTangentName, 1.0, state.data() );
     check( 0.2, 1.0, "of the last accepted state in a repeated increment" );
-    method.holdTangentsOfCurrentState( state.data() );
+    method.setProperty( NSNI::heldTangentName, 2.0, state.data() );
     method.releaseTangents();
     check( 0.4, 0.4, "of the current state after the increment" );
+    method.setProperty( NSNI::heldTangentName, 1.0, state.data() );
+    method.setProperty( NSNI::heldTangentName, 0.0, state.data() );
+    check( 0.4, 0.4, "of the current state after the solver has released the tangents" );
 
-    method.setProperty( NSNI::currentTangentName, 0.0 );
-    throwExceptionOnFailure( !method.holdsTangents(), name + ": the last accepted tangents need no passes" );
+    method.setProperty( NSNI::currentTangentName, 0.0, state.data() );
     check( 0.5, 1.0, "of the last accepted state, chosen by the property" );
-    method.setProperty( NSNI::currentTangentName, 1.0 );
+    method.setProperty( NSNI::currentTangentName, 1.0, state.data() );
     check( 0.5, 0.5, "of the current state, chosen by the property" );
 
-    bool refused = false;
-    try {
-      method.setProperty( NSNI::currentTangentName, 0.5 );
+    for ( const std::string& property : Method::getPropertyNames() ) {
+      bool refused = false;
+      try {
+        method.setProperty( property, 0.5, state.data() );
+      }
+      catch ( const std::invalid_argument& ) {
+        refused = true;
+      }
+      throwExceptionOnFailure( refused, name + ": an invalid value is refused, " + property );
     }
-    catch ( const std::invalid_argument& ) {
-      refused = true;
-    }
-    throwExceptionOnFailure( refused, name + ": an invalid value of the property is refused" );
   }
 } // namespace
 
@@ -1505,7 +1508,7 @@ void testViscousStressGradientOfNSNI()
   // the modulus of the next increment, damped with the current tangent (1) or the last accepted one (0); the increment
   // is accepted: every call leaves its tangent in the state
   auto modulusOfNextIncrement = [&]( double currentTangent, const Tensor2222& tangent, const Tensor22& dx_dY ) {
-    vnsni.setProperty( NSNI::currentTangentName, currentTangent );
+    vnsni.setProperty( NSNI::currentTangentName, currentTangent, nullptr );
     return evaluate( vnsni, state.data(), tangent, dx_dY, Tensor222( 0.0 ), g_n, dT ).modulus;
   };
   auto expectedModulus = [&]( const Tensor2222& positivePart ) { return Tensor2222( timeOfWave / dT * positivePart ); };
@@ -1541,7 +1544,7 @@ void testViscousStressGradientOfNSNI()
                            "the modulus refers to the start of the increment" );
 
   for ( const double currentTangent : { 0.0, 1.0 } ) {
-    vnsni.setProperty( NSNI::currentTangentName, currentTangent );
+    vnsni.setProperty( NSNI::currentTangentName, currentTangent, nullptr );
     const auto withoutTime = evaluate( vnsni, state.data(), stiff, identity(), Tensor222( 1.0 ), g_n, 0.0 );
     throwExceptionOnFailure( distance( withoutTime.modulus, Tensor2222( 0.0 ) ) == 0.0 &&
                                distance( withoutTime.g, Tensor222( 0.0 ) ) == 0.0,
@@ -1555,11 +1558,11 @@ void testViscousStressGradientOfNSNI()
   throwExceptionOnFailure( throwsLogicError( [&]() { vnsni.checkPropertiesOfImplicitScheme(); } ),
                            "the implicit scheme takes h / c" );
   VNSNI ofStatics;
-  ofStatics.setProperty( VNSNI::relaxationTimeName, 3.0 );
+  ofStatics.setProperty( VNSNI::relaxationTimeName, 3.0, nullptr );
   ofStatics.initialize( state.data(), undeformed );
   throwExceptionOnFailure( throwsLogicError( [&]() { ofStatics.checkPropertiesOfImplicitScheme(); } ),
                            "the implicit scheme takes the default of the tangent" );
-  ofStatics.setProperty( NSNI::currentTangentName, 0.0 );
+  ofStatics.setProperty( NSNI::currentTangentName, 0.0, nullptr );
   ofStatics.checkPropertiesOfImplicitScheme();
   throwExceptionOnFailure( ofStatics.relaxationTime() == 3.0, "a relaxation time that was set is kept" );
 
@@ -1573,7 +1576,7 @@ void testViscousStressGradientOfNSNI()
         } ) {
     bool refused = false;
     try {
-      vnsni.setProperty( property, invalid );
+      vnsni.setProperty( property, invalid, nullptr );
     }
     catch ( const std::invalid_argument& ) {
       refused = true;
@@ -1612,9 +1615,9 @@ void testWorkOfACycleOfNSNI()
   // V-NSNI stores nothing that it could return: it dissipates in each of these cycles
   using VNSNI = NSNI::ViscousStressGradient< 2 >;
   VNSNI vnsni;
-  vnsni.setProperty( VNSNI::relaxationTimeName, 1.0 );
+  vnsni.setProperty( VNSNI::relaxationTimeName, 1.0, nullptr );
   for ( const double currentTangent : { 0.0, 1.0 } ) {
-    vnsni.setProperty( NSNI::currentTangentName, currentTangent );
+    vnsni.setProperty( NSNI::currentTangentName, currentTangent, nullptr );
     for ( const auto& tangents : { std::array< Tensor2222, 2 >{ elastic, elastic },
                                    std::array< Tensor2222, 2 >{ elastic, plastic },
                                    std::array< Tensor2222, 2 >{ plastic, elastic } } ) {
@@ -1632,7 +1635,7 @@ void testViscousStressGradientDissipatesInLargeIncrements()
   // it is not
   using VNSNI = NSNI::ViscousStressGradient< 2 >;
   VNSNI vnsni;
-  vnsni.setProperty( VNSNI::relaxationTimeName, 1.0 );
+  vnsni.setProperty( VNSNI::relaxationTimeName, 1.0, nullptr );
   std::array< double, VNSNI::nStateVars > state{};
 
   int nNegativeWithTheTangent = 0;

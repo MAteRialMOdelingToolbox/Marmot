@@ -82,18 +82,22 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
    *
    * @details A material that yields or softens changes its tangents abruptly between loading and unloading. The stress
    * is continuous there, but the stress gradient, and with it the force of the stabilization, jumps with the tangents.
-   * Newton's method can then alternate between two states. In an implicit increment, the host therefore lets the
-   * particle *hold* the tangents while Newton's method iterates, and renews them in between
-   * (Particle::holdsTangents()).
+   * Newton's method can then alternate between two states. Two properties prevent this in the implicit scheme.
    *
-   * The property "NSNI current tangent" chooses the state of the tangents:
-   *  - 1 (default): the current state, in an implicit increment by means of the held ones. As long as the host holds no
-   *    tangents, e.g. in the explicit scheme, they are taken directly.
-   *  - 0: the last accepted state, for the whole increment. For the implicit scheme only: the explicit one evaluates
-   * the forces after the increment was accepted, with the stress gradient that is stored.
+   * "NSNI current tangent" is set by the user:
+   *  - 1 (default): the tangents of the current state.
+   *  - 0: those of the last accepted state, for the whole increment. For the implicit scheme only: the explicit one
+   *    evaluates the forces after the increment was accepted, with the stress gradient that is stored.
    *
-   * What is stored for the next increment always follows from the tangents of the current state. If the last pass has
-   * found a state in equilibrium with its own tangents, the two are the same.
+   * "NSNI held tangent" is set by a solver that works in passes, while an increment is solved. The tangents are then
+   * *held*, whatever the current state is, and the solver renews them from time to time until they are those of the
+   * state it has found:
+   *  - 0 (default): none are held;
+   *  - 1: hold those of the last accepted state;
+   *  - 2: hold those of the state evaluated last, which are read from the state variables when the property is set.
+   *
+   * The end of the increment ends the holding. What is stored for the next increment always follows from the tangents
+   * of the current state.
    * @tparam Tangents The tangents a method takes: a struct with a static member `read( const double* )`.
    * @tparam positionInState The position of the tangents of the last accepted state in the state variables of the
    * method.
@@ -101,11 +105,32 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
   template < typename Tangents, int positionInState = 0 >
   class HeldTangents {
   public:
-    /// @brief Names of the properties. @return "NSNI current tangent".
-    static std::vector< std::string > getPropertyNames() { return { currentTangentName }; }
+    /// @brief Names of the properties. @return "NSNI current tangent" and "NSNI held tangent".
+    static std::vector< std::string > getPropertyNames() { return { currentTangentName, heldTangentName }; }
 
-    /// @brief Set the property "NSNI current tangent". @param[in] value 1 or 0, see the class.
-    void setProperty( const std::string&, double value ) { _takesCurrentState = choosesCurrentTangent( value ); }
+    /**
+     * @brief Set a property.
+     * @param[in] name Its name.
+     * @param[in] value Its value, see the class.
+     * @param[in] state The state variables of the method, after the last evaluation.
+     * @throws std::invalid_argument for a value that is not listed there.
+     */
+    void setProperty( const std::string& name, double value, const double* state )
+    {
+      if ( name == currentTangentName ) {
+        _takesCurrentState = choosesCurrentTangent( value );
+        return;
+      }
+      if ( value != 0.0 && value != 1.0 && value != 2.0 )
+        throw std::invalid_argument( Marmot::Utilities::MakeString()
+                                     << __PRETTY_FUNCTION__ << ": the property \"" << heldTangentName
+                                     << "\" must be 0, 1 or 2, but is " << value );
+      releaseTangents();
+      if ( value == 1.0 )
+        _holdsAcceptedState = true;
+      if ( value == 2.0 )
+        _held = readTangents( state );
+    }
 
     /// @brief Check the properties before an evaluation in the implicit scheme: it takes both tangents.
     void checkPropertiesOfImplicitScheme() const {}
@@ -124,26 +149,7 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
              "The explicit scheme takes the tangents of the current state: set it to 1" );
     }
 
-    /// @brief See Particle::holdsTangents(). @return False for the tangents of the last accepted state, which are the
-    /// same in the whole increment.
-    bool holdsTangents() const { return _takesCurrentState; }
-
-    /// @brief See Particle::holdTangentsOfAcceptedState().
-    void holdTangentsOfAcceptedState()
-    {
-      _holdsAcceptedState = true;
-      _held.reset();
-    }
-
-    /// @brief See Particle::holdTangentsOfCurrentState(). @param[in] state The state variables of the method after the
-    /// evaluation.
-    void holdTangentsOfCurrentState( const double* state )
-    {
-      _holdsAcceptedState = false;
-      _held               = readTangents( state );
-    }
-
-    /// @brief Hold no tangents any more.
+    /// @brief Hold no tangents any more: the increment has ended.
     void releaseTangents()
     {
       _holdsAcceptedState = false;
@@ -171,9 +177,9 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
     }
 
   private:
-    bool                      _takesCurrentState  = true;  ///< the property
+    bool                      _takesCurrentState  = true;  ///< the property "NSNI current tangent"
     bool                      _holdsAcceptedState = false; ///< whether those of the last accepted state are held
-    std::optional< Tangents > _held;                       ///< the tangents of another state that are held
+    std::optional< Tangents > _held;                       ///< the held tangents of a state that was evaluated
   };
 
   /**

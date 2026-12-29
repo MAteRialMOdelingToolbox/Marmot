@@ -27,16 +27,15 @@ All notable changes to Marmot are documented in this file. The format follows
   without a parameter, and takes the damage of the material from its state `omega`. NSNI and its extension to the
   nonlocal fields, GE-NSNI, are available for these particles as well (`...xNSNI/...`, `...xGENSNI/...`), to compare
   with: they fail once a softening material localizes.
-- `Particle::holdsTangents()`, `holdTangentsOfAcceptedState()` and `holdTangentsOfCurrentState()`: the methods that store
-  the stress gradient hold the tangents of the material in it while Newton's method iterates, and a host renews them
-  between passes, until the state is in equilibrium with its own tangents. A host that does not call them gets the
-  tangents of the current state in every evaluation, as before. The property `NSNI current tangent` is available for these
-  methods, too: 0 takes the tangents of the last accepted state in the whole increment, for the implicit scheme only.
-  **Breaking**: the state variables of the displacement NSNI particles gain the state `NSNI tangent`, so a host's
-  checkpoint of such particles written before cannot be restored. **Breaking**: these particles gain the property
-  `NSNI current tangent`, so `setProperties()` takes one value more. **Breaking**: the class template of a stress gradient
-  has the number of nonlocal fields as a second parameter, and new members (the concept `NSNI::StressGradientMethod`);
-  `Particle` gains virtual functions, so rebuild a host against this version.
+- The property `NSNI held tangent` of the particles that store the stress gradient (NSNI, GE-NSNI, DH-NSNI): a solver that
+  works in passes sets it to hold the tangents of the material in the stress gradient while Newton's method iterates, and
+  to renew them between the passes, until the state is in equilibrium with its own tangents. Without such a solver, the
+  tangents of the current state are taken in every evaluation, as before. The property `NSNI current tangent` is available
+  for these methods, too: 0 takes the tangents of the last accepted state in the whole increment, for the implicit scheme
+  only. **Breaking**: the state variables of the displacement NSNI particles gain the state `NSNI tangent`, so a host's
+  checkpoint of such particles written before cannot be restored. **Breaking**: these particles gain the two properties,
+  so `setProperties()` takes two values more. **Breaking**: the class template of a stress gradient has the number of
+  nonlocal fields as a second parameter, and other members (the concept `NSNI::StressGradientMethod`).
 - The state `omega`, the damage, of the material `GRADIENTENHANCEDCOMPRESSIBLENEOHOOKEDAMAGE`. **Breaking**: it has two
   state variables instead of one.
 - `Particle::checkImplicitIncrementIsPossible()` refuses a particle that takes no implicit increment, whatever its size

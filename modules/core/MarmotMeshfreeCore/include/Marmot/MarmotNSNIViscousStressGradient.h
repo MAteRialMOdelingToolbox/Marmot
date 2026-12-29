@@ -97,9 +97,7 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
    *    increment, the undeformed particle). It does not change while Newton's method iterates.
    *
    * The reasons are on the page "Naturally Stabilized Nodal Integration". The implicit scheme has no default: the
-   * property has to be set (checkPropertiesOfImplicitScheme()). The tangent is not held in passes (NoHeldTangents):
-   * that of the last accepted state is the same in the whole increment, and that of the current state is taken in
-   * every iterate.
+   * property has to be set (checkPropertiesOfImplicitScheme()).
    *
    * **The relaxation time.** In the explicit scheme, @f$ \theta = h / c @f$ unless it is set, the time a wave takes
    * through the particle: the periods of the zero-energy modes are of this order, so they decay within a few such times
@@ -118,7 +116,7 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
    * @tparam nNonlocal Number of nonlocal fields. The stress is expanded in the deformation gradient only.
    */
   template < int nDim, int nNonlocal = 0 >
-  class ViscousStressGradient : public NoHeldTangents {
+  class ViscousStressGradient {
     using Tensor2 = Fastor::Tensor< double, nDim, nDim >;             ///< second-order tensor
     using Tensor4 = Fastor::Tensor< double, nDim, nDim, nDim, nDim >; ///< fourth-order tensor
 
@@ -160,7 +158,7 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
      * @throws std::invalid_argument for a negative or not finite time, or a choice of the tangent that is neither 0 nor
      * 1.
      */
-    void setProperty( const std::string& name, double value )
+    void setProperty( const std::string& name, double value, const double* )
     {
       if ( name == currentTangentName ) {
         _takesCurrentTangent = choosesCurrentTangent( value );
@@ -196,6 +194,9 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
              "accepted state. Its default, that of the current state, is made for the explicit scheme: with it, the "
              "force jumps between loading and unloading, and Newton's method may not converge" );
     }
+
+    /// @brief The end of an increment: there are no held tangents to release (HeldTangents).
+    void releaseTangents() {}
 
     /// @brief Check the properties before an evaluation in the explicit scheme: it takes both tangents.
     void checkPropertiesOfExplicitScheme() const {}

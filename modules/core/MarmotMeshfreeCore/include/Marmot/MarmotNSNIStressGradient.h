@@ -207,15 +207,10 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
     {
       Method::getPropertyNames()
     } -> std::same_as< std::vector< std::string > >;
-    method.setProperty( name, value );
+    method.setProperty( name, value, state );
     constMethod.checkPropertiesOfImplicitScheme();
     constMethod.checkPropertiesOfExplicitScheme();
-    // the tangents that are held in an implicit increment (Particle::holdsTangents())
-    {
-      constMethod.holdsTangents()
-    } -> std::same_as< bool >;
-    method.holdTangentsOfAcceptedState();
-    method.holdTangentsOfCurrentState( state );
+    // the end of an increment
     method.releaseTangents();
     // the stress gradient itself
     {
@@ -235,6 +230,9 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
   /// Name of the property that chooses the state of the material tangents.
   inline const std::string currentTangentName = "NSNI current tangent";
 
+  /// Name of the property with which a solver holds the material tangents during an increment (HeldTangents).
+  inline const std::string heldTangentName = "NSNI held tangent";
+
   /**
    * @brief The value of the property #currentTangentName.
    * @param[in] value 1 for the tangents of the current state, 0 for those of the last accepted state.
@@ -249,24 +247,5 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
                                    << "\" must be 0 or 1, but is " << value );
     return value == 1.0;
   }
-
-  /**
-   * @brief The base class of a method that holds no tangents while Newton's method iterates
-   * (Particle::holdsTangents()).
-   */
-  class NoHeldTangents {
-  public:
-    /// @brief Whether tangents are held in the passes of an implicit increment. @return No.
-    bool holdsTangents() const { return false; }
-
-    /// @brief Nothing to hold.
-    void holdTangentsOfAcceptedState() {}
-
-    /// @brief Nothing to hold.
-    void holdTangentsOfCurrentState( const double* ) {}
-
-    /// @brief Nothing to release.
-    void releaseTangents() {}
-  };
 
 } // namespace Marmot::Discretizations::Meshfree::NSNI

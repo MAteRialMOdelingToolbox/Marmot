@@ -45,7 +45,7 @@ using namespace Marmot::Testing;
 
 namespace {
 
-  // the property "NSNI current tangent": 1, by the passes in the implicit scheme
+  // the property "NSNI current tangent": 1, the default
   template < int nDim >
   Setup< nDim > makeSetup( const std::string& name, double currentTangent = 1.0 )
   {
@@ -81,15 +81,12 @@ namespace {
     checkTangent( name + ", held tangents", s.trial( dQ ).second, numK );
   }
 
-  // The passes of an implicit increment, as the host makes them.
+  // The passes of an implicit increment, as a solver makes them.
   template < int nDim >
   void checkPasses( const std::string& name )
   {
     Setup< nDim > s = makeSetup< nDim >( name ), direct = makeSetup< nDim >( name ),
-                  lagging = makeSetup< nDim >( name, 0.0 );
-    throwExceptionOnFailure( s.particle->holdsTangents() && !lagging.particle->holdsTangents(),
-                             name + ": which particle holds tangents" );
-
+                  lagging       = makeSetup< nDim >( name, 0.0 );
     const Eigen::VectorXd first = increment< nDim >( s.nNodes(), 0.02, 3e-3 );
     for ( Setup< nDim >* p : { &s, &direct, &lagging } )
       p->accept( first );
@@ -97,7 +94,7 @@ namespace {
 
     // the first pass takes the tangents of the last accepted state
     const Eigen::VectorXd withOwnTangents = direct.trial( dQ ).first;
-    s.particle->holdTangentsOfAcceptedState();
+    holdTangentsOfNSNI( *s.particle, 1.0 );
     const Eigen::VectorXd ofFirstPass = s.trial( dQ ).first;
     throwExceptionOnFailure( ofFirstPass == lagging.trial( dQ ).first,
                              name + ": the first pass does not take the last accepted tangents" );
@@ -125,7 +122,7 @@ namespace {
     resumed.particle->acceptStateAndPosition();
     resumed.assignKernels();
     for ( Setup< nDim >* p : { &resumed, &direct } )
-      p->particle->holdTangentsOfAcceptedState();
+      holdTangentsOfNSNI( *p->particle, 1.0 );
     throwExceptionOnFailure( resumed.trial( next ).first == direct.trial( next ).first,
                              name + ": a particle resumed from its state variables is another one" );
   }

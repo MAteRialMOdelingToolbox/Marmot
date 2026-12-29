@@ -171,7 +171,7 @@ namespace {
     // first step, from the undeformed state
     {
       Setup< nDim > s( name, v, V );
-      s.particle->holdTangentsOfAcceptedState(); // of a stored stress gradient, as in the first pass of the host
+      holdTangentsOfNSNI( *s.particle, 1.0 ); // of a stored stress gradient, as in the first pass of a solver
       const Eigen::VectorXd dQ = increment< nDim >( s.nNodes(), 0.02, 3e-3 );
       const auto [P, K]        = s.trial( dQ );
       const auto numK = numericalTangent< nDim >( [&]( const Eigen::VectorXd& q ) { return s.trial( q ).first; }, dQ );
@@ -190,7 +190,7 @@ namespace {
     {
       Setup< nDim > s( name, v, V );
       s.accept( increment< nDim >( s.nNodes(), 0.02, 3e-3 ) );
-      s.particle->holdTangentsOfAcceptedState();
+      holdTangentsOfNSNI( *s.particle, 1.0 );
       const Eigen::VectorXd dQ = increment< nDim >( s.nNodes(), 0.01, 1e-3 );
       const auto [P, K]        = s.trial( dQ );
       const auto numK = numericalTangent< nDim >( [&]( const Eigen::VectorXd& q ) { return s.trial( q ).first; }, dQ );
@@ -338,7 +338,7 @@ namespace {
   void checkTangentWithdL_dN( const std::string& name, const std::string& shape )
   {
     Setup< nDim > s( name, vertices( shape ), volume( shape ), testMaterialName );
-    s.particle->holdTangentsOfAcceptedState(); // of a stored stress gradient, as in the first pass of the host
+    holdTangentsOfNSNI( *s.particle, 1.0 ); // of a stored stress gradient, as in the first pass of a solver
     const Eigen::VectorXd dQ = increment< nDim >( s.nNodes(), 0.02, 3e-3 );
     const auto [P, K]        = s.trial( dQ );
     const auto numK = numericalTangent< nDim >( [&]( const Eigen::VectorXd& q ) { return s.trial( q ).first; }, dQ );

@@ -180,12 +180,12 @@ namespace Marmot::Testing {
       return result;
     }
 
-    // let the particle hold the tangents of this increment, as the host does it between two passes
+    // let the particle hold the tangents of this increment, as a solver does it between two passes
     void holdTangentsOf( const Eigen::VectorXd& dQ )
     {
       const auto backup = stateVars;
       evaluate( dQ );
-      particle->holdTangentsOfCurrentState();
+      holdTangentsOfNSNI( *particle, 2.0 );
       stateVars = backup;
     }
 

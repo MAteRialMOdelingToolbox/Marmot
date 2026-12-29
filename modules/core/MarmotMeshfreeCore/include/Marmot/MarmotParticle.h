@@ -627,35 +627,6 @@ namespace Marmot::Discretizations::Meshfree {
         throw std::logic_error( "the particle is deactivated; a deactivated particle takes explicit increments only" );
     }
 
-    /**
-     * @brief Whether the implicit force of the particle contains tangents of its material that are to be held while
-     * Newton's method iterates, e.g. those of a stabilization.
-     * @details A material that yields or softens changes its tangents abruptly between loading and unloading, and the
-     * force would jump with them from one iterate to the next. A host therefore solves an implicit increment in
-     * *passes*:
-     *  1. holdTangentsOfAcceptedState(), before the first evaluation;
-     *  2. Newton's method, until it converges: the force is a continuous function of the unknowns;
-     *  3. holdTangentsOfCurrentState(), and one more evaluation at the same unknowns. If the residual is still
-     *     converged, the state is in equilibrium with its own tangents, and the increment is done. Otherwise, the next
-     *     pass starts at 2.
-     *
-     * The stress itself is always the current one. acceptStateAndPosition() ends the holding. A host that knows no
-     * passes calls none of these methods; the particle then takes the tangents of the current state in every
-     * evaluation, as in the explicit scheme.
-     * @return True if the host is to hold and renew them; false for a particle whose force contains no such tangents,
-     * or those of the last accepted state for the whole increment.
-     */
-    virtual bool holdsTangents() const { return false; }
-
-    /// @brief Hold the tangents of the last accepted state in the evaluations that follow (see holdsTangents()).
-    virtual void holdTangentsOfAcceptedState() {}
-
-    /**
-     * @brief Hold the tangents of the state evaluated last in the evaluations that follow (see holdsTangents()). A host
-     * calls it directly after the evaluation, before it restores the state variables.
-     */
-    virtual void holdTangentsOfCurrentState() {}
-
   protected:
     /// @brief The name of the state of the deactivation (see deactivate()), for getStateView().
     static constexpr const char* deactivationStateName = "deactivated";

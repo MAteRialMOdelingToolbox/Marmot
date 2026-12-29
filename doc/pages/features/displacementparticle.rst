@@ -312,6 +312,8 @@ The properties are set in this order:
    * - ``NSNI current tangent``
      - NSNI and V-NSNI particles, 1 (default) or 0; to be set for V-NSNI in the implicit scheme, usually to 0; see
        :doc:`naturallystabilizednodalintegration`
+   * - ``NSNI held tangent``
+     - NSNI particles only, set by a solver that works in passes, see :doc:`naturallystabilizednodalintegration`
 
 State variables
 ---------------
