@@ -1452,12 +1452,11 @@ namespace {
     check( 0.2, 0.3, "of the first pass in the whole second pass" );
     method.setProperty( NSNI::heldTangentName, 1.0, state.data() );
     check( 0.2, 1.0, "of the last accepted state in a repeated increment" );
-    method.setProperty( NSNI::heldTangentName, 2.0, state.data() );
-    method.releaseTangents();
-    check( 0.4, 0.4, "of the current state after the increment" );
-    method.setProperty( NSNI::heldTangentName, 1.0, state.data() );
-    method.setProperty( NSNI::heldTangentName, 0.0, state.data() );
-    check( 0.4, 0.4, "of the current state after the solver has released the tangents" );
+    for ( const double held : { 1.0, 2.0 } ) {
+      method.setProperty( NSNI::heldTangentName, held, state.data() );
+      method.setProperty( NSNI::heldTangentName, 0.0, state.data() );
+      check( 0.4, 0.4, "of the current state after the solver has released the tangents" );
+    }
 
     method.setProperty( NSNI::currentTangentName, 0.0, state.data() );
     check( 0.5, 1.0, "of the last accepted state, chosen by the property" );

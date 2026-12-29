@@ -282,14 +282,15 @@ current state is:
 
 1. The first pass holds the tangents of the last accepted state (``NSNI held tangent`` = 1). The force is then a
    continuous function of the unknowns. Newton's method iterates until it converges.
-2. The tangents of the state found are taken (``NSNI held tangent`` = 2), and the residual is checked again with them. If
-   it is still small, the state is in equilibrium with its own tangents, and the increment is accepted.
-3. Otherwise, the next pass starts from this state, with the renewed tangents.
+2. The tangents of the state found are taken (``NSNI held tangent`` = 2), and Newton's method goes on with them. If the
+   next iterate is converged at once, the state is in equilibrium with its own tangents, and the increment is accepted.
+3. Otherwise, this iterate is the first one of the next pass.
 
 Only the tangents in the stress gradient are held. The stress, the damage and the nonlocal fields are always the current
-ones. A state in equilibrium with its own tangents need not exist, so the solver has to limit the number of passes. The
-end of the increment ends the holding. EdelweissMeshfree has such a solver. With any other one, no tangents are held, and
-the particles take those that ``NSNI current tangent`` chooses in every evaluation.
+ones. A state in equilibrium with its own tangents need not exist, so the solver has to limit the number of passes. When
+the increment is solved, or has failed, the solver sets the property back to 0. EdelweissMeshfree has such a solver. With
+any other one, no tangents are held, and the particles take those that ``NSNI current tangent`` chooses in every
+evaluation.
 
 V-NSNI does without passes: its force has no history on which the error of the last accepted tangent could add up.
 
@@ -459,7 +460,7 @@ Properties and state variables
      - 1; for V-NSNI in the implicit scheme none: it has to be set, usually to 0
    * - ``NSNI held tangent``
      - NSNI, GE-NSNI and DH-NSNI only, set by a solver that works in passes, not by the user: the material tangents that
-       are held until the end of the increment, 1 for those of the last accepted state, 2 for those of the state
+       are held until the property is set again, 1 for those of the last accepted state, 2 for those of the state
        evaluated last, 0 for none
      - 0
 

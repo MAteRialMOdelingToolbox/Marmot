@@ -195,9 +195,6 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
              "force jumps between loading and unloading, and Newton's method may not converge" );
     }
 
-    /// @brief The end of an increment: there are no held tangents to release (HeldTangents).
-    void releaseTangents() {}
-
     /// @brief Check the properties before an evaluation in the explicit scheme: it takes both tangents.
     void checkPropertiesOfExplicitScheme() const {}
 

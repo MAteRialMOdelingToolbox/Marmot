@@ -77,7 +77,8 @@ namespace Marmot::Testing {
    * @brief Let an NSNI particle hold the material tangents of a state, as a solver does that works in passes; for a
    * particle without the property "NSNI held tangent", nothing is done.
    * @param[in,out] particle The particle.
-   * @param[in] ofState The value of the property: 1 for the last accepted state, 2 for the state evaluated last.
+   * @param[in] ofState The value of the property: 1 for the last accepted state, 2 for the state evaluated last, 0 for
+   * none.
    */
   inline void holdTangentsOfNSNI( Marmot::Discretizations::Meshfree::Particle& particle, double ofState )
   {

@@ -106,7 +106,7 @@ namespace {
     throwExceptionOnFailure( ( s.trial( dQ ).first - withOwnTangents ).norm() < 1e-13 * withOwnTangents.norm(),
                              name + ": the renewed tangents are not those of the state" );
 
-    // the increment ends the holding: the next one takes the current tangents again
+    // the solver has released the tangents: the next increment takes the current ones again
     s.accept( dQ );
     direct.accept( dQ );
     throwExceptionOnFailure( largestDifference( s.stateVars, direct.stateVars ) < 1e-13,
@@ -114,7 +114,7 @@ namespace {
     const Eigen::VectorXd next     = increment< nDim >( s.nNodes(), -0.01, 1e-3 );
     const Eigen::VectorXd expected = direct.trial( next ).first;
     throwExceptionOnFailure( ( s.trial( next ).first - expected ).norm() < 1e-12 * expected.norm(),
-                             name + ": tangents are held beyond the increment" );
+                             name + ": tangents are held after the solver has released them" );
 
     // a particle that gets the state variables of another one, e.g. from a checkpoint, continues as that one
     Setup< nDim > resumed = makeSetup< nDim >( name );

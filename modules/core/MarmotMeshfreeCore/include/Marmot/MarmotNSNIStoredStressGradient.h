@@ -90,14 +90,13 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
    *    evaluates the forces after the increment was accepted, with the stress gradient that is stored.
    *
    * "NSNI held tangent" is set by a solver that works in passes, while an increment is solved. The tangents are then
-   * *held*, whatever the current state is, and the solver renews them from time to time until they are those of the
-   * state it has found:
+   * *held*, whatever the current state is. The solver renews them from time to time until they are those of the state
+   * it has found, and sets the property back to 0 at the end:
    *  - 0 (default): none are held;
    *  - 1: hold those of the last accepted state;
    *  - 2: hold those of the state evaluated last, which are read from the state variables when the property is set.
    *
-   * The end of the increment ends the holding. What is stored for the next increment always follows from the tangents
-   * of the current state.
+   * What is stored for the next increment always follows from the tangents of the current state.
    * @tparam Tangents The tangents a method takes: a struct with a static member `read( const double* )`.
    * @tparam positionInState The position of the tangents of the last accepted state in the state variables of the
    * method.
@@ -125,11 +124,8 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
         throw std::invalid_argument( Marmot::Utilities::MakeString()
                                      << __PRETTY_FUNCTION__ << ": the property \"" << heldTangentName
                                      << "\" must be 0, 1 or 2, but is " << value );
-      releaseTangents();
-      if ( value == 1.0 )
-        _holdsAcceptedState = true;
-      if ( value == 2.0 )
-        _held = readTangents( state );
+      _holdsAcceptedState = value == 1.0;
+      _held               = value == 2.0 ? std::optional< Tangents >( readTangents( state ) ) : std::nullopt;
     }
 
     /// @brief Check the properties before an evaluation in the implicit scheme: it takes both tangents.
@@ -147,13 +143,6 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
           << "the property \"" << currentTangentName
           << "\" = 0 of a particle that stores its stress gradient is made for the implicit scheme. "
              "The explicit scheme takes the tangents of the current state: set it to 1" );
-    }
-
-    /// @brief Hold no tangents any more: the increment has ended.
-    void releaseTangents()
-    {
-      _holdsAcceptedState = false;
-      _held.reset();
     }
 
   protected:

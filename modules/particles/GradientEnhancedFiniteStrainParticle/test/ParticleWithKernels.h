@@ -192,6 +192,7 @@ namespace Marmot::Testing {
     void accept( const Eigen::VectorXd& dQ, double dT = 1.0 )
     {
       evaluate( dQ, dT );
+      holdTangentsOfNSNI( *particle, 0.0 ); // as a solver that works in passes does at the end
       particle->acceptStateAndPosition();
       assignKernels();
     }

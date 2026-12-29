@@ -459,7 +459,7 @@ namespace Marmot::Discretizations::Meshfree {
     /**
      * @brief Accept the increment (see the base class). The new intermediate configuration is the current one: the
      * second moments are pushed forward to it, and the stress gradient is the one along it, the state variable. The
-     * explicit scheme evaluates the forces of the accepted state with them. No tangents are held any more.
+     * explicit scheme evaluates the forces of the accepted state with them.
      */
     void acceptStateAndPosition() override
     {
@@ -467,7 +467,6 @@ namespace Marmot::Discretizations::Meshfree {
       const Tensor2 F    = this->_mp->dY_dX();
       _secondMomentsPerJ = F % _secondMoments_Undeformed % Fastor::transpose( F );
       _stressGradient.g  = Tensor3( static_cast< const double* >( stressGradientState() ) );
-      _method.releaseTangents();
     }
 
     /**

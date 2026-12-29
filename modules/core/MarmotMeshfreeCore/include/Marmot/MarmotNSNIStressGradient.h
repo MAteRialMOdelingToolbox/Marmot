@@ -210,8 +210,6 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
     method.setProperty( name, value, state );
     constMethod.checkPropertiesOfImplicitScheme();
     constMethod.checkPropertiesOfExplicitScheme();
-    // the end of an increment
-    method.releaseTangents();
     // the stress gradient itself
     {
       constMethod.evaluateIncrement( state, increment )
