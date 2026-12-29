@@ -64,21 +64,26 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in,out] particle The particle.
      * @param[in] timeNew The time of the zero increment.
      * @param[in] dT The time increment of the zero increment.
+     * @param[in] scheme The scheme whose internal force it is the stiffness of.
      * @param[in] arguments The arguments of the constructor of the visitor.
      * @throws std::invalid_argument for a particle of a dimension other than 2 or 3.
      */
     template < template < int > class Visitor, typename... Arguments >
-    void describeStiffnessTo( Particle& particle, double timeNew, double dT, Arguments... arguments )
+    void describeStiffnessTo( Particle&             particle,
+                              double                timeNew,
+                              double                dT,
+                              TimeIntegrationScheme scheme,
+                              Arguments... arguments )
     {
       switch ( particle.getDimension() ) {
       case 2: {
         Visitor< 2 > visitor( arguments... );
-        particle.describeStiffness( visitor, timeNew, dT );
+        particle.describeStiffness( visitor, timeNew, dT, scheme );
         break;
       }
       case 3: {
         Visitor< 3 > visitor( arguments... );
-        particle.describeStiffness( visitor, timeNew, dT );
+        particle.describeStiffness( visitor, timeNew, dT, scheme );
         break;
       }
       default:
@@ -282,6 +287,7 @@ namespace Marmot::Discretizations::Meshfree {
     describeStiffnessTo< AbsoluteStiffnessBound >( particle,
                                                    timeNew,
                                                    dT,
+                                                   TimeIntegrationScheme::Explicit,
                                                    columnWeights,
                                                    nColumns,
                                                    bound,
@@ -289,9 +295,9 @@ namespace Marmot::Discretizations::Meshfree {
                                                    dT );
   }
 
-  void assembleStiffness( Particle& particle, double* K, double timeNew, double dT )
+  void assembleStiffness( Particle& particle, double* K, double timeNew, double dT, TimeIntegrationScheme scheme )
   {
-    describeStiffnessTo< StiffnessAssembler >( particle, timeNew, dT, K );
+    describeStiffnessTo< StiffnessAssembler >( particle, timeNew, dT, scheme, K );
   }
 
 } // namespace Marmot::Discretizations::Meshfree

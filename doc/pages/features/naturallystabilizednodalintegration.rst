@@ -128,14 +128,38 @@ over a relaxation time :math:`\theta`,
 
 .. math::
 
-   \hat{\boldsymbol g} = \boldsymbol 0 , \qquad \mathbb C = \frac{\theta}{\Delta t}\,\mathbb C^+_n .
+   \hat{\boldsymbol g} = \boldsymbol 0 , \qquad \mathbb C = \frac{\theta}{\Delta t}\,\mathbb C^+ .
 
-:math:`\mathbb C^+_n` is the positive part of the material tangent at the last accepted state: the tangent as a matrix
-of the pairs of indices, symmetrized, with the negative eigenvalues set to zero (``NSNI::positivePartOfNextTangent``).
-The stabilization therefore vanishes with the stiffness of the material, holds no force in an open crack, and
-dissipates: its power is a quadratic form of :math:`\boldsymbol H` without negative eigenvalues. :math:`\mathbb C^+_n`
-keeps the orientation of the last accepted state, so the stabilization is objective and independent of the size of the
-time increments as long as the particle rotates little in each of them.
+:math:`\mathbb C^+` is the positive part of the material tangent. To take it, the tangent is referred to the
+configuration of its own state, written as a matrix of the pairs of indices and symmetrized; the negative eigenvalues of
+this matrix are set to zero (``NSNI::positivePartOfCurrentTangent``). The stabilization therefore vanishes with the
+stiffness of the material, holds no force in an open crack, and dissipates: its power is a quadratic form of
+:math:`\boldsymbol H` without negative eigenvalues.
+
+A damping should take the material tangent of the state it acts in, the **current state** :math:`n+1`, as the stress
+does. The explicit scheme does so. In the implicit scheme, the current state is an iterate of Newton's method. The
+tangent of a material that yields differs between loading and unloading, so the damping force would jump when an iterate
+changes from one to the other, and the method may find no equilibrium. The implicit scheme therefore takes the tangent
+of the **last accepted state** :math:`n`, which does not change during the iteration:
+
+- **Explicit scheme.** The positive part is taken in the current configuration :math:`\boldsymbol x` and rotates with
+  the particle. Its last index is then referred to the configuration :math:`\boldsymbol Y` at the start of the
+  increment, in which :math:`\boldsymbol H` is measured:
+
+  .. math::
+
+     \mathbb C^+_{ijmM} = \mathbb C^{+,n+1}_{ijml}\,\frac{\partial Y_M}{\partial x_l} .
+
+  The stabilization is objective and dissipates, however large the increment is.
+- **Implicit scheme.** The tangent is taken as it was accepted:
+
+  .. math::
+
+     \mathbb C^+_{ijmM} = \mathbb C^{+,n}_{ijmM} .
+
+  The force is linear in :math:`\boldsymbol H`, and its stiffness is exact. The tangent is not rotated with the
+  increment. The stabilization is therefore objective, dissipates and does not depend on the size of the time increments
+  as long as the particle rotates and deforms little in each of them.
 
 The relaxation time is a time scale, not a parameter to calibrate. In the explicit scheme, its default is the time a
 longitudinal wave takes through the particle,
@@ -149,7 +173,7 @@ with the tangent of the undeformed material; :math:`h` is the edge length of a s
 
 In the **implicit scheme**, :math:`\theta` has to be set with the property ``NSNI relaxation time``; a particle without
 it is refused. The time of a wave is so short against the time in which a quasi-static loading grows that
-:math:`(\theta/\Delta t)\,\mathbb C^+_n` would vanish and leave the particle without a stabilization. Time is a parameter
+:math:`(\theta/\Delta t)\,\mathbb C^+` would vanish and leave the particle without a stabilization. Time is a parameter
 of the loading here, and :math:`\theta` is set relative to it,
 
 .. math::
@@ -235,9 +259,9 @@ The stiffness of the stabilization is
    D_{A,iK}\,\mathbb C_{ijmM}\,\frac{\partial^2 N_B}{\partial Y_M\,\partial Y_K}
    - \frac{\partial Y_L}{\partial x_i}\,\frac{\partial N_B}{\partial Y_L}\,D_{A,mK}\,g_{ijK} .
 
-For V-NSNI it is complete, since :math:`\mathbb C^+_n` does not change within the increment. For NSNI it is approximate:
-the derivatives of the material tangent, which the material interface does not provide, and of the rotation
-:math:`\Delta\boldsymbol R` are omitted.
+For V-NSNI it is complete in the implicit scheme, since :math:`\mathbb C^{+,n}` does not change within the increment.
+For NSNI it is approximate: the derivatives of the material tangent, which the material interface does not provide,
+and of the rotation :math:`\Delta\boldsymbol R` are omitted.
 
 Explicit dynamics
 -----------------
@@ -256,6 +280,12 @@ A particle tells the visitor of its stiffness in which rows its stabilization is
 (``StiffnessVisitor::setNumberOfDampedRowsPerNode``; it is always a stiffness in the rows of the nonlocal fields), and
 ``addBoundOfAbsoluteStiffnessTimes`` returns the bounds of :math:`\boldsymbol K` and :math:`\boldsymbol C` separately
 (:doc:`meshfreeparticles`). They bound the stiffness of the section above, for NSNI without the omitted derivatives.
+
+Both bounds are taken before the increment, at a zero increment from the accepted state: the material tangent of the
+increment itself is not known yet. For a material that yields, the tangent of a zero increment is usually the elastic
+one. An increment may still be stiffer than this estimate, for example where a crack closes or, in single directions,
+where a material with a non-associated flow rule or with softening yields. The Courant number of the host has to provide
+the margin, for :math:`\boldsymbol K` as for :math:`\boldsymbol C`.
 
 Properties and state variables
 ------------------------------
@@ -284,7 +314,11 @@ The property follows those of the SQCNI particle. The state variables follow the
        forces at both ends of an increment; the stabilization of the nonlocal fields is not included. For NSNI it is
        the energy stored in the stabilization as long as the particle is elastic; once it yields or softens, the energy
        lost or created by the change of its tangent is included. For V-NSNI it is the energy dissipated by the
-       stabilization.
+       stabilization. The mean of the forces is an approximation: the sum may decrease in a single increment in which
+       the motion reverses, although the force at the end of every increment opposes that increment.
+   * - ``NSNI tangent``
+     - V-NSNI only: the positive part of the material tangent of the last accepted state, :math:`\mathbb C^{+,n}_{ijmM}`
+       at the index :math:`M + n_\mathrm{dim}\,(m + n_\mathrm{dim}\,(j + n_\mathrm{dim}\,i))`
    * - ``NSNI nonlocal second gradient``
      - gradient-enhanced particles only: the accumulated second gradient :math:`\Gamma^K_{IL}` of the nonlocal field
        :math:`K` at the index :math:`L + n_\mathrm{dim}\,(I + n_\mathrm{dim}\,K)`
@@ -292,11 +326,14 @@ The property follows those of the SQCNI particle. The state variables follow the
 Adding another stress gradient
 ------------------------------
 
-A method is a class template of the spatial dimension with the members of ``NSNI::StoredStressGradient``:
-``carriedOver()`` and ``modulus()`` give the two parts of the stress gradient, ``isDamping`` tells which of the two
-bounds of the time step it belongs to, and ``startIncrement()`` and ``finishIncrement()`` handle the ``nStateVars``
-state variables of its own, which ``initialize()`` sets if there are any (see ``NSNI::ViscousStressGradient``).
-``checkPropertiesOfImplicitScheme()`` refuses a particle whose properties are not set for the implicit scheme.
+A method is a class template of the spatial dimension with the members of ``NSNI::StoredStressGradient``. In every
+evaluated increment, the particle calls ``evaluateIncrement()`` with the increment (``NSNI::IncrementOfParticle``: the
+material tangent, the deformation gradient, the stored stress gradient, the time increment and the scheme), and the
+method returns the two terms of the stress gradient (``NSNI::TermsOfStressGradient``: the part carried over and the
+modulus). ``isDamping`` tells which of the two bounds of the time step the modulus belongs to. What a method needs in a
+later increment belongs in state variables, ``nStateVars`` in number, available under the name ``stateName`` and set by
+``initialize()`` (see ``NSNI::ViscousStressGradient``). ``checkPropertiesOfImplicitScheme()`` refuses a particle whose
+properties are not set for the implicit scheme.
 ``ParticleSQCNIxNSNI< DisplacementParticleSQCNI< 2, 4 >, NSNI::MyStressGradient >`` is then a particle with it, to be
 registered under a name of its own.
 
@@ -308,6 +345,12 @@ Implementation
 
 .. doxygenclass:: Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxVNSNI
    :allow-dot-graphs:
+
+.. doxygenstruct:: Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle
+   :members:
+
+.. doxygenstruct:: Marmot::Discretizations::Meshfree::NSNI::TermsOfStressGradient
+   :members:
 
 .. doxygenclass:: Marmot::Discretizations::Meshfree::NSNI::StoredStressGradient
    :allow-dot-graphs:

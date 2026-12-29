@@ -622,7 +622,7 @@ namespace {
       Eigen::VectorXd m = Eigen::VectorXd::Zero( n ), w = Eigen::VectorXd::Zero( n ), b = Eigen::VectorXd::Zero( n );
       for ( int a = 0; a < n; a++ )
         w( a ) = a % nBlock < 2 ? 1.0 : 0.0;
-      assembleStiffness( *patch.particles[p], k.data(), 1.0, 1.0 );
+      assembleStiffness( *patch.particles[p], k.data(), 1.0, 1.0, TimeIntegrationScheme::Explicit );
       patch.particles[p]->computeLumpedInertia( m.data() );
       // the stiffness over a unit time increment, with the damping of the stabilization
       addBoundOfAbsoluteStiffnessTimes( *patch.particles[p], w.data(), 1, b.data(), b.data(), 1.0, 1.0 );

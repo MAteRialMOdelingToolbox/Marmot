@@ -1045,23 +1045,37 @@ namespace {
     return largest;
   }
 
+  // The terms of the stress gradient of an increment with the material tangent and the deformation gradient dx_dY, from
+  // the stress gradient g_n.
+  template < typename StressGradient >
+  NSNI::TermsOfStressGradient< 2 > termsOf( const StressGradient& method,
+                                            double*               state,
+                                            const Tensor2222&     tangent,
+                                            const Tensor22&       dx_dY,
+                                            const Tensor222&      g_n,
+                                            double                dT,
+                                            TimeIntegrationScheme scheme )
+  {
+    const Tensor22 dY_dx = Fastor::inverse( dx_dY );
+    return method.evaluateIncrement( state, { tangent, dx_dY, dY_dx, g_n, dT, scheme } );
+  }
+
   // the work of a stabilization, as the particle sums it up, for the second gradient H, applied with the first tangent
   // of the material and removed with the second one, at small strains
   template < typename StressGradient >
-  double workOfACycle( StressGradient&                    method,
+  double workOfACycle( const StressGradient&              method,
                        double*                            state,
                        const std::array< Tensor2222, 2 >& tangents,
-                       const Tensor222&                   H )
+                       const Tensor222&                   H,
+                       TimeIntegrationScheme              scheme )
   {
     using namespace Marmot::Math::Tensors::FastorIndices;
 
     double    work = 0.0;
     Tensor222 g( 0.0 ), increment = H;
     for ( const Tensor2222& tangent : tangents ) {
-      method.startIncrement( state, 0.5 );
-      const Tensor222 g_np = method.carriedOver( g, identity() ) +
-                             Fastor::einsum< ijmM, mMK >( method.modulus( tangent ), increment );
-      method.finishIncrement( state, tangent, identity() );
+      const NSNI::TermsOfStressGradient< 2 > terms = termsOf( method, state, tangent, identity(), g, 0.5, scheme );
+      const Tensor222 g_np = terms.carriedOver + Fastor::einsum< ijmM, mMK >( terms.modulus, increment );
       work += NSNI::workOfStabilization< 2 >( Tensor222( 0.5 * ( g + g_np ) ), increment, identity(), identity() );
       g         = g_np;
       increment = -H;
@@ -1074,10 +1088,11 @@ void testPositivePartOfTheTangentOfNSNI()
 {
   // a stable tangent is its own positive part, a softening one is not
   const Tensor2222 stable = elasticTangent( 7.0 ), softening = elasticTangent( -7.0 );
-  throwExceptionOnFailure( distance( NSNI::positivePartOfNextTangent< 2 >( stable, identity() ), stable ) < 1e-14,
+  throwExceptionOnFailure( distance( NSNI::positivePartOfCurrentTangent< 2 >( stable, identity() ), stable ) < 1e-14,
                            "the positive part of a stable tangent is the tangent" );
-  const Tensor2222 positive = NSNI::positivePartOfNextTangent< 2 >( softening, identity() );
-  throwExceptionOnFailure( distance( NSNI::positivePartOfNextTangent< 2 >( positive, identity() ), positive ) < 1e-14 &&
+  const Tensor2222 positive = NSNI::positivePartOfCurrentTangent< 2 >( softening, identity() );
+  throwExceptionOnFailure( distance( NSNI::positivePartOfCurrentTangent< 2 >( positive, identity() ), positive ) <
+                               1e-14 &&
                              distance( positive, softening ) > 1.0,
                            "the positive part of a softening tangent is a projection" );
 
@@ -1091,31 +1106,38 @@ void testPositivePartOfTheTangentOfNSNI()
   };
   throwExceptionOnFailure( energy( softening ) < 0.0 && energy( positive ) >= 0.0, "the positive part dissipates" );
 
-  // with respect to the next increment: d tau / d F' = d tau / d F . Delta F^T, for Delta F = diag( 2, 1 )
+  // in the current configuration: d tau / d F' = d tau / d F . Delta F^T, for Delta F = diag( 2, 1 )
   Tensor22 stretch = identity();
   stretch( 0, 0 )  = 2.0;
   Tensor2222 C( 0.0 );
   C( 0, 0, 0, 0 ) = 5.0;
-  throwExceptionOnFailure( checkIfEqual( NSNI::positivePartOfNextTangent< 2 >( C, stretch )( 0, 0, 0, 0 ), 10., 1e-13 ),
-                           "the tangent refers to the next increment" );
+  throwExceptionOnFailure( checkIfEqual( NSNI::positivePartOfCurrentTangent< 2 >( C, stretch )( 0, 0, 0, 0 ),
+                                         10.,
+                                         1e-13 ),
+                           "the positive part is taken in the current configuration" );
 }
 
 void testStoredStressGradientOfNSNI()
 {
   const NSNI::StoredStressGradient< 2 > nsni;
   const Tensor2222                      C = elasticTangent( 7.0 );
-  throwExceptionOnFailure( distance( nsni.modulus( C ), C ) == 0.0, "the modulus is the tangent" );
 
   Tensor222 g;
   for ( int a = 0; a < 8; a++ )
     g.data()[a] = 1.0 + a;
-  throwExceptionOnFailure( distance( nsni.carriedOver( g, identity() ), g ) < 1e-14, "the stress gradient is stored" );
+  auto termsAfter = [&]( const Tensor22& dx_dY ) {
+    // NSNI does not distinguish the schemes
+    return termsOf( nsni, nullptr, C, dx_dY, g, 0.5, TimeIntegrationScheme::Implicit );
+  };
+  throwExceptionOnFailure( distance( termsAfter( identity() ).modulus, C ) == 0.0, "the modulus is the tangent" );
+  throwExceptionOnFailure( distance( termsAfter( identity() ).carriedOver, g ) < 1e-14,
+                           "the stress gradient is stored" );
 
   // a rotation by 90 degrees and a stretch: e1 -> e2, e2 -> -e1; the stretch does not count
   Tensor22 F( 0.0 );
   F( 1, 0 )               = 1.5;
   F( 0, 1 )               = -0.8;
-  const Tensor222 rotated = nsni.carriedOver( g, F );
+  const Tensor222 rotated = termsAfter( F ).carriedOver;
   for ( int K = 0; K < 2; K++ )
     throwExceptionOnFailure( checkIfEqual( rotated( 1, 1, K ), g( 0, 0, K ), 1e-13 ) &&
                                checkIfEqual( rotated( 0, 0, K ), g( 1, 1, K ), 1e-13 ) &&
@@ -1139,24 +1161,50 @@ void testViscousStressGradientOfNSNI()
   vnsni.initialize( state.data(), undeformed );
   throwExceptionOnFailure( checkIfEqual( vnsni.relaxationTime(), timeOfWave, 1e-14 ), "relaxation time h / c" );
 
-  // the modulus: of the last accepted state, whatever the tangent of the increment is
-  const Tensor2222 softening = elasticTangent( -7.0 );
-  vnsni.startIncrement( state.data(), 0.5 );
-  throwExceptionOnFailure( distance( vnsni.modulus( softening ),
-                                     Tensor2222( 2.0 * timeOfWave * undeformed.dTau_dDeltaF ) ) < 1e-13,
-                           "the first increment is damped with the undeformed tangent" );
-  vnsni.finishIncrement( state.data(), softening, identity() );
-  vnsni.startIncrement( state.data(), 0.5 );
-  throwExceptionOnFailure( distance( vnsni.modulus( softening ),
-                                     Tensor2222( 2.0 * timeOfWave *
-                                                 NSNI::positivePartOfNextTangent< 2 >( softening, identity() ) ) ) <
-                             1e-13,
-                           "the next increment is damped with the positive part of the tangent" );
-  vnsni.startIncrement( state.data(), 0.0 );
-  throwExceptionOnFailure( distance( vnsni.modulus( softening ), Tensor2222( 0.0 ) ) == 0.0,
-                           "an increment without time is not damped" );
-  throwExceptionOnFailure( distance( vnsni.carriedOver( Tensor222( 1.0 ), identity() ), Tensor222( 0.0 ) ) == 0.0,
-                           "a viscous stress gradient is not stored" );
+  const Tensor2222 stiff = elasticTangent( 7.0 ), softening = elasticTangent( -7.0 );
+  const Tensor2222 positive = NSNI::positivePartOfCurrentTangent< 2 >( softening, identity() );
+  const Tensor222  g_n( 1.0 );
+  const double     dT = 0.5;
+
+  // the modulus of the next increment; it is accepted: every call leaves the tangent of its increment in the state
+  auto modulusOfNextIncrement = [&]( const Tensor2222& tangent, const Tensor22& dx_dY, TimeIntegrationScheme scheme ) {
+    return termsOf( vnsni, state.data(), tangent, dx_dY, g_n, dT, scheme ).modulus;
+  };
+  auto expectedModulus = [&]( const Tensor2222& positivePart ) { return Tensor2222( timeOfWave / dT * positivePart ); };
+
+  // implicit scheme: with the tangent of the last accepted state, whatever that of the current state is
+  throwExceptionOnFailure( distance( modulusOfNextIncrement( softening, identity(), TimeIntegrationScheme::Implicit ),
+                                     expectedModulus( stiff ) ) < 1e-13,
+                           "the first implicit increment is damped with the undeformed tangent" );
+  throwExceptionOnFailure( distance( modulusOfNextIncrement( stiff, identity(), TimeIntegrationScheme::Implicit ),
+                                     expectedModulus( positive ) ) < 1e-13,
+                           "an implicit increment is damped with the positive part of the last accepted tangent" );
+
+  // explicit scheme: with the tangent of the current state, whatever that of the last accepted state was
+  throwExceptionOnFailure( distance( modulusOfNextIncrement( softening, identity(), TimeIntegrationScheme::Explicit ),
+                                     expectedModulus( positive ) ) < 1e-13 &&
+                             distance( modulusOfNextIncrement( stiff, identity(), TimeIntegrationScheme::Explicit ),
+                                       expectedModulus( stiff ) ) < 1e-13,
+                           "an explicit increment is damped with the positive part of the current tangent" );
+
+  // a tangent without a negative part is its own positive part, also in the current configuration: referred back to
+  // the start of the increment, it is the tangent of the material again
+  Tensor22 stretch = identity();
+  stretch( 0, 0 )  = 2.0;
+  Tensor2222 C( 0.0 );
+  C( 0, 0, 0, 0 ) = 5.0;
+  throwExceptionOnFailure( distance( modulusOfNextIncrement( C, stretch, TimeIntegrationScheme::Explicit ),
+                                     expectedModulus( C ) ) < 1e-13,
+                           "the modulus of an explicit increment refers to the start of the increment" );
+
+  for ( const TimeIntegrationScheme scheme : { TimeIntegrationScheme::Implicit, TimeIntegrationScheme::Explicit } ) {
+    const NSNI::TermsOfStressGradient< 2 >
+      withoutTime = termsOf( vnsni, state.data(), stiff, identity(), g_n, 0.0, scheme );
+    throwExceptionOnFailure( distance( withoutTime.modulus, Tensor2222( 0.0 ) ) == 0.0,
+                             "an increment without time is not damped" );
+    throwExceptionOnFailure( distance( withoutTime.carriedOver, Tensor222( 0.0 ) ) == 0.0,
+                             "a viscous stress gradient is not stored" );
+  }
 
   // the implicit scheme takes a relaxation time that was set, not h / c; the particle keeps it when it is initialized
   throwExceptionOnFailure( throwsLogicError( [&]() { vnsni.checkPropertiesOfImplicitScheme(); } ),
@@ -1195,49 +1243,101 @@ void testWorkOfACycleOfNSNI()
   // NSNI: an elastic cycle is closed; stored elastically and released while the particle yields, more work is returned
   // than was put in; in the opposite order, the same amount is lost
   NSNI::StoredStressGradient< 2 > nsni;
-  throwExceptionOnFailure( std::abs( workOfACycle( nsni, nullptr, { elastic, elastic }, H ) ) < 1e-14,
+  const TimeIntegrationScheme     anyScheme = TimeIntegrationScheme::Implicit; // NSNI does not distinguish them
+  throwExceptionOnFailure( std::abs( workOfACycle( nsni, nullptr, { elastic, elastic }, H, anyScheme ) ) < 1e-14,
                            "an elastic cycle of NSNI is closed" );
-  throwExceptionOnFailure( checkIfEqual( workOfACycle( nsni, nullptr, { elastic, plastic }, H ), -difference, 1e-14 ),
+  throwExceptionOnFailure( checkIfEqual( workOfACycle( nsni, nullptr, { elastic, plastic }, H, anyScheme ),
+                                         -difference,
+                                         1e-14 ),
                            "NSNI returns more work than was put in" );
-  throwExceptionOnFailure( checkIfEqual( workOfACycle( nsni, nullptr, { plastic, elastic }, H ), difference, 1e-14 ),
+  throwExceptionOnFailure( checkIfEqual( workOfACycle( nsni, nullptr, { plastic, elastic }, H, anyScheme ),
+                                         difference,
+                                         1e-14 ),
                            "NSNI loses work in the opposite order" );
 
   // V-NSNI stores nothing that it could return: it dissipates in each of these cycles
   using VNSNI = NSNI::ViscousStressGradient< 2 >;
   VNSNI vnsni;
   vnsni.setProperty( VNSNI::relaxationTimeName, 1.0 );
-  for ( const auto& tangents : { std::array< Tensor2222, 2 >{ elastic, elastic },
-                                 std::array< Tensor2222, 2 >{ elastic, plastic },
-                                 std::array< Tensor2222, 2 >{ plastic, elastic } } ) {
-    std::array< double, VNSNI::nStateVars > state;
-    vnsni.finishIncrement( state.data(), elastic, identity() );
-    throwExceptionOnFailure( workOfACycle( vnsni, state.data(), tangents, H ) > 0.0, "V-NSNI dissipates" );
+  for ( const TimeIntegrationScheme scheme : { TimeIntegrationScheme::Implicit, TimeIntegrationScheme::Explicit } )
+    for ( const auto& tangents : { std::array< Tensor2222, 2 >{ elastic, elastic },
+                                   std::array< Tensor2222, 2 >{ elastic, plastic },
+                                   std::array< Tensor2222, 2 >{ plastic, elastic } } ) {
+      std::array< double, VNSNI::nStateVars > state;
+      vnsni.initialize( state.data(), { elastic, identity(), 1.0, 1.0 } );
+      throwExceptionOnFailure( workOfACycle( vnsni, state.data(), tangents, H, scheme ) > 0.0, "V-NSNI dissipates" );
+    }
+}
+
+void testExplicitViscousStressGradientDissipatesInLargeIncrements()
+{
+  // tangents without any symmetry and with negative eigenvalues, large deformations and rotations: the work of the
+  // explicit damping is positive in all of them; with the tangent itself instead of its positive part, it is not
+  using VNSNI = NSNI::ViscousStressGradient< 2 >;
+  VNSNI vnsni;
+  vnsni.setProperty( VNSNI::relaxationTimeName, 1.0 );
+  std::array< double, VNSNI::nStateVars > state{};
+
+  int nNegativeWithTheTangent = 0;
+  // a deterministic sequence of values between -1 and 1
+  double entry     = 0.0;
+  auto   nextEntry = [&]() { return std::sin( entry += 1.7 ); };
+  for ( int sample = 0; sample < 200; sample++ ) {
+    Tensor2222 tangent;
+    Tensor222  H;
+    Tensor22   dx_dY = identity(), moments;
+    for ( int k = 0; k < 16; k++ )
+      tangent.data()[k] = nextEntry();
+    for ( int k = 0; k < 8; k++ )
+      H.data()[k] = nextEntry();
+    for ( int k = 0; k < 4; k++ )
+      dx_dY.data()[k] += 0.45 * nextEntry();
+    const double a = nextEntry(), b = nextEntry(), c = nextEntry();
+    // second moments L L^T: symmetric and positive semi-definite
+    moments( 0, 0 ) = a * a + b * b;
+    moments( 1, 1 ) = c * c;
+    moments( 0, 1 ) = moments( 1, 0 ) = b * c;
+
+    using namespace Marmot::Math::Tensors::FastorIndices;
+    const Tensor2222
+      damping = termsOf( vnsni, state.data(), tangent, dx_dY, Tensor222( 0.0 ), 1.0, TimeIntegrationScheme::Explicit )
+                  .modulus;
+    const Tensor22 dY_dx  = Fastor::inverse( dx_dY );
+    auto           workOf = [&]( const Tensor2222& modulus ) {
+      return NSNI::workOfStabilization< 2 >( Fastor::einsum< ijmM, mMK >( modulus, H ), H, dY_dx, moments );
+    };
+    throwExceptionOnFailure( workOf( damping ) > -1e-13, "the explicit damping dissipates" );
+    nNegativeWithTheTangent += workOf( tangent ) < 0.0;
   }
+  // the control: with the tangent itself, more than a quarter of the samples create energy
+  throwExceptionOnFailure( nNegativeWithTheTangent > 50, "the samples have tangents with a negative part" );
 }
 
 int main()
 {
-  auto testFunctions = std::vector< std::function< void() > >{ testMonomialBasis,
-                                                               testKernelFunctions,
-                                                               testKernelFunctionsNearTheEndOfTheirSupport,
-                                                               testReproducingKernelApproximation,
-                                                               testImplicitGradientReproducingKernelApproximation,
-                                                               testMomentMatrixGradient,
-                                                               testCompletenessOrderIsReducedForFewNodes,
-                                                               testUnsupportedBasisIsRefused,
-                                                               testSingularMomentMatrixThrows,
-                                                               testConditionLimitOfTheMomentMatrix,
-                                                               testUncoveredPoint,
-                                                               testConditionOfTheMomentMatrixOnALattice,
-                                                               testOrderIsLoweredOneAtATime,
-                                                               testLagrangianCellInverseMap,
-                                                               testSubdomainsTileTheDeformedDomain,
-                                                               testFactories,
-                                                               testStiffnessVisitorsOnAnyDofsPerNode,
-                                                               testPositivePartOfTheTangentOfNSNI,
-                                                               testStoredStressGradientOfNSNI,
-                                                               testViscousStressGradientOfNSNI,
-                                                               testWorkOfACycleOfNSNI };
+  auto testFunctions = std::vector<
+    std::function< void() > >{ testMonomialBasis,
+                               testKernelFunctions,
+                               testKernelFunctionsNearTheEndOfTheirSupport,
+                               testReproducingKernelApproximation,
+                               testImplicitGradientReproducingKernelApproximation,
+                               testMomentMatrixGradient,
+                               testCompletenessOrderIsReducedForFewNodes,
+                               testUnsupportedBasisIsRefused,
+                               testSingularMomentMatrixThrows,
+                               testConditionLimitOfTheMomentMatrix,
+                               testUncoveredPoint,
+                               testConditionOfTheMomentMatrixOnALattice,
+                               testOrderIsLoweredOneAtATime,
+                               testLagrangianCellInverseMap,
+                               testSubdomainsTileTheDeformedDomain,
+                               testFactories,
+                               testStiffnessVisitorsOnAnyDofsPerNode,
+                               testPositivePartOfTheTangentOfNSNI,
+                               testStoredStressGradientOfNSNI,
+                               testViscousStressGradientOfNSNI,
+                               testExplicitViscousStressGradientDissipatesInLargeIncrements,
+                               testWorkOfACycleOfNSNI };
   executeTestsAndCollectExceptions( testFunctions );
   return 0;
 }

@@ -917,6 +917,19 @@ namespace {
       },
       velocities,
       edge / std::sqrt( ( 3500. + 4. / 3. * 1500. ) / matProps[5] ) );
+
+    // in the time 1 the material softens
+    checkEachSchemeDampsWithItsMaterialTangent< nDim, Setup< nDim > >(
+      name,
+      [&]() {
+        return std::make_unique< Setup< nDim > >( name,
+                                                  vertices( shape ),
+                                                  volume( shape ),
+                                                  softeningMaterialName,
+                                                  matProps,
+                                                  1.0 );
+      },
+      velocities );
   }
 
   // The stabilization of the averaging is measured as the difference between the residuals of the V-NSNI particle and
@@ -1088,7 +1101,8 @@ namespace {
 
   // The explicit internal force of the first increment from the virgin state equals the implicit residual without
   // inertia: the nonlocal balance in total form equals the one in increment form when the state it starts from is zero,
-  // and both evaluate the same material point.
+  // and both evaluate the same material point. The damping of V-NSNI, which takes another tangent in the
+  // explicit scheme (checkEachSchemeDampsWithItsMaterialTangent()), is switched off.
   template < int nDim, int nNonlocal >
   void checkExplicitAgreesWithImplicit( const std::string&           name,
                                         const std::string&           shape,
@@ -1096,14 +1110,12 @@ namespace {
                                         const std::vector< double >& properties,
                                         double                       scaleU )
   {
-    Setup< nDim, nNonlocal > s( name, vertices( shape ), volume( shape ), materialName, properties );
+    Setup< nDim, nNonlocal > s( name, vertices( shape ), volume( shape ), materialName, properties, 0.0 );
     const Eigen::VectorXd    dQ = increment< nDim, nNonlocal >( s.nNodes(), scaleU, 1e-4 );
 
     const Eigen::VectorXd PImplicit = s.trial( dQ ).first;
 
-    s.particle->updatePhysicsExplicit( dQ.data(), 1.0, 1.0 );
-    Eigen::VectorXd PExplicit = Eigen::VectorXd::Zero( s.nDof() );
-    s.particle->computePhysicsKernelsExplicit( PExplicit.data() );
+    const Eigen::VectorXd PExplicit = explicitForceAfterIncrement( *s.particle, dQ, 1.0 );
 
     throwExceptionOnFailure( ( PExplicit - PImplicit ).cwiseAbs().maxCoeff() <= 1e-12 * PImplicit.cwiseAbs().maxCoeff(),
                              Marmot::Utilities::MakeString()
@@ -1192,8 +1204,8 @@ namespace {
     constexpr int            nBlock = nDim + nNonlocal;
     Setup< nDim, nNonlocal > s( name, vertices( shape ), volume( shape ), materialName, properties );
     s.accept( increment< nDim, nNonlocal >( s.nNodes(), scaleU, 1e-2 * scaleU ) );
+    const int n = s.nDof();
 
-    const int             n = s.nDof();
     const Eigen::MatrixXd K = s.trial( Eigen::VectorXd::Zero( n ) ).second;
     Eigen::MatrixXd       W = Eigen::MatrixXd::Zero( n, 2 );
     for ( int a = 0; a < n; a++ )

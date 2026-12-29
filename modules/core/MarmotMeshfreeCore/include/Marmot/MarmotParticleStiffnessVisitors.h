@@ -213,8 +213,8 @@ namespace Marmot::Discretizations::Meshfree {
    * @brief Add upper bounds of @f$ |\boldsymbol{K}|\, \boldsymbol{W} @f$ and @f$ |\boldsymbol{C}|\, \boldsymbol{W}
    * @f$, the absolute values of a particle's stiffness and of the damping of its stabilization (zero for a particle
    * whose stabilization is not a damping) times nonnegative weights, without forming them (AbsoluteStiffnessBound,
-   * which the particle describes its stiffness to; see Particle::describeStiffness() for the state it is of). The
-   * particle is left as it was found.
+   * which the particle describes its stiffness to; see Particle::describeStiffness() for the state it is of). Both are
+   * those of the explicit scheme. The particle is left as it was found.
    *
    * @details The bound a host needs for the critical time step of an explicit scheme, e.g. by the Collatz-Wielandt
    * bound of the mass-scaled stiffness, which needs @f$ |\boldsymbol{K}|\boldsymbol{w} @f$ only. It costs O(nodes)
@@ -322,15 +322,16 @@ namespace Marmot::Discretizations::Meshfree {
 
   /**
    * @brief Add the stiffness of a particle to a matrix (StiffnessAssembler, which the particle describes its
-   * stiffness to; see Particle::describeStiffness() for the state it is of): the tangent of computePhysicsKernels() at
-   * a zero increment, without the inertia. The particle is left as it was found.
+   * stiffness to; see Particle::describeStiffness() for what it is and for the state it is of). The particle is left as
+   * it was found.
    * @param[in,out] particle The particle (Particle::describeStiffness()).
    * @param[in,out] K Column-major, nDof x nDof, in the dof order of the particle: the stiffness is added.
    * @param[in] timeNew The time of the zero increment the stiffness is evaluated with.
    * @param[in] dT The time increment of the zero increment.
+   * @param[in] scheme The scheme whose internal force it is the stiffness of.
    * @throws std::invalid_argument for a particle of a dimension other than 2 or 3, or with more than maxDofsPerNode
    * dofs per node; std::runtime_error from a particle that does not describe its stiffness.
    */
-  void assembleStiffness( Particle& particle, double* K, double timeNew, double dT );
+  void assembleStiffness( Particle& particle, double* K, double timeNew, double dT, TimeIntegrationScheme scheme );
 
 } // namespace Marmot::Discretizations::Meshfree

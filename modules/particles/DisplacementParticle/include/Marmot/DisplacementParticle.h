@@ -158,8 +158,13 @@ namespace Marmot::Discretizations::Meshfree {
      * for a deactivated particle (Particle::deactivate()). A particle without a stabilization does nothing.
      * @param[in] dQ Increment of the nodal dofs, node by node.
      * @param[in] dT Time increment.
+     * @param[in] scheme The scheme that evaluates the increment.
      */
-    virtual void evaluateStabilization( [[maybe_unused]] const double* dQ, [[maybe_unused]] double dT ) {}
+    virtual void evaluateStabilization( [[maybe_unused]] const double*         dQ,
+                                        [[maybe_unused]] double                dT,
+                                        [[maybe_unused]] TimeIntegrationScheme scheme )
+    {
+    }
 
     /**
      * @brief Evaluate the material point at the current state: a zero increment (evaluateMaterialPoint()).
@@ -508,8 +513,12 @@ namespace Marmot::Discretizations::Meshfree {
      * @param[in,out] visitor The visitor.
      * @param[in] timeNew The time of the zero increment.
      * @param[in] dT The time increment of the zero increment.
+     * @param[in] scheme The scheme whose internal force it is.
      */
-    void describeStiffness( StiffnessVisitor& visitor, double timeNew, double dT ) override;
+    void describeStiffness( StiffnessVisitor&     visitor,
+                            double                timeNew,
+                            double                dT,
+                            TimeIntegrationScheme scheme ) override;
 
     /**
      * @brief States: `deactivated`, 1 for a deactivated particle and 0 for an active one (Particle::deactivate()),
@@ -678,7 +687,7 @@ namespace Marmot::Discretizations::Meshfree {
     TensorDD du_dY;
     interpolateIncrement( dQ, du, du_dY );
     evaluateMaterialPoint( du, du_dY, timeNew, dT );
-    evaluateStabilization( dQ, dT );
+    evaluateStabilization( dQ, dT, TimeIntegrationScheme::Implicit );
 
     const double density0 = _mp->getDensityUndeformed();
 
@@ -734,7 +743,7 @@ namespace Marmot::Discretizations::Meshfree {
     interpolateIncrement( dQ, du, du_dY );
     evaluateMaterialPoint( du, du_dY, timeNew, dT );
     if ( !this->isDeactivated() )
-      evaluateStabilization( dQ, dT );
+      evaluateStabilization( dQ, dT, TimeIntegrationScheme::Explicit );
 
     // a zero-length increment (the start of a step) leaves the rates as they are
     if ( dT <= 0.0 )
@@ -820,7 +829,10 @@ namespace Marmot::Discretizations::Meshfree {
   }
 
   template < int nDim, Section section >
-  void DisplacementParticle< nDim, section >::describeStiffness( StiffnessVisitor& visitor, double timeNew, double dT )
+  void DisplacementParticle< nDim, section >::describeStiffness( StiffnessVisitor&     visitor,
+                                                                 double                timeNew,
+                                                                 double                dT,
+                                                                 TimeIntegrationScheme scheme )
   {
     if ( this->isDeactivated() )
       return;
@@ -829,7 +841,7 @@ namespace Marmot::Discretizations::Meshfree {
     const SavedMaterialPoint saved( *_mp );
 
     evaluateMaterialPointAtCurrentState( timeNew, dT );
-    evaluateStabilization( std::vector< double >( nDofPerNode * this->_nNodes, 0.0 ).data(), dT );
+    evaluateStabilization( std::vector< double >( nDofPerNode * this->_nNodes, 0.0 ).data(), dT, scheme );
 
     const TensorDD dY_dx = inv( _mp->dx_dY() );
     describeStiffnessNodeByNode< nDim, nDim >( visitor,

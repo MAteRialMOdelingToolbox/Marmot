@@ -26,6 +26,7 @@
 
 #include "Marmot/MarmotFastorTensorBasics.h"
 #include "Marmot/MarmotJournal.h"
+#include "Marmot/MarmotParticle.h"
 #include "Marmot/MarmotUtils.h"
 #include <Eigen/Eigenvalues>
 #include <Eigen/SVD>
@@ -53,8 +54,8 @@
  * which needs the gradient of the Kirchhoff stress in the particle (ParticleSQCNIxNSNI). All methods write the one at
  * the end of an increment as
  * @f[
- *   \boldsymbol{g}_{n+1} = \underbrace{\hat{\boldsymbol{g}}( \boldsymbol{g}_n )}_{\text{carriedOver()}} +
- *   \underbrace{\mathbb{C}}_{\text{modulus()}} : \boldsymbol{H} , \qquad
+ *   \boldsymbol{g}_{n+1} = \underbrace{\hat{\boldsymbol{g}}( \boldsymbol{g}_n )}_{\text{carriedOver}} +
+ *   \underbrace{\mathbb{C}}_{\text{modulus}} : \boldsymbol{H} , \qquad
  *   g_{ijK} = \frac{\partial \tau_{ij}}{\partial Y_K} , \qquad
  *   H_{mMK} = \frac{\partial^2 \Delta u_m}{\partial Y_M\, \partial Y_K} ,
  * @f]
@@ -63,13 +64,15 @@
  *  - StoredStressGradient (NSNI) carries @f$ \boldsymbol{g}_n @f$ over, rotated with the increment. Its modulus is the
  *    tangent of the material.
  *  - ViscousStressGradient (V-NSNI) carries nothing over. Its modulus is @f$ \theta / \Delta t @f$ times the positive
- *    part of the tangent of the last accepted state.
+ *    part of the tangent of the material.
  *
  * The stress is expanded in the deformation gradient only. In a gradient-enhanced particle it depends on a nonlocal
  * field as well; the gradient of this field is not included in @f$ \boldsymbol{g} @f$.
  *
- * A further method is a further class with the same members. A particle calls them in every evaluated increment in this
- * order: startIncrement(), carriedOver() and modulus(), finishIncrement().
+ * A further method is a further class with the same members. Its evaluateIncrement() takes the increment of the
+ * particle (IncrementOfParticle) and returns the two terms (TermsOfStressGradient). A method keeps what it needs in a
+ * later increment in its state variables only: the particle puts them back after a zero increment that describes its
+ * stiffness, and a host saves them and restarts from them.
  */
 namespace Marmot::Discretizations::Meshfree::NSNI {
 
@@ -88,6 +91,40 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
   };
 
   /**
+   * @brief What a stress gradient may take from an increment of the particle, from the last accepted configuration @f$
+   * \boldsymbol{Y} @f$ to the current one @f$ \boldsymbol{x} @f$.
+   * @tparam nDim Spatial dimension.
+   */
+  template < int nDim >
+  struct IncrementOfParticle {
+    /// The tangent of the material in the current state, @f$ \partial \tau_{ij} / \partial \Delta F_{mM} @f$.
+    const Fastor::Tensor< double, nDim, nDim, nDim, nDim >& dTau_dDeltaF;
+    /// The deformation gradient of the increment, @f$ \Delta\boldsymbol{F} = \partial \boldsymbol{x} / \partial
+    /// \boldsymbol{Y} @f$.
+    const Fastor::Tensor< double, nDim, nDim >& dx_dY;
+    /// Its inverse, @f$ \partial \boldsymbol{Y} / \partial \boldsymbol{x} @f$.
+    const Fastor::Tensor< double, nDim, nDim >& dY_dx;
+    /// The stress gradient of the last accepted state, @f$ \boldsymbol{g}_n @f$.
+    const Fastor::Tensor< double, nDim, nDim, nDim >& g_n;
+    double                                            dT;     ///< the time increment @f$ \Delta t @f$
+    TimeIntegrationScheme                             scheme; ///< the scheme that evaluates the increment
+  };
+
+  /**
+   * @brief The two terms of the stress gradient at the end of an increment, @f$ \boldsymbol{g}_{n+1} =
+   * \hat{\boldsymbol{g}} + \mathbb{C} : \boldsymbol{H} @f$.
+   * @tparam nDim Spatial dimension.
+   */
+  template < int nDim >
+  struct TermsOfStressGradient {
+    /// @f$ \hat{\boldsymbol{g}} @f$, what is left of the stress gradient of the last accepted state.
+    Fastor::Tensor< double, nDim, nDim, nDim > carriedOver;
+    /// @f$ \mathbb{C} @f$, the derivative of the stress gradient with respect to the second gradient @f$ \boldsymbol{H}
+    /// @f$ of the displacement increment.
+    Fastor::Tensor< double, nDim, nDim, nDim, nDim > modulus;
+  };
+
+  /**
    * @brief The rotation of the polar decomposition, @f$ \boldsymbol{F} = \boldsymbol{R}\,\boldsymbol{U} @f$.
    * @tparam nDim Spatial dimension.
    * @param[in] F The gradient of a motion, with a positive determinant.
@@ -103,22 +140,23 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
   }
 
   /**
-   * @brief The tangent with respect to the next increment, and of it the part that dissipates.
+   * @brief The positive part of the material tangent, in the current configuration: the part that dissipates.
    *
-   * @details The next increment starts from the configuration at the end of this one, @f$ \Delta\boldsymbol{F}' =
-   * \boldsymbol{I} @f$: with respect to it, the tangent is @f$ \partial \tau_{ij} / \partial \Delta F'_{mL} = \partial
-   * \tau_{ij} / \partial \Delta F_{mM}\, \Delta F_{LM} @f$. A damping with this modulus has the power @f$
+   * @details The material gives its tangent with respect to the increment @f$ \Delta\boldsymbol{F} @f$ from the last
+   * accepted configuration. With respect to a further increment @f$ \Delta\boldsymbol{F}' @f$ from the current one, it
+   * is @f$ \partial \tau_{ij} / \partial \Delta F'_{mL} = \partial \tau_{ij} / \partial \Delta F_{mM}\, \Delta F_{LM}
+   * @f$. A damping with this modulus has the power @f$
    * \dot{H}_{jiK}\, M_{KL}\, \partial \tau_{ij} / \partial \Delta F'_{mM}\, \dot{H}_{mML} @f$, a quadratic form of the
    * second gradient of the velocity @f$ \dot{\boldsymbol{H}} @f$. It is not negative for the tangent whose symmetric
    * part, as a matrix of the pairs @f$ (j, i) @f$ and @f$ (m, M) @f$, has no negative eigenvalues: this function sets
    * them to zero. A softening material has some; a stable material with a symmetric tangent has none and keeps it.
    * @tparam nDim Spatial dimension.
-   * @param[in] dTau_dDeltaF The tangent of the material in this increment.
-   * @param[in] dx_dY The motion of the particle in this increment, @f$ \Delta\boldsymbol{F} @f$.
+   * @param[in] dTau_dDeltaF The tangent of the material in the current state.
+   * @param[in] dx_dY The deformation gradient of the increment, @f$ \Delta\boldsymbol{F} @f$.
    * @return The positive part.
    */
   template < int nDim >
-  Fastor::Tensor< double, nDim, nDim, nDim, nDim > positivePartOfNextTangent(
+  Fastor::Tensor< double, nDim, nDim, nDim, nDim > positivePartOfCurrentTangent(
     const Fastor::Tensor< double, nDim, nDim, nDim, nDim >& dTau_dDeltaF,
     const Fastor::Tensor< double, nDim, nDim >&             dx_dY )
   {
@@ -127,8 +165,8 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
     using Matrix  = Eigen::Matrix< double, nDim * nDim, nDim * nDim, Eigen::RowMajor >;
 
     // d tau_ij / d Delta F'_mL with the indices in the order (j, i, m, L): its data is the matrix of the pairs
-    const Tensor4 nextTangent = Fastor::einsum< ijmM, LM, to_jimL >( dTau_dDeltaF, dx_dY );
-    const Matrix  A( nextTangent.data() );
+    const Tensor4 currentTangent = Fastor::einsum< ijmM, LM, to_jimL >( dTau_dDeltaF, dx_dY );
+    const Matrix  A( currentTangent.data() );
 
     const Eigen::SelfAdjointEigenSolver< Matrix > eigen( 0.5 * ( A + A.transpose() ) );
     const Matrix positive = eigen.eigenvectors() * eigen.eigenvalues().cwiseMax( 0.0 ).asDiagonal() *
@@ -178,32 +216,21 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
     /// @brief Check the properties before an evaluation in the implicit scheme: there are none.
     void checkPropertiesOfImplicitScheme() const {}
 
-    /// @brief Start an increment: nothing to do.
-    void startIncrement( const double*, double ) {}
-
     /**
-     * @brief The part of the stress gradient of the last accepted state that is still there: all of it, rotated.
-     * @param[in] g_n The stress gradient of the last accepted state.
-     * @param[in] dx_dY The motion of the particle in the increment, @f$ \Delta\boldsymbol{F} @f$.
-     * @return @f$ \Delta R_{ik}\, \Delta R_{jl}\, g_{klK} @f$.
+     * @brief The terms of the stress gradient: the stored one, rotated with the increment, @f$ \Delta R_{ik}\, \Delta
+     * R_{jl}\, g_{klK} @f$, and the tangent of the material as the modulus, in both schemes.
+     * @param[in] state Not used: the method has no state variables of its own.
+     * @param[in] increment The increment.
+     * @return The two terms.
      */
-    Tensor3 carriedOver( const Tensor3& g_n, const Tensor2& dx_dY ) const
+    TermsOfStressGradient< nDim > evaluateIncrement( [[maybe_unused]] double*           state,
+                                                     const IncrementOfParticle< nDim >& increment ) const
     {
       using namespace Marmot::Math::Tensors::FastorIndices;
-      const Tensor2 R     = rotationOf< nDim >( dx_dY );
-      const Tensor3 R_x_g = Fastor::einsum< ik, klK >( R, g_n );
-      return Fastor::einsum< jl, ilK, to_ijK >( R, R_x_g );
+      const Tensor2 R     = rotationOf< nDim >( increment.dx_dY );
+      const Tensor3 R_x_g = Fastor::einsum< ik, klK >( R, increment.g_n );
+      return { Fastor::einsum< jl, ilK, to_ijK >( R, R_x_g ), increment.dTau_dDeltaF };
     }
-
-    /**
-     * @brief The derivative of the stress gradient with respect to the second gradient of the increment.
-     * @param[in] dTau_dDeltaF The tangent of the material in the increment.
-     * @return The tangent itself.
-     */
-    const Tensor4& modulus( const Tensor4& dTau_dDeltaF ) const { return dTau_dDeltaF; }
-
-    /// @brief Finish an increment: nothing to do.
-    void finishIncrement( double*, const Tensor4&, const Tensor2& ) const {}
   };
 
   /**
@@ -212,14 +239,18 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
    *
    * @details
    * @f[
-   *   \boldsymbol{g}_{n+1} = \frac{\theta}{\Delta t}\, \mathbb{C}^+_n : \boldsymbol{H} ,
+   *   \boldsymbol{g}_{n+1} = \frac{\theta}{\Delta t}\, \mathbb{C}^+ : \boldsymbol{H} ,
    * @f]
-   * with the relaxation time @f$ \theta @f$ and the positive part @f$ \mathbb{C}^+_n @f$ of the tangent of the last
-   * accepted state (positivePartOfNextTangent(); before the first increment, of the undeformed material). Nothing is
-   * stored: the stabilization slows a zero-energy mode down, takes energy from it and does not give it back, also when
-   * the material softens. @f$ \mathbb{C}^+_n @f$ is fixed during an increment, so the force is linear in the second
-   * gradient of the increment. It also keeps the orientation of the last accepted state: the stabilization is objective
-   * and independent of the size of the increments as long as the particle rotates little in each of them.
+   * with the relaxation time @f$ \theta @f$ and the positive part @f$ \mathbb{C}^+ @f$ of the tangent of the material
+   * (positivePartOfCurrentTangent()). Nothing is stored: the stabilization slows a zero-energy mode down, takes energy
+   * from it and does not give it back, also when the material softens.
+   *
+   * **The material tangent of each scheme.** The explicit scheme damps with that of the current state, the implicit
+   * scheme with that of the last accepted state, which does not change while Newton's method iterates:
+   *  - explicit: @f$ \mathbb{C}^+_{ijmM} = \mathbb{C}^{+,n+1}_{ijml}\, \partial Y_M / \partial x_l @f$ ,
+   *  - implicit: @f$ \mathbb{C}^+ = \mathbb{C}^{+,n} @f$ , before the first increment that of the undeformed particle.
+   *
+   * The reasons are on the page "Naturally Stabilized Nodal Integration".
    *
    * **The relaxation time.** In the explicit scheme, @f$ \theta = h / c @f$ unless it is set, the time a wave takes
    * through the particle: the periods of the zero-energy modes are of this order, so they decay within a few such times
@@ -246,8 +277,11 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
     /// The stabilization is a damping (StiffnessVisitor::setNumberOfDampedRowsPerNode()).
     static constexpr bool isDamping = true;
 
-    /// The number of own state variables: @f$ \mathbb{C}^+_n @f$.
+    /// The number of own state variables: @f$ \mathbb{C}^{+,n} @f$, the positive part at the last accepted state.
     static constexpr int nStateVars = nDim * nDim * nDim * nDim;
+
+    /// Name of this state (Particle::getStateView()).
+    inline static const std::string stateName = "NSNI tangent";
 
     /// Name of the property that sets the relaxation time.
     inline static const std::string relaxationTimeName = "NSNI relaxation time";
@@ -297,7 +331,8 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
     {
       Tensor2 I;
       I.eye();
-      finishIncrement( state, undeformed.dTau_dDeltaF, I );
+      const Tensor4 positive = positivePartOfCurrentTangent< nDim >( undeformed.dTau_dDeltaF, I );
+      std::copy_n( positive.data(), nStateVars, state );
 
       double stiffness = 0.0;
       for ( int k = 0; k < nDim; k++ )
@@ -311,39 +346,42 @@ namespace Marmot::Discretizations::Meshfree::NSNI {
     double relaxationTime() const { return _relaxationTime.value_or( _timeOfWave ); }
 
     /**
-     * @brief Start an increment: form its modulus @f$ \theta / \Delta t\; \mathbb{C}^+_n @f$, zero for an increment
-     * without time, which has no rate.
-     * @param[in] state The nStateVars state variables of the last accepted state.
-     * @param[in] dT The time increment.
+     * @brief The terms of the stress gradient: nothing is carried over, and the modulus is @f$ \theta / \Delta t\;
+     * \mathbb{C}^+ @f$, with the material tangent of the scheme (see the class). An increment without time has no rate,
+     * and is not damped.
+     * @param[in,out] state The nStateVars state variables: @f$ \mathbb{C}^{+,n} @f$, replaced by @f$
+     * \mathbb{C}^{+,n+1} @f$.
+     * @param[in] increment The increment.
+     * @return The two terms.
      */
-    void startIncrement( const double* state, double dT )
+    TermsOfStressGradient< nDim > evaluateIncrement( double* state, const IncrementOfParticle< nDim >& increment ) const
     {
-      _modulus = dT > 0.0 ? Tensor4( relaxationTime() / dT * Tensor4( state ) ) : Tensor4( 0.0 );
-    }
+      using namespace Marmot::Math::Tensors::FastorIndices;
 
-    /// @brief The part of the stress gradient of the last accepted state that is still there. @return None of it.
-    Tensor3 carriedOver( const Tensor3&, const Tensor2& ) const { return Tensor3( 0.0 ); }
+      const Tensor4 positivePart_n( static_cast< const double* >( state ) );
+      const Tensor4 positivePart_np = positivePartOfCurrentTangent< nDim >( increment.dTau_dDeltaF, increment.dx_dY );
+      // for the next increment; the explicit scheme does not read it, but an implicit step may follow
+      std::copy_n( positivePart_np.data(), nStateVars, state );
 
-    /// @brief The derivative of the stress gradient with respect to the second gradient of the increment.
-    /// @return @f$ \theta / \Delta t\; \mathbb{C}^+_n @f$, whatever the tangent of the material in the increment is.
-    const Tensor4& modulus( const Tensor4& ) const { return _modulus; }
-
-    /**
-     * @brief Finish an increment: keep the positive part of its tangent for the next one.
-     * @param[out] state The nStateVars state variables.
-     * @param[in] dTau_dDeltaF The tangent of the material in the increment.
-     * @param[in] dx_dY The motion of the particle in the increment.
-     */
-    void finishIncrement( double* state, const Tensor4& dTau_dDeltaF, const Tensor2& dx_dY ) const
-    {
-      const Tensor4 positive = positivePartOfNextTangent< nDim >( dTau_dDeltaF, dx_dY );
-      std::copy_n( positive.data(), nStateVars, state );
+      Tensor4 modulus( 0.0 );
+      if ( increment.dT > 0.0 )
+        switch ( increment.scheme ) { // without a default: the compiler warns about a scheme that is missing here
+        case TimeIntegrationScheme::Implicit:
+          // C_ijmM = theta / dT C^{+,n}_ijmM
+          modulus = relaxationTime() / increment.dT * positivePart_n;
+          break;
+        case TimeIntegrationScheme::Explicit:
+          // C_ijmM = theta / dT C^{+,n+1}_ijml dY_M / dx_l
+          modulus = relaxationTime() / increment.dT *
+                    Fastor::einsum< ijml, Ml, to_ijmM >( positivePart_np, increment.dY_dx );
+          break;
+        }
+      return { Tensor3( 0.0 ), modulus };
     }
 
   private:
-    std::optional< double > _relaxationTime;              ///< the relaxation time, if it was set
-    double                  _timeOfWave = 0.0;            ///< @f$ h / c @f$, from initialize()
-    Tensor4                 _modulus    = Tensor4( 0.0 ); ///< the modulus of the increment
+    std::optional< double > _relaxationTime;   ///< the relaxation time, if it was set
+    double                  _timeOfWave = 0.0; ///< @f$ h / c @f$, from initialize()
   };
 
 } // namespace Marmot::Discretizations::Meshfree::NSNI
