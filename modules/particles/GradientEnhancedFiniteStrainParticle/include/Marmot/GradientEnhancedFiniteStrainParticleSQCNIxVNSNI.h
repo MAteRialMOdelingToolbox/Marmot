@@ -28,7 +28,6 @@
 #include "Marmot/MarmotParticleSQCNIxNSNI.h"
 #include <Eigen/Core>
 #include <algorithm>
-#include <array>
 #include <string>
 
 namespace Marmot::Discretizations::Meshfree {
@@ -77,18 +76,18 @@ namespace Marmot::Discretizations::Meshfree {
                                  NSNI::ViscousStressGradient > {
 
     using Parent = ParticleSQCNIxNSNI< GradientEnhancedFiniteStrainParticleSQCNI< nDim, nVertices, nNonlocal, section >,
-                                       NSNI::ViscousStressGradient >; ///< stabilizes the momentum balance
-    using Tensor2         = Fastor::Tensor< double, nDim, nDim >;     ///< second-order tensor
-    using SecondGradients = std::array< Tensor2, nNonlocal >;         ///< a second gradient per nonlocal field
+                                       NSNI::ViscousStressGradient >;        ///< stabilizes the momentum balance
+    using Tensor2         = Fastor::Tensor< double, nDim, nDim >;            ///< second-order tensor
+    using SecondGradients = Fastor::Tensor< double, nNonlocal, nDim, nDim >; ///< @f$ \Gamma^K_{IL} @f$ at `(K, I, L)`
 
-    static constexpr int nDofPerNode      = nDim + nNonlocal;         ///< dofs per node of all fields
-    static constexpr int nSecondGradients = nNonlocal * nDim * nDim;  ///< components of the second gradients
+    static constexpr int nDofPerNode      = nDim + nNonlocal;                ///< dofs per node of all fields
+    static constexpr int nSecondGradients = nNonlocal * nDim * nDim;         ///< components of the second gradients
 
     /// the name of the state of the second gradients @f$ \boldsymbol{\Gamma}^K @f$ of the nonlocal fields
     static constexpr const char* secondGradientsStateName = "NSNI nonlocal second gradient";
 
     double* _secondGradients = nullptr; ///< @f$ \Gamma^K_{IL} @f$ at the index
-                                        ///< @f$ L + n_\mathrm{dim} (I + n_\mathrm{dim} K) @f$
+                                        ///< @f$ L + n_\mathrm{dim} (I + n_\mathrm{dim} K) @f$, as in SecondGradients
 
     /**
      * @brief A second gradient along @f$ \boldsymbol{Y} @f$ mapped to the undeformed configuration, @f$ F_{n,jI}\,
@@ -98,8 +97,10 @@ namespace Marmot::Discretizations::Meshfree {
      */
     Tensor2 secondGradientAlongX( const Tensor2& h ) const
     {
-      const Tensor2 F_n = this->_mp->dY_dX();
-      return Tensor2( Fastor::transpose( F_n ) % h % F_n );
+      using namespace Marmot::Math::Tensors::FastorIndices;
+      const Tensor2 F_n    = this->_mp->dY_dX();
+      const Tensor2 Ft_x_h = Fastor::einsum< jI, jM >( F_n, h );
+      return Fastor::einsum< IM, ML >( Ft_x_h, F_n );
     }
 
     /**
@@ -110,26 +111,23 @@ namespace Marmot::Discretizations::Meshfree {
      */
     Tensor2 momentWeightedSecondGradientAlongX( int A ) const
     {
-      return Tensor2( secondGradientAlongX( this->secondGradientOfTrialFunction( A ) ) %
-                      this->_secondMoments_Undeformed );
+      using namespace Marmot::Math::Tensors::FastorIndices;
+      const Tensor2 G = secondGradientAlongX( this->secondGradientOfTrialFunction( A ) );
+      return Fastor::einsum< IP, PL >( G, this->_secondMoments_Undeformed );
     }
 
     /**
      * @brief The second gradients of the increments of the nonlocal fields, @f$ \Delta\boldsymbol{\Gamma}^K @f$.
      * @param[in] dQ Increment of the nodal dofs, node by node.
-     * @return One per nonlocal field.
+     * @return The second gradients of all nonlocal fields.
      */
     SecondGradients interpolateSecondGradientsOfNonlocalIncrements( const double* dQ ) const
     {
-      SecondGradients dGamma;
-      dGamma.fill( Tensor2( 0.0 ) );
-      for ( int B = 0; B < this->_nNodes; B++ ) {
-        const Tensor2 d2N_B = this->secondGradientOfTrialFunction( B );
-        for ( int K = 0; K < nNonlocal; K++ )
-          dGamma[K] += dQ[nDofPerNode * B + nDim + K] * d2N_B;
-      }
-      for ( Tensor2& dGamma_K : dGamma )
-        dGamma_K = secondGradientAlongX( dGamma_K );
+      using namespace Marmot::Math::Tensors::FastorIndices;
+      SecondGradients dGamma( 0.0 );
+      for ( int B = 0; B < this->_nNodes; B++ )
+        dGamma += Fastor::einsum< i, jk >( Fastor::Tensor< double, nNonlocal >( dQ + nDofPerNode * B + nDim ),
+                                           secondGradientAlongX( this->secondGradientOfTrialFunction( B ) ) );
       return dGamma;
     }
 
@@ -139,10 +137,8 @@ namespace Marmot::Discretizations::Meshfree {
      */
     void accumulateSecondGradients( const SecondGradients& dGamma )
     {
-      for ( int K = 0; K < nNonlocal; K++ )
-        for ( int I = 0; I < nDim; I++ )
-          for ( int L = 0; L < nDim; L++ )
-            _secondGradients[L + nDim * ( I + nDim * K )] += dGamma[K]( I, L );
+      Fastor::TensorMap< double, nNonlocal, nDim, nDim > Gamma( _secondGradients );
+      Gamma += dGamma;
     }
 
     /**
@@ -153,12 +149,14 @@ namespace Marmot::Discretizations::Meshfree {
      */
     void addStabilizationOfNonlocalResidual( const SecondGradients& Gamma, double* fInt ) const
     {
+      using namespace Marmot::Math::Tensors::FastorIndices;
       const auto R = this->_mp->getNonlocalRadius();
       for ( int A = 0; A < this->_nNodes; A++ ) {
-        const Tensor2 G_x_M0 = momentWeightedSecondGradientAlongX( A );
+        const Tensor2                             G_x_M0 = momentWeightedSecondGradientAlongX( A );
+        const Fastor::Tensor< double, nNonlocal > r_A    = Fastor::einsum< IL, KIL >( G_x_M0, Gamma ); // without c_K
         for ( int K = 0; K < nNonlocal; K++ ) {
           const double c_K = R( K ) * R( K );
-          fInt[nDofPerNode * A + nDim + K] += c_K * Fastor::inner( G_x_M0, Gamma[K] );
+          fInt[nDofPerNode * A + nDim + K] += c_K * r_A( K );
         }
       }
     }
@@ -174,12 +172,14 @@ namespace Marmot::Discretizations::Meshfree {
      */
     void addStiffnessOfTheNonlocalAveragingOfNode( int A, StiffnessOfNode< nDim, nDofPerNode >& ofNode ) const override
     {
+      using namespace Marmot::Math::Tensors::FastorIndices;
       Parent::addStiffnessOfTheNonlocalAveragingOfNode( A, ofNode );
       const auto    R      = this->_mp->getNonlocalRadius();
       const Tensor2 F_n    = this->_mp->dY_dX();
       const Tensor2 G_x_M0 = momentWeightedSecondGradientAlongX( A );
       // with respect to the second gradient along Y, not to Gamma, which is the one along X; still without c_K
-      const Tensor2 dr_dd2N_dYdY = F_n % G_x_M0 % Fastor::transpose( F_n );
+      const Tensor2 F_x_G_x_M0   = Fastor::einsum< lI, IL >( F_n, G_x_M0 );
+      const Tensor2 dr_dd2N_dYdY = Fastor::einsum< lL, mL >( F_x_G_x_M0, F_n );
       for ( int K = 0; K < nNonlocal; K++ ) {
         const double c_K = R( K ) * R( K );
         for ( int l = 0; l < nDim; l++ )
@@ -269,10 +269,7 @@ namespace Marmot::Discretizations::Meshfree {
     void computePhysicsKernelsExplicit( double* fInt ) override
     {
       Parent::computePhysicsKernelsExplicit( fInt );
-      SecondGradients Gamma;
-      for ( int K = 0; K < nNonlocal; K++ )
-        Gamma[K] = Tensor2( static_cast< const double* >( _secondGradients + K * nDim * nDim ) );
-      addStabilizationOfNonlocalResidual( Gamma, fInt );
+      addStabilizationOfNonlocalResidual( SecondGradients( static_cast< const double* >( _secondGradients ) ), fInt );
     }
   };
 
