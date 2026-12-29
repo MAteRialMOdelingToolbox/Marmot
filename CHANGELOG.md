@@ -7,6 +7,13 @@ All notable changes to Marmot are documented in this file. The format follows
 ## [Unreleased]
 
 ### Added
+- A frame-indifference test ("Turbokreisel") for finite-strain materials, `MarmotTestingFiniteStrain.h`:
+  `measureTurbokreisel()` drives a material along a deformation path with superimposed rigid rotations that grow in
+  every increment and measures how far the stress and the tangent depart from the rotated ones; `spinTurbokreisel()`
+  checks them against tolerances and `turbokreiselConvergenceOrder()` measures the order at which they vanish with
+  the increment size. Every finite-strain material tests its frame indifference with it: the total Lagrangian ones are
+  exact to rounding; the Hughes-Winget wrappers are objective to first order, the substepped wrappers, which
+  interpolate F linearly in the substeps, to second order.
 - V-NSNI, the naturally stabilized nodal integration with a viscous stress gradient, for softening materials and for
   impact or cyclic loading of materials that yield: the particles `Displacement...xVNSNI/...` and
   `GradientEnhanced...FiniteStrain...xVNSNI/...`. The stabilization is a damping: the positive part of the material

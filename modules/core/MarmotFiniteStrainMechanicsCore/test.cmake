@@ -33,3 +33,6 @@ add_marmot_test("TestMarmotMaterialGradientEnhancedHughesWinget" "${CURR_TEST_SO
 
 # Tests for the uniaxial stress reduction of MaterialFiniteStrain
 add_marmot_test("TestMarmotMaterialFiniteStrainUniaxialStress" "${CURR_TEST_SOURCE_DIR}/TestMarmotMaterialFiniteStrainUniaxialStress.cpp" REQUIRES CompressibleHyperelasticity FiniteStrainJ2Plasticity)
+
+# Tests for MarmotTestingFiniteStrain
+add_marmot_test("TestMarmotTestingFiniteStrain" "${CURR_TEST_SOURCE_DIR}/TestMarmotTestingFiniteStrain.cpp")

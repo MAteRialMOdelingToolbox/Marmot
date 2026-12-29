@@ -1,16 +1,22 @@
 #include "Marmot/MarmotElasticity.h"
 #include "Marmot/MarmotExceptions.h"
+#include "Marmot/MarmotMaterialFiniteStrainFactory.h"
 #include "Marmot/MarmotMaterialPointSolverHypoElastic.h"
 #include "Marmot/MarmotNumericalDifferentiation.h"
 #include "Marmot/MarmotTesting.h"
+#include "Marmot/MarmotTestingFiniteStrain.h"
 #include "Marmot/MarmotTypedefs.h"
 #include "Marmot/MarmotVoigt.h"
 #include "Marmot/RankineDamagePlasticity.h"
 #include "Marmot/RankineSofteningPlasticity.h"
 #include <Eigen/Eigenvalues>
 #include <algorithm>
+#include <functional>
 #include <limits>
+#include <memory>
 #include <stdexcept>
+#include <string>
+#include <vector>
 
 using namespace Marmot;
 using namespace Testing;
@@ -564,6 +570,48 @@ void testPropertiesAndZeroIncrement()
                            "complete damage within the increment did not request a cutback" );
 }
 
+// Frame indifference ("Turbokreisel"): superimposed rigid rotations that grow in every increment rotate the stress and
+// the tangent exactly, or, for integrations that are objective only in the limit of small increments, with errors
+// that vanish at the expected rate.
+void testFrameIndifference()
+{
+  struct Case {
+    std::string           name;
+    std::vector< double > properties;
+    double                magnitude;    // of the deformation path
+    double                totalTime;    // of the deformation path, in 20 increments
+    double                stressTol;    // relative; for an objective integration
+    double                tangentTol;   // relative; for an objective integration
+    double                minimumOrder; // instead of the tolerances, if > 0
+  };
+  const std::vector< Case > cases = {
+    // Hughes-Winget: objective to first order
+    { "RANKINEDAMAGEPLASTICITY/HUGHES-WINGET", { 30000., 0.2, 3., 5e-4, 1. }, 1e-3, 2.0, 0, 0, 0.8 } };
+
+  for ( const auto& c : cases ) {
+    std::unique_ptr< Marmot::Materials::MaterialFiniteStrain > material(
+      Marmot::Registry::MaterialFiniteStrainFactory::createMaterial( c.name,
+                                                                     c.properties.data(),
+                                                                     static_cast< int >( c.properties.size() ),
+                                                                     1 ) );
+    if ( c.minimumOrder > 0 ) {
+      const double order = Marmot::Testing::turbokreiselConvergenceOrder( *material, c.magnitude, 20, c.totalTime );
+      throwExceptionOnFailure( order > c.minimumOrder,
+                               Marmot::Utilities::MakeString()
+                                 << c.name << ": the frame-indifference errors converge with order " << order << " < "
+                                 << c.minimumOrder << " in " << __PRETTY_FUNCTION__ );
+    }
+    else
+      throwExceptionOnFailure( Marmot::Testing::spinTurbokreisel( *material,
+                                                                  Marmot::Testing::turbokreiselDeformationPath(
+                                                                    c.magnitude ),
+                                                                  c.totalTime / 20,
+                                                                  c.stressTol,
+                                                                  c.tangentTol ),
+                               c.name + " is not frame-indifferent in " + std::string( __PRETTY_FUNCTION__ ) );
+  }
+}
+
 int main()
 {
   std::vector< std::function< void( void ) > > tests = { testUniaxialStress,
@@ -575,7 +623,8 @@ int main()
                                                          testDamageThreshold,
                                                          testCoordinateInvariance,
                                                          testDivergedIterateRequestsCutback,
-                                                         testPropertiesAndZeroIncrement };
+                                                         testPropertiesAndZeroIncrement,
+                                                         testFrameIndifference };
 
   executeTestsAndCollectExceptions( tests );
   return 0;
