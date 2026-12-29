@@ -24,13 +24,51 @@
  */
 
 #pragma once
+#include "Marmot/MarmotAutomaticDifferentiationTypes.h"
 #include "Marmot/MarmotFastorTensorBasics.h"
 #include "Marmot/MarmotMath.h"
 #include <algorithm>
 #include <cmath>
+#include <type_traits>
 #include <utility>
 
 namespace Marmot::Math {
+
+  namespace EigenSystemJacobi {
+
+    /**
+     * @brief Magnitude of an entry for the decisions of the Jacobi method
+     * @param x entry
+     * @return its absolute primal value
+     */
+    template < typename T >
+    double magnitude( const T& x, bool )
+    {
+      return std::abs( Math::Tensors::makeReal( x ) );
+    }
+
+    /**
+     * @brief Magnitude of a first-order vector-mode entry for the decisions of the Jacobi method
+     * @details With @p countDerivatives, the partial derivatives count as well, so that the method also annihilates
+     * the derivative parts of the off-diagonal entries; otherwise the derivatives of the eigenvectors are wrong.
+     * @param x entry
+     * @param countDerivatives whether the partial derivatives count
+     * @return its absolute primal value, plus its absolute partial derivatives with @p countDerivatives
+     */
+    template < size_t nDirections >
+    double magnitude( const Differentiation::Automatic::JacobianDual< nDirections >& x, bool countDerivatives )
+    {
+      double m = std::abs( Differentiation::Automatic::value( x ) );
+      if ( countDerivatives )
+        for ( size_t i = 0; i < nDirections; ++i )
+          m += std::abs( Differentiation::Automatic::partialDerivative( x, i ) );
+      return m;
+    }
+
+    /// Relative gap from which eigenvalues count as distinct, and the derivative parts in the decisions of the method
+    inline constexpr double distinctTolerance = 1e-8;
+
+  } // namespace EigenSystemJacobi
 
   template < typename T = double >
   std::pair< Marmot::Math::Tensors::FastorTensors::Tensor3t< T >, Marmot::Math::Tensors::FastorTensors::Tensor33t< T > > computeEigenSystemJacobi(
@@ -39,6 +77,21 @@ namespace Marmot::Math {
     using namespace Marmot::Math::Tensors::FastorTensors;
 
     Tensor33t< T > A = A_in; // Copy to manipulate internally
+
+    // The derivative parts of the off-diagonals count in the decisions of the method, so that it annihilates them too,
+    // unless eigenvalues (nearly) coincide: their eigenvectors are not differentiable, and the derivative parts are
+    // then left as the primal decisions make them.
+    bool countDerivatives = false;
+    if constexpr ( !std::is_same_v< T, double > ) {
+      const Tensor3d lambda = computeEigenSystemJacobi< double >( Math::Tensors::makeReal( A_in ) ).first;
+      const double   gap    = EigenSystemJacobi::distinctTolerance *
+                         std::max( { std::abs( lambda( 0 ) ), std::abs( lambda( 2 ) ), 1e-300 } );
+      countDerivatives = lambda( 0 ) - lambda( 1 ) >= gap && lambda( 1 ) - lambda( 2 ) >= gap;
+    }
+    const auto magnitude = [countDerivatives]( const T& x ) {
+      return EigenSystemJacobi::magnitude( x, countDerivatives );
+    };
+
     Tensor33t< T > V;
 
     // Initialize Eigenvectors to Identity Matrix
@@ -55,9 +108,8 @@ namespace Marmot::Math {
     int max_sweeps = 50;
 
     for ( int sweep = 0; sweep < max_sweeps; ++sweep ) {
-      // Evaluate primal sum of off-diagonals to check for convergence
-      double sm = std::abs( Math::Tensors::makeReal( A( 0, 1 ) ) ) + std::abs( Math::Tensors::makeReal( A( 0, 2 ) ) ) +
-                  std::abs( Math::Tensors::makeReal( A( 1, 2 ) ) );
+      // Sum of the off-diagonals, including their derivative parts, to check for convergence
+      double sm = magnitude( A( 0, 1 ) ) + magnitude( A( 0, 2 ) ) + magnitude( A( 1, 2 ) );
 
       if ( sm < 1e-13 )
         break; // Converged
@@ -66,13 +118,15 @@ namespace Marmot::Math {
       for ( int p = 0; p < 2; ++p ) {
         for ( int q = p + 1; q < 3; ++q ) {
 
-          double apq_real = std::abs( Math::Tensors::makeReal( A( p, q ) ) );
+          const double apq_real = std::abs( Math::Tensors::makeReal( A( p, q ) ) );
+          const double h_real = std::abs( Math::Tensors::makeReal( A( q, q ) ) - Math::Tensors::makeReal( A( p, p ) ) );
 
-          // Only rotate if the off-diagonal is non-zero in the primal space
-          if ( apq_real > 1e-14 ) {
-            T      h = A( q, q ) - A( p, p );
-            T      t;
-            double h_real = std::abs( Math::Tensors::makeReal( h ) );
+          // Rotate if the primal off-diagonal is non-zero. An off-diagonal that is zero in the primal space but not in
+          // its derivative parts is rotated away to first order once the diagonal entries differ; while they are equal,
+          // it is left to a later sweep, after the other rotations have separated them.
+          if ( apq_real > 1e-14 || ( magnitude( A( p, q ) ) > 1e-14 && apq_real < 1e-6 * h_real ) ) {
+            T h = A( q, q ) - A( p, p );
+            T t;
 
             // Prevent division by zero and catastrophic cancellation
             if ( apq_real < 1e-6 * h_real ) {
