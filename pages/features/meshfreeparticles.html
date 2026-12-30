@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=6bdb3f50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=51f13526" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -311,7 +311,7 @@ gradient,</p>
 particles compute them once per node (<a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4I_i_iEN6Marmot15Discretizations8Meshfree15StiffnessOfNodeE" title="Marmot::Discretizations::Meshfree::StiffnessOfNode"><code class="xref cpp cpp-struct docutils literal notranslate"><span class="pre">Marmot::Discretizations::Meshfree::StiffnessOfNode</span></code></a>, in
 <code class="docutils literal notranslate"><span class="pre">addStiffnessOfNode</span></code> of <a class="reference internal" href="displacementparticle.html#_CPPv4I_i_7SectionEN6Marmot15Discretizations8Meshfree20DisplacementParticleE" title="Marmot::Discretizations::Meshfree::DisplacementParticle"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Marmot::Discretizations::Meshfree::DisplacementParticle</span></code></a> and
 <a class="reference internal" href="gradientenhancedfinitestrainparticle.html#_CPPv4I_i_i_7SectionEN6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticleE" title="Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle</span></code></a>, which
-<a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4I0I_iE0EN6Marmot15Discretizations8Meshfree18ParticleSQCNIxNSNIE" title="Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI</span></code></a> extends by the stabilization), and every block of the
+<a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4I0I_i_iE0EN6Marmot15Discretizations8Meshfree18ParticleSQCNIxNSNIE" title="Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI</span></code></a> extends by the stabilization), and every block of the
 node’s rows follows from the shape functions of the other node (<code class="docutils literal notranslate"><span class="pre">addRowsOfNode</span></code>). The tangent of
 <code class="docutils literal notranslate"><span class="pre">computePhysicsKernels</span></code> is assembled this way, from the stiffness of each node and its inertia.</p>
 <p><strong>The stiffness, described to a visitor.</strong> In this factored form a particle describes its stiffness, the tangent of a
@@ -467,6 +467,13 @@ the <code class="docutils literal notranslate"><span class="pre">RotationOnly</s
 <td><p><strong>Naturally stabilized nodal integration</strong>: the second-order term of an expansion of the integrand about the
 particle center stabilizes the nodal integration, with smoothed second derivatives of the shape functions.
 Combined with SQCNI or SNNI smoothing, e.g., <code class="docutils literal notranslate"><span class="pre">SQCNIxNSNI</span></code>; see <a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p>GENSNI</p></td>
+<td><p><strong>Gradient-enhanced NSNI</strong> (GE-NSNI): NSNI with the stress expanded in the nonlocal fields as well.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DHNSNI</p></td>
+<td><p><strong>Degraded-history NSNI</strong> (DH-NSNI): NSNI that stores the gradient of the effective stress and applies the current
+damage to it, for materials that soften by damage; see <a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a>.</p></td>
 </tr>
 <tr class="row-even"><td><p>VNSNI</p></td>
 <td><p><strong>Viscous NSNI</strong> (V-NSNI): NSNI with a stress gradient that is not stored but viscous, for softening materials
@@ -651,7 +658,7 @@ which must outlive the particle.</p>
 <span id="_CPPv3N6Marmot15Discretizations8Meshfree8ParticleE"></span><span id="_CPPv2N6Marmot15Discretizations8Meshfree8ParticleE"></span><span id="Marmot::Discretizations::Meshfree::Particle"></span><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1Particle"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Particle</span></span></span><br /></dt>
 <dd><p>Inheritance diagram for Marmot::Discretizations::Meshfree::Particle:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-18bb88f5b0cb3edbe9d803aea816f3b3258ac547.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-e213c2f59bcdb4e4cc5a7f38d4a72cdf85a22fdd.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -670,10 +677,10 @@ which must outlive the particle.</p>
     &quot;5&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot;]
     &quot;10&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot;]
     &quot;6&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;&quot;]
-    &quot;8&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxVNSNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxVNSNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot;]
+    &quot;8&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt; nDim, nVertices, nNonlocal, StressGradient, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt; nDim, nVertices, nNonlocal, StressGradient, section &gt;&quot;]
     &quot;1&quot; [label=&quot;Marmot::Discretizations::Meshfree::Particle&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::Particle&quot; fillcolor=&quot;#BFBFBF&quot;]
-    &quot;7&quot; [label=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;, NSNI::ViscousStressGradient &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;, NSNI::ViscousStressGradient &gt;&quot;]
-    &quot;11&quot; [label=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;, NSNI::ViscousStressGradient &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;, NSNI::ViscousStressGradient &gt;&quot;]
+    &quot;7&quot; [label=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;, StressGradient &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;, StressGradient &gt;&quot;]
+    &quot;11&quot; [label=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;, StressGradient &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;, StressGradient &gt;&quot;]
     &quot;16&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
     &quot;14&quot; -&gt; &quot;12&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
     &quot;14&quot; -&gt; &quot;16&quot; [dir=forward tooltip=&quot;template-instance&quot;]

@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=6bdb3f50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=51f13526" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -138,8 +138,8 @@ increment form.</p>
 shape function gradients;</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNI</span></code>: a quadrilateral or hexahedral smoothing domain with smoothed gradients
 (SQCNI / SNNI) and faces for distributed loads;</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxVNSNI</span></code>: the SQCNI particle with the V-NSNI stabilization of the momentum
-balance and the stabilization of the nonlocal balance (<a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxNSNI</span></code>: the SQCNI particle with a naturally stabilized nodal integration of
+the momentum balance and of the nonlocal balance (<a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a>).</p></li>
 </ul>
 <section id="kinematics">
 <h3>Kinematics<a class="headerlink" href="#kinematics" title="Link to this heading"></a></h3>
@@ -188,7 +188,7 @@ K^{NN}_{AB} &amp;= \Bigl( T_A N_B\,\bigl(1 - \frac{\partial L}{\partial\bar N}\b
 <section id="explicit-dynamics">
 <h3>Explicit dynamics<a class="headerlink" href="#explicit-dynamics" title="Link to this heading"></a></h3>
 <p>All three particle classes provide the explicit scheme (<code class="docutils literal notranslate"><span class="pre">updatePhysicsExplicit</span></code>, <code class="docutils literal notranslate"><span class="pre">computePhysicsKernelsExplicit</span></code>
-and the lumped operators), in the order of <a class="reference internal" href="meshfreeparticles.html#explicit-life-cycle-of-a-particle"><span class="std std-ref">The explicit life cycle of a particle</span></a>; the V-NSNI particle adds its
+and the lumped operators), in the order of <a class="reference internal" href="meshfreeparticles.html#explicit-life-cycle-of-a-particle"><span class="std std-ref">The explicit life cycle of a particle</span></a>; the NSNI particle adds its
 stabilization to the force and to the momentum (<a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a>). The explicit advance of
 every particle evaluates the material with its tangents, not with the stress alone: the stabilization takes its modulus
 from the tangent <span class="math notranslate nohighlight">\(\partial\tau/\partial\Delta\boldsymbol F\)</span>, and the bound of the critical time step needs the
@@ -227,7 +227,7 @@ EdelweissMeshfree).</p>
 <h3>Integration schemes<a class="headerlink" href="#integration-schemes" title="Link to this heading"></a></h3>
 <p><strong>Point particle.</strong> The gradients <span class="math notranslate nohighlight">\(\partial N_B/\partial\boldsymbol Y\)</span> are the point values of the meshfree
 approximation at the particle center. The point particle has no faces, so it supports no distributed loads (its
-<code class="docutils literal notranslate"><span class="pre">computeDistributedLoad</span></code> throws); the SQCNI and V-NSNI particles support <code class="docutils literal notranslate"><span class="pre">PRESSURE</span></code> and <code class="docutils literal notranslate"><span class="pre">CWFCORRECTION</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">computeDistributedLoad</span></code> throws); the SQCNI and NSNI particles support <code class="docutils literal notranslate"><span class="pre">PRESSURE</span></code> and <code class="docutils literal notranslate"><span class="pre">CWFCORRECTION</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">BODYFORCE</span></code> (all gradient-enhanced particles) is a dead load per unit undeformed volume on the displacement field,
 <span class="math notranslate nohighlight">\(P_{Ai} \mathrel{-}= T_A\,b_i\,V_0\)</span>, with the host’s sign convention for external loads; it has no tangent
 and does not load the nonlocal field.</p>
@@ -270,9 +270,10 @@ particle moves with its shape functions linearized about the center, see <a clas
 </tr>
 </tbody>
 </table>
-<p><strong>V-NSNI.</strong> The naturally stabilized nodal integration (<code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxVNSNI</span></code>) of the
-momentum balance, with the viscous stress gradient, since the materials of these particles soften, and of the gradient
-term of the nonlocal balance. See <a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a>.</p>
+<p><strong>NSNI.</strong> The naturally stabilized nodal integration (<code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxNSNI</span></code>) of the momentum
+balance and of the gradient term of the nonlocal balance. The method, i.e. the stress gradient of the momentum balance,
+is a template parameter: DH-NSNI or V-NSNI for materials that soften; NSNI and GE-NSNI, which fail with them, to compare
+with. See <a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a>.</p>
 </section>
 <section id="corrections">
 <h3>Corrections<a class="headerlink" href="#corrections" title="Link to this heading"></a></h3>
@@ -366,50 +367,50 @@ displacement. Neither load acts on the nonlocal field.</p>
 <td><p>3D, Hexa</p></td>
 <td><p>SQCNI (<code class="docutils literal notranslate"><span class="pre">RotationAndPrincipalStretch</span></code>)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIxVNSNI/PlaneStrain/Quad</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxVNSNI&lt;2,4,1&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIx&lt;Method&gt;/PlaneStrain/Quad</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt;2,4,1,StressGradient&gt;</span></code></p></td>
 <td><p>plane strain, Quad</p></td>
-<td><p>SQCNI + V-NSNI (<code class="docutils literal notranslate"><span class="pre">DeformationGradient</span></code>)</p></td>
+<td><p>SQCNI + <code class="docutils literal notranslate"><span class="pre">&lt;Method&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">DeformationGradient</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIxVNSNI/Axisymmetric/Quad</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxVNSNI&lt;2,4,1,Section::Axisymmetric&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIx&lt;Method&gt;/Axisymmetric/Quad</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt;2,4,1,StressGradient,Section::Axisymmetric&gt;</span></code></p></td>
 <td><p>axisymmetric, Quad</p></td>
-<td><p>SQCNI + V-NSNI over the ring (<code class="docutils literal notranslate"><span class="pre">DeformationGradient</span></code>), see <a class="reference internal" href="axisymmetricparticles.html"><span class="doc">Axisymmetric Particles</span></a></p></td>
+<td><p>SQCNI + <code class="docutils literal notranslate"><span class="pre">&lt;Method&gt;</span></code> over the ring (<code class="docutils literal notranslate"><span class="pre">DeformationGradient</span></code>), see <a class="reference internal" href="axisymmetricparticles.html"><span class="doc">Axisymmetric Particles</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSNNIxVNSNI/PlaneStrain/Quad</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxVNSNI&lt;2,4,1&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSNNIx&lt;Method&gt;/PlaneStrain/Quad</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt;2,4,1,StressGradient&gt;</span></code></p></td>
 <td><p>plane strain, Quad</p></td>
-<td><p>SNNI + V-NSNI (<code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></td>
+<td><p>SNNI + <code class="docutils literal notranslate"><span class="pre">&lt;Method&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNI_RxVNSNI/PlaneStrain/Quad</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxVNSNI&lt;2,4,1&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNI_Rx&lt;Method&gt;/PlaneStrain/Quad</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt;2,4,1,StressGradient&gt;</span></code></p></td>
 <td><p>plane strain, Quad</p></td>
-<td><p>SQCNI + V-NSNI (<code class="docutils literal notranslate"><span class="pre">RotationOnly</span></code>)</p></td>
+<td><p>SQCNI + <code class="docutils literal notranslate"><span class="pre">&lt;Method&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">RotationOnly</span></code>)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNI_RUxVNSNI/PlaneStrain/Quad</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxVNSNI&lt;2,4,1&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNI_RUx&lt;Method&gt;/PlaneStrain/Quad</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt;2,4,1,StressGradient&gt;</span></code></p></td>
 <td><p>plane strain, Quad</p></td>
-<td><p>SQCNI + V-NSNI (<code class="docutils literal notranslate"><span class="pre">RotationAndPrincipalStretch</span></code>)</p></td>
+<td><p>SQCNI + <code class="docutils literal notranslate"><span class="pre">&lt;Method&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">RotationAndPrincipalStretch</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIxVNSNI/3D/Hexa</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxVNSNI&lt;3,8,1&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIx&lt;Method&gt;/3D/Hexa</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt;3,8,1,StressGradient&gt;</span></code></p></td>
 <td><p>3D, Hexa</p></td>
-<td><p>SQCNI + V-NSNI (<code class="docutils literal notranslate"><span class="pre">DeformationGradient</span></code>)</p></td>
+<td><p>SQCNI + <code class="docutils literal notranslate"><span class="pre">&lt;Method&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">DeformationGradient</span></code>)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSNNIxVNSNI/3D/Hexa</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxVNSNI&lt;3,8,1&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSNNIx&lt;Method&gt;/3D/Hexa</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt;3,8,1,StressGradient&gt;</span></code></p></td>
 <td><p>3D, Hexa</p></td>
-<td><p>SNNI + V-NSNI (<code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></td>
+<td><p>SNNI + <code class="docutils literal notranslate"><span class="pre">&lt;Method&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNI_RxVNSNI/3D/Hexa</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxVNSNI&lt;3,8,1&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNI_Rx&lt;Method&gt;/3D/Hexa</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt;3,8,1,StressGradient&gt;</span></code></p></td>
 <td><p>3D, Hexa</p></td>
-<td><p>SQCNI + V-NSNI (<code class="docutils literal notranslate"><span class="pre">RotationOnly</span></code>)</p></td>
+<td><p>SQCNI + <code class="docutils literal notranslate"><span class="pre">&lt;Method&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">RotationOnly</span></code>)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNI_RUxVNSNI/3D/Hexa</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxVNSNI&lt;3,8,1&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNI_RUx&lt;Method&gt;/3D/Hexa</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt;3,8,1,StressGradient&gt;</span></code></p></td>
 <td><p>3D, Hexa</p></td>
-<td><p>SQCNI + V-NSNI (<code class="docutils literal notranslate"><span class="pre">RotationAndPrincipalStretch</span></code>)</p></td>
+<td><p>SQCNI + <code class="docutils literal notranslate"><span class="pre">&lt;Method&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">RotationAndPrincipalStretch</span></code>)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhanced6FiniteStrain/3D/Point</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticle&lt;3,6&gt;</span></code></p></td>
@@ -421,13 +422,16 @@ displacement. Neither load acts on the nonlocal field.</p>
 <td><p>3D, Hexa</p></td>
 <td><p>SQCNI (<code class="docutils literal notranslate"><span class="pre">DeformationGradient</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhanced6FiniteStrainSQCNIxVNSNI/3D/Hexa</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxVNSNI&lt;3,8,6&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhanced6FiniteStrainSQCNIx&lt;Method&gt;/3D/Hexa</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt;3,8,6,StressGradient&gt;</span></code></p></td>
 <td><p>3D, Hexa</p></td>
-<td><p>SQCNI + V-NSNI (<code class="docutils literal notranslate"><span class="pre">DeformationGradient</span></code>)</p></td>
+<td><p>SQCNI + <code class="docutils literal notranslate"><span class="pre">&lt;Method&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">DeformationGradient</span></code>)</p></td>
 </tr>
 </tbody>
 </table>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;Method&gt;</span></code> is <code class="docutils literal notranslate"><span class="pre">NSNI</span></code>, <code class="docutils literal notranslate"><span class="pre">GENSNI</span></code>, <code class="docutils literal notranslate"><span class="pre">DHNSNI</span></code> or <code class="docutils literal notranslate"><span class="pre">VNSNI</span></code>, with the class <code class="docutils literal notranslate"><span class="pre">StressGradient</span></code> of
+<a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a>, e.g. <code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIxDHNSNI/3D/Hexa</span></code>. DH-NSNI needs a
+material with the state <code class="docutils literal notranslate"><span class="pre">omega</span></code>.</p>
 <p>The names with <code class="docutils literal notranslate"><span class="pre">GradientEnhanced6</span></code> (after the <code class="docutils literal notranslate"><span class="pre">G6</span></code> prefix of the finite elements) carry six nonlocal variables, a
 nonlocal strain tensor, for a material such as <code class="docutils literal notranslate"><span class="pre">GM7/COROTATIONAL</span></code>; they are registered in 3D only, since GM7 is a
 model of 3D stress states.</p>
@@ -462,15 +466,20 @@ vertex coordinates, from which the centroid and the volume are computed (the vol
 <td><p><span class="math notranslate nohighlight">\(h/c\)</span> in the explicit scheme; to be set for the implicit scheme</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NSNI</span> <span class="pre">current</span> <span class="pre">tangent</span></code></p></td>
-<td><p>V-NSNI particles only, see <a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a></p></td>
-<td><p>1 in the explicit scheme; to be set for the implicit scheme</p></td>
+<td><p>NSNI particles of every method, 1 or 0, see <a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a></p></td>
+<td><p>1; to be set for V-NSNI in the implicit scheme</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NSNI</span> <span class="pre">held</span> <span class="pre">tangent</span></code></p></td>
+<td><p>NSNI, GE-NSNI and DH-NSNI particles, set by a solver that works in passes, see
+<a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a></p></td>
+<td><p>0</p></td>
 </tr>
 </tbody>
 </table>
 <p>The state variables are those of the <a class="reference internal" href="gradientenhancedfinitestrainmaterialpoint.html"><span class="doc">Gradient-Enhanced Finite-Strain Material Point</span></a> (including the material). The
 Quad / Hexa particles append the <code class="docutils literal notranslate"><span class="pre">vertex</span> <span class="pre">displacements</span></code> of the particle geometry and the <code class="docutils literal notranslate"><span class="pre">smoothing</span> <span class="pre">vertex</span>
 <span class="pre">displacements</span></code> of the smoothing domain (<span class="math notranslate nohighlight">\(n_\mathrm{dim}\times n_\mathrm{vertices}\)</span> values each, as the
-displacement particles), and the V-NSNI particles the states of their stabilization
+displacement particles), and the NSNI particles the states of their stabilization
 (<a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a>); for the point particle, <code class="docutils literal notranslate"><span class="pre">vertex</span> <span class="pre">displacements</span></code> is the displacement of
 the material point. The material point’s density is available from the start, since it is queried at initialization.</p>
 </section>
@@ -481,7 +490,7 @@ the material point. The material point’s density is available from the start, 
 <span id="_CPPv3I_i_i_7SectionEN6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticleE"></span><span id="_CPPv2I_i_i_7SectionEN6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticleE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nDim</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nNonlocal</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree7SectionE" title="Marmot::Discretizations::Meshfree::Section"><span class="n"><span class="pre">Section</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">section</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree7SectionE" title="Marmot::Discretizations::Meshfree::Section"><span class="n"><span class="pre">Section</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree7Section9CartesianE" title="Marmot::Discretizations::Meshfree::Section::Cartesian"><span class="n"><span class="pre">Cartesian</span></span></a><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1GradientEnhancedFiniteStrainParticle"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GradientEnhancedFiniteStrainParticle</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15DiscretizationsE" title="Marmot::Discretizations"><span class="n"><span class="pre">Discretizations</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8MeshfreeE" title="Marmot::Discretizations::Meshfree"><span class="n"><span class="pre">Meshfree</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree8ParticleE" title="Marmot::Discretizations::Meshfree::Particle"><span class="n"><span class="pre">Particle</span></span></a><a class="headerlink" href="#_CPPv4I_i_i_7SectionEN6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticleE" title="Link to this definition"></a><br /></dt>
 <dd><p>Inheritance diagram for Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-76522ba719acc0e9bbaa661547ae3e9c4b7a1d1e.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-072e5c41a6060441025faf362530a7f6753b92e8.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -489,10 +498,10 @@ the material point. The material point’s density is available from the start, 
     &quot;1&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, section &gt;&quot; fillcolor=&quot;#BFBFBF&quot;]
     &quot;4&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot;]
     &quot;6&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;&quot;]
-    &quot;8&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxVNSNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxVNSNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot;]
+    &quot;8&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt; nDim, nVertices, nNonlocal, StressGradient, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt; nDim, nVertices, nNonlocal, StressGradient, section &gt;&quot;]
     &quot;2&quot; [label=&quot;Marmot::Discretizations::Meshfree::Particle&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::Particle&quot;]
-    &quot;7&quot; [label=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;, NSNI::ViscousStressGradient &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;, NSNI::ViscousStressGradient &gt;&quot;]
-    &quot;5&quot; [label=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;, NSNI::ViscousStressGradient &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;, NSNI::ViscousStressGradient &gt;&quot;]
+    &quot;7&quot; [label=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;, StressGradient &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;, StressGradient &gt;&quot;]
+    &quot;5&quot; [label=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;, StressGradient &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;, StressGradient &gt;&quot;]
     &quot;3&quot; -&gt; &quot;1&quot; [dir=forward tooltip=&quot;template-instance&quot;]
     &quot;1&quot; -&gt; &quot;2&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
     &quot;1&quot; -&gt; &quot;1&quot; [dir=forward tooltip=&quot;template-instance&quot;]
@@ -1548,7 +1557,7 @@ u_r \mathrel{+}= -T_A V_0 / \bar r\, \partial L_K/\partial\Delta F_{\theta\theta
 <span id="_CPPv3I_i_i_i_7SectionEN6Marmot15Discretizations8Meshfree41GradientEnhancedFiniteStrainParticleSQCNIE"></span><span id="_CPPv2I_i_i_i_7SectionEN6Marmot15Discretizations8Meshfree41GradientEnhancedFiniteStrainParticleSQCNIE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nDim</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nVertices</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nNonlocal</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree7SectionE" title="Marmot::Discretizations::Meshfree::Section"><span class="n"><span class="pre">Section</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">section</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree7SectionE" title="Marmot::Discretizations::Meshfree::Section"><span class="n"><span class="pre">Section</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree7Section9CartesianE" title="Marmot::Discretizations::Meshfree::Section::Cartesian"><span class="n"><span class="pre">Cartesian</span></span></a><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classMarmot_1_1Discretizations_1_1Meshfree_1_1GradientEnhancedFiniteStrainParticleSQCNI"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GradientEnhancedFiniteStrainParticleSQCNI</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv46Marmot" title="Marmot"><span class="n"><span class="pre">Marmot</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/finiteelementcore.html#_CPPv4N6Marmot15DiscretizationsE" title="Marmot::Discretizations"><span class="n"><span class="pre">Discretizations</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8MeshfreeE" title="Marmot::Discretizations::Meshfree"><span class="n"><span class="pre">Meshfree</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4I_i_i_7SectionEN6Marmot15Discretizations8Meshfree36GradientEnhancedFiniteStrainParticleE" title="Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle"><span class="n"><span class="pre">GradientEnhancedFiniteStrainParticle</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_i_i_i_7SectionEN6Marmot15Discretizations8Meshfree41GradientEnhancedFiniteStrainParticleSQCNIE" title="Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI::nDim"><span class="n"><span class="pre">nDim</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_i_i_i_7SectionEN6Marmot15Discretizations8Meshfree41GradientEnhancedFiniteStrainParticleSQCNIE" title="Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI::nNonlocal"><span class="n"><span class="pre">nNonlocal</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree7SectionE" title="Marmot::Discretizations::Meshfree::Section"><span class="n"><span class="pre">Section</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../codedocumentation/meshfreecore.html#_CPPv4N6Marmot15Discretizations8Meshfree7Section9CartesianE" title="Marmot::Discretizations::Meshfree::Section::Cartesian"><span class="n"><span class="pre">Cartesian</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4I_i_i_i_7SectionEN6Marmot15Discretizations8Meshfree41GradientEnhancedFiniteStrainParticleSQCNIE" title="Link to this definition"></a><br /></dt>
 <dd><p>Inheritance diagram for Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI:</p>
 <figure class="align-default">
-<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-ca3f4117f397cccf77f0635a7bf5652d5e7d16b7.png" alt="digraph {
+<div align="center" class="align-center"><div class="graphviz"><img src="../../_images/graphviz-60dd54938c546a42733e810c1ce26572e0c7723b.png" alt="digraph {
     graph [bgcolor=&quot;#00000000&quot;]
     node [shape=rectangle style=filled fillcolor=&quot;#FFFFFF&quot; font=Helvetica padding=2]
     edge [color=&quot;#1414CE&quot;]
@@ -1556,10 +1565,10 @@ u_r \mathrel{+}= -T_A V_0 / \bar r\, \partial L_K/\partial\Delta F_{\theta\theta
     &quot;2&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, Section::Cartesian &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticle&lt; nDim, nNonlocal, Section::Cartesian &gt;&quot;]
     &quot;6&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;&quot;]
     &quot;1&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot; fillcolor=&quot;#BFBFBF&quot;]
-    &quot;8&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxVNSNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxVNSNI&lt; nDim, nVertices, nNonlocal, section &gt;&quot;]
+    &quot;8&quot; [label=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt; nDim, nVertices, nNonlocal, StressGradient, section &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::GradientEnhancedFiniteStrainParticleSQCNIxNSNI&lt; nDim, nVertices, nNonlocal, StressGradient, section &gt;&quot;]
     &quot;3&quot; [label=&quot;Marmot::Discretizations::Meshfree::Particle&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::Particle&quot;]
-    &quot;7&quot; [label=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;, NSNI::ViscousStressGradient &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;, NSNI::ViscousStressGradient &gt;&quot;]
-    &quot;5&quot; [label=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;, NSNI::ViscousStressGradient &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;, NSNI::ViscousStressGradient &gt;&quot;]
+    &quot;7&quot; [label=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;, StressGradient &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, Section::Cartesian &gt;, StressGradient &gt;&quot;]
+    &quot;5&quot; [label=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;, StressGradient &gt;&quot; tooltip=&quot;Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;, StressGradient &gt;&quot;]
     &quot;4&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
     &quot;2&quot; -&gt; &quot;3&quot; [dir=forward tooltip=&quot;public-inheritance&quot;]
     &quot;2&quot; -&gt; &quot;4&quot; [dir=forward tooltip=&quot;template-instance&quot;]
@@ -1613,7 +1622,7 @@ u_r \mathrel{+}= -T_A V_0 / \bar r\, \partial L_K/\partial\Delta F_{\theta\theta
 </ul>
 </dd>
 </dl>
-<p>Subclassed by <a class="reference internal" href="naturallystabilizednodalintegration.html#classMarmot_1_1Discretizations_1_1Meshfree_1_1ParticleSQCNIxNSNI"><span class="std std-ref">Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;, NSNI::ViscousStressGradient &gt;</span></a></p>
+<p>Subclassed by <a class="reference internal" href="naturallystabilizednodalintegration.html#classMarmot_1_1Discretizations_1_1Meshfree_1_1ParticleSQCNIxNSNI"><span class="std std-ref">Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI&lt; GradientEnhancedFiniteStrainParticleSQCNI&lt; nDim, nVertices, nNonlocal, section &gt;, StressGradient &gt;</span></a></p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
 <dl class="cpp enum">

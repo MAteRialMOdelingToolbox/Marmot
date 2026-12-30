@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=6bdb3f50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=51f13526" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -143,12 +143,12 @@ as for an active particle, <span class="math notranslate nohighlight">\(\boldsym
 undeformed vertices mapped with the unchanged <span class="math notranslate nohighlight">\(\boldsymbol{F}_n\)</span> about the moved center. Its shape is kept, so
 it cannot turn inside out.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">computePhysicsKernelsExplicit(fInt)</span></code></dt><dd><p>Adds nothing on the displacement rows: no stress, no internal force, and for an NSNI or V-NSNI particle no
+<dt><code class="docutils literal notranslate"><span class="pre">computePhysicsKernelsExplicit(fInt)</span></code></dt><dd><p>Adds nothing on the displacement rows: no stress, no internal force, and for an NSNI particle no
 stabilization. On the rows of a nonlocal field it adds what an active particle adds, with the local field it had at
 the deactivation,</p>
 <div class="math notranslate nohighlight">
 \[f^N_{AK} = \left( T_A\,(\bar{N}_K - L_K) + c_K\,\nabla_X T_A \cdot \nabla_X \bar{N}_K \right) V_0 ,\]</div>
-<p>and, for a gradient-enhanced particle with V-NSNI, the stabilization of the averaging
+<p>and, for a gradient-enhanced NSNI particle, the stabilization of the averaging
 <span class="math notranslate nohighlight">\(r^{\bar N,\mathrm{stab}}_{AK}\)</span> (<a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a>).</p>
 <p>The particle thus <strong>stays in the nonlocal averaging</strong>. If it left it, the average over the neighborhood would lose
 its largest source in the increment of the deactivation: the nonlocal field, and with it the damage of a model

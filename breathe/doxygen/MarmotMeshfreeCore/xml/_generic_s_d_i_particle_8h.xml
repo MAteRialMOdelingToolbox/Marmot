@@ -34,11 +34,11 @@
         </childnode>
         <childnode refid="16" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="28" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
@@ -79,6 +79,30 @@
         <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>Marmot/MarmotNSNIStressGradient.h</label>
+        <link refid="_marmot_n_s_n_i_stress_gradient_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
         </childnode>
       </node>
       <node id="8">
@@ -136,7 +160,7 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
@@ -156,15 +180,17 @@
         <link refid="_marmot_particle_stiffness_8h_source"/>
         <childnode refid="2" relation="include">
         </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
         <childnode refid="8" relation="include">
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="27" relation="include">
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
@@ -177,7 +203,7 @@
       <node id="16">
         <label>Eigen/Dense</label>
       </node>
-      <node id="23">
+      <node id="26">
         <label>Fastor/Fastor.h</label>
       </node>
       <node id="21">
@@ -192,7 +218,7 @@
       <node id="10">
         <label>Marmot/MarmotUtils.h</label>
       </node>
-      <node id="24">
+      <node id="27">
         <label>algorithm</label>
       </node>
       <node id="17">
@@ -201,8 +227,14 @@
       <node id="18">
         <label>cmath</label>
       </node>
+      <node id="24">
+        <label>concepts</label>
+      </node>
       <node id="19">
         <label>iostream</label>
+      </node>
+      <node id="25">
+        <label>optional</label>
       </node>
       <node id="11">
         <label>stdexcept</label>
@@ -210,7 +242,7 @@
       <node id="12">
         <label>string</label>
       </node>
-      <node id="25">
+      <node id="28">
         <label>tuple</label>
       </node>
       <node id="13">

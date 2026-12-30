@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=6bdb3f50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=51f13526" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -184,7 +184,7 @@ released by the damage increment, <span class="math notranslate nohighlight">\(\
 </tr>
 </tbody>
 </table>
-<p>State variable: <code class="docutils literal notranslate"><span class="pre">kappa</span></code>, the history maximum of the nonlocal field.</p>
+<p>State variables: <code class="docutils literal notranslate"><span class="pre">kappa</span></code>, the history maximum of the nonlocal field, and <code class="docutils literal notranslate"><span class="pre">omega</span></code>, the damage <span class="math notranslate nohighlight">\(D\)</span>.</p>
 </section>
 <section id="implementation">
 <h2>Implementation<a class="headerlink" href="#implementation" title="Link to this heading"></a></h2>
@@ -269,7 +269,7 @@ l^2\nabla^2\bar{N} = L \)</span>, and    <div class="math notranslate nohighligh
 </table>
 </p>
 <p>Constraints: <span class="math notranslate nohighlight">\( K, G, \kappa_0, l &gt; 0 \)</span> and <span class="math notranslate nohighlight">\( \kappa_f &gt; \kappa_0 \)</span>.</p>
-<p>State variables: <code class="docutils literal notranslate"><span class="pre">kappa</span></code>, the history maximum of the nonlocal field.</p>
+<p>State variables: <code class="docutils literal notranslate"><span class="pre">kappa</span></code>, the history maximum of the nonlocal field, and <code class="docutils literal notranslate"><span class="pre">omega</span></code>, the damage <span class="math notranslate nohighlight">\( D \)</span>.</p>
 <p>The dissipation is cumulative: the incoming ConstitutiveResponse::dissipation is incremented by the energy released by the damage increment, <span class="math notranslate nohighlight">\( \psi_0\,\Delta D \)</span>. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>

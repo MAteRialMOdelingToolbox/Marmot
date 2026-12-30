@@ -18,13 +18,13 @@
         <name>dTau_dDeltaF</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::UndeformedParticle::dTau_dDeltaF</qualifiedname>
         <briefdescription>
-<para>The tangent of the undeformed material, <formula id="426">$ \partial \tau_{ij} / \partial \Delta F_{kL} $</formula>. </para>
+<para>The tangent of the undeformed material, <formula id="449">$ \partial \tau_{ij} / \partial \Delta F_{kL} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="85" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="85" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="76" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="76" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_undeformed_particle_1a18e8634ccd415dc6fc782f8d5f062d90" prot="public" static="no" mutable="no">
         <type>Fastor::Tensor&lt; double, nDim, nDim &gt;</type>
@@ -33,13 +33,13 @@
         <name>secondMoments</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::UndeformedParticle::secondMoments</qualifiedname>
         <briefdescription>
-<para>The second moments <formula id="427">$ \boldsymbol{M}_0 $</formula> of the undeformed domain about its centroid. </para>
+<para>The second moments <formula id="450">$ \boldsymbol{M}_0 $</formula> of the undeformed domain about its centroid. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="87" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="87" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="78" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="78" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_undeformed_particle_1a490fcf5b248f836a4d9e3e4eafb67b92" prot="public" static="no" mutable="no">
         <type>double</type>
@@ -48,13 +48,13 @@
         <name>density</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::UndeformedParticle::density</qualifiedname>
         <briefdescription>
-<para>the density <formula id="428">$ \rho_0 $</formula> </para>
+<para>the density <formula id="451">$ \rho_0 $</formula> </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="88" column="42" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="88" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="79" column="42" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="79" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_undeformed_particle_1a864a907eead899f3c8159dee41de2c81" prot="public" static="no" mutable="no">
         <type>double</type>
@@ -63,13 +63,13 @@
         <name>volume</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::UndeformedParticle::volume</qualifiedname>
         <briefdescription>
-<para>the volume <formula id="429">$ V_0 $</formula> of the domain </para>
+<para>the volume <formula id="452">$ V_0 $</formula> of the domain </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="89" column="42" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="89" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="80" column="42" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="80" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -87,7 +87,7 @@
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="83" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="83" bodyend="90"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="74" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="74" bodyend="81"/>
     <listofallmembers>
       <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_undeformed_particle_1a490fcf5b248f836a4d9e3e4eafb67b92" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::UndeformedParticle</scope><name>density</name></member>
       <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_undeformed_particle_1a4c96a6040674f360a84f314b254ebeeb" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::UndeformedParticle</scope><name>dTau_dDeltaF</name></member>

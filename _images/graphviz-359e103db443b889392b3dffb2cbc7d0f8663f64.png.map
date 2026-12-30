@@ -1,0 +1,37 @@
+<map id="%1" name="%1">
+<area shape="rect" id="node1" title="Marmot/MarmotNSNIStressGradient.h" alt="" coords="600,101,994,149"/>
+<area shape="rect" id="node4" title="Fastor/Fastor.h" alt="" coords="640,197,805,245"/>
+<area shape="poly" id="edge10" title="include" alt="" coords="781,149,751,188,749,183,776,151"/>
+<area shape="rect" id="node5" title="Marmot/MarmotFastorTensorBasics.h" alt="" coords="5,197,389,245"/>
+<area shape="poly" id="edge1" title="include" alt="" coords="650,150,362,197,361,192,644,150"/>
+<area shape="rect" id="node6" title="Marmot/MarmotJournal.h" alt="" coords="830,197,1095,245"/>
+<area shape="poly" id="edge2" title="include" alt="" coords="839,147,911,190,906,189,838,153"/>
+<area shape="rect" id="node7" title="Marmot/MarmotUtils.h" alt="" coords="1119,197,1363,245"/>
+<area shape="poly" id="edge3" title="include" alt="" coords="908,147,1118,194,1113,194,908,153"/>
+<area shape="rect" id="node9" title="array" alt="" coords="413,197,485,245"/>
+<area shape="poly" id="edge4" title="include" alt="" coords="675,150,591,172,500,199,499,194,590,167,669,150"/>
+<area shape="rect" id="node11" title="concepts" alt="" coords="510,197,615,245"/>
+<area shape="poly" id="edge5" title="include" alt="" coords="741,149,630,196,629,191,736,151"/>
+<area shape="rect" id="node12" title="optional" alt="" coords="1386,197,1485,245"/>
+<area shape="poly" id="edge6" title="include" alt="" coords="995,146,1211,172,1374,197,1369,197,1211,177,994,151"/>
+<area shape="rect" id="node13" title="stdexcept" alt="" coords="1509,197,1624,245"/>
+<area shape="poly" id="edge7" title="include" alt="" coords="995,145,1007,147,1142,157,1250,162,1358,172,1496,197,1491,197,1357,177,1250,168,1142,163,1006,152,995,151"/>
+<area shape="rect" id="node14" title="string" alt="" coords="1647,197,1726,245"/>
+<area shape="poly" id="edge8" title="include" alt="" coords="995,146,1007,147,1101,153,1182,155,1320,155,1387,157,1459,162,1539,174,1635,197,1630,197,1538,179,1458,168,1387,162,1320,160,1182,161,1101,159,1006,152,995,151"/>
+<area shape="rect" id="node15" title="vector" alt="" coords="1750,197,1831,245"/>
+<area shape="poly" id="edge9" title="include" alt="" coords="995,146,1007,147,1116,154,1210,156,1371,153,1449,154,1532,160,1626,173,1737,198,1732,197,1625,178,1532,165,1449,160,1371,159,1210,161,1116,159,1006,152,995,151"/>
+<area shape="rect" id="node2" title="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIViscousStressGradient.h" alt="" coords="786,5,2029,53"/>
+<area shape="poly" id="edge12" title="include" alt="" coords="1253,54,965,101,964,96,1258,54"/>
+<area shape="rect" id="node3" title="Eigen/Eigenvalues" alt="" coords="1018,101,1216,149"/>
+<area shape="poly" id="edge14" title="include" alt="" coords="1338,53,1204,99,1203,94,1332,55"/>
+<area shape="poly" id="edge11" title="include" alt="" coords="938,54,763,76,588,104,503,123,418,147,274,194,272,189,417,142,502,118,587,99,763,71,943,53"/>
+<area shape="poly" id="edge13" title="include" alt="" coords="1346,53,1310,76,1280,103,1268,121,1259,142,1247,184,1244,180,1254,140,1264,119,1276,100,1307,72,1341,55"/>
+<area shape="rect" id="node8" title="algorithm" alt="" coords="1290,101,1405,149"/>
+<area shape="poly" id="edge15" title="include" alt="" coords="1395,52,1372,91,1369,86,1391,55"/>
+<area shape="rect" id="node10" title="cmath" alt="" coords="1429,101,1509,149"/>
+<area shape="poly" id="edge16" title="include" alt="" coords="1424,51,1448,90,1443,88,1422,56"/>
+<area shape="poly" id="edge17" title="include" alt="" coords="1469,51,1500,72,1523,100,1531,125,1523,150,1509,172,1490,190,1488,185,1505,169,1519,148,1526,125,1519,103,1496,76,1468,56"/>
+<area shape="poly" id="edge18" title="include" alt="" coords="1481,51,1517,72,1546,100,1557,119,1564,140,1569,184,1565,180,1559,141,1552,121,1542,103,1513,76,1480,57"/>
+<area shape="poly" id="edge19" title="include" alt="" coords="1478,51,1527,72,1573,99,1622,140,1661,186,1656,184,1618,144,1570,104,1524,77,1477,56"/>
+<area shape="poly" id="edge20" title="include" alt="" coords="1494,51,1556,72,1618,99,1690,142,1753,188,1748,187,1688,146,1616,104,1554,77,1494,57"/>
+</map>

@@ -291,7 +291,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="250" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="250" bodyend="267"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="251" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="251" bodyend="268"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_particle_stiffness_8h_1ae4af54c9858a1b24e669c154a96c4ff7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -408,7 +408,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="285" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="285" bodyend="308"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="286" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="286" bodyend="309"/>
       </memberdef>
       <memberdef kind="function" id="_marmot_particle_stiffness_visitors_8h_1a7d36dc537eea701ce290fe18283e4457" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -445,11 +445,11 @@
           <declname>dT</declname>
         </param>
         <briefdescription>
-<para>Add upper bounds of <formula id="233">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula> and  <formula id="248">$ |\boldsymbol{C}|\, \boldsymbol{W}
+<para>Add upper bounds of <formula id="241">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula> and  <formula id="256">$ |\boldsymbol{C}|\, \boldsymbol{W}
 $</formula>, the absolute values of a particle&apos;s stiffness and of the damping of its stabilization (zero for a particle whose stabilization is not a damping) times nonnegative weights, without forming them (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound" kindref="compound">AbsoluteStiffnessBound</ref>, which the particle describes its stiffness to; see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_1aab0d22df342729365537585c8b3a6517" kindref="member">Particle::describeStiffness()</ref> for the state it is of). The particle is left as it was found. </para>
         </briefdescription>
         <detaileddescription>
-<para>The bound a host needs for the critical time step of an explicit scheme, e.g. by the Collatz-Wielandt bound of the mass-scaled stiffness, which needs <formula id="249">$ |\boldsymbol{K}|\boldsymbol{w} $</formula> only. It costs O(nodes) instead of the O(nodes^2) of the stiffness. <parameterlist kind="param"><parameteritem>
+<para>The bound a host needs for the critical time step of an explicit scheme, e.g. by the Collatz-Wielandt bound of the mass-scaled stiffness, which needs <formula id="257">$ |\boldsymbol{K}|\boldsymbol{w} $</formula> only. It costs O(nodes) instead of the O(nodes^2) of the stiffness. <parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="inout">particle</parametername>
 </parameternamelist>
@@ -462,7 +462,7 @@ $</formula>, the absolute values of a particle&apos;s stiffness and of the dampi
 <parametername direction="in">columnWeights</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The nonnegative weights <formula id="250">$ \boldsymbol{W} $</formula>, column-major, nDof x nColumns, in the dof order of the particle. </para>
+<para>The nonnegative weights <formula id="258">$ \boldsymbol{W} $</formula>, column-major, nDof x nColumns, in the dof order of the particle. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>

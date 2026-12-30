@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=6bdb3f50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=51f13526" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -126,8 +126,9 @@ particles,</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIxVNSNI/Axisymmetric/Quad</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIxVNSNI/PlaneStrain/Quad</span></code> (<a class="reference internal" href="gradientenhancedfinitestrainparticle.html"><span class="doc">Gradient-Enhanced Finite-Strain Particles</span></a>)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIx&lt;Method&gt;/Axisymmetric/Quad</span></code>, with <code class="docutils literal notranslate"><span class="pre">&lt;Method&gt;</span></code> = <code class="docutils literal notranslate"><span class="pre">NSNI</span></code>, <code class="docutils literal notranslate"><span class="pre">GENSNI</span></code>,
+<code class="docutils literal notranslate"><span class="pre">DHNSNI</span></code> or <code class="docutils literal notranslate"><span class="pre">VNSNI</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GradientEnhancedFiniteStrainSQCNIx&lt;Method&gt;/PlaneStrain/Quad</span></code> (<a class="reference internal" href="gradientenhancedfinitestrainparticle.html"><span class="doc">Gradient-Enhanced Finite-Strain Particles</span></a>)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DisplacementSQCNI/Axisymmetric/Quad</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">DisplacementSQCNI/PlaneStrain/Quad</span></code> (<a class="reference internal" href="displacementparticle.html"><span class="doc">Displacement Particle</span></a>)</p></td>
@@ -287,8 +288,8 @@ variationally consistent integration for Galerkin meshfree methods</em>, IJNME 9
 the area term and its cancellation against the smoothed hoop strain, is derived here, for the quadrature written
 above.</p>
 </section>
-<section id="the-stabilization-v-nsni">
-<h2>The stabilization (V-NSNI)<a class="headerlink" href="#the-stabilization-v-nsni" title="Link to this heading"></a></h2>
+<section id="the-stabilization-nsni">
+<h2>The stabilization (NSNI)<a class="headerlink" href="#the-stabilization-nsni" title="Link to this heading"></a></h2>
 <p>The naturally stabilized nodal integration (<a class="reference internal" href="naturallystabilizednodalintegration.html"><span class="doc">Naturally Stabilized Nodal Integration</span></a>) adds the second-order term of
 the Taylor expansion of the integrand about the particle center: for two factors <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(b\)</span> of the integrand,</p>
 <div class="math notranslate nohighlight">
@@ -308,7 +309,8 @@ strain. Its second gradients of the shape functions are smoothed over the ring l
 <p>(symmetrized; <span class="math notranslate nohighlight">\(\int N_{A,I}\,dA = \oint N_A\,n_I\,ds\)</span>), with the Gauss points of the faces. For
 a linear field both terms cancel (<span class="math notranslate nohighlight">\(\oint r\,n_J\,ds = \delta_{Jr}A\)</span>), so that the stabilization vanishes in the
 patch test, as in plane strain. The stabilization acts on the second gradient of the in-plane displacement, which
-carries every oscillating mode of the nodal integration.</p>
+carries every oscillating mode of the nodal integration. The stress also depends on the hoop stretch; the gradient of
+this stretch is not included in the stress gradient, with any of the methods.</p>
 <p>The stabilization of the nonlocal balance is that of the plane particles too, with the ring second moments
 <span class="math notranslate nohighlight">\(\boldsymbol M_0\)</span>. The gradient of a scalar field has no hoop component, so nothing is missing for the ring; the
 terms with the first moment are left out for the same reason as above.</p>

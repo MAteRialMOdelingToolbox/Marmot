@@ -147,7 +147,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>entry <formula id="258">$ c\, n_{\text{dof/node}} + k $</formula> </para>
+<para>entry <formula id="266">$ c\, n_{\text{dof/node}} + k $</formula> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -190,7 +190,7 @@
 <parametername direction="in">columnWeights</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The nonnegative weights <formula id="250">$ \boldsymbol{W} $</formula>, column-major, (nNodes nDofPerNode) x nColumns, in the dof order of the particle. </para>
+<para>The nonnegative weights <formula id="258">$ \boldsymbol{W} $</formula>, column-major, (nNodes nDofPerNode) x nColumns, in the dof order of the particle. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -355,7 +355,7 @@
           <declname>df_dIncrementSecondGradient</declname>
         </param>
         <briefdescription>
-<para>Add the bound of the rows of node <computeroutput>A:</computeroutput> <formula id="251">$ (|\boldsymbol{K}|\boldsymbol{W})_{Ai,c} $</formula> for all components <formula id="16">$ i $</formula> and columns <formula id="252">$ c $</formula>. </para>
+<para>Add the bound of the rows of node <computeroutput>A:</computeroutput> <formula id="259">$ (|\boldsymbol{K}|\boldsymbol{W})_{Ai,c} $</formula> for all components <formula id="16">$ i $</formula> and columns <formula id="260">$ c $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -512,8 +512,8 @@
           <declname>moments</declname>
         </param>
         <briefdescription>
-<para>Add the moments of one node: <formula id="253">$ w \|\boldsymbol{g}\| $</formula> and  <formula id="254">$ w\, \boldsymbol{g}
-\boldsymbol{g}^T / \|\boldsymbol{g}\| $</formula> (nothing for <formula id="255">$ \boldsymbol{g} = \boldsymbol{0} $</formula>). </para>
+<para>Add the moments of one node: <formula id="261">$ w \|\boldsymbol{g}\| $</formula> and  <formula id="262">$ w\, \boldsymbol{g}
+\boldsymbol{g}^T / \|\boldsymbol{g}\| $</formula> (nothing for <formula id="263">$ \boldsymbol{g} = \boldsymbol{0} $</formula>). </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -575,7 +575,7 @@
           <declname>d2N_dYdY</declname>
         </param>
         <briefdescription>
-<para>The independent components <formula id="256">$ (l, m), l \le m $</formula> of a symmetric second gradient. </para>
+<para>The independent components <formula id="264">$ (l, m), l \le m $</formula> of a symmetric second gradient. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -587,7 +587,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>The nSym components, in the order <formula id="257">$ (0,0), (0,1), \ldots, (1,1), \ldots $</formula>. </para>
+<simplesect kind="return"><para>The nSym components, in the order <formula id="265">$ (0,0), (0,1), \ldots, (1,1), \ldots $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -597,16 +597,16 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Bounds the absolute value of a particle&apos;s stiffness and of its damping times nonnegative weights, <formula id="233">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula> and <formula id="234">$ |\boldsymbol{C}|\, \boldsymbol{W} $</formula>, from the stiffness it describes node by node, without forming it. </para>
+<para>Bounds the absolute value of a particle&apos;s stiffness and of its damping times nonnegative weights, <formula id="241">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula> and <formula id="242">$ |\boldsymbol{C}|\, \boldsymbol{W} $</formula>, from the stiffness it describes node by node, without forming it. </para>
     </briefdescription>
     <detaileddescription>
-<para>What a critical time step needs from a stiffness is a bound of its spectral radius, e.g. the Collatz-Wielandt bound, <formula id="235">$ \max_i (|\boldsymbol{K}|\boldsymbol{w})_i / w_i $</formula> for positive weights <formula id="236">$ \boldsymbol{w} $</formula>. The stiffness of a particle with <formula id="87">$ n $</formula> nodes has <formula id="85">$ n^2 $</formula> blocks; this bound of <formula id="237">$ |\boldsymbol{K}|\boldsymbol{W} $</formula> costs <formula id="238">$ O(n) $</formula>: the rows of node <formula id="1">$ A $</formula> are linear in the shape functions of the other node <formula id="80">$ B $</formula> (see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor" kindref="compound">StiffnessVisitor</ref>), and the sum over <formula id="80">$ B $</formula> is taken from a few weighted moments of the shape functions, computed once per particle (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a82f1d4575f5bbebaffe338326a9aa1fe" kindref="member">visitShapeFunctions()</ref>). Row <formula id="16">$ i $</formula> of node <formula id="1">$ A $</formula>, column component <formula id="91">$ k $</formula>, with the weights <formula id="239">$ w_B $</formula> of component <formula id="91">$ k $</formula> of the nodes and the factors <formula id="240">$ a = \partial f_{Ai}/\partial \Delta q_k $</formula>, <formula id="166">$ \boldsymbol{b} $</formula> (its gradient factors) and <formula id="241">$ \boldsymbol{h} $</formula> (its second-gradient factors):      <formula id="242">\[  \sum_B |K_{Ai,Bk} + C_{Ai,Bk} / \Delta t|\, w_B \le |a| \sum_B w_B |N_B|
+<para>What a critical time step needs from a stiffness is a bound of its spectral radius, e.g. the Collatz-Wielandt bound, <formula id="243">$ \max_i (|\boldsymbol{K}|\boldsymbol{w})_i / w_i $</formula> for positive weights <formula id="244">$ \boldsymbol{w} $</formula>. The stiffness of a particle with <formula id="87">$ n $</formula> nodes has <formula id="85">$ n^2 $</formula> blocks; this bound of <formula id="245">$ |\boldsymbol{K}|\boldsymbol{W} $</formula> costs <formula id="246">$ O(n) $</formula>: the rows of node <formula id="1">$ A $</formula> are linear in the shape functions of the other node <formula id="80">$ B $</formula> (see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor" kindref="compound">StiffnessVisitor</ref>), and the sum over <formula id="80">$ B $</formula> is taken from a few weighted moments of the shape functions, computed once per particle (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a82f1d4575f5bbebaffe338326a9aa1fe" kindref="member">visitShapeFunctions()</ref>). Row <formula id="16">$ i $</formula> of node <formula id="1">$ A $</formula>, column component <formula id="91">$ k $</formula>, with the weights <formula id="247">$ w_B $</formula> of component <formula id="91">$ k $</formula> of the nodes and the factors <formula id="248">$ a = \partial f_{Ai}/\partial \Delta q_k $</formula>, <formula id="174">$ \boldsymbol{b} $</formula> (its gradient factors) and <formula id="249">$ \boldsymbol{h} $</formula> (its second-gradient factors):      <formula id="250">\[  \sum_B |K_{Ai,Bk} + C_{Ai,Bk} / \Delta t|\, w_B \le |a| \sum_B w_B |N_B|
   + \sqrt{ \sum_B w_B \|\boldsymbol{g}_B\| \; \boldsymbol{b}^T \Big( \sum_B
     \frac{w_B}{\|\boldsymbol{g}_B\|} \boldsymbol{g}_B \boldsymbol{g}_B^T \Big) \boldsymbol{b} }
   + (\text{the same for } \boldsymbol{h} \text{ and the second gradients}),
-\]</formula> with <formula id="243">$ \boldsymbol{g}_B = \partial N_B / \partial \boldsymbol{Y} $</formula>. The first term is exact; the others are the Cauchy-Schwarz inequality over the nodes,   <formula id="244">$ \sum_B w_B |\boldsymbol{b}\cdot\boldsymbol{g}_B| \le
+\]</formula> with <formula id="251">$ \boldsymbol{g}_B = \partial N_B / \partial \boldsymbol{Y} $</formula>. The first term is exact; the others are the Cauchy-Schwarz inequality over the nodes,   <formula id="252">$ \sum_B w_B |\boldsymbol{b}\cdot\boldsymbol{g}_B| \le
 \sqrt{\sum_B w_B \|\boldsymbol{g}_B\|} \sqrt{\sum_B w_B (\boldsymbol{b}\cdot\boldsymbol{g}_B)^2 /
-\|\boldsymbol{g}_B\|} $</formula>, which keeps the directions of the gradients: it is exact if all gradients are parallel, and <formula id="245">$ 2/\sqrt{3} $</formula> times the exact sum ( <formula id="246">$ \pi/(2\sqrt{2}) $</formula> in 2D) if their directions are spread evenly. The terms are added by the triangle inequality. They bound the stiffness; the last one, the stabilization, bounds the damping over the time increment in the rows the particle describes as one (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor_1afd2abade03f003ae5888146b7fcc85d3" kindref="member">StiffnessVisitor::setNumberOfDampedRowsPerNode()</ref>): the two are kept apart, because the scheme that integrates them treats them differently. An explicit scheme takes the damping with the velocity of the increment before, and is stable for  <formula id="247">$ \lambda_\mathrm{max}( \Delta t^2 \boldsymbol{M}^{-1}\boldsymbol{K} +
+\|\boldsymbol{g}_B\|} $</formula>, which keeps the directions of the gradients: it is exact if all gradients are parallel, and <formula id="253">$ 2/\sqrt{3} $</formula> times the exact sum ( <formula id="254">$ \pi/(2\sqrt{2}) $</formula> in 2D) if their directions are spread evenly. The terms are added by the triangle inequality. They bound the stiffness; the last one, the stabilization, bounds the damping over the time increment in the rows the particle describes as one (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor_1afd2abade03f003ae5888146b7fcc85d3" kindref="member">StiffnessVisitor::setNumberOfDampedRowsPerNode()</ref>): the two are kept apart, because the scheme that integrates them treats them differently. An explicit scheme takes the damping with the velocity of the increment before, and is stable for  <formula id="255">$ \lambda_\mathrm{max}( \Delta t^2 \boldsymbol{M}^{-1}\boldsymbol{K} +
 2 \Delta t\, \boldsymbol{M}^{-1}\boldsymbol{C} ) \le 4 $</formula>. The bound holds for every stiffness of the form of <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor" kindref="compound">StiffnessVisitor</ref>, symmetric or not; the second gradients of the shape functions must be symmetric (their symmetric components are used).</para>
 <para>A host uses it through <ref refid="_marmot_particle_stiffness_visitors_8h_1a7d36dc537eea701ce290fe18283e4457" kindref="member">addBoundOfAbsoluteStiffnessTimes()</ref>.</para>
 <para><parameterlist kind="templateparam"><parameteritem>

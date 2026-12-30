@@ -12,6 +12,30 @@
         <label>Marmot/MarmotMeshfreeKernelFunction.h</label>
         <link refid="_marmot_meshfree_kernel_function_8h_source"/>
       </node>
+      <node id="13">
+        <label>Marmot/MarmotNSNIStressGradient.h</label>
+        <link refid="_marmot_n_s_n_i_stress_gradient_8h"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
       <node id="2">
         <label>Marmot/MarmotParticle.h</label>
         <link refid="_marmot_particle_8h_source"/>
@@ -37,17 +61,19 @@
         <link refid="_marmot_particle_stiffness_8h_source"/>
         <childnode refid="12" relation="include">
         </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="13" relation="include">
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
@@ -67,7 +93,7 @@
       <node id="6">
         <label>Eigen/Core</label>
       </node>
-      <node id="13">
+      <node id="17">
         <label>Fastor/Fastor.h</label>
       </node>
       <node id="12">
@@ -79,11 +105,17 @@
       <node id="5">
         <label>Marmot/MarmotUtils.h</label>
       </node>
-      <node id="14">
+      <node id="18">
         <label>algorithm</label>
       </node>
-      <node id="15">
+      <node id="14">
         <label>array</label>
+      </node>
+      <node id="15">
+        <label>concepts</label>
+      </node>
+      <node id="16">
+        <label>optional</label>
       </node>
       <node id="7">
         <label>stdexcept</label>

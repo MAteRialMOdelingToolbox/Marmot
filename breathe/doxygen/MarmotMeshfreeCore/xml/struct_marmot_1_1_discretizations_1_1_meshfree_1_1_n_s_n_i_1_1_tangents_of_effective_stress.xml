@@ -1,0 +1,201 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress</compoundname>
+    <includes refid="_marmot_n_s_n_i_stored_stress_gradient_8h" local="no">MarmotNSNIStoredStressGradient.h</includes>
+    <templateparamlist>
+      <param>
+        <type>int</type>
+        <declname>nDim</declname>
+        <defname>nDim</defname>
+      </param>
+      <param>
+        <type>int</type>
+        <declname>nNonlocal</declname>
+        <defname>nNonlocal</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress_1a9dbd5ef784a6ca922442b2436f83a219" prot="public" static="no">
+        <type>Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt;</type>
+        <definition>using Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress&lt; nDim, nNonlocal &gt;::Tensor4 = Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt;</definition>
+        <argsstring></argsstring>
+        <name>Tensor4</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress::Tensor4</qualifiedname>
+        <briefdescription>
+<para>fourth-order tensor </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="348" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="348" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress_1a7a8f84c4b41de685a2a161fb3835266f" prot="public" static="no" mutable="no">
+        <type><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress_1a9dbd5ef784a6ca922442b2436f83a219" kindref="member">Tensor4</ref></type>
+        <definition>Tensor4 Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress&lt; nDim, nNonlocal &gt;::dEffectiveTau_dDeltaF</definition>
+        <argsstring></argsstring>
+        <name>dEffectiveTau_dDeltaF</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress::dEffectiveTau_dDeltaF</qualifiedname>
+        <briefdescription>
+<para>The tangent of the effective stress, <formula id="303">$ \partial \bar\tau_{ij} / \partial \Delta F_{mM} $</formula>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="351" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="351" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress_1a4407125fddaf0a2fadcb4fcad4e33795" prot="public" static="no" mutable="no">
+        <type>std::array&lt; double, nNonlocal &gt;</type>
+        <definition>std::array&lt; double, nNonlocal &gt; Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress&lt; nDim, nNonlocal &gt;::dDamage_dN_perIntegrity</definition>
+        <argsstring></argsstring>
+        <name>dDamage_dN_perIntegrity</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress::dDamage_dN_perIntegrity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>The derivative of the damage relative to the integrity,   <formula id="304">$ r_K = (\partial\omega / \partial \bar{N}_K) / (1 -
+\omega)
+$</formula>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="355" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="355" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress_1ada6505b2eac313744565496b8805b9e8" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>int</type>
+        <definition>int Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress&lt; nDim, nNonlocal &gt;::sizeOfTangent</definition>
+        <argsstring></argsstring>
+        <name>sizeOfTangent</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress::sizeOfTangent</qualifiedname>
+        <initializer>= nDim * nDim * nDim * nDim</initializer>
+        <briefdescription>
+<para>The number of values of the tangent of the effective stress. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="358" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="358" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress_1a9fce1750c63c31ab8dfdd4871b25659a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>int</type>
+        <definition>int Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress&lt; nDim, nNonlocal &gt;::size</definition>
+        <argsstring></argsstring>
+        <name>size</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress::size</qualifiedname>
+        <initializer>= <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress_1ada6505b2eac313744565496b8805b9e8" kindref="member">sizeOfTangent</ref> + nNonlocal</initializer>
+        <briefdescription>
+<para>The number of values. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="360" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="360" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress_1a4734585b0e049f069737fca2956f4057" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress" kindref="compound">TangentsOfEffectiveStress</ref></type>
+        <definition>static TangentsOfEffectiveStress Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress&lt; nDim, nNonlocal &gt;::read</definition>
+        <argsstring>(const double *values)</argsstring>
+        <name>read</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress::read</qualifiedname>
+        <param>
+          <type>const double *</type>
+          <declname>values</declname>
+        </param>
+        <briefdescription>
+<para>Read them. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">values</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress_1a9fce1750c63c31ab8dfdd4871b25659a" kindref="member">size</ref> values. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The tangents. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="363" column="38" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="363" bodyend="368"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress_1ac51f1f498ca819df25904a964f3e9d4a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress&lt; nDim, nNonlocal &gt;::write</definition>
+        <argsstring>(double *values) const</argsstring>
+        <name>write</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress::write</qualifiedname>
+        <param>
+          <type>double *</type>
+          <declname>values</declname>
+        </param>
+        <briefdescription>
+<para>Write them. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="out">values</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress_1a9fce1750c63c31ab8dfdd4871b25659a" kindref="member">size</ref> values. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="371" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="371" bodyend="375"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The tangents that <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_degraded_stress_gradient" kindref="compound">DegradedStressGradient</ref> takes. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>nDim</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Spatial dimension. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>nNonlocal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of nonlocal fields. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="347" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="347" bodyend="376"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress_1a4407125fddaf0a2fadcb4fcad4e33795" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress</scope><name>dDamage_dN_perIntegrity</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress_1a7a8f84c4b41de685a2a161fb3835266f" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress</scope><name>dEffectiveTau_dDeltaF</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress_1a4734585b0e049f069737fca2956f4057" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress</scope><name>read</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress_1a9fce1750c63c31ab8dfdd4871b25659a" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress</scope><name>size</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress_1ada6505b2eac313744565496b8805b9e8" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress</scope><name>sizeOfTangent</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress_1a9dbd5ef784a6ca922442b2436f83a219" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress</scope><name>Tensor4</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_effective_stress_1ac51f1f498ca819df25904a964f3e9d4a" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress</scope><name>write</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

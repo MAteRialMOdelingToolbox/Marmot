@@ -1,0 +1,219 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement</compoundname>
+    <includes refid="_marmot_n_s_n_i_stress_gradient_8h" local="no">MarmotNSNIStressGradient.h</includes>
+    <templateparamlist>
+      <param>
+        <type>int</type>
+        <declname>nDim</declname>
+        <defname>nDim</defname>
+      </param>
+      <param>
+        <type>int</type>
+        <declname>nNonlocal</declname>
+        <defname>nNonlocal</defname>
+        <defval>0</defval>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1a5f812269982ec4a4f6b3cc78483e6bce" prot="public" static="no">
+        <type>Fastor::Tensor&lt; double, nDim &gt;</type>
+        <definition>using Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement&lt; nDim, nNonlocal &gt;::Tensor1 = Fastor::Tensor&lt; double, nDim &gt;</definition>
+        <argsstring></argsstring>
+        <name>Tensor1</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement::Tensor1</qualifiedname>
+        <briefdescription>
+<para>first-order tensor </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="152" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="152" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1a5c3ebac5864dd899a0e2d1dd0ceb1d9e" prot="public" static="no">
+        <type>Fastor::Tensor&lt; double, nDim, nDim &gt;</type>
+        <definition>using Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement&lt; nDim, nNonlocal &gt;::Tensor2 = Fastor::Tensor&lt; double, nDim, nDim &gt;</definition>
+        <argsstring></argsstring>
+        <name>Tensor2</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement::Tensor2</qualifiedname>
+        <briefdescription>
+<para>second-order tensor </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="153" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="153" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1afb6c3d9401bce30953567ea53efea254" prot="public" static="no">
+        <type>Fastor::Tensor&lt; double, nDim, nDim, nDim &gt;</type>
+        <definition>using Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement&lt; nDim, nNonlocal &gt;::Tensor3 = Fastor::Tensor&lt; double, nDim, nDim, nDim &gt;</definition>
+        <argsstring></argsstring>
+        <name>Tensor3</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement::Tensor3</qualifiedname>
+        <briefdescription>
+<para>third-order tensor </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="154" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="154" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1ae1b910efbd8ab9aa7b28347ec8ec175d" prot="public" static="no">
+        <type>Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt;</type>
+        <definition>using Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement&lt; nDim, nNonlocal &gt;::Tensor4 = Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt;</definition>
+        <argsstring></argsstring>
+        <name>Tensor4</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement::Tensor4</qualifiedname>
+        <briefdescription>
+<para>fourth-order tensor </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="155" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="155" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1ab69c82e847b014cbbbf20e6eb5cf3a70" prot="public" static="no" mutable="no">
+        <type><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1afb6c3d9401bce30953567ea53efea254" kindref="member">Tensor3</ref></type>
+        <definition>Tensor3 Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement&lt; nDim, nNonlocal &gt;::g</definition>
+        <argsstring></argsstring>
+        <name>g</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement::g</qualifiedname>
+        <initializer>= <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1afb6c3d9401bce30953567ea53efea254" kindref="member">Tensor3</ref>( 0.0 )</initializer>
+        <briefdescription>
+<para><formula id="461">$ g_{ijK} $</formula>, for the forces. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="158" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="158" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1a562e83c377257911bd762d5dba8258a3" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1afb6c3d9401bce30953567ea53efea254" kindref="member">Tensor3</ref> &gt;</type>
+        <definition>std::optional&lt; Tensor3 &gt; Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement&lt; nDim, nNonlocal &gt;::g_withCurrentTangents</definition>
+        <argsstring></argsstring>
+        <name>g_withCurrentTangents</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement::g_withCurrentTangents</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>The same with the tangents of the current state, which the particle stores if the increment is accepted. Only set if the forces take other tangents (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents" kindref="compound">HeldTangents</ref>); otherwise, <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1ab69c82e847b014cbbbf20e6eb5cf3a70" kindref="member">g</ref> is stored. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="161" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="161" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1ae598403b71e65cd8afde96f4d1751297" prot="public" static="no" mutable="no">
+        <type><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1ae1b910efbd8ab9aa7b28347ec8ec175d" kindref="member">Tensor4</ref></type>
+        <definition>Tensor4 Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement&lt; nDim, nNonlocal &gt;::modulus</definition>
+        <argsstring></argsstring>
+        <name>modulus</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement::modulus</qualifiedname>
+        <initializer>= <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1ae1b910efbd8ab9aa7b28347ec8ec175d" kindref="member">Tensor4</ref>( 0.0 )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><formula id="462">$ \mathbb{C}_{ijmM} $</formula>, the modulus:   <formula id="463">$ \partial g_{ijK} / \partial H_{mML} = \mathbb{C}_{ijmM}\,
+\delta_{KL}
+$</formula>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="165" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="165" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1a25f29e4e36ff996c214d4476db0c89f9" prot="public" static="no" mutable="no">
+        <type>std::array&lt; <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1a5c3ebac5864dd899a0e2d1dd0ceb1d9e" kindref="member">Tensor2</ref>, nNonlocal &gt;</type>
+        <definition>std::array&lt; Tensor2, nNonlocal &gt; Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement&lt; nDim, nNonlocal &gt;::dg_dNonlocalGradient</definition>
+        <argsstring></argsstring>
+        <name>dg_dNonlocalGradient</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement::dg_dNonlocalGradient</qualifiedname>
+        <initializer>= <ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1aa8dd661b916fc35c4a4e3a8ff7303058" kindref="member">zeroTensors</ref>&lt; <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1a5c3ebac5864dd899a0e2d1dd0ceb1d9e" kindref="member">Tensor2</ref>, nNonlocal &gt;()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><formula id="464">$ S^K_{ij} $</formula>, for each nonlocal field:  <formula id="465">$ \partial g_{ijL} / \partial (\partial \Delta\bar{N}_K / \partial
+Y_M) = S^K_{ij}\, \delta_{LM} $</formula>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="168" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="168" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1ad71a8f3ae6b342586d9ae150341e3dc8" prot="public" static="no" mutable="no">
+        <type>std::array&lt; <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1afb6c3d9401bce30953567ea53efea254" kindref="member">Tensor3</ref>, nNonlocal &gt;</type>
+        <definition>std::array&lt; Tensor3, nNonlocal &gt; Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement&lt; nDim, nNonlocal &gt;::dg_dNonlocalField</definition>
+        <argsstring></argsstring>
+        <name>dg_dNonlocalField</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement::dg_dNonlocalField</qualifiedname>
+        <initializer>= <ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1aa8dd661b916fc35c4a4e3a8ff7303058" kindref="member">zeroTensors</ref>&lt; <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1afb6c3d9401bce30953567ea53efea254" kindref="member">Tensor3</ref>, nNonlocal &gt;()</initializer>
+        <briefdescription>
+<para><formula id="466">$ \partial g_{ijL} / \partial \Delta\bar{N}_K $</formula>, for each nonlocal field. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="170" column="16" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="170" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1afe291190ff24499222c281299133b1c1" prot="public" static="no" mutable="no">
+        <type><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1a5f812269982ec4a4f6b3cc78483e6bce" kindref="member">Tensor1</ref></type>
+        <definition>Tensor1 Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement&lt; nDim, nNonlocal &gt;::relativeDamageGradient</definition>
+        <argsstring></argsstring>
+        <name>relativeDamageGradient</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement::relativeDamageGradient</qualifiedname>
+        <initializer>= <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1a5f812269982ec4a4f6b3cc78483e6bce" kindref="member">Tensor1</ref>( 0.0 )</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><formula id="467">$ \boldsymbol{q} = \nabla\omega / (1 - \omega) $</formula>, the gradient of the damage relative to the integrity, of a method whose stress gradient contains <formula id="468">$ -\boldsymbol{\tau} \otimes \boldsymbol{q} $</formula>:  <formula id="469">$ \partial g_{ijL} /
+\partial \Delta F_{mM} = -\partial \tau_{ij} / \partial \Delta F_{mM}\, q_L $</formula>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="174" column="13" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="174" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The stress gradient <formula id="126">$ \boldsymbol{g} $</formula> at the end of an increment, and its derivatives for the tangent of the stabilization. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>A method sets <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1ab69c82e847b014cbbbf20e6eb5cf3a70" kindref="member">g</ref> and <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1ae598403b71e65cd8afde96f4d1751297" kindref="member">modulus</ref>, and what else its equation contains: a derivative that is not set is zero. <parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>nDim</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Spatial dimension. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>nNonlocal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of nonlocal fields <formula id="447">$ \bar{N}_K $</formula> the stress depends on. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="151" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="151" bodyend="175"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1ad71a8f3ae6b342586d9ae150341e3dc8" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement</scope><name>dg_dNonlocalField</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1a25f29e4e36ff996c214d4476db0c89f9" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement</scope><name>dg_dNonlocalGradient</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1ab69c82e847b014cbbbf20e6eb5cf3a70" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement</scope><name>g</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1a562e83c377257911bd762d5dba8258a3" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement</scope><name>g_withCurrentTangents</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1ae598403b71e65cd8afde96f4d1751297" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement</scope><name>modulus</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1afe291190ff24499222c281299133b1c1" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement</scope><name>relativeDamageGradient</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1a5f812269982ec4a4f6b3cc78483e6bce" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement</scope><name>Tensor1</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1a5c3ebac5864dd899a0e2d1dd0ceb1d9e" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement</scope><name>Tensor2</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1afb6c3d9401bce30953567ea53efea254" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement</scope><name>Tensor3</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1ae1b910efbd8ab9aa7b28347ec8ec175d" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement</scope><name>Tensor4</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

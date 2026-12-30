@@ -42,7 +42,7 @@ life cycle of a particle") with the same calls, and these do the following.
    it cannot turn inside out.
 
 ``computePhysicsKernelsExplicit(fInt)``
-   Adds nothing on the displacement rows: no stress, no internal force, and for an NSNI or V-NSNI particle no
+   Adds nothing on the displacement rows: no stress, no internal force, and for an NSNI particle no
    stabilization. On the rows of a nonlocal field it adds what an active particle adds, with the local field it had at
    the deactivation,
 
@@ -50,7 +50,7 @@ life cycle of a particle") with the same calls, and these do the following.
 
       f^N_{AK} = \left( T_A\,(\bar{N}_K - L_K) + c_K\,\nabla_X T_A \cdot \nabla_X \bar{N}_K \right) V_0 ,
 
-   and, for a gradient-enhanced particle with V-NSNI, the stabilization of the averaging
+   and, for a gradient-enhanced NSNI particle, the stabilization of the averaging
    :math:`r^{\bar N,\mathrm{stab}}_{AK}` (:doc:`naturallystabilizednodalintegration`).
 
    The particle thus **stays in the nonlocal averaging**. If it left it, the average over the neighborhood would lose

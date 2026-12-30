@@ -1,0 +1,343 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents" kind="class" language="C++" prot="public">
+    <compoundname>Marmot::Discretizations::Meshfree::NSNI::HeldTangents</compoundname>
+    <includes refid="_marmot_n_s_n_i_stored_stress_gradient_8h" local="no">MarmotNSNIStoredStressGradient.h</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Tangents</type>
+      </param>
+      <param>
+        <type>int</type>
+        <declname>positionInState</declname>
+        <defname>positionInState</defname>
+        <defval>0</defval>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1af4a9cbd544407f95d826a07c7490ba5a" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool Marmot::Discretizations::Meshfree::NSNI::HeldTangents&lt; Tangents, positionInState &gt;::_takesCurrentState</definition>
+        <argsstring></argsstring>
+        <name>_takesCurrentState</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::HeldTangents::_takesCurrentState</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+<para>the property &quot;NSNI current tangent&quot; </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="176" column="31" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="176" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1a82149598479741c3b02b89a5a7fb93d5" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool Marmot::Discretizations::Meshfree::NSNI::HeldTangents&lt; Tangents, positionInState &gt;::_holdsAcceptedState</definition>
+        <argsstring></argsstring>
+        <name>_holdsAcceptedState</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::HeldTangents::_holdsAcceptedState</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>whether those of the last accepted state are held </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="177" column="31" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="177" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1ae9016ba3ac7e7308575e6266fe618988" prot="private" static="no" mutable="no">
+        <type>std::optional&lt; Tangents &gt;</type>
+        <definition>std::optional&lt; Tangents &gt; Marmot::Discretizations::Meshfree::NSNI::HeldTangents&lt; Tangents, positionInState &gt;::_held</definition>
+        <argsstring></argsstring>
+        <name>_held</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::HeldTangents::_held</qualifiedname>
+        <briefdescription>
+<para>the held tangents of a state that was evaluated </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="178" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="178" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1a1ffb258956624809e05af2d1fecb68b2" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>static std::vector&lt; std::string &gt; Marmot::Discretizations::Meshfree::NSNI::HeldTangents&lt; Tangents, positionInState &gt;::getPropertyNames</definition>
+        <argsstring>()</argsstring>
+        <name>getPropertyNames</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::HeldTangents::getPropertyNames</qualifiedname>
+        <briefdescription>
+<para>Names of the properties. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>&quot;NSNI current tangent&quot; and &quot;NSNI held tangent&quot;. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="109" column="24" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="109" bodyend="109"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1ad7a004f55c03797a18c41a6c6085ed96" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Marmot::Discretizations::Meshfree::NSNI::HeldTangents&lt; Tangents, positionInState &gt;::setProperty</definition>
+        <argsstring>(const std::string &amp;name, double value, const double *state)</argsstring>
+        <name>setProperty</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::HeldTangents::setProperty</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+<para>Set a property. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Its name. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Its value, see the class. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">state</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The state variables of the method, after the last evaluation; a null pointer if they have not been assigned yet. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>for a value that is not listed there. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>std::logic_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the tangents of the state evaluated last are to be held, but there is no such state. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="120" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="120" bodyend="136"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1afb2e2ea2538dd64ac771c73a8fd0a002" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Marmot::Discretizations::Meshfree::NSNI::HeldTangents&lt; Tangents, positionInState &gt;::checkPropertiesOfImplicitScheme</definition>
+        <argsstring>() const</argsstring>
+        <name>checkPropertiesOfImplicitScheme</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::HeldTangents::checkPropertiesOfImplicitScheme</qualifiedname>
+        <briefdescription>
+<para>Check the properties before an evaluation in the implicit scheme: it takes both tangents. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="139" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="139" bodyend="139"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1a69a67091ff7584d0e7a6f0d4c56e5769" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Marmot::Discretizations::Meshfree::NSNI::HeldTangents&lt; Tangents, positionInState &gt;::checkPropertiesOfExplicitScheme</definition>
+        <argsstring>() const</argsstring>
+        <name>checkPropertiesOfExplicitScheme</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::HeldTangents::checkPropertiesOfExplicitScheme</qualifiedname>
+        <briefdescription>
+<para>Check the properties before an evaluation in the explicit scheme. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::logic_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>for the tangents of the last accepted state. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="145" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="145" bodyend="153"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-static-func">
+      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1a45584828a95cca9a8e8eef5a8e09266b" prot="protected" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Tangents</type>
+        <definition>static Tangents Marmot::Discretizations::Meshfree::NSNI::HeldTangents&lt; Tangents, positionInState &gt;::readTangents</definition>
+        <argsstring>(const double *state)</argsstring>
+        <name>readTangents</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::HeldTangents::readTangents</qualifiedname>
+        <param>
+          <type>const double *</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+<para>The tangents in the state variables of the method. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">state</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The first one. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The tangents. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="157" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="157" bodyend="157"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1a2380a7d16c3cbee2870328b4cc5aa78f" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Marmot::Discretizations::Meshfree::NSNI::HeldTangents&lt; Tangents, positionInState &gt;::forcesTakeCurrentTangents</definition>
+        <argsstring>() const</argsstring>
+        <name>forcesTakeCurrentTangents</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::HeldTangents::forcesTakeCurrentTangents</qualifiedname>
+        <briefdescription>
+<para>Whether the forces take the tangents of the current state. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>False if others are held or chosen. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="160" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="160" bodyend="160"/>
+      </memberdef>
+      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1a5d878eea964a690958ffa8194ba463e1" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Tangents &amp;</type>
+        <definition>const Tangents &amp; Marmot::Discretizations::Meshfree::NSNI::HeldTangents&lt; Tangents, positionInState &gt;::tangentsForForces</definition>
+        <argsstring>(const Tangents &amp;accepted, const Tangents &amp;current) const</argsstring>
+        <name>tangentsForForces</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::HeldTangents::tangentsForForces</qualifiedname>
+        <param>
+          <type>const Tangents &amp;</type>
+          <declname>accepted</declname>
+        </param>
+        <param>
+          <type>const Tangents &amp;</type>
+          <declname>current</declname>
+        </param>
+        <briefdescription>
+<para>The tangents for the forces. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">accepted</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Those of the last accepted state. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">current</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Those of the current state. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>One of the two, or the held ones. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="168" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="168" bodyend="173"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The base class of a method that stores the stress gradient: which tangents of the material the forces of an increment take. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>A material that yields or softens changes its tangents abruptly between loading and unloading. The stress is continuous there, but the stress gradient, and with it the force of the stabilization, jumps with the tangents. Newton&apos;s method can then alternate between two states. Two properties prevent this in the implicit scheme.</para>
+<para>&quot;NSNI current tangent&quot; is set by the user:<itemizedlist>
+<listitem><para>1 (default): the tangents of the current state.</para>
+</listitem><listitem><para>0: those of the last accepted state, for the whole increment. For the implicit scheme only: the explicit one evaluates the forces after the increment was accepted, with the stress gradient that is stored. The tangents are taken as they are, without the rotation and the deformation since then, so the increments have to be small.</para>
+</listitem></itemizedlist>
+</para>
+<para>&quot;NSNI held tangent&quot; is set by a solver that works in passes, while an increment is solved. The tangents are then <emphasis>held</emphasis>, whatever the current state is. The solver renews them from time to time until they are those of the state it has found, and sets the property back to 0 at the end:<itemizedlist>
+<listitem><para>0 (default): none are held;</para>
+</listitem><listitem><para>1: hold those of the last accepted state;</para>
+</listitem><listitem><para>2: hold those of the state evaluated last, which are read from the state variables when the property is set.</para>
+</listitem></itemizedlist>
+</para>
+<para>What is stored for the next increment always follows from the tangents of the current state. <parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Tangents</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The tangents a method takes: a struct with a static member <computeroutput>read( const double* )</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>positionInState</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The position of the tangents of the last accepted state in the state variables of the method. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="106" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" bodystart="106" bodyend="179"/>
+    <listofallmembers>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1ae9016ba3ac7e7308575e6266fe618988" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::HeldTangents</scope><name>_held</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1a82149598479741c3b02b89a5a7fb93d5" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::HeldTangents</scope><name>_holdsAcceptedState</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1af4a9cbd544407f95d826a07c7490ba5a" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::HeldTangents</scope><name>_takesCurrentState</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1a69a67091ff7584d0e7a6f0d4c56e5769" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::HeldTangents</scope><name>checkPropertiesOfExplicitScheme</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1afb2e2ea2538dd64ac771c73a8fd0a002" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::HeldTangents</scope><name>checkPropertiesOfImplicitScheme</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1a2380a7d16c3cbee2870328b4cc5aa78f" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::HeldTangents</scope><name>forcesTakeCurrentTangents</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1a1ffb258956624809e05af2d1fecb68b2" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::HeldTangents</scope><name>getPropertyNames</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1a45584828a95cca9a8e8eef5a8e09266b" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::HeldTangents</scope><name>readTangents</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1ad7a004f55c03797a18c41a6c6085ed96" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::HeldTangents</scope><name>setProperty</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents_1a5d878eea964a690958ffa8194ba463e1" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::NSNI::HeldTangents</scope><name>tangentsForForces</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

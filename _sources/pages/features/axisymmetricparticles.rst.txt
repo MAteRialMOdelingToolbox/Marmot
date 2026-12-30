@@ -12,8 +12,9 @@ particles,
 
    * - Axisymmetric particle
      - Plane-strain twin
-   * - ``GradientEnhancedFiniteStrainSQCNIxVNSNI/Axisymmetric/Quad``
-     - ``GradientEnhancedFiniteStrainSQCNIxVNSNI/PlaneStrain/Quad`` (:doc:`gradientenhancedfinitestrainparticle`)
+   * - ``GradientEnhancedFiniteStrainSQCNIx<Method>/Axisymmetric/Quad``, with ``<Method>`` = ``NSNI``, ``GENSNI``,
+       ``DHNSNI`` or ``VNSNI``
+     - ``GradientEnhancedFiniteStrainSQCNIx<Method>/PlaneStrain/Quad`` (:doc:`gradientenhancedfinitestrainparticle`)
    * - ``DisplacementSQCNI/Axisymmetric/Quad``
      - ``DisplacementSQCNI/PlaneStrain/Quad`` (:doc:`displacementparticle`)
 
@@ -204,8 +205,8 @@ variationally consistent integration for Galerkin meshfree methods*, IJNME 96, 2
 the area term and its cancellation against the smoothed hoop strain, is derived here, for the quadrature written
 above.
 
-The stabilization (V-NSNI)
---------------------------
+The stabilization (NSNI)
+------------------------
 
 The naturally stabilized nodal integration (:doc:`naturallystabilizednodalintegration`) adds the second-order term of
 the Taylor expansion of the integrand about the particle center: for two factors :math:`a`, :math:`b` of the integrand,
@@ -232,7 +233,8 @@ strain. Its second gradients of the shape functions are smoothed over the ring l
 (symmetrized; :math:`\int N_{A,I}\,dA = \oint N_A\,n_I\,ds`), with the Gauss points of the faces. For
 a linear field both terms cancel (:math:`\oint r\,n_J\,ds = \delta_{Jr}A`), so that the stabilization vanishes in the
 patch test, as in plane strain. The stabilization acts on the second gradient of the in-plane displacement, which
-carries every oscillating mode of the nodal integration.
+carries every oscillating mode of the nodal integration. The stress also depends on the hoop stretch; the gradient of
+this stretch is not included in the stress gradient, with any of the methods.
 
 The stabilization of the nonlocal balance is that of the plane particles too, with the ring second moments
 :math:`\boldsymbol M_0`. The gradient of a scalar field has no hoop component, so nothing is missing for the ring; the

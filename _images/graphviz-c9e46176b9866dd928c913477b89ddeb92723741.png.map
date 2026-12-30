@@ -1,0 +1,36 @@
+<map id="%1" name="%1">
+<area shape="rect" id="node1" title="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" alt="" coords="841,5,2076,53"/>
+<area shape="rect" id="node2" title="Marmot/MarmotNSNIStressGradient.h" alt="" coords="1001,101,1396,149"/>
+<area shape="poly" id="edge2" title="include" alt="" coords="1396,53,1278,98,1277,93,1391,55"/>
+<area shape="rect" id="node3" title="Eigen/SVD" alt="" coords="1622,101,1745,149"/>
+<area shape="poly" id="edge4" title="include" alt="" coords="1515,51,1617,95,1611,95,1514,57"/>
+<area shape="rect" id="node5" title="Marmot/MarmotFastorTensorBasics.h" alt="" coords="5,197,389,245"/>
+<area shape="poly" id="edge1" title="include" alt="" coords="1092,54,897,76,697,104,589,124,480,148,294,195,293,190,479,143,588,119,697,99,896,71,1097,54"/>
+<area shape="rect" id="node7" title="Marmot/MarmotUtils.h" alt="" coords="413,197,656,245"/>
+<area shape="poly" id="edge3" title="include" alt="" coords="1133,54,995,76,855,104,786,123,717,146,600,193,598,188,715,141,784,118,854,99,994,71,1139,54"/>
+<area shape="rect" id="node8" title="algorithm" alt="" coords="1769,101,1884,149"/>
+<area shape="poly" id="edge5" title="include" alt="" coords="1567,51,1756,101,1751,100,1566,57"/>
+<area shape="rect" id="node9" title="array" alt="" coords="680,197,752,245"/>
+<area shape="poly" id="edge6" title="include" alt="" coords="1228,54,1107,76,990,104,928,124,868,148,766,196,765,191,866,143,927,119,988,99,1106,71,1222,54"/>
+<area shape="rect" id="node11" title="optional" alt="" coords="1384,197,1482,245"/>
+<area shape="poly" id="edge7" title="include" alt="" coords="1457,52,1440,184,1436,180,1453,56"/>
+<area shape="rect" id="node12" title="stdexcept" alt="" coords="1506,197,1621,245"/>
+<area shape="poly" id="edge8" title="include" alt="" coords="1470,52,1518,148,1541,186,1536,184,1513,151,1467,56"/>
+<area shape="rect" id="node13" title="string" alt="" coords="1644,197,1723,245"/>
+<area shape="poly" id="edge9" title="include" alt="" coords="1477,51,1517,98,1568,147,1634,193,1628,192,1565,151,1513,102,1475,56"/>
+<area shape="rect" id="node14" title="vector" alt="" coords="1747,197,1828,245"/>
+<area shape="poly" id="edge10" title="include" alt="" coords="1496,51,1563,99,1587,125,1612,147,1642,164,1669,174,1735,197,1730,196,1667,179,1640,169,1609,152,1583,128,1559,103,1494,56"/>
+<area shape="rect" id="node4" title="Fastor/Fastor.h" alt="" coords="776,197,941,245"/>
+<area shape="poly" id="edge20" title="include" alt="" coords="1116,150,956,196,955,191,1111,150"/>
+<area shape="poly" id="edge11" title="include" alt="" coords="1001,146,405,200,404,194,1001,140"/>
+<area shape="rect" id="node6" title="Marmot/MarmotJournal.h" alt="" coords="966,197,1231,245"/>
+<area shape="poly" id="edge12" title="include" alt="" coords="1176,149,1135,189,1133,184,1171,151"/>
+<area shape="poly" id="edge13" title="include" alt="" coords="1013,150,672,199,671,194,1008,150"/>
+<area shape="poly" id="edge14" title="include" alt="" coords="1004,147,889,169,767,200,766,194,887,164,998,147"/>
+<area shape="rect" id="node10" title="concepts" alt="" coords="1255,197,1360,245"/>
+<area shape="poly" id="edge15" title="include" alt="" coords="1226,147,1271,188,1266,186,1224,152"/>
+<area shape="poly" id="edge16" title="include" alt="" coords="1257,147,1372,195,1367,194,1256,153"/>
+<area shape="poly" id="edge17" title="include" alt="" coords="1305,147,1494,197,1489,196,1305,153"/>
+<area shape="poly" id="edge18" title="include" alt="" coords="1396,145,1509,165,1633,197,1627,197,1508,170,1396,150"/>
+<area shape="poly" id="edge19" title="include" alt="" coords="1396,137,1557,158,1644,174,1735,198,1729,197,1643,179,1556,163,1396,142"/>
+</map>

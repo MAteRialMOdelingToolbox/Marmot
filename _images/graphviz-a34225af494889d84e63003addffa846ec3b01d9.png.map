@@ -1,0 +1,7 @@
+<map id="%1" name="%1">
+<area shape="rect" id="node1" title="Marmot::Discretizations::Meshfree::NSNI::HeldTangents&lt; Tangents, positionInState &gt;" alt="" coords="202,197,1053,245"/>
+<area shape="rect" id="node2" title="Marmot::Discretizations::Meshfree::NSNI::HeldTangents&lt; TangentsOfStress&lt; nDim, expandsNonlocalFields ? nNonlocal :0 &gt; &gt;" alt="" coords="5,101,1250,149"/>
+<area shape="poly" id="edge1" title="template&#45;instance" alt="" coords="629,148,630,184,625,180,626,152"/>
+<area shape="rect" id="node3" title="Marmot::Discretizations::Meshfree::NSNI::SummedStressGradient&lt; nDim, nNonlocal, expandsNonlocalFields &gt;" alt="" coords="81,5,1174,53"/>
+<area shape="poly" id="edge2" title="public&#45;inheritance" alt="" coords="629,52,630,87,625,84,626,56"/>
+</map>

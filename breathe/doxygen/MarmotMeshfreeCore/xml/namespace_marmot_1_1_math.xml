@@ -284,7 +284,7 @@
 <para>Compute the size of the complete monomial basis of a given order. </para>
         </briefdescription>
         <detaileddescription>
-<para>Computes the size of the H vector based on the completeness order and the dimension, cf. Eq. (3.67) in the book by Belytschko, Chen, Hillman, i.e., the number of monomials <formula id="468">$ \boldsymbol{x}^{\boldsymbol{\alpha}} $</formula> with <formula id="170">$ |\boldsymbol{\alpha}| \le n $</formula> in <formula id="4">$ d $</formula> dimensions, <formula id="469">$ \binom{d + n}{d} $</formula>.</para>
+<para>Computes the size of the H vector based on the completeness order and the dimension, cf. Eq. (3.67) in the book by Belytschko, Chen, Hillman, i.e., the number of monomials <formula id="498">$ \boldsymbol{x}^{\boldsymbol{\alpha}} $</formula> with <formula id="178">$ |\boldsymbol{\alpha}| \le n $</formula> in <formula id="4">$ d $</formula> dimensions, <formula id="499">$ \binom{d + n}{d} $</formula>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">order</parametername>
@@ -298,7 +298,7 @@
 <parametername direction="in">dim</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Spatial dimension <formula id="470">$ d \ge 1 $</formula>. </para>
+<para>Spatial dimension <formula id="500">$ d \ge 1 $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -329,7 +329,7 @@
           <declname>res</declname>
         </param>
         <briefdescription>
-<para>Evaluate the complete monomial basis <formula id="471">$ \boldsymbol{H}(\boldsymbol{x}) $</formula> of order <formula id="87">$ n $</formula> (see <ref refid="class_marmot_1_1_math_1_1_monomial_basis" kindref="compound">MonomialBasis</ref>, which lists its exponents once for many evaluations). </para>
+<para>Evaluate the complete monomial basis <formula id="501">$ \boldsymbol{H}(\boldsymbol{x}) $</formula> of order <formula id="87">$ n $</formula> (see <ref refid="class_marmot_1_1_math_1_1_monomial_basis" kindref="compound">MonomialBasis</ref>, which lists its exponents once for many evaluations). </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -382,10 +382,10 @@
           <declname>res</declname>
         </param>
         <briefdescription>
-<para>Evaluate the gradient <formula id="181">$ \partial \boldsymbol{H} / \partial \boldsymbol{x} $</formula> of the monomial basis (see <ref refid="class_marmot_1_1_math_1_1_monomial_basis" kindref="compound">MonomialBasis</ref>). </para>
+<para>Evaluate the gradient <formula id="189">$ \partial \boldsymbol{H} / \partial \boldsymbol{x} $</formula> of the monomial basis (see <ref refid="class_marmot_1_1_math_1_1_monomial_basis" kindref="compound">MonomialBasis</ref>). </para>
         </briefdescription>
         <detaileddescription>
-<para>Row <formula id="91">$ k $</formula> corresponds to entry <formula id="91">$ k $</formula> of computeMonomialBasis() (same ordering), column <formula id="16">$ i $</formula> to <formula id="483">$ \partial / \partial x_i $</formula>.</para>
+<para>Row <formula id="91">$ k $</formula> corresponds to entry <formula id="91">$ k $</formula> of computeMonomialBasis() (same ordering), column <formula id="16">$ i $</formula> to <formula id="513">$ \partial / \partial x_i $</formula>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">order</parametername>
@@ -407,7 +407,7 @@
 <parametername direction="out">res</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Gradient matrix; must already have the size computeSizeOfMonomialBasisVector( order, d ) <formula id="484">$ \times d $</formula>. </para>
+<para>Gradient matrix; must already have the size computeSizeOfMonomialBasisVector( order, d ) <formula id="514">$ \times d $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>

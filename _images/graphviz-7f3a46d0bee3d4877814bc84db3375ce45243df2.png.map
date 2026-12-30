@@ -1,5 +1,0 @@
-<map id="%1" name="%1">
-<area shape="rect" id="node1" title="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" alt="" coords="7,5,1179,53"/>
-<area shape="rect" id="node2" title="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleSQCNIxNSNI.h" alt="" coords="5,101,1181,149"/>
-<area shape="poly" id="edge1" title="include" alt="" coords="595,67,595,103,591,99,591,71"/>
-</map>
