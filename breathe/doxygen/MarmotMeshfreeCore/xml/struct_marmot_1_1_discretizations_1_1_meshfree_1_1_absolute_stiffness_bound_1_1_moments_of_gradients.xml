@@ -1,0 +1,195 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients" kind="struct" language="C++" prot="private">
+    <compoundname>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::MomentsOfGradients</compoundname>
+    <templateparamlist>
+      <param>
+        <type>int</type>
+        <declname>nComponents</declname>
+        <defname>nComponents</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1a0ddbc08157936a50b6bcb3b1bec1f27a" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound&lt; nDim &gt;::MomentsOfGradients&lt; nComponents &gt;::sumOfNorms</definition>
+        <argsstring></argsstring>
+        <name>sumOfNorms</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::MomentsOfGradients::sumOfNorms</qualifiedname>
+        <initializer>= 0.0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><formula id="265">$ \sum_B w_B \|\boldsymbol{g}_B\| $</formula> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="168" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="168" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1a6ebaa0fb7bedc089db17785922037972" prot="public" static="no" mutable="no">
+        <type>Eigen::Matrix&lt; double, nComponents, nComponents &gt;</type>
+        <definition>Eigen::Matrix&lt; double, nComponents, nComponents &gt; Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound&lt; nDim &gt;::MomentsOfGradients&lt; nComponents &gt;::sumOfOuterProducts</definition>
+        <argsstring></argsstring>
+        <name>sumOfOuterProducts</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::MomentsOfGradients::sumOfOuterProducts</qualifiedname>
+        <initializer>= Eigen::Matrix&lt; double, nComponents, nComponents &gt;::Zero()</initializer>
+        <briefdescription>
+<para><formula id="266">$ \sum_B w_B \boldsymbol{g}_B \boldsymbol{g}_B^T / \|\boldsymbol{g}_B\| $</formula> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="171" column="9" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="171" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1af71e8c5503dc6ee76b7efb82ac4b96be" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>MomentsOfGradients</type>
+        <definition>static MomentsOfGradients Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound&lt; nDim &gt;::MomentsOfGradients&lt; nComponents &gt;::ofNode</definition>
+        <argsstring>(const Eigen::Matrix&lt; double, nComponents, 1 &gt; &amp;g)</argsstring>
+        <name>ofNode</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::MomentsOfGradients::ofNode</qualifiedname>
+        <param>
+          <type>const Eigen::Matrix&lt; double, nComponents, 1 &gt; &amp;</type>
+          <declname>g</declname>
+        </param>
+        <briefdescription>
+<para>The moments of a single node with a weight of one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">g</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The gradient of the node; a zero gradient has zero moments. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The moments. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="178" column="33" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="178" bodyend="185"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1ad0bb8ac22d56dbff9abfc664b4693f45" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound&lt; nDim &gt;::MomentsOfGradients&lt; nComponents &gt;::add</definition>
+        <argsstring>(double w, const MomentsOfGradients &amp;node)</argsstring>
+        <name>add</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::MomentsOfGradients::add</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>w</declname>
+        </param>
+        <param>
+          <type>const MomentsOfGradients &amp;</type>
+          <declname>node</declname>
+        </param>
+        <briefdescription>
+<para>Add the moments of a node with its weight. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">w</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The weight of the node. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">node</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The moments of the node with a weight of one (ofNode()). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="192" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="192" bodyend="196"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1a3ffe97081e6a8b25a0f8683d94278d38" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>nRows</declname>
+            <defname>nRows</defname>
+          </param>
+        </templateparamlist>
+        <type>Eigen::Array&lt; double, nRows, 1 &gt;</type>
+        <definition>Eigen::Array&lt; double, nRows, 1 &gt; Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound&lt; nDim &gt;::MomentsOfGradients&lt; nComponents &gt;::boundOfRows</definition>
+        <argsstring>(const Eigen::Matrix&lt; double, nRows, nComponents &gt; &amp;factors) const</argsstring>
+        <name>boundOfRows</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::MomentsOfGradients::boundOfRows</qualifiedname>
+        <param>
+          <type>const Eigen::Matrix&lt; double, nRows, nComponents &gt; &amp;</type>
+          <declname>factors</declname>
+        </param>
+        <briefdescription>
+<para>The bound  <formula id="267">$ \sqrt{ \sum_B w_B \|\boldsymbol{g}_B\| \; \boldsymbol{b}^T ( \sum_B w_B \boldsymbol{g}_B
+\boldsymbol{g}_B^T / \|\boldsymbol{g}_B\| ) \boldsymbol{b} } $</formula> of  <formula id="268">$ \sum_B w_B |\boldsymbol{b} \cdot
+\boldsymbol{g}_B| $</formula> for all rows of a node at once. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Round-off may leave the square of a vanishing bound slightly negative: it is taken as zero. A factor that is not a number stays one, so that the host notices the broken stiffness. <parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>nRows</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of rows. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">factors</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The gradient factors, row <formula id="16">$ i $</formula> the <formula id="269">$ \boldsymbol{b}^T $</formula> of row <formula id="16">$ i $</formula>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The bounds, one per row. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="209" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="209" bodyend="214"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The weighted moments of the gradients <formula id="261">$ \boldsymbol{g}_B $</formula> of the nodes (or of the symmetric components of their second gradients): what the Cauchy-Schwarz inequality needs of them. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>nComponents</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of components of a gradient. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="167" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="167" bodyend="215"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1ad0bb8ac22d56dbff9abfc664b4693f45" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::MomentsOfGradients</scope><name>add</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1a3ffe97081e6a8b25a0f8683d94278d38" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::MomentsOfGradients</scope><name>boundOfRows</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1af71e8c5503dc6ee76b7efb82ac4b96be" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::MomentsOfGradients</scope><name>ofNode</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1a0ddbc08157936a50b6bcb3b1bec1f27a" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::MomentsOfGradients</scope><name>sumOfNorms</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1a6ebaa0fb7bedc089db17785922037972" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::MomentsOfGradients</scope><name>sumOfOuterProducts</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

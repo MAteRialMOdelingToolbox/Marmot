@@ -14,7 +14,6 @@
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a82f1d4575f5bbebaffe338326a9aa1fe" kind="function"><name>visitShapeFunctions</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a7a8aaba0a83f6ebae0104ecbbb8edd46" kind="function"><name>visitStiffnessOfNode</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a6438468c1194e67fc3b181a5c777b665" kind="function"><name>addBoundOfRowsOfNode</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a86e744b8e76f308c56d4ca15a4f8054d" kind="function"><name>addMoments</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a7088f0fc62fbd5915d747f1117305bdb" kind="function"><name>symmetricComponents</name></member>
   </compound>
   <compound refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_approximation" kind="class"><name>Marmot::Discretizations::Meshfree::Approximation</name>
@@ -439,10 +438,15 @@
   <compound refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments" kind="struct"><name>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::Moments</name>
     <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_1a40c4027c491f00d59583681a50848135" kind="variable"><name>active</name></member>
     <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_1a7d3ddad0d2ab73cdc15e5dfe6aab61c1" kind="variable"><name>sumOfValues</name></member>
-    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_1ac36a591ec74e7ecf83dddb169fdcf43a" kind="variable"><name>sumOfGradientNorms</name></member>
-    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_1a1697ee897fc8e7600508ab27ecd97e0d" kind="variable"><name>gradientMoments</name></member>
-    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_1a27a2fcfa97c244ad542b5ef2d149ff74" kind="variable"><name>sumOfSecondGradientNorms</name></member>
-    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_1a2701e80e2d95a3c657e0ee02e52d428d" kind="variable"><name>secondGradientMoments</name></member>
+    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_1ab9076f3751519f720de66ca2f6ef59e9" kind="variable"><name>ofGradients</name></member>
+    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_1aa1c80ed45888259f205b20bb872ee84b" kind="variable"><name>ofSecondGradients</name></member>
+  </compound>
+  <compound refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients" kind="struct"><name>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::MomentsOfGradients</name>
+    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1a0ddbc08157936a50b6bcb3b1bec1f27a" kind="variable"><name>sumOfNorms</name></member>
+    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1a6ebaa0fb7bedc089db17785922037972" kind="variable"><name>sumOfOuterProducts</name></member>
+    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1af71e8c5503dc6ee76b7efb82ac4b96be" kind="function"><name>ofNode</name></member>
+    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1ad0bb8ac22d56dbff9abfc664b4693f45" kind="function"><name>add</name></member>
+    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1a3ffe97081e6a8b25a0f8683d94278d38" kind="function"><name>boundOfRows</name></member>
   </compound>
   <compound refid="class_marmot_1_1_math_1_1_monomial_basis" kind="class"><name>Marmot::Math::MonomialBasis</name>
     <member refid="class_marmot_1_1_math_1_1_monomial_basis_1a93d49190f015b20fa722feded97a463f" kind="variable"><name>_dim</name></member>

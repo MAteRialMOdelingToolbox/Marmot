@@ -140,7 +140,7 @@
 <para>The stress gradient of the naturally stabilized nodal integration (NSNI): what all methods share. The methods are in <ref refid="_marmot_n_s_n_i_stored_stress_gradient_8h" kindref="compound">MarmotNSNIStoredStressGradient.h</ref> and <ref refid="_marmot_n_s_n_i_viscous_stress_gradient_8h" kindref="compound">MarmotNSNIViscousStressGradient.h</ref>. </para>
     </briefdescription>
     <detaileddescription>
-<para>NSNI adds to the force of a node the second-order term of a Taylor expansion about the particle center, which needs the gradient of the Kirchhoff stress in the particle (ParticleSQCNIxNSNI),   <formula id="445">\[  g_{ijK} = \frac{\partial \tau_{ij}}{\partial Y_K} .
+<para>NSNI adds to the force of a node the second-order term of a Taylor expansion about the particle center, which needs the gradient of the Kirchhoff stress in the particle (ParticleSQCNIxNSNI),   <formula id="446">\[  g_{ijK} = \frac{\partial \tau_{ij}}{\partial Y_K} .
 \]</formula> The methods differ in this gradient only. There is one class per method:<itemizedlist>
 <listitem><para>SummedStressGradient (NSNI, and GE-NSNI with the nonlocal fields) adds up its increments.</para>
 </listitem><listitem><para>DegradedStressGradient (DH-NSNI) adds up those of the effective stress, and applies the damage to the sum.</para>

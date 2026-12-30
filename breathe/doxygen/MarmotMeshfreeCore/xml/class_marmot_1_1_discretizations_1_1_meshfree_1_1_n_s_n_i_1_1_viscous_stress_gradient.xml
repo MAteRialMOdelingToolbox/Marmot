@@ -89,7 +89,7 @@
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient::nStateVars</qualifiedname>
         <initializer>= nDim * nDim * nDim * nDim</initializer>
         <briefdescription>
-<para>The number of own state variables: <formula id="337">$ \mathbb{C}^{+,n} $</formula>, the positive part at the last accepted state. </para>
+<para>The number of own state variables: <formula id="338">$ \mathbb{C}^{+,n} $</formula>, the positive part at the last accepted state. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -153,7 +153,7 @@
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient::_timeOfWave</qualifiedname>
         <initializer>= 0.0</initializer>
         <briefdescription>
-<para><formula id="274">$ h / c $</formula>, from <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1aa8620d4a49e07e76cd6b2b4233146b40" kindref="member">initialize()</ref> </para>
+<para><formula id="275">$ h / c $</formula>, from <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1aa8620d4a49e07e76cd6b2b4233146b40" kindref="member">initialize()</ref> </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -260,7 +260,7 @@
 <parametername direction="in">value</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>&quot;NSNI relaxation time&quot;: the relaxation time <formula id="323">$ \theta $</formula>; 0 switches the stabilization off, and the time derived from the particle is not used any more. &quot;NSNI current tangent&quot;: 1 for the material tangent of the current state, 0 for that of the last accepted state. </para>
+<para>&quot;NSNI relaxation time&quot;: the relaxation time <formula id="324">$ \theta $</formula>; 0 switches the stabilization off, and the time derived from the particle is not used any more. &quot;NSNI current tangent&quot;: 1 for the material tangent of the current state, 0 for that of the last accepted state. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -334,7 +334,7 @@
           <declname>undeformed</declname>
         </param>
         <briefdescription>
-<para>Take the undeformed tangent as the one of the last accepted state, and derive the time <formula id="274">$ h / c $</formula>; it stays zero for a material without a density, which the explicit scheme cannot use. </para>
+<para>Take the undeformed tangent as the one of the last accepted state, and derive the time <formula id="275">$ h / c $</formula>; it stays zero for a material without a density, which the explicit scheme cannot use. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -367,10 +367,10 @@
         <name>relaxationTime</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::ViscousStressGradient::relaxationTime</qualifiedname>
         <briefdescription>
-<para>The relaxation time <formula id="323">$ \theta $</formula>. </para>
+<para>The relaxation time <formula id="324">$ \theta $</formula>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>The time that was set, otherwise <formula id="274">$ h / c $</formula>. </para>
+<para><simplesect kind="return"><para>The time that was set, otherwise <formula id="275">$ h / c $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -393,7 +393,7 @@
           <declname>increment</declname>
         </param>
         <briefdescription>
-<para>The stress gradient <formula id="338">$ \theta / \Delta t\; \mathbb{C}^+ : \boldsymbol{H} $</formula>, with the material tangent that is set (see the class). An increment without time has no rate, and is not damped. </para>
+<para>The stress gradient <formula id="339">$ \theta / \Delta t\; \mathbb{C}^+ : \boldsymbol{H} $</formula>, with the material tangent that is set (see the class). An increment without time has no rate, and is not damped. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -401,7 +401,7 @@
 <parametername direction="inout">state</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The nStateVars state variables: <formula id="337">$ \mathbb{C}^{+,n} $</formula>, replaced by  <formula id="339">$\mathbb{C}^{+,n+1} $</formula>. </para>
+<para>The nStateVars state variables: <formula id="338">$ \mathbb{C}^{+,n} $</formula>, replaced by  <formula id="340">$\mathbb{C}^{+,n+1} $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -426,19 +426,19 @@
 <para>V-NSNI, a stress gradient that follows the rate of the deformation: the stabilization is a damping. </para>
     </briefdescription>
     <detaileddescription>
-<para><formula id="322">\[  \boldsymbol{g}_{n+1} = \frac{\theta}{\Delta t}\, \mathbb{C}^+ : \boldsymbol{H} ,
-\]</formula> with the relaxation time <formula id="323">$ \theta $</formula> and the positive part <formula id="324">$ \mathbb{C}^+ $</formula> of the tangent of the material (<ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a817ee89d935e3fe5f1c9eb9269d5dd52" kindref="member">positivePartOfCurrentTangent()</ref>). Nothing is stored: the stabilization slows a zero-energy mode down, takes energy from it and does not give it back, also when the material softens.</para>
+<para><formula id="323">\[  \boldsymbol{g}_{n+1} = \frac{\theta}{\Delta t}\, \mathbb{C}^+ : \boldsymbol{H} ,
+\]</formula> with the relaxation time <formula id="324">$ \theta $</formula> and the positive part <formula id="325">$ \mathbb{C}^+ $</formula> of the tangent of the material (<ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a817ee89d935e3fe5f1c9eb9269d5dd52" kindref="member">positivePartOfCurrentTangent()</ref>). Nothing is stored: the stabilization slows a zero-energy mode down, takes energy from it and does not give it back, also when the material softens.</para>
 <para><bold>The material tangent.</bold> The property &quot;NSNI current tangent&quot; sets the state it is taken of:<itemizedlist>
-<listitem><para>1 (default), for the explicit scheme: the current state,  <formula id="325">$ \mathbb{C}^+_{ijmM} =
+<listitem><para>1 (default), for the explicit scheme: the current state,  <formula id="326">$ \mathbb{C}^+_{ijmM} =
    \mathbb{C}^{+,n+1}_{ijml}\, \partial Y_M / \partial x_l $</formula>.</para>
-</listitem><listitem><para>0, for the implicit scheme: the last accepted state, <formula id="326">$ \mathbb{C}^+ = \mathbb{C}^{+,n} $</formula> (before the first increment, the undeformed particle). It does not change while Newton&apos;s method iterates.</para>
+</listitem><listitem><para>0, for the implicit scheme: the last accepted state, <formula id="327">$ \mathbb{C}^+ = \mathbb{C}^{+,n} $</formula> (before the first increment, the undeformed particle). It does not change while Newton&apos;s method iterates.</para>
 </listitem></itemizedlist>
 </para>
 <para>The reasons are on the page &quot;Naturally Stabilized Nodal Integration&quot;. The implicit scheme has no default: the property has to be set (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a979abf1136ed8aad5ead06ba20269fba" kindref="member">checkPropertiesOfImplicitScheme()</ref>).</para>
-<para><bold>The relaxation time.</bold> In the explicit scheme, <formula id="327">$ \theta = h / c $</formula> unless it is set, the time a wave takes through the particle: the periods of the zero-energy modes are of this order, so they decay within a few such times for any particle size. The size <formula id="328">$ h = \sqrt{12\, \mathrm{tr}\boldsymbol{M}_0 / (n_\mathrm{dim} V_0)} $</formula> (the edge of a square or a cube) follows from the second moments, the wave speed  <formula id="329">$ c = \sqrt{\max_k (\partial
+<para><bold>The relaxation time.</bold> In the explicit scheme, <formula id="328">$ \theta = h / c $</formula> unless it is set, the time a wave takes through the particle: the periods of the zero-energy modes are of this order, so they decay within a few such times for any particle size. The size <formula id="329">$ h = \sqrt{12\, \mathrm{tr}\boldsymbol{M}_0 / (n_\mathrm{dim} V_0)} $</formula> (the edge of a square or a cube) follows from the second moments, the wave speed  <formula id="330">$ c = \sqrt{\max_k (\partial
 \tau_{kk} / \partial \Delta F_{kk}) / \rho_0} $</formula> from the undeformed tangent.</para>
-<para>The implicit scheme is for loadings that are slow against this time, and with <formula id="327">$ \theta = h / c $</formula> a particle would hardly be stabilized. There, the relaxation time has to be set (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a979abf1136ed8aad5ead06ba20269fba" kindref="member">checkPropertiesOfImplicitScheme()</ref>), in the time unit of the analysis: <formula id="330">$ \theta = \kappa\, (f / E)\, \ell / v $</formula> with <formula id="331">$ \kappa \approx 1 $</formula>, the strength <formula id="332">$ f $</formula>, Young&apos;s modulus <formula id="333">$ E $</formula>, the velocity <formula id="334">$ v $</formula> of the loading and the width <formula id="335">$ \ell $</formula> of the zone in which the deformation localizes. The localized deformation strains this zone at the rate  <formula id="336">$ v / \ell
-$</formula>, and a pattern that grows at the same rate causes a stress of the order of <formula id="332">$ f $</formula>.</para>
+<para>The implicit scheme is for loadings that are slow against this time, and with <formula id="328">$ \theta = h / c $</formula> a particle would hardly be stabilized. There, the relaxation time has to be set (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient_1a979abf1136ed8aad5ead06ba20269fba" kindref="member">checkPropertiesOfImplicitScheme()</ref>), in the time unit of the analysis: <formula id="331">$ \theta = \kappa\, (f / E)\, \ell / v $</formula> with <formula id="332">$ \kappa \approx 1 $</formula>, the strength <formula id="333">$ f $</formula>, Young&apos;s modulus <formula id="334">$ E $</formula>, the velocity <formula id="335">$ v $</formula> of the loading and the width <formula id="336">$ \ell $</formula> of the zone in which the deformation localizes. The localized deformation strains this zone at the rate  <formula id="337">$ v / \ell
+$</formula>, and a pattern that grows at the same rate causes a stress of the order of <formula id="333">$ f $</formula>.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>nDim</parametername>

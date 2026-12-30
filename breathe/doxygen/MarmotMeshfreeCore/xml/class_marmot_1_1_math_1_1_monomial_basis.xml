@@ -98,7 +98,7 @@
 <parametername direction="in">dim</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Spatial dimension <formula id="500">$ d \ge 1 $</formula>. </para>
+<para>Spatial dimension <formula id="501">$ d \ge 1 $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -115,7 +115,7 @@
         <name>size</name>
         <qualifiedname>Marmot::Math::MonomialBasis::size</qualifiedname>
         <briefdescription>
-<para>The number of monomials, <formula id="499">$ \binom{d + n}{d} $</formula>. </para>
+<para>The number of monomials, <formula id="500">$ \binom{d + n}{d} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -195,7 +195,7 @@
 <parametername direction="out">dH_dx</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The gradient, <ref refid="class_marmot_1_1_math_1_1_monomial_basis_1ae861b043a29d1be808ab2d64334edd82" kindref="member">size()</ref> <formula id="514">$ \times d $</formula>: row <formula id="91">$ k $</formula> is entry <formula id="91">$ k $</formula> of the basis, column <formula id="16">$ i $</formula> the derivative with respect to <formula id="515">$ x_i $</formula>. </para>
+<para>The gradient, <ref refid="class_marmot_1_1_math_1_1_monomial_basis_1ae861b043a29d1be808ab2d64334edd82" kindref="member">size()</ref> <formula id="515">$ \times d $</formula>: row <formula id="91">$ k $</formula> is entry <formula id="91">$ k $</formula> of the basis, column <formula id="16">$ i $</formula> the derivative with respect to <formula id="516">$ x_i $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -222,7 +222,7 @@
           <declname>alpha</declname>
         </param>
         <briefdescription>
-<para><formula id="516">$ x^\alpha $</formula>, <formula id="517">$ \alpha \ge 0 $</formula>, by multiplication. </para>
+<para><formula id="517">$ x^\alpha $</formula>, <formula id="518">$ \alpha \ge 0 $</formula>, by multiplication. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -255,7 +255,7 @@
           <declname>exponents</declname>
         </param>
         <briefdescription>
-<para>List the exponents of the coordinates <formula id="518">$ 1, \dots, $</formula> <computeroutput>dim</computeroutput> of all monomials of total degree <formula id="213">$ \le $</formula> <computeroutput>order</computeroutput>, from entry <computeroutput>entry</computeroutput> on: the exponent of coordinate <computeroutput>dim</computeroutput> varies slowest, the lower coordinates are listed recursively. </para>
+<para>List the exponents of the coordinates <formula id="519">$ 1, \dots, $</formula> <computeroutput>dim</computeroutput> of all monomials of total degree <formula id="213">$ \le $</formula> <computeroutput>order</computeroutput>, from entry <computeroutput>entry</computeroutput> on: the exponent of coordinate <computeroutput>dim</computeroutput> varies slowest, the lower coordinates are listed recursively. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -287,7 +287,7 @@
 <parametername direction="inout">exponents</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Entry <formula id="519">$ k\, d + j $</formula>: the exponent of coordinate <formula id="520">$ j $</formula> in monomial <formula id="91">$ k $</formula>. </para>
+<para>Entry <formula id="520">$ k\, d + j $</formula>: the exponent of coordinate <formula id="521">$ j $</formula> in monomial <formula id="91">$ k $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -299,12 +299,12 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>The complete monomial basis <formula id="501">$ \boldsymbol{H}(\boldsymbol{x}) $</formula> of order <formula id="87">$ n $</formula> in <formula id="4">$ d $</formula> dimensions, as the list of the factors of its entries. </para>
+<para>The complete monomial basis <formula id="502">$ \boldsymbol{H}(\boldsymbol{x}) $</formula> of order <formula id="87">$ n $</formula> in <formula id="4">$ d $</formula> dimensions, as the list of the factors of its entries. </para>
     </briefdescription>
     <detaileddescription>
-<para>The entries are all monomials <formula id="502">$ x_1^{\alpha_1} \cdots x_d^{\alpha_d} $</formula> with <formula id="503">$ \alpha_1 + \dots + \alpha_d \le n $</formula>, ordered with the exponent of the last coordinate varying slowest and that of the first coordinate fastest. For example, in 2D with <formula id="504">$ n = 2 $</formula>: <formula id="505">$ \boldsymbol{H} = [1,\ x_1,\ x_1^2,\ x_2,\ x_1 x_2,\ x_2^2]^T $</formula>; in 3D with <formula id="506">$ n = 1 $</formula>: <formula id="507">$ \boldsymbol{H} = [1,\ x_1,\ x_2,\ x_3]^T $</formula>. The first entry is always <formula id="32">$ 1 $</formula>.</para>
-<para>The exponents <formula id="508">$ \boldsymbol{\alpha} $</formula> of every entry are listed once, at construction, as the factors <formula id="509">$ x_j^{\alpha_{kj}} $</formula> of nonzero exponent of each entry; an evaluation is then the product of the powers,  <formula id="510">$H_k = \prod_j x_j^{\alpha_{kj}} $</formula>, and its gradient that product with the factor of coordinate <formula id="16">$ i $</formula> replaced by its derivative,  <formula id="511">$ \partial H_k / \partial x_i = \alpha_{ki}\, x_i^{\alpha_{ki} - 1} \prod_{j \neq i}
-x_j^{\alpha_{kj}} $</formula>. The powers are formed by multiplication, and the factors are multiplied in the order of the coordinates. Only the coordinates of nonzero exponent are factors of an entry: a factor <formula id="512">$ x_j^0 = 1 $</formula> would not change the product, and the derivative with respect to a coordinate that is not a factor is zero. Most exponents of a low-order basis are zero, e.g. all but three of the twelve of the linear basis in 3D. </para>
+<para>The entries are all monomials <formula id="503">$ x_1^{\alpha_1} \cdots x_d^{\alpha_d} $</formula> with <formula id="504">$ \alpha_1 + \dots + \alpha_d \le n $</formula>, ordered with the exponent of the last coordinate varying slowest and that of the first coordinate fastest. For example, in 2D with <formula id="505">$ n = 2 $</formula>: <formula id="506">$ \boldsymbol{H} = [1,\ x_1,\ x_1^2,\ x_2,\ x_1 x_2,\ x_2^2]^T $</formula>; in 3D with <formula id="507">$ n = 1 $</formula>: <formula id="508">$ \boldsymbol{H} = [1,\ x_1,\ x_2,\ x_3]^T $</formula>. The first entry is always <formula id="32">$ 1 $</formula>.</para>
+<para>The exponents <formula id="509">$ \boldsymbol{\alpha} $</formula> of every entry are listed once, at construction, as the factors <formula id="510">$ x_j^{\alpha_{kj}} $</formula> of nonzero exponent of each entry; an evaluation is then the product of the powers,  <formula id="511">$H_k = \prod_j x_j^{\alpha_{kj}} $</formula>, and its gradient that product with the factor of coordinate <formula id="16">$ i $</formula> replaced by its derivative,  <formula id="512">$ \partial H_k / \partial x_i = \alpha_{ki}\, x_i^{\alpha_{ki} - 1} \prod_{j \neq i}
+x_j^{\alpha_{kj}} $</formula>. The powers are formed by multiplication, and the factors are multiplied in the order of the coordinates. Only the coordinates of nonzero exponent are factors of an entry: a factor <formula id="513">$ x_j^0 = 1 $</formula> would not change the product, and the derivative with respect to a coordinate that is not a factor is zero. Most exponents of a low-order basis are zero, e.g. all but three of the twelve of the linear basis in 3D. </para>
     </detaileddescription>
     <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMonomialBasisFunctions.h" line="78" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotMonomialBasisFunctions.h" bodystart="78" bodyend="186"/>
     <listofallmembers>

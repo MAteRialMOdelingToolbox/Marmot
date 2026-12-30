@@ -55,7 +55,7 @@
         <name>dTau_dDeltaF</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::TangentsOfStress::dTau_dDeltaF</qualifiedname>
         <briefdescription>
-<para><formula id="301">$ \partial \tau_{ij} / \partial \Delta F_{mM} $</formula> </para>
+<para><formula id="302">$ \partial \tau_{ij} / \partial \Delta F_{mM} $</formula> </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -70,7 +70,7 @@
         <name>dTau_dN</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::TangentsOfStress::dTau_dN</qualifiedname>
         <briefdescription>
-<para><formula id="302">$ \partial \tau_{ij} / \partial \bar{N}_K $</formula> </para>
+<para><formula id="303">$ \partial \tau_{ij} / \partial \bar{N}_K $</formula> </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

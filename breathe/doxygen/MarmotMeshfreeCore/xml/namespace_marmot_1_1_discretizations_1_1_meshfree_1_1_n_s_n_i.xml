@@ -79,7 +79,7 @@
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::stressGradientName</qualifiedname>
         <initializer>= &quot;NSNI stress gradient&quot;</initializer>
         <briefdescription>
-<para>Name of the state of the stress gradient, <formula id="448">$ \partial \tau_{ij} / \partial x_k $</formula>. </para>
+<para>Name of the state of the stress gradient, <formula id="449">$ \partial \tau_{ij} / \partial x_k $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -829,7 +829,7 @@ F_{\theta\theta} / \bar r $</formula> (<ref refid="struct_marmot_1_1_discretizat
           <declname>F</declname>
         </param>
         <briefdescription>
-<para>The rotation of the polar decomposition, <formula id="282">$ \boldsymbol{F} = \boldsymbol{R}\,\boldsymbol{U} $</formula>. </para>
+<para>The rotation of the polar decomposition, <formula id="283">$ \boldsymbol{F} = \boldsymbol{R}\,\boldsymbol{U} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -850,7 +850,7 @@ F_{\theta\theta} / \bar r $</formula> (<ref refid="struct_marmot_1_1_discretizat
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><formula id="283">$ \boldsymbol{R} $</formula>. </para>
+<simplesect kind="return"><para><formula id="284">$ \boldsymbol{R} $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -880,7 +880,7 @@ F_{\theta\theta} / \bar r $</formula> (<ref refid="struct_marmot_1_1_discretizat
           <declname>dx_dY</declname>
         </param>
         <briefdescription>
-<para>A stored stress gradient, rotated with the increment, <formula id="284">$ \Delta R_{ik}\, g_{klK}\, \Delta R_{jl} $</formula>. </para>
+<para>A stored stress gradient, rotated with the increment, <formula id="285">$ \Delta R_{ik}\, g_{klK}\, \Delta R_{jl} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -905,7 +905,7 @@ F_{\theta\theta} / \bar r $</formula> (<ref refid="struct_marmot_1_1_discretizat
 <parametername direction="in">dx_dY</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The deformation gradient of the increment; its rotation (<ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a96532c211d3b639165048bfd540da150" kindref="member">rotationOf()</ref>) is  <formula id="285">$ \Delta\boldsymbol{R}
+<para>The deformation gradient of the increment; its rotation (<ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a96532c211d3b639165048bfd540da150" kindref="member">rotationOf()</ref>) is  <formula id="286">$ \Delta\boldsymbol{R}
 $</formula>. </para>
 </parameterdescription>
 </parameteritem>
@@ -943,8 +943,8 @@ $</formula>. </para>
 <para>The positive part of the material tangent, in the current configuration: the part that dissipates. </para>
         </briefdescription>
         <detaileddescription>
-<para>The material gives its tangent with respect to the increment <formula id="315">$ \Delta\boldsymbol{F} $</formula> from the last accepted configuration. With respect to a further increment <formula id="316">$ \Delta\boldsymbol{F}&apos; $</formula> from the current one, it is  <formula id="317">$ \partial \tau_{ij} / \partial \Delta F&apos;_{mL} = \partial \tau_{ij} / \partial \Delta F_{mM}\, \Delta F_{LM}
-$</formula>. A damping with this modulus has the power  <formula id="318">$\dot{H}_{jiK}\, M_{KL}\, \partial \tau_{ij} / \partial \Delta F&apos;_{mM}\, \dot{H}_{mML} $</formula>, a quadratic form of the second gradient of the velocity <formula id="319">$ \dot{\boldsymbol{H}} $</formula>. It is not negative for the tangent whose symmetric part, as a matrix of the pairs <formula id="320">$ (j, i) $</formula> and <formula id="321">$ (m, M) $</formula>, has no negative eigenvalues: this function sets them to zero. A softening material has some; a stable material with a symmetric tangent has none and keeps it. <parameterlist kind="templateparam"><parameteritem>
+<para>The material gives its tangent with respect to the increment <formula id="316">$ \Delta\boldsymbol{F} $</formula> from the last accepted configuration. With respect to a further increment <formula id="317">$ \Delta\boldsymbol{F}&apos; $</formula> from the current one, it is  <formula id="318">$ \partial \tau_{ij} / \partial \Delta F&apos;_{mL} = \partial \tau_{ij} / \partial \Delta F_{mM}\, \Delta F_{LM}
+$</formula>. A damping with this modulus has the power  <formula id="319">$\dot{H}_{jiK}\, M_{KL}\, \partial \tau_{ij} / \partial \Delta F&apos;_{mM}\, \dot{H}_{mML} $</formula>, a quadratic form of the second gradient of the velocity <formula id="320">$ \dot{\boldsymbol{H}} $</formula>. It is not negative for the tangent whose symmetric part, as a matrix of the pairs <formula id="321">$ (j, i) $</formula> and <formula id="322">$ (m, M) $</formula>, has no negative eigenvalues: this function sets them to zero. A softening material has some; a stable material with a symmetric tangent has none and keeps it. <parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>nDim</parametername>
 </parameternamelist>
@@ -966,7 +966,7 @@ $</formula>. A damping with this modulus has the power  <formula id="318">$\dot{
 <parametername direction="in">dx_dY</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The deformation gradient of the increment, <formula id="315">$ \Delta\boldsymbol{F} $</formula>. </para>
+<para>The deformation gradient of the increment, <formula id="316">$ \Delta\boldsymbol{F} $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>

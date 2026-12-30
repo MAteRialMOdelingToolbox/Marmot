@@ -248,7 +248,7 @@
         <qualifiedname>Marmot::Discretizations::Meshfree::ParticleSQCNIxNSNI::_secondMoments_Undeformed</qualifiedname>
         <initializer>= secondMomentsOfUndeformedGeometry()</initializer>
         <briefdescription>
-<para><formula id="450">$ \boldsymbol{M}_0 $</formula> </para>
+<para><formula id="451">$ \boldsymbol{M}_0 $</formula> </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -281,7 +281,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><formula id="482">$ \partial^2 N_B / \partial Y_I\, \partial Y_J $</formula>. </para>
+<simplesect kind="return"><para><formula id="483">$ \partial^2 N_B / \partial Y_I\, \partial Y_J $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -304,7 +304,7 @@
           <declname>dT</declname>
         </param>
         <briefdescription>
-<para>The stress gradient at the end of the increment, <formula id="486">$ \boldsymbol{g}_{n+1} $</formula>, and the work of the stabilization, from the state variables of the last accepted state; they are replaced by those at the end. </para>
+<para>The stress gradient at the end of the increment, <formula id="487">$ \boldsymbol{g}_{n+1} $</formula>, and the work of the stabilization, from the state variables of the last accepted state; they are replaced by those at the end. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -345,7 +345,7 @@
           <declname>dY_dx</declname>
         </param>
         <briefdescription>
-<para>The internal force of node <computeroutput>A:</computeroutput> that of the base class and <formula id="484">$ D_{iK}\, g_{ijK} $</formula>. </para>
+<para>The internal force of node <computeroutput>A:</computeroutput> that of the base class and <formula id="485">$ D_{iK}\, g_{ijK} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -551,9 +551,9 @@
           <declname>dY_dx</declname>
         </param>
         <briefdescription>
-<para>The moment-weighted second gradient   <formula id="483">$ D_{iK} = \partial^2 T_A / \partial x_i \partial Y_L\; M^Y_{LK} /
+<para>The moment-weighted second gradient   <formula id="484">$ D_{iK} = \partial^2 T_A / \partial x_i \partial Y_L\; M^Y_{LK} /
 J_Y
-$</formula> of the test function of node <computeroutput>A:</computeroutput> its force is <formula id="484">$ D_{iK}\, g_{ijK} $</formula>. </para>
+$</formula> of the test function of node <computeroutput>A:</computeroutput> its force is <formula id="485">$ D_{iK}\, g_{ijK} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -592,7 +592,7 @@ $</formula> of the test function of node <computeroutput>A:</computeroutput> its
           <declname>dQ</declname>
         </param>
         <briefdescription>
-<para>The second gradient of the displacement increment,  <formula id="485">$ H_{iJK} = \Delta q_{Bi}\, \partial^2 N_B / \partial
+<para>The second gradient of the displacement increment,  <formula id="486">$ H_{iJK} = \Delta q_{Bi}\, \partial^2 N_B / \partial
 Y_J \partial Y_K $</formula>. </para>
         </briefdescription>
         <detaileddescription>
@@ -623,7 +623,7 @@ Y_J \partial Y_K $</formula>. </para>
 <para>The damage of the material in the current state, its state <computeroutput>omega</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para><formula id="292">$ \omega $</formula>. </para>
+<para><simplesect kind="return"><para><formula id="293">$ \omega $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -711,7 +711,7 @@ Y_J \partial Y_K $</formula>. </para>
 <parametername direction="in">dx_dY</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><formula id="315">$ \Delta\boldsymbol{F} $</formula>. </para>
+<para><formula id="316">$ \Delta\boldsymbol{F} $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -1124,17 +1124,17 @@ Y_J \partial Y_K $</formula>. </para>
 <para>An SQCNI (or SNNI) particle with a naturally stabilized nodal integration of its momentum balance. </para>
     </briefdescription>
     <detaileddescription>
-<para>Nodal integration evaluates the stress at one point per particle and does not see deformations whose gradient vanishes there. The stabilization expands the integrand of the internal force about the particle center, and keeps the second-order term of the integral over the particle. It adds to the internal force of node <formula id="1">$ A $</formula> of the SQCNI particle    <formula id="475">\[  f^\mathrm{stab}_{Aj} = \frac{\partial^2 T_A}{\partial x_i\, \partial Y_L}\, \frac{M^Y_{LK}}{J_Y}\, g_{ijK} ,
+<para>Nodal integration evaluates the stress at one point per particle and does not see deformations whose gradient vanishes there. The stabilization expands the integrand of the internal force about the particle center, and keeps the second-order term of the integral over the particle. It adds to the internal force of node <formula id="1">$ A $</formula> of the SQCNI particle    <formula id="476">\[  f^\mathrm{stab}_{Aj} = \frac{\partial^2 T_A}{\partial x_i\, \partial Y_L}\, \frac{M^Y_{LK}}{J_Y}\, g_{ijK} ,
   \qquad g_{ijK} = \frac{\partial \tau_{ij}}{\partial Y_K} ,
-\]</formula> with the second moments   <formula id="476">$ \boldsymbol{M}^Y = J_Y\, \boldsymbol{F}_n\, \boldsymbol{M}_0\,
+\]</formula> with the second moments   <formula id="477">$ \boldsymbol{M}^Y = J_Y\, \boldsymbol{F}_n\, \boldsymbol{M}_0\,
 \boldsymbol{F}_n^\mathsf{T}
-$</formula> of the particle domain about its center and <formula id="477">$ J_Y = \det\boldsymbol{F}_n $</formula>. The second gradients of the shape functions are smoothed like the first ones, from the gradients at the faces of the smoothing domain (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_section_integrals_1a503ca4dcf480f157155fb6da5f9d5082" kindref="member">ParticleSectionIntegrals::smoothShapeFunctionGradients()</ref>), and symmetrized. The test functions take the second gradients of the trial functions, which VCI does not correct.</para>
+$</formula> of the particle domain about its center and <formula id="478">$ J_Y = \det\boldsymbol{F}_n $</formula>. The second gradients of the shape functions are smoothed like the first ones, from the gradients at the faces of the smoothing domain (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_section_integrals_1a503ca4dcf480f157155fb6da5f9d5082" kindref="member">ParticleSectionIntegrals::smoothShapeFunctionGradients()</ref>), and symmetrized. The test functions take the second gradients of the trial functions, which VCI does not correct.</para>
 <para><bold>The method is the stress gradient</bold> <formula id="126">$ \boldsymbol{g} $</formula>, the template parameter <computeroutput>StressGradient:</computeroutput> <ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1abe4ab99874e340d1b068dbcff75c2f5f" kindref="member">NSNI::SummedStressGradientOfDeformation</ref> (<ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kindref="compound">NSNI</ref>), <ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a3f87d061fc7bdad36e83e2b5d2db38a5" kindref="member">NSNI::SummedStressGradientOfAllFields</ref> (GE-NSNI), <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_degraded_stress_gradient" kindref="compound">NSNI::DegradedStressGradient</ref> (DH-NSNI) or <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_viscous_stress_gradient" kindref="compound">NSNI::ViscousStressGradient</ref> (V-NSNI), see <ref refid="_marmot_n_s_n_i_stress_gradient_8h" kindref="compound">MarmotNSNIStressGradient.h</ref>. This class integrates it, for every particle family alike: the base class <computeroutput>SQCNIParticle</computeroutput> interpolates the increment, evaluates its material point and assembles the nodes, and calls <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a361e87d94ef752d33817b3e7cc7ad497" kindref="member">evaluateStabilization()</ref>, <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1acc342c8202052f20276bca3664e1c7d3" kindref="member">internalForceOfNode()</ref> and <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a211bac35f4e30ff3dd101df2f3ac490e" kindref="member">addStiffnessOfNode()</ref> in between. This class stabilizes the displacement only; the rows of other fields are those of the base class. A derived particle may stabilize them as well (GradientEnhancedFiniteStrainParticleSQCNIxNSNI).</para>
-<para><bold>Tangent.</bold> It contains the derivatives of the stabilization with respect to the second gradient of the increment, through <formula id="478">$ \partial\boldsymbol{Y}/\partial\boldsymbol{x} $</formula>, and those the stress gradient gives for the nonlocal fields. The derivatives of the tangents of the material in the stress gradient are omitted, since the material interface does not provide them. Nothing is omitted there if these tangents are fixed: those of the last accepted state, or held ones (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents" kindref="compound">NSNI::HeldTangents</ref>). The derivative of the rotation of a stored stress gradient is always omitted.</para>
-<para><bold>Lumped momentum</bold> (explicit scheme). The expansion adds  <formula id="479">$ \rho_0\, \partial v_i/\partial Y_J\, M^Y_{JK}\,
+<para><bold>Tangent.</bold> It contains the derivatives of the stabilization with respect to the second gradient of the increment, through <formula id="479">$ \partial\boldsymbol{Y}/\partial\boldsymbol{x} $</formula>, and those the stress gradient gives for the nonlocal fields. The derivatives of the tangents of the material in the stress gradient are omitted, since the material interface does not provide them. Nothing is omitted there if these tangents are fixed: those of the last accepted state, or held ones (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents" kindref="compound">NSNI::HeldTangents</ref>). The derivative of the rotation of a stored stress gradient is always omitted.</para>
+<para><bold>Lumped momentum</bold> (explicit scheme). The expansion adds  <formula id="480">$ \rho_0\, \partial v_i/\partial Y_J\, M^Y_{JK}\,
 \partial T_A/\partial Y_K / J_Y $</formula>.</para>
-<para><bold>State variables</bold>, after those of the base class: <computeroutput><ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kindref="compound">NSNI</ref> stress gradient</computeroutput>,  <formula id="480">$ \partial \tau_{ij} / \partial x_k
-$</formula> at the index <formula id="481">$ k + n_\mathrm{dim} (j + n_\mathrm{dim} i) $</formula>; <computeroutput><ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kindref="compound">NSNI</ref> work</computeroutput>, the work of the stabilization forces summed over the increments, with the mean of the forces at both ends of an increment; those of the stress gradient, see its class.</para>
+<para><bold>State variables</bold>, after those of the base class: <computeroutput><ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kindref="compound">NSNI</ref> stress gradient</computeroutput>,  <formula id="481">$ \partial \tau_{ij} / \partial x_k
+$</formula> at the index <formula id="482">$ k + n_\mathrm{dim} (j + n_\mathrm{dim} i) $</formula>; <computeroutput><ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kindref="compound">NSNI</ref> work</computeroutput>, the work of the stabilization forces summed over the increments, with the mean of the forces at both ends of an increment; those of the stress gradient, see its class.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>SQCNIParticle</parametername>

@@ -153,7 +153,7 @@
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::DegradedStressGradient::effectiveStressGradientName</qualifiedname>
         <initializer>= &quot;NSNI effective stress gradient&quot;</initializer>
         <briefdescription>
-<para>Name of the state of the gradient of the effective stress, <formula id="305">$ \partial \bar\tau_{ij} / \partial x_k $</formula>. </para>
+<para>Name of the state of the gradient of the effective stress, <formula id="306">$ \partial \bar\tau_{ij} / \partial x_k $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -342,16 +342,16 @@
 <para>DH-NSNI, the degraded history of the effective stress gradient: a stored stress gradient for materials that soften by damage. </para>
     </briefdescription>
     <detaileddescription>
-<para>The stress of such a material is <formula id="291">$ \boldsymbol{\tau} = (1 - \omega)\, \bar{\boldsymbol{\tau}} $</formula>, with the damage <formula id="292">$ \omega $</formula> and the effective stress <formula id="293">$ \bar{\boldsymbol{\tau}} $</formula>, which does not soften. The stress gradient is built in the same way. The gradient <formula id="294">$ \bar{\boldsymbol{g}} $</formula> of the effective stress is stored as in <ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kindref="compound">NSNI</ref>, and the damage is applied with its current value (product rule):      <formula id="295">\begin{align*}  \bar{\boldsymbol{g}}_{n+1} &amp;= \Delta\boldsymbol{R}\, \bar{\boldsymbol{g}}_n\, \Delta\boldsymbol{R}^\mathsf{T} +
+<para>The stress of such a material is <formula id="292">$ \boldsymbol{\tau} = (1 - \omega)\, \bar{\boldsymbol{\tau}} $</formula>, with the damage <formula id="293">$ \omega $</formula> and the effective stress <formula id="294">$ \bar{\boldsymbol{\tau}} $</formula>, which does not soften. The stress gradient is built in the same way. The gradient <formula id="295">$ \bar{\boldsymbol{g}} $</formula> of the effective stress is stored as in <ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kindref="compound">NSNI</ref>, and the damage is applied with its current value (product rule):      <formula id="296">\begin{align*}  \bar{\boldsymbol{g}}_{n+1} &amp;= \Delta\boldsymbol{R}\, \bar{\boldsymbol{g}}_n\, \Delta\boldsymbol{R}^\mathsf{T} +
   \frac{\partial \bar{\boldsymbol{\tau}}}{\partial \Delta\boldsymbol{F}} : \boldsymbol{H} , &amp;
   \boldsymbol{g}_{n+1} &amp;= (1 - \omega)\, \bar{\boldsymbol{g}}_{n+1} - \bar{\boldsymbol{\tau}} \otimes \sum_K
   \frac{\partial \omega}{\partial \bar{N}_K}\, \frac{\partial \bar{N}_K}{\partial \boldsymbol{Y}} .
 \end{align*}</formula> The second term takes the gradient of the nonlocal field itself, not of its increment, so nothing that depends on the damage is added up: with growing damage, the stress gradient vanishes together with the stress. It has no parameter. Without damage, it is <ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kindref="compound">NSNI</ref> (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_summed_stress_gradient" kindref="compound">SummedStressGradient</ref>), with the same limits for a material that yields.</para>
-<para><bold>The material</bold> has to offer its damage as the state <computeroutput>omega</computeroutput>, and the damage has to depend on the deformation through the nonlocal fields only. The method then needs no more than the tangents every gradient-enhanced material gives:  <formula id="296">$ \partial \bar{\boldsymbol{\tau}} / \partial \Delta\boldsymbol{F} = (\partial \boldsymbol{\tau} /
-\partial \Delta\boldsymbol{F}) / (1 - \omega) $</formula>, and from  <formula id="297">$ \partial \boldsymbol{\tau} / \partial \bar{N}_K =
--r_K\, \boldsymbol{\tau} $</formula> the relative derivative  <formula id="298">$ r_K = (\partial\omega / \partial \bar{N}_K) / (1 - \omega)
-$</formula>. While the damage does not grow, the material gives <formula id="299">$ r_K = 0 $</formula>, and the second term is zero.</para>
-<para>The tangent of the effective stress and <formula id="300">$ r_K $</formula> can be held in the passes of an implicit increment (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents" kindref="compound">HeldTangents</ref>). The stress and the damage are always the current ones.</para>
+<para><bold>The material</bold> has to offer its damage as the state <computeroutput>omega</computeroutput>, and the damage has to depend on the deformation through the nonlocal fields only. The method then needs no more than the tangents every gradient-enhanced material gives:  <formula id="297">$ \partial \bar{\boldsymbol{\tau}} / \partial \Delta\boldsymbol{F} = (\partial \boldsymbol{\tau} /
+\partial \Delta\boldsymbol{F}) / (1 - \omega) $</formula>, and from  <formula id="298">$ \partial \boldsymbol{\tau} / \partial \bar{N}_K =
+-r_K\, \boldsymbol{\tau} $</formula> the relative derivative  <formula id="299">$ r_K = (\partial\omega / \partial \bar{N}_K) / (1 - \omega)
+$</formula>. While the damage does not grow, the material gives <formula id="300">$ r_K = 0 $</formula>, and the second term is zero.</para>
+<para>The tangent of the effective stress and <formula id="301">$ r_K $</formula> can be held in the passes of an implicit increment (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_held_tangents" kindref="compound">HeldTangents</ref>). The stress and the damage are always the current ones.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>nDim</parametername>
