@@ -6,6 +6,7 @@
 #include <cstdio>
 #include <fstream>
 #include <limits>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -631,6 +632,19 @@ void testCharacteristicElementLengthIsAssigned()
                                .characteristicElementLength == 1.0,
                            "the default characteristic element length must be 1 in " +
                              std::string( __PRETTY_FUNCTION__ ) );
+
+  // the probe, as the solver creates it through the factory, is a complete material
+  {
+    double                                                     property = 0.0;
+    std::unique_ptr< Marmot::Materials::MaterialFiniteStrain > probe(
+      Marmot::Registry::MaterialFiniteStrainFactory::createMaterial( "TESTLENGTHSCALEDFINITESTRAIN",
+                                                                     &property,
+                                                                     1,
+                                                                     1 ) );
+    throwExceptionOnFailure( probe && probe->getDensity( nullptr ) == 1.0,
+                             "the length-scaled test material must be registered, with density 1, in " +
+                               std::string( __PRETTY_FUNCTION__ ) );
+  }
 
   // the default options, then a length of 2.5
   for ( const double length : { 1.0, 2.5 } ) {
