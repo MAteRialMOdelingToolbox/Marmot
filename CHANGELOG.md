@@ -601,8 +601,12 @@ All notable changes to Marmot are documented in this file. The format follows
 ### Fixed
 - **Results** GCC 15 reported 106 warnings from Eigen and Fastor headers on a Release build of all modules (`-Warray-bounds`,
   `-Wmaybe-uninitialized`), all false positives; one remains. The reduced stress states (`condense()`,
-  `computeReducedStress()`, `freeStrainSensitivity()`) and `semiImplicitEuler()` multiply with the pseudo-inverse or
-  the inverse of their decomposition instead of solving with it, which is the same up to rounding; the finite-strain
+  `computeReducedStress()`, `freeStrainSensitivity()`) multiply with the pseudo-inverse of their decomposition instead
+  of solving with it, refined twice (`ReducedStress::solveWithPseudoInverse()`, new), which is as accurate as the solve
+  also for a singular C_ff that is ill-conditioned on its range; `semiImplicitEuler()` multiplies with the inverse of
+  its decomposition, the same up to rounding. `condense()` checks that C_fp lies in the range of a singular C_ff with
+  the residual of the condensation instead of with the projector `I - C_ff C_ff^+`, whose rounding error exceeded
+  consistencyTolerance for such a C_ff and rejected consistent tangents. The finite-strain
   displacement elements copy their shape functions with the new `copyEigenToFastor()` and
   `copyEigenVectorToFastor()` instead of the constructors of `Fastor::Tensor`.
 - **Results** `J2()`, `J3()` and `J2Strain()` are computed from the deviator (`Voigt::deviatoricPart()`, new). Near the

@@ -123,6 +123,36 @@ namespace Marmot::ContinuumMechanics {
     };
 
     /**
+     * @brief Solves \f$\mathbf{A}\mathbf{X} = \mathbf{B}\f$ in the least-squares, minimum-norm sense with the
+     * pseudo-inverse of a complete orthogonal decomposition of \f$\mathbf{A}\f$, refined twice.
+     * @details The product with the pseudo-inverse replaces CompleteOrthogonalDecomposition::solve(), which GCC 15
+     * reports false -Warray-bounds warnings for. Alone, the product is not backward stable: if \f$\mathbf{A}\f$ is
+     * singular and ill-conditioned on its range, its residual is about the condition number times the machine epsilon
+     * (\f$10^{-5}\f$ for the condition number \f$10^{11}\f$, which rankTolerance still admits). Each step of
+     * iterative refinement \f$\mathbf{X} \leftarrow \mathbf{X} + \mathbf{A}^{+}(\mathbf{B} -
+     * \mathbf{A}\mathbf{X})\f$ reduces the error by about that factor; after two steps, the residual is that of
+     * solve() up to the condition number \f$10^{12}\f$.
+     * @tparam n the size of \f$\mathbf{A}\f$
+     * @tparam nX the number of right-hand sides
+     * @param decomposition the complete orthogonal decomposition of \f$\mathbf{A}\f$
+     * @param A \f$\mathbf{A}\f$
+     * @param B \f$\mathbf{B}\f$
+     * @return \f$\mathbf{X} = \mathbf{A}^{+}\mathbf{B}\f$
+     */
+    template < int n, int nX >
+    Eigen::Matrix< double, n, nX > solveWithPseudoInverse(
+      const Eigen::CompleteOrthogonalDecomposition< Eigen::Matrix< double, n, n > >& decomposition,
+      const Eigen::Matrix< double, n, n >&                                           A,
+      const Eigen::Matrix< double, n, nX >&                                          B )
+    {
+      const Eigen::Matrix< double, n, n > pseudoInverse = decomposition.pseudoInverse();
+      Eigen::Matrix< double, n, nX >      X             = pseudoInverse * B;
+      for ( int step = 0; step < 2; step++ )
+        X += pseudoInverse * ( B - A * X );
+      return X;
+    }
+
+    /**
      * @brief Checks the index sets of a reduced stress state.
      * @tparam nP_ number of prescribed components
      * @tparam nF_ number of stress-free components
@@ -197,14 +227,17 @@ namespace Marmot::ContinuumMechanics {
       condensation.CffCOD.compute( Cff );
       condensation.Cff = Cff;
 
+      condensation.dStrainF_dStrainP = -solveWithPseudoInverse( condensation.CffCOD, Cff, Cfp );
+
       if ( condensation.CffCOD.rank() < nF ) {
-        // consistency of the singular block: sigma_p independent of the null space of C_ff, C_fp in its range
+        // consistency of the singular block: sigma_p independent of the null space of C_ff, C_fp in its range (the
+        // residual of the least-squares solution is the part of C_fp outside the range)
         using MatrixFF                    = Eigen::Matrix< double, nF, nF >;
-        const MatrixFF nullSpaceProjector = MatrixFF::Identity() - condensation.CffCOD.pseudoInverse() * Cff;
-        const MatrixFF complementOfRange  = MatrixFF::Identity() - Cff * condensation.CffCOD.pseudoInverse();
-        const double   scale              = C.cwiseAbs().maxCoeff();
-        const double   pDependsOnNull     = ( Cpf * nullSpaceProjector ).cwiseAbs().maxCoeff();
-        const double   fpOutsideRange     = ( complementOfRange * Cfp ).cwiseAbs().maxCoeff();
+        const MatrixFF nullSpaceProjector = MatrixFF::Identity() -
+                                            solveWithPseudoInverse( condensation.CffCOD, Cff, Cff );
+        const double scale          = C.cwiseAbs().maxCoeff();
+        const double pDependsOnNull = ( Cpf * nullSpaceProjector ).cwiseAbs().maxCoeff();
+        const double fpOutsideRange = ( Cfp + Cff * condensation.dStrainF_dStrainP ).cwiseAbs().maxCoeff();
         if ( pDependsOnNull > consistencyTolerance * scale || fpOutsideRange > consistencyTolerance * scale )
           throw Marmot::Utilities::StressUpdateFailed(
             Marmot::Utilities::MakeString()
@@ -212,7 +245,6 @@ namespace Marmot::ContinuumMechanics {
             << condensation.CffCOD.rank() << " of " << nF << ") and the condensation is inconsistent" );
       }
 
-      condensation.dStrainF_dStrainP = -condensation.CffCOD.pseudoInverse() * Cfp;
       condensation.dStressP_dStrainP = Cpp + Cpf * condensation.dStrainF_dStrainP;
       return condensation;
     }
@@ -299,7 +331,9 @@ namespace Marmot::ContinuumMechanics {
             << nMaxIterations << " iterations, max |sigma_f| = " << residual << ", stress scale " << stressScale );
         }
 
-        const Eigen::Matrix< double, nF, 1 > correction = condensation.CffCOD.pseudoInverse() * stressF;
+        const Eigen::Matrix< double, nF, 1 > correction = solveWithPseudoInverse( condensation.CffCOD,
+                                                                                  condensation.Cff,
+                                                                                  stressF );
         if ( condensation.CffCOD.rank() < nF ) {
           const double outsideRange = ( stressF - condensation.Cff * correction ).cwiseAbs().maxCoeff();
           if ( outsideRange > consistencyTolerance * stressScale )
@@ -335,7 +369,9 @@ namespace Marmot::ContinuumMechanics {
     Eigen::Matrix< double, nF, nX > freeStrainSensitivity( const Condensation< nP, nF >&          condensation,
                                                            const Eigen::Matrix< double, nF, nX >& dStressF_dX )
     {
-      const Eigen::Matrix< double, nF, nX > dStrainF_dX = -condensation.CffCOD.pseudoInverse() * dStressF_dX;
+      const Eigen::Matrix< double, nF, nX > dStrainF_dX = -solveWithPseudoInverse( condensation.CffCOD,
+                                                                                   condensation.Cff,
+                                                                                   dStressF_dX );
       if ( condensation.CffCOD.rank() < nF ) {
         const Eigen::Matrix< double, nF, nX > residual = dStressF_dX + condensation.Cff * dStrainF_dX;
         const double                          CffMax   = condensation.Cff.cwiseAbs().maxCoeff();

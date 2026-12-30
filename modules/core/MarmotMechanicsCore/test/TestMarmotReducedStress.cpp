@@ -367,6 +367,40 @@ void testConsistentSingularCff()
                            here( __PRETTY_FUNCTION__, "deps33 / deps11 != -nu / (1 - nu)" ) );
 }
 
+// a singular C_ff that is ill-conditioned on its range (pivots 1, 1e-11 and 0; rankTolerance is 1e-12): the products
+// with the pseudo-inverse alone have residuals of about 1e-11 / machine epsilon times the rounding error, above
+// consistencyTolerance; refined once, condense() and freeStrainSensitivity() are as accurate as with a solve
+void testIllConditionedSingularCff()
+{
+  const Eigen::Matrix3d U   = Eigen::AngleAxisd( 0.7, Eigen::Vector3d( 1, 2, 3 ).normalized() ).toRotationMatrix();
+  const Eigen::Matrix3d Cff = 1e10 * U * Eigen::Vector3d( 1, 1e-11, 0 ).asDiagonal() * U.transpose();
+  Eigen::Matrix3d       W;
+  W << 0.3, -0.2, 0.1, 0.5, 0.4, -0.6, -0.1, 0.2, 0.7;
+  const Eigen::Matrix3d Cfp = Cff * W; // in the range of C_ff
+  Eigen::Matrix3d       Cpp;
+  Cpp << 3e10, 1e10, 0, 1e10, 3e10, 0, 0, 0, 1e10;
+
+  Matrix6d C = Matrix6d::Zero();
+  for ( int i = 0; i < 3; i++ )
+    for ( int j = 0; j < 3; j++ ) {
+      C( planeStressFree[i], planeStressFree[j] )             = Cff( i, j );
+      C( planeStressFree[i], planeStressPrescribed[j] )       = Cfp( i, j );
+      C( planeStressPrescribed[i], planeStressFree[j] )       = Cfp( j, i );
+      C( planeStressPrescribed[i], planeStressPrescribed[j] ) = Cpp( i, j );
+    }
+
+  const auto condensation = condense( C, planeStressPrescribed, planeStressFree );
+  throwExceptionOnFailure( condensation.CffCOD.rank() == 2,
+                           here( __PRETTY_FUNCTION__, "C_ff is not recognized as of rank 2" ) );
+  throwExceptionOnFailure( maxAbs( Cff * condensation.dStrainF_dStrainP + Cfp ) <= 1e-12 * maxAbs( Cfp ),
+                           here( __PRETTY_FUNCTION__, "C_ff dStrainF_dStrainP != -C_fp" ) );
+
+  const Eigen::Matrix3d dStressF_dX = Cff * W.transpose(); // in the range of C_ff
+  const Eigen::Matrix3d dStrainF_dX = freeStrainSensitivity( condensation, dStressF_dX );
+  throwExceptionOnFailure( maxAbs( Cff * dStrainF_dX + dStressF_dX ) <= 1e-12 * maxAbs( dStressF_dX ),
+                           here( __PRETTY_FUNCTION__, "C_ff dStrainF_dX != -dStressF_dX" ) );
+}
+
 // a singular C_ff (vanishing out-of-plane shear stiffness) throws StressUpdateFailed if the reduced problem is
 // inconsistent: a stress-free component is driven (coupling or a stress without stiffness); a diverging iteration
 // throws
@@ -663,6 +697,7 @@ int main()
     testNonlinearPlaneStress,
     testScaleFreeTolerance,
     testConsistentSingularCff,
+    testIllConditionedSingularCff,
     testFailures,
     testFreeStrainSensitivity,
     testMaterialHypoElasticAnisotropic,
