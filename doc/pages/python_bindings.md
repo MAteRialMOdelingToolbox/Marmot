@@ -171,6 +171,8 @@ HypoElasticSolver(name: str, props: np.ndarray, opts: SolverOptions = SolverOpti
   - `maxIterations`: Maximum Newton-Raphson iterations per increment (default: `25`).
   - `residualTolerance`: Residual convergence tolerance (default: `1e-10`).
   - `correctionTolerance`: Correction norm tolerance (default: `1e-10`).
+  - `characteristicElementLength`: Characteristic element length assigned to the material, for softening laws
+    regularized with the element length (default: `1.0`).
 - **`HistoryEntry`**:
   - `time`: Time value at increment end.
   - `stress`: 6D stress vector.
@@ -197,6 +199,8 @@ FiniteStrainSolver(name: str, props: np.ndarray, opts: SolverOptions = SolverOpt
   - `isStressComponentControlled`: 3x3 boolean mask.
   - `maxIncrements`: Max increment count.
   - `checkControl()`: Validates component control flags.
+- **`SolverOptions`**: as for `HypoElasticSolver`: `maxIterations`, `residualTolerance`, `correctionTolerance` and
+  `characteristicElementLength`.
 - **`HistoryEntry`**:
   - `time`: Increment timestamp.
   - `stress`: 3x3 stress tensor.
