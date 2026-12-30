@@ -73,8 +73,8 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
         # - -Warray-bounds in Eigen 5's vectorized Householder code (fixed-size matrices with runtime-sized blocks):
         #   the size checks guarding the packet loads are not visible to it. Solving with a fixed-size vector as the
         #   right-hand side (CompleteOrthogonalDecomposition< Matrix3d >::solve( Vector3d ), likewise
-        #   ColPivHouseholderQR) triggers it; Marmot multiplies with pseudoInverse() or inverse() instead. The one
-        #   remaining case is the 1 x 1 decomposition in pseudoInverse() (TestMarmotReducedStress).
+        #   ColPivHouseholderQR) triggers it; Marmot decomposes and solves with matrices of runtime size and fixed
+        #   maximum size (ReducedStress::SmallMatrix) or multiplies with inverse() instead.
         # - -Wmaybe-uninitialized in Fastor's tocolumnmajor and dyadic (GCC 15), reached from the constructors
         #   Tensor( data ) and Tensor( data, ColumnMajor ), which have copied all of data before; Marmot copies Eigen
         #   matrices with copyEigenToFastor() and copyEigenVectorToFastor() instead.

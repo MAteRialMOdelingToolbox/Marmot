@@ -367,9 +367,10 @@ void testConsistentSingularCff()
                            here( __PRETTY_FUNCTION__, "deps33 / deps11 != -nu / (1 - nu)" ) );
 }
 
-// a singular C_ff that is ill-conditioned on its range (pivots 1, 1e-11 and 0; rankTolerance is 1e-12): the products
-// with the pseudo-inverse alone have residuals of about 1e-11 / machine epsilon times the rounding error, above
-// consistencyTolerance; refined once, condense() and freeStrainSensitivity() are as accurate as with a solve
+// a singular C_ff that is ill-conditioned on its range (pivots 1, 1e-11 and 0; rankTolerance is 1e-12): products with
+// the pseudo-inverse have residuals of about 1e-11 / machine epsilon times the rounding error, above
+// consistencyTolerance; condense() and freeStrainSensitivity() solve with the decomposition and accept the consistent
+// tangent
 void testIllConditionedSingularCff()
 {
   const Eigen::Matrix3d U   = Eigen::AngleAxisd( 0.7, Eigen::Vector3d( 1, 2, 3 ).normalized() ).toRotationMatrix();

@@ -600,11 +600,11 @@ All notable changes to Marmot are documented in this file. The format follows
 
 ### Fixed
 - **Results** GCC 15 reported 106 warnings from Eigen and Fastor headers on a Release build of all modules (`-Warray-bounds`,
-  `-Wmaybe-uninitialized`), all false positives; one remains. The reduced stress states (`condense()`,
-  `computeReducedStress()`, `freeStrainSensitivity()`) multiply with the pseudo-inverse of their decomposition instead
-  of solving with it, refined twice (`ReducedStress::solveWithPseudoInverse()`, new), which is as accurate as the solve
-  also for a singular C_ff that is ill-conditioned on its range; `semiImplicitEuler()` multiplies with the inverse of
-  its decomposition, the same up to rounding. `condense()` checks that C_fp lies in the range of a singular C_ff with
+  `-Wmaybe-uninitialized`), all false positives; none remain. The reduced stress states (`condense()`,
+  `computeReducedStress()`, `freeStrainSensitivity()`) decompose C_ff as a matrix of runtime size with stack storage
+  (`ReducedStress::SmallMatrix`, new; `Condensation::CffCOD` changes its type) and solve with right-hand sides of that
+  kind (`ReducedStress::solveFree()`, new), the same algorithm as before; `semiImplicitEuler()` multiplies with the
+  inverse of its decomposition, the same up to rounding. `condense()` checks that C_fp lies in the range of a singular C_ff with
   the residual of the condensation instead of with the projector `I - C_ff C_ff^+`, whose rounding error exceeded
   consistencyTolerance for such a C_ff and rejected consistent tangents. The finite-strain
   displacement elements copy their shape functions with the new `copyEigenToFastor()` and
