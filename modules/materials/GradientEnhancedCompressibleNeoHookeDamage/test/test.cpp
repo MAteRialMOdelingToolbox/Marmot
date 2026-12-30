@@ -4,6 +4,7 @@
 #include "Marmot/MarmotMaterialGradientEnhancedFiniteStrainFactory.h"
 #include "Marmot/MarmotMath.h"
 #include "Marmot/MarmotTesting.h"
+#include <array>
 #include <memory>
 #include <string>
 #include <vector>
@@ -30,22 +31,23 @@ namespace {
     Tensor33d                   tau;
     double                      L;
     double                      kappa;
+    double                      omega;
     Mat::AlgorithmicModuli< 3 > t;
   };
 
   // evaluate with a COPY of the history, so that repeated calls see the same state
   Result evaluate( const Tensor33d& F, double N, double kappaIn )
   {
-    double                         kappa = kappaIn;
+    std::array< double, 2 >        stateVars = { kappaIn, 0.0 }; // kappa, omega
     Mat::ConstitutiveResponse< 3 > response( Tensor33d( 0.0 ),
                                              Mat::NonlocalVector::Zero(),
                                              Mat::NonlocalVector::Zero(),
                                              0.,
                                              0.,
-                                             &kappa );
+                                             stateVars.data() );
     Mat::AlgorithmicModuli< 3 >    t;
     material().computeStress( response, t, { F, Mat::NonlocalVector::Constant( N ) }, { 0.0, 1.0 } );
-    return { response.tau, response.L( 0 ), kappa, t };
+    return { response.tau, response.L( 0 ), stateVars[0], stateVars[1], t };
   }
 
   Tensor33d testF()
@@ -146,6 +148,7 @@ void testUnloadingKeepsDamage()
   const auto [D, _]  = material().damage( kappa );
 
   throwExceptionOnFailure( res.kappa == kappa, "history must not decrease" + where );
+  throwExceptionOnFailure( res.omega == D, "the state omega must be the damage" + where );
   throwExceptionOnFailure( checkIfEqual( res.t.dTau_dN[0], Tensor33d( 0.0 ), 1e-14 ),
                            "dTau_dN must vanish when unloading" + where );
 
@@ -202,14 +205,14 @@ void testFactoryAndProperties()
 void testCumulativeDissipation()
 {
   // carried over, incremented by a damaging step, unchanged by an undamaged one
-  const double                   carried = 2.0;
-  double                         kappa   = 2e-3;
+  const double                   carried   = 2.0;
+  std::array< double, 2 >        stateVars = { 2e-3, 0.0 }; // kappa, omega
   Mat::ConstitutiveResponse< 3 > response( Tensor33d( 0.0 ),
                                            Mat::NonlocalVector::Zero(),
                                            Mat::NonlocalVector::Zero(),
                                            0.,
                                            carried,
-                                           &kappa );
+                                           stateVars.data() );
   Mat::AlgorithmicModuli< 3 >    t;
   material().computeStress( response, t, { testF(), Mat::NonlocalVector::Constant( 3e-3 ) }, { 0.0, 1.0 } );
   throwExceptionOnFailure( response.dissipation > carried, "damage growth must dissipate" + where );
