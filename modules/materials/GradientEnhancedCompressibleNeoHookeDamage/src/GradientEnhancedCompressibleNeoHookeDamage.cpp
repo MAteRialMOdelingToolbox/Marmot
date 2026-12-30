@@ -47,7 +47,8 @@ namespace Marmot::Materials {
       throw std::invalid_argument( Marmot::Utilities::MakeString()
                                    << __PRETTY_FUNCTION__ << ": the nonlocal radius must be positive" );
 
-    stateLayout.add( "kappa", 1 );
+    stateLayout.add( "kappa", 1 ); // history of the nonlocal field
+    stateLayout.add( "omega", 1 ); // damage
     stateLayout.finalize();
   }
 
@@ -125,7 +126,8 @@ namespace Marmot::Materials {
 
     tangents.dL_dN( 0, 0 ) = 0.0;
 
-    kappa = kappaNew;
+    kappa                                                       = kappaNew;
+    stateLayout.getAs< double& >( response.stateVars, "omega" ) = D;
   }
 
 } // namespace Marmot::Materials

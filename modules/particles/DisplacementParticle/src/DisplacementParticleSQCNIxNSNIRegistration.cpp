@@ -23,6 +23,8 @@
  * ---------------------------------------------------------------------
  */
 #include "Marmot/DisplacementParticleSQCNI.h"
+#include "Marmot/MarmotNSNIStoredStressGradient.h"
+#include "Marmot/MarmotNSNIViscousStressGradient.h"
 #include "Marmot/MarmotParticleLibrary.h"
 #include "Marmot/MarmotParticleSQCNIxNSNI.h"
 
@@ -33,8 +35,8 @@ namespace {
   using SQCNI3 = DisplacementParticleSQCNI< 3, 8 >;
 
   /// NSNI, the stress gradient is stored
-  using NSNI2 = ParticleSQCNIxNSNI< SQCNI2, NSNI::StoredStressGradient >;
-  using NSNI3 = ParticleSQCNIxNSNI< SQCNI3, NSNI::StoredStressGradient >;
+  using NSNI2 = ParticleSQCNIxNSNI< SQCNI2, NSNI::SummedStressGradientOfDeformation >;
+  using NSNI3 = ParticleSQCNIxNSNI< SQCNI3, NSNI::SummedStressGradientOfDeformation >;
 
   /// V-NSNI, the stress gradient is viscous
   using VNSNI2 = ParticleSQCNIxNSNI< SQCNI2, NSNI::ViscousStressGradient >;

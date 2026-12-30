@@ -8,6 +8,12 @@ if(TEST "TestGradientEnhancedFiniteStrainParticle") # not defined if a required 
   set_tests_properties("TestGradientEnhancedFiniteStrainParticle" PROPERTIES ENVIRONMENT "MALLOC_PERTURB_=165")
 endif()
 
+# NSNI, GE-NSNI and DH-NSNI: held tangents, and the work of the stabilization of a damaged particle
+add_marmot_test("TestStoredStressGradientsOfNSNI" "${CURR_TEST_SOURCE_DIR}/testStoredStressGradients.cpp" REQUIRES GradientEnhancedCompressibleNeoHookeDamage GM7 MicroplaneM7)
+if(TEST "TestStoredStressGradientsOfNSNI")
+  set_tests_properties("TestStoredStressGradientsOfNSNI" PROPERTIES ENVIRONMENT "MALLOC_PERTURB_=165")
+endif()
+
 # the axisymmetric particles, of both formulations, against patch tests, Lame's thick-walled cylinder and CX8RUL
 add_marmot_test("TestAxisymmetricParticles" "${CURR_TEST_SOURCE_DIR}/testAxisymmetric.cpp" REQUIRES DisplacementParticle CompressibleHyperelasticity GradientEnhancedCompressibleNeoHookeDamage DisplacementFiniteStrainULElement)
 if(TEST "TestAxisymmetricParticles")

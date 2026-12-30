@@ -27,3 +27,9 @@ code.literal {
     font-family: monospace;
     background-color: #eceff4;
 }
+
+/* The theme keeps every table cell on one line; let long cells wrap instead of cutting off the last columns. */
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+    white-space: normal;
+}

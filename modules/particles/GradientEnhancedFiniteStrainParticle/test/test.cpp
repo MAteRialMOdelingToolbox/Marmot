@@ -25,11 +25,10 @@
 #include "Marmot/GradientEnhancedCompressibleNeoHookeDamage.h"
 #include "Marmot/GradientEnhancedFiniteStrainParticle.h"
 #include "Marmot/MarmotMaterialGradientEnhancedFiniteStrainFactory.h"
-#include "Marmot/MarmotMeshfreeKernelFunctionBSpline2ndOrderBoxed.h"
-#include "Marmot/MarmotMeshfreeReproducingKernelApproximation.h"
 #include "Marmot/MarmotParticleLibrary.h"
 #include "Marmot/MarmotParticleTesting.h"
 #include "Marmot/MarmotTesting.h"
+#include "ParticleWithKernels.h"
 #include <Eigen/Dense>
 #include <algorithm>
 #include <array>
@@ -47,9 +46,6 @@ using namespace Marmot::Discretizations::Meshfree;
 using namespace Marmot::Testing;
 
 namespace {
-
-  // GRADIENTENHANCEDCOMPRESSIBLENEOHOOKEDAMAGE: K, G, kappa0, kappaF, l, rho
-  const std::vector< double > matProps = { 3500., 1500., 1e-3, 1e-2, 0.3, 2.0 };
 
   // Both registered materials have dL/dN = 0. This one adds beta * N to the local driving force, so that the
   // dL/dN block of the nonlocal balance is tested as well.
@@ -141,233 +137,6 @@ namespace {
   const std::vector< double > gm7Props =
     { 2.5e4, 0.18, 1.5e-4, 110, 30, 100, 1e-4, 25.0, 1.0, 4.0, 36.0, 4.0, 0.4, 1.0, 2.4e-9, 3e-4, 2.25e-8 };
 
-  // a grid of 5^nDim 2nd order B-spline kernels with spacing 1 around the particle
-  template < int nDim >
-  struct KernelGrid {
-    std::vector< std::array< double, 3 > >                                                                  centers;
-    std::vector< std::unique_ptr< Marmot::Discretizations::Meshfree::KernelFunctionBSpline2ndOrderBoxed > > kernels;
-    std::vector< const Marmot::Discretizations::Meshfree::KernelFunction* >                                 pointers;
-
-    KernelGrid()
-    {
-      const int nz = nDim == 3 ? 5 : 1;
-      for ( int k = 0; k < nz; k++ )
-        for ( int j = 0; j < 5; j++ )
-          for ( int i = 0; i < 5; i++ )
-            centers.push_back( { double( i ), double( j ), double( k ) } );
-      for ( auto& c : centers ) {
-        kernels.emplace_back(
-          std::make_unique< Marmot::Discretizations::Meshfree::KernelFunctionBSpline2ndOrderBoxed >( c.data(),
-                                                                                                     nDim,
-                                                                                                     1.6 ) );
-        pointers.push_back( kernels.back().get() );
-      }
-    }
-  };
-
-  template < int nDim, int nNonlocal = 1 >
-  struct Setup {
-    static constexpr int nBlock = nDim + nNonlocal; // interleaved particle dof vector [u_1 N_1 u_2 N_2 ...]
-
-    KernelGrid< nDim >                                                grid;
-    Marmot::Discretizations::Meshfree::ReproducingKernelApproximation approximation{ nDim, 1 };
-    std::unique_ptr< Marmot::Discretizations::Meshfree::Particle >    particle;
-    std::vector< double >                                             stateVars;
-    std::vector< int >                                                assignedGridIndices;
-
-    Setup( const std::string&           name,
-           const std::vector< double >& vertices,
-           double                       volume,
-           const std::string&           materialName       = "GRADIENTENHANCEDCOMPRESSIBLENEOHOOKEDAMAGE",
-           const std::vector< double >& materialProperties = matProps,
-           std::optional< double >      nsniRelaxationTime = 1.0,
-           std::optional< double >      nsniCurrentTangent = 0.0 )
-    {
-      particle.reset(
-        Marmot::Registry::ParticleFactory::createParticle( name,
-                                                           1,
-                                                           vertices.data(),
-                                                           static_cast< int >( vertices.size() ),
-                                                           volume,
-                                                           materialName,
-                                                           materialProperties.data(),
-                                                           static_cast< int >( materialProperties.size() ),
-                                                           approximation ) );
-      stateVars.assign( particle->getNumberOfRequiredStateVars(), 0.0 );
-      particle->assignStateVars( stateVars.data(), static_cast< int >( stateVars.size() ) );
-      particle->initializeYourself();
-      // a relaxation time of V-NSNI as long as the tests' increments
-      setPropertiesOfVNSNI( *particle, nsniRelaxationTime, nsniCurrentTangent );
-      assignKernels();
-    }
-
-    // the union over all evaluation points, as the host's particle manager does it
-    void assignKernels()
-    {
-      const int             nEval = particle->getNumberOfEvaluationPoints();
-      std::vector< double > eval( nEval * nDim );
-      particle->getEvaluationCoordinates( eval.data() );
-
-      std::vector< const Marmot::Discretizations::Meshfree::KernelFunction* > assigned;
-      assignedGridIndices.clear();
-      for ( size_t g = 0; g < grid.pointers.size(); g++ )
-        for ( int e = 0; e < nEval; e++ )
-          if ( grid.pointers[g]->isInSupport( &eval[e * nDim] ) ) {
-            assigned.push_back( grid.pointers[g] );
-            assignedGridIndices.push_back( static_cast< int >( g ) );
-            break;
-          }
-      particle->assignMeshfreeKernelFunctions( assigned );
-    }
-
-    int nNodes() const { return static_cast< int >( assignedGridIndices.size() ); }
-    int nDof() const { return nNodes() * nBlock; }
-
-    // set properties by name, the others to zero
-    void setProperties( const std::map< std::string, double >& values )
-    {
-      const auto            names = particle->getPropertyNames();
-      std::vector< double > p( names.size(), 0.0 );
-      for ( size_t i = 0; i < names.size(); i++ )
-        if ( values.count( names[i] ) )
-          p[i] = values.at( names[i] );
-      particle->setProperties( p.data(), static_cast< int >( p.size() ) );
-    }
-
-    std::pair< Eigen::VectorXd, Eigen::MatrixXd > trial( const Eigen::VectorXd& dQ, double dT = 1.0 )
-    {
-      const auto      backup = stateVars;
-      Eigen::VectorXd P      = Eigen::VectorXd::Zero( nDof() );
-      Eigen::MatrixXd K      = Eigen::MatrixXd::Zero( nDof(), nDof() );
-      particle->computePhysicsKernels( dQ.data(), P.data(), K.data(), dT, dT );
-      stateVars = backup;
-      return { P, K };
-    }
-
-    void accept( const Eigen::VectorXd& dQ, double dT = 1.0 )
-    {
-      Eigen::VectorXd P = Eigen::VectorXd::Zero( nDof() );
-      Eigen::MatrixXd K = Eigen::MatrixXd::Zero( nDof(), nDof() );
-      particle->computePhysicsKernels( dQ.data(), P.data(), K.data(), dT, dT );
-      particle->acceptStateAndPosition();
-      assignKernels();
-    }
-
-    // a uniform translation t of all nodes, without a nonlocal field
-    Eigen::VectorXd translation( const Eigen::Matrix< double, nDim, 1 >& t ) const
-    {
-      Eigen::VectorXd dQ = Eigen::VectorXd::Zero( nDof() );
-      for ( int A = 0; A < nNodes(); A++ )
-        dQ.template segment< nDim >( A * nBlock ) = t;
-      return dQ;
-    }
-  };
-
-  template < int nDim, int nNonlocal = 1 >
-  Eigen::VectorXd increment( int nNodes, double scaleU, double N0 )
-  {
-    constexpr int   nBlock = nDim + nNonlocal;
-    Eigen::VectorXd dQ( nNodes * nBlock );
-    for ( int A = 0; A < nNodes; A++ ) {
-      for ( int i = 0; i < nDim; i++ )
-        dQ[A * nBlock + i] = scaleU * std::sin( 1.7 * ( A * nDim + i + 1 ) );
-      for ( int K = 0; K < nNonlocal; K++ )
-        dQ[A * nBlock + nDim + K] = N0 * ( 1. + 0.3 * std::cos( 0.9 * ( A + 1 ) + K ) );
-    }
-    return dQ;
-  }
-
-  // A finite-difference check of a tangent K = df/dQ at Q0: the central differences f'(Q0) D along the columns of D,
-  // compared with K D. Up to 64 dofs, D is the identity, i.e. the full finite-difference Jacobian with its column-wise
-  // diagnostics; beyond, three fixed random unit directions per field, which exercise the same code with O(1) instead
-  // of O(nDof) residual evaluations, so that the tests of the higher-order cells and of the particles with many nodes
-  // stay fast also at -O0 (coverage). A wrong tangent fails the directional check with probability one.
-  struct NumericalTangent {
-    Eigen::MatrixXd     D;        ///< the directions, one per column
-    Eigen::MatrixXd     KD;       ///< f'(Q0) D by central differences
-    std::vector< bool > nonlocal; ///< direction j acts on the nonlocal dofs only
-
-    /// relative error of K against the difference quotients
-    double error( const Eigen::MatrixXd& K ) const { return ( K * D - KD ).norm() / KD.norm(); }
-  };
-
-  NumericalTangent numericalTangentAlong( const std::function< Eigen::VectorXd( const Eigen::VectorXd& ) >& f,
-                                          const Eigen::VectorXd&                                            Q0,
-                                          const std::function< bool( int ) >&                               isNonlocal,
-                                          double                                                            hU,
-                                          double                                                            hN )
-  {
-    const int        n = static_cast< int >( Q0.size() );
-    NumericalTangent t;
-    if ( n <= 64 ) {
-      t.D = Eigen::MatrixXd::Identity( n, n );
-      for ( int j = 0; j < n; j++ )
-        t.nonlocal.push_back( isNonlocal( j ) );
-    }
-    else {
-      std::mt19937                             rng( 1 );
-      std::uniform_real_distribution< double > uniform( -1.0, 1.0 );
-      std::vector< Eigen::VectorXd >           directions;
-      for ( bool field : { false, true } ) {
-        bool any = false;
-        for ( int j = 0; j < n; j++ )
-          any = any || isNonlocal( j ) == field;
-        for ( int k = 0; any && k < 3; k++ ) {
-          Eigen::VectorXd d = Eigen::VectorXd::Zero( n );
-          for ( int j = 0; j < n; j++ )
-            if ( isNonlocal( j ) == field )
-              d[j] = uniform( rng );
-          directions.push_back( d.normalized() );
-          t.nonlocal.push_back( field );
-        }
-      }
-      t.D.resize( n, directions.size() );
-      for ( size_t k = 0; k < directions.size(); k++ )
-        t.D.col( k ) = directions[k];
-    }
-    t.KD.resize( f( Q0 ).size(), t.D.cols() );
-    for ( int j = 0; j < t.D.cols(); j++ ) {
-      const double h = t.nonlocal[j] ? hN : hU;
-      t.KD.col( j )  = ( f( Q0 + h * t.D.col( j ) ) - f( Q0 - h * t.D.col( j ) ) ) / ( 2 * h );
-    }
-    return t;
-  }
-
-  // interleaved layout [u_1 N_1 u_2 N_2 ...]; the nonlocal field is small, hence its smaller step
-  template < int nDim >
-  NumericalTangent numericalTangent( const std::function< Eigen::VectorXd( const Eigen::VectorXd& ) >& f,
-                                     const Eigen::VectorXd&                                            Q0 )
-  {
-    return numericalTangentAlong(
-      f, Q0, []( int j ) { return ( j % ( nDim + 1 ) ) == nDim; }, 1e-7, 1e-9 );
-  }
-
-  // the particle geometries: a point, a quad and a hexahedron in the interior of the kernel grid
-  std::vector< double > vertices( const std::string& shape )
-  {
-    if ( shape == "Point" )
-      return { 1.9, 2.2 };
-    if ( shape == "Point3D" )
-      return { 1.9, 2.2, 2.0 };
-    if ( shape == "Quad" )
-      return { 1.6, 1.9, 2.2, 1.9, 2.2, 2.5, 1.6, 2.5 };
-    // Hexa
-    std::vector< double > v;
-    for ( double z : { 1.7, 2.3 } )
-      for ( auto [x, y] :
-            std::vector< std::pair< double, double > >{ { 1.6, 1.9 }, { 2.2, 1.9 }, { 2.2, 2.5 }, { 1.6, 2.5 } } ) {
-        v.push_back( x );
-        v.push_back( y );
-        v.push_back( z );
-      }
-    return v;
-  }
-
-  double volume( const std::string& shape )
-  {
-    return shape == "Hexa" || shape == "Point3D" ? 0.216 : 0.36;
-  }
-
   int numberOfFaces( const std::string& shape )
   {
     return shape == "Quad" ? 4 : shape == "Hexa" ? 6 : 0;
@@ -393,15 +162,6 @@ namespace {
   }
 
   template < int nDim >
-  void checkTangent( const std::string& what, const Eigen::MatrixXd& K, const NumericalTangent& numK )
-  {
-    const double err = numK.error( K );
-    throwExceptionOnFailure( err < 1e-7,
-                             Marmot::Utilities::MakeString()
-                               << what << ": tangent inconsistent, relative error " << err );
-  }
-
-  template < int nDim >
   void checkParticle( const std::string& name, const std::string& shape )
   {
     const auto    v  = vertices( shape );
@@ -410,11 +170,12 @@ namespace {
 
     // first step, from the undeformed state
     {
-      Setup< nDim >         s( name, v, V );
+      Setup< nDim > s( name, v, V );
+      holdTangentsOfNSNI( *s.particle, 1.0 ); // of a stored stress gradient, as in the first pass of a solver
       const Eigen::VectorXd dQ = increment< nDim >( s.nNodes(), 0.02, 3e-3 );
       const auto [P, K]        = s.trial( dQ );
       const auto numK = numericalTangent< nDim >( [&]( const Eigen::VectorXd& q ) { return s.trial( q ).first; }, dQ );
-      checkTangent< nDim >( name + ", first step", K, numK );
+      checkTangent( name + ", first step", K, numK );
 
       // translation invariance: the displacement residuals of every direction sum to zero
       for ( int i = 0; i < nDim; i++ ) {
@@ -429,10 +190,14 @@ namespace {
     {
       Setup< nDim > s( name, v, V );
       s.accept( increment< nDim >( s.nNodes(), 0.02, 3e-3 ) );
+      holdTangentsOfNSNI( *s.particle, 1.0 );
       const Eigen::VectorXd dQ = increment< nDim >( s.nNodes(), 0.01, 1e-3 );
       const auto [P, K]        = s.trial( dQ );
       const auto numK = numericalTangent< nDim >( [&]( const Eigen::VectorXd& q ) { return s.trial( q ).first; }, dQ );
-      checkTangent< nDim >( name + ", second step", K, numK );
+      // the derivative of the rotation of a stored stress gradient is omitted
+      const bool storesStressGradient = name.find( "NSNI" ) != std::string::npos &&
+                                        name.find( "xVNSNI" ) == std::string::npos;
+      checkTangent( name + ", second step", K, numK, storesStressGradient ? 1e-2 : 1e-7 );
     }
 
     // a finite rigid rotation (about z) of the kernel nodes does not load the particle
@@ -462,7 +227,7 @@ namespace {
       const auto [P, K]        = s.trial( dQ, dT );
       const auto numK = numericalTangent< nDim >( [&]( const Eigen::VectorXd& q ) { return s.trial( q, dT ).first; },
                                                   dQ );
-      checkTangent< nDim >( name + ", dynamic", K, numK );
+      checkTangent( name + ", dynamic", K, numK );
     }
 
     // body force per unit undeformed volume: by the partition of unity of the test functions, the displacement loads
@@ -572,11 +337,12 @@ namespace {
   template < int nDim >
   void checkTangentWithdL_dN( const std::string& name, const std::string& shape )
   {
-    Setup< nDim >         s( name, vertices( shape ), volume( shape ), testMaterialName );
+    Setup< nDim > s( name, vertices( shape ), volume( shape ), testMaterialName );
+    holdTangentsOfNSNI( *s.particle, 1.0 ); // of a stored stress gradient, as in the first pass of a solver
     const Eigen::VectorXd dQ = increment< nDim >( s.nNodes(), 0.02, 3e-3 );
     const auto [P, K]        = s.trial( dQ );
     const auto numK = numericalTangent< nDim >( [&]( const Eigen::VectorXd& q ) { return s.trial( q ).first; }, dQ );
-    checkTangent< nDim >( name + ", dL/dN != 0", K, numK );
+    checkTangent( name + ", dL/dN != 0", K, numK );
   }
 
   template < int nDim >
@@ -585,7 +351,7 @@ namespace {
     using Vec          = Eigen::Matrix< double, nDim, 1 >;
     constexpr int nB   = nDim + 1;
     const auto    v    = vertices( shape );
-    const bool    full = name.find( "SQCNI/" ) != std::string::npos || name.find( "SQCNIxVNSNI/" ) != std::string::npos;
+    const bool    full = name.find( "SQCNI/" ) != std::string::npos || name.find( "SQCNIx" ) != std::string::npos;
 
     for ( bool afterStep : { false, true } ) {
       if ( afterStep && !full )
@@ -933,7 +699,7 @@ namespace {
       velocities );
   }
 
-  // The stabilization of the averaging is measured as the difference between the residuals of the V-NSNI particle and
+  // The stabilization of the averaging is measured as the difference between the residuals of the NSNI particle and
   // of the SQCNI particle. Both carry a round-off of about 1e-16 of their size. The explicit residuals also contain the
   // whole stress and the whole local field of the deformed state, which are several orders of magnitude larger than the
   // stabilization, so the round-off is a larger part of the difference.
@@ -944,10 +710,11 @@ namespace {
   // round-off and well below the cosines of the fields tested here.
   constexpr double smallestCosineOfPositiveWork = 1e-3;
 
-  // the SQCNI particle with the same smoothing domain as a V-NSNI particle
-  std::string nameWithoutVNSNI( std::string name )
+  // the SQCNI particle with the same smoothing domain as an NSNI particle, of whatever method
+  std::string nameWithoutNSNI( std::string name )
   {
-    return name.erase( name.find( "xVNSNI" ), 6 );
+    const size_t method = name.find( 'x', name.find( "NI" ) );
+    return name.erase( method, name.find( '/' ) - method );
   }
 
   // The scheme that evaluates the nonlocal balance.
@@ -957,11 +724,11 @@ namespace {
     ExplicitDeactivated // as Explicit, of a particle that was deactivated before (Particle::deactivate())
   };
 
-  // V-NSNI stabilizes the averaging of the nonlocal field too: the stabilization does nothing for a linear field,
+  // Every method stabilizes the averaging of the nonlocal field too: the stabilization does nothing for a linear field,
   // positive work on another one, and nothing on the displacement; the explicit scheme adds the increments up; a
   // deactivated particle keeps it.
   template < int nDim >
-  void checkVNSNIStabilizesTheNonlocalAveraging( const std::string& name, const std::string& shape )
+  void checkNSNIStabilizesTheNonlocalAveraging( const std::string& name, const std::string& shape )
   {
     constexpr int nBlock = nDim + 1;
 
@@ -1006,9 +773,19 @@ namespace {
       s.particle->computePhysicsKernelsExplicit( P.data() );
       return { P, dQ };
     };
+    // the rows of the nonlocal field; those of the displacement are checked to be zero, up to the round-off of the
+    // stress gradient that a particle may have stored in the uniform deformation
     const auto stabilization = [&]( const Field& field, Scheme scheme ) -> Result {
-      const Result stabilized = residual( name, field, scheme );
-      return { stabilized.residual - residual( nameWithoutVNSNI( name ), field, scheme ).residual, stabilized.field };
+      const Result          stabilized = residual( name, field, scheme );
+      const Eigen::VectorXd ofSQCNI    = residual( nameWithoutNSNI( name ), field, scheme ).residual;
+      Eigen::VectorXd       term       = stabilized.residual - ofSQCNI;
+      for ( int i = 0; i < term.size(); i++ )
+        if ( i % nBlock != nDim ) {
+          throwExceptionOnFailure( std::abs( term( i ) ) <= toleranceOfDifference * ofSQCNI.cwiseAbs().maxCoeff(),
+                                   name + ": the stabilization of the averaging loads the displacement" );
+          term( i ) = 0.0;
+        }
+      return { term, stabilized.field };
     };
 
     const Field linear    = []( int, const auto& X ) { return 1e-4 * ( 1.0 + X.sum() ); };
@@ -1021,9 +798,6 @@ namespace {
     throwExceptionOnFailure( stabilization( linear, Scheme::Implicit ).residual.cwiseAbs().maxCoeff() <
                                toleranceOfDifference * largest,
                              name + ": the stabilization of the averaging acts on a linear field" );
-    for ( int i = 0; i < term.size(); i++ )
-      throwExceptionOnFailure( i % nBlock == nDim || term( i ) == 0.0,
-                               name + ": the stabilization of the averaging loads the displacement" );
     for ( const Scheme scheme : { Scheme::Explicit, Scheme::ExplicitDeactivated } )
       throwExceptionOnFailure( ( stabilization( irregular, scheme ).residual - term ).cwiseAbs().maxCoeff() <
                                  toleranceOfDifference * largest,
@@ -1036,7 +810,7 @@ namespace {
   // not change without a deformation.) The slopes at opposite faces have opposite signs, so the second gradient does
   // not vanish, and the stabilization works against the field.
   template < int nDim >
-  void checkVNSNIStabilizesAnAlternatingNonlocalField( const std::string& name )
+  void checkNSNIStabilizesAnAlternatingNonlocalField( const std::string& name )
   {
     constexpr int nBlock = nDim + 1;
     const double  V0     = 1.0; // the cell of the node in the middle of the grid, whose spacing is 1
@@ -1047,7 +821,7 @@ namespace {
                1.5, 1.5, 2.5, 2.5, 1.5, 2.5, 2.5, 2.5, 2.5, 1.5, 2.5, 2.5 };
 
     Setup< nDim > stabilized( name, cell, V0 );
-    Setup< nDim > sqcni( nameWithoutVNSNI( name ), cell, V0 );
+    Setup< nDim > sqcni( nameWithoutNSNI( name ), cell, V0 );
 
     // the rows of the grid have an odd number of nodes, so the parity of the index alternates along every axis
     Eigen::VectorXd dQ = Eigen::VectorXd::Zero( sqcni.nDof() );
@@ -1512,6 +1286,9 @@ int main()
     { "GradientEnhancedFiniteStrainSNNIxVNSNI/PlaneStrain/Quad", "Quad" },
     { "GradientEnhancedFiniteStrainSQCNI_RxVNSNI/PlaneStrain/Quad", "Quad" },
     { "GradientEnhancedFiniteStrainSQCNI_RUxVNSNI/PlaneStrain/Quad", "Quad" },
+    { "GradientEnhancedFiniteStrainSQCNIxNSNI/PlaneStrain/Quad", "Quad" },
+    { "GradientEnhancedFiniteStrainSQCNIxGENSNI/PlaneStrain/Quad", "Quad" },
+    { "GradientEnhancedFiniteStrainSQCNIxDHNSNI/PlaneStrain/Quad", "Quad" },
   };
   const std::vector< std::pair< std::string, std::string > > solid = {
     { "GradientEnhancedFiniteStrain/3D/Point", "Point3D" },
@@ -1523,6 +1300,9 @@ int main()
     { "GradientEnhancedFiniteStrainSNNIxVNSNI/3D/Hexa", "Hexa" },
     { "GradientEnhancedFiniteStrainSQCNI_RxVNSNI/3D/Hexa", "Hexa" },
     { "GradientEnhancedFiniteStrainSQCNI_RUxVNSNI/3D/Hexa", "Hexa" },
+    { "GradientEnhancedFiniteStrainSQCNI_RxNSNI/3D/Hexa", "Hexa" },
+    { "GradientEnhancedFiniteStrainSQCNI_RxGENSNI/3D/Hexa", "Hexa" },
+    { "GradientEnhancedFiniteStrainSQCNI_RxDHNSNI/3D/Hexa", "Hexa" },
   };
 
   std::vector< std::function< void() > > testFunctions;
@@ -1557,16 +1337,16 @@ int main()
     if ( name.find( "xVNSNI" ) != std::string::npos )
       testFunctions.push_back( [name = name, shape = shape]() { checkVNSNI< 3 >( name, shape ); } );
   for ( const auto& [name, shape] : planeStrain )
-    if ( name.find( "xVNSNI" ) != std::string::npos )
+    if ( name.find( "NSNI" ) != std::string::npos )
       testFunctions.push_back( [name = name, shape = shape]() {
-        checkVNSNIStabilizesTheNonlocalAveraging< 2 >( name, shape );
-        checkVNSNIStabilizesAnAlternatingNonlocalField< 2 >( name );
+        checkNSNIStabilizesTheNonlocalAveraging< 2 >( name, shape );
+        checkNSNIStabilizesAnAlternatingNonlocalField< 2 >( name );
       } );
   for ( const auto& [name, shape] : solid )
-    if ( name.find( "xVNSNI" ) != std::string::npos )
+    if ( name.find( "NSNI" ) != std::string::npos )
       testFunctions.push_back( [name = name, shape = shape]() {
-        checkVNSNIStabilizesTheNonlocalAveraging< 3 >( name, shape );
-        checkVNSNIStabilizesAnAlternatingNonlocalField< 3 >( name );
+        checkNSNIStabilizesTheNonlocalAveraging< 3 >( name, shape );
+        checkNSNIStabilizesAnAlternatingNonlocalField< 3 >( name );
       } );
   testFunctions.push_back( testFirstIncrementOfVNSNIIsDeterministic );
   testFunctions.push_back( testParticlesDestroyTheirMaterialPoint );

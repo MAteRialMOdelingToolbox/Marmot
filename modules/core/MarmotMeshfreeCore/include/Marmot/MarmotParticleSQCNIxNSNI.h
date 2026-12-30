@@ -31,6 +31,7 @@
 #include <Eigen/Core>
 #include <algorithm>
 #include <array>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -56,19 +57,20 @@ namespace Marmot::Discretizations::Meshfree {
    * gradients of the trial functions, which VCI does not correct.
    *
    * **The method is the stress gradient** @f$ \boldsymbol{g} @f$, the template parameter @p StressGradient:
-   * NSNI::StoredStressGradient (NSNI) or NSNI::ViscousStressGradient (V-NSNI), see MarmotNSNIStressGradient.h. This
-   * class integrates it, for every particle family alike: the base class @p SQCNIParticle interpolates the increment,
-   * evaluates its material point and assembles the nodes, and calls evaluateStabilization(), internalForceOfNode() and
-   * addStiffnessOfNode() in between. This class stabilizes the displacement only; the rows of other fields are those
-   * of the base class. A derived particle may stabilize them as well
-   * (GradientEnhancedFiniteStrainParticleSQCNIxVNSNI).
+   * NSNI::SummedStressGradientOfDeformation (NSNI), NSNI::SummedStressGradientOfAllFields (GE-NSNI),
+   * NSNI::DegradedStressGradient (DH-NSNI) or NSNI::ViscousStressGradient (V-NSNI), see MarmotNSNIStressGradient.h.
+   * This class integrates it, for every particle family alike: the base class @p SQCNIParticle interpolates the
+   * increment, evaluates its material point and assembles the nodes, and calls evaluateStabilization(),
+   * internalForceOfNode() and addStiffnessOfNode() in between. This class stabilizes the displacement only; the rows of
+   * other fields are those of the base class. A derived particle may stabilize them as well
+   * (GradientEnhancedFiniteStrainParticleSQCNIxNSNI).
    *
-   * **Tangent.** It contains the derivatives of the stabilization with respect to the second gradient of the increment
-   * and through @f$ \partial\boldsymbol{Y}/\partial\boldsymbol{x} @f$. For NSNI::StoredStressGradient it is
-   * approximate: the derivatives of the material tangent (the material interface does not provide them) and of the
-   * rotation of the stored stress gradient are omitted. For NSNI::ViscousStressGradient it is complete with the
-   * material tangent of the last accepted state, which is fixed. With that of the current state, the derivative of the
-   * modulus is omitted.
+   * **Tangent.** It contains the derivatives of the stabilization with respect to the second gradient of the increment,
+   * through @f$ \partial\boldsymbol{Y}/\partial\boldsymbol{x} @f$, and those the stress gradient gives for the nonlocal
+   * fields. The derivatives of the tangents of the material in the stress gradient are omitted, since the material
+   * interface does not provide them. Nothing is omitted there if these tangents are fixed: those of the last accepted
+   * state, or held ones (NSNI::HeldTangents). The derivative of the rotation of a stored stress gradient is always
+   * omitted.
    *
    * **Lumped momentum** (explicit scheme). The expansion adds @f$ \rho_0\, \partial v_i/\partial Y_J\, M^Y_{JK}\,
    * \partial T_A/\partial Y_K / J_Y @f$.
@@ -76,33 +78,36 @@ namespace Marmot::Discretizations::Meshfree {
    * **State variables**, after those of the base class: `NSNI stress gradient`, @f$ \partial \tau_{ij} / \partial x_k
    * @f$ at the index @f$ k + n_\mathrm{dim} (j + n_\mathrm{dim} i) @f$; `NSNI work`, the work of the stabilization
    * forces summed over the increments, with the mean of the forces at both ends of an increment; those of the stress
-   * gradient, if it has any (NSNI::ViscousStressGradient::stateName).
+   * gradient, see its class.
    *
    * @tparam SQCNIParticle The particle to stabilize, e.g. DisplacementParticleSQCNI< 2, 4 >. The displacement comes
    * first in the dofs of its nodes.
-   * @tparam StressGradient The stress gradient, a class template of the spatial dimension.
+   * @tparam StressGradient The stress gradient, a class template of the spatial dimension and of the number of nonlocal
+   * fields.
    */
-  template < typename SQCNIParticle, template < int > class StressGradient >
+  template < typename SQCNIParticle, template < int, int > class StressGradient >
   class ParticleSQCNIxNSNI : public SQCNIParticle {
 
-    static constexpr int nDim        = SQCNIParticle::nDofPerNodeU;   ///< spatial dimension
-    static constexpr int nDofPerNode = SQCNIParticle::nDofPerNode;    ///< dofs per node of all fields
+    static constexpr int nDim        = SQCNIParticle::nDofPerNodeU; ///< spatial dimension
+    static constexpr int nDofPerNode = SQCNIParticle::nDofPerNode;  ///< dofs per node of all fields
+    static constexpr int nNonlocal   = nDofPerNode - nDim;          ///< number of nonlocal fields
 
-    using Tensor2 = Fastor::Tensor< double, nDim, nDim >;             ///< second-order tensor
-    using Tensor3 = Fastor::Tensor< double, nDim, nDim, nDim >;       ///< third-order tensor
-    using Tensor4 = Fastor::Tensor< double, nDim, nDim, nDim, nDim >; ///< fourth-order tensor
+    using Method = StressGradient< nDim, nNonlocal >;               ///< the method
+    static_assert( NSNI::StressGradientMethod< Method, nDim, nNonlocal > );
 
-    static constexpr int nStressGradient = nDim * nDim * nDim;        ///< components of the stress gradient
+    using Tensor2 = Fastor::Tensor< double, nDim, nDim >;       ///< second-order tensor
+    using Tensor3 = Fastor::Tensor< double, nDim, nDim, nDim >; ///< third-order tensor
+
+    static constexpr int nStressGradient = nDim * nDim * nDim;  ///< components of the stress gradient
     /// number of state variables of the stabilization: the stress gradient, the work and those of the method
-    static constexpr int nStateVarsOfStabilization = nStressGradient + 1 + StressGradient< nDim >::nStateVars;
+    static constexpr int nStateVarsOfStabilization = nStressGradient + 1 + Method::nStateVars;
 
-    StressGradient< nDim > _method;                     ///< the method
-    double*                _stateVars = nullptr;        ///< the nStateVarsOfStabilization state variables
-    Tensor3                _dTau_dY   = Tensor3( 0.0 ); ///< @f$ \boldsymbol{g} @f$ at the end of the increment
-    Tensor4                _modulus   = Tensor4( 0.0 ); ///< @f$ \mathbb{C} @f$ of the increment, for the tangent
-    Tensor2                _dv_dY     = Tensor2( 0.0 ); ///< velocity gradient of the last explicit increment
+    Method  _method;              ///< the method
+    double* _stateVars = nullptr; ///< the nStateVarsOfStabilization state variables
+    NSNI::StressGradientOfIncrement< nDim, nNonlocal > _stressGradient; ///< that at the end of the increment
+    Tensor2 _dv_dY = Tensor2( 0.0 );               ///< velocity gradient of the last explicit increment
 
-    std::array< Eigen::MatrixXd, nDim > _d2N_dYdY;      ///< `_d2N_dYdY[J](I, B)`, not symmetrized
+    std::array< Eigen::MatrixXd, nDim > _d2N_dYdY; ///< `_d2N_dYdY[J](I, B)`, not symmetrized
 
   protected:
     const Tensor2 _secondMoments_Undeformed = secondMomentsOfUndeformedGeometry(); ///< @f$ \boldsymbol{M}_0 @f$
@@ -167,16 +172,15 @@ namespace Marmot::Discretizations::Meshfree {
     }
 
     /**
-     * @brief The state variables, the stress gradient and the modulus of the stabilization, saved, and put back when
-     * this goes out of scope (as SavedMaterialPoint for the material point).
+     * @brief The state variables and the stress gradient of the stabilization, saved, and put back when this goes out
+     * of scope (as SavedMaterialPoint for the material point).
      */
     class SavedStabilization {
     public:
       /// @brief Save. @param[in,out] particle The particle; it is put back on destruction.
       explicit SavedStabilization( ParticleSQCNIxNSNI& particle )
         : _particle( particle ),
-          _dTau_dY( particle._dTau_dY ),
-          _modulus( particle._modulus ),
+          _stressGradient( particle._stressGradient ),
           _stateVars( particle._stateVars, particle._stateVars + nStateVarsOfStabilization )
       {
       }
@@ -184,8 +188,7 @@ namespace Marmot::Discretizations::Meshfree {
       /// @brief Put back.
       ~SavedStabilization()
       {
-        _particle._dTau_dY = _dTau_dY;
-        _particle._modulus = _modulus;
+        _particle._stressGradient = _stressGradient;
         std::copy( _stateVars.begin(), _stateVars.end(), _particle._stateVars );
       }
 
@@ -193,11 +196,70 @@ namespace Marmot::Discretizations::Meshfree {
       SavedStabilization& operator=( const SavedStabilization& ) = delete; ///< not copyable: it puts back once
 
     private:
-      ParticleSQCNIxNSNI&         _particle;  ///< the particle
-      const Tensor3               _dTau_dY;   ///< its saved stress gradient
-      const Tensor4               _modulus;   ///< its saved modulus
-      const std::vector< double > _stateVars; ///< its saved state variables
+      ParticleSQCNIxNSNI&                                      _particle;       ///< the particle
+      const NSNI::StressGradientOfIncrement< nDim, nNonlocal > _stressGradient; ///< its saved stress gradient
+      const std::vector< double >                              _stateVars;      ///< its saved state variables
     };
+
+    /// @brief The damage of the material in the current state, its state `omega`. @return @f$ \omega @f$.
+    double damageOfMaterial() const { return *SQCNIParticle::getStateView( "omega", 0 ).stateLocation; }
+
+    /**
+     * @brief Check that the material has a damage (damageOfMaterial()).
+     * @throws std::invalid_argument if it has none.
+     */
+    void checkMaterialHasDamage() const
+    {
+      try {
+        damageOfMaterial();
+      }
+      catch ( const std::exception& ) {
+        throw std::invalid_argument(
+          "the stabilization of this particle takes the damage of the material from its state "
+          "\"omega\", which this material does not have" );
+      }
+    }
+
+    /**
+     * @brief The increment as the method takes it, from the evaluated material point.
+     * @param[in] dQ Increment of the nodal dofs, node by node.
+     * @param[in] dT Time increment.
+     * @param[in] dx_dY @f$ \Delta\boldsymbol{F} @f$.
+     * @param[in] dY_dx Its inverse.
+     * @param[in] H The second gradient of the displacement increment.
+     * @param[in] g_n The stress gradient of the last accepted state.
+     * @return The increment. It refers to the arguments and to the material point.
+     */
+    NSNI::IncrementOfParticle< nDim, nNonlocal > incrementForMethod( [[maybe_unused]] const double* dQ,
+                                                                     double                         dT,
+                                                                     const Tensor2&                 dx_dY,
+                                                                     const Tensor2&                 dY_dx,
+                                                                     const Tensor3&                 H,
+                                                                     const Tensor3&                 g_n ) const
+    {
+      NSNI::IncrementOfParticle< nDim, nNonlocal > increment{ .tau          = this->_mp->response.S,
+                                                              .dTau_dDeltaF = this->_mp->tangents.dS_dDeltaF,
+                                                              .dx_dY        = dx_dY,
+                                                              .dY_dx        = dY_dx,
+                                                              .H            = H,
+                                                              .g_n          = g_n,
+                                                              .dT           = dT };
+      if constexpr ( nNonlocal > 0 ) {
+        using namespace Marmot::Math::Tensors::FastorIndices;
+        using Tensor1       = Fastor::Tensor< double, nDim >;
+        const Tensor2 dX_dY = Fastor::inverse( this->_mp->dY_dX() );
+        const auto    dN_dX = this->_mp->getNonlocalFieldGradient();
+        for ( int K = 0; K < nNonlocal; K++ ) {
+          increment.dTau_dN[K] = this->_mp->tangents.dS_dN[K];
+          increment.dN_dY[K]   = Fastor::einsum< L, LM >( dN_dX[K], dX_dY );
+          for ( int B = 0; B < this->_nNodes; B++ )
+            increment.dDeltaN_dY[K] += dQ[nDofPerNode * B + nDim + K] * Tensor1( this->_dN_dY.col( B ).data() );
+        }
+      }
+      if constexpr ( Method::needsDamage )
+        increment.damage = damageOfMaterial();
+      return increment;
+    }
 
   protected:
     /**
@@ -219,16 +281,15 @@ namespace Marmot::Discretizations::Meshfree {
       // the state is d tau / d x of the last accepted state, whose x is the Y of this increment
       const Tensor3 g_n( static_cast< const double* >( stressGradientState() ) );
 
-      // g_{n+1} = carriedOver + modulus : H
-      const NSNI::TermsOfStressGradient< nDim >
-        terms = _method.evaluateIncrement( stateOfMethod(), { this->_mp->tangents.dS_dDeltaF, dx_dY, dY_dx, g_n, dT } );
-      _modulus = terms.modulus;
-      _dTau_dY = terms.carriedOver + Fastor::einsum< ijmM, mMK >( _modulus, H );
+      _stressGradient = _method.evaluateIncrement( stateOfMethod(),
+                                                   incrementForMethod( dQ, dT, dx_dY, dY_dx, H, g_n ) );
 
       work() += 0.5 * ( NSNI::workOfStabilization< nDim >( g_n, H, I, _secondMomentsPerJ ) +
-                        NSNI::workOfStabilization< nDim >( _dTau_dY, H, dY_dx, _secondMomentsPerJ ) );
+                        NSNI::workOfStabilization< nDim >( _stressGradient.g, H, dY_dx, _secondMomentsPerJ ) );
 
-      const Tensor3 dTau_dx = Fastor::einsum< ijK, Kk >( _dTau_dY, dY_dx );
+      const Tensor3 dTau_dx = Fastor::einsum< ijK, Kk >( _stressGradient.g_withCurrentTangents.value_or(
+                                                           _stressGradient.g ),
+                                                         dY_dx );
       std::copy_n( dTau_dx.data(), nStressGradient, stressGradientState() );
     }
 
@@ -242,13 +303,14 @@ namespace Marmot::Discretizations::Meshfree {
     {
       using namespace Marmot::Math::Tensors::FastorIndices;
       return SQCNIParticle::internalForceOfNode( A, dY_dx ) +
-             Fastor::einsum< iK, ijK >( momentWeightedSecondGradientOfTestFunction( A, dY_dx ), _dTau_dY );
+             Fastor::einsum< iK, ijK >( momentWeightedSecondGradientOfTestFunction( A, dY_dx ), _stressGradient.g );
     }
 
     /**
      * @brief The stiffness of node @p A: that of the base class and the derivatives of the stabilization with respect
      * to the second gradient (NSNI::addSecondGradientRows()) and the gradient (NSNI::addStressGradientRows()) of the
-     * displacement increment.
+     * displacement increment, to the nonlocal fields (NSNI::addNonlocalFieldRows()) and to the hoop stretch of the
+     * axisymmetric section (NSNI::addHoopStretchRows()).
      * @param[in] A The node.
      * @param[in] dY_dx @f$ \partial Y / \partial x @f$.
      * @param[in,out] ofNode The derivatives; the stiffness of the node is added.
@@ -257,8 +319,16 @@ namespace Marmot::Discretizations::Meshfree {
     {
       SQCNIParticle::addStiffnessOfNode( A, dY_dx, ofNode );
       const Tensor2 D = momentWeightedSecondGradientOfTestFunction( A, dY_dx );
-      NSNI::addSecondGradientRows< nDim >( D, _modulus, ofNode );
-      NSNI::addStressGradientRows< nDim >( D, _dTau_dY, dY_dx, ofNode );
+      NSNI::addSecondGradientRows< nDim >( D, _stressGradient.modulus, ofNode );
+      NSNI::addStressGradientRows< nDim >( D, _stressGradient.g, dY_dx, ofNode );
+      if constexpr ( nNonlocal > 0 )
+        NSNI::addNonlocalFieldRows< nDim >( D, _stressGradient, this->_mp->tangents.dS_dDeltaF, ofNode );
+      if constexpr ( SQCNIParticle::SectionIntegrals::isAxisymmetric )
+        NSNI::addHoopStretchRows( D,
+                                  _stressGradient.relativeDamageGradient,
+                                  this->_mp->tangents.outOfPlane.dTau_dDeltaF33,
+                                  Hoop::radiusOfCenter( *this->_mp ),
+                                  ofNode );
     }
 
     /// @brief The symmetrized second gradients of the trial functions, in the layout of addRowsOfNode().
@@ -304,34 +374,34 @@ namespace Marmot::Discretizations::Meshfree {
      */
     Marmot::Utilities::StateView getStateView( const std::string& stateName, int qp ) const override
     {
-      if ( stateName == "NSNI stress gradient" )
+      if ( stateName == NSNI::stressGradientName )
         return { stressGradientState(), nStressGradient };
-      if ( stateName == "NSNI work" )
+      if ( stateName == NSNI::workName )
         return { &work(), 1 };
-      if constexpr ( StressGradient< nDim >::nStateVars > 0 )
-        if ( stateName == StressGradient< nDim >::stateName )
-          return { stateOfMethod(), StressGradient< nDim >::nStateVars };
+      if ( const auto ofMethod = Method::getStateView( stateOfMethod(), stateName ) )
+        return *ofMethod;
       return SQCNIParticle::getStateView( stateName, qp );
     }
 
     /**
-     * @brief Initialize the state as the base class does. A method with state variables of its own gets the undeformed
-     * particle; the material is evaluated once for its tangent.
+     * @brief Initialize the state as the base class does. The method gets the undeformed particle; the material is
+     * evaluated once for its tangent.
+     * @throws std::invalid_argument if the method needs the damage of a material that has none.
      */
     void initializeYourself() override
     {
       SQCNIParticle::initializeYourself();
       std::fill_n( _stateVars, nStateVarsOfStabilization, 0.0 );
+      if constexpr ( Method::needsDamage )
+        checkMaterialHasDamage();
 
-      if constexpr ( StressGradient< nDim >::nStateVars > 0 ) {
-        const SavedMaterialPoint saved( *this->_mp );
-        this->evaluateMaterialPointAtCurrentState( 0.0, 0.0 );
-        _method.initialize( stateOfMethod(),
-                            { this->_mp->tangents.dS_dDeltaF,
-                              _secondMoments_Undeformed,
-                              this->_mp->getDensityUndeformed(),
-                              this->getVolumeUndeformed() } );
-      }
+      const SavedMaterialPoint saved( *this->_mp );
+      this->evaluateMaterialPointAtCurrentState( 0.0, 0.0 );
+      _method.initialize( stateOfMethod(),
+                          { this->_mp->tangents.dS_dDeltaF,
+                            _secondMoments_Undeformed,
+                            this->_mp->getDensityUndeformed(),
+                            this->getVolumeUndeformed() } );
     }
 
     /**
@@ -341,9 +411,9 @@ namespace Marmot::Discretizations::Meshfree {
      */
     void setProperty( const std::string& propertyName, const double* property ) override
     {
-      const std::vector< std::string > ofMethod = StressGradient< nDim >::getPropertyNames();
+      const std::vector< std::string > ofMethod = Method::getPropertyNames();
       if ( std::find( ofMethod.begin(), ofMethod.end(), propertyName ) != ofMethod.end() )
-        _method.setProperty( propertyName, property[0] );
+        _method.setProperty( propertyName, property[0], _stateVars ? stateOfMethod() : nullptr );
       else
         SQCNIParticle::setProperty( propertyName, property );
     }
@@ -355,7 +425,7 @@ namespace Marmot::Discretizations::Meshfree {
     std::vector< std::string > getPropertyNames() const override
     {
       std::vector< std::string >       names    = SQCNIParticle::getPropertyNames();
-      const std::vector< std::string > ofMethod = StressGradient< nDim >::getPropertyNames();
+      const std::vector< std::string > ofMethod = Method::getPropertyNames();
       names.insert( names.end(), ofMethod.begin(), ofMethod.end() );
       return names;
     }
@@ -382,7 +452,7 @@ namespace Marmot::Discretizations::Meshfree {
     void describeStiffness( StiffnessVisitor& visitor, double timeNew, double dT ) override
     {
       const SavedStabilization saved( *this );
-      visitor.setNumberOfDampedRowsPerNode( StressGradient< nDim >::isDamping ? nDim : 0 );
+      visitor.setNumberOfDampedRowsPerNode( Method::isDamping ? nDim : 0 );
       SQCNIParticle::describeStiffness( visitor, timeNew, dT );
     }
 
@@ -396,18 +466,20 @@ namespace Marmot::Discretizations::Meshfree {
       SQCNIParticle::acceptStateAndPosition();
       const Tensor2 F    = this->_mp->dY_dX();
       _secondMomentsPerJ = F % _secondMoments_Undeformed % Fastor::transpose( F );
-      _dTau_dY           = Tensor3( static_cast< const double* >( stressGradientState() ) );
+      _stressGradient.g  = Tensor3( static_cast< const double* >( stressGradientState() ) );
     }
 
     /**
      * @brief Explicit scheme: as the base class, and keep the velocity gradient of the increment for the lumped
      * momentum. A deactivated particle (Particle::deactivate()) has no stress, and no stress gradient either.
+     * @throws std::logic_error if the method refuses a property (its checkPropertiesOfExplicitScheme()).
      * @param[in] dQ Increment of the nodal dofs, node by node.
      * @param[in] timeNew Time at the end of the increment.
      * @param[in] dT Time increment.
      */
     void updatePhysicsExplicit( const double* dQ, double timeNew, double dT ) override
     {
+      _method.checkPropertiesOfExplicitScheme();
       SQCNIParticle::updatePhysicsExplicit( dQ, timeNew, dT );
       if ( this->isDeactivated() )
         std::fill_n( stressGradientState(), nStressGradient, 0.0 );

@@ -19,15 +19,37 @@ All notable changes to Marmot are documented in this file. The format follows
   `NSNI relaxation time` sets it. The implicit scheme refuses a particle for which one of these two properties is not
   set: their defaults are made for the explicit scheme. The gradient-enhanced particles stabilize the averaging of
   their nonlocal fields as well, with the linear NSNI term of its gradient, a stiffness without a parameter
-  (`GradientEnhancedFiniteStrainParticleSQCNIxVNSNI`): otherwise a nonlocal field that alternates from particle to
+  (`GradientEnhancedFiniteStrainParticleSQCNIxNSNI`): otherwise a nonlocal field that alternates from particle to
   particle is not smoothed.
+- DH-NSNI, the naturally stabilized nodal integration with a degraded history, for materials that soften by damage: the
+  particles `GradientEnhanced...FiniteStrain...xDHNSNI/...`. The gradient of the effective stress is stored, and the
+  current damage is applied to it by the product rule, so the stabilization vanishes with the stress. It is a stiffness
+  without a parameter, and takes the damage of the material from its state `omega`. NSNI and its extension to the
+  nonlocal fields, GE-NSNI, are available for these particles as well (`...xNSNI/...`, `...xGENSNI/...`), to compare
+  with: they fail once a softening material localizes. **Breaking**: v26.11 had particles with the names
+  `GradientEnhanced...FiniteStrain...xNSNI/...`, too, but with another method, whose stress gradient was that of the
+  current increment only. The particles with these names now store the stress gradient, and stabilize the averaging of
+  their nonlocal fields. Their results are other ones, they have more state variables, so checkpoints cannot be
+  restored, and `setProperties()` takes two values more.
+- The property `NSNI held tangent` of the particles that store the stress gradient (NSNI, GE-NSNI, DH-NSNI): a solver
+  that works in passes sets it to hold the tangents of the material in the stress gradient while Newton's method iterates, and
+  to renew them between the passes, until the state is in equilibrium with its own tangents. Without such a solver, the
+  tangents of the current state are taken in every evaluation, as before. The property `NSNI current tangent` is available
+  for these methods, too: 0 takes the tangents of the last accepted state in the whole increment, for the implicit scheme
+  only. **Breaking**: the state variables of the displacement NSNI particles gain the state `NSNI tangent`, so a host's
+  checkpoint of such particles written before cannot be restored. **Breaking**: these particles gain the two properties,
+  so `setProperties()` takes two values more. **Breaking**: the class template of a stress gradient has the number of
+  nonlocal fields as a second parameter, and other members (the concept `NSNI::StressGradientMethod`).
+- The state `omega`, the damage, of the material `GRADIENTENHANCEDCOMPRESSIBLENEOHOOKEDAMAGE`. **Breaking**: it has two
+  state variables instead of one.
 - `Particle::checkImplicitIncrementIsPossible()` refuses a particle that takes no implicit increment, whatever its size
   is: a deactivated one, or a V-NSNI particle without its properties. A host calls it to tell such a refusal from an
   increment that failed and may succeed with a smaller size.
 - `ParticleSQCNIxNSNI< SQCNIParticle, StressGradient >`: one class stabilizes the SQCNI particles of every family, and
-  the method is its template parameter, `NSNI::StoredStressGradient` or `NSNI::ViscousStressGradient`
-  (`MarmotNSNIStressGradient.h`). The state variables `NSNI stress gradient`, `NSNI work` and `NSNI tangent` are
-  available for output. Documentation: the page "Naturally Stabilized Nodal Integration" (Features).
+  the method is its template parameter, e.g. `NSNI::DegradedStressGradient` or `NSNI::ViscousStressGradient`
+  (`MarmotNSNIStoredStressGradient.h`, `MarmotNSNIViscousStressGradient.h`). The state variables `NSNI stress gradient`,
+  `NSNI work` and `NSNI tangent` are available for output. Documentation: the page "Naturally Stabilized Nodal
+  Integration" (Features).
 - `StiffnessVisitor::setNumberOfDampedRowsPerNode()`: a stabilized particle says in which rows its stabilization is a
   damping and not a stiffness, and `addBoundOfAbsoluteStiffnessTimes()` returns the bounds of the two separately, since
   they enter the critical time step differently.
@@ -561,8 +583,6 @@ All notable changes to Marmot are documented in this file. The format follows
   with `axisymmetric = true` and call `computeSurfaceNormalVectorialLoadVector()`.
 
 ### Removed
-- **Breaking:** NSNI for the gradient-enhanced particles, `GradientEnhanced...FiniteStrain...xNSNI/...`: their materials
-  soften, and the particles `GradientEnhanced...FiniteStrain...xVNSNI/...` take their place.
 - **Breaking:** the second names of the displacement NSNI particles, one name per particle is left:
 
   | removed | name |

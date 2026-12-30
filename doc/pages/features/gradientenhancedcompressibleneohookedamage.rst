@@ -55,7 +55,7 @@ Material parameters
      - :math:`\rho`
      - density (optional)
 
-State variable: ``kappa``, the history maximum of the nonlocal field.
+State variables: ``kappa``, the history maximum of the nonlocal field, and ``omega``, the damage :math:`D`.
 
 Implementation
 --------------

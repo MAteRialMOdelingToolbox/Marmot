@@ -45,15 +45,14 @@
 namespace Marmot::Testing {
 
   /**
-   * @brief Set the properties of the damping of a V-NSNI particle (NSNI::ViscousStressGradient); nothing for a particle
-   * without them.
+   * @brief Set the properties of the stabilization of an NSNI particle (MarmotNSNIStressGradient.h), of those it has.
    * @param[in,out] particle The particle.
    * @param[in] relaxationTime "NSNI relaxation time" (none: not set).
    * @param[in] currentTangent "NSNI current tangent" (none: not set).
    */
-  inline void setPropertiesOfVNSNI( Marmot::Discretizations::Meshfree::Particle& particle,
-                                    const std::optional< double >&               relaxationTime,
-                                    const std::optional< double >&               currentTangent )
+  inline void setPropertiesOfNSNI( Marmot::Discretizations::Meshfree::Particle& particle,
+                                   const std::optional< double >&               relaxationTime,
+                                   const std::optional< double >&               currentTangent )
   {
     for ( const std::string& name : particle.getPropertyNames() ) {
       if ( name == "NSNI relaxation time" && relaxationTime )
@@ -61,6 +60,31 @@ namespace Marmot::Testing {
       if ( name == "NSNI current tangent" && currentTangent )
         particle.setProperty( name, &*currentTangent );
     }
+  }
+
+  /**
+   * @brief The property "NSNI current tangent" with which a particle takes implicit increments.
+   * @param[in] particleName Name of the particle.
+   * @return 0 for a V-NSNI particle, which has no default in the implicit scheme; none, i.e. the default, for all
+   * others.
+   */
+  inline std::optional< double > currentTangentOfTheImplicitScheme( const std::string& particleName )
+  {
+    return particleName.find( "xVNSNI/" ) != std::string::npos ? std::optional< double >( 0.0 ) : std::nullopt;
+  }
+
+  /**
+   * @brief Let an NSNI particle hold the material tangents of a state, as a solver does that works in passes; for a
+   * particle without the property "NSNI held tangent", nothing is done.
+   * @param[in,out] particle The particle.
+   * @param[in] ofState The value of the property: 1 for the last accepted state, 2 for the state evaluated last, 0 for
+   * none.
+   */
+  inline void holdTangentsOfNSNI( Marmot::Discretizations::Meshfree::Particle& particle, double ofState )
+  {
+    for ( const std::string& name : particle.getPropertyNames() )
+      if ( name == "NSNI held tangent" )
+        particle.setProperty( name, &ofState );
   }
 
   /**
@@ -652,9 +676,9 @@ namespace Marmot::Testing {
   }
 
   /**
-   * @brief Check the stabilization of an NSNI particle (NSNI::StoredStressGradient), a stiffness: its force after a
-   * deformation does not depend on the number of increments, and the deformation taken back leaves neither force nor
-   * work.
+   * @brief Check the stabilization of an NSNI particle (NSNI::SummedStressGradientOfDeformation), a stiffness: its
+   * force after a deformation does not depend on the number of increments, and the deformation taken back leaves
+   * neither force nor work.
    * @tparam Setup See checkStabilizationIsADamping().
    * @param[in] name Name of the particle, for the messages.
    * @param[in] makeSetup A new, undeformed particle: with its stabilization (true) or the same without it (false).
