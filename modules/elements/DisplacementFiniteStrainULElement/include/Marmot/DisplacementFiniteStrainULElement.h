@@ -761,7 +761,7 @@ namespace Marmot::Discretizations::Elements {
 
       const auto& dNdX_ = qp.dNdX;
 
-      const auto dNdX = Tensor< double, nDim, nNodes >( dNdX_.data(), ColumnMajor );
+      const auto dNdX = Marmot::Math::Tensors::copyEigenToFastor( dNdX_ );
 
       const auto F_np = evaluate( einsum< Ai, jA >( qU_np, dNdX ) + I );
 
@@ -845,7 +845,7 @@ namespace Marmot::Discretizations::Elements {
 
       const auto& dNdX_ = qp.dNdX;
 
-      const auto dNdX = Tensor< double, nDim, nNodes >( dNdX_.data(), ColumnMajor );
+      const auto dNdX = Marmot::Math::Tensors::copyEigenToFastor( dNdX_ );
 
       const auto F_np = evaluate( einsum< Ai, jA >( qU_np, dNdX ) + I );
 
@@ -1106,7 +1106,7 @@ namespace Marmot::Discretizations::Elements {
     for ( int i = 0; i < static_cast< int >( qps.size() ); i++ ) {
       const auto& qp = qps[i];
       using namespace Marmot::Math::Tensors::FastorIndices;
-      const auto                         dNdX    = Tensor< double, nDim, nNodes >( qp.dNdX.data(), ColumnMajor );
+      const auto                         dNdX    = Marmot::Math::Tensors::copyEigenToFastor( qp.dNdX );
       const Tensor< double, nDim, nDim > F_np    = evaluate( einsum< Ai, jA >( qU_np, dNdX ) + I );
       const Tensor< double, 3, 3 >       F_np_3D = deformationGradient3D( F_np, qp, qTotal );
 
@@ -1329,7 +1329,7 @@ namespace Marmot::Discretizations::Elements {
       const double r = radiusAt( N_ );
 
       const auto N    = Tensor< double, nNodes >( N_.data() );
-      const auto dNdX = Tensor< double, nDim, nNodes >( dNdX_.data(), ColumnMajor );
+      const auto dNdX = Marmot::Math::Tensors::copyEigenToFastor( dNdX_ );
 
       const auto F_np = evaluate( einsum< Ai, jA >( qU_np, dNdX ) + I );
 
@@ -1449,7 +1449,7 @@ namespace Marmot::Discretizations::Elements {
       const double r = radiusAt( N_ );
 
       const auto N    = Tensor< double, nNodes >( N_.data() );
-      const auto dNdX = Tensor< double, nDim, nNodes >( dNdX_.data(), ColumnMajor );
+      const auto dNdX = Marmot::Math::Tensors::copyEigenToFastor( dNdX_ );
 
       const auto F_np = evaluate( einsum< Ai, jA >( qU_np, dNdX ) + I );
 

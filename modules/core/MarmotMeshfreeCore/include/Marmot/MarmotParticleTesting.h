@@ -628,7 +628,7 @@ namespace Marmot::Testing {
     const Marmot::Utilities::StateView F = withCurrent->particle->getStateView( "deformation gradient", 0 );
     throwExceptionOnFailure( F.stateSize == 9, name + ": the deformation gradient is not a 3 x 3 state" );
     const Eigen::Matrix3d dx_dY = Eigen::Map< const Eigen::Matrix< double, 3, 3, Eigen::RowMajor > >( F.stateLocation );
-    const Eigen::Matrix< double, nDim, nDim > dY_dx          = dx_dY.topLeftCorner( nDim, nDim ).inverse();
+    const Eigen::Matrix< double, nDim, nDim > dY_dx          = dx_dY.topLeftCorner< nDim, nDim >().inverse();
     const Tangent                             currentTangent = acceptedTangent( *withCurrent ) * dY_dx.transpose();
 
     const std::unique_ptr< Setup > withLastAccepted = makeSetup( 0.0 );

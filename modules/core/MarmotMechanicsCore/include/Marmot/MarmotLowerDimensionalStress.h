@@ -200,7 +200,7 @@ namespace Marmot::ContinuumMechanics {
       if ( condensation.CffCOD.rank() < nF ) {
         // consistency of the singular block: sigma_p independent of the null space of C_ff, C_fp in its range
         using MatrixFF                    = Eigen::Matrix< double, nF, nF >;
-        const MatrixFF nullSpaceProjector = MatrixFF::Identity() - condensation.CffCOD.solve( Cff );
+        const MatrixFF nullSpaceProjector = MatrixFF::Identity() - condensation.CffCOD.pseudoInverse() * Cff;
         const MatrixFF complementOfRange  = MatrixFF::Identity() - Cff * condensation.CffCOD.pseudoInverse();
         const double   scale              = C.cwiseAbs().maxCoeff();
         const double   pDependsOnNull     = ( Cpf * nullSpaceProjector ).cwiseAbs().maxCoeff();
@@ -212,7 +212,7 @@ namespace Marmot::ContinuumMechanics {
             << condensation.CffCOD.rank() << " of " << nF << ") and the condensation is inconsistent" );
       }
 
-      condensation.dStrainF_dStrainP = -condensation.CffCOD.solve( Cfp );
+      condensation.dStrainF_dStrainP = -condensation.CffCOD.pseudoInverse() * Cfp;
       condensation.dStressP_dStrainP = Cpp + Cpf * condensation.dStrainF_dStrainP;
       return condensation;
     }
@@ -299,7 +299,7 @@ namespace Marmot::ContinuumMechanics {
             << nMaxIterations << " iterations, max |sigma_f| = " << residual << ", stress scale " << stressScale );
         }
 
-        const Eigen::Matrix< double, nF, 1 > correction = condensation.CffCOD.solve( stressF );
+        const Eigen::Matrix< double, nF, 1 > correction = condensation.CffCOD.pseudoInverse() * stressF;
         if ( condensation.CffCOD.rank() < nF ) {
           const double outsideRange = ( stressF - condensation.Cff * correction ).cwiseAbs().maxCoeff();
           if ( outsideRange > consistencyTolerance * stressScale )
@@ -335,7 +335,7 @@ namespace Marmot::ContinuumMechanics {
     Eigen::Matrix< double, nF, nX > freeStrainSensitivity( const Condensation< nP, nF >&          condensation,
                                                            const Eigen::Matrix< double, nF, nX >& dStressF_dX )
     {
-      const Eigen::Matrix< double, nF, nX > dStrainF_dX = -condensation.CffCOD.solve( dStressF_dX );
+      const Eigen::Matrix< double, nF, nX > dStrainF_dX = -condensation.CffCOD.pseudoInverse() * dStressF_dX;
       if ( condensation.CffCOD.rank() < nF ) {
         const Eigen::Matrix< double, nF, nX > residual = dStressF_dX + condensation.Cff * dStrainF_dX;
         const double                          CffMax   = condensation.Cff.cwiseAbs().maxCoeff();

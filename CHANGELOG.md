@@ -599,6 +599,12 @@ All notable changes to Marmot are documented in this file. The format follows
   only, isotropic). Plane stress is `ReducedStress::planeStressPrescribed` / `planeStressFree`.
 
 ### Fixed
+- **Results** GCC 15 reported 106 warnings from Eigen and Fastor headers on a Release build of all modules (`-Warray-bounds`,
+  `-Wmaybe-uninitialized`), all false positives; one remains. The reduced stress states (`condense()`,
+  `computeReducedStress()`, `freeStrainSensitivity()`) and `semiImplicitEuler()` multiply with the pseudo-inverse or
+  the inverse of their decomposition instead of solving with it, which is the same up to rounding; the finite-strain
+  displacement elements copy their shape functions with the new `copyEigenToFastor()` and
+  `copyEigenVectorToFastor()` instead of the constructors of `Fastor::Tensor`.
 - **Results** `J2()`, `J3()` and `J2Strain()` are computed from the deviator (`Voigt::deviatoricPart()`, new). Near the
   hydrostatic axis, the form with I1 and I2 subtracts numbers of the order of the squared mean stress, and its rounding
   error swamped the invariants. Their derivatives use the same deviator. Materials that use them change by rounding.
