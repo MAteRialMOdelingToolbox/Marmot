@@ -208,6 +208,140 @@ namespace {
     }
   }
 
+  // The bound of |K| W and |C| W is the documented formula (AbsoluteStiffnessBound), here summed over the nodes once
+  // for every row, component and column: for several columns of weights with zeros among them, with and without second
+  // gradients. A particle without second gradients has no damping, so its bound is not written to.
+  template < int nDim, int nDofPerNode >
+  void checkAbsoluteStiffnessBoundAgainstItsFormula( bool withSecondGradients )
+  {
+    using namespace Marmot::Discretizations::Meshfree;
+    constexpr int                    n = nDofPerNode, nNodes = 6, nDof = n * nNodes, nColumns = 3;
+    const int                        nDampedRows = withSecondGradients ? nDim : 0;
+    const double                     dT          = 0.1;
+    std::mt19937                     gen( 11 );
+    std::uniform_real_distribution<> u( -1.0, 1.0 );
+    const auto                       random = [&]( int rows, int cols ) {
+      Eigen::MatrixXd m( rows, cols );
+      for ( int i = 0; i < m.size(); i++ )
+        m( i ) = u( gen );
+      return m;
+    };
+
+    const Eigen::MatrixXd N     = random( 1, nNodes );
+    Eigen::MatrixXd       dN_dY = random( nDim, nNodes );
+    dN_dY.col( 1 ).setZero(); // a node without a gradient has no direction
+    Eigen::MatrixXd d2N_dYdY( nDim * nDim, nNodes );
+    for ( int B = 0; B < nNodes; B++ ) {
+      const Eigen::MatrixXd m                                               = random( nDim, nDim );
+      Eigen::Map< Eigen::MatrixXd >( d2N_dYdY.col( B ).data(), nDim, nDim ) = m + m.transpose();
+    }
+    Eigen::MatrixXd W = random( nDof, nColumns ).cwiseMax( 0.0 ); // about half of the weights are zero
+    for ( int B = 0; B < nNodes; B++ )
+      W( n * B, 1 ) = 0.0;                                        // a component without any weight
+
+    // sqrt( sum_B w_B |g_B| ) sqrt( sum_B w_B ( b . g_B )^2 / |g_B| ), the Cauchy-Schwarz bound of sum_B w_B |b . g_B|;
+    // b . g_B is taken over all components of a second gradient, |g_B| over the independent ones
+    const auto cauchySchwarz = [&]( const Eigen::VectorXd& factors, const Eigen::MatrixXd& gradients, int k, int c ) {
+      double sumOfNorms = 0.0, sumOfSquares = 0.0;
+      for ( int B = 0; B < nNodes; B++ ) {
+        double squareOfNorm = gradients.col( B ).squaredNorm();
+        if ( gradients.rows() == nDim * nDim )
+          for ( int l = 0; l < nDim; l++ )
+            for ( int m = 0; m < l; m++ )
+              squareOfNorm -= std::pow( gradients( l * nDim + m, B ), 2 );
+        if ( squareOfNorm == 0.0 )
+          continue;
+        sumOfNorms += W( n * B + k, c ) * std::sqrt( squareOfNorm );
+        sumOfSquares += W( n * B + k, c ) * std::pow( factors.dot( gradients.col( B ) ), 2 ) /
+                        std::sqrt( squareOfNorm );
+      }
+      return std::sqrt( sumOfNorms * sumOfSquares );
+    };
+
+    Eigen::MatrixXd                bound = Eigen::MatrixXd::Zero( nDof, nColumns ), boundOfDamping = bound;
+    Eigen::MatrixXd                expected = bound, expectedOfDamping = bound;
+    AbsoluteStiffnessBound< nDim > visitor( W.data(),
+                                            nColumns,
+                                            bound.data(),
+                                            withSecondGradients ? boundOfDamping.data() : nullptr,
+                                            dT );
+    visitor.setNumberOfDampedRowsPerNode( nDampedRows );
+    visitor
+      .visitShapeFunctions( nDim, n, nNodes, N.data(), dN_dY.data(), withSecondGradients ? d2N_dYdY.data() : nullptr );
+    for ( int A = 0; A < nNodes; A++ ) {
+      const Eigen::MatrixXd a = random( n, n ), b = random( n, nDim * n ), h = random( n, nDim * nDim * n );
+      visitor.visitStiffnessOfNode( A, a.data(), b.data(), withSecondGradients ? h.data() : nullptr );
+
+      for ( int c = 0; c < nColumns; c++ )
+        for ( int i = 0; i < n; i++ )
+          for ( int k = 0; k < n; k++ ) {
+            Eigen::VectorXd b_ik( nDim ), h_ik( nDim * nDim );
+            for ( int l = 0; l < nDim; l++ )
+              b_ik( l ) = b( i, n * l + k );
+            for ( int lm = 0; lm < nDim * nDim; lm++ )
+              h_ik( lm ) = h( i, n * lm + k );
+            for ( int B = 0; B < nNodes; B++ )
+              expected( n * A + i, c ) += std::abs( a( i, k ) ) * W( n * B + k, c ) * std::abs( N( 0, B ) );
+            expected( n * A + i, c ) += cauchySchwarz( b_ik, dN_dY, k, c );
+            if ( withSecondGradients && i < nDampedRows )
+              expectedOfDamping( n * A + i, c ) += dT * cauchySchwarz( h_ik, d2N_dYdY, k, c );
+            else if ( withSecondGradients )
+              expected( n * A + i, c ) += cauchySchwarz( h_ik, d2N_dYdY, k, c );
+          }
+    }
+
+    const std::string name = Marmot::Utilities::MakeString()
+                             << "AbsoluteStiffnessBound, " << n << " dofs per node in " << nDim << "D"
+                             << ( withSecondGradients ? "" : " without second gradients" );
+    throwExceptionOnFailure( ( bound - expected ).cwiseAbs().maxCoeff() <= 1e-13 * expected.maxCoeff(),
+                             name + ": the bound of |K| W is not the formula" );
+    throwExceptionOnFailure( ( boundOfDamping - expectedOfDamping ).cwiseAbs().maxCoeff() <=
+                               1e-13 * expectedOfDamping.maxCoeff(),
+                             name + ": the bound of |C| W is not the formula" );
+  }
+
+  void testAbsoluteStiffnessBoundAgainstItsFormula()
+  {
+    for ( const bool withSecondGradients : { true, false } ) {
+      checkAbsoluteStiffnessBoundAgainstItsFormula< 2, 2 >( withSecondGradients );
+      checkAbsoluteStiffnessBoundAgainstItsFormula< 2, 3 >( withSecondGradients );
+      checkAbsoluteStiffnessBoundAgainstItsFormula< 3, 3 >( withSecondGradients );
+      checkAbsoluteStiffnessBoundAgainstItsFormula< 3, 4 >( withSecondGradients );
+      checkAbsoluteStiffnessBoundAgainstItsFormula< 3, 9 >( withSecondGradients );
+    }
+  }
+
+  // A stiffness that is not a number leaves a bound that is not a number, in the rows of its node and nowhere else: the
+  // host must see it, whichever factor it is in.
+  void testAbsoluteStiffnessBoundKeepsNaN()
+  {
+    using namespace Marmot::Discretizations::Meshfree;
+    constexpr int               nDim = 3, n = 4, nNodes = 2, nDof = n * nNodes;
+    const std::vector< double > N( nNodes, 0.5 ), dN_dY( nDim * nNodes, 0.3 ), d2N_dYdY( nDim * nDim * nNodes, 0.2 );
+    const std::vector< double > W( nDof, 1.0 );
+    const std::vector< int >    sizes{ n * n, nDim * n * n, nDim * nDim * n * n };
+    for ( size_t broken = 0; broken < sizes.size(); broken++ ) {
+      std::vector< std::vector< double > > factors;
+      for ( const int size : sizes )
+        factors.emplace_back( size, 1.0 );
+      const std::vector< std::vector< double > > sound = factors;
+      factors[broken][0] = std::numeric_limits< double >::quiet_NaN(); // row 0, component 0
+
+      std::vector< double >          bound( nDof, 0.0 ), boundOfDamping( nDof, 0.0 );
+      AbsoluteStiffnessBound< nDim > visitor( W.data(), 1, bound.data(), boundOfDamping.data(), 1.0 );
+      visitor.setNumberOfDampedRowsPerNode( nDim );
+      visitor.visitShapeFunctions( nDim, n, nNodes, N.data(), dN_dY.data(), d2N_dYdY.data() );
+      visitor.visitStiffnessOfNode( 0, factors[0].data(), factors[1].data(), factors[2].data() );
+      visitor.visitStiffnessOfNode( 1, sound[0].data(), sound[1].data(), sound[2].data() );
+      for ( int row = 0; row < nDof; row++ )
+        throwExceptionOnFailure( std::isnan( bound[row] + boundOfDamping[row] ) == ( row == 0 ),
+                                 Marmot::Utilities::MakeString()
+                                   << "AbsoluteStiffnessBound: factor " << broken << " is not a number in row 0, the "
+                                   << "bound of row " << row << " is " << bound[row] << " and "
+                                   << boundOfDamping[row] );
+    }
+  }
+
 } // namespace
 
 void testMonomialBasis()
@@ -1698,6 +1832,8 @@ int main()
                                                                testSubdomainsTileTheDeformedDomain,
                                                                testFactories,
                                                                testStiffnessVisitorsOnAnyDofsPerNode,
+                                                               testAbsoluteStiffnessBoundAgainstItsFormula,
+                                                               testAbsoluteStiffnessBoundKeepsNaN,
                                                                testPositivePartOfTheTangentOfNSNI,
                                                                testStoredStressGradientOfNSNI,
                                                                testStressGradientOfADamagedParticle,
