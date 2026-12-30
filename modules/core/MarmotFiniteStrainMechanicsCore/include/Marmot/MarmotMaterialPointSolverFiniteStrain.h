@@ -177,6 +177,10 @@ namespace Marmot::Materials {
       int    maxIterations       = 25;    ///< Maximum number of iterations per increment (default: 25)
       double residualTolerance   = 1e-10; ///< Convergence tolerance (default: 1e-10)
       double correctionTolerance = 1e-10; ///< Correction tolerance (default: 1e-10)
+      /// Characteristic element length assigned to the material
+      /// (MaterialFiniteStrain::setCharacteristicElementLength()) before initializeYourself(): a material point has no
+      /// element, but softening laws regularized with the element length need one (default: 1)
+      double characteristicElementLength = 1.0;
     };
 
     /**
@@ -184,7 +188,7 @@ namespace Marmot::Materials {
      * @param materialName Name of the finite strain material model
      * @param materialProperties Array of material properties
      * @param nMaterialProperties Number of material properties
-     * @param options Solver options controlling nonlinear iteration settings
+     * @param options Solver options controlling nonlinear iteration settings and the characteristic element length
      */
     MaterialPointSolverFiniteStrain( const std::string&   materialName,
                                      const double*        materialProperties,

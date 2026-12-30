@@ -52,8 +52,28 @@ namespace {
     double getDensity( const double* ) const override { return 1.0; }
   };
 
+  // A linear material whose stiffness is its characteristic element length times the identity, used to check the
+  // length the solver assigns (a material read before an assignment would see an indeterminate value).
+  class LengthScaledHypoElasticMaterial : public Marmot::Materials::MaterialHypoElastic {
+  public:
+    using Marmot::Materials::MaterialHypoElastic::MaterialHypoElastic;
+
+    void computeStress( state3D&                      state,
+                        Marmot::Math::Matrix6d&       dStress_dStrain,
+                        const Marmot::Math::Vector6d& dStrain,
+                        const timeInfo& ) const override
+    {
+      dStress_dStrain = characteristicElementLength * Marmot::Math::Matrix6d::Identity();
+      state.stress += dStress_dStrain * dStrain;
+    }
+
+    double getDensity( const double* ) const override { return 1.0; }
+  };
+
   const bool alwaysFailingRegistered = Marmot::Registry::MaterialHypoElasticFactory::registerMaterial<
     AlwaysFailingHypoElasticMaterial >( "TESTALWAYSFAILINGHYPOELASTIC" );
+  const bool lengthScaledRegistered = Marmot::Registry::MaterialHypoElasticFactory::registerMaterial<
+    LengthScaledHypoElasticMaterial >( "TESTLENGTHSCALEDHYPOELASTIC" );
   const bool neverConvergingRegistered = Marmot::Registry::MaterialHypoElasticFactory::registerMaterial<
     NeverConvergingSolverMaterial >( "TESTNEVERCONVERGINGHYPOELASTICSOLVER" );
 
@@ -428,6 +448,45 @@ void testExportHistoryToCSVWritesStateVarColumnsForAMaterialWithStateVars()
   std::remove( filename.c_str() );
 }
 
+// ---------------------------------------------------------------------------------------------
+// characteristic element length
+// ---------------------------------------------------------------------------------------------
+
+// The solver assigns SolverOptions::characteristicElementLength, 1 by default, to the material, so materials whose
+// softening is regularized with the element length can be driven at a material point.
+void testCharacteristicElementLengthIsAssigned()
+{
+  throwExceptionOnFailure( Marmot::Materials::MaterialPointSolverHypoElastic::SolverOptions()
+                               .characteristicElementLength == 1.0,
+                           "the default characteristic element length must be 1 in " +
+                             std::string( __PRETTY_FUNCTION__ ) );
+
+  // the default options, then a length of 2.5
+  for ( const double length : { 1.0, 2.5 } ) {
+    std::vector< double > materialProperties = { 0.0 };
+    std::string           matName            = "TESTLENGTHSCALEDHYPOELASTIC";
+    auto                  solveropts         = Marmot::Materials::MaterialPointSolverHypoElastic::SolverOptions();
+    if ( length != 1.0 )
+      solveropts.characteristicElementLength = length;
+    auto solver = Marmot::Materials::MaterialPointSolverHypoElastic( matName,
+                                                                     materialProperties.data(),
+                                                                     static_cast< int >( materialProperties.size() ),
+                                                                     solveropts );
+
+    Marmot::Materials::MaterialPointSolverHypoElastic::Step step;
+    step.isStrainComponentControlled = { true, true, true, true, true, true };
+    step.isStressComponentControlled = { false, false, false, false, false, false };
+    step.stressIncrementTarget       = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
+    step.strainIncrementTarget       = { 1e-3, 0.0, 0.0, 0.0, 0.0, 0.0 };
+    solver.addStep( step );
+    solver.solve();
+
+    throwExceptionOnFailure( checkIfEqual( solver.getHistory().back().stress( 0 ), length * 1e-3, 1e-15 ),
+                             "the solver must assign the characteristic element length " + std::to_string( length ) +
+                               " in " + std::string( __PRETTY_FUNCTION__ ) );
+  }
+}
+
 int main()
 {
   const std::vector< std::function< void() > > tests = {
@@ -440,6 +499,7 @@ int main()
     testExportHistoryToCSVWritesExpectedContent,
     testExportHistoryToCSVWritesStateVarColumnsForAMaterialWithStateVars,
     testExportHistoryToCSVThrowsForInvalidPath,
+    testCharacteristicElementLengthIsAssigned,
   };
 
   executeTestsAndCollectExceptions( tests );
