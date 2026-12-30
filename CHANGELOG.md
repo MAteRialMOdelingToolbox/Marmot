@@ -7,6 +7,25 @@ All notable changes to Marmot are documented in this file. The format follows
 ## [Unreleased]
 
 ### Added
+- A frame-indifference test ("Turbokreisel") for finite-strain materials, `MarmotTestingFiniteStrain.h`:
+  `measureTurbokreisel()` drives a material along a deformation path with superimposed rigid rotations that grow in
+  every increment and measures how far the stress and the tangent depart from the rotated ones; `spinTurbokreisel()`
+  checks them against tolerances and `turbokreiselConvergenceOrder()` measures the order at which they vanish with
+  the increment size. Every finite-strain material tests its frame indifference with it: the total Lagrangian ones are
+  exact to rounding; the Hughes-Winget wrappers are objective to first order, the substepped wrappers, which
+  interpolate F linearly in the substeps, to second order. The same functions take gradient-enhanced finite-strain
+  materials, with a path of the nonlocal fields (`turbokreiselNonlocalPath()`), and check in addition that the local
+  driving forces and nonlocal radii do not change and that the tangents dTau/dN, dL/dF and dL/dN rotate as they must;
+  `GradientEnhancedCompressibleNeoHookeDamage`, `GradientEnhancedFiniteStrainDruckerPrager` and `GM7/COROTATIONAL`
+  are exact to rounding.
+- A coordinate-invariance test ("Turbokreisel") for small-strain gradient-enhanced materials,
+  `MarmotTestingGradientEnhanced.h`: `measureTurbokreisel()` and `spinTurbokreisel()` drive a
+  `MaterialGradientEnhancedHypoElastic` along a strain path and a path of the nonlocal variables in 100 rotated
+  coordinate systems (or in given ones) and compare the stress, the local driving forces, the interaction parameters
+  and all tangents with the rotated ones of the unrotated run. Nonlocal variables are either invariant scalars or a
+  nonlocal strain that rotates with the strain (GM7). `AT2PhaseField`, `RankineGradientDamagePlasticity` and
+  `RankineGradientSofteningPlasticity` are exact to rounding; GM7 is exact in the 24 rotations of the cube, which map
+  its microplanes onto themselves.
 - V-NSNI, the naturally stabilized nodal integration with a viscous stress gradient, for softening materials and for
   impact or cyclic loading of materials that yield: the particles `Displacement...xVNSNI/...` and
   `GradientEnhanced...FiniteStrain...xVNSNI/...`. The stabilization is a damping: the positive part of the material

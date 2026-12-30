@@ -1,10 +1,15 @@
 #include "Marmot/FiniteStrainOrthotropicBiotViscoelasticity.h"
 #include "Marmot/MarmotFastorTensorBasics.h"
+#include "Marmot/MarmotMaterialFiniteStrainFactory.h"
 #include "Marmot/MarmotMaterialPointSolverFiniteStrain.h"
 #include "Marmot/MarmotMath.h"
 #include "Marmot/MarmotTesting.h"
+#include "Marmot/MarmotTestingFiniteStrain.h"
+#include <functional>
+#include <memory>
 #include <stdexcept>
 #include <string>
+#include <vector>
 
 using namespace Marmot::Testing;
 using namespace Marmot::Materials;
@@ -548,6 +553,61 @@ void testDensityFollowsMaxwellPairs()
   }
 }
 
+// Frame indifference ("Turbokreisel"): superimposed rigid rotations that grow in every increment rotate the stress and
+// the tangent exactly, or, for integrations that are objective only in the limit of small increments, with errors
+// that vanish at the expected rate.
+void testFrameIndifference()
+{
+  struct Case {
+    std::string           name;
+    std::vector< double > properties;
+    double                magnitude;    // of the deformation path
+    double                totalTime;    // of the deformation path, in 20 increments
+    double                stressTol;    // relative; for an objective integration
+    double                tangentTol;   // relative; for an objective integration
+    double                minimumOrder; // instead of the tolerances, if > 0
+  };
+  const std::vector< Case > cases =
+    { { "FINITESTRAINORTHOTROPICBIOTVISCOELASTICITY",
+        { 20000.0, 10000.0, 15000.0, 0.25, 0.35, 0.30, 4000.0, 6000.0, 5000.0, 1, 0.3, 10.0 },
+        0.2,
+        20.0,
+        1e-12,
+        1e-12,
+        0 },
+      // linear interpolation of F in the substeps: second order
+      { "FINITESTRAINORTHOTROPICBIOTVISCOELASTICITY_SUBSTEPPED",
+        { 4, 20000.0, 10000.0, 15000.0, 0.25, 0.35, 0.30, 4000.0, 6000.0, 5000.0, 1, 0.3, 10.0 },
+        0.2,
+        20.0,
+        0,
+        0,
+        1.5 } };
+
+  for ( const auto& c : cases ) {
+    std::unique_ptr< Marmot::Materials::MaterialFiniteStrain > material(
+      Marmot::Registry::MaterialFiniteStrainFactory::createMaterial( c.name,
+                                                                     c.properties.data(),
+                                                                     static_cast< int >( c.properties.size() ),
+                                                                     1 ) );
+    if ( c.minimumOrder > 0 ) {
+      const double order = Marmot::Testing::turbokreiselConvergenceOrder( *material, c.magnitude, 20, c.totalTime );
+      throwExceptionOnFailure( order > c.minimumOrder,
+                               Marmot::Utilities::MakeString()
+                                 << c.name << ": the frame-indifference errors converge with order " << order << " < "
+                                 << c.minimumOrder << " in " << __PRETTY_FUNCTION__ );
+    }
+    else
+      throwExceptionOnFailure( Marmot::Testing::spinTurbokreisel( *material,
+                                                                  Marmot::Testing::turbokreiselDeformationPath(
+                                                                    c.magnitude ),
+                                                                  c.totalTime / 20,
+                                                                  c.stressTol,
+                                                                  c.tangentTol ),
+                               c.name + " is not frame-indifferent in " + std::string( __PRETTY_FUNCTION__ ) );
+  }
+}
+
 int main()
 {
   auto tests = std::vector< std::function< void() > >{
@@ -562,6 +622,7 @@ int main()
     testViscoelasticRelaxation,         // I-9: Viscoelastic stress relaxation
     testSubsteppedVariantConsistency,   // I-10: Substepped == regular
     testDensityFollowsMaxwellPairs,     // I-11: optional density after the Maxwell pairs
+    testFrameIndifference,
   };
 
   executeTestsAndCollectExceptions( tests );

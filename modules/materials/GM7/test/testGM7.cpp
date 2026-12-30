@@ -4,6 +4,7 @@
 #include "Marmot/MarmotMaterialHypoElasticFactory.h"
 #include "Marmot/MarmotNumericalDifferentiation.h"
 #include "Marmot/MarmotTesting.h"
+#include "Marmot/MarmotTestingGradientEnhanced.h"
 #include "Marmot/MarmotTypedefs.h"
 #include "Marmot/MarmotVoigt.h"
 #include "memory"
@@ -160,22 +161,8 @@ namespace {
     return { res.stress, tan.dStressddStrain, tan.dStressddK, res.KLocal };
   }
 
-  // The same rotations as Marmot::Testing::spinTurbokreisel: 100 coordinate systems from a
-  // Fibonacci lattice on the hemisphere.
-  std::vector< Eigen::Matrix3d > turbokreiselRotations()
-  {
-    using namespace Eigen;
-    constexpr int                N   = 100;
-    const Matrix< double, N, 2 > pts = fibonacciLatticeHemisphere< N >();
-
-    std::vector< Marmot::Math::Matrix3d > rotations;
-    for ( int i = 0; i < N; i++ )
-      rotations.push_back( ( AngleAxisd( pts( i, 1 ), Marmot::Math::Vector3d::UnitX() ) *
-                             AngleAxisd( pts( i, 0 ), Marmot::Math::Vector3d::UnitY() ) )
-                             .matrix()
-                             .transpose() );
-    return rotations;
-  }
+  // turbokreiselRotations() (MarmotTestingGradientEnhanced.h) are the same rotations as
+  // Marmot::Testing::spinTurbokreisel: 100 coordinate systems from a Fibonacci lattice on the hemisphere.
 
   // The 24 proper rotations of the cube (signed permutation matrices with det = +1). The N37
   // quadrature has full cubic symmetry, so these rotations map the set of microplanes onto itself.
@@ -626,6 +613,25 @@ void testComputeStressExplicitEqualsComputeStress()
   }
 }
 
+// Coordinate invariance ("Turbokreisel") of all responses and tangents, with the nonlocal strain equal to the local one
+// and rotating with it. In the 24 rotations of the cube, which map the N37 microplanes onto themselves, GM7 is exact;
+// in general coordinate systems it differs by the error of the quadrature (testCoordinateInvarianceTurbokreisel).
+void testCoordinateInvarianceOfAllTangents()
+{
+  auto material = createGM7( defaultMaterialProperties.data(), static_cast< int >( defaultMaterialProperties.size() ) );
+  const auto strain = turbokreiselStrainPath( 5e-4 );
+  throwExceptionOnFailure( spinTurbokreisel< 6 >( *material,
+                                                  strain,
+                                                  { strain.begin(), strain.end() },
+                                                  0.05,
+                                                  1e-11,
+                                                  1e-10,
+                                                  NonlocalVariables::Strain,
+                                                  cubicSymmetryRotations() ),
+                           "GM7 is not invariant under the symmetry group of the cube in " +
+                             std::string( __PRETTY_FUNCTION__ ) );
+}
+
 int main()
 {
   testOedometricCompression();
@@ -641,6 +647,7 @@ int main()
   testCoordinateInvarianceTurbokreisel();
   testCubicSymmetryInvarianceCombinedNormalShear();
   testCubicSymmetryInvarianceTensionShear();
+  testCoordinateInvarianceOfAllTangents();
   testTooFewMaterialProperties();
   testPropertyLayout();
   testNonlocalMicroInertia();

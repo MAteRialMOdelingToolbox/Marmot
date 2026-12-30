@@ -4,6 +4,7 @@
 #include "Marmot/MarmotMaterialGradientEnhancedFiniteStrainFactory.h"
 #include "Marmot/MarmotMath.h"
 #include "Marmot/MarmotTesting.h"
+#include "Marmot/MarmotTestingFiniteStrain.h"
 #include <memory>
 #include <string>
 #include <vector>
@@ -254,6 +255,26 @@ void testPropertyValidation()
   throwExceptionOnFailure( threw, "a missing density must be reported" + where );
 }
 
+// the turbokreisel: a superposed rigid rotation that grows along a non-proportional path, with damage evolving and
+// unloading
+void testFrameIndifference()
+{
+  std::unique_ptr< Marmot::Materials::MaterialGradientEnhancedFiniteStrain< 1 > > material(
+    Marmot::Registry::MaterialGradientEnhancedFiniteStrainFactory<
+      1 >::createMaterial( "GRADIENTENHANCEDCOMPRESSIBLENEOHOOKEDAMAGE",
+                           props.data(),
+                           static_cast< int >( props.size() ),
+                           1 ) );
+  throwExceptionOnFailure( Marmot::Testing::spinTurbokreisel< 1 >( *material,
+                                                                   Marmot::Testing::turbokreiselDeformationPath( 0.05 ),
+                                                                   Marmot::Testing::turbokreiselNonlocalPath< 1 >(
+                                                                     5e-3 ),
+                                                                   1.0 / 20,
+                                                                   1e-11,
+                                                                   1e-10 ),
+                           "the material is not frame-indifferent in " + std::string( __PRETTY_FUNCTION__ ) );
+}
+
 int main()
 {
   auto testFunctions = std::vector< std::function< void() > >{ testNoDamageBelowThresholdIsNeoHooke,
@@ -264,7 +285,8 @@ int main()
                                                                testObjectivity,
                                                                testFactoryAndProperties,
                                                                testCumulativeDissipation,
-                                                               testPropertyValidation };
+                                                               testPropertyValidation,
+                                                               testFrameIndifference };
   executeTestsAndCollectExceptions( testFunctions );
   return 0;
 }

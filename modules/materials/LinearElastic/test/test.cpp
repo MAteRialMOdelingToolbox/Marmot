@@ -1,9 +1,14 @@
 #include "Marmot/LinearElastic.h"
+#include "Marmot/MarmotMaterialFiniteStrainFactory.h"
 #include "Marmot/MarmotMaterialPointSolverHypoElastic.h"
 #include "Marmot/MarmotTesting.h"
+#include "Marmot/MarmotTestingFiniteStrain.h"
 #include <Eigen/Dense>
 #include <algorithm>
 #include <array>
+#include <functional>
+#include <memory>
+#include <string>
 #include <vector>
 
 // Use namespaces for brevity
@@ -640,6 +645,47 @@ void testMaterialOwnsItsProperties()
                              std::string( __PRETTY_FUNCTION__ ) );
 }
 
+// Frame indifference ("Turbokreisel"): superimposed rigid rotations that grow in every increment rotate the stress and
+// the tangent exactly, or, for integrations that are objective only in the limit of small increments, with errors
+// that vanish at the expected rate.
+void testFrameIndifference()
+{
+  struct Case {
+    std::string           name;
+    std::vector< double > properties;
+    double                magnitude;    // of the deformation path
+    double                totalTime;    // of the deformation path, in 20 increments
+    double                stressTol;    // relative; for an objective integration
+    double                tangentTol;   // relative; for an objective integration
+    double                minimumOrder; // instead of the tolerances, if > 0
+  };
+  const std::vector< Case > cases = {   // Hughes-Winget: objective to first order
+                                      { "LINEARELASTIC/HUGHES-WINGET", { 20000, 0.25 }, 0.2, 2.0, 0, 0, 0.8 } };
+
+  for ( const auto& c : cases ) {
+    std::unique_ptr< Marmot::Materials::MaterialFiniteStrain > material(
+      Marmot::Registry::MaterialFiniteStrainFactory::createMaterial( c.name,
+                                                                     c.properties.data(),
+                                                                     static_cast< int >( c.properties.size() ),
+                                                                     1 ) );
+    if ( c.minimumOrder > 0 ) {
+      const double order = Marmot::Testing::turbokreiselConvergenceOrder( *material, c.magnitude, 20, c.totalTime );
+      throwExceptionOnFailure( order > c.minimumOrder,
+                               Marmot::Utilities::MakeString()
+                                 << c.name << ": the frame-indifference errors converge with order " << order << " < "
+                                 << c.minimumOrder << " in " << __PRETTY_FUNCTION__ );
+    }
+    else
+      throwExceptionOnFailure( Marmot::Testing::spinTurbokreisel( *material,
+                                                                  Marmot::Testing::turbokreiselDeformationPath(
+                                                                    c.magnitude ),
+                                                                  c.totalTime / 20,
+                                                                  c.stressTol,
+                                                                  c.tangentTol ),
+                               c.name + " is not frame-indifferent in " + std::string( __PRETTY_FUNCTION__ ) );
+  }
+}
+
 int main()
 {
 
@@ -664,6 +710,7 @@ int main()
     testElasticEnergyDensityOfNonProportionalStrainPath,
     testElasticEnergyDensityOfPlaneStressStrainPath,
     testMaterialOwnsItsProperties,
+    testFrameIndifference,
   };
 
   executeTestsAndCollectExceptions( tests );

@@ -1,8 +1,14 @@
 #include "Marmot/MarmotElasticity.h"
+#include "Marmot/MarmotMaterialFiniteStrainFactory.h"
 #include "Marmot/MarmotMaterialPointSolverHypoElastic.h"
 #include "Marmot/MarmotTesting.h"
+#include "Marmot/MarmotTestingFiniteStrain.h"
 #include "Marmot/MarmotTypedefs.h"
 #include "Marmot/VonMises.h"
+#include <functional>
+#include <memory>
+#include <string>
+#include <vector>
 
 using namespace Marmot::Testing;
 using namespace Marmot::Materials;
@@ -209,12 +215,56 @@ void testVonMisesExplicitUpdateAndZeroIncrement()
                            "energy tangents of a zero increment wrong" );
 }
 
+// Frame indifference ("Turbokreisel"): superimposed rigid rotations that grow in every increment rotate the stress and
+// the tangent exactly, or, for integrations that are objective only in the limit of small increments, with errors
+// that vanish at the expected rate.
+void testFrameIndifference()
+{
+  struct Case {
+    std::string           name;
+    std::vector< double > properties;
+    double                magnitude;    // of the deformation path
+    double                totalTime;    // of the deformation path, in 20 increments
+    double                stressTol;    // relative; for an objective integration
+    double                tangentTol;   // relative; for an objective integration
+    double                minimumOrder; // instead of the tolerances, if > 0
+  };
+  const std::vector< Case > cases =
+    { // Hughes-Winget: objective to first order
+      { "VONMISES/HUGHES-WINGET", { 210000., 0.3, 200., 2100., 20., 20 }, 0.01, 2.0, 0, 0, 0.8 },
+      { "VONMISES/HUGHES-WINGET/EXACT-TANGENT", { 210000., 0.3, 200., 2100., 20., 20 }, 0.01, 2.0, 0, 0, 0.8 } };
+
+  for ( const auto& c : cases ) {
+    std::unique_ptr< Marmot::Materials::MaterialFiniteStrain > material(
+      Marmot::Registry::MaterialFiniteStrainFactory::createMaterial( c.name,
+                                                                     c.properties.data(),
+                                                                     static_cast< int >( c.properties.size() ),
+                                                                     1 ) );
+    if ( c.minimumOrder > 0 ) {
+      const double order = Marmot::Testing::turbokreiselConvergenceOrder( *material, c.magnitude, 20, c.totalTime );
+      throwExceptionOnFailure( order > c.minimumOrder,
+                               Marmot::Utilities::MakeString()
+                                 << c.name << ": the frame-indifference errors converge with order " << order << " < "
+                                 << c.minimumOrder << " in " << __PRETTY_FUNCTION__ );
+    }
+    else
+      throwExceptionOnFailure( Marmot::Testing::spinTurbokreisel( *material,
+                                                                  Marmot::Testing::turbokreiselDeformationPath(
+                                                                    c.magnitude ),
+                                                                  c.totalTime / 20,
+                                                                  c.stressTol,
+                                                                  c.tangentTol ),
+                               c.name + " is not frame-indifferent in " + std::string( __PRETTY_FUNCTION__ ) );
+  }
+}
+
 int main()
 {
   std::vector< std::function< void( void ) > > tests = { testVonMises,
                                                          testVonMisesCoordinateInvariance,
                                                          testVonMisesEnergies,
-                                                         testVonMisesExplicitUpdateAndZeroIncrement };
+                                                         testVonMisesExplicitUpdateAndZeroIncrement,
+                                                         testFrameIndifference };
 
   executeTestsAndCollectExceptions( tests );
   return 0;
