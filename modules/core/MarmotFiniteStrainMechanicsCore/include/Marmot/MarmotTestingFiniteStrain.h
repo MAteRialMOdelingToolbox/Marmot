@@ -27,6 +27,7 @@
 #include "Marmot/MarmotFastorTensorBasics.h"
 #include "Marmot/MarmotMaterialFiniteStrain.h"
 #include "Marmot/MarmotMaterialGradientEnhancedFiniteStrain.h"
+#include "Marmot/MarmotTestingGradientEnhanced.h"
 #include <vector>
 
 /**
@@ -123,27 +124,7 @@ namespace Marmot::Testing {
   // gradient-enhanced finite-strain materials
   // ---------------------------------------------------------------------------------------------------------------
 
-  /**
-   * @brief A path of the nonlocal fields for the frame-indifference test of gradient-enhanced materials.
-   * @details \f$\bar N_K(s) = m\,(1 + K/10)\,(s + \tfrac12 \sin(\pi s))\f$ at \f$s = 1/n, 2/n, \dots, 1\f$: it rises
-   * to about \f$1.1\,m\f$ and falls back to \f$m\f$ (times the factor of \f$K\f$), so that damage evolves and the end
-   * of the path is unloaded.
-   * @tparam nNonlocal Number of nonlocal variables.
-   * @param magnitude Magnitude \f$m\f$.
-   * @param nIncrements Number of increments \f$n\f$.
-   * @return The nonlocal fields at the end of the increments.
-   */
-  template < int nNonlocal >
-  std::vector< Eigen::Vector< double, nNonlocal > > turbokreiselNonlocalPath( double magnitude, int nIncrements = 20 );
-
-  /// @brief Largest errors of the frame-indifference test of a gradient-enhanced material, each relative to the
-  /// largest norm of its quantity along the path (absolute if that norm is zero).
-  struct GradientEnhancedTurbokreiselErrors {
-    double stress;       ///< of the Kirchhoff stress
-    double tangent;      ///< of the tangent dTau/dF
-    double drivingForce; ///< of the local driving forces L and the nonlocal radii, which must not change
-    double coupling;     ///< of the tangents dTau/dN, dL/dF and dL/dN, the largest of the three
-  };
+  // turbokreiselNonlocalPath() and GradientEnhancedTurbokreiselErrors are declared in MarmotTestingGradientEnhanced.h
 
   /**
    * @brief Errors of the frame-indifference test ("spinning top", Turbokreisel) for gradient-enhanced finite-strain

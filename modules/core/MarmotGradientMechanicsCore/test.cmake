@@ -12,3 +12,6 @@ add_marmot_test("TestMarmotMaterialGeneralGradientEnhancedHypoElastic" "${CURR_T
 
 # Tests for MarmotMaterialGeneralGradientEnhancedHypoElasticFactory
 add_marmot_test("TestMarmotMaterialGeneralGradientEnhancedHypoElasticFactory" "${CURR_TEST_SOURCE_DIR}/TestMarmotMaterialGeneralGradientEnhancedHypoElasticFactory.cpp" REQUIRES AT2PhaseField)
+
+# Tests for MarmotTestingGradientEnhanced
+add_marmot_test("TestMarmotTestingGradientEnhanced" "${CURR_TEST_SOURCE_DIR}/TestMarmotTestingGradientEnhanced.cpp")

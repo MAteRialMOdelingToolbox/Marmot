@@ -1,6 +1,7 @@
 #include "Marmot/AT2PhaseField.h"
 #include "Marmot/MarmotElasticity.h"
 #include "Marmot/MarmotTesting.h"
+#include "Marmot/MarmotTestingGradientEnhanced.h"
 #include "Marmot/MarmotTypedefs.h"
 #include <Eigen/Dense>
 #include <algorithm>
@@ -505,6 +506,21 @@ void testGetStateViewReturnsAliasingView()
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Coordinate invariance ("Turbokreisel"): the strain path in 100 rotated coordinate systems, with the phase field
+// growing and partly relieved
+void testCoordinateInvariance()
+{
+  const std::vector< double > properties = { 20000., 0.25, 2.7, 0.01 };
+  AT2PhaseField               material( properties.data(), static_cast< int >( properties.size() ), 1 );
+  throwExceptionOnFailure( spinTurbokreisel< 1 >( material,
+                                                  turbokreiselStrainPath( 1e-3 ),
+                                                  turbokreiselNonlocalPath< 1 >( 0.3 ),
+                                                  0.05,
+                                                  1e-12,
+                                                  1e-12 ),
+                           "the material is not isotropic in " + std::string( __PRETTY_FUNCTION__ ) );
+}
+
 int main()
 {
   const std::vector< std::function< void() > > tests = {
@@ -518,6 +534,7 @@ int main()
     testGetMaximumWaveSpeedMatchesClosedForm,
     testInitializeYourselfZeroesStateVars,
     testGetStateViewReturnsAliasingView,
+    testCoordinateInvariance,
   };
 
   executeTestsAndCollectExceptions( tests );

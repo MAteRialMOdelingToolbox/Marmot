@@ -5,6 +5,7 @@
 #include "Marmot/MarmotMaterialGeneralGradientEnhancedHypoElasticFactory.h"
 #include "Marmot/MarmotNumericalDifferentiation.h"
 #include "Marmot/MarmotTesting.h"
+#include "Marmot/MarmotTestingGradientEnhanced.h"
 #include "Marmot/MarmotTypedefs.h"
 #include "Marmot/RankineGradientSofteningPlasticity.h"
 #include "Marmot/RankineSofteningPlasticity.h"
@@ -468,6 +469,23 @@ void testDivergedIterateRequestsCutback()
   throwExceptionOnFailure( r.state.stress.allFinite(), "regular increment gave non-finite results" );
 }
 
+// Coordinate invariance ("Turbokreisel"): the strain path in 100 rotated coordinate systems, with plastic softening
+// evolving
+void testCoordinateInvariance()
+{
+  const auto                                                  props = propertiesWith( 1. );
+  std::unique_ptr< MaterialGradientEnhancedHypoElastic< 1 > > material(
+    Marmot::Registry::MaterialGradientEnhancedHypoElasticFactory< 1 >::
+      createMaterial( "RANKINEGRADIENTSOFTENINGPLASTICITY", props.data(), static_cast< int >( props.size() ), 1 ) );
+  throwExceptionOnFailure( spinTurbokreisel< 1 >( *material,
+                                                  turbokreiselStrainPath( 1e-3 ),
+                                                  turbokreiselNonlocalPath< 1 >( 1e-3 ),
+                                                  0.05,
+                                                  1e-12,
+                                                  1e-12 ),
+                           "the material is not isotropic in " + std::string( __PRETTY_FUNCTION__ ) );
+}
+
 int main()
 {
   std::vector< std::function< void( void ) > > tests = { testLocalLimit,
@@ -476,7 +494,8 @@ int main()
                                                          testZeroStrainIncrement,
                                                          testPropertiesAndFactory,
                                                          testElementStiffness,
-                                                         testDivergedIterateRequestsCutback };
+                                                         testDivergedIterateRequestsCutback,
+                                                         testCoordinateInvariance };
 
   executeTestsAndCollectExceptions( tests );
   return 0;

@@ -285,21 +285,6 @@ namespace Marmot::Testing {
   // -----------------------------------------------------------------------------------------------------------------
 
   template < int nNonlocal >
-  std::vector< Eigen::Vector< double, nNonlocal > > turbokreiselNonlocalPath( const double magnitude,
-                                                                              const int    nIncrements )
-  {
-    std::vector< Eigen::Vector< double, nNonlocal > > path;
-    for ( int i = 1; i <= nIncrements; ++i ) {
-      const double                       s = static_cast< double >( i ) / nIncrements;
-      Eigen::Vector< double, nNonlocal > N;
-      for ( int K = 0; K < nNonlocal; ++K )
-        N( K ) = magnitude * ( 1.0 + 0.1 * K ) * ( s + 0.5 * std::sin( Marmot::Math::Constants::Pi * s ) );
-      path.push_back( N );
-    }
-    return path;
-  }
-
-  template < int nNonlocal >
   GradientEnhancedTurbokreiselErrors measureTurbokreisel(
     MaterialGradientEnhancedFiniteStrain< nNonlocal >&       material,
     const std::vector< Tensor33d >&                          deformationPath,
@@ -419,9 +404,6 @@ namespace Marmot::Testing {
         order = std::min( order, std::log( c / f ) / std::log( 4.0 ) );
     return order;
   }
-
-  template std::vector< Eigen::Vector< double, 1 > > turbokreiselNonlocalPath< 1 >( double, int );
-  template std::vector< Eigen::Vector< double, 6 > > turbokreiselNonlocalPath< 6 >( double, int );
 
   template GradientEnhancedTurbokreiselErrors measureTurbokreisel< 1 >(
     MaterialGradientEnhancedFiniteStrain< 1 >&,
