@@ -40,7 +40,8 @@ namespace Marmot::Materials {
    * @par Material parameters
    * - @b baseModel - hyperelastic base identifier (@c NeoHooke, @c Yeoh, @c MooneyRivlin,
    *   @c PenceGouNeoHooke, @c ArrudaBoyce)
-   * - @b onlyShearCreep - flag to restrict viscoelastic evolution to the deviatoric part
+   * - @b onlyShearCreep - flag to restrict viscoelastic evolution to the isochoric / material-deviatoric part
+   *   (@c 1 = shear-only creep, @c 0 = full creep)
    * - @b elasticProperties - parameters of the selected compressible base potential, in the order of its
    *   interface in Marmot::ContinuumMechanics::Elasticity::EnergyDensityFunctions:
    *   \f$K,G\f$ for @c NeoHooke (Coupled::StandardNeoHooke); \f$C_1,C_2,C_3,D_1\f$ for @c Yeoh
@@ -116,7 +117,7 @@ namespace Marmot::Materials {
     /// @brief Selected hyperelastic base model.
     const HyperelasticBase hyperelasticBase;
 
-    /// @brief Flag indicating whether viscoelasticity acts on deviatoric stresses only.
+    /// @brief Flag indicating whether viscoelasticity acts on the isochoric / material-deviatoric stress only.
     const double onlyShearCreep;
 
     /// @brief Elastic coefficients of the selected hyperelastic base model.
@@ -169,6 +170,31 @@ namespace Marmot::Materials {
                 Marmot::Math::Tensors::FastorTensors::Tensor3333d,
                 Marmot::Math::Tensors::FastorTensors::Tensor333333d >
     computeEnergyDensityAndDerivatives( const Marmot::Math::Tensors::FastorTensors::Tensor33d& C ) const;
+
+    /**
+     * @brief Volumetric and isochoric/material-deviatoric stress split and derivatives w.r.t. @f$\mathbf{E}@f$.
+     */
+    struct VolumetricDeviatoricSplit {
+      double                                              psi;           ///< Total hyperelastic energy density.
+      Marmot::Math::Tensors::FastorTensors::Tensor33d     PK2vol;        ///< Volumetric second Piola-Kirchhoff stress.
+      Marmot::Math::Tensors::FastorTensors::Tensor3333d   dPK2vol_dE;    ///< Volumetric material tangent.
+      Marmot::Math::Tensors::FastorTensors::Tensor33d     PK2dev;        ///< Viscoelastic second Piola-Kirchhoff part.
+      Marmot::Math::Tensors::FastorTensors::Tensor3333d   dPK2dev_dE;    ///< Viscoelastic material tangent.
+      Marmot::Math::Tensors::FastorTensors::Tensor333333d d2PK2dev_dEdE; ///< Derivative of viscoelastic tangent.
+    };
+
+    /**
+     * @brief Compute the exact volumetric and isochoric/material-deviatoric PK2 stress split and tangents.
+     * @details For decoupled potentials (@c Yeoh, @c MooneyRivlin, @c PenceGouNeoHooke, @c ArrudaBoyce) the
+     * volumetric and isochoric potentials are evaluated separately so that the bulk modulus cannot pollute the
+     * isochoric viscoelastic stress or tangents. For the coupled @c NeoHooke potential the exact material
+     * deviatoric projection @f$\mathrm{DEV}[\boldsymbol{S}_0] = \boldsymbol{S}_0 - \frac{1}{3}(\boldsymbol{S}_0 :
+     * \boldsymbol{C})\boldsymbol{C}^{-1}@f$ is used in closed form, which is likewise independent of @f$K@f$.
+     * @param[in] C Right Cauchy-Green deformation tensor.
+     * @return Volumetric and viscoelastic PK2 stress parts and their derivatives w.r.t. @f$\mathbf{E}@f$.
+     */
+    VolumetricDeviatoricSplit computeVolumetricDeviatoricSplit(
+      const Marmot::Math::Tensors::FastorTensors::Tensor33d& C ) const;
   };
 
 } // namespace Marmot::Materials

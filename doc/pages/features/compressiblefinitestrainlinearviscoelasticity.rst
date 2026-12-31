@@ -23,7 +23,7 @@ The material parameters are provided as a flat vector with the following layout:
        ``2`` = MooneyRivlin, ``3`` = PenceGouNeoHooke (variant B), ``4`` = ArrudaBoyce
    * - 1
      - onlyShearCreep
-     - Flag: ``1`` restricts viscoelastic creep to the Marmot::Math::Tensors::deviatoric (shear) part only,
+     - Flag: ``1`` restricts viscoelastic creep to the isochoric / material-deviatoric part only,
        ``0`` applies creep to the full stress
    * - 2 … 2+n\ :sub:`e`\ −1
      - elastic properties
@@ -108,7 +108,14 @@ documentation for the closed-form derivation and its stress-free/reduction prope
 The model is a finite-strain generalization of the linear viscoelastic model
 described, e.g., in Liu et al. (2021). A generalized Maxwell model is employed
 in which the long-term elastic part is provided by the chosen hyperelastic base
-potential.
+potential. When ``onlyShearCreep = 1``, the volumetric and isochoric (material-deviatoric)
+contributions to the second Piola–Kirchhoff stress are separated in the deformed metric
+:math:`\boldsymbol{C}`: for decoupled base potentials (``Yeoh``, ``MooneyRivlin``,
+``PenceGouNeoHooke``, ``ArrudaBoyce``) the isochoric and volumetric energy potentials are
+evaluated independently, and for the coupled ``NeoHooke`` base the exact material deviatoric
+projection :math:`\mathrm{DEV}[\boldsymbol{S}_0] = \boldsymbol{S}_0 - \tfrac{1}{3}(\boldsymbol{S}_0 : \boldsymbol{C})\boldsymbol{C}^{-1}`
+is used in closed form. Thus viscoelastic evolution acts exclusively on the shear response
+without bulk-modulus pollution or spurious hydrostatic relaxation at finite strains.
 
 The total second Piola–Kirchhoff stress reads
 
