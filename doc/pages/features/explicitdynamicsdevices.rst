@@ -482,17 +482,8 @@ integration scheme and declared as carrying a non-mechanical inertia rather than
 
 Both directions of that declaration are checked: a micro-inertia the elements carry but the solver
 was not told about, and one the solver expects but the elements do not assemble, are both refused
-with a message rather than integrated. **Unset, the feature is completely inert**: a material that
-provides no micro-inertia -- including every material that predates this interface, which inherits
-a zero -- leaves its non-local field first order in time, and the critical time step is the
-mechanical one exactly as before.
-
-.. note::
-
-   The micro-inertia was briefly an *element* property, assigned with
-   ``*elementProperty, propertyName=nonlocal micro inertia``. That name is now **rejected** by the
-   element rather than ignored, so a deck carrying it fails loudly instead of running parabolically
-   while its author believes otherwise. Move the value into the material's property list.
+with a message rather than integrated. A material that provides no micro-inertia, the default,
+leaves its non-local field first order in time, and the critical time step is the mechanical one.
 
 Notes and limitations
 ^^^^^^^^^^^^^^^^^^^^^^

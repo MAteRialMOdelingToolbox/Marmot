@@ -12,6 +12,7 @@
 #include "Marmot/MarmotWaveSpeedContract.h"
 #include <Eigen/Dense>
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <functional>
 #include <limits>
@@ -767,89 +768,36 @@ void testComputeKernelsSolid3DTangentMatchesNumericalDifferentiation()
                            "computeKernels() stiffness matrix does not match the numerical tangent (Solid, 3D)." );
 }
 
-void testComputeKernelsThrowsForMismatchedSectionType()
+// a section belongs to elements of one dimension: solid to 3D, all others to 2D
+void testConstructorRejectsASectionOfAnotherDimension()
 {
-  // 2D element with Solid section (only PlaneStress/PlaneStrain are valid for nDim=2)
-  {
-    constexpr int nDim          = 2;
-    constexpr int nNodes        = 4;
-    constexpr int nNonlocalVars = 1;
-    using ElemType              = GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVars >;
+  using Quad4 = GeneralGradientEnhancedDisplacementFiniteElement< 2, 4 >;
+  using Hexa8 = GeneralGradientEnhancedDisplacementFiniteElement< 3, 8 >;
 
-    const std::vector< double > nodeCoordsVec = { 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0 };
-
-    const auto quadratureRule = Marmot::Discretizations::Elements::Quadrature::gaussExactToDegree( 2 );
-    auto       element        = std::make_unique< ElemType >( 1, quadratureRule, ElemType::SectionType::Solid );
-    element->assignNodeCoordinates( nodeCoordsVec.data() );
-
-    const std::vector< double >                matProps = { 20000.0, 0.2, 1.0, 1.0, 1.0, 1.0 };
-    Marmot::Discretizations::MaterialSection   materialSection( "AT2PHASEFIELD",
-                                                              matProps.data(),
-                                                              static_cast< int >( matProps.size() ) );
-    const std::vector< double >                elPropsVec = { 1.0 };
-    Marmot::Discretizations::ElementProperties elProps( elPropsVec.data(), static_cast< int >( elPropsVec.size() ) );
-    element->assignProperty( elProps );
-    element->assignProperty( materialSection );
-
-    const int             nStateVarsTotal = element->getNumberOfRequiredStateVars();
-    std::vector< double > stateVars( nStateVarsTotal, 0.0 );
-    element->assignStateVars( stateVars.data(), nStateVarsTotal );
-    element->initializeYourself();
-
-    const int             nDof = element->getNDofPerElement();
-    std::vector< double > Q( nDof, 0.0 );
-    std::vector< double > P( nDof, 0.0 );
-    std::vector< double > K( nDof * nDof, 0.0 );
-
-    bool threw = false;
+  const auto rejects = []( auto construct ) {
     try {
-      element->computeKernels( Q.data(), Q.data(), P.data(), K.data(), 0.0, 1.0 );
+      construct();
     }
     catch ( const std::invalid_argument& ) {
-      threw = true;
+      return true;
     }
-    throwExceptionOnFailure( threw, "computeKernels() must throw for an invalid 2D section type." );
-  }
+    return false;
+  };
+  const auto rejectsQuad4 = [&]( Quad4::SectionType section ) {
+    return rejects( [&] { Quad4( 1, Quadrature::gaussExactToDegree( 2 ), section ); } );
+  };
+  const auto rejectsHexa8 = [&]( Hexa8::SectionType section ) {
+    return rejects( [&] { Hexa8( 1, Quadrature::gaussExactToDegree( 2 ), section ); } );
+  };
 
-  // 3D element with PlaneStrain section (only Solid is valid for nDim=3)
-  {
-    constexpr int nDim          = 3;
-    constexpr int nNodes        = 8;
-    constexpr int nNonlocalVars = 1;
-    using ElemType              = GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVars >;
-
-    const std::vector< double > nodeCoordsVec = { 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0,
-                                                  0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0 };
-
-    const auto quadratureRule = Marmot::Discretizations::Elements::Quadrature::gaussExactToDegree( 2 );
-    auto       element        = std::make_unique< ElemType >( 1, quadratureRule, ElemType::SectionType::PlaneStrain );
-    element->assignNodeCoordinates( nodeCoordsVec.data() );
-
-    const std::vector< double >              matProps = { 20000.0, 0.2, 1.0, 1.0, 1.0, 1.0 };
-    Marmot::Discretizations::MaterialSection materialSection( "AT2PHASEFIELD",
-                                                              matProps.data(),
-                                                              static_cast< int >( matProps.size() ) );
-    element->assignProperty( materialSection );
-
-    const int             nStateVarsTotal = element->getNumberOfRequiredStateVars();
-    std::vector< double > stateVars( nStateVarsTotal, 0.0 );
-    element->assignStateVars( stateVars.data(), nStateVarsTotal );
-    element->initializeYourself();
-
-    const int             nDof = element->getNDofPerElement();
-    std::vector< double > Q( nDof, 0.0 );
-    std::vector< double > P( nDof, 0.0 );
-    std::vector< double > K( nDof * nDof, 0.0 );
-
-    bool threw = false;
-    try {
-      element->computeKernels( Q.data(), Q.data(), P.data(), K.data(), 0.0, 1.0 );
-    }
-    catch ( const std::invalid_argument& ) {
-      threw = true;
-    }
-    throwExceptionOnFailure( threw, "computeKernels() must throw for an invalid 3D section type." );
-  }
+  throwExceptionOnFailure( rejectsQuad4( Quad4::Solid ), "a 2D element must reject the solid section." );
+  throwExceptionOnFailure( !rejectsQuad4( Quad4::PlaneStress ) && !rejectsQuad4( Quad4::PlaneStrain ) &&
+                             !rejectsQuad4( Quad4::Axisymmetric ),
+                           "a 2D element must accept the plane and the axisymmetric sections." );
+  throwExceptionOnFailure( rejectsHexa8( Hexa8::PlaneStress ) && rejectsHexa8( Hexa8::PlaneStrain ) &&
+                             rejectsHexa8( Hexa8::Axisymmetric ),
+                           "a 3D element must reject the plane and the axisymmetric sections." );
+  throwExceptionOnFailure( !rejectsHexa8( Hexa8::Solid ), "a 3D element must accept the solid section." );
 }
 
 void testComputeKernelsExplicitMatchesImplicitResidual()
@@ -1032,48 +980,6 @@ void testComputeKernelsExplicitMatchesImplicitResidualSolid3D()
                            "computeKernelsExplicit() residual does not match computeKernels() (Solid, 3D)." );
 }
 
-void testComputeKernelsExplicitThrowsForMismatchedSectionType()
-{
-  // 2D element with Solid section (only PlaneStress/PlaneStrain are valid for nDim=2)
-  constexpr int nDim          = 2;
-  constexpr int nNodes        = 4;
-  constexpr int nNonlocalVars = 1;
-  using ElemType              = GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVars >;
-
-  const std::vector< double > nodeCoordsVec = { 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0 };
-
-  const auto quadratureRule = Marmot::Discretizations::Elements::Quadrature::gaussExactToDegree( 2 );
-  auto       element        = std::make_unique< ElemType >( 1, quadratureRule, ElemType::SectionType::Solid );
-  element->assignNodeCoordinates( nodeCoordsVec.data() );
-
-  const std::vector< double >                matProps = { 20000.0, 0.2, 1.0, 1.0, 1.0, 1.0 };
-  Marmot::Discretizations::MaterialSection   materialSection( "AT2PHASEFIELD",
-                                                            matProps.data(),
-                                                            static_cast< int >( matProps.size() ) );
-  const std::vector< double >                elPropsVec = { 1.0 };
-  Marmot::Discretizations::ElementProperties elProps( elPropsVec.data(), static_cast< int >( elPropsVec.size() ) );
-  element->assignProperty( elProps );
-  element->assignProperty( materialSection );
-
-  const int             nStateVarsTotal = element->getNumberOfRequiredStateVars();
-  std::vector< double > stateVars( nStateVarsTotal, 0.0 );
-  element->assignStateVars( stateVars.data(), nStateVarsTotal );
-  element->initializeYourself();
-
-  const int             nDof = element->getNDofPerElement();
-  std::vector< double > Q( nDof, 0.0 );
-  std::vector< double > P( nDof, 0.0 );
-
-  bool threw = false;
-  try {
-    element->computeKernelsExplicit( Q.data(), Q.data(), P.data(), 0.0, 1.0 );
-  }
-  catch ( const std::invalid_argument& ) {
-    threw = true;
-  }
-  throwExceptionOnFailure( threw, "computeKernelsExplicit() must throw for an invalid 2D section type." );
-}
-
 // ---------------------------------------------------------------------------------------------
 // setInitialConditions()
 // ---------------------------------------------------------------------------------------------
@@ -1196,11 +1102,9 @@ void testSetInitialConditionsRejectsUnsupportedStateTypes()
 void testComputeConsistentInertiaConservesTotalMassAndMicroInertia()
 {
   // The non-local block of the consistent inertia carries the MICRO-INERTIA, the coefficient of
-  // that field's second time derivative -- the same one computeLumpedInertia() assembles there.
-  // It carried the non-local viscosity until inertia and damping were told apart, which left this
-  // path and the lumped one disagreeing about what the matrix is; the viscosity is now reported
-  // by computeLumpedDamping() alone. Without a micro-inertia the block is zero, which is correct:
-  // the field is then first order in time and has no inertia at all.
+  // that field's second time derivative -- the same one computeLumpedInertia() assembles there. The
+  // viscosity is reported by computeLumpedDamping() alone. Without a micro-inertia the block is zero:
+  // the field is then first order in time and has no inertia.
   constexpr int nDim          = 2;
   constexpr int nNodes        = 4;
   constexpr int nNonlocalVars = 1;
@@ -1667,11 +1571,11 @@ double criticalTimeStepOfCube( double edgeLength, double microInertia, double no
    * non-local field in the regime where its limit is set by the Laplacian rather than by the
    * reaction term.
    *
-   * l is 10 against element sizes of 0.1 - 0.2 rather than the 1 it once was, because the damping
-   * the callers below must now carry is bounded BELOW by the admissibility condition: the smallest
+   * l is 10 against element sizes of 0.1 - 0.2, because the damping
+   * the callers below must carry is bounded BELOW by the admissibility condition: the smallest
    * damping ratio a legal (m_k, eta) pair can have is zeta = 1/sqrt(1 + C l^2/h^2), reached exactly
    * at m_k = eta^2/4. Only l/h buys that back, and at l/h = 50 it is a fraction of a percent, small
-   * enough for the scaling ratios below to stay inside the tolerances they were written with.
+   * enough for the tolerances of the scaling ratios below.
    */
   std::vector< double > matProps = { 20000.0, 0.2, 1.0, 10.0, density, nonlocalViscosity };
   if ( microInertia > 0.0 )
@@ -1730,7 +1634,7 @@ void testNonlocalMicroInertiaIsZeroUnlessAssigned()
   // Deliberately dirtied: the contract is that the element WRITES the whole vector, so an element
   // whose material provides no micro-inertia has to zero its non-local block rather than leave what
   // happened to be there. The displacement block is not checked against zero here: it legitimately
-  // carries the density-based mass computeLumpedInertia() now reports for every field at once.
+  // carries the density-based mass.
   constexpr int         sizeDoFU = nNodes * nDim;
   std::vector< double > microInertia( element->getNDofPerElement(), 12345.0 );
   element->computeLumpedInertia( microInertia.data() );
@@ -1773,7 +1677,7 @@ void testNonlocalMicroInertiaSumsToMicroInertiaTimesVolume()
   element->assignStateVars( stateVars.data(), nStateVarsTotal );
   element->initializeYourself();
 
-  // The displacement block carries the ordinary density-based mass now, not the micro-inertia --
+  // The displacement block carries the ordinary density-based mass, not the micro-inertia --
   // that only ever lands in the non-local block, which is what is summed below.
   constexpr int         sizeDoFU = nNodes * nDim;
   std::vector< double > microInertia( element->getNDofPerElement(), 0.0 );
@@ -1792,43 +1696,24 @@ void testNonlocalMicroInertiaSumsToMicroInertiaTimesVolume()
                              << microInertiaValue * h * h * h );
 }
 
-void testRetiredNonlocalMicroInertiaElementPropertyIsRejected()
+void testUnknownPropertyIsRejected()
 {
-  /* The micro-inertia was an element property and is now a material one. A deck that still assigns
-   * it here has to FAIL, not be quietly ignored: ignored, the non-local field would stay first
-   * order in time -- with a critical time step falling off as h^2 and nothing checking it -- while
-   * the deck's author reads the property in their own input file and believes otherwise. The
-   * element must also not advertise it, or a front end validating against getPropertyNames() would
-   * accept the deck before the element ever saw the value.
-   */
-  constexpr int nDim          = 3;
-  constexpr int nNodes        = 8;
-  constexpr int nNonlocalVars = 1;
-  using ElemType              = GeneralGradientEnhancedDisplacementFiniteElement< nDim, nNodes, nNonlocalVars >;
-
+  using ElemType            = GeneralGradientEnhancedDisplacementFiniteElement< 3, 8 >;
   const auto quadratureRule = Marmot::Discretizations::Elements::Quadrature::gaussExactToDegree( 2 );
-  auto       element        = std::make_unique< ElemType >( 1, quadratureRule, ElemType::SectionType::Solid );
+  ElemType   element( 1, quadratureRule, ElemType::SectionType::Solid );
 
-  Marmot::Discretizations::Elements::Element* base = element.get();
-
+  // a property of the material, not of the element: ignored, the non-local field would stay first order in time
   const double value = 1.0e-12;
   bool         threw = false;
   try {
-    base->assignProperty( "nonlocal micro inertia", &value, 1 );
+    element.assignProperty( "nonlocal micro inertia", &value, 1 );
   }
   catch ( const std::invalid_argument& ) {
     threw = true;
   }
   throwExceptionOnFailure( threw,
                            Marmot::Utilities::MakeString()
-                             << __PRETTY_FUNCTION__
-                             << ": the retired 'nonlocal micro inertia' element property was accepted" );
-
-  const auto names = base->getPropertyNames();
-  throwExceptionOnFailure( std::find( names.begin(), names.end(), "nonlocal micro inertia" ) == names.end(),
-                           Marmot::Utilities::MakeString()
-                             << __PRETTY_FUNCTION__
-                             << ": the retired property is still reported by getPropertyNames()" );
+                             << __PRETTY_FUNCTION__ << ": a property the element does not have was accepted" );
 }
 
 void testBulkViscosityDamageDegradationIsValidated()
@@ -1887,9 +1772,8 @@ void testNonlocalCriticalTimeStepScalesWithSqrtOfMicroInertia()
    * the expected ratio exact rather than approximate: the damping ratio of the highest mode is then
    * zeta = eta / (2 sqrt(m_k A)) = 1 / sqrt(A) whatever m_k is, so the damping factor
    * sqrt(1+zeta^2) - zeta is identical for the two and cancels out of the ratio entirely. It cannot
-   * be removed instead by setting eta to zero, which is what this test did while the micro-inertia
-   * was an element property: an undamped second-order field rings forever, and the material now
-   * rejects the pairing.
+   * be removed instead by setting eta to zero: an undamped second-order field rings forever, and
+   * the material rejects the pairing.
    *
    * A high density keeps the mechanical limit far above the non-local one, so what is measured is
    * the non-local branch.
@@ -2004,9 +1888,9 @@ namespace {
 
 /* The degradation end to end through the element rather than as a formula. AT2 is degraded by the
  * non-local field alone, so its wave speed at a field of phi is (1 - phi) times the undamaged one
- * and (c/c_0)^n is exactly (1 - phi)^n. Every query used to be made at a zeroed field, making the
- * ratio identically 1.0 -- which the unit tests on degradationFactor() could not see, because they
- * never went through the element.
+ * and (c/c_0)^n is exactly (1 - phi)^n. A query at a zeroed field would make the ratio identically
+ * 1.0, which the unit tests on degradationFactor() cannot see, because they do not go through the
+ * element.
  */
 void testBulkViscosityDegradesWithTheNonlocalField()
 {
@@ -2035,8 +1919,7 @@ void testBulkViscosityDegradesWithTheNonlocalField()
 }
 
 /* And with the exponent at its default it must NOT degrade -- the same viscous force at every
- * field value. Asserted because it is the shape the defect had: before the fix both the degraded
- * and the undegraded case behaved like this one.
+ * field value.
  */
 void testBulkViscosityIsUndegradedByDefault()
 {
@@ -2196,10 +2079,9 @@ namespace {
 /* What the degradation costs is what the material makes of ONE wave-speed query per quadrature
  * point per increment, and nothing else: the reference is cached on the first increment, and with
  * the exponent at its default -- or with no bulk viscosity at all -- the material is never asked for
- * its current speed, which is what makes such a deck bit-identical to one built before the feature
- * existed. Pinned through the count because a second query per increment, or a reference that is
- * no longer cached, would change no result and would go unnoticed by every other test here while
- * doubling the material cost of an explicit run.
+ * its current speed, so such a deck does not pay for the feature. Pinned through the count because a second query per
+ * increment, or a reference that is no longer cached, would change no result and would go unnoticed by every other test
+ * here while doubling the material cost of an explicit run.
  */
 void testBulkViscosityDegradationAsksForTheWaveSpeedOncePerQuadraturePointPerIncrement()
 {
@@ -2296,7 +2178,7 @@ namespace {
 
 /* The contract an override of getMaximumWaveSpeed() has to keep is checked against the default, over
  * a range of fields. An override that ignores the field must be caught: it would make the degradation
- * factor identically 1 and the property inert, which is what the element's comments say happened once.
+ * factor identically 1 and the property inert.
  */
 void testWaveSpeedOverrideCheckAcceptsTheClosedFormAndRejectsAnOverrideThatIgnoresTheField()
 {
@@ -2458,9 +2340,8 @@ void testNonlocalViscosityLowersTheCriticalTimeStep()
 {
   const double density = 1.0e4;
 
-  /* The baseline is the LEAST damped admissible pairing, eta = 2 sqrt(m_k), rather than the
-   * undamped one this test used to compare against: m_k > 0 with eta = 0 is exactly what the
-   * material now rejects, since an undamped second-order field rings forever. Raising eta tenfold
+  /* The baseline is the LEAST damped admissible pairing, eta = 2 sqrt(m_k): the material rejects an
+   * undamped one, since an undamped second-order field rings forever. Raising eta tenfold
    * at a fixed m_k raises the damping ratio tenfold, which is all this test needs.
    */
   const double dtLeastDamped = criticalTimeStepOfCube( 0.2, 1.0e-4, 2.0e-2, density );
@@ -2928,7 +2809,8 @@ void testPlaneStressCouplingTangentsMatchNumericalDifferentiation()
                                                  Eigen::Vector< double, 1 >::Constant( 1e-4 ),
                                                  0.,
                                                  1. };
-  material->computePlaneStress( res, tan, inc );
+  // the 3D tangents of the converged state, before the condensation
+  material->iteratePlaneStress( res, tan, inc );
   throwExceptionOnFailure( std::abs( tan.dStressddK( 2, 0 ) ) > 1e-2 * tan.dStressddK.cwiseAbs().maxCoeff() &&
                              std::abs( tan.dKLocalddStrain( 0, 2 ) ) > 1e-2 * tan.dKLocalddStrain.cwiseAbs().maxCoeff(),
                            "the plane stress coupling terms vanish, so the test would not see the condensation" );
@@ -3136,7 +3018,7 @@ namespace {
   /* EnergyTangentDamageMaterial with normal - shear coupling: an orthotropic stiffness C with its axes rotated out
    * of the 1-2 plane, damage on an isotropic D (if D = C, d sigma_f / dK is proportional to sigma_f, which vanishes in
    * plane stress), and a driving variable that depends on all six strains. In plane stress, the out-of-plane shear
-   * strains 13, 23 are then coupled to the in-plane strains and to K, so that the rows 13, 23 of the element's
+   * strains 13, 23 are then coupled to the in-plane strains and to K, so that the rows 13, 23 of
    * dStrain_dK and the columns 13, 23 of dKLocal_dStrain do not vanish (they do for an isotropic material).
    */
   class CoupledEnergyTangentDamageMaterial : public EnergyTangentDamageMaterial {
@@ -3187,7 +3069,7 @@ namespace {
 } // namespace
 
 /* Plane stress with normal - shear coupling (CoupledEnergyTangentDamageMaterial): the tangent of computeKernels()
- * against central differences. The plane stress test with AT2PhaseField does not see the 13, 23 part of the element's
+ * against central differences. The plane stress test with AT2PhaseField does not see the 13, 23 part of the
  * condensation (dStrain_dK, dKLocal_dStrain), which vanishes for an isotropic material; here it does not, as the first
  * check shows.
  */
@@ -3214,21 +3096,28 @@ void testComputeKernelsPlaneStressTangentWithNormalShearCoupling()
                              Eigen::Vector< double, 1 >( 6e-3 ),
                              0.,
                              1. };
-    material->computePlaneStress( res, tan, inc );
+    const auto            condensation = material->iteratePlaneStress( res, tan, inc );
+    const auto            sensitivity  = Material::condensePlaneStressTangents( tan, condensation );
 
-    const auto condensation = condense( tan.dStressddStrain, planeStressPrescribed, planeStressFree );
-    Eigen::Matrix< double, 3, 1 > dStressF_dK;
-    for ( int j = 0; j < 3; j++ )
-      dStressF_dK( j ) = tan.dStressddK( planeStressFree[j], 0 );
-    const Eigen::Matrix< double, 3, 1 > dStrainF_dK = freeStrainSensitivity( condensation, dStressF_dK );
+    const Eigen::Matrix< double, 2, 1 > dShearFree_dK = sensitivity.dStrain_dK.bottomRows< 2 >();
+    const Eigen::Matrix< double, 2, 3 >
+      dShearFree_dStrainInPlane = sensitivity.dStrain_dStrainInPlane( std::array{ 4, 5 }, planeStressPrescribed );
     // scales: the strain change of a K change that changes the stress by its in-plane sensitivity
     const double dStrainScale = tan.dStressddK.cwiseAbs().maxCoeff() / tan.dStressddStrain.cwiseAbs().maxCoeff();
-    throwExceptionOnFailure( dStrainF_dK.tail( 2 ).cwiseAbs().minCoeff() > 0.05 * dStrainScale &&
-                               condensation.dStrainF_dStrainP.bottomRows( 2 ).cwiseAbs().minCoeff() > 1e-2,
+    throwExceptionOnFailure( dShearFree_dK.cwiseAbs().minCoeff() > 0.05 * dStrainScale &&
+                               dShearFree_dStrainInPlane.cwiseAbs().minCoeff() > 1e-2,
                              "the coupled material must couple the out-of-plane shear strains in plane stress" );
     throwExceptionOnFailure( std::abs( res.stress( 4 ) ) + std::abs( res.stress( 5 ) ) <=
                                1e-12 * res.stress.cwiseAbs().maxCoeff(),
                              "the coupled material is not in plane stress" );
+
+    // the condensed tangents: the free stresses stay zero, and nothing depends on the strains 33, 13 and 23
+    const double maxStiffness = tan.dStressddStrain.cwiseAbs().maxCoeff();
+    for ( const int f : planeStressFree )
+      throwExceptionOnFailure( tan.dStressddStrain.row( f ).cwiseAbs().maxCoeff() <= 1e-12 * maxStiffness &&
+                                 std::abs( tan.dStressddK( f, 0 ) ) <= 1e-12 * tan.dStressddK.cwiseAbs().maxCoeff() &&
+                                 tan.dStressddStrain.col( f ).isZero( 0. ) && tan.dKLocalddStrain( 0, f ) == 0.,
+                               "the plane stress tangents of the coupled material are not condensed" );
   }
 
   // the element
@@ -3437,7 +3326,7 @@ void testEnergyGradients()
                                 "Quad4 PlaneStress Rankine" );
 }
 
-/* The out-of-plane derivatives of the energies, which the element condenses in plane stress, do not vanish for
+/* The out-of-plane derivatives of the energies, which are condensed in plane stress, do not vanish for
  * Rankine gradient softening plasticity in a plastic plane stress state: the plane stress energy gradient test with
  * that material would fail without the condensation.
  */
@@ -3470,7 +3359,17 @@ void testPlaneStressEnergyTangentsHaveOutOfPlaneComponents()
                                                  Eigen::Vector< double, 1 >::Constant( 1e-4 ),
                                                  0.,
                                                  1. };
-  provider->computePlaneStressWithEnergyTangents( res, tan, inc, energyTan );
+  // the energy tangents of the converged 3D state, before the condensation
+  GradientEnhancedMaterial::iteratePlaneStress( material->getNumberOfRequiredStateVars(),
+                                                res,
+                                                tan,
+                                                inc,
+                                                [&]( auto& res_, auto& tan_, const auto& inc_ ) {
+                                                  provider->computeStressWithEnergyTangents( res_,
+                                                                                             tan_,
+                                                                                             inc_,
+                                                                                             energyTan );
+                                                } );
 
   throwExceptionOnFailure( res.dissipation > 0. &&
                              std::abs( energyTan.dDissipation_dStrain( 2 ) ) >
@@ -4001,16 +3900,6 @@ void testAxisymmetricElementsAreRegistered()
     throwExceptionOnFailure( sectionOf( element.get() ) == AxisymmetricQuad< 4 >::SectionType::Axisymmetric,
                              elementName + ": the section must be axisymmetric." );
   }
-
-  bool threw = false;
-  try {
-    GeneralGradientEnhancedDisplacementFiniteElement< 3, 8 >
-      solid( 1, ruleOfGCAX4, GeneralGradientEnhancedDisplacementFiniteElement< 3, 8 >::Axisymmetric );
-  }
-  catch ( const std::invalid_argument& ) {
-    threw = true;
-  }
-  throwExceptionOnFailure( threw, "a three-dimensional element must reject the axisymmetric section." );
 }
 
 void testComputeKernelsAxisymmetricTangentMatchesNumericalDifferentiation()
@@ -4250,7 +4139,7 @@ int main()
     testLumpedInertiaHexa20Gauss2x2x2MatchesAnalyticValues,
     testNonlocalMicroInertiaIsZeroUnlessAssigned,
     testNonlocalMicroInertiaSumsToMicroInertiaTimesVolume,
-    testRetiredNonlocalMicroInertiaElementPropertyIsRejected,
+    testUnknownPropertyIsRejected,
     testBulkViscosityDamageDegradationIsValidated,
     testNonlocalCriticalTimeStepScalesWithSqrtOfMicroInertia,
     testNonlocalCriticalTimeStepScalesLinearlyWithElementSize,
@@ -4267,11 +4156,10 @@ int main()
     testComputeKernelsPlaneStressTangentMatchesNumericalDifferentiation,
     testComputeKernelsPlaneStressTangentWithNormalShearCoupling,
     testComputeKernelsSolid3DTangentMatchesNumericalDifferentiation,
-    testComputeKernelsThrowsForMismatchedSectionType,
+    testConstructorRejectsASectionOfAnotherDimension,
     testComputeKernelsExplicitMatchesImplicitResidual,
     testComputeKernelsExplicitMatchesImplicitResidualPlaneStress,
     testComputeKernelsExplicitMatchesImplicitResidualSolid3D,
-    testComputeKernelsExplicitThrowsForMismatchedSectionType,
     testMixedOrderQuad8Quad4PlaneStrain,
     testMixedOrderHexa20Hexa8Solid,
     testFieldDependentGradientCoefficientHexa8,

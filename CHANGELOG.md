@@ -7,6 +7,8 @@ All notable changes to Marmot are documented in this file. The format follows
 ## [Unreleased]
 
 ### Added
+- `SmallStrain::hoopStrainIncrement()` and `SmallStrain::addHoopInternalForce()`: the hoop terms of axisymmetric
+  elements without the B-operator, next to `strainIncrement()` and `addInternalForce()`.
 - V-NSNI, the naturally stabilized nodal integration with a viscous stress gradient, for softening materials and for
   impact or cyclic loading of materials that yield: the particles `Displacement...xVNSNI/...` and
   `GradientEnhanced...FiniteStrain...xVNSNI/...`. The stabilization is a damping: the positive part of the material
@@ -250,7 +252,7 @@ All notable changes to Marmot are documented in this file. The format follows
 - `BoundaryElement( ..., axisymmetric )`: with `axisymmetric = true`, its load vectors are integrated over the ring
   (2 pi r ds).
 - `Spatial2D::Axisymmetric::BFromPlanarB( BPlanar, N, r )`: the axisymmetric B-operator from the planar one, the
-  single definition of the hoop row; `Spatial2D::Axisymmetric::B` (`GeometryElement::B_axisymmetric`) and the
+  definition of the hoop row; `Spatial2D::Axisymmetric::B` (`GeometryElement::B_axisymmetric`) and the
   axisymmetric section of `DisplacementFiniteElement` use it.
 - `DisplacementFiniteElement::sectionFactorAt( xi )`: the thickness, cross section, 2 pi r or 1 between the volume
   and the reference measure, used for the quadrature weights and the consistent mass.
@@ -264,8 +266,8 @@ All notable changes to Marmot are documented in this file. The format follows
   points are checked as for the CAX elements. Based on the axisymmetric section by Thomas Mader.
 - `GeneralGradientEnhancedDisplacementFiniteElement::sectionFactorAt( xi )`, as for `DisplacementFiniteElement`.
 - `Spatial2D::Axisymmetric::checkNodesAreInTheMeridianHalfPlane()`, `checkRadiusOfQuadraturePoint()` and
-  `sectionTangent()`: the checks of the meridian section and the 4 × 4 block of a 3D tangent, shared by the
-  axisymmetric sections of both elements.
+  `sectionTangent()`: the checks of the meridian section, shared by the axisymmetric sections of both elements, and
+  the 4 × 4 block of a 3D tangent.
 - `ContinuumMechanics::Voigt::reduce3DVoigt< Axial >`, the counterpart of `make3DVoigt< Axial >`.
 - `Marmot::ContinuumMechanics::ReducedStress` (`MarmotLowerDimensionalStress.h`, header only): one static
   condensation for reduced stress states with prescribed strain components `p` and stress-free components `f`.
@@ -380,6 +382,19 @@ All notable changes to Marmot are documented in this file. The format follows
   `createBaseMaterial`, shared by all interface materials to set up their bulk material.
 
 ### Changed
+- **Breaking:** the plane stress tangents of gradient-enhanced materials are condensed by the material, as those of
+  `MaterialHypoElastic`. `MaterialGradientEnhancedHypoElastic::computePlaneStress()` returned the tangents of the
+  converged 3D update and left the condensation to the caller; it now returns the total derivatives with respect to
+  the in-plane strain (the columns 33, 13 and 23 are zero) and the nonlocal variables, and
+  `computePlaneStressWithEnergyTangents()` does the same for the energy tangents. `iteratePlaneStress()` returns the
+  condensation of the converged 3D tangent, and the new `condensePlaneStressTangents()` applies it. Callers must not
+  condense the tangents again, and materials that override these methods must return condensed tangents.
+  `computePlaneStressExplicit()` iterates only and no longer calls `computePlaneStress()`: a material that overrides
+  one overrides both.
+- **Breaking:** the constructor of `GeneralGradientEnhancedDisplacementFiniteElement` throws `std::invalid_argument`
+  for a section of another dimension than the element (e.g. `Solid` in 2D); the kernels threw it before.
+- `GeneralGradientEnhancedDisplacementFiniteElement` evaluates all sections with the six strain components of the 3D
+  material interface. Results agree to round-off.
 - **Breaking**, **Results** NSNI (`Displacement...xNSNI/...`) stores the stress gradient of the stabilization from
   increment to increment, rotated with the particle, as in the paper of Hillman and Chen (2016). So far, only the stress
   gradient of the last increment entered the force, so the stabilization vanished with the size of the increments
@@ -751,8 +766,8 @@ All notable changes to Marmot are documented in this file. The format follows
   - The uniaxial tangent is the condensation of the converged iteration; it condensed all five other components while
     the iteration freed only the lateral normal strains.
   - No `Journal` warning before the throw.
-  - `GeneralGradientEnhancedDisplacementFiniteElement` condenses the coupling tangents and the energy gradients in plane
-    stress with all three free strains (`ReducedStress::condense()`), not only with ε33.
+  - The coupling tangents and the energy tangents of gradient-enhanced materials in plane stress are condensed with all
+    three free strains, not only with ε33.
 - `VonMises` and `ADVonMises`: the return mapping converges on a residual relative to the norm of the deviatoric
   trial stress, `|g| <= 1e-12 * ||s_trial||`, instead of an absolute one (`VonMises` 1e-12 MPa, `ADVonMises`
   1e-10 MPa). `g` is a difference of numbers of the size of `||s_trial||`, so its round-off is about

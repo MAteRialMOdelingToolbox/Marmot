@@ -75,13 +75,13 @@ namespace Marmot::Materials {
 
     /**
      * @brief MaterialGradientEnhancedHypoElastic::computePlaneStress, which also yields the energy tangents of the
-     * converged 3D update.
+     * update.
      * @param[in,out] res Response, as for MaterialGradientEnhancedHypoElastic::computePlaneStress.
-     * @param[in,out] tan Algorithmic tangents of the converged 3D update.
+     * @param[in,out] tan Algorithmic tangents, as for MaterialGradientEnhancedHypoElastic::computePlaneStress.
      * @param[in] inc Increment of the in-plane strain and the nonlocal variables.
-     * @param[out] energyTan Derivatives of the updated elastic energy density and dissipation wrt the 3D strain
-     * increment and the nonlocal variables; the condensation of the free strains
-     * \f$\varepsilon_{33}, \gamma_{13}, \gamma_{23}\f$ is left to the element.
+     * @param[out] energyTan Derivatives of the updated elastic energy density and dissipation wrt the in-plane strain
+     * increment (the components 33, 13 and 23 are zero) and the nonlocal variables, including the change of the free
+     * strains \f$\varepsilon_{33}, \gamma_{13}, \gamma_{23}\f$.
      * @details The default is the plane stress iteration of MaterialGradientEnhancedHypoElastic::computePlaneStress
      * (MaterialGradientEnhancedHypoElastic::iteratePlaneStress) around computeStressWithEnergyTangents(). A material
      * that overrides MaterialGradientEnhancedHypoElastic::computePlaneStress overrides this method consistently, so
@@ -93,12 +93,21 @@ namespace Marmot::Materials {
                                                        const typename MaterialBase::increment& inc,
                                                        energyTangents&                         energyTan ) const
     {
-      const auto& material = dynamic_cast< const MaterialBase& >( *this );
-      MaterialBase::iteratePlaneStress( material.getNumberOfRequiredStateVars(),
-                                        res,
-                                        tan,
-                                        inc,
-                                        StressUpdateWithEnergyTangents{ *this, energyTan } );
+      const auto& material     = dynamic_cast< const MaterialBase& >( *this );
+      const auto  condensation = MaterialBase::iteratePlaneStress( material.getNumberOfRequiredStateVars(),
+                                                                  res,
+                                                                  tan,
+                                                                  inc,
+                                                                  StressUpdateWithEnergyTangents{ *this, energyTan } );
+
+      const auto [dStrain_dStrainInPlane, dStrain_dK] = MaterialBase::condensePlaneStressTangents( tan, condensation );
+
+      energyTan.dElasticEnergyDensity_dK += dStrain_dK.transpose() * energyTan.dElasticEnergyDensity_dStrain;
+      energyTan.dDissipation_dK += dStrain_dK.transpose() * energyTan.dDissipation_dStrain;
+
+      energyTan.dElasticEnergyDensity_dStrain = dStrain_dStrainInPlane.transpose() *
+                                                energyTan.dElasticEnergyDensity_dStrain;
+      energyTan.dDissipation_dStrain = dStrain_dStrainInPlane.transpose() * energyTan.dDissipation_dStrain;
     }
 
   private:

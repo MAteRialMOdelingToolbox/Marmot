@@ -66,6 +66,43 @@ namespace {
 
 } // namespace
 
+// the hoop terms complete the plane ones to the axisymmetric B-operator (rows rr, zz, hoop, rz)
+void testAxisymmetricQuad8()
+{
+  namespace Spatial2D  = Marmot::Discretizations::Elements::Spatial2D;
+  constexpr int nNodes = 8;
+  const double  r      = 1.9;
+  const double  J0xW   = 0.37;
+
+  const auto                         dNdX = someGradients< 2, nNodes >();
+  Eigen::Matrix< double, 1, nNodes > N;
+  for ( int i = 0; i < nNodes; i++ )
+    N( i ) = std::sin( 1.3 * ( i + 1 ) );
+  const auto B = Spatial2D::Axisymmetric::BFromPlanarB< nNodes >( Spatial2D::B< nNodes >( dNdX ), N, r );
+
+  Eigen::Matrix< double, 2 * nNodes, 1 > dQU;
+  for ( int i = 0; i < 2 * nNodes; i++ )
+    dQU( i ) = std::cos( 0.7 * ( i + 1 ) );
+
+  const Eigen::Vector3d plane = SmallStrain::strainIncrement< 2, nNodes >( dQU, dNdX );
+  Eigen::Vector4d       dE;
+  dE << plane( 0 ), plane( 1 ), SmallStrain::hoopStrainIncrement< 2, nNodes >( dQU, N, r ), plane( 2 );
+  throwExceptionOnFailure( checkIfEqual( Eigen::MatrixXd( dE ), Eigen::MatrixXd( B * dQU ), 1e-13 ),
+                           "axisymmetric: the strain increment does not equal B * dQU." );
+
+  const Eigen::Vector4d stress( 0.3, -1.2, 0.8, 0.5 );
+
+  Eigen::Matrix< double, 2 * nNodes, 1 >       fU       = Eigen::Matrix< double, 2 * nNodes, 1 >::Constant( 0.25 );
+  const Eigen::Matrix< double, 2 * nNodes, 1 > expected = fU + B.transpose() * stress * J0xW;
+  SmallStrain::addInternalForce< 2, nNodes >( fU,
+                                              dNdX,
+                                              Eigen::Vector3d( stress( 0 ), stress( 1 ), stress( 3 ) ),
+                                              J0xW );
+  SmallStrain::addHoopInternalForce< 2, nNodes >( fU, N, r, stress( 2 ), J0xW );
+  throwExceptionOnFailure( checkIfEqual( Eigen::MatrixXd( fU ), Eigen::MatrixXd( expected ), 1e-13 ),
+                           "axisymmetric: the internal force does not equal fU + B^T * sigma * J0xW." );
+}
+
 void testHexa20()
 {
   checkAgainstTheDenseBOperator< 3, 20 >( "3D, 20 nodes" );
@@ -93,7 +130,12 @@ void testBar3()
 
 int main()
 {
-  auto tests = std::vector< std::function< void() > >{ testHexa20, testHexa8, testQuad8, testQuad4, testBar3 };
+  auto tests = std::vector< std::function< void() > >{ testHexa20,
+                                                       testHexa8,
+                                                       testQuad8,
+                                                       testQuad4,
+                                                       testBar3,
+                                                       testAxisymmetricQuad8 };
 
   executeTestsAndCollectExceptions( tests );
 

@@ -95,4 +95,45 @@ namespace Marmot::Discretizations::Elements::SmallStrain {
     fUNodal.noalias() += ( sigma * J0xW ) * dNdX;
   }
 
+  /**
+   * @brief Hoop strain increment \f$\Delta\varepsilon_{\theta\theta} = \Delta u_r / r\f$ of an axisymmetric element, to
+   * complement strainIncrement().
+   * @tparam nDim Number of spatial dimensions, with the radial displacement as the first component.
+   * @tparam nNodes Number of element nodes.
+   * @param[in] dQU Incremental nodal displacements, node-wise.
+   * @param[in] N Shape function values.
+   * @param[in] r Radius of the point.
+   * @return The hoop strain increment.
+   */
+  template < int nDim, int nNodes >
+  double hoopStrainIncrement( const Eigen::Ref< const Eigen::Matrix< double, nDim * nNodes, 1 > >& dQU,
+                              const Eigen::Matrix< double, 1, nNodes >&                            N,
+                              double                                                               r )
+  {
+    const Eigen::Map< const Eigen::Matrix< double, nDim, nNodes > > dU( dQU.data() );
+    return N.dot( dU.row( 0 ) ) / r;
+  }
+
+  /**
+   * @brief Add the internal force of the hoop stress of an axisymmetric element, \f$\frac{N_i}{r}
+   * \sigma_{\theta\theta}\, J_0 w\f$ in the radial direction of node i, to complement addInternalForce().
+   * @tparam nDim Number of spatial dimensions, with the radial displacement as the first component.
+   * @tparam nNodes Number of element nodes.
+   * @param[in,out] fU The internal force vector of the displacement field, node-wise.
+   * @param[in] N Shape function values.
+   * @param[in] r Radius of the point.
+   * @param[in] hoopStress The hoop stress.
+   * @param[in] J0xW Integration weight times the Jacobian determinant times \f$2\pi r\f$.
+   */
+  template < int nDim, int nNodes >
+  void addHoopInternalForce( Eigen::Ref< Eigen::Matrix< double, nDim * nNodes, 1 > > fU,
+                             const Eigen::Matrix< double, 1, nNodes >&               N,
+                             double                                                  r,
+                             double                                                  hoopStress,
+                             double                                                  J0xW )
+  {
+    Eigen::Map< Eigen::Matrix< double, nDim, nNodes > > fUNodal( fU.data() );
+    fUNodal.row( 0 ) += N / r * hoopStress * J0xW;
+  }
+
 } // namespace Marmot::Discretizations::Elements::SmallStrain

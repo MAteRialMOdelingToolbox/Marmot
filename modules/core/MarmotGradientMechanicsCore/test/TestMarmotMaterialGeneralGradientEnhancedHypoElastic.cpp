@@ -5,6 +5,7 @@
 #include "Marmot/MarmotTypedefs.h"
 #include <Eigen/Dense>
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <functional>
 #include <limits>
@@ -320,6 +321,173 @@ void testComputePlaneStressThrowsWhenItCannotConverge()
                              std::string( __PRETTY_FUNCTION__ ) );
 }
 
+/* The free stress sigma_33 changes with the non-local field, but no strain can compensate it (zero stiffness 33): the
+ * tangents cannot be condensed, while the stress update itself is fine at K = 0.
+ */
+class UncondensablePlaneStressMaterial : public Mat1 {
+public:
+  UncondensablePlaneStressMaterial() : Mat1( nullptr, 0, 1 ) { stateLayout.finalize(); }
+
+  void computeStress( response& res, tangents& tan, const increment& inc ) const override
+  {
+    tan.dStressddStrain         = 100. * Marmot::Math::Matrix6d::Identity();
+    tan.dStressddStrain( 2, 2 ) = 0.;
+    tan.dStressddK              = Marmot::Math::Vector6d::Unit( 2 );
+    tan.dKLocalddStrain.setZero();
+    tan.dKLocalddK.setZero();
+    tan.dcddK.setZero();
+
+    res.stress = tan.dStressddStrain * inc.dStrain + tan.dStressddK * inc.K;
+    res.KLocal.setZero();
+    res.c.setOnes();
+  }
+
+  double getDensity( const double* ) const override { return 0.; }
+
+  std::vector< double > getNonlocalViscosity( const double* ) const override { return { 0. }; }
+};
+
+// the explicit update needs no tangents, so it must not fail where only their condensation does
+void testComputePlaneStressExplicitDoesNotCondense()
+{
+  const UncondensablePlaneStressMaterial material;
+
+  Mat1::increment inc{};
+  inc.dStrain << 1e-3, -2e-3, 0., 5e-4, 0., 0.;
+  inc.K.setZero();
+  inc.dK.setZero();
+
+  double         noStateVars = 0.;
+  Mat1::response res{};
+  res.stress.setZero();
+  res.stateVars = &noStateVars;
+
+  material.computePlaneStressExplicit( res, inc );
+  Marmot::Math::Vector6d expected;
+  expected << 0.1, -0.2, 0., 0.05, 0., 0.;
+  throwExceptionOnFailure( checkIfEqual( Eigen::MatrixXd( res.stress ), Eigen::MatrixXd( expected ), 1e-14 ),
+                           "computePlaneStressExplicit(): wrong stress." );
+
+  bool threw = false;
+  try {
+    Mat1::tangents tan;
+    res.stress.setZero();
+    material.computePlaneStress( res, tan, inc );
+  }
+  catch ( const Marmot::Utilities::StressUpdateFailed& ) {
+    threw = true;
+  }
+  throwExceptionOnFailure( threw, "computePlaneStress() must throw if the tangents cannot be condensed." );
+}
+
+/* A smooth law without state in which stress, local driving variables and interaction parameters of two fields depend
+ * on all strains and on both fields.
+ */
+class CoupledTwoFieldMaterial : public Marmot::Materials::MaterialGradientEnhancedHypoElastic< 2 > {
+public:
+  CoupledTwoFieldMaterial() : MaterialGradientEnhancedHypoElastic< 2 >( nullptr, 0, 1 )
+  {
+    stateLayout.finalize();
+    for ( int i = 0; i < 6; i++ ) {
+      for ( int j = 0; j < 6; j++ )
+        C( i, j ) = ( i == j ? 5. : 0. ) + std::cos( 1.1 * ( i + j ) );
+      for ( int n = 0; n < 2; n++ ) {
+        stressOfField( i, n )  = std::sin( 1.3 * i + 2.1 * n + 0.4 );
+        drivingWeight( n, i )  = std::cos( 0.9 * i + 1.7 * n + 0.2 );
+        gradientWeight( n, i ) = std::sin( 0.7 * i + 0.8 * n + 1.1 );
+      }
+    }
+  }
+
+  void computeStress( response& res, tangents& tan, const increment& inc ) const override
+  {
+    const double          degradation     = std::exp( -inc.K( 0 ) - 0.5 * inc.K( 1 ) );
+    const Eigen::Vector2d driving         = drivingWeight * inc.dStrain;
+    const Eigen::Vector2d gradient        = gradientWeight * inc.dStrain;
+    const Eigen::Vector2d dDegradation_dK = Eigen::Vector2d( -1., -0.5 ) * degradation;
+
+    res.stress          = degradation * C * inc.dStrain + stressOfField * inc.K;
+    tan.dStressddStrain = degradation * C;
+    tan.dStressddK      = C * inc.dStrain * dDegradation_dK.transpose() + stressOfField;
+
+    for ( int n = 0; n < 2; n++ ) {
+      const int m = 1 - n;
+
+      res.KLocal( n )              = driving( n ) * ( 1. + inc.K( m ) ) + inc.K( n ) * inc.K( n );
+      tan.dKLocalddStrain.row( n ) = drivingWeight.row( n ) * ( 1. + inc.K( m ) );
+      tan.dKLocalddK( n, m )       = driving( n );
+      tan.dKLocalddK( n, n )       = 2. * inc.K( n );
+
+      res.c( n )              = 1. + gradient( n ) * gradient( n ) + inc.K( m );
+      tan.dcddStrain.row( n ) = 2. * gradient( n ) * gradientWeight.row( n );
+      tan.dcddK( n, m )       = 1.;
+      tan.dcddK( n, n )       = 0.;
+    }
+  }
+
+  double getDensity( const double* ) const override { return 0.; }
+
+  std::vector< double > getNonlocalViscosity( const double* ) const override { return { 0., 0. }; }
+
+private:
+  Marmot::Math::Matrix6d        C;
+  Eigen::Matrix< double, 6, 2 > stressOfField;
+  Eigen::Matrix< double, 2, 6 > drivingWeight;
+  Eigen::Matrix< double, 2, 6 > gradientWeight;
+};
+
+// computePlaneStress(): the tangents are the total derivatives with respect to the in-plane strain and the fields
+void testPlaneStressTangentsAreCondensed()
+{
+  using Material = CoupledTwoFieldMaterial;
+  const Material material;
+  double         noStateVars = 0.;
+
+  // response (stress, KLocal, c) to the variables (strains 11, 22, 12, fields)
+  using Variables = Eigen::Vector< double, 5 >;
+  using Response  = Eigen::Vector< double, 10 >;
+
+  const auto evaluate = [&]( const Variables& x, Material::tangents& tan ) {
+    Material::increment inc{};
+    inc.dStrain << x( 0 ), x( 1 ), 0., x( 2 ), 0., 0.;
+    inc.K = x.tail< 2 >();
+    inc.dK.setZero();
+    Material::response res{};
+    res.stateVars = &noStateVars;
+    material.computePlaneStress( res, tan, inc );
+    return ( Response() << res.stress, res.KLocal, res.c ).finished();
+  };
+
+  Variables x;
+  x << 0.02, -0.03, 0.04, 0.1, 0.2;
+  Material::tangents tan;
+  const Response     y = evaluate( x, tan );
+  throwExceptionOnFailure( std::abs( y( 2 ) ) + std::abs( y( 4 ) ) + std::abs( y( 5 ) ) < 1e-11,
+                           "computePlaneStress(): the free stresses are not zero." );
+
+  const std::array< int, 3 >     inPlane = { 0, 1, 3 };
+  Eigen::Matrix< double, 10, 5 > analytical;
+  analytical << tan.dStressddStrain( Eigen::placeholders::all, inPlane ), tan.dStressddK,
+    tan.dKLocalddStrain( Eigen::placeholders::all, inPlane ), tan.dKLocalddK,
+    tan.dcddStrain( Eigen::placeholders::all, inPlane ), tan.dcddK;
+
+  Eigen::Matrix< double, 10, 5 > numerical;
+  const double                   h = 1e-5;
+  for ( int j = 0; j < 5; j++ ) {
+    Material::tangents ignored;
+    numerical.col( j ) = ( evaluate( x + h * Variables::Unit( j ), ignored ) -
+                           evaluate( x - h * Variables::Unit( j ), ignored ) ) /
+                         ( 2. * h );
+  }
+  throwExceptionOnFailure( checkIfEqual( Eigen::MatrixXd( analytical ), Eigen::MatrixXd( numerical ), 1e-7 ),
+                           "computePlaneStress(): the tangents are not the total derivatives in plane stress." );
+
+  for ( const int free : { 2, 4, 5 } )
+    throwExceptionOnFailure( tan.dStressddStrain.col( free ).isZero( 0. ) &&
+                               tan.dKLocalddStrain.col( free ).isZero( 0. ) && tan.dcddStrain.col( free ).isZero( 0. ),
+                             "computePlaneStress(): the tangents depend on the free strains." );
+}
+
 // ---------------------------------------------------------------------------------------------
 // getMaximumWaveSpeed(): must return 0 (rather than dividing by zero / returning NaN) when the
 // material reports zero density.
@@ -369,6 +537,8 @@ int main()
 {
   const std::vector< std::function< void() > > tests = {
     testComputePlaneStressThrowsWhenItCannotConverge,
+    testComputePlaneStressExplicitDoesNotCondense,
+    testPlaneStressTangentsAreCondensed,
     testGetMaximumWaveSpeedReturnsZeroForZeroDensity,
     testGetMaximumWaveSpeedToleratesNullStateVars,
     testDefaultQueryIsTheUndamagedWaveSpeed,
