@@ -616,7 +616,7 @@ namespace {
 
     // the defaults of the material base class: storage, and zero initial state variables
     const MinimalTransportMaterial material( linearIsotropicMaterial, 3, 1 );
-    throwExceptionOnFailure( material.hasStorage(), "a transport material has storage by default" );
+    throwExceptionOnFailure( material.hasStorage( 0 ), "a transport material has storage by default" );
     MinimalTransportMaterial initialized( linearIsotropicMaterial, 3, 1 );
     double                   stateVars[] = { 1.0, 2.0, 3.0 };
     initialized.initializeYourself( stateVars, 3 );
