@@ -582,7 +582,7 @@ namespace Marmot::Discretizations::Meshfree {
 
     /**
      * @brief Describe the stiffness at the current state to a visitor, see Particle::describeStiffness(): the material
-     * point is evaluated at a zero increment, the stiffness of every node follows from addStiffnessOfNode(), and the
+     * point is evaluated at a zero increment, the matrix of the particle follows from addStiffnessOfNode(), and the
      * material point is put back as it was (SavedMaterialPoint). Used by all particles derived from this one. A
      * deactivated particle (Particle::deactivate()) has only the stiffness of the nonlocal averaging
      * (addStiffnessOfTheNonlocalAveragingOfNode()).
@@ -799,10 +799,10 @@ namespace Marmot::Discretizations::Meshfree {
     void evaluateMaterialPointAtCurrentState( double timeNew, double dT );
 
     /**
-     * @brief The stiffness of node @p A at the current response of the material point: the tangent of
-     * computePhysicsKernels() without the inertia, as derivatives of the force of the node with respect to the
-     * interpolated increment (StiffnessOfNode), in the dof order of a node, @f$ [\Delta\boldsymbol{u},
-     * \Delta\bar{\boldsymbol{N}}] @f$.
+     * @brief The stiffness of a test function @f$ T_A @f$, that of node @f$ A @f$, at the current response of the
+     * material point: the tangent of computePhysicsKernels() without the inertia, as derivatives of the force of the
+     * node with respect to the interpolated increment (StiffnessOfNode), in the dof order of a node, @f$
+     * [\Delta\boldsymbol{u}, \Delta\bar{\boldsymbol{N}}] @f$.
      * @details The forces of node @f$ A @f$ are @f$ f^U_{Aj} = \partial T_A/\partial x_i\, \tau_{ij} V_0 @f$ and
      * @f$ f^N_{AK} = \big( T_A (\bar{N}_K - L_K) + c_K\, \partial T_A/\partial X_i\, \partial \bar{N}_K/\partial X_i
      * \big) V_0 @f$, with @f$ c_K @f$ the square of the nonlocal radius. Their derivatives:
@@ -823,14 +823,25 @@ namespace Marmot::Discretizations::Meshfree {
      * @f]
      * An axisymmetric particle adds the hoop terms (addHoopStiffnessOfNode()). Derived particles add their own terms
      * (e.g. a stabilization).
-     * @param[in] A The node.
+     * @param[in] test The test function: that of a node (testFunctionOfNode()), or one with a single component of one
+     * (describeStiffness()).
      * @param[in] dY_dx The inverse of the gradient of the motion of the particle, @f$ \partial Y / \partial x @f$,
      * the same for all its nodes: computed once per particle by the caller.
-     * @param[in,out] ofNode The derivatives; the stiffness of the node is added.
+     * @param[in,out] ofNode The derivatives; the stiffness of the test function is added.
      */
-    virtual void addStiffnessOfNode( int                                         A,
+    virtual void addStiffnessOfNode( const TestFunction< nDim >&                 test,
                                      const Fastor::Tensor< double, nDim, nDim >& dY_dx,
                                      StiffnessOfNode< nDim, nDim + nNonlocal >&  ofNode ) const;
+
+    /**
+     * @brief The test function of a node at the evaluation point.
+     * @param[in] A The node.
+     * @return Its value and its gradient; the point particle has no second gradients, a stabilized one adds them.
+     */
+    virtual TestFunction< nDim > testFunctionOfNode( int A ) const
+    {
+      return { .T = this->_T( A ), .dT_dY = Fastor::Tensor< double, nDim >( this->_dT_dY.col( A ).data() ) };
+    }
 
     /**
      * @brief The second gradients of the trial shape functions, in the layout of addRowsOfNode().
@@ -875,8 +886,8 @@ namespace Marmot::Discretizations::Meshfree {
                                 double                                                         dT );
 
     /**
-     * @brief Add the part of the stiffness of node @p A that the nonlocal averaging has by itself, without the
-     * derivatives of the material:
+     * @brief Add the part of the stiffness of a test function (addStiffnessOfNode()) that the nonlocal averaging has by
+     * itself, without the derivatives of the material:
      * @f[
      *   \frac{\partial f^N_{AK}}{\partial \Delta\bar{N}_K} \mathrel{+}= V_0\, T_A , \qquad
      *   \frac{\partial f^N_{AK}}{\partial (\partial \Delta\bar{N}_K / \partial Y_l)} \mathrel{+}= V_0\, c_K
@@ -884,23 +895,24 @@ namespace Marmot::Discretizations::Meshfree {
      * @f]
      * It is all the stiffness a deactivated particle has (Particle::deactivate()). Derived particles add their own
      * terms (e.g. a stabilization of the averaging).
-     * @param[in] A The node.
+     * @param[in] test The test function: that of a node (testFunctionOfNode()), or one with a single component of one
+     * (describeStiffness()).
      * @param[in,out] ofNode The derivatives; the terms are added.
      */
-    virtual void addStiffnessOfTheNonlocalAveragingOfNode( int                                        A,
+    virtual void addStiffnessOfTheNonlocalAveragingOfNode( const TestFunction< nDim >&                test,
                                                            StiffnessOfNode< nDim, nDim + nNonlocal >& ofNode ) const;
 
     /**
-     * @brief Add the hoop terms of the axisymmetric section to the stiffness of node @p A (nothing for the Cartesian
-     * section): those of the displacement rows (Hoop::addStiffnessOfNode()) and the couplings of the hoop stretch with
-     * the nonlocal fields, @f$ \partial f^U_{Ar}/\partial\Delta\bar{N}_K \mathrel{+}= T_A V_0 / (\bar r\, \Delta
-     * F_{\theta\theta})\, \partial\tau_{\theta\theta}/\partial\bar{N}_K @f$ and @f$ \partial f^N_{AK}/\partial\Delta
-     * u_r \mathrel{+}= -T_A V_0 / \bar r\, \partial L_K/\partial\Delta F_{\theta\theta} @f$.
-     * @param[in] A The node.
-     * @param[in] dT_A_dx The spatial gradient of its test function.
+     * @brief Add the hoop terms of the axisymmetric section to the stiffness of a test function (nothing for the
+     * Cartesian section): those of the displacement rows (Hoop::addStiffnessOfNode()) and the couplings of the hoop
+     * stretch with the nonlocal fields, @f$ \partial f^U_{Ar}/\partial\Delta\bar{N}_K \mathrel{+}= T_A V_0 / (\bar r\,
+     * \Delta F_{\theta\theta})\, \partial\tau_{\theta\theta}/\partial\bar{N}_K @f$ and @f$ \partial
+     * f^N_{AK}/\partial\Delta u_r \mathrel{+}= -T_A V_0 / \bar r\, \partial L_K/\partial\Delta F_{\theta\theta} @f$.
+     * @param[in] T_A The value of the test function.
+     * @param[in] dT_A_dx Its spatial gradient.
      * @param[in,out] ofNode The derivatives; the hoop terms are added.
      */
-    void addHoopStiffnessOfNode( int                                        A,
+    void addHoopStiffnessOfNode( double                                     T_A,
                                  const Fastor::Tensor< double, nDim >&      dT_A_dx,
                                  StiffnessOfNode< nDim, nDim + nNonlocal >& ofNode ) const;
 
@@ -1079,7 +1091,7 @@ namespace Marmot::Discretizations::Meshfree {
 
       // the rows of the tangent: the stiffness of the node plus its inertia
       rowsOfNode.setZero();
-      addStiffnessOfNode( A, dY_dx, rowsOfNode );
+      addStiffnessOfNode( testFunctionOfNode( A ), dY_dx, rowsOfNode );
       rowsOfNode.df_dIncrement
         .template topLeftCorner< nDim,
                                  nDim >() += density0 * T_A * V0 *
@@ -1128,7 +1140,7 @@ namespace Marmot::Discretizations::Meshfree {
 
   template < int nDim, int nNonlocal, Section section >
   void GradientEnhancedFiniteStrainParticle< nDim, nNonlocal, section >::addStiffnessOfNode(
-    int                                         A,
+    const TestFunction< nDim >&                 test,
     const Fastor::Tensor< double, nDim, nDim >& dY_dx,
     StiffnessOfNode< nDim, nDim + nNonlocal >&  ofNode ) const
   {
@@ -1138,9 +1150,8 @@ namespace Marmot::Discretizations::Meshfree {
     const auto&                  S       = _mp->response.S;
     const auto&                  t       = _mp->tangents;
     const double                 V0      = getVolumeUndeformed();
-    const double                 T_A     = _T( A );
-    const auto                   dT_A_dY = TensorMap< const double, nDim >( _dT_dY.col( A ).data() );
-    const Tensor< double, nDim > dT_A_dx = einsum< ji, j >( dY_dx, dT_A_dY );
+    const double                 T_A     = test.T;
+    const Tensor< double, nDim > dT_A_dx = einsum< ji, j >( dY_dx, test.dT_dY );
 
     // displacement rows, displacement columns: the material and the geometric part
     const Tensor< double, nDim, nDim, nDim > material  = einsum< i, ijkl, to_ljk >( dT_A_dx, t.dS_dDeltaF );
@@ -1163,13 +1174,13 @@ namespace Marmot::Discretizations::Meshfree {
         ofNode.df_dIncrement( nK, nDim + M ) -= V0 * T_A * t.dL_dN( K, M );
     }
 
-    addStiffnessOfTheNonlocalAveragingOfNode( A, ofNode );
-    addHoopStiffnessOfNode( A, dT_A_dx, ofNode );
+    addStiffnessOfTheNonlocalAveragingOfNode( test, ofNode );
+    addHoopStiffnessOfNode( test.T, dT_A_dx, ofNode );
   }
 
   template < int nDim, int nNonlocal, Section section >
   void GradientEnhancedFiniteStrainParticle< nDim, nNonlocal, section >::addStiffnessOfTheNonlocalAveragingOfNode(
-    int                                        A,
+    const TestFunction< nDim >&                test,
     StiffnessOfNode< nDim, nDim + nNonlocal >& ofNode ) const
   {
     using namespace Marmot::Math::Tensors::FastorIndices;
@@ -1178,28 +1189,26 @@ namespace Marmot::Discretizations::Meshfree {
     const NonlocalVector               R                 = _mp->getNonlocalRadius();
     const double                       V0                = getVolumeUndeformed();
     const Tensor< double, nDim, nDim > dY_dX             = _mp->dY_dX();
-    const auto                         dT_A_dY           = TensorMap< const double, nDim >( _dT_dY.col( A ).data() );
-    const Tensor< double, nDim >       dT_A_dX           = einsum< ji, j >( dY_dX, dT_A_dY );
+    const Tensor< double, nDim >       dT_A_dX           = einsum< ji, j >( dY_dX, test.dT_dY );
     const Tensor< double, nDim >       dT_A_dX_dot_dY_dX = einsum< i, li >( dT_A_dX, dY_dX );
 
     for ( int K = 0; K < nNonlocal; K++ ) {
       const int nK = nDim + K;
       for ( int l = 0; l < nDim; l++ )
         ofNode.gradientBlock( l )( nK, nK ) += V0 * R( K ) * R( K ) * dT_A_dX_dot_dY_dX( l );
-      ofNode.df_dIncrement( nK, nK ) += V0 * _T( A );
+      ofNode.df_dIncrement( nK, nK ) += V0 * test.T;
     }
   }
 
   template < int nDim, int nNonlocal, Section section >
   void GradientEnhancedFiniteStrainParticle< nDim, nNonlocal, section >::addHoopStiffnessOfNode(
-    [[maybe_unused]] int                                        A,
+    [[maybe_unused]] double                                     T_A,
     [[maybe_unused]] const Fastor::Tensor< double, nDim >&      dT_A_dx,
     [[maybe_unused]] StiffnessOfNode< nDim, nDim + nNonlocal >& ofNode ) const
   {
     if constexpr ( isAxisymmetric ) {
       const auto&  t        = _mp->tangents;
       const double V0       = getVolumeUndeformed();
-      const double T_A      = _T( A );
       const double r        = Hoop::radiusOfCenter( *_mp );
       const double deltaF33 = _mp->outOfPlaneStretchIncrement();
 
@@ -1227,14 +1236,16 @@ namespace Marmot::Discretizations::Meshfree {
                                                                                             double            dT )
   {
     if ( isDeactivated() ) {
-      describeStiffnessNodeByNode< nDim, nDim + nNonlocal >( visitor,
-                                                             _N,
-                                                             _dN_dY,
-                                                             secondGradientsOfTrialFunctions(),
-                                                             [&]( int                                        A,
-                                                                  StiffnessOfNode< nDim, nDim + nNonlocal >& ofNode ) {
-                                                               addStiffnessOfTheNonlocalAveragingOfNode( A, ofNode );
-                                                             } );
+      describeStiffnessTo< nDim, nDim + nNonlocal >( visitor,
+                                                     _T,
+                                                     _dT_dY,
+                                                     _N,
+                                                     _dN_dY,
+                                                     secondGradientsOfTrialFunctions(),
+                                                     [&]( const TestFunction< nDim >&                test,
+                                                          StiffnessOfNode< nDim, nDim + nNonlocal >& ofNode ) {
+                                                       addStiffnessOfTheNonlocalAveragingOfNode( test, ofNode );
+                                                     } );
       return;
     }
 
@@ -1245,14 +1256,16 @@ namespace Marmot::Discretizations::Meshfree {
     evaluateStabilization( std::vector< double >( nDofPerNode * _nNodes, 0.0 ).data(), dT );
 
     const Fastor::Tensor< double, nDim, nDim > dY_dx = inv( _mp->dx_dY() );
-    describeStiffnessNodeByNode< nDim, nDim + nNonlocal >( visitor,
-                                                           _N,
-                                                           _dN_dY,
-                                                           secondGradientsOfTrialFunctions(),
-                                                           [&]( int                                        A,
-                                                                StiffnessOfNode< nDim, nDim + nNonlocal >& ofNode ) {
-                                                             addStiffnessOfNode( A, dY_dx, ofNode );
-                                                           } );
+    describeStiffnessTo< nDim, nDim + nNonlocal >( visitor,
+                                                   _T,
+                                                   _dT_dY,
+                                                   _N,
+                                                   _dN_dY,
+                                                   secondGradientsOfTrialFunctions(),
+                                                   [&]( const TestFunction< nDim >&                test,
+                                                        StiffnessOfNode< nDim, nDim + nNonlocal >& ofNode ) {
+                                                     addStiffnessOfNode( test, dY_dx, ofNode );
+                                                   } );
   }
 
   template < int nDim, int nNonlocal, Section section >

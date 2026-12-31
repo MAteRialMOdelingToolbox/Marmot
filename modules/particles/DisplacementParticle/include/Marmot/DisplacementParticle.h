@@ -169,9 +169,9 @@ namespace Marmot::Discretizations::Meshfree {
     void evaluateMaterialPointAtCurrentState( double timeNew, double dT );
 
     /**
-     * @brief The stiffness of node @p A at the current response of the material point: the tangent of
-     * computePhysicsKernels() without the inertia, as derivatives of the force of the node with respect to the
-     * interpolated increment (StiffnessOfNode).
+     * @brief The stiffness of a test function @f$ T_A @f$, that of node @f$ A @f$, at the current response of the
+     * material point: the tangent of computePhysicsKernels() without the inertia, as derivatives of the force of the
+     * node with respect to the interpolated increment (StiffnessOfNode).
      * @details The force of node @f$ A @f$ is @f$ f_{Aj} = \partial T_A/\partial x_i\, \tau_{ij} V_0 @f$; it depends on
      * the gradient of the increment only, @f$ \Delta F_{kl} = \delta_{kl} + \partial \Delta u_k / \partial Y_l @f$:
      * @f[
@@ -182,14 +182,25 @@ namespace Marmot::Discretizations::Meshfree {
      * the material part and the geometric part (the spatial gradient of the test function changes with the
      * deformation). An axisymmetric particle adds the hoop terms (Hoop::addStiffnessOfNode()), which depend on the
      * radial increment itself, too. Derived particles add their own terms (e.g. a stabilization).
-     * @param[in] A The node.
+     * @param[in] test The test function: that of a node (testFunctionOfNode()), or one with a single component of one
+     * (describeStiffness()).
      * @param[in] dY_dx The inverse of the gradient of the motion of the particle, @f$ \partial Y / \partial x @f$,
      * the same for all its nodes: computed once per particle by the caller.
-     * @param[in,out] ofNode The derivatives; the stiffness of the node is added.
+     * @param[in,out] ofNode The derivatives; the stiffness of the test function is added.
      */
-    virtual void addStiffnessOfNode( int                                         A,
+    virtual void addStiffnessOfNode( const TestFunction< nDim >&                 test,
                                      const Fastor::Tensor< double, nDim, nDim >& dY_dx,
                                      StiffnessOfNode< nDim, nDim >&              ofNode ) const;
+
+    /**
+     * @brief The test function of a node at the evaluation point.
+     * @param[in] A The node.
+     * @return Its value and its gradient; the point particle has no second gradients, a stabilized one adds them.
+     */
+    virtual TestFunction< nDim > testFunctionOfNode( int A ) const
+    {
+      return { .T = this->_T( A ), .dT_dY = Fastor::Tensor< double, nDim >( this->_dT_dY.col( A ).data() ) };
+    }
 
     /**
      * @brief The second gradients of the trial shape functions, in the layout of addRowsOfNode().
@@ -502,7 +513,7 @@ namespace Marmot::Discretizations::Meshfree {
 
     /**
      * @brief Describe the stiffness at the current state to a visitor, see Particle::describeStiffness(): the material
-     * point is evaluated at a zero increment, the stiffness of every node follows from addStiffnessOfNode(), and the
+     * point is evaluated at a zero increment, the matrix of the particle follows from addStiffnessOfNode(), and the
      * material point is put back as it was (SavedMaterialPoint). Used by all particles derived from this one. A
      * deactivated particle (Particle::deactivate()) has no stiffness, and describes nothing.
      * @param[in,out] visitor The visitor.
@@ -718,7 +729,7 @@ namespace Marmot::Discretizations::Meshfree {
 
       // the rows of the tangent: the stiffness of the node plus its inertia
       rowsOfNode.setZero();
-      addStiffnessOfNode( A, dY_dx, rowsOfNode );
+      addStiffnessOfNode( testFunctionOfNode( A ), dY_dx, rowsOfNode );
       rowsOfNode.df_dIncrement += density0 * T_A * V0 *
                                   Eigen::Map< const Eigen::Matrix< double, nDim, nDim, Eigen::RowMajor > >(
                                     da_ddu.data() );
@@ -788,7 +799,7 @@ namespace Marmot::Discretizations::Meshfree {
   }
 
   template < int nDim, Section section >
-  void DisplacementParticle< nDim, section >::addStiffnessOfNode( int                                         A,
+  void DisplacementParticle< nDim, section >::addStiffnessOfNode( const TestFunction< nDim >&                 test,
                                                                   const Fastor::Tensor< double, nDim, nDim >& dY_dx,
                                                                   StiffnessOfNode< nDim, nDim >& ofNode ) const
   {
@@ -798,8 +809,7 @@ namespace Marmot::Discretizations::Meshfree {
     const auto&   S       = _mp->response.S;
     const auto&   t       = _mp->tangents;
     const double  V0      = getVolumeUndeformed();
-    const auto    dT_A_dY = TensorMap< const double, nDim >( this->_dT_dY.col( A ).data() );
-    const TensorD dT_A_dx = einsum< ji, j >( dY_dx, dT_A_dY );
+    const TensorD dT_A_dx = einsum< ji, j >( dY_dx, test.dT_dY );
 
     const Tensor< double, nDim, nDim, nDim > material  = einsum< i, ijkl, to_ljk >( dT_A_dx, t.dS_dDeltaF );
     const Tensor< double, nDim, nDim >       dY_dx_x_S = einsum< li, ij >( dY_dx, S );
@@ -807,7 +817,7 @@ namespace Marmot::Discretizations::Meshfree {
     ofNode.addToDisplacementGradientBlocks( V0 * ( material - geometric ) );
 
     if constexpr ( isAxisymmetric )
-      Hoop::addStiffnessOfNode( this->_T( A ),
+      Hoop::addStiffnessOfNode( test.T,
                                 dT_A_dx,
                                 Hoop::radiusOfCenter( *_mp ),
                                 _mp->outOfPlaneStretchIncrement(),
@@ -832,13 +842,15 @@ namespace Marmot::Discretizations::Meshfree {
     evaluateStabilization( std::vector< double >( nDofPerNode * this->_nNodes, 0.0 ).data(), dT );
 
     const TensorDD dY_dx = inv( _mp->dx_dY() );
-    describeStiffnessNodeByNode< nDim, nDim >( visitor,
-                                               this->_N,
-                                               this->_dN_dY,
-                                               secondGradientsOfTrialFunctions(),
-                                               [&]( int A, StiffnessOfNode< nDim, nDim >& ofNode ) {
-                                                 addStiffnessOfNode( A, dY_dx, ofNode );
-                                               } );
+    describeStiffnessTo< nDim, nDim >( visitor,
+                                       this->_T,
+                                       this->_dT_dY,
+                                       this->_N,
+                                       this->_dN_dY,
+                                       secondGradientsOfTrialFunctions(),
+                                       [&]( const TestFunction< nDim >& test, StiffnessOfNode< nDim, nDim >& ofNode ) {
+                                         addStiffnessOfNode( test, dY_dx, ofNode );
+                                       } );
   }
 
   template < int nDim, Section section >

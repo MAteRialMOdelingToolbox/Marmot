@@ -427,12 +427,11 @@ namespace Marmot::Testing {
     throwExceptionOnFailure( boundAfterOne == boundBefore,
                              name + ": a second description of the stiffness differs from the first" );
 
-    // a visitor that throws at the first node, after the evaluation of the material point: put back all the same
+    // a visitor that throws, after the evaluation of the material point: put back all the same
     struct ThrowingVisitor : Marmot::Discretizations::Meshfree::StiffnessVisitor {
-      void visitShapeFunctions( int, int, int, const double*, const double*, const double* ) override {}
-      void visitStiffnessOfNode( int, const double*, const double*, const double* ) override
+      void visitStiffness( int, int, int, int, const double*, const double*, const double* ) override
       {
-        throw std::runtime_error( "the visitor refuses the node" );
+        throw std::runtime_error( "the visitor refuses the stiffness" );
       }
     } throwing;
     bool thrown = false;

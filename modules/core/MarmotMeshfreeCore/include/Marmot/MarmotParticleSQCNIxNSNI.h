@@ -143,16 +143,14 @@ namespace Marmot::Discretizations::Meshfree {
     /**
      * @brief The moment-weighted second gradient @f$ D_{iK} = \partial^2 T_A / \partial x_i \partial Y_L\; M^Y_{LK} /
      * J_Y
-     * @f$ of the test function of node @p A: its force is @f$ D_{iK}\, g_{ijK} @f$.
-     * @param[in] A The node.
+     * @f$ of a test function: its force is @f$ D_{iK}\, g_{ijK} @f$.
+     * @param[in] d2T_dYdY The second gradient of the test function.
      * @param[in] dY_dx @f$ \partial Y / \partial x @f$.
      * @return @f$ \boldsymbol{D} @f$.
      */
-    Tensor2 momentWeightedSecondGradientOfTestFunction( int A, const Tensor2& dY_dx ) const
+    Tensor2 momentWeightedSecondGradientOfTestFunction( const Tensor2& d2T_dYdY, const Tensor2& dY_dx ) const
     {
-      return NSNI::momentWeightedSecondGradient< nDim >( dY_dx,
-                                                         secondGradientOfTrialFunction( A ),
-                                                         _secondMomentsPerJ );
+      return NSNI::momentWeightedSecondGradient< nDim >( dY_dx, d2T_dYdY, _secondMomentsPerJ );
     }
 
     /**
@@ -303,22 +301,27 @@ namespace Marmot::Discretizations::Meshfree {
     {
       using namespace Marmot::Math::Tensors::FastorIndices;
       return SQCNIParticle::internalForceOfNode( A, dY_dx ) +
-             Fastor::einsum< iK, ijK >( momentWeightedSecondGradientOfTestFunction( A, dY_dx ), _stressGradient.g );
+             Fastor::einsum< iK, ijK >( momentWeightedSecondGradientOfTestFunction( secondGradientOfTrialFunction( A ),
+                                                                                    dY_dx ),
+                                        _stressGradient.g );
     }
 
     /**
-     * @brief The stiffness of node @p A: that of the base class and the derivatives of the stabilization with respect
-     * to the second gradient (NSNI::addSecondGradientRows()) and the gradient (NSNI::addStressGradientRows()) of the
-     * displacement increment, to the nonlocal fields (NSNI::addNonlocalFieldRows()) and to the hoop stretch of the
-     * axisymmetric section (NSNI::addHoopStretchRows()).
-     * @param[in] A The node.
+     * @brief The stiffness of a test function: that of the base class and the derivatives of the stabilization with
+     * respect to the second gradient (NSNI::addSecondGradientRows()) and the gradient (NSNI::addStressGradientRows())
+     * of the displacement increment, to the nonlocal fields (NSNI::addNonlocalFieldRows()) and to the hoop stretch of
+     * the axisymmetric section (NSNI::addHoopStretchRows()).
+     * @param[in] test The test function: that of a node (testFunctionOfNode()), or one with a single component of one
+     * (describeStiffness()).
      * @param[in] dY_dx @f$ \partial Y / \partial x @f$.
-     * @param[in,out] ofNode The derivatives; the stiffness of the node is added.
+     * @param[in,out] ofNode The derivatives; the stiffness of the test function is added.
      */
-    void addStiffnessOfNode( int A, const Tensor2& dY_dx, StiffnessOfNode< nDim, nDofPerNode >& ofNode ) const override
+    void addStiffnessOfNode( const TestFunction< nDim >&           test,
+                             const Tensor2&                        dY_dx,
+                             StiffnessOfNode< nDim, nDofPerNode >& ofNode ) const override
     {
-      SQCNIParticle::addStiffnessOfNode( A, dY_dx, ofNode );
-      const Tensor2 D = momentWeightedSecondGradientOfTestFunction( A, dY_dx );
+      SQCNIParticle::addStiffnessOfNode( test, dY_dx, ofNode );
+      const Tensor2 D = momentWeightedSecondGradientOfTestFunction( test.d2T_dYdY, dY_dx );
       NSNI::addSecondGradientRows< nDim >( D, _stressGradient.modulus, ofNode );
       NSNI::addStressGradientRows< nDim >( D, _stressGradient.g, dY_dx, ofNode );
       if constexpr ( nNonlocal > 0 )
@@ -329,6 +332,14 @@ namespace Marmot::Discretizations::Meshfree {
                                   this->_mp->tangents.outOfPlane.dTau_dDeltaF33,
                                   Hoop::radiusOfCenter( *this->_mp ),
                                   ofNode );
+    }
+
+    /// @brief The test function of a node, with its second gradient. @param[in] A The node. @return The test function.
+    TestFunction< nDim > testFunctionOfNode( int A ) const override
+    {
+      TestFunction< nDim > test = SQCNIParticle::testFunctionOfNode( A );
+      test.d2T_dYdY             = secondGradientOfTrialFunction( A );
+      return test;
     }
 
     /// @brief The symmetrized second gradients of the trial functions, in the layout of addRowsOfNode().

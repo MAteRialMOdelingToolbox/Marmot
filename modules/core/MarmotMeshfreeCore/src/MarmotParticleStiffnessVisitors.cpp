@@ -24,37 +24,309 @@
  */
 
 #include "Marmot/MarmotParticleStiffnessVisitors.h"
-#include <algorithm>
 #include <cmath>
 #include <stdexcept>
 #include <string>
-#include <type_traits>
-#include <utility>
+#include <vector>
 
 namespace Marmot::Discretizations::Meshfree {
 
   namespace {
 
     /**
-     * @brief Call @p function with the number of dofs per node at compile time, as a std::integral_constant.
-     * @tparam n The number tried first; the next ones up to maxDofsPerNode follow.
-     * @tparam Function A callable taking a std::integral_constant< int, nDofPerNode >.
-     * @param[in] nDofPerNode The number of dofs per node.
+     * @brief Check that a visitor of one dimension sees a particle of the same one.
      * @param[in] visitor The name of the visitor, for the message.
-     * @param[in] function The callable.
-     * @throws std::invalid_argument for more than maxDofsPerNode dofs per node.
+     * @param[in] nDim The dimension of the visitor.
+     * @param[in] nDimOfParticle The dimension of the particle.
+     * @throws std::invalid_argument if they differ.
      */
-    template < int n = 1, typename Function >
-    void withDofsPerNodeAtCompileTime( int nDofPerNode, const char* visitor, Function&& function )
+    void checkDimension( const char* visitor, int nDim, int nDimOfParticle )
     {
-      if constexpr ( n > maxDofsPerNode )
-        throw std::invalid_argument( std::string( visitor ) + ": a particle with " + std::to_string( nDofPerNode ) +
-                                     " dofs per node; the stiffness visitors are compiled for 1 to " +
-                                     std::to_string( maxDofsPerNode ) );
-      else if ( nDofPerNode == n )
-        function( std::integral_constant< int, n >() );
-      else
-        withDofsPerNodeAtCompileTime< n + 1 >( nDofPerNode, visitor, std::forward< Function >( function ) );
+      if ( nDimOfParticle != nDim )
+        throw std::invalid_argument( std::string( visitor ) + ": a particle of dimension " +
+                                     std::to_string( nDimOfParticle ) + " for a visitor of dimension " +
+                                     std::to_string( nDim ) );
+    }
+
+    /**
+     * @brief The stiffness a particle describes, as the bound takes it (StiffnessVisitor::visitStiffness()): the shape
+     * functions with one row per node and one column per component, since all operations run over the nodes.
+     */
+    struct DescribedStiffness {
+      int             n;           ///< the number of dofs per node
+      int             nNodes;      ///< the number of nodes
+      int             nComponents; ///< the number of components of a shape function
+      Eigen::MatrixXd T;           ///< the test functions, nNodes x nComponents
+      Eigen::MatrixXd N;           ///< the trial functions, nNodes x nComponents
+      const double*   D;           ///< the matrix of the particle, column-major
+
+      /**
+       * @brief An entry of the matrix of the particle, @f$ D^{\alpha\beta}_{ik} @f$.
+       * @param[in] alpha The component of the test function.
+       * @param[in] i The component of the force.
+       * @param[in] beta The component of the trial function.
+       * @param[in] k The component of the interpolated increment.
+       * @return The entry.
+       */
+      double entry( int alpha, int i, int beta, int k ) const
+      {
+        return D[( beta * n + k ) * nComponents * n + alpha * n + i];
+      }
+    };
+
+    /**
+     * @brief The weights of the bound without those that are zero: a column of the weights has commonly weights for the
+     * dofs of one field only.
+     */
+    struct Weights {
+      /// @brief The component of the nodes in a column of the weights.
+      struct Component {
+        int column;                        ///< the column of the weights
+        int k;                             ///< the component of the nodes
+      };
+      std::vector< Component > components; ///< those with a weight that is not zero
+      Eigen::MatrixXd          w;          ///< their weights, one row per node, one column per component
+    };
+
+    /**
+     * @brief Gather the weights that are not zero.
+     * @param[in] columnWeights The weights, column-major, (nNodes n) x nColumns.
+     * @param[in] nColumns The number of columns.
+     * @param[in] nNodes The number of nodes.
+     * @param[in] n The number of dofs per node.
+     * @return The weights.
+     */
+    Weights gatherWeights( const double* columnWeights, int nColumns, int nNodes, int n )
+    {
+      Weights         weights;
+      Eigen::MatrixXd w( nNodes, nColumns * n );
+      for ( int column = 0; column < nColumns; column++ )
+        for ( int k = 0; k < n; k++ ) {
+          const Eigen::Map< const Eigen::VectorXd, 0, Eigen::InnerStride<> > ofComponent( columnWeights +
+                                                                                            column * n * nNodes + k,
+                                                                                          nNodes,
+                                                                                          Eigen::InnerStride<>( n ) );
+          if ( ( ofComponent.array() != 0.0 ).any() ) {
+            w.col( weights.components.size() ) = ofComponent;
+            weights.components.push_back( { column, k } );
+          }
+        }
+      weights.w = w.leftCols( weights.components.size() );
+      return weights;
+    }
+
+    /**
+     * @brief The rows of one component of the force of all nodes in a column of a bound.
+     * @param[in] bound The bound, column-major, (nNodes n) x nColumns.
+     * @param[in] column The column.
+     * @param[in] i The component of the force.
+     * @param[in] nNodes The number of nodes.
+     * @param[in] n The number of dofs per node.
+     * @return The entries, one per node.
+     */
+    Eigen::Map< Eigen::ArrayXd, 0, Eigen::InnerStride<> > rowsOfComponent( double* bound,
+                                                                           int     column,
+                                                                           int     i,
+                                                                           int     nNodes,
+                                                                           int     n )
+    {
+      return { bound + column * n * nNodes + i, nNodes, Eigen::InnerStride<>( n ) };
+    }
+
+    /**
+     * @brief Add the sums over the values of the trial functions, @f$ |a| \sum_B w_B |N_B| @f$: they are exact.
+     * @param[in] stiffness The stiffness.
+     * @param[in] weights The weights.
+     * @param[in,out] bound The bound the sums are added to.
+     */
+    void addSumsOverTheValues( const DescribedStiffness& stiffness, const Weights& weights, double* bound )
+    {
+      const int             n    = stiffness.n;
+      const Eigen::VectorXd sums = weights.w.transpose() * stiffness.N.col( 0 ).cwiseAbs();
+      for ( int q = 0; q < sums.size(); q++ )
+        for ( int i = 0; i < n; i++ ) {
+          const auto [column, k] = weights.components[q];
+          Eigen::VectorXd a      = Eigen::VectorXd::Zero( stiffness.nNodes ); // of all nodes
+          for ( int alpha = 0; alpha < stiffness.nComponents; alpha++ )
+            if ( const double D_ik = stiffness.entry( alpha, i, 0, k ); D_ik != 0.0 )
+              a += D_ik * stiffness.T.col( alpha );
+          rowsOfComponent( bound, column, i, stiffness.nNodes, n ) += sums( q ) * a.array().abs();
+        }
+    }
+
+    /**
+     * @brief The products @f$ g_{B\beta}\, g_{B\gamma}, \gamma \le \beta @f$ of the columns of a matrix, one column per
+     * pair: a quadratic form of the rows is linear in them, so many forms of many rows are one matrix product.
+     * @param[in] g One row per node.
+     * @return One row per node, one column per pair, in the order (0, 0), (1, 0), (1, 1), (2, 0), ...
+     */
+    Eigen::MatrixXd productsOfPairsOfColumns( const Eigen::MatrixXd& g )
+    {
+      Eigen::MatrixXd products( g.rows(), g.cols() * ( g.cols() + 1 ) / 2 );
+      for ( int beta = 0, pair = 0; beta < g.cols(); beta++ )
+        for ( int gamma = 0; gamma <= beta; gamma++, pair++ )
+          products.col( pair ) = g.col( beta ).cwiseProduct( g.col( gamma ) );
+      return products;
+    }
+
+    /**
+     * @brief The moments of the gradients of the trial functions, or of their second gradients, one per weighted
+     * component: @f$ \boldsymbol{M} = \sum_B w_B \|\boldsymbol{g}_B\| \; \sum_B w_B\, \boldsymbol{g}_B
+     * \boldsymbol{g}_B^T / \|\boldsymbol{g}_B\| @f$.
+     * @tparam nGradient The number of components of a gradient.
+     * @param[in] g The gradients, one row per node.
+     * @param[in] weights The weights.
+     * @return The moments.
+     */
+    template < int nGradient >
+    std::vector< Eigen::Matrix< double, nGradient, nGradient > > momentsOfGradients( const Eigen::MatrixXd& g,
+                                                                                     const Weights&         weights )
+    {
+      const Eigen::ArrayXd  norms       = g.rowwise().norm();
+      const Eigen::VectorXd sumsOfNorms = weights.w.transpose() * norms.matrix();
+      // a node without a gradient has no direction, and adds nothing
+      const Eigen::MatrixXd wOverNorms = weights.w.array().colwise() * ( norms == 0.0 ).select( 0.0, norms.inverse() );
+      const Eigen::MatrixXd sumsOfProducts = productsOfPairsOfColumns( g ).transpose() * wOverNorms;
+
+      std::vector< Eigen::Matrix< double, nGradient, nGradient > > moments( weights.components.size() );
+      for ( size_t q = 0; q < moments.size(); q++ )
+        for ( int beta = 0, pair = 0; beta < nGradient; beta++ )
+          for ( int gamma = 0; gamma <= beta; gamma++, pair++ )
+            moments[q]( beta, gamma ) = moments[q]( gamma, beta ) = sumsOfNorms( q ) * sumsOfProducts( pair, q );
+      return moments;
+    }
+
+    /**
+     * @brief The squares of the bounds as quadratic forms of the test functions, @f$ \boldsymbol{T}_A^T \boldsymbol{Q}
+     * \boldsymbol{T}_A @f$ with @f$ \boldsymbol{Q} = \boldsymbol{D}_{ik} \boldsymbol{M} \boldsymbol{D}_{ik}^T @f$: one
+     * form for all nodes, for every component @f$ i @f$ of the force and every weighted component @f$ k @f$.
+     */
+    struct QuadraticForms {
+      /// @brief The rows of the bound a form belongs to.
+      struct Rows {
+        int column;                     ///< the column of the bound
+        int i;                          ///< the component of the force
+      };
+      std::vector< int >  components;   ///< the components of the test functions the forms depend on
+      std::vector< Rows > rows;         ///< the rows of every form
+      Eigen::MatrixXd     coefficients; ///< one column per form, one row per pair as in productsOfPairsOfColumns()
+    };
+
+    /**
+     * @brief The components of the test functions whose force depends on some components of the trial functions: e.g.
+     * the terms of the second gradients depend on the second gradients of the test functions alone.
+     * @param[in] stiffness The stiffness.
+     * @param[in] first The first of the components of the trial functions.
+     * @param[in] nGradient Their number.
+     * @return The components.
+     */
+    std::vector< int > componentsOfTheTestFunctionsFor( const DescribedStiffness& stiffness, int first, int nGradient )
+    {
+      const int                                 n     = stiffness.n;
+      const int                                 nRows = stiffness.nComponents * n;
+      const Eigen::Map< const Eigen::MatrixXd > D( stiffness.D, nRows, nRows );
+      std::vector< int >                        components;
+      for ( int alpha = 0; alpha < stiffness.nComponents; alpha++ )
+        if ( ( D.block( alpha * n, first * n, n, nGradient * n ).array() != 0.0 ).any() )
+          components.push_back( alpha );
+      return components;
+    }
+
+    /**
+     * @brief Form the quadratic forms of a particle.
+     * @tparam nGradient The number of components of a gradient.
+     * @param[in] stiffness The stiffness.
+     * @param[in] weights The weights.
+     * @param[in] moments The moments of the gradients.
+     * @param[in] first The first component of the gradient among those of a shape function.
+     * @return The forms that are not zero.
+     */
+    template < int nGradient >
+    QuadraticForms quadraticFormsOf( const DescribedStiffness&                                           stiffness,
+                                     const Weights&                                                      weights,
+                                     const std::vector< Eigen::Matrix< double, nGradient, nGradient > >& moments,
+                                     int                                                                 first )
+    {
+      QuadraticForms forms;
+      forms.components   = componentsOfTheTestFunctionsFor( stiffness, first, nGradient );
+      const int       nT = static_cast< int >( forms.components.size() );
+      Eigen::MatrixXd coefficients( nT * ( nT + 1 ) / 2, weights.components.size() * stiffness.n );
+
+      Eigen::Matrix< double, nGradient, Eigen::Dynamic > D_ik( nGradient, nT ), M_x_D( nGradient, nT );
+      for ( size_t q = 0; q < weights.components.size(); q++ )
+        for ( int i = 0; i < stiffness.n; i++ ) {
+          const auto [column, k] = weights.components[q];
+          for ( int alpha = 0; alpha < nT; alpha++ )
+            for ( int beta = 0; beta < nGradient; beta++ )
+              D_ik( beta, alpha ) = stiffness.entry( forms.components[alpha], i, first + beta, k );
+          if ( ( D_ik.array() == 0.0 ).all() ) // e.g. a displacement row has none for the gradient of a nonlocal field
+            continue;
+          M_x_D.noalias() = moments[q] * D_ik;
+          for ( int alpha = 0, pair = 0; alpha < nT; alpha++ )
+            for ( int beta = 0; beta <= alpha; beta++, pair++ ) // Q is symmetric: a pair stands for both its entries
+              coefficients( pair, forms.rows.size() ) = ( alpha == beta ? 1.0 : 2.0 ) *
+                                                        M_x_D.col( alpha ).dot( D_ik.col( beta ) );
+          forms.rows.push_back( { column, i } );
+        }
+      forms.coefficients = coefficients.leftCols( forms.rows.size() );
+      return forms;
+    }
+
+    /**
+     * @brief Where the roots of the quadratic forms go: the rows of a damping have their own bound.
+     */
+    struct Destination {
+      double* bound;          ///< the bound of the stiffness
+      double* boundOfDamping; ///< the bound of the damping
+      int     nDampedRows;    ///< the first components of the force that are a damping over the time increment
+      double  dT;             ///< the time increment
+    };
+
+    /**
+     * @brief Add the roots of the quadratic forms of all nodes to the bounds.
+     * @param[in] stiffness The stiffness.
+     * @param[in] forms The forms.
+     * @param[in,out] destination The bounds.
+     */
+    void addRootsOfTheForms( const DescribedStiffness& stiffness,
+                             const QuadraticForms&     forms,
+                             const Destination&        destination )
+    {
+      const Eigen::MatrixXd squares = productsOfPairsOfColumns(
+                                        stiffness.T( Eigen::indexing::all, forms.components ) ) *
+                                      forms.coefficients;
+      for ( size_t f = 0; f < forms.rows.size(); f++ ) {
+        const auto [column, i] = forms.rows[f];
+        const bool isDamped    = i < destination.nDampedRows; // described as C / dT
+        // Round-off may leave the square of a vanishing bound slightly negative: it is taken as zero. A square that is
+        // not a number stays one, so that the host notices the broken stiffness.
+        rowsOfComponent( isDamped ? destination.boundOfDamping : destination.bound,
+                         column,
+                         i,
+                         stiffness.nNodes,
+                         stiffness.n ) += ( isDamped ? destination.dT : 1.0 ) *
+                                          squares.col( f ).array().max< Eigen::PropagateNaN >( 0.0 ).sqrt();
+      }
+    }
+
+    /**
+     * @brief Add the bounds of the sums over the gradients of the trial functions, or over their second gradients:
+     * @f$ \sqrt{\boldsymbol{T}_A^T \boldsymbol{Q} \boldsymbol{T}_A} @f$.
+     * @tparam nGradient The number of components of a gradient.
+     * @param[in] stiffness The stiffness.
+     * @param[in] weights The weights.
+     * @param[in] first The first component of the gradient among those of a shape function.
+     * @param[in,out] destination The bounds.
+     */
+    template < int nGradient >
+    void addBoundsOfTheSumsOverTheGradients( const DescribedStiffness& stiffness,
+                                             const Weights&            weights,
+                                             int                       first,
+                                             const Destination&        destination )
+    {
+      const auto moments = momentsOfGradients< nGradient >( stiffness.N.middleCols( first, nGradient ), weights );
+      const auto forms   = quadraticFormsOf< nGradient >( stiffness, weights, moments, first );
+      addRootsOfTheForms( stiffness, forms, destination );
     }
 
     /**
@@ -68,7 +340,7 @@ namespace Marmot::Discretizations::Meshfree {
      * @throws std::invalid_argument for a particle of a dimension other than 2 or 3.
      */
     template < template < int > class Visitor, typename... Arguments >
-    void describeStiffnessTo( Particle& particle, double timeNew, double dT, Arguments... arguments )
+    void describeTo( Particle& particle, double timeNew, double dT, Arguments... arguments )
     {
       switch ( particle.getDimension() ) {
       case 2: {
@@ -90,171 +362,62 @@ namespace Marmot::Discretizations::Meshfree {
   } // namespace
 
   template < int nDim >
-  void AbsoluteStiffnessBound< nDim >::visitShapeFunctions( int           nDimOfParticle,
-                                                            int           nDofPerNode,
-                                                            int           nNodes,
-                                                            const double* N,
-                                                            const double* dN_dY,
-                                                            const double* d2N_dYdY )
+  void AbsoluteStiffnessBound< nDim >::visitStiffness( int           nDimOfParticle,
+                                                       int           nDofPerNode,
+                                                       int           nNodes,
+                                                       int           nComponents,
+                                                       const double* testFunctions,
+                                                       const double* trialFunctions,
+                                                       const double* D )
   {
-    if ( nDimOfParticle != nDim )
-      throw std::invalid_argument( "AbsoluteStiffnessBound: a particle of dimension " +
-                                   std::to_string( nDimOfParticle ) + " for a bound of dimension " +
-                                   std::to_string( nDim ) );
-    withDofsPerNodeAtCompileTime( nDofPerNode, "AbsoluteStiffnessBound", [this]( auto nAtCompileTime ) {
-      _addBoundOfRowsOfNode = &AbsoluteStiffnessBound::template addBoundOfRowsOfNode<
-        decltype( nAtCompileTime )::value >;
-    } );
-    _nDof                = nDofPerNode * nNodes;
-    _withSecondGradients = d2N_dYdY != nullptr;
-    _moments.assign( _nColumns * nDofPerNode, Moments() );
+    checkDimension( "AbsoluteStiffnessBound", nDim, nDimOfParticle );
+    using Components     = ShapeFunctionComponents< nDim >;
+    using ShapeFunctions = Eigen::Map< const Eigen::MatrixXd >;
 
-    // The moments of a node with a weight of one belong to the node alone: they are computed once, and every column and
-    // component adds them with its own weight.
-    for ( int B = 0; B < nNodes; B++ ) {
-      const auto gradient = MomentsOfGradients< nDim >::ofNode(
-        Eigen::Map< const Eigen::Matrix< double, nDim, 1 > >( dN_dY + nDim * B ) );
-      MomentsOfGradients< nSym > secondGradient;
-      if ( _withSecondGradients )
-        secondGradient = MomentsOfGradients< nSym >::ofNode( symmetricComponents( d2N_dYdY + nDim * nDim * B ) );
-      for ( int c = 0; c < _nColumns; c++ )
-        for ( int k = 0; k < nDofPerNode; k++ ) {
-          const double w_B = _columnWeights[c * _nDof + nDofPerNode * B + k];
-          if ( w_B == 0.0 )
-            continue;
-          Moments& m = _moments[c * nDofPerNode + k];
-          m.active   = true;
-          m.sumOfValues += w_B * std::abs( N[B] );
-          m.ofGradients.add( w_B, gradient );
-          if ( _withSecondGradients )
-            m.ofSecondGradients.add( w_B, secondGradient );
-        }
+    const DescribedStiffness stiffness{ nDofPerNode,
+                                        nNodes,
+                                        nComponents,
+                                        ShapeFunctions( testFunctions, nComponents, nNodes ).transpose(),
+                                        ShapeFunctions( trialFunctions, nComponents, nNodes ).transpose(),
+                                        D };
+    const Weights            weights = gatherWeights( _columnWeights, _nColumns, nNodes, nDofPerNode );
+
+    addSumsOverTheValues( stiffness, weights, _bound );
+    addBoundsOfTheSumsOverTheGradients< nDim >( stiffness,
+                                                weights,
+                                                Components::gradient,
+                                                { _bound, _boundOfDamping, 0, _dT } );
+    if ( nComponents == Components::nMax )
+      addBoundsOfTheSumsOverTheGradients< Components::nSym >( stiffness,
+                                                              weights,
+                                                              Components::secondGradient,
+                                                              { _bound, _boundOfDamping, _nDampedRows, _dT } );
+  }
+
+  template < int nDim >
+  void StiffnessAssembler< nDim >::visitStiffness( int           nDimOfParticle,
+                                                   int           nDofPerNode,
+                                                   int           nNodes,
+                                                   int           nComponents,
+                                                   const double* testFunctions,
+                                                   const double* trialFunctions,
+                                                   const double* D )
+  {
+    checkDimension( "StiffnessAssembler", nDim, nDimOfParticle );
+    using Map   = Eigen::Map< const Eigen::MatrixXd >;
+    const int n = nDofPerNode;
+    const Map T( testFunctions, nComponents, nNodes ), N( trialFunctions, nComponents, nNodes );
+    const Map ofParticle( D, nComponents * n, nComponents * n );
+
+    Eigen::Map< Eigen::MatrixXd > K( _K, n * nNodes, n * nNodes );
+    for ( int A = 0; A < nNodes; A++ ) {
+      Eigen::MatrixXd ofNode = Eigen::MatrixXd::Zero( n, nComponents * n ); // sum_alpha T_A^alpha D^{alpha beta}
+      for ( int alpha = 0; alpha < nComponents; alpha++ )
+        ofNode += T( alpha, A ) * ofParticle.middleRows( alpha * n, n );
+      for ( int B = 0; B < nNodes; B++ )
+        for ( int beta = 0; beta < nComponents; beta++ )
+          K.block( n * A, n * B, n, n ) += ofNode.middleCols( beta * n, n ) * N( beta, B );
     }
-  }
-
-  template < int nDim >
-  void AbsoluteStiffnessBound< nDim >::visitStiffnessOfNode( int           A,
-                                                             const double* df_dIncrement,
-                                                             const double* df_dIncrementGradient,
-                                                             const double* df_dIncrementSecondGradient )
-  {
-    ( this->*_addBoundOfRowsOfNode )( A, df_dIncrement, df_dIncrementGradient, df_dIncrementSecondGradient );
-  }
-
-  template < int nDim >
-  template < int nDofPerNode >
-  void AbsoluteStiffnessBound< nDim >::addBoundOfRowsOfNode( int           A,
-                                                             const double* df_dIncrement,
-                                                             const double* df_dIncrementGradient,
-                                                             const double* df_dIncrementSecondGradient )
-  {
-    constexpr int n = nDofPerNode;
-    using Block     = Eigen::Map< const Eigen::Matrix< double, n, n > >;
-    using Rows      = Eigen::Array< double, n, 1 >; // one value per row of the node
-    // The gradient factors of all rows are taken at once, filled up with zero rows to a multiple of four: as many
-    // numbers as a processor commonly takes in one instruction. Without them, e.g. three rows are slower than one by
-    // one.
-    constexpr int nFilledUp = ( n + 3 ) / 4 * 4;
-    // block l of a derivative, in the layout of StiffnessVisitor
-    const auto block = []( const double* derivative, int l ) { return Block( derivative + n * n * l ); };
-
-    // All rows of the node at once, column component by column component: row i of a, b and h holds the factors of row
-    // i, i.e. they are column k of the blocks. Most factors are structurally zero (e.g. a displacement row has no
-    // gradient factor for a nonlocal column, and only the stabilization has second-gradient factors): a zero factor
-    // adds zero.
-    for ( int k = 0; k < n; k++ ) {
-      const Rows a = block( df_dIncrement, 0 ).col( k );
-
-      Eigen::Matrix< double, nFilledUp, nDim > b = Eigen::Matrix< double, nFilledUp, nDim >::Zero();
-      for ( int l = 0; l < nDim; l++ )
-        b.col( l ).template head< n >() = block( df_dIncrementGradient, l ).col( k );
-      Eigen::Matrix< double, nFilledUp, nSym > h = Eigen::Matrix< double, nFilledUp, nSym >::Zero();
-      if ( _withSecondGradients )
-        for ( int l = 0, s = 0; l < nDim; l++ )
-          for ( int m = l; m < nDim; m++, s++ ) {
-            h.col( s ).template head< n >() = block( df_dIncrementSecondGradient, l * nDim + m ).col( k );
-            if ( m != l )
-              h.col( s ).template head< n >() += block( df_dIncrementSecondGradient, m * nDim + l ).col( k );
-          }
-
-      for ( int c = 0; c < _nColumns; c++ ) {
-        const Moments& moments = _moments[c * n + k];
-        if ( !moments.active )
-          continue;
-        double* boundOfNode = _bound + c * _nDof + n * A;
-        Eigen::Map< Rows >( boundOfNode ) += a.abs() * moments.sumOfValues +
-                                             moments.ofGradients.boundOfRows( b ).template head< n >();
-        if ( _withSecondGradients ) {
-          double*    boundOfDampingOfNode = _boundOfDamping + c * _nDof + n * A;
-          const Rows ofSecondGradients    = moments.ofSecondGradients.boundOfRows( h ).template head< n >();
-          for ( int i = 0; i < n; i++ )
-            if ( i < _nDampedRows ) // described as C / dT
-              boundOfDampingOfNode[i] += _dT * ofSecondGradients( i );
-            else
-              boundOfNode[i] += ofSecondGradients( i );
-        }
-      }
-    }
-  }
-
-  template < int nDim >
-  auto AbsoluteStiffnessBound< nDim >::symmetricComponents( const double* d2N_dYdY ) -> Eigen::Matrix< double, nSym, 1 >
-  {
-    Eigen::Matrix< double, nSym, 1 > components;
-    for ( int l = 0, s = 0; l < nDim; l++ )
-      for ( int m = l; m < nDim; m++, s++ )
-        components( s ) = d2N_dYdY[l * nDim + m];
-    return components;
-  }
-
-  template < int nDim >
-  void StiffnessAssembler< nDim >::visitShapeFunctions( int           nDimOfParticle,
-                                                        int           nDofPerNode,
-                                                        int           nNodes,
-                                                        const double* N,
-                                                        const double* dN_dY,
-                                                        const double* d2N_dYdY )
-  {
-    if ( nDimOfParticle != nDim )
-      throw std::invalid_argument( "StiffnessAssembler: a particle of dimension " + std::to_string( nDimOfParticle ) +
-                                   " for an assembler of dimension " + std::to_string( nDim ) );
-    withDofsPerNodeAtCompileTime( nDofPerNode, "StiffnessAssembler", [this]( auto nAtCompileTime ) {
-      _addRowsOfNodeToK = &StiffnessAssembler::template addRowsOfNodeToK< decltype( nAtCompileTime )::value >;
-    } );
-    _nDof     = nDofPerNode * nNodes;
-    _N        = Eigen::Map< const Eigen::MatrixXd >( N, 1, nNodes );
-    _dN_dY    = Eigen::Map< const Eigen::MatrixXd >( dN_dY, nDim, nNodes );
-    _d2N_dYdY = d2N_dYdY ? Eigen::MatrixXd( Eigen::Map< const Eigen::MatrixXd >( d2N_dYdY, nDim * nDim, nNodes ) )
-                         : Eigen::MatrixXd();
-  }
-
-  template < int nDim >
-  void StiffnessAssembler< nDim >::visitStiffnessOfNode( int           A,
-                                                         const double* df_dIncrement,
-                                                         const double* df_dIncrementGradient,
-                                                         const double* df_dIncrementSecondGradient )
-  {
-    ( this->*_addRowsOfNodeToK )( A, df_dIncrement, df_dIncrementGradient, df_dIncrementSecondGradient );
-  }
-
-  template < int nDim >
-  template < int nDofPerNode >
-  void StiffnessAssembler< nDim >::addRowsOfNodeToK( int           A,
-                                                     const double* df_dIncrement,
-                                                     const double* df_dIncrementGradient,
-                                                     const double* df_dIncrementSecondGradient )
-  {
-    using OfNode = StiffnessOfNode< nDim, nDofPerNode >;
-    OfNode ofNode;
-    ofNode.df_dIncrement         = Eigen::Map< const typename OfNode::Block >( df_dIncrement );
-    ofNode.df_dIncrementGradient = Eigen::Map< const decltype( OfNode::df_dIncrementGradient ) >(
-      df_dIncrementGradient );
-    if ( df_dIncrementSecondGradient )
-      ofNode.df_dIncrementSecondGradient = Eigen::Map< const decltype( OfNode::df_dIncrementSecondGradient ) >(
-        df_dIncrementSecondGradient );
-    else
-      ofNode.df_dIncrementSecondGradient.setZero();
-    addRowsOfNode( ofNode, A, _N, _dN_dY, _d2N_dYdY, Eigen::Map< Eigen::MatrixXd >( _K, _nDof, _nDof ) );
   }
 
   template class AbsoluteStiffnessBound< 2 >;
@@ -270,19 +433,12 @@ namespace Marmot::Discretizations::Meshfree {
                                          double        timeNew,
                                          double        dT )
   {
-    describeStiffnessTo< AbsoluteStiffnessBound >( particle,
-                                                   timeNew,
-                                                   dT,
-                                                   columnWeights,
-                                                   nColumns,
-                                                   bound,
-                                                   boundOfDamping,
-                                                   dT );
+    describeTo< AbsoluteStiffnessBound >( particle, timeNew, dT, columnWeights, nColumns, bound, boundOfDamping, dT );
   }
 
   void assembleStiffness( Particle& particle, double* K, double timeNew, double dT )
   {
-    describeStiffnessTo< StiffnessAssembler >( particle, timeNew, dT, K );
+    describeTo< StiffnessAssembler >( particle, timeNew, dT, K );
   }
 
 } // namespace Marmot::Discretizations::Meshfree

@@ -304,9 +304,9 @@ All notable changes to Marmot are documented in this file. The format follows
   viscosity) and lumped momentum (including the nonlocal rate). `Particle::computeLumpedDamping` (default: no
   damping).
 - `Particle::describeStiffness`: the particle describes its stiffness (the tangent of a zero increment of the last
-  accepted configuration and the working state, without the inertia) node by node to a `StiffnessVisitor`, in the
-  factored form of the chain rule: the shape functions at its evaluation point, then per node the derivatives of its
-  force with respect to the interpolated increment, its gradient and its second gradient (`StiffnessOfNode`). It
+  accepted configuration and the working state, without the inertia) to a `StiffnessVisitor` in factored form,
+  `K_AB = sum T_A^a D^ab N_B^b`: the values, gradients and second gradients of the test and trial functions at its
+  evaluation point, and one matrix `D` per particle, the same for all nodes. It
   leaves the particle as it was found (the state variables the material point was assigned,
   `MaterialPoint::getAssignedStateVars`, and the response and tangents of the material point, `SavedMaterialPoint`),
   also if the visitor throws; the default throws. Implemented in `DisplacementParticle` and
@@ -432,9 +432,9 @@ All notable changes to Marmot are documented in this file. The format follows
   one evaluation, the basis of every covering kernel is evaluated once per point (it was evaluated for the moment
   matrix and again for the shape functions), and the moment matrix is summed in local matrices.
 - Faster bound of the absolute stiffness of a particle for the critical time step of an explicit host
-  (`AbsoluteStiffnessBound`, `addBoundOfAbsoluteStiffnessTimes()`): the norm and the outer product of the gradients of a
-  node are computed once per node, not again for every column of weights and every component, and all rows of a node are
-  bounded at once. Results agree to round-off. A stiffness that is not a number now gives a bound that is not a number;
+  (`AbsoluteStiffnessBound`, `addBoundOfAbsoluteStiffnessTimes()`): the particle evaluates its stiffness once, not again
+  for every node, and the bounds of all nodes are quadratic forms of their test functions with one matrix per particle
+  and row. Results agree to round-off. A stiffness that is not a number now gives a bound that is not a number;
   so far, one in a gradient or second-gradient factor was taken as zero, and the host did not notice it.
 - **Breaking:** Automatic differentiation no longer uses autodiff. Marmot code uses the vocabulary of
   `Marmot/MarmotAutomaticDifferentiationTypes.h` in `Math::Differentiation::Automatic`:
