@@ -124,6 +124,10 @@ namespace Marmot::Materials {
       int    maxIterations       = 25;    ///< Maximum number of iterations per increment
       double residualTolerance   = 1e-10; ///< Convergence tolerance
       double correctionTolerance = 1e-10; ///< Correction tolerance
+      /// Characteristic element length assigned to the material
+      /// (MaterialHypoElastic::setCharacteristicElementLength()): a material point has no element, but softening laws
+      /// regularized with the element length need one
+      double characteristicElementLength = 1.0;
     };
 
     /**
@@ -131,7 +135,7 @@ namespace Marmot::Materials {
      * @param materialName Name of the hypo-elastic material model
      * @param materialProperties Array of material properties
      * @param nMaterialProperties Number of material properties
-     * @param options Solver options controlling iteration limits and tolerances
+     * @param options Solver options controlling iteration limits, tolerances and the characteristic element length
      */
     MaterialPointSolverHypoElastic( std::string&         materialName,
                                     double*              materialProperties,

@@ -64,10 +64,12 @@ void bind_hypo_elastic_solver( nb::module_& m )
     .def_rw( "maxIterations", &Solver::SolverOptions::maxIterations )
     .def_rw( "residualTolerance", &Solver::SolverOptions::residualTolerance )
     .def_rw( "correctionTolerance", &Solver::SolverOptions::correctionTolerance )
+    .def_rw( "characteristicElementLength", &Solver::SolverOptions::characteristicElementLength )
     .def( "__repr__", []( const Solver::SolverOptions& o ) {
       return "<SolverOptions maxIterations=" + std::to_string( o.maxIterations ) +
              " residualTolerance=" + std::to_string( o.residualTolerance ) +
-             " correctionTolerance=" + std::to_string( o.correctionTolerance ) + ">";
+             " correctionTolerance=" + std::to_string( o.correctionTolerance ) +
+             " characteristicElementLength=" + std::to_string( o.characteristicElementLength ) + ">";
     } );
 
   nb::class_< Solver::HistoryEntry >( solver, "HistoryEntry" )

@@ -7,6 +7,12 @@ All notable changes to Marmot are documented in this file. The format follows
 ## [Unreleased]
 
 ### Added
+- `MaterialPointSolverHypoElastic` and `MaterialPointSolverFiniteStrain` assign a characteristic element length to
+  their material, `SolverOptions::characteristicElementLength` (default 1, also in the Python bindings of both
+  solvers). A material point has no element, so
+  materials whose softening is regularized with the element length read an indeterminate value
+  (`MaterialHypoElastic`) or NaN (`HughesWingetWrapper`) so far, and could not be driven into softening by the solvers
+  or `spinTurbokreisel()`.
 - V-NSNI, the naturally stabilized nodal integration with a viscous stress gradient, for softening materials and for
   impact or cyclic loading of materials that yield: the particles `Displacement...xVNSNI/...` and
   `GradientEnhanced...FiniteStrain...xVNSNI/...`. The stabilization is a damping: the positive part of the material

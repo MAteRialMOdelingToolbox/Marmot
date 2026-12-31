@@ -5,6 +5,8 @@
 #include "Marmot/MarmotTesting.h"
 #include <cstdio>
 #include <fstream>
+#include <limits>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -104,8 +106,40 @@ namespace {
     double getDensity( const double* ) const override { return 1.0; }
   };
 
+  // A material with tau = L (F - I) for the characteristic element length L, used to check the length the solver
+  // assigns. setCharacteristicElementLength() does nothing by default; this one stores the length, NaN until then.
+  class LengthScaledFiniteStrainMaterial : public Marmot::Materials::MaterialFiniteStrain {
+  public:
+    using Marmot::Materials::MaterialFiniteStrain::MaterialFiniteStrain;
+
+    void setCharacteristicElementLength( double length ) override { characteristicElementLength = length; }
+
+    void computeStress( ConstitutiveResponse< 3 >& response,
+                        AlgorithmicModuli< 3 >&    tangents,
+                        const Deformation< 3 >&    deformation,
+                        const TimeIncrement& ) const override
+    {
+      response.tau                  = Tensor33d( 0.0 );
+      response.elasticEnergyDensity = 0.0;
+      response.dissipation          = 0.0;
+      tangents.dTau_dF              = Tensor3333d( 0.0 );
+      for ( int i = 0; i < 3; i++ )
+        for ( int j = 0; j < 3; j++ ) {
+          response.tau( i, j ) = characteristicElementLength * ( deformation.F( i, j ) - ( i == j ? 1.0 : 0.0 ) );
+          tangents.dTau_dF( i, j, i, j ) = characteristicElementLength;
+        }
+    }
+
+    double getDensity( const double* ) const override { return 1.0; }
+
+  private:
+    double characteristicElementLength = std::numeric_limits< double >::quiet_NaN();
+  };
+
   const bool alwaysFailingRegistered = Marmot::Registry::MaterialFiniteStrainFactory::registerMaterial<
     AlwaysFailingFiniteStrainMaterial >( "TESTALWAYSFAILINGFINITESTRAIN" );
+  const bool lengthScaledRegistered = Marmot::Registry::MaterialFiniteStrainFactory::registerMaterial<
+    LengthScaledFiniteStrainMaterial >( "TESTLENGTHSCALEDFINITESTRAIN" );
   const bool failsForNonzeroDTRegistered = Marmot::Registry::MaterialFiniteStrainFactory::registerMaterial<
     FailsForNonzeroTimeIncrementMaterial >( "TESTFAILSFORNONZERODTFINITESTRAIN" );
   const bool singularTangentRegistered = Marmot::Registry::MaterialFiniteStrainFactory::registerMaterial<
@@ -586,6 +620,59 @@ void testExportHistoryToCSVThrowsForInvalidPath()
                              std::string( __PRETTY_FUNCTION__ ) );
 }
 
+// ---------------------------------------------------------------------------------------------
+// characteristic element length
+// ---------------------------------------------------------------------------------------------
+
+// The solver assigns SolverOptions::characteristicElementLength, 1 by default, to the material, so materials whose
+// softening is regularized with the element length can be driven at a material point.
+void testCharacteristicElementLengthIsAssigned()
+{
+  throwExceptionOnFailure( Marmot::Materials::MaterialPointSolverFiniteStrain::SolverOptions()
+                               .characteristicElementLength == 1.0,
+                           "the default characteristic element length must be 1 in " +
+                             std::string( __PRETTY_FUNCTION__ ) );
+
+  // the probe, as the solver creates it through the factory, is a complete material
+  {
+    double                                                     property = 0.0;
+    std::unique_ptr< Marmot::Materials::MaterialFiniteStrain > probe(
+      Marmot::Registry::MaterialFiniteStrainFactory::createMaterial( "TESTLENGTHSCALEDFINITESTRAIN",
+                                                                     &property,
+                                                                     1,
+                                                                     1 ) );
+    throwExceptionOnFailure( probe && probe->getDensity( nullptr ) == 1.0,
+                             "the length-scaled test material must be registered, with density 1, in " +
+                               std::string( __PRETTY_FUNCTION__ ) );
+  }
+
+  // the default options, then a length of 2.5
+  for ( const double length : { 1.0, 2.5 } ) {
+    std::vector< double > materialProperties = { 0.0 };
+    std::string           matName            = "TESTLENGTHSCALEDFINITESTRAIN";
+    auto                  solveropts         = Marmot::Materials::MaterialPointSolverFiniteStrain::SolverOptions();
+    if ( length != 1.0 )
+      solveropts.characteristicElementLength = length;
+    auto solver = Marmot::Materials::MaterialPointSolverFiniteStrain( matName,
+                                                                      materialProperties.data(),
+                                                                      static_cast< int >( materialProperties.size() ),
+                                                                      solveropts );
+
+    Marmot::Materials::MaterialPointSolverFiniteStrain::Step step;
+    step.gradUIncrementTarget         = Tensor33d( 0.0 );
+    step.gradUIncrementTarget( 0, 0 ) = 1e-3;
+    step.stressIncrementTarget        = Tensor33d( 0.0 );
+    step.isGradUComponentControlled   = Tensor33t< bool >( true );
+    step.isStressComponentControlled  = Tensor33t< bool >( false );
+    solver.addStep( step );
+    solver.solve();
+
+    throwExceptionOnFailure( checkIfEqual( solver.getHistory().back().stress( 0, 0 ), length * 1e-3, 1e-15 ),
+                             "the solver must assign the characteristic element length " + std::to_string( length ) +
+                               " in " + std::string( __PRETTY_FUNCTION__ ) );
+  }
+}
+
 int main()
 {
   const std::vector< std::function< void() > > tests = {
@@ -601,6 +688,7 @@ int main()
     testExportHistoryToCSVWritesExpectedContentWithNoStateVars,
     testExportHistoryToCSVWritesStateVarColumnsForAMaterialWithStateVars,
     testExportHistoryToCSVThrowsForInvalidPath,
+    testCharacteristicElementLengthIsAssigned,
   };
 
   executeTestsAndCollectExceptions( tests );

@@ -27,6 +27,7 @@ namespace Marmot::Materials {
                                                                        materialProperties,
                                                                        nMaterialProperties,
                                                                        1 ) ) );
+    material->setCharacteristicElementLength( options.characteristicElementLength );
 
     // get number of state variables
     nStateVars = material->getNumberOfRequiredStateVars();
