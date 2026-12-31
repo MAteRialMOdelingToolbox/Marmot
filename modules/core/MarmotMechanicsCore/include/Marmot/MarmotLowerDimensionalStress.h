@@ -100,6 +100,19 @@ namespace Marmot::ContinuumMechanics {
     inline constexpr double consistencyTolerance = 1e-9;
 
     /**
+     * @brief A matrix of runtime size with stack storage for at most nRows x nCols: Eigen's Householder solves on
+     * fixed-size matrices trigger false -Warray-bounds warnings in GCC 15, on runtime-sized ones not (row-major for one
+     * row, which Eigen requires).
+     */
+    template < int nRows, int nCols >
+    using SmallMatrix = Eigen::Matrix< double,
+                                       Eigen::Dynamic,
+                                       Eigen::Dynamic,
+                                       ( nRows == 1 && nCols != 1 ) ? Eigen::RowMajor : Eigen::ColMajor,
+                                       nRows,
+                                       nCols >;
+
+    /**
      * @brief The static condensation of a 3D tangent to a reduced stress state.
      * @tparam nP number of prescribed components
      * @tparam nF number of stress-free components
@@ -114,13 +127,24 @@ namespace Marmot::ContinuumMechanics {
       Eigen::Matrix< double, nF, nP > dStrainF_dStrainP;
       /// @brief The complete orthogonal decomposition of \f$\mathbf{C}_{ff}\f$ (threshold rankTolerance), to condense
       /// further derivatives with the same pseudo-inverse, see freeStrainSensitivity().
-      Eigen::CompleteOrthogonalDecomposition< Eigen::Matrix< double, nF, nF > > CffCOD;
+      Eigen::CompleteOrthogonalDecomposition< SmallMatrix< nF, nF > > CffCOD;
       /// @brief computeReducedStress(): the number of evaluations of the 3D stress update (1 if the initial guess
       /// satisfies the stress-free conditions); 0 from condense().
       int nIterations = 0;
       /// @brief The tangent of the stress-free components \f$\mathbf{C}_{ff}\f$, decomposed in CffCOD.
       Eigen::Matrix< double, nF, nF > Cff;
     };
+
+    /**
+     * @brief Solves with the complete orthogonal decomposition of \f$\mathbf{C}_{ff}\f$ (least squares, minimum norm),
+     * with the right-hand side copied to a runtime-sized matrix, see SmallMatrix.
+     */
+    template < int nP, int nF, int nX >
+    Eigen::Matrix< double, nF, nX > solveFree( const Condensation< nP, nF >&          condensation,
+                                               const Eigen::Matrix< double, nF, nX >& B )
+    {
+      return condensation.CffCOD.solve( SmallMatrix< nF, nX >( B ) );
+    }
 
     /**
      * @brief Checks the index sets of a reduced stress state.
@@ -197,14 +221,16 @@ namespace Marmot::ContinuumMechanics {
       condensation.CffCOD.compute( Cff );
       condensation.Cff = Cff;
 
+      condensation.dStrainF_dStrainP = -solveFree( condensation, Cfp );
+
       if ( condensation.CffCOD.rank() < nF ) {
-        // consistency of the singular block: sigma_p independent of the null space of C_ff, C_fp in its range
+        // consistency of the singular block: sigma_p independent of the null space of C_ff, C_fp in its range (the
+        // residual of the least-squares solution is the part of C_fp outside the range)
         using MatrixFF                    = Eigen::Matrix< double, nF, nF >;
-        const MatrixFF nullSpaceProjector = MatrixFF::Identity() - condensation.CffCOD.solve( Cff );
-        const MatrixFF complementOfRange  = MatrixFF::Identity() - Cff * condensation.CffCOD.pseudoInverse();
+        const MatrixFF nullSpaceProjector = MatrixFF::Identity() - solveFree( condensation, Cff );
         const double   scale              = C.cwiseAbs().maxCoeff();
         const double   pDependsOnNull     = ( Cpf * nullSpaceProjector ).cwiseAbs().maxCoeff();
-        const double   fpOutsideRange     = ( complementOfRange * Cfp ).cwiseAbs().maxCoeff();
+        const double   fpOutsideRange     = ( Cfp + Cff * condensation.dStrainF_dStrainP ).cwiseAbs().maxCoeff();
         if ( pDependsOnNull > consistencyTolerance * scale || fpOutsideRange > consistencyTolerance * scale )
           throw Marmot::Utilities::StressUpdateFailed(
             Marmot::Utilities::MakeString()
@@ -212,7 +238,6 @@ namespace Marmot::ContinuumMechanics {
             << condensation.CffCOD.rank() << " of " << nF << ") and the condensation is inconsistent" );
       }
 
-      condensation.dStrainF_dStrainP = -condensation.CffCOD.solve( Cfp );
       condensation.dStressP_dStrainP = Cpp + Cpf * condensation.dStrainF_dStrainP;
       return condensation;
     }
@@ -299,7 +324,7 @@ namespace Marmot::ContinuumMechanics {
             << nMaxIterations << " iterations, max |sigma_f| = " << residual << ", stress scale " << stressScale );
         }
 
-        const Eigen::Matrix< double, nF, 1 > correction = condensation.CffCOD.solve( stressF );
+        const Eigen::Matrix< double, nF, 1 > correction = solveFree( condensation, stressF );
         if ( condensation.CffCOD.rank() < nF ) {
           const double outsideRange = ( stressF - condensation.Cff * correction ).cwiseAbs().maxCoeff();
           if ( outsideRange > consistencyTolerance * stressScale )
@@ -335,7 +360,7 @@ namespace Marmot::ContinuumMechanics {
     Eigen::Matrix< double, nF, nX > freeStrainSensitivity( const Condensation< nP, nF >&          condensation,
                                                            const Eigen::Matrix< double, nF, nX >& dStressF_dX )
     {
-      const Eigen::Matrix< double, nF, nX > dStrainF_dX = -condensation.CffCOD.solve( dStressF_dX );
+      const Eigen::Matrix< double, nF, nX > dStrainF_dX = -solveFree( condensation, dStressF_dX );
       if ( condensation.CffCOD.rank() < nF ) {
         const Eigen::Matrix< double, nF, nX > residual = dStressF_dX + condensation.Cff * dStrainF_dX;
         const double                          CffMax   = condensation.Cff.cwiseAbs().maxCoeff();

@@ -70,10 +70,14 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
         # False positives of GCC (14, 15) in third-party header code inlined into Marmot; they stay warnings, never
         # errors:
-        # - -Warray-bounds in Eigen 5's vectorized Householder code (fixed-size matrices with runtime-sized blocks, e.g.
-        #   ColPivHouseholderQR< Matrix6d >::solve): the size checks guarding the packet loads are not visible to it.
-        # - -Wmaybe-uninitialized in Fastor's tocolumnmajor (GCC 15), reached from the column-major constructor
-        #   Tensor( data, ColumnMajor ), which has copied all of data before.
+        # - -Warray-bounds in Eigen 5's vectorized Householder code (fixed-size matrices with runtime-sized blocks):
+        #   the size checks guarding the packet loads are not visible to it. Solving with a fixed-size vector as the
+        #   right-hand side (CompleteOrthogonalDecomposition< Matrix3d >::solve( Vector3d ), likewise
+        #   ColPivHouseholderQR) triggers it; Marmot decomposes and solves with matrices of runtime size and fixed
+        #   maximum size (ReducedStress::SmallMatrix) or multiplies with inverse() instead.
+        # - -Wmaybe-uninitialized in Fastor's tocolumnmajor and dyadic (GCC 15), reached from the constructors
+        #   Tensor( data ) and Tensor( data, ColumnMajor ), which have copied all of data before; Marmot copies Eigen
+        #   matrices with copyEigenToFastor() and copyEigenVectorToFastor() instead.
         add_compile_options(-Wno-error=array-bounds -Wno-error=maybe-uninitialized)
     endif()
     # No FMA contraction: keeps results bitwise reproducible across -march settings (x86-64-v3 runners,

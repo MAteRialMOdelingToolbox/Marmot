@@ -349,7 +349,7 @@ namespace Marmot::Math {
       return out;
     }
 
-    return yN + A.colPivHouseholderQr().solve( dt * r );
+    return yN + A.colPivHouseholderQr().inverse() * ( dt * r );
   }
 
   /**

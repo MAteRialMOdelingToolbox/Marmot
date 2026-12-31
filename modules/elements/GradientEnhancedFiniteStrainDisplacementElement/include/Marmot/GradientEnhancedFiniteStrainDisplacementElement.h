@@ -644,8 +644,8 @@ namespace Marmot::Discretizations::Elements {
 
       using namespace Marmot::Math::Tensors::FastorIndices;
 
-      const auto N    = Tensor< double, nNodes >( qp.N.data() );
-      const auto dNdX = Tensor< double, nDim, nNodes >( qp.dNdX.data(), ColumnMajor );
+      const auto N    = Marmot::Math::Tensors::copyEigenVectorToFastor( qp.N );
+      const auto dNdX = Marmot::Math::Tensors::copyEigenToFastor( qp.dNdX );
 
       const auto F_np = evaluate( einsum< Ai, jA >( qU_np, dNdX ) + I );
 
@@ -715,8 +715,8 @@ namespace Marmot::Discretizations::Elements {
 
       using namespace Marmot::Math::Tensors::FastorIndices;
 
-      const auto N    = Tensor< double, nNodes >( qp.N.data() );
-      const auto dNdX = Tensor< double, nDim, nNodes >( qp.dNdX.data(), ColumnMajor );
+      const auto N    = Marmot::Math::Tensors::copyEigenVectorToFastor( qp.N );
+      const auto dNdX = Marmot::Math::Tensors::copyEigenToFastor( qp.dNdX );
 
       const auto F_np = evaluate( einsum< Ai, jA >( qU_np, dNdX ) + I );
 

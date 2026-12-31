@@ -531,6 +531,39 @@ namespace Marmot::Math::Tensors {
   }
 
   /**
+   * @brief Copy an Eigen matrix to a Fastor tensor of the same shape
+   * @details Copies through mapEigenToFastor(), not through the constructor Fastor::Tensor( data, ColumnMajor ), whose
+   * transposition of the copied data GCC 15 reports as a read of uninitialized memory (-Wmaybe-uninitialized).
+   * @param eigen an Eigen matrix
+   * @return a Fastor tensor \f$ t_{ij} \f$ with the entries \f$ e_{ij} \f$ of @p eigen
+   */
+  template < typename T, int nRows, int nCols, int Options, int MaxRows, int MaxCols >
+  Fastor::Tensor< T, nRows, nCols > inline copyEigenToFastor(
+    const Eigen::Matrix< T, nRows, nCols, Options, MaxRows, MaxCols >& eigen )
+  {
+    Fastor::Tensor< T, nRows, nCols > fastor;
+    mapEigenToFastor( fastor ) = eigen;
+    return fastor;
+  }
+
+  /**
+   * @brief Copy an Eigen vector (a row or a column) to a first-order Fastor tensor
+   * @details See copyEigenToFastor() for why this does not use a constructor of Fastor::Tensor.
+   * @param eigen an Eigen vector
+   * @return a Fastor tensor \f$ t_{i} \f$ with the entries \f$ e_{i} \f$ of @p eigen
+   */
+  template < typename Derived >
+  Fastor::Tensor< typename Derived::Scalar, Derived::SizeAtCompileTime > inline copyEigenVectorToFastor(
+    const Eigen::MatrixBase< Derived >& eigen )
+  {
+    static_assert( Derived::IsVectorAtCompileTime, "copyEigenVectorToFastor() takes a vector of fixed size" );
+    Fastor::Tensor< typename Derived::Scalar, Derived::SizeAtCompileTime > fastor;
+    for ( Eigen::Index i = 0; i < eigen.size(); ++i )
+      fastor( i ) = eigen( i );
+    return fastor;
+  }
+
+  /**
    * @brief Copy a Fastor tensor to a column-major array
    * @tparam TensorType a Fastor tensor type
    * @tparam T scalar type

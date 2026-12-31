@@ -624,6 +624,16 @@ All notable changes to Marmot are documented in this file. The format follows
   only, isotropic). Plane stress is `ReducedStress::planeStressPrescribed` / `planeStressFree`.
 
 ### Fixed
+- **Results** GCC 15 reported 106 warnings from Eigen and Fastor headers on a Release build of all modules (`-Warray-bounds`,
+  `-Wmaybe-uninitialized`), all false positives; none remain. The reduced stress states (`condense()`,
+  `computeReducedStress()`, `freeStrainSensitivity()`) decompose C_ff as a matrix of runtime size with stack storage
+  (`ReducedStress::SmallMatrix`, new; `Condensation::CffCOD` changes its type) and solve with right-hand sides of that
+  kind (`ReducedStress::solveFree()`, new), the same algorithm as before; `semiImplicitEuler()` multiplies with the
+  inverse of its decomposition, the same up to rounding. `condense()` checks that C_fp lies in the range of a singular C_ff with
+  the residual of the condensation instead of with the projector `I - C_ff C_ff^+`, whose rounding error exceeded
+  consistencyTolerance for such a C_ff and rejected consistent tangents. The finite-strain
+  displacement elements copy their shape functions with the new `copyEigenToFastor()` and
+  `copyEigenVectorToFastor()` instead of the constructors of `Fastor::Tensor`.
 - **Results** `J2()`, `J3()` and `J2Strain()` are computed from the deviator (`Voigt::deviatoricPart()`, new). Near the
   hydrostatic axis, the form with I1 and I2 subtracts numbers of the order of the squared mean stress, and its rounding
   error swamped the invariants. Their derivatives use the same deviator. Materials that use them change by rounding.
