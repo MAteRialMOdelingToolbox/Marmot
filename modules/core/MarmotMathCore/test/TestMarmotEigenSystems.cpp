@@ -221,6 +221,80 @@ void testJacobi_automatic_differentiation()
                              << __PRETTY_FUNCTION__ << " gradient of λ₂ w.r.t. A failed" );
 }
 
+// The derivative of the square root U of a symmetric A with distinct eigenvalues by automatic differentiation through
+// the Jacobi method: it agrees with the exact solution of U dU + dU U = dA, also where off-diagonals are zero but their
+// derivatives are not, or where two diagonal entries are equal.
+void testJacobi_automatic_differentiation_of_square_root()
+{
+  using scalar = JacobianDual< 9 >;
+  std::function< Tensor33t< scalar >( const Tensor33t< scalar >& ) > squareRoot =
+    []( const Tensor33t< scalar >& A_d ) -> Tensor33t< scalar > {
+    const Tensor33t< scalar > A_sym = Fastor::evaluate( 0.5 * ( A_d + Fastor::transpose( A_d ) ) );
+    const auto [lambda, V]          = computeEigenSystemJacobi< scalar >( A_sym );
+    Tensor33t< scalar > U( 0.0 );
+    for ( int i = 0; i < 3; ++i )
+      for ( int j = 0; j < 3; ++j )
+        for ( int k = 0; k < 3; ++k )
+          U( i, j ) += V( i, k ) * sqrt( lambda( k ) ) * V( j, k );
+    return U;
+  };
+
+  const auto rotated = []( double a, double b, double c ) {
+    Tensor33d R1, R2;
+    R1.eye();
+    R2.eye();
+    R1( 0, 0 )        = std::cos( 0.4 );
+    R1( 0, 1 )        = -std::sin( 0.4 );
+    R1( 1, 0 )        = std::sin( 0.4 );
+    R1( 1, 1 )        = std::cos( 0.4 );
+    R2( 1, 1 )        = std::cos( 0.7 );
+    R2( 1, 2 )        = -std::sin( 0.7 );
+    R2( 2, 1 )        = std::sin( 0.7 );
+    R2( 2, 2 )        = std::cos( 0.7 );
+    const Tensor33d R = R1 % R2;
+    Tensor33d       D( 0.0 );
+    D( 0, 0 ) = a;
+    D( 1, 1 ) = b;
+    D( 2, 2 ) = c;
+    return Tensor33d( R % D % Fastor::transpose( R ) );
+  };
+  Tensor33d diagonal( 0.0 ), shear, equalDiagonal;
+  diagonal( 0, 0 ) = 1.21;
+  diagonal( 1, 1 ) = 0.94;
+  diagonal( 2, 2 ) = 0.81;
+  shear.eye();
+  shear( 0, 1 ) = shear( 1, 0 ) = 0.2;
+  equalDiagonal.eye();
+  equalDiagonal( 0, 2 ) = equalDiagonal( 2, 0 ) = 1e-6;
+
+  for ( const Tensor33d& A : { diagonal, shear, equalDiagonal, rotated( 1.3225, 1.1025, 0.81 ) } ) {
+    const auto [U, dU_dA] = dF_dT< scalar >( squareRoot, A );
+
+    // exact: dU = V ( V^T dA V )_ij / ( mu_i + mu_j ) V^T, for any eigenbasis V of A
+    const auto [lambda, V] = computeEigenSystemJacobi( A );
+    Tensor3333d expected( 0.0 );
+    for ( int k = 0; k < 3; ++k )
+      for ( int l = 0; l < 3; ++l ) {
+        Tensor33d dA( 0.0 );
+        dA( k, l ) += 0.5;
+        dA( l, k ) += 0.5;
+        const Tensor33d dA_V = Fastor::transpose( V ) % dA % V;
+        Tensor33d       dU_V( 0.0 );
+        for ( int i = 0; i < 3; ++i )
+          for ( int j = 0; j < 3; ++j )
+            dU_V( i, j ) = dA_V( i, j ) / ( std::sqrt( lambda( i ) ) + std::sqrt( lambda( j ) ) );
+        const Tensor33d dU = V % dU_V % Fastor::transpose( V );
+        for ( int i = 0; i < 3; ++i )
+          for ( int j = 0; j < 3; ++j )
+            expected( i, j, k, l ) = dU( i, j );
+      }
+
+    throwExceptionOnFailure( checkIfEqual< double >( dU_dA, expected, 1e-7 ),
+                             Marmot::Utilities::MakeString()
+                               << __PRETTY_FUNCTION__ << " derivative of the square root failed" );
+  }
+}
+
 // ============================================================
 //  Tests for computeEigenSystemWithCardano
 // ============================================================
@@ -468,6 +542,7 @@ int main()
     testJacobi_negative_eigenvalues,
     testJacobi_sorted_descending,
     testJacobi_automatic_differentiation,
+    testJacobi_automatic_differentiation_of_square_root,
     testCardano_identity,
     testCardano_diagonal,
     testCardano_symmetric_distinct_eigenvalues,

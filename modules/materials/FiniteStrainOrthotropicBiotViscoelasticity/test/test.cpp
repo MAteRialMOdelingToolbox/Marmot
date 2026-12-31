@@ -2,7 +2,9 @@
 #include "Marmot/MarmotFastorTensorBasics.h"
 #include "Marmot/MarmotMaterialPointSolverFiniteStrain.h"
 #include "Marmot/MarmotMath.h"
+#include "Marmot/MarmotNumericalDifferentiationForFastor.h"
 #include "Marmot/MarmotTesting.h"
+#include <cmath>
 #include <stdexcept>
 #include <string>
 
@@ -548,6 +550,72 @@ void testDensityFollowsMaxwellPairs()
   }
 }
 
+// The algorithmic tangent agrees with central differences of the stress for distinct principal stretches. Where they
+// coincide (F = I, uniaxial stretch), the eigenvectors of C are not differentiable and the tangent is not yet exact.
+static void checkTangentAgainstCentralDifferences( const MaterialFiniteStrain& material, const std::string& caller )
+{
+  const int nStateVars = material.getNumberOfRequiredStateVars();
+
+  const auto respond = [&]( const Tensor33d& F, Tensor3333d& dTau_dF ) {
+    std::vector< double >                           stateVars( nStateVars, 0.0 );
+    MaterialFiniteStrain::ConstitutiveResponse< 3 > response{ Tensor33d( 0.0 ), 0.0, 0.0, stateVars.data() };
+    MaterialFiniteStrain::AlgorithmicModuli< 3 >    tangents{ Tensor3333d( 0.0 ) };
+    material.computeStress( response, tangents, { F }, { 0.0, 0.1 } );
+    dTau_dF = tangents.dTau_dF;
+    return response.tau;
+  };
+  const std::function< Tensor33d( const Tensor33d& ) > tau = [&]( const Tensor33d& F ) {
+    Tensor3333d unused;
+    return respond( F, unused );
+  };
+
+  const auto rotated = []( double a, double b, double c ) {
+    Tensor33d R1, R2;
+    R1.eye();
+    R2.eye();
+    R1( 0, 0 )        = std::cos( 0.4 );
+    R1( 0, 1 )        = -std::sin( 0.4 );
+    R1( 1, 0 )        = std::sin( 0.4 );
+    R1( 1, 1 )        = std::cos( 0.4 );
+    R2( 1, 1 )        = std::cos( 0.7 );
+    R2( 1, 2 )        = -std::sin( 0.7 );
+    R2( 2, 1 )        = std::sin( 0.7 );
+    R2( 2, 2 )        = std::cos( 0.7 );
+    const Tensor33d R = R1 % R2;
+    Tensor33d       D( 0.0 );
+    D( 0, 0 ) = a;
+    D( 1, 1 ) = b;
+    D( 2, 2 ) = c;
+    return Tensor33d( R % D % Fastor::transpose( R ) );
+  };
+  Tensor33d shear, triaxial( 0.0 );
+  shear.eye();
+  shear( 0, 1 )    = 0.2;
+  triaxial( 0, 0 ) = 1.1;
+  triaxial( 1, 1 ) = 0.97;
+  triaxial( 2, 2 ) = 0.92;
+
+  for ( const Tensor33d& F : { shear, triaxial, rotated( 1.15, 1.05, 0.9 ) } ) {
+    Tensor3333d dTau_dF;
+    respond( F, dTau_dF );
+    const Tensor3333d numerical = Marmot::Math::Differentiation::Numerical::TensorToTensor::centralDifference( tau, F );
+    const Tensor3333d error     = dTau_dF - numerical;
+    throwExceptionOnFailure( Fastor::norm( error ) < 1e-6 * Fastor::norm( numerical ),
+                             Marmot::Utilities::MakeString()
+                               << caller << ": the tangent differs from central differences by "
+                               << Fastor::norm( error ) / Fastor::norm( numerical ) );
+  }
+}
+
+void testAlgorithmicTangent()
+{
+  for ( auto props : { getOrthotropicProperties(), getIsotropicViscoelasticProperties() } ) {
+    props.push_back( 2400. );
+    const FiniteStrainOrthotropicBiotViscoelasticity mat( props.data(), static_cast< int >( props.size() ), 1 );
+    checkTangentAgainstCentralDifferences( mat, __PRETTY_FUNCTION__ );
+  }
+}
+
 int main()
 {
   auto tests = std::vector< std::function< void() > >{
@@ -562,6 +630,7 @@ int main()
     testViscoelasticRelaxation,         // I-9: Viscoelastic stress relaxation
     testSubsteppedVariantConsistency,   // I-10: Substepped == regular
     testDensityFollowsMaxwellPairs,     // I-11: optional density after the Maxwell pairs
+    testAlgorithmicTangent,             // I-12: tangent = central differences, distinct stretches
   };
 
   executeTestsAndCollectExceptions( tests );

@@ -624,6 +624,13 @@ All notable changes to Marmot are documented in this file. The format follows
   only, isotropic). Plane stress is `ReducedStress::planeStressPrescribed` / `planeStressFree`.
 
 ### Fixed
+- **Results**: the derivatives of `computeEigenSystemJacobi` for first-order dual numbers (`JacobianDual`) were wrong
+  where an off-diagonal entry is negligible in value but not in its derivative parts, because the method decided on the
+  values alone. It now counts the derivative parts as well, for distinct eigenvalues. This corrects the algorithmic
+  tangents of FiniteStrainIsotropicBiotViscoelasticity and FiniteStrainOrthotropicBiotViscoelasticity for distinct
+  principal stretches (errors of 10 to 40 % and more before); where principal stretches coincide, as at F = I, their
+  tangents are unchanged and still inexact, because the eigenvectors are not differentiable there. Stresses are
+  unchanged.
 - **Results** `J2()`, `J3()` and `J2Strain()` are computed from the deviator (`Voigt::deviatoricPart()`, new). Near the
   hydrostatic axis, the form with I1 and I2 subtracts numbers of the order of the squared mean stress, and its rounding
   error swamped the invariants. Their derivatives use the same deviator. Materials that use them change by rounding.
