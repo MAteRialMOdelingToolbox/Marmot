@@ -1,0 +1,212 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components" kind="struct" language="C++" prot="public">
+    <compoundname>Marmot::Discretizations::Meshfree::ShapeFunctionComponents</compoundname>
+    <includes refid="_marmot_particle_stiffness_8h" local="no">MarmotParticleStiffness.h</includes>
+    <templateparamlist>
+      <param>
+        <type>int</type>
+        <declname>nDim</declname>
+        <defname>nDim</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1ad8a6dbf5421e0ec38e80e81e883025a8" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>int</type>
+        <definition>int Marmot::Discretizations::Meshfree::ShapeFunctionComponents&lt; nDim &gt;::nSym</definition>
+        <argsstring></argsstring>
+        <name>nSym</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::ShapeFunctionComponents::nSym</qualifiedname>
+        <initializer>= nDim * ( nDim + 1 ) / 2</initializer>
+        <briefdescription>
+<para>the components of the second gradient </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="60" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1a701235f8682b844959a5a5b3491de726" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>int</type>
+        <definition>int Marmot::Discretizations::Meshfree::ShapeFunctionComponents&lt; nDim &gt;::gradient</definition>
+        <argsstring></argsstring>
+        <name>gradient</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::ShapeFunctionComponents::gradient</qualifiedname>
+        <initializer>= 1</initializer>
+        <briefdescription>
+<para>the first component of the gradient </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="61" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1ae8ea52534c77036c706bbbff4eb55664" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>int</type>
+        <definition>int Marmot::Discretizations::Meshfree::ShapeFunctionComponents&lt; nDim &gt;::secondGradient</definition>
+        <argsstring></argsstring>
+        <name>secondGradient</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::ShapeFunctionComponents::secondGradient</qualifiedname>
+        <initializer>= 1 + nDim</initializer>
+        <briefdescription>
+<para>the first component of the second gradient </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="62" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1af22a58ba35b7e23f43b056aeeeffd301" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>int</type>
+        <definition>int Marmot::Discretizations::Meshfree::ShapeFunctionComponents&lt; nDim &gt;::nMax</definition>
+        <argsstring></argsstring>
+        <name>nMax</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::ShapeFunctionComponents::nMax</qualifiedname>
+        <initializer>= 1 + nDim + <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1ad8a6dbf5421e0ec38e80e81e883025a8" kindref="member">nSym</ref></initializer>
+        <briefdescription>
+<para>the number of all components </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="63" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="63" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1a3ad479547c67c3692f42238a75aa2b91" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static constexpr int Marmot::Discretizations::Meshfree::ShapeFunctionComponents&lt; nDim &gt;::number</definition>
+        <argsstring>(bool withSecondGradients)</argsstring>
+        <name>number</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::ShapeFunctionComponents::number</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>withSecondGradients</declname>
+        </param>
+        <briefdescription>
+<para>The number of components of the shape functions of a particle. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">withSecondGradients</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether the particle has second gradients. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The number. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="70" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="70" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1af33313352fc98091dafaf58488c97ae4" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static constexpr int Marmot::Discretizations::Meshfree::ShapeFunctionComponents&lt; nDim &gt;::ofSecondGradient</definition>
+        <argsstring>(int l, int m)</argsstring>
+        <name>ofSecondGradient</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::ShapeFunctionComponents::ofSecondGradient</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>l</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>m</declname>
+        </param>
+        <briefdescription>
+<para>The component of the second gradient along two directions. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">l</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The first direction. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">m</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The second one. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The number of the component <formula id="481">$ (l, m) $</formula>, the same as that of <formula id="482">$ (m, l) $</formula>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="78" column="26" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="78" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1a5b9e66b0575c16316dceebc44a2d0963" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_test_function" kindref="compound">TestFunction</ref>&lt; nDim &gt;</type>
+        <definition>static TestFunction&lt; nDim &gt; Marmot::Discretizations::Meshfree::ShapeFunctionComponents&lt; nDim &gt;::unitTestFunction</definition>
+        <argsstring>(int component)</argsstring>
+        <name>unitTestFunction</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::ShapeFunctionComponents::unitTestFunction</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>component</declname>
+        </param>
+        <briefdescription>
+<para>The test function with one component of one, and the others zero. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">component</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of the component. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The test function. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="89" column="25" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="89" bodyend="102"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The components a shape function has at the evaluation point of a particle, in the order in which <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor" kindref="compound">StiffnessVisitor</ref> takes them: the value, the gradient along each direction and the independent components <formula id="463">$ (l, m), l \le m $</formula> of the symmetric second gradient. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>nDim</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Spatial dimension. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="59" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="59" bodyend="103"/>
+    <listofallmembers>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1a701235f8682b844959a5a5b3491de726" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ShapeFunctionComponents</scope><name>gradient</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1af22a58ba35b7e23f43b056aeeeffd301" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ShapeFunctionComponents</scope><name>nMax</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1ad8a6dbf5421e0ec38e80e81e883025a8" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ShapeFunctionComponents</scope><name>nSym</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1a3ad479547c67c3692f42238a75aa2b91" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ShapeFunctionComponents</scope><name>number</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1af33313352fc98091dafaf58488c97ae4" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ShapeFunctionComponents</scope><name>ofSecondGradient</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1ae8ea52534c77036c706bbbff4eb55664" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ShapeFunctionComponents</scope><name>secondGradient</name></member>
+      <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1a5b9e66b0575c16316dceebc44a2d0963" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::ShapeFunctionComponents</scope><name>unitTestFunction</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

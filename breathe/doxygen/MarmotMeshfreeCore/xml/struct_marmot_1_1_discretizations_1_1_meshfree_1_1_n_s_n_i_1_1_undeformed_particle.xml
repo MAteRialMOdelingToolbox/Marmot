@@ -18,7 +18,7 @@
         <name>dTau_dDeltaF</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::UndeformedParticle::dTau_dDeltaF</qualifiedname>
         <briefdescription>
-<para>The tangent of the undeformed material, <formula id="450">$ \partial \tau_{ij} / \partial \Delta F_{kL} $</formula>. </para>
+<para>The tangent of the undeformed material, <formula id="280">$ \partial \tau_{ij} / \partial \Delta F_{kL} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -33,7 +33,7 @@
         <name>secondMoments</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::UndeformedParticle::secondMoments</qualifiedname>
         <briefdescription>
-<para>The second moments <formula id="451">$ \boldsymbol{M}_0 $</formula> of the undeformed domain about its centroid. </para>
+<para>The second moments <formula id="215">$ \boldsymbol{M}_0 $</formula> of the undeformed domain about its centroid. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -48,7 +48,7 @@
         <name>density</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::UndeformedParticle::density</qualifiedname>
         <briefdescription>
-<para>the density <formula id="452">$ \rho_0 $</formula> </para>
+<para>the density <formula id="225">$ \rho_0 $</formula> </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -63,7 +63,7 @@
         <name>volume</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::UndeformedParticle::volume</qualifiedname>
         <briefdescription>
-<para>the volume <formula id="453">$ V_0 $</formula> of the domain </para>
+<para>the volume <formula id="224">$ V_0 $</formula> of the domain </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

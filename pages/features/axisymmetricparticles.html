@@ -206,8 +206,8 @@ with respect to <span class="math notranslate nohighlight">\(\Delta F_{\theta\th
 \frac{\partial r^N_{AK}}{\partial\Delta u_r} \mathrel{+}= -\frac{T_A V_0}{\bar r}\,
   \frac{\partial L_K}{\partial\Delta F_{\theta\theta}} .\]</div>
 <p>All of them depend on the nodes <span class="math notranslate nohighlight">\(B\)</span> only through <span class="math notranslate nohighlight">\(N_B\)</span> and <span class="math notranslate nohighlight">\(\partial N_B/\partial\boldsymbol Y\)</span>: the
-particle describes its stiffness node by node (<code class="docutils literal notranslate"><span class="pre">Particle::describeStiffness</span></code>) exactly as in plane strain, with the
-hoop terms in the derivatives with respect to the interpolated increment. The bound of the absolute stiffness for the
+particle describes its stiffness (<code class="docutils literal notranslate"><span class="pre">Particle::describeStiffness</span></code>) exactly as in plane strain, with the hoop terms in the
+blocks of its matrix that belong to the value of the interpolated increment. The bound of the absolute stiffness for the
 critical time step (<code class="docutils literal notranslate"><span class="pre">AbsoluteStiffnessBound</span></code>, <code class="docutils literal notranslate"><span class="pre">addBoundOfAbsoluteStiffnessTimes</span></code>) therefore holds unchanged, with
 the ring weight in the stiffness and in the lumped mass alike.</p>
 </section>

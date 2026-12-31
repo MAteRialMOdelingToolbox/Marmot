@@ -40,7 +40,7 @@
         <name>dEffectiveTau_dDeltaF</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::TangentsOfEffectiveStress::dEffectiveTau_dDeltaF</qualifiedname>
         <briefdescription>
-<para>The tangent of the effective stress, <formula id="304">$ \partial \bar\tau_{ij} / \partial \Delta F_{mM} $</formula>. </para>
+<para>The tangent of the effective stress, <formula id="130">$ \partial \bar\tau_{ij} / \partial \Delta F_{mM} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -57,7 +57,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>The derivative of the damage relative to the integrity,   <formula id="305">$ r_K = (\partial\omega / \partial \bar{N}_K) / (1 -
+<para>The derivative of the damage relative to the integrity,   <formula id="131">$ r_K = (\partial\omega / \partial \bar{N}_K) / (1 -
 \omega)
 $</formula>. </para>
         </detaileddescription>

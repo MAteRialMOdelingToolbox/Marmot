@@ -7,14 +7,8 @@
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1af5b84e44bbe12e6947d04ce0897dfd9e" kind="variable"><name>_bound</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1ae94bcb044a81f9ed6db0724828dc911e" kind="variable"><name>_boundOfDamping</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a899b3222b1362c0695f5581c51bfdab9" kind="variable"><name>_dT</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a28f18f8fa00a7b7eec51022b2d87eb1b" kind="variable"><name>_nDof</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1ac2e369754a229500def83d4eab9e783f" kind="variable"><name>_withSecondGradients</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a25cdc436e5264ecce1f65c68de43a5ce" kind="variable"><name>_moments</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a08d3d3c7a5fcb973fa7216c4390bb5e9" kind="function"><name>AbsoluteStiffnessBound</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a82f1d4575f5bbebaffe338326a9aa1fe" kind="function"><name>visitShapeFunctions</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a7a8aaba0a83f6ebae0104ecbbb8edd46" kind="function"><name>visitStiffnessOfNode</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a6438468c1194e67fc3b181a5c777b665" kind="function"><name>addBoundOfRowsOfNode</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a7088f0fc62fbd5915d747f1117305bdb" kind="function"><name>symmetricComponents</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1a0f1e962295c83fe4f0aeff1580e75ff8" kind="function"><name>visitStiffness</name></member>
   </compound>
   <compound refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_approximation" kind="class"><name>Marmot::Discretizations::Meshfree::Approximation</name>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_approximation_1a39b7eaccea5612f607fcfdb13e9dc8ac" kind="function"><name>Approximation</name></member>
@@ -435,19 +429,6 @@
     <member refid="class_marmot_1_1_registry_1_1_material_point_factory_1a8f27afbe8b1e75155524263368e45c12" kind="function"><name>checkIfMaterialPointIsRegistered</name></member>
     <member refid="class_marmot_1_1_registry_1_1_material_point_factory_1a6e9e4fd9aea7b4ae362f26f4533911ca" kind="function"><name>materialPointFactoryFunctionByName</name></member>
   </compound>
-  <compound refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments" kind="struct"><name>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::Moments</name>
-    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_1a40c4027c491f00d59583681a50848135" kind="variable"><name>active</name></member>
-    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_1a7d3ddad0d2ab73cdc15e5dfe6aab61c1" kind="variable"><name>sumOfValues</name></member>
-    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_1ab9076f3751519f720de66ca2f6ef59e9" kind="variable"><name>ofGradients</name></member>
-    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_1aa1c80ed45888259f205b20bb872ee84b" kind="variable"><name>ofSecondGradients</name></member>
-  </compound>
-  <compound refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients" kind="struct"><name>Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound::MomentsOfGradients</name>
-    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1a0ddbc08157936a50b6bcb3b1bec1f27a" kind="variable"><name>sumOfNorms</name></member>
-    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1a6ebaa0fb7bedc089db17785922037972" kind="variable"><name>sumOfOuterProducts</name></member>
-    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1af71e8c5503dc6ee76b7efb82ac4b96be" kind="function"><name>ofNode</name></member>
-    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1ad0bb8ac22d56dbff9abfc664b4693f45" kind="function"><name>add</name></member>
-    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_absolute_stiffness_bound_1_1_moments_of_gradients_1a3ffe97081e6a8b25a0f8683d94278d38" kind="function"><name>boundOfRows</name></member>
-  </compound>
   <compound refid="class_marmot_1_1_math_1_1_monomial_basis" kind="class"><name>Marmot::Math::MonomialBasis</name>
     <member refid="class_marmot_1_1_math_1_1_monomial_basis_1a93d49190f015b20fa722feded97a463f" kind="variable"><name>_dim</name></member>
     <member refid="class_marmot_1_1_math_1_1_monomial_basis_1a6aa659f04ac699dc1713ed390eaaa521" kind="variable"><name>_size</name></member>
@@ -609,14 +590,15 @@
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1af3176ba202531c106ce51a576bfe7bf9" kind="function"><name>secondGradientOfTrialFunction</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a361e87d94ef752d33817b3e7cc7ad497" kind="function"><name>evaluateStabilization</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1acc342c8202052f20276bca3664e1c7d3" kind="function"><name>internalForceOfNode</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a211bac35f4e30ff3dd101df2f3ac490e" kind="function"><name>addStiffnessOfNode</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1af00a50505288329beb0f03cc1fea1aad" kind="function"><name>addStiffnessOfNode</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1aa857b805a48442d20510177778b3626f" kind="function"><name>testFunctionOfNode</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a532c74f6057ff5c01071574a9b4b33ef" kind="function"><name>secondGradientsOfTrialFunctions</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a29a741ac0d8010e699f813d30b6aaf8a" kind="function"><name>smoothedSecondGradients</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a3af4149e6557e7f93b12318753229a45" kind="function"><name>secondMomentsOfUndeformedGeometry</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a61f5bb52c7512d9becbf19d4cc0448ae" kind="function"><name>stressGradientState</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a61b6549a99127f0e99972b6d46d97fb7" kind="function"><name>work</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a865626c737158aaa9ab7c69886ce727a" kind="function"><name>stateOfMethod</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a3727978dcd63fca6d11e52dfad745d94" kind="function"><name>momentWeightedSecondGradientOfTestFunction</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a9889d7597b7da77c330e2c4c8a7f5db1" kind="function"><name>momentWeightedSecondGradientOfTestFunction</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a355c6db40ddef1b5afe7ab54497f0db1" kind="function"><name>interpolateSecondGradientOfIncrement</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1afa63bf4d1d2a96f9b992f9191a85bfd4" kind="function"><name>damageOfMaterial</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1a44eeff0ae5fb8cdf521f98c373e5e2a7" kind="function"><name>checkMaterialHasDamage</name></member>
@@ -686,16 +668,19 @@
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1_1_saved_stabilization_1a07d7bf6aecb76df5c54fdd81b733e6c5" kind="function"><name>SavedStabilization</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i_1_1_saved_stabilization_1a65642553f6b43448d415d33ba08d1412" kind="function"><name>operator=</name></member>
   </compound>
+  <compound refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components" kind="struct"><name>Marmot::Discretizations::Meshfree::ShapeFunctionComponents</name>
+    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1ad8a6dbf5421e0ec38e80e81e883025a8" kind="variable"><name>nSym</name></member>
+    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1a701235f8682b844959a5a5b3491de726" kind="variable"><name>gradient</name></member>
+    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1ae8ea52534c77036c706bbbff4eb55664" kind="variable"><name>secondGradient</name></member>
+    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1af22a58ba35b7e23f43b056aeeeffd301" kind="variable"><name>nMax</name></member>
+    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1a3ad479547c67c3692f42238a75aa2b91" kind="function"><name>number</name></member>
+    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1af33313352fc98091dafaf58488c97ae4" kind="function"><name>ofSecondGradient</name></member>
+    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_shape_function_components_1a5b9e66b0575c16316dceebc44a2d0963" kind="function"><name>unitTestFunction</name></member>
+  </compound>
   <compound refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler" kind="class"><name>Marmot::Discretizations::Meshfree::StiffnessAssembler</name>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1af62e3134704150f094909f88b93e8fa4" kind="variable"><name>_K</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1adc0f09956bfc4c9bb76f4bc38e2c667b" kind="variable"><name>_nDof</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1af1a90ec0abf483e84f774cb0871a1b8e" kind="variable"><name>_N</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1a7c93ee6fddc1e2e9fc5a07d4808eb07e" kind="variable"><name>_dN_dY</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1ac96ce0195792a23ec750e5964701c298" kind="variable"><name>_d2N_dYdY</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1a03e8dfd353130472acdba2ded17eb860" kind="function"><name>StiffnessAssembler</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1a091edc55ec9d1e749474f8438c54e060" kind="function"><name>visitShapeFunctions</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1af68ada57f96bcf47c459ee2b5c09c551" kind="function"><name>visitStiffnessOfNode</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1a4e652e993f93b3ca6767f45752fd61b5" kind="function"><name>addRowsOfNodeToK</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1a4dd2a1a245084a60d5715817254a163f" kind="function"><name>visitStiffness</name></member>
   </compound>
   <compound refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node" kind="struct"><name>Marmot::Discretizations::Meshfree::StiffnessOfNode</name>
     <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1a836ca325a89af4ad85b25effffa3baab" kind="typedef"><name>Block</name></member>
@@ -715,8 +700,7 @@
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor_1a9153f3b2f04e3cd9ca91948b47a4626c" kind="variable"><name>_nDampedRows</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor_1a528e7157331ae4265c06487a3f9660c9" kind="function"><name>~StiffnessVisitor</name></member>
     <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor_1afd2abade03f003ae5888146b7fcc85d3" kind="function"><name>setNumberOfDampedRowsPerNode</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor_1aa2e93274e740593d3ab2ad570194174b" kind="function"><name>visitShapeFunctions</name></member>
-    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor_1a96a2984c188f6732600f490905cc33bd" kind="function"><name>visitStiffnessOfNode</name></member>
+    <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor_1a3140a8edcca17278b8f0c659b972a701" kind="function"><name>visitStiffness</name></member>
   </compound>
   <compound refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment" kind="struct"><name>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement</name>
     <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1a5f812269982ec4a4f6b3cc78483e6bce" kind="typedef"><name>Tensor1</name></member>
@@ -768,6 +752,11 @@
     <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_stress_1a97067d71d0594d33423d1f43321e678c" kind="function"><name>read</name></member>
     <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_tangents_of_stress_1a6d492bcb7e82a9eb169ecd44d073d78d" kind="function"><name>write</name></member>
   </compound>
+  <compound refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_test_function" kind="struct"><name>Marmot::Discretizations::Meshfree::TestFunction</name>
+    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_test_function_1ac9b9b5e3ca8f4be278f6c4da410a84a5" kind="variable"><name>T</name></member>
+    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_test_function_1ab26553a4555d312d3b88c3d248bac612" kind="variable"><name>dT_dY</name></member>
+    <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_test_function_1a11d74bd370c5c4c7f6d4a9817a75a76f" kind="variable"><name>d2T_dYdY</name></member>
+  </compound>
   <compound refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_undeformed_particle" kind="struct"><name>Marmot::Discretizations::Meshfree::NSNI::UndeformedParticle</name>
     <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_undeformed_particle_1a4c96a6040674f360a84f314b254ebeeb" kind="variable"><name>dTau_dDeltaF</name></member>
     <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_undeformed_particle_1a18e8634ccd415dc6fc782f8d5f062d90" kind="variable"><name>secondMoments</name></member>
@@ -814,13 +803,13 @@
     <member refid="_marmot_particle_8h_1a96949e01f3666572278a9419831740e0a5e8fb1a50b1464b66d2d010fba521b10" kind="enumvalue"><name>Axisymmetric</name></member>
     <member refid="_marmot_meshfree_quad_hex_cell_8h_1af0f8e5e34e7d54b22012c2a7bdcecade" kind="typedef"><name>Quad4</name></member>
     <member refid="_marmot_meshfree_quad_hex_cell_8h_1ad371d933cee1560674f5c014f424e590" kind="typedef"><name>Hex8</name></member>
-    <member refid="_marmot_particle_stiffness_visitors_8h_1a882210e8d6ace186579151d9004cbe51" kind="variable"><name>maxDofsPerNode</name></member>
+    <member refid="_marmot_particle_section_integrals_8h_1aba49883bedf19f11012564b2b16f434a" kind="function"><name>checkVCIIsAvailable</name></member>
     <member refid="_marmot_particle_8h_1a23928a46ae93dd4bc0d4f6806c790a04" kind="function"><name>checkedCenterCoordinates</name></member>
-    <member refid="_marmot_particle_stiffness_8h_1a837f4a950e82657c633fe12de814885c" kind="function"><name>addRowsOfNode</name></member>
-    <member refid="_marmot_particle_stiffness_8h_1ae4af54c9858a1b24e669c154a96c4ff7" kind="function"><name>describeStiffnessNodeByNode</name></member>
     <member refid="_marmot_particle_stiffness_visitors_8h_1a7d36dc537eea701ce290fe18283e4457" kind="function"><name>addBoundOfAbsoluteStiffnessTimes</name></member>
     <member refid="_marmot_particle_stiffness_visitors_8h_1ad37467af1b4bb17a958c394b9b7652e5" kind="function"><name>assembleStiffness</name></member>
-    <member refid="_marmot_particle_section_integrals_8h_1aba49883bedf19f11012564b2b16f434a" kind="function"><name>checkVCIIsAvailable</name></member>
+    <member refid="_marmot_particle_stiffness_8h_1a837f4a950e82657c633fe12de814885c" kind="function"><name>addRowsOfNode</name></member>
+    <member refid="_marmot_particle_stiffness_8h_1ab3ee1e43e3c7594c000e537bab1cff92" kind="function"><name>componentsOfShapeFunctions</name></member>
+    <member refid="_marmot_particle_stiffness_8h_1acdd846814142b05f4b258af81f46da92" kind="function"><name>describeStiffnessTo</name></member>
   </compound>
   <compound refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_hoop" kind="namespace"><name>Marmot::Discretizations::Meshfree::Hoop</name>
     <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_hoop_1ac255103c5e4065e492ceee386ca172d2" kind="function"><name>radiusOfCenter</name></member>
@@ -839,6 +828,11 @@
     <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1ae2794778e6a293ea2a6374c8a0791319" kind="variable"><name>tangentsName</name></member>
     <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a5ba8b41a755f2bea15e0ec1536436b1e" kind="variable"><name>currentTangentName</name></member>
     <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a8ac6ebab40e6b12ca68dcb0db9126f0a" kind="variable"><name>heldTangentName</name></member>
+    <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a96532c211d3b639165048bfd540da150" kind="function"><name>rotationOf</name></member>
+    <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1abf1f0bc0d299044a91231bea3c3567c6" kind="function"><name>rotatedStressGradient</name></member>
+    <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a817ee89d935e3fe5f1c9eb9269d5dd52" kind="function"><name>positivePartOfCurrentTangent</name></member>
+    <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1aa8dd661b916fc35c4a4e3a8ff7303058" kind="function"><name>zeroTensors</name></member>
+    <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a335ec70c454d0ea6241b1590d4eac319" kind="function"><name>choosesCurrentTangent</name></member>
     <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1ae076b82f54fbecb8d1a85e6a1b9ede7e" kind="function"><name>secondGradientOfNode</name></member>
     <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a4df70b2bb0eca419d29d2d437aab1bf7" kind="function"><name>secondGradientsOfNodes</name></member>
     <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1ab125dbdc87cff95b69b05f39401a6338" kind="function"><name>momentWeightedSecondGradient</name></member>
@@ -847,11 +841,6 @@
     <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1af92bab9e5a50592c3a238658d75376f5" kind="function"><name>addStressGradientRows</name></member>
     <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a89014ad4abc48f4445d077105964b34a" kind="function"><name>addNonlocalFieldRows</name></member>
     <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a18fbab21d4b5e31bce0a981ad7f7ae34" kind="function"><name>addHoopStretchRows</name></member>
-    <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a96532c211d3b639165048bfd540da150" kind="function"><name>rotationOf</name></member>
-    <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1abf1f0bc0d299044a91231bea3c3567c6" kind="function"><name>rotatedStressGradient</name></member>
-    <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a817ee89d935e3fe5f1c9eb9269d5dd52" kind="function"><name>positivePartOfCurrentTangent</name></member>
-    <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1aa8dd661b916fc35c4a4e3a8ff7303058" kind="function"><name>zeroTensors</name></member>
-    <member refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a335ec70c454d0ea6241b1590d4eac319" kind="function"><name>choosesCurrentTangent</name></member>
   </compound>
   <compound refid="namespace_marmot_1_1_math" kind="namespace"><name>Marmot::Math</name>
     <member refid="_marmot_b_spline_8h_1a2058ccd3b3618e8485c0786f6a330e11" kind="function"><name>B</name></member>

@@ -299,8 +299,6 @@
     <member refid="_marmot_finite_element_8h_1a86a49e202b86c13d6f37c65f1d870037ab1aa854f21a681be6412a6df6340ab00" kind="enumvalue"><name>Quadrilateral</name></member>
     <member refid="_marmot_finite_element_8h_1a86a49e202b86c13d6f37c65f1d870037ae029cf63d8d01a489974f9289b50dc80" kind="enumvalue"><name>Tetrahedron</name></member>
     <member refid="_marmot_finite_element_8h_1a86a49e202b86c13d6f37c65f1d870037a9f9ee7eff41b83c79fb8cce4168c5af6" kind="enumvalue"><name>Hexahedron</name></member>
-    <member refid="_marmot_dof_layout_tools_8h_1a98c08d5215757d34e1f1512070231093" kind="function"><name>makeNodeFieldLayout</name></member>
-    <member refid="_marmot_dof_layout_tools_8h_1a804b8a9246613f1b61b2d79200c0f01d" kind="function"><name>makeBlockedLayoutPermutationPattern</name></member>
     <member refid="_marmot_finite_element_8h_1ada5e3207066d4cafb1c0deeeb7eadaa7" kind="function"><name>getElementShapeByMetric</name></member>
     <member refid="_marmot_finite_element_8h_1af4723cb90e4a3659f8a8fe0e3e8c546a" kind="function"><name>getReferenceDomain</name></member>
     <member refid="_marmot_finite_element_8h_1afc5444ef06b176eeeaef534ac63947a6" kind="function"><name>getNumberOfCornerNodes</name></member>
@@ -313,6 +311,8 @@
     <member refid="_marmot_finite_element_8h_1af2edfffc9fb728f9cb28cdec52490e6a" kind="function"><name>Jacobian</name></member>
     <member refid="_marmot_finite_element_8h_1a963071c3bb1582ad43dcd54c2152d66c" kind="function"><name>Jacobian</name></member>
     <member refid="_marmot_finite_element_8h_1aa3cdab971a5ca6cf606eb53ecbce0e47" kind="function"><name>expandNodeIndicesToCoordinateIndices</name></member>
+    <member refid="_marmot_dof_layout_tools_8h_1a98c08d5215757d34e1f1512070231093" kind="function"><name>makeNodeFieldLayout</name></member>
+    <member refid="_marmot_dof_layout_tools_8h_1a804b8a9246613f1b61b2d79200c0f01d" kind="function"><name>makeBlockedLayoutPermutationPattern</name></member>
   </compound>
   <compound refid="namespace_marmot_1_1_discretizations_1_1_elements_1_1_bulk_viscosity" kind="namespace"><name>Marmot::Discretizations::Elements::BulkViscosity</name>
     <member refid="_marmot_bulk_viscosity_8h_1aa32b4d140c18cc5c28c2338868ca9b09" kind="function"><name>degradationFactor</name></member>

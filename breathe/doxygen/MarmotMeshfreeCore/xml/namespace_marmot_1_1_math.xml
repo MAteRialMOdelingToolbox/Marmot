@@ -30,18 +30,18 @@
           <declname>i</declname>
         </param>
         <briefdescription>
-<para>Evaluate the B-spline basis function <formula id="19">$ N_{i,p}(u) $</formula> by the Cox<ndash/>de Boor recursion. </para>
+<para>Evaluate the B-spline basis function <formula id="91">$ N_{i,p}(u) $</formula> by the Cox<ndash/>de Boor recursion. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="22">\[  N_{i,p}(u) = \frac{u - z_i}{z_{i+p} - z_i} N_{i,p-1}(u)
+<para><formula id="95">\[  N_{i,p}(u) = \frac{u - z_i}{z_{i+p} - z_i} N_{i,p-1}(u)
              + \frac{z_{i+p+1} - u}{z_{i+p+1} - z_{i+1}} N_{i+1,p-1}(u),
-\]</formula> where a term is omitted ( <formula id="23">$ 0/0 := 0 $</formula>) if its knot difference is below <formula id="24">$ 10^{-14} $</formula> (repeated knots). The recursion ends at B&lt; 0 &gt;.</para>
+\]</formula> where a term is omitted ( <formula id="96">$ 0/0 := 0 $</formula>) if its knot difference is below <formula id="97">$ 10^{-14} $</formula> (repeated knots). The recursion ends at B&lt; 0 &gt;.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>p</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Degree <formula id="9">$ p $</formula> of the B-spline (order <formula id="25">$ p + 1 $</formula>). </para>
+<para>Degree <formula id="92">$ p $</formula> of the B-spline (order <formula id="98">$ p + 1 $</formula>). </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -50,7 +50,7 @@
 <parametername direction="in">u</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Parameter value <formula id="26">$ u $</formula>. </para>
+<para>Parameter value <formula id="99">$ u $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -58,7 +58,7 @@
 <parametername direction="in">knotVec</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Knot vector <formula id="27">$ z $</formula>; entries <formula id="28">$ z_i, \dots, z_{i+p+1} $</formula> are accessed. </para>
+<para>Knot vector <formula id="100">$ z $</formula>; entries <formula id="101">$ z_i, \dots, z_{i+p+1} $</formula> are accessed. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -66,11 +66,11 @@
 <parametername direction="in">i</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Index <formula id="16">$ i $</formula> of the basis function. </para>
+<para>Index <formula id="90">$ i $</formula> of the basis function. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><formula id="19">$ N_{i,p}(u) $</formula>. </para>
+<simplesect kind="return"><para><formula id="91">$ N_{i,p}(u) $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -104,18 +104,18 @@
           <declname>i</declname>
         </param>
         <briefdescription>
-<para>Evaluate the derivative <formula id="21">$ \mathrm{d}N_{i,p}/\mathrm{d}u $</formula> of a B-spline basis function. </para>
+<para>Evaluate the derivative <formula id="94">$ \mathrm{d}N_{i,p}/\mathrm{d}u $</formula> of a B-spline basis function. </para>
         </briefdescription>
         <detaileddescription>
-<para>Differentiates the Cox<ndash/>de Boor recursion of <ref refid="_marmot_b_spline_8h_1a2058ccd3b3618e8485c0786f6a330e11" kindref="member">B()</ref> term by term,    <formula id="29">\[  \frac{\mathrm{d}N_{i,p}}{\mathrm{d}u} = \frac{N_{i,p-1} + (u - z_i)\, N&apos;_{i,p-1}}{z_{i+p} - z_i}
+<para>Differentiates the Cox<ndash/>de Boor recursion of <ref refid="_marmot_b_spline_8h_1a2058ccd3b3618e8485c0786f6a330e11" kindref="member">B()</ref> term by term,    <formula id="102">\[  \frac{\mathrm{d}N_{i,p}}{\mathrm{d}u} = \frac{N_{i,p-1} + (u - z_i)\, N&apos;_{i,p-1}}{z_{i+p} - z_i}
   + \frac{-N_{i+1,p-1} + (z_{i+p+1} - u)\, N&apos;_{i+1,p-1}}{z_{i+p+1} - z_{i+1}},
-\]</formula> omitting terms with a knot difference below <formula id="24">$ 10^{-14} $</formula>. The recursion ends at dB_dU&lt; 0 &gt; <formula id="30">$ = 0 $</formula>.</para>
+\]</formula> omitting terms with a knot difference below <formula id="97">$ 10^{-14} $</formula>. The recursion ends at dB_dU&lt; 0 &gt; <formula id="103">$ = 0 $</formula>.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>p</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Degree <formula id="9">$ p $</formula> of the B-spline. </para>
+<para>Degree <formula id="92">$ p $</formula> of the B-spline. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -124,7 +124,7 @@
 <parametername direction="in">u</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Parameter value <formula id="26">$ u $</formula>. </para>
+<para>Parameter value <formula id="99">$ u $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -132,7 +132,7 @@
 <parametername direction="in">knotVec</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Knot vector <formula id="27">$ z $</formula>; entries <formula id="28">$ z_i, \dots, z_{i+p+1} $</formula> are accessed. </para>
+<para>Knot vector <formula id="100">$ z $</formula>; entries <formula id="101">$ z_i, \dots, z_{i+p+1} $</formula> are accessed. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -140,11 +140,11 @@
 <parametername direction="in">i</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Index <formula id="16">$ i $</formula> of the basis function. </para>
+<para>Index <formula id="90">$ i $</formula> of the basis function. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><formula id="21">$ \mathrm{d}N_{i,p}/\mathrm{d}u $</formula>. </para>
+<simplesect kind="return"><para><formula id="94">$ \mathrm{d}N_{i,p}/\mathrm{d}u $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -173,7 +173,7 @@
           <declname>i</declname>
         </param>
         <briefdescription>
-<para>Degree-0 B-spline, the indicator function of the half-open knot span <formula id="31">$ [z_i, z_{i+1}) $</formula>. </para>
+<para>Degree-0 B-spline, the indicator function of the half-open knot span <formula id="104">$ [z_i, z_{i+1}) $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -181,7 +181,7 @@
 <parametername direction="in">u</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Parameter value <formula id="26">$ u $</formula>. </para>
+<para>Parameter value <formula id="99">$ u $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -189,7 +189,7 @@
 <parametername direction="in">knotVec</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Knot vector <formula id="27">$ z $</formula>. </para>
+<para>Knot vector <formula id="100">$ z $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -197,11 +197,11 @@
 <parametername direction="in">i</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Index <formula id="16">$ i $</formula> of the basis function. </para>
+<para>Index <formula id="90">$ i $</formula> of the basis function. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><formula id="32">$ 1 $</formula> if <formula id="33">$ z_i \le u &lt; z_{i+1} $</formula>, else <formula id="34">$ 0 $</formula>. </para>
+<simplesect kind="return"><para><formula id="105">$ 1 $</formula> if <formula id="106">$ z_i \le u &lt; z_{i+1} $</formula>, else <formula id="107">$ 0 $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -238,7 +238,7 @@
 <parametername direction="in">u</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Parameter value <formula id="26">$ u $</formula> (unused). </para>
+<para>Parameter value <formula id="99">$ u $</formula> (unused). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -258,7 +258,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><formula id="34">$ 0 $</formula>. </para>
+<simplesect kind="return"><para><formula id="107">$ 0 $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -284,13 +284,13 @@
 <para>Compute the size of the complete monomial basis of a given order. </para>
         </briefdescription>
         <detaileddescription>
-<para>Computes the size of the H vector based on the completeness order and the dimension, cf. Eq. (3.67) in the book by Belytschko, Chen, Hillman, i.e., the number of monomials <formula id="499">$ \boldsymbol{x}^{\boldsymbol{\alpha}} $</formula> with <formula id="178">$ |\boldsymbol{\alpha}| \le n $</formula> in <formula id="4">$ d $</formula> dimensions, <formula id="500">$ \binom{d + n}{d} $</formula>.</para>
+<para>Computes the size of the H vector based on the completeness order and the dimension, cf. Eq. (3.67) in the book by Belytschko, Chen, Hillman, i.e., the number of monomials <formula id="380">$ \boldsymbol{x}^{\boldsymbol{\alpha}} $</formula> with <formula id="343">$ |\boldsymbol{\alpha}| \le n $</formula> in <formula id="203">$ d $</formula> dimensions, <formula id="381">$ \binom{d + n}{d} $</formula>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">order</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Completeness order <formula id="87">$ n $</formula> (zero for a negative order). </para>
+<para>Completeness order <formula id="337">$ n $</formula> (zero for a negative order). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -298,7 +298,7 @@
 <parametername direction="in">dim</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Spatial dimension <formula id="501">$ d \ge 1 $</formula>. </para>
+<para>Spatial dimension <formula id="382">$ d \ge 1 $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -329,7 +329,7 @@
           <declname>res</declname>
         </param>
         <briefdescription>
-<para>Evaluate the complete monomial basis <formula id="502">$ \boldsymbol{H}(\boldsymbol{x}) $</formula> of order <formula id="87">$ n $</formula> (see <ref refid="class_marmot_1_1_math_1_1_monomial_basis" kindref="compound">MonomialBasis</ref>, which lists its exponents once for many evaluations). </para>
+<para>Evaluate the complete monomial basis <formula id="383">$ \boldsymbol{H}(\boldsymbol{x}) $</formula> of order <formula id="337">$ n $</formula> (see <ref refid="class_marmot_1_1_math_1_1_monomial_basis" kindref="compound">MonomialBasis</ref>, which lists its exponents once for many evaluations). </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -337,7 +337,7 @@
 <parametername direction="in">order</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Completeness order <formula id="87">$ n $</formula>. </para>
+<para>Completeness order <formula id="337">$ n $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -345,7 +345,7 @@
 <parametername direction="in">x</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Coordinates <formula id="5">$ \boldsymbol{x} $</formula> (the dimension <formula id="4">$ d $</formula> is taken from its size). </para>
+<para>Coordinates <formula id="46">$ \boldsymbol{x} $</formula> (the dimension <formula id="203">$ d $</formula> is taken from its size). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -382,16 +382,16 @@
           <declname>res</declname>
         </param>
         <briefdescription>
-<para>Evaluate the gradient <formula id="189">$ \partial \boldsymbol{H} / \partial \boldsymbol{x} $</formula> of the monomial basis (see <ref refid="class_marmot_1_1_math_1_1_monomial_basis" kindref="compound">MonomialBasis</ref>). </para>
+<para>Evaluate the gradient <formula id="354">$ \partial \boldsymbol{H} / \partial \boldsymbol{x} $</formula> of the monomial basis (see <ref refid="class_marmot_1_1_math_1_1_monomial_basis" kindref="compound">MonomialBasis</ref>). </para>
         </briefdescription>
         <detaileddescription>
-<para>Row <formula id="91">$ k $</formula> corresponds to entry <formula id="91">$ k $</formula> of computeMonomialBasis() (same ordering), column <formula id="16">$ i $</formula> to <formula id="514">$ \partial / \partial x_i $</formula>.</para>
+<para>Row <formula id="252">$ k $</formula> corresponds to entry <formula id="252">$ k $</formula> of computeMonomialBasis() (same ordering), column <formula id="90">$ i $</formula> to <formula id="395">$ \partial / \partial x_i $</formula>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">order</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Completeness order <formula id="87">$ n $</formula>. </para>
+<para>Completeness order <formula id="337">$ n $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -399,7 +399,7 @@
 <parametername direction="in">x</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Coordinates <formula id="5">$ \boldsymbol{x} $</formula> (the dimension <formula id="4">$ d $</formula> is taken from its size). </para>
+<para>Coordinates <formula id="46">$ \boldsymbol{x} $</formula> (the dimension <formula id="203">$ d $</formula> is taken from its size). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -407,7 +407,7 @@
 <parametername direction="out">res</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Gradient matrix; must already have the size computeSizeOfMonomialBasisVector( order, d ) <formula id="515">$ \times d $</formula>. </para>
+<para>Gradient matrix; must already have the size computeSizeOfMonomialBasisVector( order, d ) <formula id="396">$ \times d $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>

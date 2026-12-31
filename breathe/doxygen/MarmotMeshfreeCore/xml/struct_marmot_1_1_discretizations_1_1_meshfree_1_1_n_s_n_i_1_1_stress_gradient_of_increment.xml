@@ -87,7 +87,7 @@
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement::g</qualifiedname>
         <initializer>= <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1afb6c3d9401bce30953567ea53efea254" kindref="member">Tensor3</ref>( 0.0 )</initializer>
         <briefdescription>
-<para><formula id="462">$ g_{ijK} $</formula>, for the forces. </para>
+<para><formula id="289">$ g_{ijK} $</formula>, for the forces. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -120,7 +120,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para><formula id="463">$ \mathbb{C}_{ijmM} $</formula>, the modulus:   <formula id="464">$ \partial g_{ijK} / \partial H_{mML} = \mathbb{C}_{ijmM}\,
+<para><formula id="290">$ \mathbb{C}_{ijmM} $</formula>, the modulus:   <formula id="291">$ \partial g_{ijK} / \partial H_{mML} = \mathbb{C}_{ijmM}\,
 \delta_{KL}
 $</formula>. </para>
         </detaileddescription>
@@ -138,7 +138,7 @@ $</formula>. </para>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para><formula id="465">$ S^K_{ij} $</formula>, for each nonlocal field:  <formula id="466">$ \partial g_{ijL} / \partial (\partial \Delta\bar{N}_K / \partial
+<para><formula id="292">$ S^K_{ij} $</formula>, for each nonlocal field:  <formula id="293">$ \partial g_{ijL} / \partial (\partial \Delta\bar{N}_K / \partial
 Y_M) = S^K_{ij}\, \delta_{LM} $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
@@ -153,7 +153,7 @@ Y_M) = S^K_{ij}\, \delta_{LM} $</formula>. </para>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::StressGradientOfIncrement::dg_dNonlocalField</qualifiedname>
         <initializer>= <ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1aa8dd661b916fc35c4a4e3a8ff7303058" kindref="member">zeroTensors</ref>&lt; <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1afb6c3d9401bce30953567ea53efea254" kindref="member">Tensor3</ref>, nNonlocal &gt;()</initializer>
         <briefdescription>
-<para><formula id="467">$ \partial g_{ijL} / \partial \Delta\bar{N}_K $</formula>, for each nonlocal field. </para>
+<para><formula id="294">$ \partial g_{ijL} / \partial \Delta\bar{N}_K $</formula>, for each nonlocal field. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -171,7 +171,7 @@ Y_M) = S^K_{ij}\, \delta_{LM} $</formula>. </para>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para><formula id="468">$ \boldsymbol{q} = \nabla\omega / (1 - \omega) $</formula>, the gradient of the damage relative to the integrity, of a method whose stress gradient contains <formula id="469">$ -\boldsymbol{\tau} \otimes \boldsymbol{q} $</formula>:  <formula id="470">$ \partial g_{ijL} /
+<para><formula id="295">$ \boldsymbol{q} = \nabla\omega / (1 - \omega) $</formula>, the gradient of the damage relative to the integrity, of a method whose stress gradient contains <formula id="296">$ -\boldsymbol{\tau} \otimes \boldsymbol{q} $</formula>:  <formula id="297">$ \partial g_{ijL} /
 \partial \Delta F_{mM} = -\partial \tau_{ij} / \partial \Delta F_{mM}\, q_L $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
@@ -180,7 +180,7 @@ Y_M) = S^K_{ij}\, \delta_{LM} $</formula>. </para>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>The stress gradient <formula id="126">$ \boldsymbol{g} $</formula> at the end of an increment, and its derivatives for the tangent of the stabilization. </para>
+<para>The stress gradient <formula id="210">$ \boldsymbol{g} $</formula> at the end of an increment, and its derivatives for the tangent of the stabilization. </para>
     </briefdescription>
     <detaileddescription>
 <para>A method sets <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1ab69c82e847b014cbbbf20e6eb5cf3a70" kindref="member">g</ref> and <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1ae598403b71e65cd8afde96f4d1751297" kindref="member">modulus</ref>, and what else its equation contains: a derivative that is not set is zero. <parameterlist kind="templateparam"><parameteritem>
@@ -196,7 +196,7 @@ Y_M) = S^K_{ij}\, \delta_{LM} $</formula>. </para>
 <parametername>nNonlocal</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Number of nonlocal fields <formula id="448">$ \bar{N}_K $</formula> the stress depends on. </para>
+<para>Number of nonlocal fields <formula id="278">$ \bar{N}_K $</formula> the stress depends on. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>

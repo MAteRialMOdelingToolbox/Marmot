@@ -29,7 +29,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="144" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="144" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="183" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="183" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1a1ddbc30736f3f686ef4264c27c9e5c81" prot="public" static="no">
         <type>Eigen::Matrix&lt; double, nDim, nDim, Eigen::RowMajor &gt;</type>
@@ -44,7 +44,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="204" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="204" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="243" column="5" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="243" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -55,13 +55,13 @@
         <name>df_dIncrement</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::StiffnessOfNode::df_dIncrement</qualifiedname>
         <briefdescription>
-<para><formula id="105">$ \partial \boldsymbol{f}_A / \partial \Delta\boldsymbol{q} $</formula>. </para>
+<para><formula id="486">$ \partial \boldsymbol{f}_A / \partial \Delta\boldsymbol{q} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="147" column="11" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="147" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="186" column="11" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="186" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1a601b7035f055ee3a8e7b5c5774719ea8" prot="public" static="no" mutable="no">
         <type>Eigen::Matrix&lt; double, nDofPerNode, nDim *nDofPerNode &gt;</type>
@@ -72,11 +72,11 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>The blocks <formula id="108">$ \partial \boldsymbol{f}_A / \partial (\partial \Delta\boldsymbol{q} / \partial Y_l) $</formula> side by side, block <formula id="92">$ l $</formula> in the columns <formula id="109">$ l\, n_{\text{dof/node}} $</formula> on (see <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1a8236e03546b0e75074da8e353a3e2227" kindref="member">gradientBlock()</ref>). </para>
+<para>The blocks <formula id="487">$ \partial \boldsymbol{f}_A / \partial (\partial \Delta\boldsymbol{q} / \partial Y_l) $</formula> side by side, block <formula id="488">$ l $</formula> in the columns <formula id="489">$ l\, n_{\text{dof/node}} $</formula> on (see <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1a8236e03546b0e75074da8e353a3e2227" kindref="member">gradientBlock()</ref>). </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="150" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="150" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="189" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="189" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1af5f9c3cde2d365b855aa0c630c2b6b21" prot="public" static="no" mutable="no">
         <type>Eigen::Matrix&lt; double, nDofPerNode, nDim *nDim *nDofPerNode &gt;</type>
@@ -87,12 +87,12 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>The blocks  <formula id="110">$ \partial \boldsymbol{f}_A / \partial (\partial^2 \Delta\boldsymbol{q} / \partial Y_l
-\partial Y_m) $</formula> side by side, block <formula id="111">$ l\, n_{\text{dim}} + m $</formula> (see <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1a323c0157503160bc5a89cacb86e17792" kindref="member">secondGradientBlock()</ref>); zero for a particle without second gradients. </para>
+<para>The blocks  <formula id="490">$ \partial \boldsymbol{f}_A / \partial (\partial^2 \Delta\boldsymbol{q} / \partial Y_l
+\partial Y_m) $</formula> side by side, block <formula id="491">$ l\, n_{\text{dim}} + m $</formula> (see <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1a323c0157503160bc5a89cacb86e17792" kindref="member">secondGradientBlock()</ref>); zero for a particle without second gradients. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="154" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="154" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="193" column="19" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="193" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -109,7 +109,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="157" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="157" bodyend="162"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="196" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="196" bodyend="201"/>
       </memberdef>
       <memberdef kind="function" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1a8236e03546b0e75074da8e353a3e2227" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -122,7 +122,7 @@
           <declname>l</declname>
         </param>
         <briefdescription>
-<para>The derivative with respect to the gradient of the interpolated increment along <formula id="112">$ Y_l $</formula>. </para>
+<para>The derivative with respect to the gradient of the interpolated increment along <formula id="492">$ Y_l $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -134,13 +134,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1a836ca325a89af4ad85b25effffa3baab" kindref="member">Block</ref> <formula id="92">$ l $</formula> of df_dIncrementGradient. </para>
+<simplesect kind="return"><para><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1a836ca325a89af4ad85b25effffa3baab" kindref="member">Block</ref> <formula id="488">$ l $</formula> of df_dIncrementGradient. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="169" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="169" bodyend="169"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="208" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="208" bodyend="208"/>
       </memberdef>
       <memberdef kind="function" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1a231cb7d55b887a4e392ba29fa2b5871c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -153,7 +153,7 @@
           <declname>l</declname>
         </param>
         <briefdescription>
-<para>The derivative with respect to the gradient of the interpolated increment along <formula id="112">$ Y_l $</formula>. </para>
+<para>The derivative with respect to the gradient of the interpolated increment along <formula id="492">$ Y_l $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -165,13 +165,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1a836ca325a89af4ad85b25effffa3baab" kindref="member">Block</ref> <formula id="92">$ l $</formula> of df_dIncrementGradient. </para>
+<simplesect kind="return"><para><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1a836ca325a89af4ad85b25effffa3baab" kindref="member">Block</ref> <formula id="488">$ l $</formula> of df_dIncrementGradient. </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="176" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="176" bodyend="179"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="215" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="215" bodyend="218"/>
       </memberdef>
       <memberdef kind="function" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1a323c0157503160bc5a89cacb86e17792" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -184,7 +184,7 @@
           <declname>lm</declname>
         </param>
         <briefdescription>
-<para>The derivative with respect to the second gradient of the interpolated increment along <formula id="113">$ Y_l, Y_m $</formula>. </para>
+<para>The derivative with respect to the second gradient of the interpolated increment along <formula id="493">$ Y_l, Y_m $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -192,7 +192,7 @@
 <parametername direction="in">lm</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The index <formula id="111">$ l\, n_{\text{dim}} + m $</formula>. </para>
+<para>The index <formula id="491">$ l\, n_{\text{dim}} + m $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -202,7 +202,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="187" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="187" bodyend="190"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="226" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="226" bodyend="229"/>
       </memberdef>
       <memberdef kind="function" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1ae1a9731cf2348110cf36ff1ef9602285" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>auto</type>
@@ -215,7 +215,7 @@
           <declname>lm</declname>
         </param>
         <briefdescription>
-<para>The derivative with respect to the second gradient of the interpolated increment along <formula id="113">$ Y_l, Y_m $</formula>. </para>
+<para>The derivative with respect to the second gradient of the interpolated increment along <formula id="493">$ Y_l, Y_m $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -223,7 +223,7 @@
 <parametername direction="in">lm</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The index <formula id="111">$ l\, n_{\text{dim}} + m $</formula>. </para>
+<para>The index <formula id="491">$ l\, n_{\text{dim}} + m $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -233,7 +233,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="198" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="198" bodyend="201"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="237" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="237" bodyend="240"/>
       </memberdef>
       <memberdef kind="function" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1af3d6161e793dfca8b6177a4fb0550c93" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -254,7 +254,7 @@
 <parametername direction="in">df_dGradient</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><formula id="114">$ \partial f_{Aj} / \partial (\partial \Delta u_k / \partial Y_l) $</formula> at <formula id="115">$ (l, j, k) $</formula>, the order of the blocks. </para>
+<para><formula id="494">$ \partial f_{Aj} / \partial (\partial \Delta u_k / \partial Y_l) $</formula> at <formula id="495">$ (l, j, k) $</formula>, the order of the blocks. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -262,7 +262,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="212" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="212" bodyend="217"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="251" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="251" bodyend="256"/>
       </memberdef>
       <memberdef kind="function" id="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1a16b15ee73e600581975205f8bb5e8cbe" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -283,8 +283,8 @@
 <parametername direction="in">df_dSecondGradient</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><formula id="116">$ \partial f_{Aj} / \partial (\partial^2 \Delta u_k / \partial Y_l \partial
-Y_m) $</formula> at <formula id="117">$ (l, m, j, k) $</formula>, the order of the blocks. </para>
+<para><formula id="496">$ \partial f_{Aj} / \partial (\partial^2 \Delta u_k / \partial Y_l \partial
+Y_m) $</formula> at <formula id="497">$ (l, m, j, k) $</formula>, the order of the blocks. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -292,11 +292,11 @@ Y_m) $</formula> at <formula id="117">$ (l, m, j, k) $</formula>, the order of t
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="224" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="224" bodyend="230"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="263" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="263" bodyend="269"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>The stiffness of one node of a particle: the derivatives of the force of the node with respect to the increment the particle interpolates (see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor" kindref="compound">StiffnessVisitor</ref>), in the layout <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor" kindref="compound">StiffnessVisitor</ref> documents. </para>
+<para>The stiffness of one node of a particle, or of any test function: the derivatives of its force with respect to the increment the particle interpolates: its value, its gradient and its second gradient. </para>
     </briefdescription>
     <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -318,7 +318,7 @@ Y_m) $</formula> at <formula id="117">$ (l, m, j, k) $</formula>, the order of t
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="142" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="142" bodyend="231"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="181" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="181" bodyend="270"/>
     <listofallmembers>
       <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1af3d6161e793dfca8b6177a4fb0550c93" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::StiffnessOfNode</scope><name>addToDisplacementGradientBlocks</name></member>
       <member refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node_1a16b15ee73e600581975205f8bb5e8cbe" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::StiffnessOfNode</scope><name>addToDisplacementSecondGradientBlocks</name></member>

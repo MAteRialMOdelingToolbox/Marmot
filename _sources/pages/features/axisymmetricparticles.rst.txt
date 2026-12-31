@@ -108,8 +108,8 @@ with respect to :math:`\Delta F_{\theta\theta}` through the material
      \frac{\partial L_K}{\partial\Delta F_{\theta\theta}} .
 
 All of them depend on the nodes :math:`B` only through :math:`N_B` and :math:`\partial N_B/\partial\boldsymbol Y`: the
-particle describes its stiffness node by node (``Particle::describeStiffness``) exactly as in plane strain, with the
-hoop terms in the derivatives with respect to the interpolated increment. The bound of the absolute stiffness for the
+particle describes its stiffness (``Particle::describeStiffness``) exactly as in plane strain, with the hoop terms in the
+blocks of its matrix that belong to the value of the interpolated increment. The bound of the absolute stiffness for the
 critical time step (``AbsoluteStiffnessBound``, ``addBoundOfAbsoluteStiffnessTimes``) therefore holds unchanged, with
 the ring weight in the stiffness and in the lumped mass alike.
 

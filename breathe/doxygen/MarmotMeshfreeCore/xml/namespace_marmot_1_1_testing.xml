@@ -210,8 +210,8 @@
           <declname>maxOverestimate</declname>
         </param>
         <briefdescription>
-<para>Check the bounds of <formula id="241">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula> and  <formula id="256">$ |\boldsymbol{C}|\, \boldsymbol{W}
-$</formula> of a particle, the damping <formula id="83">$ \boldsymbol{C} $</formula> that of its stabilization (<ref refid="_marmot_particle_stiffness_visitors_8h_1a7d36dc537eea701ce290fe18283e4457" kindref="member">Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes()</ref>) against the stiffness it describes for two time increments, <formula id="271">$ \boldsymbol{K} + \boldsymbol{C} / \Delta t $</formula>: the bounds never lie below the exact values, and the largest entry of each column of the bound of <formula id="272">$ |\boldsymbol{K} + \boldsymbol{C}| $</formula> (what the Collatz-Wielandt bound takes) is at most <computeroutput>maxOverestimate</computeroutput> times the exact one. The stiffness the particle describes, assembled (<ref refid="_marmot_particle_stiffness_visitors_8h_1ad37467af1b4bb17a958c394b9b7652e5" kindref="member">Marmot::Discretizations::Meshfree::assembleStiffness()</ref>), is <computeroutput>K</computeroutput>. </para>
+<para>Check the bounds of <formula id="80">$ |\boldsymbol{K}|\, \boldsymbol{W} $</formula> and  <formula id="81">$ |\boldsymbol{C}|\, \boldsymbol{W}
+$</formula> of a particle, the damping <formula id="82">$ \boldsymbol{C} $</formula> that of its stabilization (<ref refid="_marmot_particle_stiffness_visitors_8h_1a7d36dc537eea701ce290fe18283e4457" kindref="member">Marmot::Discretizations::Meshfree::addBoundOfAbsoluteStiffnessTimes()</ref>) against the stiffness it describes for two time increments, <formula id="83">$ \boldsymbol{K} + \boldsymbol{C} / \Delta t $</formula>: the bounds never lie below the exact values, and the largest entry of each column of the bound of <formula id="84">$ |\boldsymbol{K} + \boldsymbol{C}| $</formula> (what the Collatz-Wielandt bound takes) is at most <computeroutput>maxOverestimate</computeroutput> times the exact one. The stiffness the particle describes, assembled (<ref refid="_marmot_particle_stiffness_visitors_8h_1ad37467af1b4bb17a958c394b9b7652e5" kindref="member">Marmot::Discretizations::Meshfree::assembleStiffness()</ref>), is <computeroutput>K</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -348,13 +348,13 @@ $</formula> of a particle, the damping <formula id="83">$ \boldsymbol{C} $</form
 <para>The particle, active and with kernel functions assigned, is advanced by <computeroutput>deformingIncrement</computeroutput> and accepted, so that its deformation gradient is not the identity, and deactivated. Then it is advanced by <computeroutput>increment</computeroutput> over <computeroutput>dT</computeroutput>, with the shape functions it has, and accepted. The checks:<itemizedlist>
 <listitem><para>its state <computeroutput>deactivated</computeroutput> is 0 before the deactivation and 1 after it;</para>
 </listitem><listitem><para>its material is not called: its state <computeroutput>deformation gradient</computeroutput> stays as it was, and its state <computeroutput>stress</computeroutput>, not zero before the deactivation, is zero;</para>
-</listitem><listitem><para>its own points (its vertices) move with the shape functions at its center, <formula id="75">$ G_B = N_B $</formula>;</para>
+</listitem><listitem><para>its own points (its vertices) move with the shape functions at its center, <formula id="85">$ G_B = N_B $</formula>;</para>
 </listitem><listitem><para>it adds no internal force on the displacement rows, and no CWF correction on a face (<computeroutput>CWFCORRECTION</computeroutput>, if it has one), whereas the correction of the deformed active particle is not zero;</para>
 </listitem><listitem><para>it keeps its lumped inertia and its lumped damping;</para>
-</listitem><listitem><para>its lumped momentum is its lumped inertia times the increment at its center over <formula id="84">$ \Delta t $</formula>, on the displacement rows (the first <formula id="273">$ n_\mathrm{dim} $</formula> dofs of a node) and on those of every other field, which it follows;</para>
+</listitem><listitem><para>its lumped momentum is its lumped inertia times the increment at its center over <formula id="86">$ \Delta t $</formula>, on the displacement rows (the first <formula id="87">$ n_\mathrm{dim} $</formula> dofs of a node) and on those of every other field, which it follows;</para>
 </listitem><listitem><para>it describes no stiffness on the displacement rows, and one on those of every other field: the bound of its absolute stiffness is zero and not zero there;</para>
 </listitem><listitem><para>its internal force changes over the increment by the stiffness it describes times the increment;</para>
-</listitem><listitem><para>it translates with its center: its center and its vertices move by <formula id="274">$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}_B $</formula>, with the shape functions at the center;</para>
+</listitem><listitem><para>it translates with its center: its center and its vertices move by <formula id="88">$ \Delta\boldsymbol{u} = N_B\,\Delta\boldsymbol{q}_B $</formula>, with the shape functions at the center;</para>
 </listitem><listitem><para>it refuses an implicit increment. <simplesect kind="post"><para>The particle is deactivated, at the accepted state of <computeroutput>increment</computeroutput>. </para>
 </simplesect>
 <parameterlist kind="param"><parameteritem>
@@ -487,7 +487,7 @@ $</formula> of a particle, the damping <formula id="83">$ \boldsymbol{C} $</form
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="393" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="393" bodyend="449"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="393" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="393" bodyend="448"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_testing_1a0b08cdac780fdfcc7b2673706116c8cd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -573,7 +573,7 @@ $</formula> of a particle, the damping <formula id="83">$ \boldsymbol{C} $</form
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="467" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="467" bodyend="502"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="466" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="466" bodyend="501"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_testing_1a6ed55f3fc084f93da60a1515204c33b1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -608,7 +608,7 @@ $</formula> of a particle, the damping <formula id="83">$ \boldsymbol{C} $</form
         <detaileddescription>
 <para>At given nodal velocities:<itemizedlist>
 <listitem><para>the force does not depend on the size of the time increment, and is the same in the implicit and in the explicit scheme;</para>
-</listitem><listitem><para>without a relaxation time, the explicit scheme takes <formula id="275">$ h / c $</formula>, and the implicit scheme refuses the particle;</para>
+</listitem><listitem><para>without a relaxation time, the explicit scheme takes <formula id="89">$ h / c $</formula>, and the implicit scheme refuses the particle;</para>
 </listitem><listitem><para>the state <computeroutput>NSNI work</computeroutput> is the work of the mean of the forces at both ends of the increments, and positive;</para>
 </listitem><listitem><para>a particle that is given the state variables of another one (a checkpoint) continues as that one;</para>
 </listitem><listitem><para>in a strongly deformed state, the damping matrix has no negative eigenvalue: no velocity gets energy from it. <parameterlist kind="templateparam"><parameteritem>
@@ -649,7 +649,7 @@ $</formula> of a particle, the damping <formula id="83">$ \boldsymbol{C} $</form
 <parametername direction="in">timeOfWave</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The time <formula id="275">$ h / c $</formula> of the particle. </para>
+<para>The time <formula id="89">$ h / c $</formula> of the particle. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -659,7 +659,7 @@ $</formula> of a particle, the damping <formula id="83">$ \boldsymbol{C} $</form
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="523" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="523" bodyend="586"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="522" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="522" bodyend="585"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_testing_1ab1e1032409c83c2a515c90a3698968d7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -744,7 +744,7 @@ $</formula> of a particle, the damping <formula id="83">$ \boldsymbol{C} $</form
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="605" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="605" bodyend="676"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="604" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="604" bodyend="675"/>
       </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_testing_1a504d745220f576e265b4d944751714b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -811,7 +811,7 @@ $</formula> of a particle, the damping <formula id="83">$ \boldsymbol{C} $</form
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="688" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="688" bodyend="719"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" line="687" column="8" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleTesting.h" bodystart="687" bodyend="718"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

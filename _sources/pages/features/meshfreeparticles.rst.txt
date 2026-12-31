@@ -106,7 +106,7 @@ loads the particles of an explicit analysis through ``computeBodyLoad`` and ``co
 their tangent; it does not call the explicit loads. A particle gives no critical time step: the critical time step of a
 particle discretization is a property of the assembled system (see
 :doc:`gradientenhancedfinitestrainparticle`). What the host needs from a particle to bound it is its stiffness,
-which the particle describes node by node (``describeStiffness``, see below); the bound is a visitor of that
+which the particle describes (``describeStiffness``, see below); the bound is a visitor of that
 description, ``addBoundOfAbsoluteStiffnessTimes``. A particle that does not describe its stiffness throws. The order in
 which a host calls the explicit methods, and what each may change, is in :ref:`explicit-life-cycle-of-a-particle`.
 
@@ -209,10 +209,20 @@ particles compute them once per node (:cpp:struct:`Marmot::Discretizations::Mesh
 node's rows follows from the shape functions of the other node (``addRowsOfNode``). The tangent of
 ``computePhysicsKernels`` is assembled this way, from the stiffness of each node and its inertia.
 
-**The stiffness, described to a visitor.** In this factored form a particle describes its stiffness, the tangent of a
-zero increment without the inertia (see above for the state it is of): ``describeStiffness`` hands a
-:cpp:class:`Marmot::Discretizations::Meshfree::StiffnessVisitor` first the shape functions at the evaluation point,
-then the three derivatives of every node. It evaluates the material point at a zero increment and puts back what that
+**The stiffness, described to a visitor.** The force of a node is the virtual work of the particle for the test function
+of the node, so it is linear in the value, the gradient and the second gradient of the test function, just as the
+interpolated increment is linear in those of the trial functions. With the components :math:`T_A^\alpha` and
+:math:`N_B^\beta` of both, the nodes can be separated from the particle altogether:
+
+.. math::
+
+   \boldsymbol{K}_{AB} = \sum_{\alpha,\beta} T_A^\alpha\,\boldsymbol{D}^{\alpha\beta}\,N_B^\beta .
+
+The matrix :math:`\boldsymbol{D}` belongs to the particle and is the same for all its nodes. In this form a particle
+describes its stiffness, the tangent of a zero increment without the inertia (see above for the state it is of):
+``describeStiffness`` hands a :cpp:class:`Marmot::Discretizations::Meshfree::StiffnessVisitor` the components of the test
+and trial functions and the matrix :math:`\boldsymbol{D}`, whose rows are the stiffness (``addStiffnessOfNode``) of the
+test functions with a single component of one. It evaluates the material point at a zero increment and puts back what that
 evaluation changes, the state variables it was assigned and the response and the tangents the material point keeps
 (:cpp:class:`Marmot::Discretizations::Meshfree::SavedMaterialPoint`), also if the evaluation or the visitor throws: the
 particle is left as it was found. The density the material point keeps is taken once, when it is initialized. The
@@ -223,7 +233,7 @@ The rows of the nonlocal fields, and all rows of NSNI, are a stiffness. See :doc
 
 **The bound of the absolute stiffness.** An explicit host bounds the critical time step of the particles by the
 Collatz-Wielandt bound of the mass-scaled stiffness, which needs the row sums :math:`|\boldsymbol{K}|\,\boldsymbol{w}`
-only. The stiffness of a particle with :math:`n` nodes has :math:`n^2` blocks; its rows are linear in the shape
+only. The stiffness of a particle with :math:`n` nodes has :math:`n^2` blocks; they are linear in the shape
 functions of the other node, so the sum over that node is taken from a few weighted moments of the shape functions,
 computed once per particle, at a cost of :math:`O(n)`: a visitor of the stiffness,
 :cpp:class:`Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound`, which the host applies to a particle with
@@ -249,8 +259,16 @@ gradient term is the Cauchy-Schwarz inequality over the nodes, which keeps the d
 for parallel gradients and
 :math:`2/\sqrt{3}` of the exact sum for gradients spread evenly in 3D (:math:`\pi/(2\sqrt{2})` in 2D). The terms are
 added by the triangle inequality, so the bounds never lie below the exact values, for symmetric and unsymmetric
-stiffnesses alike. The norm and the outer product of a gradient belong to the node alone; only the weights differ
-between the columns and the components, so both are computed once per node. A stiffness that is not a number gives a
+stiffnesses alike. The factors of node :math:`A` are linear in its test function, :math:`b_\beta = \sum_\alpha T_A^\alpha
+D^{\alpha\beta}_{ik}`, so with the weighted moment :math:`\boldsymbol{M}` of the gradients the square under the root is a
+quadratic form,
+
+.. math::
+
+   \boldsymbol{b}^T\boldsymbol{M}\,\boldsymbol{b} = \boldsymbol{T}_A^T\,\big(\boldsymbol{D}_{ik}\,\boldsymbol{M}\,
+   \boldsymbol{D}_{ik}^T\big)\,\boldsymbol{T}_A ,
+
+whose matrix is computed once per particle; per node there is a root to take. A stiffness that is not a number gives a
 bound that is not a number, for the host to notice.
 
 The particle domain

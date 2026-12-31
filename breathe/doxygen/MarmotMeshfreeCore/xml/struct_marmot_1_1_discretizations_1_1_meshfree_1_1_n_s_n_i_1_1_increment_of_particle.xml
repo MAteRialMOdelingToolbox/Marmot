@@ -86,7 +86,7 @@
         <name>tau</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle::tau</qualifiedname>
         <briefdescription>
-<para>the Kirchhoff stress <formula id="454">$ \tau_{ij} $</formula> </para>
+<para>the Kirchhoff stress <formula id="281">$ \tau_{ij} $</formula> </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -101,7 +101,7 @@
         <name>dTau_dDeltaF</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle::dTau_dDeltaF</qualifiedname>
         <briefdescription>
-<para>its tangent <formula id="302">$ \partial \tau_{ij} / \partial \Delta F_{mM} $</formula> </para>
+<para>its tangent <formula id="128">$ \partial \tau_{ij} / \partial \Delta F_{mM} $</formula> </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -118,7 +118,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>The deformation gradient of the increment,  <formula id="455">$ \Delta\boldsymbol{F} = \partial \boldsymbol{x} / \partial
+<para>The deformation gradient of the increment,  <formula id="282">$ \Delta\boldsymbol{F} = \partial \boldsymbol{x} / \partial
 \boldsymbol{Y} $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
@@ -132,7 +132,7 @@
         <name>dY_dx</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle::dY_dx</qualifiedname>
         <briefdescription>
-<para>Its inverse, <formula id="456">$ \partial \boldsymbol{Y} / \partial \boldsymbol{x} $</formula>. </para>
+<para>Its inverse, <formula id="283">$ \partial \boldsymbol{Y} / \partial \boldsymbol{x} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -149,7 +149,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>The second gradient of the displacement increment,  <formula id="457">$ H_{mMK} = \partial^2 \Delta u_m / \partial Y_M\,
+<para>The second gradient of the displacement increment,  <formula id="284">$ H_{mMK} = \partial^2 \Delta u_m / \partial Y_M\,
 \partial Y_K $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
@@ -163,7 +163,7 @@
         <name>g_n</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle::g_n</qualifiedname>
         <briefdescription>
-<para>The stress gradient of the last accepted state, <formula id="458">$ \boldsymbol{g}_n $</formula>. </para>
+<para>The stress gradient of the last accepted state, <formula id="285">$ \boldsymbol{g}_n $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -178,7 +178,7 @@
         <name>dT</name>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle::dT</qualifiedname>
         <briefdescription>
-<para>the time increment <formula id="84">$ \Delta t $</formula> </para>
+<para>the time increment <formula id="86">$ \Delta t $</formula> </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -196,7 +196,7 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>The derivatives of the stress with respect to the nonlocal fields,  <formula id="459">$ \partial \tau_{ij} / \partial \bar{N}_K
+<para>The derivatives of the stress with respect to the nonlocal fields,  <formula id="286">$ \partial \tau_{ij} / \partial \bar{N}_K
 $</formula>. </para>
         </detaileddescription>
         <inbodydescription>
@@ -211,7 +211,7 @@ $</formula>. </para>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle::dDeltaN_dY</qualifiedname>
         <initializer>= <ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1aa8dd661b916fc35c4a4e3a8ff7303058" kindref="member">zeroTensors</ref>&lt; <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_increment_of_particle_1ab8e19dd09e19c73985fcb222029d462c" kindref="member">Tensor1</ref>, nNonlocal &gt;()</initializer>
         <briefdescription>
-<para>The gradients of the increments of the nonlocal fields, <formula id="460">$ \partial \Delta\bar{N}_K / \partial Y_L $</formula>. </para>
+<para>The gradients of the increments of the nonlocal fields, <formula id="287">$ \partial \Delta\bar{N}_K / \partial Y_L $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -227,7 +227,7 @@ $</formula>. </para>
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::IncrementOfParticle::dN_dY</qualifiedname>
         <initializer>= <ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1aa8dd661b916fc35c4a4e3a8ff7303058" kindref="member">zeroTensors</ref>&lt; <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_increment_of_particle_1ab8e19dd09e19c73985fcb222029d462c" kindref="member">Tensor1</ref>, nNonlocal &gt;()</initializer>
         <briefdescription>
-<para>The gradients of the nonlocal fields in the current state, <formula id="461">$ \partial \bar{N}_K / \partial Y_L $</formula>. </para>
+<para>The gradients of the nonlocal fields in the current state, <formula id="288">$ \partial \bar{N}_K / \partial Y_L $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -245,7 +245,7 @@ $</formula>. </para>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para>The damage <formula id="293">$ \omega $</formula> of the material in the current state; 0 for a method that does not need it (its member <computeroutput>needsDamage</computeroutput>). </para>
+<para>The damage <formula id="119">$ \omega $</formula> of the material in the current state; 0 for a method that does not need it (its member <computeroutput>needsDamage</computeroutput>). </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -253,7 +253,7 @@ $</formula>. </para>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>What a stress gradient may take from an increment of the particle, from the last accepted configuration  <formula id="447">$\boldsymbol{Y} $</formula> to the current one <formula id="5">$ \boldsymbol{x} $</formula>. </para>
+<para>What a stress gradient may take from an increment of the particle, from the last accepted configuration  <formula id="277">$\boldsymbol{Y} $</formula> to the current one <formula id="46">$ \boldsymbol{x} $</formula>. </para>
     </briefdescription>
     <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -269,7 +269,7 @@ $</formula>. </para>
 <parametername>nNonlocal</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Number of nonlocal fields <formula id="448">$ \bar{N}_K $</formula> the stress depends on. </para>
+<para>Number of nonlocal fields <formula id="278">$ \bar{N}_K $</formula> the stress depends on. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>

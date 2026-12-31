@@ -25,68 +25,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="342" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="342" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1adc0f09956bfc4c9bb76f4bc38e2c667b" prot="private" static="no" mutable="no">
-        <type>int</type>
-        <definition>int Marmot::Discretizations::Meshfree::StiffnessAssembler&lt; nDim &gt;::_nDof</definition>
-        <argsstring></argsstring>
-        <name>_nDof</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::StiffnessAssembler::_nDof</qualifiedname>
-        <initializer>= 0</initializer>
-        <briefdescription>
-<para>the number of dofs of the particle </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="343" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="343" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1af1a90ec0abf483e84f774cb0871a1b8e" prot="private" static="no" mutable="no">
-        <type>Eigen::MatrixXd</type>
-        <definition>Eigen::MatrixXd Marmot::Discretizations::Meshfree::StiffnessAssembler&lt; nDim &gt;::_N</definition>
-        <argsstring></argsstring>
-        <name>_N</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::StiffnessAssembler::_N</qualifiedname>
-        <briefdescription>
-<para>the trial shape functions, 1 x nNodes </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="344" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="344" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1a7c93ee6fddc1e2e9fc5a07d4808eb07e" prot="private" static="no" mutable="no">
-        <type>Eigen::MatrixXd</type>
-        <definition>Eigen::MatrixXd Marmot::Discretizations::Meshfree::StiffnessAssembler&lt; nDim &gt;::_dN_dY</definition>
-        <argsstring></argsstring>
-        <name>_dN_dY</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::StiffnessAssembler::_dN_dY</qualifiedname>
-        <briefdescription>
-<para>their gradients, nDim x nNodes </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="345" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="345" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1ac96ce0195792a23ec750e5964701c298" prot="private" static="no" mutable="no">
-        <type>Eigen::MatrixXd</type>
-        <definition>Eigen::MatrixXd Marmot::Discretizations::Meshfree::StiffnessAssembler&lt; nDim &gt;::_d2N_dYdY</definition>
-        <argsstring></argsstring>
-        <name>_d2N_dYdY</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::StiffnessAssembler::_d2N_dYdY</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para>their second gradients, nDim^2 x nNodes; empty without second gradients </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="346" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="346" bodyend="-1"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="216" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="216" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -117,15 +56,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="294" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="294" bodyend="294"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="194" column="14" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="194" bodyend="194"/>
       </memberdef>
-      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1a091edc55ec9d1e749474f8438c54e060" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1a4dd2a1a245084a60d5715817254a163f" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
-        <definition>void Marmot::Discretizations::Meshfree::StiffnessAssembler&lt; nDim &gt;::visitShapeFunctions</definition>
-        <argsstring>(int nDimOfParticle, int nDofPerNode, int nNodes, const double *N, const double *dN_dY, const double *d2N_dYdY) override</argsstring>
-        <name>visitShapeFunctions</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::StiffnessAssembler::visitShapeFunctions</qualifiedname>
-        <reimplements refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor_1aa2e93274e740593d3ab2ad570194174b">visitShapeFunctions</reimplements>
+        <definition>void Marmot::Discretizations::Meshfree::StiffnessAssembler&lt; nDim &gt;::visitStiffness</definition>
+        <argsstring>(int nDimOfParticle, int nDofPerNode, int nNodes, int nComponents, const double *testFunctions, const double *trialFunctions, const double *D) override</argsstring>
+        <name>visitStiffness</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::StiffnessAssembler::visitStiffness</qualifiedname>
+        <reimplements refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor_1a3140a8edcca17278b8f0c659b972a701">visitStiffness</reimplements>
         <param>
           <type>int</type>
           <declname>nDimOfParticle</declname>
@@ -139,19 +78,23 @@
           <declname>nNodes</declname>
         </param>
         <param>
-          <type>const double *</type>
-          <declname>N</declname>
+          <type>int</type>
+          <declname>nComponents</declname>
         </param>
         <param>
           <type>const double *</type>
-          <declname>dN_dY</declname>
+          <declname>testFunctions</declname>
         </param>
         <param>
           <type>const double *</type>
-          <declname>d2N_dYdY</declname>
+          <declname>trialFunctions</declname>
+        </param>
+        <param>
+          <type>const double *</type>
+          <declname>D</declname>
         </param>
         <briefdescription>
-<para>Keep the shape functions for the rows of the nodes. </para>
+<para>Add the blocks <formula id="425">$ \boldsymbol{K}_{AB} $</formula> of all nodes. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -180,26 +123,34 @@
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername direction="in">N</parametername>
+<parametername direction="in">nComponents</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The trial shape functions, 1 x nNodes. </para>
+<para>The number of components of a shape function. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername direction="in">dN_dY</parametername>
+<parametername direction="in">testFunctions</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Their gradients, nDim x nNodes. </para>
+<para>The components of the test functions, nComponents x nNodes. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername direction="in">d2N_dYdY</parametername>
+<parametername direction="in">trialFunctions</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Their second gradients, nDim^2 x nNodes; nullptr for a particle without second gradients. </para>
+<para>Those of the trial functions. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">D</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The matrix of the particle. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -208,7 +159,7 @@
 <parametername>std::invalid_argument</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>if the particle is not of dimension nDim, or has more than maxDofsPerNode dofs per node. </para>
+<para>if the particle is not of dimension nDim. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -216,160 +167,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="307" column="10"/>
-      </memberdef>
-      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1af68ada57f96bcf47c459ee2b5c09c551" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
-        <type>void</type>
-        <definition>void Marmot::Discretizations::Meshfree::StiffnessAssembler&lt; nDim &gt;::visitStiffnessOfNode</definition>
-        <argsstring>(int A, const double *df_dIncrement, const double *df_dIncrementGradient, const double *df_dIncrementSecondGradient) override</argsstring>
-        <name>visitStiffnessOfNode</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::StiffnessAssembler::visitStiffnessOfNode</qualifiedname>
-        <reimplements refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor_1a96a2984c188f6732600f490905cc33bd">visitStiffnessOfNode</reimplements>
-        <param>
-          <type>int</type>
-          <declname>A</declname>
-        </param>
-        <param>
-          <type>const double *</type>
-          <declname>df_dIncrement</declname>
-        </param>
-        <param>
-          <type>const double *</type>
-          <declname>df_dIncrementGradient</declname>
-        </param>
-        <param>
-          <type>const double *</type>
-          <declname>df_dIncrementSecondGradient</declname>
-        </param>
-        <briefdescription>
-<para>Add the rows of node <computeroutput>A:</computeroutput> <formula id="96">$ \boldsymbol{K}_{AB} $</formula> for all nodes <formula id="80">$ B $</formula>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername direction="in">A</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The node. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">df_dIncrement</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The derivative of its force with respect to the interpolated increment. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">df_dIncrementGradient</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The derivatives with respect to its gradient. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">df_dIncrementSecondGradient</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The derivatives with respect to its second gradient. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="321" column="10"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-func">
-      <memberdef kind="function" id="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1a4e652e993f93b3ca6767f45752fd61b5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>int</type>
-            <declname>nDofPerNode</declname>
-            <defname>nDofPerNode</defname>
-          </param>
-        </templateparamlist>
-        <type>void</type>
-        <definition>void Marmot::Discretizations::Meshfree::StiffnessAssembler&lt; nDim &gt;::addRowsOfNodeToK</definition>
-        <argsstring>(int A, const double *df_dIncrement, const double *df_dIncrementGradient, const double *df_dIncrementSecondGradient)</argsstring>
-        <name>addRowsOfNodeToK</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::StiffnessAssembler::addRowsOfNodeToK</qualifiedname>
-        <param>
-          <type>int</type>
-          <declname>A</declname>
-        </param>
-        <param>
-          <type>const double *</type>
-          <declname>df_dIncrement</declname>
-        </param>
-        <param>
-          <type>const double *</type>
-          <declname>df_dIncrementGradient</declname>
-        </param>
-        <param>
-          <type>const double *</type>
-          <declname>df_dIncrementSecondGradient</declname>
-        </param>
-        <briefdescription>
-<para>Add the rows of node <computeroutput>A</computeroutput> (see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1af68ada57f96bcf47c459ee2b5c09c551" kindref="member">visitStiffnessOfNode()</ref>) with addRowsOfNode(), for the number of dofs per node at compile time. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>nDofPerNode</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The number of dofs per node. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername direction="in">A</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The node. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">df_dIncrement</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The derivative of its force with respect to the interpolated increment. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">df_dIncrementGradient</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The derivatives with respect to its gradient. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">df_dIncrementSecondGradient</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The derivatives with respect to its second gradient. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="337" column="10"/>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="207" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Assembles the stiffness of a particle from the stiffness it describes node by node: the blocks <formula id="96">$ \boldsymbol{K}_{AB} $</formula> of all nodes (see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor" kindref="compound">StiffnessVisitor</ref>), with addRowsOfNode(), as the particle&apos;s computePhysicsKernels() forms its tangent, without the inertia. </para>
+<para>Assembles the stiffness of a particle from the matrix it describes: the blocks <formula id="425">$ \boldsymbol{K}_{AB} $</formula> of all nodes (see <ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor" kindref="compound">StiffnessVisitor</ref>), without the inertia. </para>
     </briefdescription>
     <detaileddescription>
 <para>A host uses it through <ref refid="_marmot_particle_stiffness_visitors_8h_1ad37467af1b4bb17a958c394b9b7652e5" kindref="member">assembleStiffness()</ref>.</para>
@@ -408,19 +210,13 @@
         <link refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor"/>
       </node>
     </collaborationgraph>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="288" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="288" bodyend="351"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" line="188" column="3" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffnessVisitors.h" bodystart="188" bodyend="217"/>
     <listofallmembers>
-      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1ac96ce0195792a23ec750e5964701c298" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::StiffnessAssembler</scope><name>_d2N_dYdY</name></member>
-      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1a7c93ee6fddc1e2e9fc5a07d4808eb07e" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::StiffnessAssembler</scope><name>_dN_dY</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1af62e3134704150f094909f88b93e8fa4" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::StiffnessAssembler</scope><name>_K</name></member>
-      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1af1a90ec0abf483e84f774cb0871a1b8e" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::StiffnessAssembler</scope><name>_N</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor_1a9153f3b2f04e3cd9ca91948b47a4626c" prot="protected" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::StiffnessAssembler</scope><name>_nDampedRows</name></member>
-      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1adc0f09956bfc4c9bb76f4bc38e2c667b" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::StiffnessAssembler</scope><name>_nDof</name></member>
-      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1a4e652e993f93b3ca6767f45752fd61b5" prot="private" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::StiffnessAssembler</scope><name>addRowsOfNodeToK</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor_1afd2abade03f003ae5888146b7fcc85d3" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::StiffnessAssembler</scope><name>setNumberOfDampedRowsPerNode</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1a03e8dfd353130472acdba2ded17eb860" prot="public" virt="non-virtual"><scope>Marmot::Discretizations::Meshfree::StiffnessAssembler</scope><name>StiffnessAssembler</name></member>
-      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1a091edc55ec9d1e749474f8438c54e060" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::StiffnessAssembler</scope><name>visitShapeFunctions</name></member>
-      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1af68ada57f96bcf47c459ee2b5c09c551" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::StiffnessAssembler</scope><name>visitStiffnessOfNode</name></member>
+      <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_assembler_1a4dd2a1a245084a60d5715817254a163f" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::StiffnessAssembler</scope><name>visitStiffness</name></member>
       <member refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_visitor_1a528e7157331ae4265c06487a3f9660c9" prot="public" virt="virtual"><scope>Marmot::Discretizations::Meshfree::StiffnessAssembler</scope><name>~StiffnessVisitor</name></member>
     </listofallmembers>
   </compounddef>

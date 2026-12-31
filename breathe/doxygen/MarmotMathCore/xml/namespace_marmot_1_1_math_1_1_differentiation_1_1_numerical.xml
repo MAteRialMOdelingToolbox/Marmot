@@ -2,10 +2,10 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="namespace_marmot_1_1_math_1_1_differentiation_1_1_numerical" kind="namespace" language="C++">
     <compoundname>Marmot::Math::Differentiation::Numerical</compoundname>
+    <innernamespace refid="namespace_marmot_1_1_math_1_1_differentiation_1_1_numerical_1_1_complex">Marmot::Math::Differentiation::Numerical::Complex</innernamespace>
     <innernamespace refid="namespace_marmot_1_1_math_1_1_differentiation_1_1_numerical_1_1_scalar_to_tensor">Marmot::Math::Differentiation::Numerical::ScalarToTensor</innernamespace>
     <innernamespace refid="namespace_marmot_1_1_math_1_1_differentiation_1_1_numerical_1_1_tensor_to_scalar">Marmot::Math::Differentiation::Numerical::TensorToScalar</innernamespace>
     <innernamespace refid="namespace_marmot_1_1_math_1_1_differentiation_1_1_numerical_1_1_tensor_to_tensor">Marmot::Math::Differentiation::Numerical::TensorToTensor</innernamespace>
-    <innernamespace refid="namespace_marmot_1_1_math_1_1_differentiation_1_1_numerical_1_1_complex">Marmot::Math::Differentiation::Numerical::Complex</innernamespace>
     <sectiondef kind="typedef">
       <memberdef kind="typedef" id="_marmot_numerical_differentiation_8h_1a0580e9e3573e6bccff6ca6293d1e8ffd" prot="public" static="no">
         <type>std::function&lt; double(const double x) &gt;</type>
@@ -76,8 +76,8 @@
 </parameterlist>
 <simplesect kind="return"><para>The approximated first derivative of f at point x.</para>
 </simplesect>
-It actually computes   <formula id="61">\[ f&apos;(x) \approx \frac{f(x + h) - f(x)}{h}
-\]</formula> with <formula id="62">$ h = \sqrt{\epsilon}\, \max(1,|x|) $</formula> and <formula id="63">$ \epsilon $</formula> being the machine precision. </para>
+It actually computes   <formula id="19">\[ f&apos;(x) \approx \frac{f(x + h) - f(x)}{h}
+\]</formula> with <formula id="20">$ h = \sqrt{\epsilon}\, \max(1,|x|) $</formula> and <formula id="21">$ \epsilon $</formula> being the machine precision. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -120,8 +120,8 @@ It actually computes   <formula id="61">\[ f&apos;(x) \approx \frac{f(x + h) - f
 </parameterlist>
 <simplesect kind="return"><para>The approximated first derivative of f at point x.</para>
 </simplesect>
-It actually approximates the first derivative by   <formula id="64">\[ f&apos;(x) \approx \frac{f(x + h) - f(x - h)}{2h}
-\]</formula> with <formula id="65">$ h = \sqrt[3]{\epsilon}\,\max( 1, |x|)$</formula> and <formula id="63">$ \epsilon $</formula> being the machine precision. </para>
+It actually approximates the first derivative by   <formula id="22">\[ f&apos;(x) \approx \frac{f(x + h) - f(x - h)}{2h}
+\]</formula> with <formula id="23">$ h = \sqrt[3]{\epsilon}\,\max( 1, |x|)$</formula> and <formula id="21">$ \epsilon $</formula> being the machine precision. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -164,8 +164,8 @@ It actually approximates the first derivative by   <formula id="64">\[ f&apos;(x
 </parameterlist>
 <simplesect kind="return"><para>The approximated Jacobian matrix of F at point X.</para>
 </simplesect>
-It actually computes   <formula id="66">\[  J_{ij} \approx \frac{F_i(X + h e_j) - F_i(X)}{h}
-\]</formula> with <formula id="67">$ h = \sqrt{\epsilon} (1 + |X_j|) $</formula>, <formula id="68">$ e_j $</formula> being the unit vector in the j-th direction, and  <formula id="69">$\epsilon $</formula> being the machine precision. </para>
+It actually computes   <formula id="24">\[  J_{ij} \approx \frac{F_i(X + h e_j) - F_i(X)}{h}
+\]</formula> with <formula id="25">$ h = \sqrt{\epsilon} (1 + |X_j|) $</formula>, <formula id="26">$ e_j $</formula> being the unit vector in the j-th direction, and  <formula id="27">$\epsilon $</formula> being the machine precision. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -208,8 +208,8 @@ It actually computes   <formula id="66">\[  J_{ij} \approx \frac{F_i(X + h e_j) 
 </parameterlist>
 <simplesect kind="return"><para>The approximated Jacobian matrix of F at point X.</para>
 </simplesect>
-It actually approximates the Jacobian matrix by   <formula id="70">\[  J_{ij} \approx \frac{F_i(\boldsymbol{X} + h e_j) - F_i(\boldsymbol{X} - h e_j)}{2h}
-\]</formula> with <formula id="71">$ h = \sqrt[3]{\epsilon} \max(1, ||\boldsymbol{X}||) $</formula>, <formula id="68">$ e_j $</formula> being the unit vector in the j-th direction, and <formula id="63">$ \epsilon $</formula> being the machine precision. </para>
+It actually approximates the Jacobian matrix by   <formula id="28">\[  J_{ij} \approx \frac{F_i(\boldsymbol{X} + h e_j) - F_i(\boldsymbol{X} - h e_j)}{2h}
+\]</formula> with <formula id="29">$ h = \sqrt[3]{\epsilon} \max(1, ||\boldsymbol{X}||) $</formula>, <formula id="26">$ e_j $</formula> being the unit vector in the j-th direction, and <formula id="21">$ \epsilon $</formula> being the machine precision. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -258,13 +258,13 @@ It actually approximates the Jacobian matrix by   <formula id="70">\[  J_{ij} \a
 <parametername>relativeStep</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The relative step <formula id="72">$ \delta $</formula>. </para>
+<para>The relative step <formula id="30">$ \delta $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
 <simplesect kind="return"><para>The approximated Jacobian matrix of F at point X.</para>
 </simplesect>
-As centralDifference( F, X ), with <formula id="73">$ h = \delta \max(1, |X_j|) $</formula>. A step smaller than <formula id="74">$ \sqrt[3]{\epsilon} $</formula> suits a function with a kink close to X, for instance at a yield surface, which the default step would cross. </para>
+As centralDifference( F, X ), with <formula id="31">$ h = \delta \max(1, |X_j|) $</formula>. A step smaller than <formula id="32">$ \sqrt[3]{\epsilon} $</formula> suits a function with a kink close to X, for instance at a yield surface, which the default step would cross. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -275,6 +275,6 @@ As centralDifference( F, X ), with <formula id="73">$ h = \delta \max(1, |X_j|) 
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotNumericalDifferentiationForFastor.h" line="34" column="1"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMathCore/include/Marmot/MarmotNumericalDifferentiation.h" line="31" column="1"/>
   </compounddef>
 </doxygen>

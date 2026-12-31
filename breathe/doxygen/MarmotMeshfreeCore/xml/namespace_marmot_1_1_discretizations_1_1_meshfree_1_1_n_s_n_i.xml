@@ -79,7 +79,7 @@
         <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::stressGradientName</qualifiedname>
         <initializer>= &quot;NSNI stress gradient&quot;</initializer>
         <briefdescription>
-<para>Name of the state of the stress gradient, <formula id="449">$ \partial \tau_{ij} / \partial x_k $</formula>. </para>
+<para>Name of the state of the stress gradient, <formula id="279">$ \partial \tau_{ij} / \partial x_k $</formula>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -153,664 +153,6 @@
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
-      <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1ae076b82f54fbecb8d1a85e6a1b9ede7e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>int</type>
-            <declname>nDim</declname>
-            <defname>nDim</defname>
-          </param>
-        </templateparamlist>
-        <type>Fastor::Tensor&lt; double, nDim, nDim &gt;</type>
-        <definition>Fastor::Tensor&lt; double, nDim, nDim &gt; Marmot::Discretizations::Meshfree::NSNI::secondGradientOfNode</definition>
-        <argsstring>(const std::array&lt; Eigen::MatrixXd, nDim &gt; &amp;d2N_dYdY, int B)</argsstring>
-        <name>secondGradientOfNode</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::secondGradientOfNode</qualifiedname>
-        <param>
-          <type>const std::array&lt; Eigen::MatrixXd, nDim &gt; &amp;</type>
-          <declname>d2N_dYdY</declname>
-        </param>
-        <param>
-          <type>int</type>
-          <declname>B</declname>
-        </param>
-        <briefdescription>
-<para>The symmetrized smoothed second gradient of the shape function of node <computeroutput>B</computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>nDim</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Spatial dimension. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername direction="in">d2N_dYdY</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The face sums: <computeroutput>d2N_dYdY[J](I, B)</computeroutput> is the sum of  <formula id="118">$ \partial N_B / \partial Y_I\, n_J\,
-dA / V $</formula>. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">B</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The node. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><formula id="119">$ \tfrac{1}{2} (\text{d2N\_dYdY}[J](I, B) + \text{d2N\_dYdY}[I](J, B)) $</formula> at <formula id="120">$ (I, J) $</formula>. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="384" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="384" bodyend="392"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a4df70b2bb0eca419d29d2d437aab1bf7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>int</type>
-            <declname>nDim</declname>
-            <defname>nDim</defname>
-          </param>
-        </templateparamlist>
-        <type>Eigen::MatrixXd</type>
-        <definition>Eigen::MatrixXd Marmot::Discretizations::Meshfree::NSNI::secondGradientsOfNodes</definition>
-        <argsstring>(const std::array&lt; Eigen::MatrixXd, nDim &gt; &amp;d2N_dYdY, int nNodes)</argsstring>
-        <name>secondGradientsOfNodes</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::secondGradientsOfNodes</qualifiedname>
-        <param>
-          <type>const std::array&lt; Eigen::MatrixXd, nDim &gt; &amp;</type>
-          <declname>d2N_dYdY</declname>
-        </param>
-        <param>
-          <type>int</type>
-          <declname>nNodes</declname>
-        </param>
-        <briefdescription>
-<para>The symmetrized smoothed second gradients of all nodes, in the layout of addRowsOfNode(). </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>nDim</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Spatial dimension. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername direction="in">d2N_dYdY</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The face sums, see <ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1ae076b82f54fbecb8d1a85e6a1b9ede7e" kindref="member">secondGradientOfNode()</ref>. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">nNodes</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The number of nodes. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>The nDim^2 x nNodes matrix, entry <formula id="98">$ (l\, n_{\text{dim}} + m, B) $</formula>. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="402" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="402" bodyend="410"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1ab125dbdc87cff95b69b05f39401a6338" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>int</type>
-            <declname>nDim</declname>
-            <defname>nDim</defname>
-          </param>
-        </templateparamlist>
-        <type>Fastor::Tensor&lt; double, nDim, nDim &gt;</type>
-        <definition>Fastor::Tensor&lt; double, nDim, nDim &gt; Marmot::Discretizations::Meshfree::NSNI::momentWeightedSecondGradient</definition>
-        <argsstring>(const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;dY_dx, const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;d2T_dYdY, const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;secondMomentsPerJ)</argsstring>
-        <name>momentWeightedSecondGradient</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::momentWeightedSecondGradient</qualifiedname>
-        <param>
-          <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
-          <declname>dY_dx</declname>
-        </param>
-        <param>
-          <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
-          <declname>d2T_dYdY</declname>
-        </param>
-        <param>
-          <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
-          <declname>secondMomentsPerJ</declname>
-        </param>
-        <briefdescription>
-<para>The moment-weighted second gradient <formula id="121">$ \boldsymbol{D} $</formula> of a test function. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>nDim</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Spatial dimension. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername direction="in">dY_dx</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The inverse of the gradient of the motion of the particle, <formula id="122">$ \partial Y / \partial x $</formula>. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">d2T_dYdY</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The second gradient of the test function of the node. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">secondMomentsPerJ</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The second moments of the particle domain over the volume ratio, <formula id="123">$ \boldsymbol{M}^Y / J_Y $</formula>. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><formula id="124">$ D_{iK} $</formula>. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="422" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="422" bodyend="430"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1acbe3183e31a63bd35b42922115f4ee47" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>int</type>
-            <declname>nDim</declname>
-            <defname>nDim</defname>
-          </param>
-        </templateparamlist>
-        <type>double</type>
-        <definition>double Marmot::Discretizations::Meshfree::NSNI::workOfStabilization</definition>
-        <argsstring>(const Fastor::Tensor&lt; double, nDim, nDim, nDim &gt; &amp;dTau_dY, const Fastor::Tensor&lt; double, nDim, nDim, nDim &gt; &amp;secondGradientOfIncrement, const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;dY_dx, const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;secondMomentsPerJ)</argsstring>
-        <name>workOfStabilization</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::workOfStabilization</qualifiedname>
-        <param>
-          <type>const Fastor::Tensor&lt; double, nDim, nDim, nDim &gt; &amp;</type>
-          <declname>dTau_dY</declname>
-        </param>
-        <param>
-          <type>const Fastor::Tensor&lt; double, nDim, nDim, nDim &gt; &amp;</type>
-          <declname>secondGradientOfIncrement</declname>
-        </param>
-        <param>
-          <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
-          <declname>dY_dx</declname>
-        </param>
-        <param>
-          <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
-          <declname>secondMomentsPerJ</declname>
-        </param>
-        <briefdescription>
-<para>The work of the stabilization forces of all nodes of a particle over an increment,  <formula id="125">$ W = \sum_A \Delta
-q_{Aj}\, D_{A,iK}\, g_{ijK} = \partial Y_L / \partial x_i\; H_{jLM}\, M^Y_{MK} / J_Y\; g_{ijK} $</formula>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>nDim</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Spatial dimension. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername direction="in">dTau_dY</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The stress gradient <formula id="126">$ \boldsymbol{g} $</formula>,  <formula id="127">$ g_{ijK} = \partial \tau_{ij} / \partial Y_K
-$</formula>. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">secondGradientOfIncrement</parametername>
-</parameternamelist>
-<parameterdescription>
-<para><formula id="128">$ H_{jLM} = \partial^2 \Delta u_j / \partial Y_L \partial Y_M $</formula>. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">dY_dx</parametername>
-</parameternamelist>
-<parameterdescription>
-<para><formula id="122">$ \partial Y / \partial x $</formula>. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">secondMomentsPerJ</parametername>
-</parameternamelist>
-<parameterdescription>
-<para><formula id="123">$ \boldsymbol{M}^Y / J_Y $</formula>. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para><formula id="129">$ W $</formula>. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="444" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="444" bodyend="455"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a8e1beab69c1f1c1ba84970085d798841" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>int</type>
-            <declname>nDim</declname>
-            <defname>nDim</defname>
-          </param>
-          <param>
-            <type>int</type>
-            <declname>nDofPerNode</declname>
-            <defname>nDofPerNode</defname>
-          </param>
-        </templateparamlist>
-        <type>void</type>
-        <definition>void Marmot::Discretizations::Meshfree::NSNI::addSecondGradientRows</definition>
-        <argsstring>(const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;D, const Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt; &amp;dTau_dDeltaF, StiffnessOfNode&lt; nDim, nDofPerNode &gt; &amp;ofNode)</argsstring>
-        <name>addSecondGradientRows</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::addSecondGradientRows</qualifiedname>
-        <param>
-          <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
-          <declname>D</declname>
-        </param>
-        <param>
-          <type>const Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt; &amp;</type>
-          <declname>dTau_dDeltaF</declname>
-        </param>
-        <param>
-          <type><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node" kindref="compound">StiffnessOfNode</ref>&lt; nDim, nDofPerNode &gt; &amp;</type>
-          <declname>ofNode</declname>
-        </param>
-        <briefdescription>
-<para>Add the derivatives of the stabilization of node <formula id="1">$ A $</formula> with respect to the second gradient of the displacement increment,  <formula id="130">$ \partial f_{Aj} / \partial (\partial^2 \Delta u_k / \partial Y_l \partial Y_m) = D_{im}\,
-\partial \tau_{ij} / \partial \Delta F_{kl} $</formula>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>nDim</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Spatial dimension. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>nDofPerNode</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Number of degrees of freedom per node; the displacement comes first. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername direction="in">D</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The moment-weighted second gradient of the test function of the node. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">dTau_dDeltaF</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The derivative of the Kirchhoff stress with respect to the increment of the deformation gradient, or what the stress gradient takes instead (its modulus, see <ref refid="_marmot_n_s_n_i_stress_gradient_8h" kindref="compound">MarmotNSNIStressGradient.h</ref>). </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="inout">ofNode</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The derivatives of the node; the stabilization is added. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="470" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="470" bodyend="476"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1af92bab9e5a50592c3a238658d75376f5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>int</type>
-            <declname>nDim</declname>
-            <defname>nDim</defname>
-          </param>
-          <param>
-            <type>int</type>
-            <declname>nDofPerNode</declname>
-            <defname>nDofPerNode</defname>
-          </param>
-        </templateparamlist>
-        <type>void</type>
-        <definition>void Marmot::Discretizations::Meshfree::NSNI::addStressGradientRows</definition>
-        <argsstring>(const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;D, const Fastor::Tensor&lt; double, nDim, nDim, nDim &gt; &amp;dTau_dY, const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;dY_dx, StiffnessOfNode&lt; nDim, nDofPerNode &gt; &amp;ofNode)</argsstring>
-        <name>addStressGradientRows</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::addStressGradientRows</qualifiedname>
-        <param>
-          <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
-          <declname>D</declname>
-        </param>
-        <param>
-          <type>const Fastor::Tensor&lt; double, nDim, nDim, nDim &gt; &amp;</type>
-          <declname>dTau_dY</declname>
-        </param>
-        <param>
-          <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
-          <declname>dY_dx</declname>
-        </param>
-        <param>
-          <type><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node" kindref="compound">StiffnessOfNode</ref>&lt; nDim, nDofPerNode &gt; &amp;</type>
-          <declname>ofNode</declname>
-        </param>
-        <briefdescription>
-<para>Add the derivatives of the stabilization of node <formula id="1">$ A $</formula> through the spatial gradient of the shape functions,  <formula id="131">$ \partial f_{Aj} / \partial (\partial \Delta u_k /
-\partial Y_l) \mathrel{-}= D_{km}\, \partial \tau_{ij} / \partial Y_m\, \partial Y_l / \partial x_i $</formula>; zero without a stress gradient. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>nDim</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Spatial dimension. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>nDofPerNode</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Number of degrees of freedom per node; the displacement comes first. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername direction="in">D</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The moment-weighted second gradient of the test function of the node. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">dTau_dY</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The gradient of the Kirchhoff stress along <formula id="64">$ \boldsymbol{Y} $</formula>. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">dY_dx</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The inverse of the gradient of the motion of the particle. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="inout">ofNode</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The derivatives of the node; the stabilization is added. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="491" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="491" bodyend="499"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a89014ad4abc48f4445d077105964b34a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>int</type>
-            <declname>nDim</declname>
-            <defname>nDim</defname>
-          </param>
-          <param>
-            <type>int</type>
-            <declname>nNonlocal</declname>
-            <defname>nNonlocal</defname>
-          </param>
-          <param>
-            <type>int</type>
-            <declname>nDofPerNode</declname>
-            <defname>nDofPerNode</defname>
-          </param>
-        </templateparamlist>
-        <type>void</type>
-        <definition>void Marmot::Discretizations::Meshfree::NSNI::addNonlocalFieldRows</definition>
-        <argsstring>(const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;D, const StressGradientOfIncrement&lt; nDim, nNonlocal &gt; &amp;stressGradient, const Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt; &amp;dTau_dDeltaF, StiffnessOfNode&lt; nDim, nDofPerNode &gt; &amp;ofNode)</argsstring>
-        <name>addNonlocalFieldRows</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::addNonlocalFieldRows</qualifiedname>
-        <param>
-          <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
-          <declname>D</declname>
-        </param>
-        <param>
-          <type>const <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment" kindref="compound">StressGradientOfIncrement</ref>&lt; nDim, nNonlocal &gt; &amp;</type>
-          <declname>stressGradient</declname>
-        </param>
-        <param>
-          <type>const Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt; &amp;</type>
-          <declname>dTau_dDeltaF</declname>
-        </param>
-        <param>
-          <type><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node" kindref="compound">StiffnessOfNode</ref>&lt; nDim, nDofPerNode &gt; &amp;</type>
-          <declname>ofNode</declname>
-        </param>
-        <briefdescription>
-<para>Add the derivatives of the stabilization of node <formula id="1">$ A $</formula> that come from the nonlocal fields  <formula id="132">$\bar{N}_K $</formula> in its stress gradient <formula id="126">$ \boldsymbol{g} $</formula> (<ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment" kindref="compound">StressGradientOfIncrement</ref>): </para>
-        </briefdescription>
-        <detaileddescription>
-<para><formula id="133">\begin{align*}  \partial f_{Aj} / \partial \Delta\bar{N}_K &amp;= D_{iL}\, \partial g_{ijL} / \partial \Delta\bar{N}_K , &amp;
-  \partial f_{Aj} / \partial (\partial \Delta\bar{N}_K / \partial Y_l) &amp;= D_{il}\, S^K_{ij} , &amp;
-  \partial f_{Aj} / \partial (\partial \Delta u_k / \partial Y_l) &amp;= -D_{iL}\, q_L\, \partial \tau_{ij} /
-  \partial \Delta F_{kl} .
-\end{align*}</formula> <parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>nDim</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Spatial dimension. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>nNonlocal</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Number of nonlocal fields; they follow the displacement in the dofs of a node. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>nDofPerNode</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Number of degrees of freedom per node. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername direction="in">D</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The moment-weighted second gradient of the test function of the node. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">stressGradient</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The stress gradient with its derivatives. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">dTau_dDeltaF</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The tangent of the material. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="inout">ofNode</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The derivatives of the node; the stabilization is added. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="519" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="519" bodyend="542"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a18fbab21d4b5e31bce0a981ad7f7ae34" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>int</type>
-            <declname>nDofPerNode</declname>
-            <defname>nDofPerNode</defname>
-          </param>
-        </templateparamlist>
-        <type>void</type>
-        <definition>void Marmot::Discretizations::Meshfree::NSNI::addHoopStretchRows</definition>
-        <argsstring>(const Fastor::Tensor&lt; double, 2, 2 &gt; &amp;D, const Fastor::Tensor&lt; double, 2 &gt; &amp;relativeDamageGradient, const Fastor::Tensor&lt; double, 2, 2 &gt; &amp;dTau_dDeltaF33, double r, StiffnessOfNode&lt; 2, nDofPerNode &gt; &amp;ofNode)</argsstring>
-        <name>addHoopStretchRows</name>
-        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::addHoopStretchRows</qualifiedname>
-        <param>
-          <type>const Fastor::Tensor&lt; double, 2, 2 &gt; &amp;</type>
-          <declname>D</declname>
-        </param>
-        <param>
-          <type>const Fastor::Tensor&lt; double, 2 &gt; &amp;</type>
-          <declname>relativeDamageGradient</declname>
-        </param>
-        <param>
-          <type>const Fastor::Tensor&lt; double, 2, 2 &gt; &amp;</type>
-          <declname>dTau_dDeltaF33</declname>
-        </param>
-        <param>
-          <type>double</type>
-          <declname>r</declname>
-        </param>
-        <param>
-          <type><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node" kindref="compound">StiffnessOfNode</ref>&lt; 2, nDofPerNode &gt; &amp;</type>
-          <declname>ofNode</declname>
-        </param>
-        <briefdescription>
-<para>Add the derivative of the stabilization of node <formula id="1">$ A $</formula> of an axisymmetric particle through the hoop stretch <formula id="134">$ \Delta F_{\theta\theta} = 1 + \Delta u_r / \bar r $</formula> in the stress of its stress gradient,  <formula id="135">$ \partial f_{Aj} / \partial \Delta u_r = -D_{iL}\, q_L\, \partial \tau_{ij} / \partial \Delta
-F_{\theta\theta} / \bar r $</formula> (<ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1afe291190ff24499222c281299133b1c1" kindref="member">StressGradientOfIncrement::relativeDamageGradient</ref>). </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>nDofPerNode</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Number of degrees of freedom per node; the displacement comes first. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername direction="in">D</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The moment-weighted second gradient of the test function of the node. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">relativeDamageGradient</parametername>
-</parameternamelist>
-<parameterdescription>
-<para><formula id="136">$ \boldsymbol{q} $</formula>. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">dTau_dDeltaF33</parametername>
-</parameternamelist>
-<parameterdescription>
-<para><formula id="137">$ \partial \tau_{ij} / \partial \Delta F_{\theta\theta} $</formula>, in-plane <formula id="138">$ ij $</formula>. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="in">r</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The radius <formula id="139">$ \bar r $</formula> of the center. </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername direction="inout">ofNode</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The derivatives of the node; the stabilization is added. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="557" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="557" bodyend="568"/>
-      </memberdef>
       <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a96532c211d3b639165048bfd540da150" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
@@ -829,7 +171,7 @@ F_{\theta\theta} / \bar r $</formula> (<ref refid="struct_marmot_1_1_discretizat
           <declname>F</declname>
         </param>
         <briefdescription>
-<para>The rotation of the polar decomposition, <formula id="283">$ \boldsymbol{F} = \boldsymbol{R}\,\boldsymbol{U} $</formula>. </para>
+<para>The rotation of the polar decomposition, <formula id="109">$ \boldsymbol{F} = \boldsymbol{R}\,\boldsymbol{U} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -850,7 +192,7 @@ F_{\theta\theta} / \bar r $</formula> (<ref refid="struct_marmot_1_1_discretizat
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para><formula id="284">$ \boldsymbol{R} $</formula>. </para>
+<simplesect kind="return"><para><formula id="110">$ \boldsymbol{R} $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -880,7 +222,7 @@ F_{\theta\theta} / \bar r $</formula> (<ref refid="struct_marmot_1_1_discretizat
           <declname>dx_dY</declname>
         </param>
         <briefdescription>
-<para>A stored stress gradient, rotated with the increment, <formula id="285">$ \Delta R_{ik}\, g_{klK}\, \Delta R_{jl} $</formula>. </para>
+<para>A stored stress gradient, rotated with the increment, <formula id="111">$ \Delta R_{ik}\, g_{klK}\, \Delta R_{jl} $</formula>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -905,7 +247,7 @@ F_{\theta\theta} / \bar r $</formula> (<ref refid="struct_marmot_1_1_discretizat
 <parametername direction="in">dx_dY</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The deformation gradient of the increment; its rotation (<ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a96532c211d3b639165048bfd540da150" kindref="member">rotationOf()</ref>) is  <formula id="286">$ \Delta\boldsymbol{R}
+<para>The deformation gradient of the increment; its rotation (<ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a96532c211d3b639165048bfd540da150" kindref="member">rotationOf()</ref>) is  <formula id="112">$ \Delta\boldsymbol{R}
 $</formula>. </para>
 </parameterdescription>
 </parameteritem>
@@ -943,8 +285,8 @@ $</formula>. </para>
 <para>The positive part of the material tangent, in the current configuration: the part that dissipates. </para>
         </briefdescription>
         <detaileddescription>
-<para>The material gives its tangent with respect to the increment <formula id="316">$ \Delta\boldsymbol{F} $</formula> from the last accepted configuration. With respect to a further increment <formula id="317">$ \Delta\boldsymbol{F}&apos; $</formula> from the current one, it is  <formula id="318">$ \partial \tau_{ij} / \partial \Delta F&apos;_{mL} = \partial \tau_{ij} / \partial \Delta F_{mM}\, \Delta F_{LM}
-$</formula>. A damping with this modulus has the power  <formula id="319">$\dot{H}_{jiK}\, M_{KL}\, \partial \tau_{ij} / \partial \Delta F&apos;_{mM}\, \dot{H}_{mML} $</formula>, a quadratic form of the second gradient of the velocity <formula id="320">$ \dot{\boldsymbol{H}} $</formula>. It is not negative for the tangent whose symmetric part, as a matrix of the pairs <formula id="321">$ (j, i) $</formula> and <formula id="322">$ (m, M) $</formula>, has no negative eigenvalues: this function sets them to zero. A softening material has some; a stable material with a symmetric tangent has none and keeps it. <parameterlist kind="templateparam"><parameteritem>
+<para>The material gives its tangent with respect to the increment <formula id="50">$ \Delta\boldsymbol{F} $</formula> from the last accepted configuration. With respect to a further increment <formula id="155">$ \Delta\boldsymbol{F}&apos; $</formula> from the current one, it is  <formula id="156">$ \partial \tau_{ij} / \partial \Delta F&apos;_{mL} = \partial \tau_{ij} / \partial \Delta F_{mM}\, \Delta F_{LM}
+$</formula>. A damping with this modulus has the power  <formula id="157">$\dot{H}_{jiK}\, M_{KL}\, \partial \tau_{ij} / \partial \Delta F&apos;_{mM}\, \dot{H}_{mML} $</formula>, a quadratic form of the second gradient of the velocity <formula id="158">$ \dot{\boldsymbol{H}} $</formula>. It is not negative for the tangent whose symmetric part, as a matrix of the pairs <formula id="159">$ (j, i) $</formula> and <formula id="160">$ (m, M) $</formula>, has no negative eigenvalues: this function sets them to zero. A softening material has some; a stable material with a symmetric tangent has none and keeps it. <parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>nDim</parametername>
 </parameternamelist>
@@ -966,7 +308,7 @@ $</formula>. A damping with this modulus has the power  <formula id="319">$\dot{
 <parametername direction="in">dx_dY</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The deformation gradient of the increment, <formula id="316">$ \Delta\boldsymbol{F} $</formula>. </para>
+<para>The deformation gradient of the increment, <formula id="50">$ \Delta\boldsymbol{F} $</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1063,17 +405,675 @@ $</formula>. A damping with this modulus has the power  <formula id="319">$\dot{
         </inbodydescription>
         <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" line="240" column="15" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStressGradient.h" bodystart="240" bodyend="247"/>
       </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1ae076b82f54fbecb8d1a85e6a1b9ede7e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>nDim</declname>
+            <defname>nDim</defname>
+          </param>
+        </templateparamlist>
+        <type>Fastor::Tensor&lt; double, nDim, nDim &gt;</type>
+        <definition>Fastor::Tensor&lt; double, nDim, nDim &gt; Marmot::Discretizations::Meshfree::NSNI::secondGradientOfNode</definition>
+        <argsstring>(const std::array&lt; Eigen::MatrixXd, nDim &gt; &amp;d2N_dYdY, int B)</argsstring>
+        <name>secondGradientOfNode</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::secondGradientOfNode</qualifiedname>
+        <param>
+          <type>const std::array&lt; Eigen::MatrixXd, nDim &gt; &amp;</type>
+          <declname>d2N_dYdY</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>B</declname>
+        </param>
+        <briefdescription>
+<para>The symmetrized smoothed second gradient of the shape function of node <computeroutput>B</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>nDim</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Spatial dimension. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">d2N_dYdY</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The face sums: <computeroutput>d2N_dYdY[J](I, B)</computeroutput> is the sum of  <formula id="498">$ \partial N_B / \partial Y_I\, n_J\,
+dA / V $</formula>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">B</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The node. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><formula id="499">$ \tfrac{1}{2} (\text{d2N\_dYdY}[J](I, B) + \text{d2N\_dYdY}[I](J, B)) $</formula> at <formula id="500">$ (I, J) $</formula>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="471" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="471" bodyend="479"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a4df70b2bb0eca419d29d2d437aab1bf7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>nDim</declname>
+            <defname>nDim</defname>
+          </param>
+        </templateparamlist>
+        <type>Eigen::MatrixXd</type>
+        <definition>Eigen::MatrixXd Marmot::Discretizations::Meshfree::NSNI::secondGradientsOfNodes</definition>
+        <argsstring>(const std::array&lt; Eigen::MatrixXd, nDim &gt; &amp;d2N_dYdY, int nNodes)</argsstring>
+        <name>secondGradientsOfNodes</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::secondGradientsOfNodes</qualifiedname>
+        <param>
+          <type>const std::array&lt; Eigen::MatrixXd, nDim &gt; &amp;</type>
+          <declname>d2N_dYdY</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>nNodes</declname>
+        </param>
+        <briefdescription>
+<para>The symmetrized smoothed second gradients of all nodes, in the layout of addRowsOfNode(). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>nDim</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Spatial dimension. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">d2N_dYdY</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The face sums, see <ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1ae076b82f54fbecb8d1a85e6a1b9ede7e" kindref="member">secondGradientOfNode()</ref>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">nNodes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of nodes. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The nDim^2 x nNodes matrix, entry <formula id="472">$ (l\, n_{\text{dim}} + m, B) $</formula>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="489" column="21" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="489" bodyend="497"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1ab125dbdc87cff95b69b05f39401a6338" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>nDim</declname>
+            <defname>nDim</defname>
+          </param>
+        </templateparamlist>
+        <type>Fastor::Tensor&lt; double, nDim, nDim &gt;</type>
+        <definition>Fastor::Tensor&lt; double, nDim, nDim &gt; Marmot::Discretizations::Meshfree::NSNI::momentWeightedSecondGradient</definition>
+        <argsstring>(const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;dY_dx, const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;d2T_dYdY, const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;secondMomentsPerJ)</argsstring>
+        <name>momentWeightedSecondGradient</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::momentWeightedSecondGradient</qualifiedname>
+        <param>
+          <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
+          <declname>dY_dx</declname>
+        </param>
+        <param>
+          <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
+          <declname>d2T_dYdY</declname>
+        </param>
+        <param>
+          <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
+          <declname>secondMomentsPerJ</declname>
+        </param>
+        <briefdescription>
+<para>The moment-weighted second gradient <formula id="221">$ \boldsymbol{D} $</formula> of a test function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>nDim</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Spatial dimension. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">dY_dx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The inverse of the gradient of the motion of the particle, <formula id="220">$ \partial Y / \partial x $</formula>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">d2T_dYdY</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The second gradient of the test function of the node. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">secondMomentsPerJ</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The second moments of the particle domain over the volume ratio, <formula id="217">$ \boldsymbol{M}^Y / J_Y $</formula>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><formula id="501">$ D_{iK} $</formula>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="509" column="20" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="509" bodyend="517"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1acbe3183e31a63bd35b42922115f4ee47" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>nDim</declname>
+            <defname>nDim</defname>
+          </param>
+        </templateparamlist>
+        <type>double</type>
+        <definition>double Marmot::Discretizations::Meshfree::NSNI::workOfStabilization</definition>
+        <argsstring>(const Fastor::Tensor&lt; double, nDim, nDim, nDim &gt; &amp;dTau_dY, const Fastor::Tensor&lt; double, nDim, nDim, nDim &gt; &amp;secondGradientOfIncrement, const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;dY_dx, const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;secondMomentsPerJ)</argsstring>
+        <name>workOfStabilization</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::workOfStabilization</qualifiedname>
+        <param>
+          <type>const Fastor::Tensor&lt; double, nDim, nDim, nDim &gt; &amp;</type>
+          <declname>dTau_dY</declname>
+        </param>
+        <param>
+          <type>const Fastor::Tensor&lt; double, nDim, nDim, nDim &gt; &amp;</type>
+          <declname>secondGradientOfIncrement</declname>
+        </param>
+        <param>
+          <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
+          <declname>dY_dx</declname>
+        </param>
+        <param>
+          <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
+          <declname>secondMomentsPerJ</declname>
+        </param>
+        <briefdescription>
+<para>The work of the stabilization forces of all nodes of a particle over an increment,  <formula id="502">$ W = \sum_A \Delta
+q_{Aj}\, D_{A,iK}\, g_{ijK} = \partial Y_L / \partial x_i\; H_{jLM}\, M^Y_{MK} / J_Y\; g_{ijK} $</formula>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>nDim</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Spatial dimension. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">dTau_dY</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The stress gradient <formula id="210">$ \boldsymbol{g} $</formula>,  <formula id="503">$ g_{ijK} = \partial \tau_{ij} / \partial Y_K
+$</formula>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">secondGradientOfIncrement</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><formula id="504">$ H_{jLM} = \partial^2 \Delta u_j / \partial Y_L \partial Y_M $</formula>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">dY_dx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><formula id="220">$ \partial Y / \partial x $</formula>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">secondMomentsPerJ</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><formula id="217">$ \boldsymbol{M}^Y / J_Y $</formula>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><formula id="505">$ W $</formula>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="531" column="12" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="531" bodyend="542"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a8e1beab69c1f1c1ba84970085d798841" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>nDim</declname>
+            <defname>nDim</defname>
+          </param>
+          <param>
+            <type>int</type>
+            <declname>nDofPerNode</declname>
+            <defname>nDofPerNode</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void Marmot::Discretizations::Meshfree::NSNI::addSecondGradientRows</definition>
+        <argsstring>(const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;D, const Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt; &amp;dTau_dDeltaF, StiffnessOfNode&lt; nDim, nDofPerNode &gt; &amp;ofNode)</argsstring>
+        <name>addSecondGradientRows</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::addSecondGradientRows</qualifiedname>
+        <param>
+          <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
+          <declname>D</declname>
+        </param>
+        <param>
+          <type>const Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt; &amp;</type>
+          <declname>dTau_dDeltaF</declname>
+        </param>
+        <param>
+          <type><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node" kindref="compound">StiffnessOfNode</ref>&lt; nDim, nDofPerNode &gt; &amp;</type>
+          <declname>ofNode</declname>
+        </param>
+        <briefdescription>
+<para>Add the derivatives of the stabilization of node <formula id="33">$ A $</formula> with respect to the second gradient of the displacement increment,  <formula id="506">$ \partial f_{Aj} / \partial (\partial^2 \Delta u_k / \partial Y_l \partial Y_m) = D_{im}\,
+\partial \tau_{ij} / \partial \Delta F_{kl} $</formula>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>nDim</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Spatial dimension. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>nDofPerNode</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of degrees of freedom per node; the displacement comes first. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">D</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The moment-weighted second gradient of the test function of the node. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">dTau_dDeltaF</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The derivative of the Kirchhoff stress with respect to the increment of the deformation gradient, or what the stress gradient takes instead (its modulus, see <ref refid="_marmot_n_s_n_i_stress_gradient_8h" kindref="compound">MarmotNSNIStressGradient.h</ref>). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="inout">ofNode</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The derivatives of the node; the stabilization is added. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="557" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="557" bodyend="563"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1af92bab9e5a50592c3a238658d75376f5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>nDim</declname>
+            <defname>nDim</defname>
+          </param>
+          <param>
+            <type>int</type>
+            <declname>nDofPerNode</declname>
+            <defname>nDofPerNode</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void Marmot::Discretizations::Meshfree::NSNI::addStressGradientRows</definition>
+        <argsstring>(const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;D, const Fastor::Tensor&lt; double, nDim, nDim, nDim &gt; &amp;dTau_dY, const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;dY_dx, StiffnessOfNode&lt; nDim, nDofPerNode &gt; &amp;ofNode)</argsstring>
+        <name>addStressGradientRows</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::addStressGradientRows</qualifiedname>
+        <param>
+          <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
+          <declname>D</declname>
+        </param>
+        <param>
+          <type>const Fastor::Tensor&lt; double, nDim, nDim, nDim &gt; &amp;</type>
+          <declname>dTau_dY</declname>
+        </param>
+        <param>
+          <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
+          <declname>dY_dx</declname>
+        </param>
+        <param>
+          <type><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node" kindref="compound">StiffnessOfNode</ref>&lt; nDim, nDofPerNode &gt; &amp;</type>
+          <declname>ofNode</declname>
+        </param>
+        <briefdescription>
+<para>Add the derivatives of the stabilization of node <formula id="33">$ A $</formula> through the spatial gradient of the shape functions,  <formula id="507">$ \partial f_{Aj} / \partial (\partial \Delta u_k /
+\partial Y_l) \mathrel{-}= D_{km}\, \partial \tau_{ij} / \partial Y_m\, \partial Y_l / \partial x_i $</formula>; zero without a stress gradient. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>nDim</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Spatial dimension. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>nDofPerNode</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of degrees of freedom per node; the displacement comes first. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">D</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The moment-weighted second gradient of the test function of the node. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">dTau_dY</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The gradient of the Kirchhoff stress along <formula id="1">$ \boldsymbol{Y} $</formula>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">dY_dx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The inverse of the gradient of the motion of the particle. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="inout">ofNode</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The derivatives of the node; the stabilization is added. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="578" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="578" bodyend="586"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a89014ad4abc48f4445d077105964b34a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>nDim</declname>
+            <defname>nDim</defname>
+          </param>
+          <param>
+            <type>int</type>
+            <declname>nNonlocal</declname>
+            <defname>nNonlocal</defname>
+          </param>
+          <param>
+            <type>int</type>
+            <declname>nDofPerNode</declname>
+            <defname>nDofPerNode</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void Marmot::Discretizations::Meshfree::NSNI::addNonlocalFieldRows</definition>
+        <argsstring>(const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;D, const StressGradientOfIncrement&lt; nDim, nNonlocal &gt; &amp;stressGradient, const Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt; &amp;dTau_dDeltaF, StiffnessOfNode&lt; nDim, nDofPerNode &gt; &amp;ofNode)</argsstring>
+        <name>addNonlocalFieldRows</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::addNonlocalFieldRows</qualifiedname>
+        <param>
+          <type>const Fastor::Tensor&lt; double, nDim, nDim &gt; &amp;</type>
+          <declname>D</declname>
+        </param>
+        <param>
+          <type>const <ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment" kindref="compound">StressGradientOfIncrement</ref>&lt; nDim, nNonlocal &gt; &amp;</type>
+          <declname>stressGradient</declname>
+        </param>
+        <param>
+          <type>const Fastor::Tensor&lt; double, nDim, nDim, nDim, nDim &gt; &amp;</type>
+          <declname>dTau_dDeltaF</declname>
+        </param>
+        <param>
+          <type><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node" kindref="compound">StiffnessOfNode</ref>&lt; nDim, nDofPerNode &gt; &amp;</type>
+          <declname>ofNode</declname>
+        </param>
+        <briefdescription>
+<para>Add the derivatives of the stabilization of node <formula id="33">$ A $</formula> that come from the nonlocal fields  <formula id="508">$\bar{N}_K $</formula> in its stress gradient <formula id="210">$ \boldsymbol{g} $</formula> (<ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment" kindref="compound">StressGradientOfIncrement</ref>): </para>
+        </briefdescription>
+        <detaileddescription>
+<para><formula id="509">\begin{align*}  \partial f_{Aj} / \partial \Delta\bar{N}_K &amp;= D_{iL}\, \partial g_{ijL} / \partial \Delta\bar{N}_K , &amp;
+  \partial f_{Aj} / \partial (\partial \Delta\bar{N}_K / \partial Y_l) &amp;= D_{il}\, S^K_{ij} , &amp;
+  \partial f_{Aj} / \partial (\partial \Delta u_k / \partial Y_l) &amp;= -D_{iL}\, q_L\, \partial \tau_{ij} /
+  \partial \Delta F_{kl} .
+\end{align*}</formula> <parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>nDim</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Spatial dimension. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>nNonlocal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of nonlocal fields; they follow the displacement in the dofs of a node. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>nDofPerNode</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of degrees of freedom per node. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">D</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The moment-weighted second gradient of the test function of the node. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">stressGradient</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The stress gradient with its derivatives. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">dTau_dDeltaF</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The tangent of the material. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="inout">ofNode</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The derivatives of the node; the stabilization is added. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="606" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="606" bodyend="629"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1a18fbab21d4b5e31bce0a981ad7f7ae34" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>int</type>
+            <declname>nDofPerNode</declname>
+            <defname>nDofPerNode</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void Marmot::Discretizations::Meshfree::NSNI::addHoopStretchRows</definition>
+        <argsstring>(const Fastor::Tensor&lt; double, 2, 2 &gt; &amp;D, const Fastor::Tensor&lt; double, 2 &gt; &amp;relativeDamageGradient, const Fastor::Tensor&lt; double, 2, 2 &gt; &amp;dTau_dDeltaF33, double r, StiffnessOfNode&lt; 2, nDofPerNode &gt; &amp;ofNode)</argsstring>
+        <name>addHoopStretchRows</name>
+        <qualifiedname>Marmot::Discretizations::Meshfree::NSNI::addHoopStretchRows</qualifiedname>
+        <param>
+          <type>const Fastor::Tensor&lt; double, 2, 2 &gt; &amp;</type>
+          <declname>D</declname>
+        </param>
+        <param>
+          <type>const Fastor::Tensor&lt; double, 2 &gt; &amp;</type>
+          <declname>relativeDamageGradient</declname>
+        </param>
+        <param>
+          <type>const Fastor::Tensor&lt; double, 2, 2 &gt; &amp;</type>
+          <declname>dTau_dDeltaF33</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>r</declname>
+        </param>
+        <param>
+          <type><ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_stiffness_of_node" kindref="compound">StiffnessOfNode</ref>&lt; 2, nDofPerNode &gt; &amp;</type>
+          <declname>ofNode</declname>
+        </param>
+        <briefdescription>
+<para>Add the derivative of the stabilization of node <formula id="33">$ A $</formula> of an axisymmetric particle through the hoop stretch <formula id="510">$ \Delta F_{\theta\theta} = 1 + \Delta u_r / \bar r $</formula> in the stress of its stress gradient,  <formula id="511">$ \partial f_{Aj} / \partial \Delta u_r = -D_{iL}\, q_L\, \partial \tau_{ij} / \partial \Delta
+F_{\theta\theta} / \bar r $</formula> (<ref refid="struct_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i_1_1_stress_gradient_of_increment_1afe291190ff24499222c281299133b1c1" kindref="member">StressGradientOfIncrement::relativeDamageGradient</ref>). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>nDofPerNode</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of degrees of freedom per node; the displacement comes first. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">D</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The moment-weighted second gradient of the test function of the node. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">relativeDamageGradient</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><formula id="512">$ \boldsymbol{q} $</formula>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">dTau_dDeltaF33</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><formula id="63">$ \partial \tau_{ij} / \partial \Delta F_{\theta\theta} $</formula>, in-plane <formula id="64">$ ij $</formula>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">r</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The radius <formula id="15">$ \bar r $</formula> of the center. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="inout">ofNode</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The derivatives of the node; the stabilization is added. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="644" column="10" bodyfile="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" bodystart="644" bodyend="655"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
 <para>The <ref refid="namespace_marmot_1_1_discretizations_1_1_meshfree_1_1_n_s_n_i" kindref="compound">NSNI</ref> stabilization of the displacement rows of a particle (<ref refid="class_marmot_1_1_discretizations_1_1_meshfree_1_1_particle_s_q_c_n_ix_n_s_n_i" kindref="compound">ParticleSQCNIxNSNI</ref>); the dofs of a node start with the displacement. </para>
     </briefdescription>
     <detaileddescription>
-<para>The stabilization adds to the force of node <formula id="1">$ A $</formula> the term  <formula id="99">$ D_{iK}\, \partial \tau_{ij} /
-\partial Y_K $</formula>, with the moment-weighted second gradient of the test function    <formula id="100">\[  D_{iK} = \frac{\partial Y_j}{\partial x_i}\, \frac{\partial^2 T_A}{\partial Y_j \partial Y_L}\,
+<para>The stabilization adds to the force of node <formula id="33">$ A $</formula> the term  <formula id="474">$ D_{iK}\, \partial \tau_{ij} /
+\partial Y_K $</formula>, with the moment-weighted second gradient of the test function    <formula id="475">\[  D_{iK} = \frac{\partial Y_j}{\partial x_i}\, \frac{\partial^2 T_A}{\partial Y_j \partial Y_L}\,
   \frac{M^Y_{LK}}{J_Y} ,
-\]</formula> the second moments <formula id="101">$ \boldsymbol{M}^Y $</formula> of the particle domain and  <formula id="102">$ J_Y = \det \partial\boldsymbol{Y} /
-\partial\boldsymbol{X} $</formula>. The second gradients of the shape functions are the smoothed ones of the particle domain, <formula id="103">$ \partial^2 N_B / \partial Y_I \partial Y_J $</formula> from the face sums <computeroutput>d2N_dYdY[J](I, B)</computeroutput> of <formula id="104">$ \partial N_B / \partial Y_I\, n_J\, dA / V $</formula>, symmetrized. </para>
+\]</formula> the second moments <formula id="476">$ \boldsymbol{M}^Y $</formula> of the particle domain and  <formula id="477">$ J_Y = \det \partial\boldsymbol{Y} /
+\partial\boldsymbol{X} $</formula>. The second gradients of the shape functions are the smoothed ones of the particle domain, <formula id="478">$ \partial^2 N_B / \partial Y_I \partial Y_J $</formula> from the face sums <computeroutput>d2N_dYdY[J](I, B)</computeroutput> of <formula id="479">$ \partial N_B / \partial Y_I\, n_J\, dA / V $</formula>, symmetrized. </para>
     </detaileddescription>
-    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotParticleStiffness.h" line="373" column="3"/>
+    <location file="/home/runner/work/Marmot/Marmot/modules/core/MarmotMeshfreeCore/include/Marmot/MarmotNSNIStoredStressGradient.h" line="43" column="1"/>
   </compounddef>
 </doxygen>

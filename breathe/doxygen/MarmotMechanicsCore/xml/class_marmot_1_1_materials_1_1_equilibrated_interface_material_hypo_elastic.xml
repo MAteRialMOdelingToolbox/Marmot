@@ -160,9 +160,9 @@
 <para>Equilibrated two-face hypoelastic interface material. </para>
     </briefdescription>
     <detaileddescription>
-<para>The normal-gradient jump <formula id="110">$z = g^+ - g^-$</formula> between the faces (see <ref refid="class_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic" kindref="compound">TwoFaceInterfaceMaterialHypoElastic</ref>) is an internal variable, which is condensed at every stress update by the local solve of the base class, which enforces the traction equilibrium   <formula id="111">\[  \sigma^+ n = \sigma^- n .
+<para>The normal-gradient jump <formula id="506">$z = g^+ - g^-$</formula> between the faces (see <ref refid="class_marmot_1_1_materials_1_1_two_face_interface_material_hypo_elastic" kindref="compound">TwoFaceInterfaceMaterialHypoElastic</ref>) is an internal variable, which is condensed at every stress update by the local solve of the base class, which enforces the traction equilibrium   <formula id="507">\[  \sigma^+ n = \sigma^- n .
 \]</formula></para>
-<para>After the local solve the generalized stress and the condensed tangent are returned. The tangent has nonzero cross blocks between <formula id="45">$A^+$</formula> and <formula id="46">$A^-$</formula>, which the equilibrium constraint introduces. </para>
+<para>After the local solve the generalized stress and the condensed tangent are returned. The tangent has nonzero cross blocks between <formula id="61">$A^+$</formula> and <formula id="62">$A^-$</formula>, which the equilibrium constraint introduces. </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="1">

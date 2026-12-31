@@ -1,7 +1,0 @@
-<map id="%1" name="%1">
-<area shape="rect" id="node1" title="Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound&lt; nDim &gt;::MomentsOfGradients&lt; nDim &gt;" alt="" coords="5,5,1006,53"/>
-<area shape="rect" id="node3" title="Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound&lt; nDim &gt;::MomentsOfGradients&lt; nComponents &gt;" alt="" coords="477,101,1558,149"/>
-<area shape="poly" id="edge1" title="template&#45;instance" alt="" coords="634,51,878,98,872,98,633,57"/>
-<area shape="rect" id="node2" title="Marmot::Discretizations::Meshfree::AbsoluteStiffnessBound&lt; nDim &gt;::MomentsOfGradients&lt; nSym &gt;" alt="" coords="1029,5,2032,53"/>
-<area shape="poly" id="edge2" title="template&#45;instance" alt="" coords="1405,54,1161,101,1160,95,1400,54"/>
-</map>

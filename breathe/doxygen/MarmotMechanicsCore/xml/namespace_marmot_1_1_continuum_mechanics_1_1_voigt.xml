@@ -151,7 +151,7 @@
 <para>Deviatoric projection tensor in Voigt notation. </para>
         </briefdescription>
         <detaileddescription>
-<para><formula id="281">$ 6 \times 6 $</formula> matrix. </para>
+<para><formula id="325">$ 6 \times 6 $</formula> matrix. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -184,7 +184,7 @@
 </parameterlist>
 <simplesect kind="return"><para>The size of the Voigt notation array as a VoigtSize. </para>
 </simplesect>
-<simplesect kind="note"><para>The calculation is based on the formula: <formula id="280">$ \frac{x * x + x}{2} $</formula>. </para>
+<simplesect kind="note"><para>The calculation is based on the formula: <formula id="324">$ \frac{x * x + x}{2} $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -211,14 +211,14 @@
 <parametername>voigt</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>6-component 3D stress vector in Voigt notation:     <formula id="282">\[\begin{bmatrix}
+<para>6-component 3D stress vector in Voigt notation:     <formula id="326">\[\begin{bmatrix}
 \sigma_{11} &amp; \sigma_{22} &amp; \sigma_{33} &amp; \sigma_{12} &amp; \sigma_{13} &amp; \sigma_{23}
 \end{bmatrix}^T
-\]</formula> where <formula id="223">$\sigma_{33} = \sigma_{13} = \sigma_{23} = 0$</formula> in plane stress conditions. </para>
+\]</formula> where <formula id="206">$\sigma_{33} = \sigma_{13} = \sigma_{23} = 0$</formula> in plane stress conditions. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>3-component plane stress vector in Voigt notation:     <formula id="283">\[\begin{bmatrix}
+<simplesect kind="return"><para>3-component plane stress vector in Voigt notation:     <formula id="327">\[\begin{bmatrix}
 \sigma_{11} &amp; \sigma_{22} &amp; \sigma_{12}
 \end{bmatrix}^T
 \]</formula> </para>
@@ -250,14 +250,14 @@
 <parametername>voigt</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>6-component 3D vector in Voigt notation, with <formula id="284">$x_1 = r$</formula>, <formula id="285">$x_2 = z$</formula> and <formula id="286">$x_3 = \theta$</formula>. </para>
+<para>6-component 3D vector in Voigt notation, with <formula id="328">$x_1 = r$</formula>, <formula id="329">$x_2 = z$</formula> and <formula id="330">$x_3 = \theta$</formula>. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>4-component vector  <formula id="287">$\begin{bmatrix} \sigma_{rr} &amp; \sigma_{zz} &amp; \sigma_{\theta\theta} &amp; \sigma_{rz}
+<simplesect kind="return"><para>4-component vector  <formula id="331">$\begin{bmatrix} \sigma_{rr} &amp; \sigma_{zz} &amp; \sigma_{\theta\theta} &amp; \sigma_{rz}
 \end{bmatrix}^T$</formula>. </para>
 </simplesect>
-<simplesect kind="note"><para>The components <formula id="288">$r\theta$</formula> and <formula id="289">$z\theta$</formula> are dropped; they vanish in the axisymmetric section. </para>
+<simplesect kind="note"><para>The components <formula id="332">$r\theta$</formula> and <formula id="333">$z\theta$</formula> are dropped; they vanish in the axisymmetric section. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -284,14 +284,14 @@
 <parametername>voigtPlane</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>3-component plane stress vector in Voigt notation:     <formula id="283">\[\begin{bmatrix}
+<para>3-component plane stress vector in Voigt notation:     <formula id="327">\[\begin{bmatrix}
 \sigma_{11} &amp; \sigma_{22} &amp; \sigma_{12}
 \end{bmatrix}^T
 \]</formula> </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>6-component 3D stress vector in Voigt notation:     <formula id="290">\[\begin{bmatrix}
+<simplesect kind="return"><para>6-component 3D stress vector in Voigt notation:     <formula id="334">\[\begin{bmatrix}
 \sigma_{11} &amp; \sigma_{22} &amp; 0 &amp; \sigma_{12} &amp; 0 &amp; 0
 \end{bmatrix}^T
 \]</formula> </para>
@@ -364,7 +364,7 @@
 <simplesect kind="return"><para>Reduced Voigt vector of size <computeroutput>voigtSize</computeroutput>. </para>
 </simplesect>
 <simplesect kind="note"><para>Considered cases:<itemizedlist>
-<listitem><para><computeroutput>voigtSize = 1</computeroutput>: Returns the <formula id="226">$\sigma_{11}$</formula> component.</para>
+<listitem><para><computeroutput>voigtSize = 1</computeroutput>: Returns the <formula id="209">$\sigma_{11}$</formula> component.</para>
 </listitem><listitem><para><computeroutput>voigtSize = 3</computeroutput>: Returns the plane stress components using <computeroutput>voigtToPlaneVoigt()</computeroutput>.</para>
 </listitem><listitem><para><computeroutput>voigtSize = 4</computeroutput>: Returns the axisymmetric components using <computeroutput>voigtToAxisymmetricVoigt()</computeroutput>.</para>
 </listitem><listitem><para><computeroutput>voigtSize = 6</computeroutput>: Returns the input 3D vector unchanged. </para>
@@ -428,7 +428,7 @@
 <simplesect kind="return"><para>6-component 3D Voigt vector. </para>
 </simplesect>
 <simplesect kind="note"><para>Considered cases:<itemizedlist>
-<listitem><para><computeroutput>voigtSize = 1</computeroutput>: Returns a 3D vector with only <formula id="226">$\sigma_{11}$</formula> non-zero:     <formula id="291">\[\begin{bmatrix}
+<listitem><para><computeroutput>voigtSize = 1</computeroutput>: Returns a 3D vector with only <formula id="209">$\sigma_{11}$</formula> non-zero:     <formula id="335">\[\begin{bmatrix}
 \sigma_{11} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0
 \end{bmatrix}^T
 \]</formula></para>
@@ -486,14 +486,14 @@
 <parametername>voigt</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>6-component strain vector in Voigt notation:     <formula id="292">\[\begin{bmatrix}
+<para>6-component strain vector in Voigt notation:     <formula id="336">\[\begin{bmatrix}
 \varepsilon_{11} &amp; \varepsilon_{22} &amp; \varepsilon_{33} &amp; \gamma_{12} &amp; \gamma_{13} &amp; \gamma_{23}
 \end{bmatrix}^T
 \]</formula> </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>3x3 strain tensor:       <formula id="293">\[\begin{bmatrix}
+<simplesect kind="return"><para>3x3 strain tensor:       <formula id="337">\[\begin{bmatrix}
 \varepsilon_{11} &amp; \gamma_{12}/2 &amp; \gamma_{13}/2 \\
 \gamma_{12}/2 &amp; \varepsilon_{22} &amp; \gamma_{23}/2 \\
 \gamma_{13}/2 &amp; \gamma_{23}/2 &amp; \varepsilon_{33} \\
@@ -541,14 +541,14 @@
 <parametername>voigt</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>6-component stress vector in Voigt notation:     <formula id="282">\[\begin{bmatrix}
+<para>6-component stress vector in Voigt notation:     <formula id="326">\[\begin{bmatrix}
 \sigma_{11} &amp; \sigma_{22} &amp; \sigma_{33} &amp; \sigma_{12} &amp; \sigma_{13} &amp; \sigma_{23}
 \end{bmatrix}^T
 \]</formula> </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>3x3 stress tensor:       <formula id="294">\[\begin{bmatrix}
+<simplesect kind="return"><para>3x3 stress tensor:       <formula id="338">\[\begin{bmatrix}
 \sigma_{11} &amp; \sigma_{12} &amp; \sigma_{13} \\
 \sigma_{12} &amp; \sigma_{22} &amp; \sigma_{23} \\
 \sigma_{13} &amp; \sigma_{23} &amp; \sigma_{33} \\
@@ -580,7 +580,7 @@
 <parametername>strainTensor</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>3x3 strain tensor:        <formula id="295">\[\boldsymbol{\varepsilon} =
+<para>3x3 strain tensor:        <formula id="339">\[\boldsymbol{\varepsilon} =
 \begin{bmatrix}
 \varepsilon_{11} &amp; \varepsilon_{12} &amp; \varepsilon_{13} \\
 \varepsilon_{21} &amp; \varepsilon_{22} &amp; \varepsilon_{23} \\
@@ -590,7 +590,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>6-component strain vector in Voigt notation:             <formula id="296">\[\begin{aligned}
+<simplesect kind="return"><para>6-component strain vector in Voigt notation:             <formula id="340">\[\begin{aligned}
 \boldsymbol{\varepsilon}^{\text{Voigt}} &amp;=
 \begin{bmatrix}
   \varepsilon_{11} &amp; \varepsilon_{22} &amp; \varepsilon_{33} &amp; \gamma_{12} &amp; \gamma_{13} &amp; \gamma_{23}
@@ -603,7 +603,7 @@
 \end{aligned}
 \]</formula> </para>
 </simplesect>
-<simplesect kind="note"><para>Shear components in the Voigt vector ( <formula id="297">$\gamma_{ij}$</formula> ) are engineering strains, which are twice the tensor shear components. </para>
+<simplesect kind="note"><para>Shear components in the Voigt vector ( <formula id="341">$\gamma_{ij}$</formula> ) are engineering strains, which are twice the tensor shear components. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -645,7 +645,7 @@
 <parametername>stressTensor</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>3x3 stress tensor:        <formula id="298">\[\boldsymbol{\sigma} =
+<para>3x3 stress tensor:        <formula id="342">\[\boldsymbol{\sigma} =
 \begin{bmatrix}
 \sigma_{11} &amp; \sigma_{12} &amp; \sigma_{13} \\
 \sigma_{21} &amp; \sigma_{22} &amp; \sigma_{23} \\
@@ -655,7 +655,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>6-component stress vector in Voigt notation:      <formula id="299">\[\boldsymbol{\sigma}^{\text{Voigt}} =
+<simplesect kind="return"><para>6-component stress vector in Voigt notation:      <formula id="343">\[\boldsymbol{\sigma}^{\text{Voigt}} =
 \begin{bmatrix}
 \sigma_{11} &amp; \sigma_{22} &amp; \sigma_{33} &amp; \sigma_{12} &amp; \sigma_{13} &amp; \sigma_{23}
 \end{bmatrix}^T
@@ -685,7 +685,7 @@
           <declname>C</declname>
         </param>
         <briefdescription>
-<para>Converts a fourth-order stiffness tensor to its Voigt notation representation ( <formula id="281">$ 6 \times 6 $</formula> matrix). </para>
+<para>Converts a fourth-order stiffness tensor to its Voigt notation representation ( <formula id="325">$ 6 \times 6 $</formula> matrix). </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -738,7 +738,7 @@
           <declname>voigtStiffness</declname>
         </param>
         <briefdescription>
-<para>Converts a stiffness matrix in Voigt notation ( <formula id="281">$ 6 \times 6 $</formula> matrix) to a 4th-order stiffness tensor ( <formula id="300">$ 3 \times 3 \times 3 \times 3 $</formula> tensor). </para>
+<para>Converts a stiffness matrix in Voigt notation ( <formula id="325">$ 6 \times 6 $</formula> matrix) to a 4th-order stiffness tensor ( <formula id="344">$ 3 \times 3 \times 3 \times 3 $</formula> tensor). </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -763,11 +763,11 @@
 <parametername>voigtStiffness</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The <formula id="281">$ 6 \times 6 $</formula> matrix representing the stiffness in Voigt notation. </para>
+<para>The <formula id="325">$ 6 \times 6 $</formula> matrix representing the stiffness in Voigt notation. </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>A fourth-order tensor of type <computeroutput>FourthOrderTensorType</computeroutput> representing the stiffness tensor. The dimensions of the tensor are <formula id="300">$ 3 \times 3 \times 3 \times 3 $</formula>. </para>
+<simplesect kind="return"><para>A fourth-order tensor of type <computeroutput>FourthOrderTensorType</computeroutput> representing the stiffness tensor. The dimensions of the tensor are <formula id="344">$ 3 \times 3 \times 3 \times 3 $</formula>. </para>
 </simplesect>
 </para>
         </detaileddescription>
@@ -811,11 +811,11 @@
 </parameternamelist>
 <parameterdescription>
 <para>Input stress vector in Voigt notation, size <computeroutput>VOIGTFROMDIM(nDim) x 1</computeroutput>:<itemizedlist>
-<listitem><para>1D:  <formula id="301">$ \boldsymbol{\sigma}^{\text{Voigt}} =
+<listitem><para>1D:  <formula id="345">$ \boldsymbol{\sigma}^{\text{Voigt}} =
   \begin{bmatrix} \sigma_{11} \end{bmatrix}^T $</formula></para>
-</listitem><listitem><para>2D:  <formula id="302">$ \boldsymbol{\sigma}^{\text{Voigt}} =
+</listitem><listitem><para>2D:  <formula id="346">$ \boldsymbol{\sigma}^{\text{Voigt}} =
   \begin{bmatrix} \sigma_{11} &amp; \sigma_{22} &amp; \sigma_{12} \end{bmatrix}^T $</formula></para>
-</listitem><listitem><para>3D:   <formula id="303">$ \boldsymbol{\sigma}^{\text{Voigt}} =
+</listitem><listitem><para>3D:   <formula id="347">$ \boldsymbol{\sigma}^{\text{Voigt}} =
   \begin{bmatrix} \sigma_{11} &amp; \sigma_{22} &amp; \sigma_{33} &amp; \sigma_{12} &amp; \sigma_{13} &amp; \sigma_{23}
 \end{bmatrix}^T $</formula> </para>
 </listitem></itemizedlist>
@@ -823,7 +823,7 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Symmetric stress tensor of size <formula id="304">$ nDim \times nDim $</formula>. </para>
+<simplesect kind="return"><para>Symmetric stress tensor of size <formula id="348">$ nDim \times nDim $</formula>. </para>
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
@@ -882,11 +882,11 @@
 </parameteritem>
 </parameterlist>
 <simplesect kind="return"><para>Column vector of size <computeroutput>VOIGTFROMDIM(nDim) x 1</computeroutput> representing the strain in Voigt notation.<itemizedlist>
-<listitem><para>1D:  <formula id="305">$ \boldsymbol{\varepsilon}^{\text{Voigt}} =
+<listitem><para>1D:  <formula id="349">$ \boldsymbol{\varepsilon}^{\text{Voigt}} =
   \begin{bmatrix} \varepsilon_{11} \end{bmatrix}^T $</formula></para>
-</listitem><listitem><para>2D:  <formula id="306">$ \boldsymbol{\varepsilon}^{\text{Voigt}} =
+</listitem><listitem><para>2D:  <formula id="350">$ \boldsymbol{\varepsilon}^{\text{Voigt}} =
   \begin{bmatrix} \varepsilon_{11} &amp; \varepsilon_{22} &amp; 2 \varepsilon_{12} \end{bmatrix}^T $</formula></para>
-</listitem><listitem><para>3D:   <formula id="307">$ \boldsymbol{\varepsilon}^{\text{Voigt}} =
+</listitem><listitem><para>3D:   <formula id="351">$ \boldsymbol{\varepsilon}^{\text{Voigt}} =
   \begin{bmatrix} \varepsilon_{11} &amp; \varepsilon_{22} &amp; \varepsilon_{33} &amp; 2 \varepsilon_{12} &amp; 2
 \varepsilon_{13} &amp; 2 \varepsilon_{23} \end{bmatrix}^T $</formula> </para>
 </listitem></itemizedlist>
@@ -928,7 +928,7 @@
 <para>Computes the deviatoric part of a stress or strain tensor in Voigt notation. </para>
         </briefdescription>
         <detaileddescription>
-<para>The mean of the normal components is subtracted from each of them; the shear components are kept, so that the result is the deviatoric part of a stress in Voigt notation, and of a strain with engineering shear components:   <formula id="308">\[  \boldsymbol{s} = \boldsymbol{\sigma} - \tfrac{1}{3} \operatorname{tr}(\boldsymbol{\sigma}) \boldsymbol{I}
+<para>The mean of the normal components is subtracted from each of them; the shear components are kept, so that the result is the deviatoric part of a stress in Voigt notation, and of a strain with engineering shear components:   <formula id="352">\[  \boldsymbol{s} = \boldsymbol{\sigma} - \tfrac{1}{3} \operatorname{tr}(\boldsymbol{\sigma}) \boldsymbol{I}
 \]</formula> Equal to <computeroutput>IDev * voigt</computeroutput>, written out as the definition. <parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>
