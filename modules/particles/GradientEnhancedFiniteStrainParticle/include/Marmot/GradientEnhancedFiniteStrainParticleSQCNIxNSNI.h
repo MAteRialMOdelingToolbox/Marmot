@@ -112,15 +112,15 @@ namespace Marmot::Discretizations::Meshfree {
     }
 
     /**
-     * @brief The second gradient of the test function of node @p A, weighted with the second moments,
+     * @brief The second gradient of a test function, weighted with the second moments,
      * @f$ G^A_{IP}\, M^0_{PL} @f$.
-     * @param[in] A The node.
+     * @param[in] d2T_dYdY The second gradient along @f$ \boldsymbol{Y} @f$.
      * @return The product, which is common to the residual and to the stiffness.
      */
-    Tensor2 momentWeightedSecondGradientAlongX( int A ) const
+    Tensor2 momentWeightedSecondGradientAlongX( const Tensor2& d2T_dYdY ) const
     {
       using namespace Marmot::Math::Tensors::FastorIndices;
-      const Tensor2 G = secondGradientAlongX( this->secondGradientOfTrialFunction( A ) );
+      const Tensor2 G = secondGradientAlongX( d2T_dYdY );
       return Fastor::einsum< IP, PL >( G, this->_secondMoments_Undeformed );
     }
 
@@ -160,8 +160,8 @@ namespace Marmot::Discretizations::Meshfree {
       using namespace Marmot::Math::Tensors::FastorIndices;
       const auto R = this->_mp->getNonlocalRadius();
       for ( int A = 0; A < this->_nNodes; A++ ) {
-        const Tensor2                             G_x_M0 = momentWeightedSecondGradientAlongX( A );
-        const Fastor::Tensor< double, nNonlocal > r_A    = Fastor::einsum< IL, KIL >( G_x_M0, Gamma ); // without c_K
+        const Tensor2 G_x_M0 = momentWeightedSecondGradientAlongX( this->secondGradientOfTrialFunction( A ) );
+        const Fastor::Tensor< double, nNonlocal > r_A = Fastor::einsum< IL, KIL >( G_x_M0, Gamma ); // without c_K
         for ( int K = 0; K < nNonlocal; K++ ) {
           const double c_K = R( K ) * R( K );
           fInt[nDofPerNode * A + nDim + K] += c_K * r_A( K );
@@ -175,16 +175,18 @@ namespace Marmot::Discretizations::Meshfree {
      * @f$ \partial r_{AK} / \partial (\partial^2 \Delta\bar{N}_K / \partial Y_l\, \partial Y_m) = c_K\, F_{n,lI}\,
      * G^A_{IP}\, M^0_{PL}\, F_{n,mL} @f$. It is exact for a nonlocal radius that does not change in the increment; the
      * material interface provides no derivative of the radius.
-     * @param[in] A The node.
+     * @param[in] test The test function: that of a node (testFunctionOfNode()), or one with a single component of one
+     * (describeStiffness()).
      * @param[in,out] ofNode The derivatives; the terms are added.
      */
-    void addStiffnessOfTheNonlocalAveragingOfNode( int A, StiffnessOfNode< nDim, nDofPerNode >& ofNode ) const override
+    void addStiffnessOfTheNonlocalAveragingOfNode( const TestFunction< nDim >&           test,
+                                                   StiffnessOfNode< nDim, nDofPerNode >& ofNode ) const override
     {
       using namespace Marmot::Math::Tensors::FastorIndices;
-      Parent::addStiffnessOfTheNonlocalAveragingOfNode( A, ofNode );
+      Parent::addStiffnessOfTheNonlocalAveragingOfNode( test, ofNode );
       const auto    R      = this->_mp->getNonlocalRadius();
       const Tensor2 F_n    = this->_mp->dY_dX();
-      const Tensor2 G_x_M0 = momentWeightedSecondGradientAlongX( A );
+      const Tensor2 G_x_M0 = momentWeightedSecondGradientAlongX( test.d2T_dYdY );
       // with respect to the second gradient along Y, not to Gamma, which is the one along X; still without c_K
       const Tensor2 F_x_G_x_M0   = Fastor::einsum< lI, IL >( F_n, G_x_M0 );
       const Tensor2 dr_dd2N_dYdY = Fastor::einsum< lL, mL >( F_x_G_x_M0, F_n );

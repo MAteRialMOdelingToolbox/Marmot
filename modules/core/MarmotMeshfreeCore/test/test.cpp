@@ -129,10 +129,20 @@ namespace {
     }
   };
 
-  // The visitors of a particle's stiffness, fed by hand with a node description of 5 dofs per node in 3D (no particle
-  // of Marmot has that many, so it is not a family the visitors know): the assembled stiffness is the chain rule of
-  // StiffnessVisitor, block by block, and the bound of |K| W is never below it. A particle with more dofs per node than
-  // the visitors are compiled for is refused.
+  // The components of the shape functions of a particle: a column per node, the second gradients (nDim^2 x nNodes) by
+  // their independent components.
+  Eigen::MatrixXd componentsOf( const Eigen::MatrixXd& N,
+                                const Eigen::MatrixXd& dN_dY,
+                                const Eigen::MatrixXd& d2N_dYdY )
+  {
+    using namespace Marmot::Discretizations::Meshfree;
+    return dN_dY.rows() == 2 ? componentsOfShapeFunctions< 2 >( N, dN_dY, d2N_dYdY )
+                             : componentsOfShapeFunctions< 3 >( N, dN_dY, d2N_dYdY );
+  }
+
+  // The visitors of a particle's stiffness, fed by hand with a particle of 5 dofs per node in 3D: the assembled
+  // stiffness is the formula of StiffnessVisitor, block by block, and the bound of |K| W is never below it. A particle
+  // of another dimension is refused.
   void testStiffnessVisitorsOnAnyDofsPerNode()
   {
     using namespace Marmot::Discretizations::Meshfree;
@@ -151,12 +161,10 @@ namespace {
       for ( int l = 0; l < nDim; l++ )
         for ( int m = l; m < nDim; m++ )
           d2N_dYdY( l * nDim + m, B ) = d2N_dYdY( m * nDim + l, B ) = u( gen );
-    std::vector< Eigen::MatrixXd > a, b, h;
-    for ( int A = 0; A < nNodes; A++ ) {
-      a.push_back( random( n, n ) );
-      b.push_back( random( n, nDim * n ) );
-      h.push_back( random( n, nDim * nDim * n ) );
-    }
+    // the test functions are others than the trial functions, as with a correction of their gradients
+    const int             nComponents = ShapeFunctionComponents< nDim >::nMax;
+    const Eigen::MatrixXd trial = componentsOf( N, dN_dY, d2N_dYdY ), test = random( nComponents, nNodes ),
+                          D = random( nComponents * n, nComponents * n );
 
     // the second gradients are the damping over the time increment in the first rows of a node, a stiffness in the
     // others
@@ -168,27 +176,22 @@ namespace {
     StiffnessAssembler< nDim >     assembler( K.data() );
     AbsoluteStiffnessBound< nDim > absoluteStiffness( W.data(), 1, bound.data(), boundOfDamping.data(), dT );
     absoluteStiffness.setNumberOfDampedRowsPerNode( nDampedRows );
-    for ( StiffnessVisitor* visitor : std::vector< StiffnessVisitor* >{ &assembler, &absoluteStiffness } ) {
-      visitor->visitShapeFunctions( nDim, n, nNodes, N.data(), dN_dY.data(), d2N_dYdY.data() );
-      for ( int A = 0; A < nNodes; A++ )
-        visitor->visitStiffnessOfNode( A, a[A].data(), b[A].data(), h[A].data() );
-    }
+    for ( StiffnessVisitor* visitor : std::vector< StiffnessVisitor* >{ &assembler, &absoluteStiffness } )
+      visitor->visitStiffness( nDim, n, nNodes, nComponents, test.data(), trial.data(), D.data() );
 
     Eigen::MatrixXd byHand = Eigen::MatrixXd::Zero( nDof, nDof ), damping = byHand;
     for ( int A = 0; A < nNodes; A++ )
-      for ( int B = 0; B < nNodes; B++ ) {
-        Eigen::MatrixXd K_AB = a[A] * N( 0, B );
-        for ( int l = 0; l < nDim; l++ )
-          K_AB += b[A].middleCols( n * l, n ) * dN_dY( l, B );
-        Eigen::MatrixXd ofSecondGradients = Eigen::MatrixXd::Zero( n, n );
-        for ( int lm = 0; lm < nDim * nDim; lm++ )
-          ofSecondGradients += h[A].middleCols( n * lm, n ) * d2N_dYdY( lm, B );
-        K_AB.bottomRows( n - nDampedRows ) += ofSecondGradients.bottomRows( n - nDampedRows );
-        byHand.block( n * A, n * B, n, n )            = K_AB;
-        damping.block( n * A, n * B, nDampedRows, n ) = dT * ofSecondGradients.topRows( nDampedRows );
-      }
+      for ( int B = 0; B < nNodes; B++ )
+        for ( int alpha = 0; alpha < nComponents; alpha++ )
+          for ( int beta = 0; beta < nComponents; beta++ )
+            for ( int i = 0; i < n; i++ )
+              for ( int k = 0; k < n; k++ ) {
+                const double K_ik     = test( alpha, A ) * D( alpha * n + i, beta * n + k ) * trial( beta, B );
+                const bool   isDamped = beta >= ShapeFunctionComponents< nDim >::secondGradient && i < nDampedRows;
+                ( isDamped ? damping : byHand )( n * A + i, n * B + k ) += isDamped ? dT * K_ik : K_ik;
+              }
     throwExceptionOnFailure( ( K - byHand - damping / dT ).cwiseAbs().maxCoeff() <= 1e-14 * K.cwiseAbs().maxCoeff(),
-                             "StiffnessAssembler: the stiffness of 5 dofs per node is not the chain rule" );
+                             "StiffnessAssembler: the stiffness of 5 dofs per node is not the formula" );
     const Eigen::MatrixXd exact = byHand.cwiseAbs() * W;
     throwExceptionOnFailure( ( bound - exact ).minCoeff() >= -1e-12 * exact.maxCoeff(),
                              "AbsoluteStiffnessBound: the bound of 5 dofs per node lies below |K| W" );
@@ -199,12 +202,12 @@ namespace {
     for ( StiffnessVisitor* visitor : std::vector< StiffnessVisitor* >{ &assembler, &absoluteStiffness } ) {
       bool refused = false;
       try {
-        visitor->visitShapeFunctions( nDim, maxDofsPerNode + 1, nNodes, N.data(), dN_dY.data(), nullptr );
+        visitor->visitStiffness( 2, n, nNodes, nComponents, test.data(), trial.data(), D.data() );
       }
       catch ( const std::invalid_argument& ) {
         refused = true;
       }
-      throwExceptionOnFailure( refused, "a stiffness visitor reads a node with more dofs than it is compiled for" );
+      throwExceptionOnFailure( refused, "a stiffness visitor takes a particle of another dimension" );
     }
   }
 
@@ -266,11 +269,23 @@ namespace {
                                             withSecondGradients ? boundOfDamping.data() : nullptr,
                                             dT );
     visitor.setNumberOfDampedRowsPerNode( nDampedRows );
-    visitor
-      .visitShapeFunctions( nDim, n, nNodes, N.data(), dN_dY.data(), withSecondGradients ? d2N_dYdY.data() : nullptr );
+    using Components                  = ShapeFunctionComponents< nDim >;
+    const int             nComponents = Components::number( withSecondGradients );
+    const Eigen::MatrixXd trial       = componentsOf( N, dN_dY, withSecondGradients ? d2N_dYdY : Eigen::MatrixXd() ),
+                          test = random( nComponents, nNodes ), D = random( nComponents * n, nComponents * n );
+    visitor.visitStiffness( nDim, n, nNodes, nComponents, test.data(), trial.data(), D.data() );
     for ( int A = 0; A < nNodes; A++ ) {
-      const Eigen::MatrixXd a = random( n, n ), b = random( n, nDim * n ), h = random( n, nDim * nDim * n );
-      visitor.visitStiffnessOfNode( A, a.data(), b.data(), withSecondGradients ? h.data() : nullptr );
+      // the factors of the node; those of (l, m) and (m, l) share the component of the symmetric second gradient
+      Eigen::MatrixXd ofNode = Eigen::MatrixXd::Zero( n, nComponents * n );
+      for ( int alpha = 0; alpha < nComponents; alpha++ )
+        ofNode += test( alpha, A ) * D.middleRows( alpha * n, n );
+      const Eigen::MatrixXd a = ofNode.leftCols( n ), b = ofNode.middleCols( Components::gradient * n, nDim * n );
+      Eigen::MatrixXd       h = Eigen::MatrixXd::Zero( n, nDim * nDim * n );
+      if ( withSecondGradients )
+        for ( int l = 0; l < nDim; l++ )
+          for ( int m = 0; m < nDim; m++ )
+            h.middleCols( n * ( l * nDim + m ), n ) = ofNode.middleCols( Components::ofSecondGradient( l, m ) * n, n ) *
+                                                      ( l == m ? 1.0 : 0.5 );
 
       for ( int c = 0; c < nColumns; c++ )
         for ( int i = 0; i < n; i++ )
@@ -311,34 +326,29 @@ namespace {
     }
   }
 
-  // A stiffness that is not a number leaves a bound that is not a number, in the rows of its node and nowhere else: the
-  // host must see it, whichever factor it is in.
+  // A stiffness that is not a number leaves a bound that is not a number, in the rows of its component and nowhere
+  // else: the host must see it, whichever component of the trial functions it belongs to.
   void testAbsoluteStiffnessBoundKeepsNaN()
   {
     using namespace Marmot::Discretizations::Meshfree;
     constexpr int               nDim = 3, n = 4, nNodes = 2, nDof = n * nNodes;
-    const std::vector< double > N( nNodes, 0.5 ), dN_dY( nDim * nNodes, 0.3 ), d2N_dYdY( nDim * nDim * nNodes, 0.2 );
+    const int                   nComponents = ShapeFunctionComponents< nDim >::nMax;
+    const Eigen::MatrixXd       functions   = Eigen::MatrixXd::Constant( nComponents, nNodes, 0.3 );
     const std::vector< double > W( nDof, 1.0 );
-    const std::vector< int >    sizes{ n * n, nDim * n * n, nDim * nDim * n * n };
-    for ( size_t broken = 0; broken < sizes.size(); broken++ ) {
-      std::vector< std::vector< double > > factors;
-      for ( const int size : sizes )
-        factors.emplace_back( size, 1.0 );
-      const std::vector< std::vector< double > > sound = factors;
-      factors[broken][0] = std::numeric_limits< double >::quiet_NaN(); // row 0, component 0
+    for ( int broken = 0; broken < nComponents; broken++ ) {
+      Eigen::MatrixXd D  = Eigen::MatrixXd::Ones( nComponents * n, nComponents * n );
+      D( 0, broken * n ) = std::numeric_limits< double >::quiet_NaN(); // row 0 of the value of the test function
 
       std::vector< double >          bound( nDof, 0.0 ), boundOfDamping( nDof, 0.0 );
       AbsoluteStiffnessBound< nDim > visitor( W.data(), 1, bound.data(), boundOfDamping.data(), 1.0 );
       visitor.setNumberOfDampedRowsPerNode( nDim );
-      visitor.visitShapeFunctions( nDim, n, nNodes, N.data(), dN_dY.data(), d2N_dYdY.data() );
-      visitor.visitStiffnessOfNode( 0, factors[0].data(), factors[1].data(), factors[2].data() );
-      visitor.visitStiffnessOfNode( 1, sound[0].data(), sound[1].data(), sound[2].data() );
+      visitor.visitStiffness( nDim, n, nNodes, nComponents, functions.data(), functions.data(), D.data() );
       for ( int row = 0; row < nDof; row++ )
-        throwExceptionOnFailure( std::isnan( bound[row] + boundOfDamping[row] ) == ( row == 0 ),
+        throwExceptionOnFailure( std::isnan( bound[row] + boundOfDamping[row] ) == ( row % n == 0 ),
                                  Marmot::Utilities::MakeString()
-                                   << "AbsoluteStiffnessBound: factor " << broken << " is not a number in row 0, the "
-                                   << "bound of row " << row << " is " << bound[row] << " and "
-                                   << boundOfDamping[row] );
+                                   << "AbsoluteStiffnessBound: the factor of component " << broken
+                                   << " is not a number in row 0, the bound of row " << row << " is " << bound[row]
+                                   << " and " << boundOfDamping[row] );
     }
   }
 

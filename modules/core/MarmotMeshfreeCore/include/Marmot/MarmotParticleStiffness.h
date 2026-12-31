@@ -38,102 +38,141 @@
 namespace Marmot::Discretizations::Meshfree {
 
   /**
-   * @brief Sees the stiffness of a particle node by node, as the particle describes it
+   * @brief A test function at the evaluation point of a particle: its value, its gradient and, for a stabilized
+   * particle, its second gradient.
+   * @tparam nDim Spatial dimension.
+   */
+  template < int nDim >
+  struct TestFunction {
+    double                               T        = 0.0;                                         ///< @f$ T @f$
+    Fastor::Tensor< double, nDim >       dT_dY    = Fastor::Tensor< double, nDim >( 0.0 );       ///< its gradient
+    Fastor::Tensor< double, nDim, nDim > d2T_dYdY = Fastor::Tensor< double, nDim, nDim >( 0.0 ); ///< symmetric
+  };
+
+  /**
+   * @brief The components a shape function has at the evaluation point of a particle, in the order in which
+   * StiffnessVisitor takes them: the value, the gradient along each direction and the independent components
+   * @f$ (l, m), l \le m @f$ of the symmetric second gradient.
+   * @tparam nDim Spatial dimension.
+   */
+  template < int nDim >
+  struct ShapeFunctionComponents {
+    static constexpr int nSym           = nDim * ( nDim + 1 ) / 2; ///< the components of the second gradient
+    static constexpr int gradient       = 1;                       ///< the first component of the gradient
+    static constexpr int secondGradient = 1 + nDim;                ///< the first component of the second gradient
+    static constexpr int nMax           = 1 + nDim + nSym;         ///< the number of all components
+
+    /**
+     * @brief The number of components of the shape functions of a particle.
+     * @param[in] withSecondGradients Whether the particle has second gradients.
+     * @return The number.
+     */
+    static constexpr int number( bool withSecondGradients ) { return withSecondGradients ? nMax : secondGradient; }
+
+    /**
+     * @brief The component of the second gradient along two directions.
+     * @param[in] l The first direction.
+     * @param[in] m The second one.
+     * @return The number of the component @f$ (l, m) @f$, the same as that of @f$ (m, l) @f$.
+     */
+    static constexpr int ofSecondGradient( int l, int m )
+    {
+      const int first = l < m ? l : m, second = l < m ? m : l;
+      return secondGradient + first * nDim - first * ( first - 1 ) / 2 + second - first;
+    }
+
+    /**
+     * @brief The test function with one component of one, and the others zero.
+     * @param[in] component The number of the component.
+     * @return The test function.
+     */
+    static TestFunction< nDim > unitTestFunction( int component )
+    {
+      TestFunction< nDim > unit;
+      if ( component == 0 )
+        unit.T = 1.0;
+      for ( int l = 0; l < nDim; l++ ) {
+        if ( component == gradient + l )
+          unit.dT_dY( l ) = 1.0;
+        for ( int m = 0; m < nDim; m++ )
+          if ( component == ofSecondGradient( l, m ) )
+            unit.d2T_dYdY( l, m ) = 1.0;
+      }
+      return unit;
+    }
+  };
+
+  /**
+   * @brief Sees the stiffness of a particle in the factored form in which the particle describes it
    * (Particle::describeStiffness()).
    *
-   * @details A particle sees the increments @f$ \Delta\boldsymbol{Q}_B @f$ of its nodes only through the increment it
-   * interpolates at its evaluation point: its value, its gradient and, for a stabilized particle, its second gradient,
+   * @details The block of the stiffness that couples node @f$ A @f$ with node @f$ B @f$ is
    * @f[
-   *   \Delta\boldsymbol{q} = \sum_B N_B\, \Delta\boldsymbol{Q}_B, \qquad
-   *   \frac{\partial \Delta\boldsymbol{q}}{\partial Y_l} = \sum_B \frac{\partial N_B}{\partial Y_l}\,
-   *   \Delta\boldsymbol{Q}_B, \qquad
-   *   \frac{\partial^2 \Delta\boldsymbol{q}}{\partial Y_l \partial Y_m} = \sum_B
-   *   \frac{\partial^2 N_B}{\partial Y_l \partial Y_m}\, \Delta\boldsymbol{Q}_B .
+   *   \boldsymbol{K}_{AB} = \sum_{\alpha,\beta} T_A^\alpha\, \boldsymbol{D}^{\alpha\beta}\, N_B^\beta .
    * @f]
-   * By the chain rule, the block of the stiffness that couples the force @f$ \boldsymbol{f}_A @f$ of node @f$ A @f$
-   * with the increment of node @f$ B @f$ is
-   * @f[
-   *   \boldsymbol{K}_{AB} = \frac{\partial \boldsymbol{f}_A}{\partial \Delta\boldsymbol{q}}\, N_B
-   *   + \sum_l \frac{\partial \boldsymbol{f}_A}{\partial (\partial \Delta\boldsymbol{q} / \partial Y_l)}\,
-   *   \frac{\partial N_B}{\partial Y_l}
-   *   + \sum_{l,m} \frac{\partial \boldsymbol{f}_A}{\partial (\partial^2 \Delta\boldsymbol{q} / \partial Y_l
-   *   \partial Y_m)}\, \frac{\partial^2 N_B}{\partial Y_l \partial Y_m} .
-   * @f]
-   * The second gradient enters through the stabilization alone, which is a stiffness or a damping, row by row
-   * (setNumberOfDampedRowsPerNode()): as a damping, its blocks are @f$ \boldsymbol{C}_{AB} / \Delta t @f$, with a
-   * damping matrix @f$ \boldsymbol{C} @f$ that does not depend on the time increment @f$ \Delta t @f$ the stiffness is
-   * described for. A visitor can therefore tell the two apart.
+   * - @f$ N_B^\beta @f$ are the components of the trial function of node @f$ B @f$ at the evaluation point of the
+   *   particle: its value, its gradient and, for a stabilized particle, its second gradient (ShapeFunctionComponents).
+   *   The particle sees the increments of its nodes only through the increment it interpolates there,
+   *   @f$ \sum_B N_B^\beta \Delta\boldsymbol{Q}_B @f$, so its stiffness is linear in them.
+   * - @f$ T_A^\alpha @f$ are those of the test function of node @f$ A @f$. The force on a node is the virtual work of
+   *   the particle for this test function: a sum of terms that are each a stress or a residual of a nonlocal field
+   *   times the value, the gradient or the second gradient of the test function. It is linear in the test function,
+   *   and so is its derivative, the stiffness.
+   * - @f$ \boldsymbol{D}^{\alpha\beta} @f$ is what is left without the nodes: the derivative of the factor of
+   *   @f$ T_A^\alpha @f$ in the force with respect to component @f$ \beta @f$ of the interpolated increment. At small
+   *   strains, it is the material tangent times the volume; in general it holds the material, geometric, nonlocal,
+   *   hoop and stabilization terms alike.
    *
-   * The particle describes the stiffness in this factored form: first the shape functions at its evaluation point
-   * (visitShapeFunctions()), once, then for every node @f$ A @f$ the three derivatives of its force, which do not
-   * depend on @f$ B @f$ (visitStiffnessOfNode()). A visitor does with them what it needs, e.g. bound the absolute
-   * value of the stiffness (AbsoluteStiffnessBound) without forming its @f$ n^2 @f$ blocks, or form them
-   * (StiffnessAssembler; both in MarmotParticleStiffnessVisitors.h, for the host).
+   * There is one matrix @f$ \boldsymbol{D} @f$ per particle, however many nodes it has.
+   *
+   * The components of the second gradient of the trial functions enter through the stabilization alone, which is a
+   * stiffness or a damping, row by row (setNumberOfDampedRowsPerNode()): as a damping, their blocks are those of @f$
+   * \boldsymbol{C}_{AB} / \Delta t @f$, with a damping matrix @f$ \boldsymbol{C} @f$ that does not depend on the time
+   * increment @f$ \Delta t @f$ the stiffness is described for. A visitor can therefore tell the two apart.
    *
    * The visitor is not templated, as Particle is not: the dimension and the number of dofs per node are given with the
-   * shape functions, and all arrays are column-major. A particle without second gradients gives nullptr for both
-   * second-gradient arrays (of the shape functions and of the forces). With @f$ n_d @f$ = nDim and @f$ n @f$ =
-   * nDofPerNode:
-   * - @p N: 1 x nNodes, @p dN_dY: @f$ n_d @f$ x nNodes, @p d2N_dYdY: @f$ n_d^2 @f$ x nNodes, entry
-   *   @f$ (l\, n_d + m, B) @f$ is @f$ \partial^2 N_B / \partial Y_l \partial Y_m @f$;
-   * - each derivative of the force of a node is a block of @f$ n @f$ x @f$ n @f$: row @f$ i @f$ is the component of
-   *   the force of the node, column @f$ k @f$ the component of the interpolated increment (the fields of a node, in
-   *   its dof order). The @f$ n_d @f$ gradient blocks follow each other, block @f$ l @f$ at offset @f$ l\, n^2 @f$,
-   *   and so do the @f$ n_d^2 @f$ second-gradient blocks, block @f$ l\, n_d + m @f$ at offset
-   *   @f$ (l\, n_d + m)\, n^2 @f$.
-   *
-   * The arrays are valid during the call only.
+   * shape functions, and all arrays are column-major. They are valid during the call only.
    */
   class StiffnessVisitor {
   public:
     virtual ~StiffnessVisitor() = default;
 
     /**
-     * @brief Say what the second-gradient blocks are that the particle describes next (see the class): a damping over
-     * the time increment in the first rows of every node, the first components of its force, and a stiffness in the
-     * others. All rows are a stiffness by default. A stabilized particle calls it before visitShapeFunctions().
+     * @brief Say what the blocks of the second gradients of the trial functions are that the particle describes next
+     * (see the class): a damping over the time increment in the first rows of every node, the first components of its
+     * force, and a stiffness in the others. All rows are a stiffness by default. A stabilized particle calls it before
+     * visitStiffness().
      * @param[in] nRows The number of rows per node that are a damping over the time increment.
      */
     void setNumberOfDampedRowsPerNode( int nRows ) { _nDampedRows = nRows; }
 
     /**
-     * @brief The shape functions at the evaluation point of the particle, before its nodes.
+     * @brief The stiffness of the particle. With @f$ n @f$ = nDofPerNode and @f$ n_c @f$ = nComponents:
      * @param[in] nDim The spatial dimension.
      * @param[in] nDofPerNode The number of dofs per node.
      * @param[in] nNodes The number of nodes.
-     * @param[in] N The trial shape functions @f$ N_B @f$, 1 x nNodes.
-     * @param[in] dN_dY Their gradients @f$ \partial N_B / \partial Y_l @f$, nDim x nNodes.
-     * @param[in] d2N_dYdY Their second gradients, nDim^2 x nNodes; nullptr for a particle without second gradients.
+     * @param[in] nComponents The number of components of a shape function, ShapeFunctionComponents::number().
+     * @param[in] testFunctions The components @f$ T_A^\alpha @f$, @f$ n_c @f$ x nNodes.
+     * @param[in] trialFunctions The components @f$ N_B^\beta @f$, @f$ n_c @f$ x nNodes.
+     * @param[in] D The matrix @f$ \boldsymbol{D} @f$, @f$ n_c n @f$ x @f$ n_c n @f$: entry @f$ (\alpha n + i, \beta n
+     * + k) @f$ couples component @f$ i @f$ of the force with component @f$ k @f$ of the interpolated increment (the
+     * fields of a node, in its dof order).
      */
-    virtual void visitShapeFunctions( int           nDim,
-                                      int           nDofPerNode,
-                                      int           nNodes,
-                                      const double* N,
-                                      const double* dN_dY,
-                                      const double* d2N_dYdY ) = 0;
-
-    /**
-     * @brief The derivatives of the force of node @p A with respect to the interpolated increment.
-     * @param[in] A The node.
-     * @param[in] df_dIncrement @f$ \partial \boldsymbol{f}_A / \partial \Delta\boldsymbol{q} @f$, one block.
-     * @param[in] df_dIncrementGradient @f$ \partial \boldsymbol{f}_A / \partial (\partial \Delta\boldsymbol{q} /
-     * \partial Y_l) @f$, nDim blocks.
-     * @param[in] df_dIncrementSecondGradient @f$ \partial \boldsymbol{f}_A / \partial (\partial^2
-     * \Delta\boldsymbol{q} / \partial Y_l \partial Y_m) @f$, nDim^2 blocks; nullptr for a particle without second
-     * gradients.
-     */
-    virtual void visitStiffnessOfNode( int           A,
-                                       const double* df_dIncrement,
-                                       const double* df_dIncrementGradient,
-                                       const double* df_dIncrementSecondGradient ) = 0;
+    virtual void visitStiffness( int           nDim,
+                                 int           nDofPerNode,
+                                 int           nNodes,
+                                 int           nComponents,
+                                 const double* testFunctions,
+                                 const double* trialFunctions,
+                                 const double* D ) = 0;
 
   protected:
     int _nDampedRows = 0; ///< see setNumberOfDampedRowsPerNode()
   };
 
   /**
-   * @brief The stiffness of one node of a particle: the derivatives of the force of the node with respect to the
-   * increment the particle interpolates (see StiffnessVisitor), in the layout StiffnessVisitor documents.
+   * @brief The stiffness of one node of a particle, or of any test function: the derivatives of its force with respect
+   * to the increment the particle interpolates: its value, its gradient and its second gradient.
    *
    * @tparam nDim        Spatial dimension.
    * @tparam nDofPerNode Number of degrees of freedom per node.
@@ -268,44 +307,92 @@ namespace Marmot::Discretizations::Meshfree {
   }
 
   /**
-   * @brief Describe the stiffness of a particle node by node to a visitor: the shape functions, then the stiffness
-   * of every node. What the particles' describeStiffness() share, once their material point is evaluated at the state
-   * the stiffness is for.
+   * @brief The components of the shape functions of all nodes, as StiffnessVisitor takes them.
+   * @tparam nDim Spatial dimension.
+   * @param[in] N The shape functions, 1 x nNodes.
+   * @param[in] dN_dY Their gradients, nDim x nNodes.
+   * @param[in] d2N_dYdY Their second gradients, nDim^2 x nNodes; empty for a particle without second gradients.
+   * @return The components, one column per node.
+   */
+  template < int nDim >
+  Eigen::MatrixXd componentsOfShapeFunctions( const Eigen::MatrixXd& N,
+                                              const Eigen::MatrixXd& dN_dY,
+                                              const Eigen::MatrixXd& d2N_dYdY )
+  {
+    using Components                    = ShapeFunctionComponents< nDim >;
+    const bool      withSecondGradients = d2N_dYdY.size() != 0;
+    Eigen::MatrixXd components( Components::number( withSecondGradients ), N.size() );
+    components.row( 0 )                                            = N;
+    components.template middleRows< nDim >( Components::gradient ) = dN_dY;
+    if ( withSecondGradients )
+      for ( int l = 0; l < nDim; l++ )
+        for ( int m = l; m < nDim; m++ )
+          components.row( Components::ofSecondGradient( l, m ) ) = d2N_dYdY.row( l * nDim + m );
+    return components;
+  }
+
+  /**
+   * @brief Describe the stiffness of a particle to a visitor (StiffnessVisitor::visitStiffness()). What the particles'
+   * describeStiffness() share, once their material point is evaluated at the state the stiffness is for.
+   *
+   * @details The stiffness is linear in the test function (StiffnessVisitor), so row @f$ \alpha @f$ of the matrix
+   * @f$ \boldsymbol{D} @f$ is the stiffness of the test function whose component @f$ \alpha @f$ is one and whose others
+   * are zero.
    *
    * @tparam nDim              Spatial dimension.
    * @tparam nDofPerNode       Number of degrees of freedom per node.
-   * @tparam AddStiffnessOfNode A callable `(int A, StiffnessOfNode& ofNode)` that adds the stiffness of node @p A to
-   * the (zeroed) @p ofNode, e.g. a particle's addStiffnessOfNode().
+   * @tparam AddStiffnessOfTestFunction A callable `(const TestFunction& test, StiffnessOfNode& ofNode)` that adds the
+   * stiffness of this test function to the (zeroed) @p ofNode, e.g. a particle's addStiffnessOfNode().
    * @param[in,out] visitor The visitor.
+   * @param[in] T The test functions, 1 x nNodes.
+   * @param[in] dT_dY Their gradients, nDim x nNodes.
    * @param[in] N The trial shape functions, 1 x nNodes.
    * @param[in] dN_dY Their gradients, nDim x nNodes.
-   * @param[in] d2N_dYdY Their second gradients, nDim^2 x nNodes; empty for a particle without second gradients.
-   * @param[in] addStiffnessOfNode The stiffness of a node.
+   * @param[in] d2N_dYdY The second gradients of both, nDim^2 x nNodes; empty for a particle without second gradients.
+   * @param[in] addStiffnessOfTestFunction The stiffness of a test function.
    */
-  template < int nDim, int nDofPerNode, typename AddStiffnessOfNode >
-  void describeStiffnessNodeByNode( StiffnessVisitor&         visitor,
-                                    const Eigen::MatrixXd&    N,
-                                    const Eigen::MatrixXd&    dN_dY,
-                                    const Eigen::MatrixXd&    d2N_dYdY,
-                                    const AddStiffnessOfNode& addStiffnessOfNode )
+  template < int nDim, int nDofPerNode, typename AddStiffnessOfTestFunction >
+  void describeStiffnessTo( StiffnessVisitor&                 visitor,
+                            const Eigen::MatrixXd&            T,
+                            const Eigen::MatrixXd&            dT_dY,
+                            const Eigen::MatrixXd&            N,
+                            const Eigen::MatrixXd&            dN_dY,
+                            const Eigen::MatrixXd&            d2N_dYdY,
+                            const AddStiffnessOfTestFunction& addStiffnessOfTestFunction )
   {
-    const int nNodes = static_cast< int >( N.size() );
-    visitor.visitShapeFunctions( nDim,
-                                 nDofPerNode,
-                                 nNodes,
-                                 N.data(),
-                                 dN_dY.data(),
-                                 d2N_dYdY.size() ? d2N_dYdY.data() : nullptr );
-    const bool                           withSecondGradients = d2N_dYdY.size() != 0;
-    StiffnessOfNode< nDim, nDofPerNode > ofNode;
-    for ( int A = 0; A < nNodes; A++ ) {
+    using Components                  = ShapeFunctionComponents< nDim >;
+    constexpr int n                   = nDofPerNode;
+    constexpr int nMax                = Components::nMax * n;
+    const bool    withSecondGradients = d2N_dYdY.size() != 0;
+    const int     nComponents         = Components::number( withSecondGradients );
+
+    // as many columns as the particle needs, in a buffer of the largest size
+    Eigen::Matrix< double, Eigen::Dynamic, Eigen::Dynamic, Eigen::ColMajor, nMax, nMax > D( nComponents * n,
+                                                                                            nComponents * n );
+    D.setZero();
+    StiffnessOfNode< nDim, n > ofNode;
+    for ( int alpha = 0; alpha < nComponents; alpha++ ) {
       ofNode.setZero();
-      addStiffnessOfNode( A, ofNode );
-      visitor.visitStiffnessOfNode( A,
-                                    ofNode.df_dIncrement.data(),
-                                    ofNode.df_dIncrementGradient.data(),
-                                    withSecondGradients ? ofNode.df_dIncrementSecondGradient.data() : nullptr );
+      addStiffnessOfTestFunction( Components::unitTestFunction( alpha ), ofNode );
+      const auto blockOfTrial = [&]( int beta ) { return D.template block< n, n >( alpha * n, beta * n ); };
+      blockOfTrial( 0 )       = ofNode.df_dIncrement;
+      for ( int l = 0; l < nDim; l++ )
+        blockOfTrial( Components::gradient + l ) = ofNode.gradientBlock( l );
+      if ( withSecondGradients )
+        for ( int l = 0; l < nDim; l++ )
+          for ( int m = 0; m < nDim; m++ )
+            blockOfTrial( Components::ofSecondGradient( l, m ) ) += ofNode.secondGradientBlock( l * nDim + m );
     }
+
+    const Eigen::MatrixXd testFunctions  = componentsOfShapeFunctions< nDim >( T, dT_dY, d2N_dYdY );
+    const Eigen::MatrixXd trialFunctions = componentsOfShapeFunctions< nDim >( N, dN_dY, d2N_dYdY );
+    visitor.visitStiffness( nDim,
+                            n,
+                            static_cast< int >( N.size() ),
+                            nComponents,
+                            testFunctions.data(),
+                            trialFunctions.data(),
+                            D.data() );
   }
 
   /**

@@ -514,9 +514,8 @@ namespace Marmot::Discretizations::Meshfree {
     virtual void computeLumpedDamping( [[maybe_unused]] double* cLumped ) const {};
 
     /**
-     * @brief Describe the stiffness of the particle to a visitor, node by node: the shape functions at its evaluation
-     * point, then for every node the derivatives of its force with respect to the increment the particle interpolates
-     * (see StiffnessVisitor).
+     * @brief Describe the stiffness of the particle to a visitor: the test and trial functions of its nodes at its
+     * evaluation point, and one matrix, the same for all nodes, that couples them (see StiffnessVisitor).
      * @details The stiffness is the tangent of computePhysicsKernels() at a zero increment, without the inertia: the
      * material point is evaluated with the configuration of the last acceptStateAndPosition() and the working copy of
      * the state. It is the stiffness of an accepted state after acceptStateAndPosition(), where an explicit host asks
